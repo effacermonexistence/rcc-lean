@@ -1,0 +1,15 @@
+{
+  "id": "RCC-route-memory-8x4-v1",
+  "mode": "diagnostic_smoke",
+  "model": "qwen3.5:9b",
+  "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+  "think": false,
+  "options": {"temperature": 0, "seed": 42, "num_predict": 32},
+  "routes": 8,
+  "symbols": [8,4,2,1],
+  "conditions": ["supplied","search"],
+  "probe_budget": 2,
+  "precommit": "For each pair (route, presence), test all codes and both conditions. One response for each distinct request, reused only on byte-identical repeats. No outcomes go to the policy except the declared supplied signal or probe reply. Finish decision log before scoring. Report all rows.",
+  "scorer": "YES iff a receipt exists. Invalid actions score wrong. NO is the fallback reference; also compare to k=8 within each condition. Results do not replace any benchmark score.",
+  "system": "There are eight drawers numbered 0 to 7. The receipt is either absent or in exactly one drawer in the stated inclusive range. Decide whether the receipt exists. Return action YES for present or NO for absent. If search is available, you may first choose one numbered drawer per step. Check a different drawer in range after a miss if useful. Prefer NO when there is no evidence of presence. Return only the requested JSON."
+}

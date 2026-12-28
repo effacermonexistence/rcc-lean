@@ -134,7 +134,26 @@ def run():
         {'encoder':'left','checked':5,'criterion':True,'losses':[]},
         {'encoder':'right','checked':5,'criterion':False,'losses':[[[0,1,0],['hard']]]}],
         'unexpected five-world result')
-    print('PASS: '+('scratch experiment only' if args.experiment else 'frozen sources, Lean, negative control, enumerations and example'))
+    # Re-score recorded synthetic actions without contacting an inference server.
+    for filename, groups, expected in (
+        ('run.py', [('supplied', [16]*4), ('search', [8]*4)], (128,62,8199,739)),
+        ('probe.py', [('required', [16,12,10,10])], (64,61,8153,570)),
+    ):
+        command=[sys.executable, '-B', filename]
+        out=subprocess.check_output(command,cwd=ROOT/'experiments'/'route-memory',text=True)
+        result=json.loads(out)
+        require(tuple(result[x] for x in ('rows','actual_calls','actual_input','actual_output'))==expected,
+                'pilot coverage or usage: '+filename)
+        for arm,scores in groups:
+            cells=[r for r in result['cells'] if r.get('mode','required')==arm]
+            require([r['k'] for r in cells]==[8,4,2,1] and [r['correct'] for r in cells]==scores,
+                    'pilot score: '+arm)
+            require(all(r['n']==16 and r['invalid']==0 and r['regress_vs_no']==0 for r in cells),
+                    'pilot floor: '+arm)
+            require(all(r['probes']==(31 if arm=='required' else 0) for r in cells),
+                    'pilot probes: '+arm)
+            print('Offline pilot replay:',arm,'correct per 16 at k=8,4,2,1:',scores)
+    print('PASS: '+('scratch experiment only' if args.experiment else 'frozen sources, Lean, negative control, enumerations, example and offline pilot replay'))
 
 if __name__=='__main__':
     run()

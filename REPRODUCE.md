@@ -2,10 +2,10 @@
 
 ## 1. Get the artifact
 
-Use the [v1.0.0 release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.0.0) or the following command. No GitHub login is required.
+Use the [v1.1.0 release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.1.0) or the following command. No GitHub login is required.
 
 ```sh
-git clone --depth 1 --branch v1.0.0 https://github.com/effacermonexistence/rcc-lean.git
+git clone --depth 1 --branch v1.1.0 https://github.com/effacermonexistence/rcc-lean.git
 cd rcc-lean
 git rev-parse HEAD
 ```
@@ -14,7 +14,7 @@ The root [SHA256SUMS.txt](SHA256SUMS.txt) covers every tracked file except itsel
 
 ## 2. Verify with Lean
 
-Use Python 3.9 or later, and [Lean 4.19.0](https://github.com/leanprover/lean4/releases/tag/v4.19.0). With [Elan](https://github.com/leanprover/elan) installed, the checked-in `lean-toolchain` selects the version. You can also give the verifier the path to an existing binary. With the toolchain installed, verification can run offline. There is no Lake build, mathlib download, paid call, benchmark, password or key.
+Use Python 3.9 or later, and [Lean 4.19.0](https://github.com/leanprover/lean4/releases/tag/v4.19.0). With [Elan](https://github.com/leanprover/elan) installed, the checked-in `lean-toolchain` selects the version. You can also give the verifier the path to an existing binary. With the toolchain installed, verification can run offline. There is no Lake build, mathlib download, live model invocation, password or key.
 
 ```sh
 lean --version
@@ -27,7 +27,7 @@ The verifier checks the embedded manifests and original ZIP, deduplicates the th
 An invalid temporary theorem exercises the negative control: two routes cannot be served with one retained symbol and one equality probe. Its arithmetic goal must be rejected. The positive proof of the general bound is checked separately. Expect exit code 0 and this final line:
 
 ```text
-PASS: frozen sources, Lean, negative control, enumerations and example
+PASS: frozen sources, Lean, negative control, enumerations, example and offline pilot replay
 ```
 
 [Joint output](evidence/joint-verification.txt) records this run. Release checksums are separate from Lean verification. For a deliberate scratch edit, use `python3 verify.py --experiment` on a copy. It skips historical source hashes but still checks Lean, inventory, the negative control and finite tests. Do not describe scratch results as verification of the frozen version.
@@ -72,6 +72,10 @@ python3 examples/challenge.py
 - Missing-cell witnesses: 5,230 checks for source sizes 1 to 6. Minimum test counts by exhaustive cover for those sizes are 1, 2, 3, 4, 5, 6 with arbitrary outputs, versus 1, 2, 3, 7, 15, 21 with Boolean outputs. Explicit round construction checked through size 100.
 - Active example: 11,423 passive partition/encoding comparisons for up to five routes and 28 minimax optima for up to seven routes. Counts refer to these exact generators, not independent replications or empirical frequencies.
 
-## 6. Build the paper
+## 6. Local-model pilot: replay vs generation
+
+The root verifier also reconstructs and scores the logged synthetic decisions without running any model. See [the separate protocol](experiments/route-memory/README.md) for the two replay commands, optional fresh local generation and the difference between logical and actual token totals. Regeneration is not part of CI. Matching scores on an offline replay do not constitute a new model run.
+
+## 7. Build the paper
 
 From the root, run `cd paper && tectonic --untrusted rcc.tex`. The release PDF was built with Tectonic 0.17.0. The first typesetting run can require network access for TeX resources. Rebuilding the PDF is optional and outside the proof check. PDF hashes need not match after rebuilding with a different TeX bundle or timestamp.

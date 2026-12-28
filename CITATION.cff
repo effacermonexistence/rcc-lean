@@ -1,15 +1,34 @@
 cff-version: 1.2.0
-message: "Please cite this research artifact with the version and commit you checked."
+message: "Cite the report or the versioned artifact. Project credit: Ben Bae, Lua (AI collaborator), Omar AGI."
 type: software
-title: "Safe Correction under Information Compression: Passive Evidence, Active Search, and Exact Test Families"
+title: "RCC formalization and executable research artifact"
 authors:
-  - name: "RCC / OmarAGI"
-version: "1.0.0"
+  - family-names: Bae
+    given-names: Ben
+    affiliation: OmarAGI
+version: "1.1.0"
+date-released: 2026-12-28
 repository-code: "https://github.com/effacermonexistence/rcc-lean"
-url: "https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.0.0"
+url: "https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.1.0"
+license: MIT
+abstract: "Lean proofs, countermodels and reproduction programs for safe correction under information compression. Ben Bae developed the RCC concept and research direction; Lua assisted as an AI collaborator. The paper and exposition have separate CC BY 4.0 terms."
 keywords:
   - formal verification
   - Lean 4
   - decision trees
   - information compression
   - selective prediction
+preferred-citation:
+  type: report
+  title: "Safe Correction under Information Compression: Passive Evidence, Active Search, and Exact Test Families"
+  authors:
+    - family-names: Bae
+      given-names: Ben
+      affiliation: OmarAGI
+  year: 2026
+  institution:
+    name: OmarAGI
+  version: "1.1.0"
+  license: CC-BY-4.0
+  url: "https://github.com/effacermonexistence/rcc-lean/blob/v1.1.0/paper/rcc.pdf"
+  notes: "Ben Bae, Lua (AI collaborator), Omar AGI. Technical report."

@@ -41,6 +41,10 @@ example : RCC.Active.Works 2 1 1 := by
 
 An even stronger modeling challenge is to identify an assumption omitted from the report but required by the formalization. Quote the exact definition and the conflicting passage.
 
+## Empirical challenges
+
+The [synthetic pilot](experiments/route-memory/README.md) is not a theorem. To challenge the numbers, use the immutable request hashes, supplied observations, model action labels, decisions and usage fields to recalculate each paired transition. To challenge generality, preregister a different prompt, model, cap or lookup interface, then report all cells and invalid actions. Distinguish a change to the initial policy from a change to the encoding. A different outcome is worth reporting even if the formal propositions are unaffected.
+
 ## What would change our assessment?
 
 - A reproducible compiler or harness failure blocks the affected verification claim until resolved.

@@ -5,21 +5,21 @@
 \definecolor{accent}{HTML}{8A264A}
 \definecolor{ink}{HTML}{172431}
 \definecolor{muted}{HTML}{45576A}
-\hypersetup{pdftitle={Safe Correction under Information Compression},pdfauthor={RCC / OmarAGI},linkcolor=accent,citecolor=accent,urlcolor=accent}
+\hypersetup{pdftitle={Safe Correction under Information Compression},pdfauthor={Ben Bae (OmarAGI); Lua (AI collaborator)},pdfsubject={RCC (Recursive Collapse Constraint) and safe correction, v1.1.0},linkcolor=accent,citecolor=accent,urlcolor=accent}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5.7pt}
 \renewcommand{\arraystretch}{1.22}
 \setlength{\emergencystretch}{1.6em}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{accent}\textbf{RCC}\quad\color{muted}Safe correction under information compression}
-\fancyhead[R]{\small\sffamily\color{muted}Research note \enspace 1.0}
+\fancyhead[R]{\small\sffamily\color{muted}Research note \enspace 1.1.0}
 \fancyfoot[L]{\footnotesize\sffamily\color{muted}OmarAGI \enspace / \enspace Lean 4.19.0}
 \fancyfoot[R]{\footnotesize\sffamily\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \newcommand{\topic}[2]{\par{\small\sffamily\bfseries\color{accent}#1}\par\vspace{1pt}{\LARGE\bfseries #2\par}\vspace{4pt}}
 \newcommand{\lead}[1]{\par{\sffamily\bfseries\color{ink}#1}\quad}
 \newcommand{\id}[1]{\texttt{\small #1}}
-\newcommand{\src}[2]{\par{\footnotesize\sffamily\color{muted}Lean\quad\href{https://github.com/effacermonexistence/rcc-lean/blob/v1.0.0/#1.lean}{\texttt{#1.lean}}\quad #2}\par}
+\newcommand{\src}[2]{\par{\footnotesize\sffamily\color{muted}Lean\quad\href{https://github.com/effacermonexistence/rcc-lean/blob/v1.1.0/#1.lean}{\texttt{#1.lean}}\quad #2}\par}
 \newcommand{\yes}{\mathsf{true}}
 \newcommand{\no}{\mathsf{false}}
 \newcommand{\botv}{\bot}
@@ -29,16 +29,17 @@
 \begin{document}
 \color{ink}
 \thispagestyle{plain}
-{\sffamily\bfseries\color{accent}RCC \enspace / \enspace OMARAGI\hfill TECHNICAL REPORT \enspace 1.0}
+{\sffamily\bfseries\color{accent}RCC \enspace / \enspace OMARAGI\hfill TECHNICAL REPORT \enspace 1.1.0}
 \par\vspace{12pt}
 {\fontsize{27}{31}\selectfont\bfseries Safe Correction under\\Information Compression\par}
 {\large\color{muted}Passive evidence, active search, and exact test families\par}
 \vspace{5pt}
-{\small\sffamily RCC research artifact\quad\textbar\quad
-\href{https://github.com/effacermonexistence/rcc-lean/tree/v1.0.0}{Code, proofs and reproducibility materials}}
+{\large\bfseries Ben Bae}\enspace{\sffamily OmarAGI}\par
+{\small\sffamily With Lua (AI collaborator)\quad\textbar\quad 28 December 2026\quad\textbar\quad
+\href{https://github.com/effacermonexistence/rcc-lean/tree/v1.1.0}{Code, proofs and reproducibility materials}}
 \par\noindent{\color{accent}\rule{\linewidth}{0.9pt}}
 \lead{Abstract}
-A controller must choose between a baseline and a candidate without losing any correct baseline answer. What must survive compression if the controller will receive more evidence later? We study the set of corrections achievable by a safe controller, not the average accuracy of a particular implementation. For a fixed auxiliary source, we characterize the encodings that preserve this set under every deterministic disclosure. We give the minimum output alphabet and show that a universal battery for a source with \(m\) possible values requires exactly \(m\) multi-valued tests. We then construct a family in which every encoding passes every passive test, yet the optimal worst-case number of active equality queries grows from one to \(n\) when route identity is discarded. The distinction is between receiving evidence and choosing what to ask. Lean proofs and independent finite enumerations accompany the claims.
+The RCC (Recursive Collapse Constraint) framework motivates a specific decision: can a controller replace an answer without losing any baseline success? What must survive compression if the controller will receive more evidence later? We study the set of corrections achievable by a safe controller, not the average accuracy of a particular implementation. For a fixed auxiliary source, we characterize the encodings that preserve this set under every deterministic disclosure. We give the minimum output alphabet and show that a universal battery for a source with \(m\) possible values requires exactly \(m\) multi-valued tests. We then construct a family in which every encoding passes every passive test, yet the optimal worst-case number of active equality queries grows from one to \(n\) when route identity is discarded. The distinction is between receiving evidence and choosing what to ask. Lean proofs and independent finite enumerations accompany the claims.
 
 \lead{A two-route example}
 A receipt exists at the indicated location or nowhere. A fixed report that distinguishes the receipt from absence permits a correction even if the location name was forgotten. But to retrieve the receipt using only single-location lookups, a controller that forgot the name may have to check both locations. Section 6 proves the exact bound for any number of routes.
@@ -57,15 +58,43 @@ Do errors necessarily recur? & Not from partial access alone & 7\\
 \end{tabular}
 \end{center}
 \lead{Status}
-This report presents a formal model and research contributions, not a claim of historical priority or empirical model performance. Section 8 gives ways to challenge the results and a concluding assessment.
+The theorems concern a formal model. A separate local language-model pilot in Section 7A illustrates the difference between allowing and requiring a search. Section 8 describes how to challenge the results.
 
 \newpage
 \topic{01 \quad MOTIVATION}{A decision before the evidence arrives}
 Consider a system that condenses a record before a verifier chooses whether to keep or replace an answer. A compression check that scores only today's output overlooks what a later verifier could do. Even an evaluation that supplies every useful record may conceal the cost of locating one. We separate those questions.
 
-RCC motivates three constraints: a local observation, a protected baseline, and a decision based on available evidence. We use REVAS for the baseline-versus-candidate policy. The formal definitions below, rather than any private instructions or implementation, determine the claims.
+\lead{What is recursive?}
+An observer embedded in a larger system must reason with partial access to itself and to its surroundings. An earlier answer may be entered into a record and retrieved on the next turn. If the answer lacked support, retrieving it again does not make it an independent observation. The concern is the reuse of an uncertain output as a premise, not that every answer is wrong.
+
+\lead{Four conditions, one interpretation.}
+We give each condition a precise role in a deterministic information model. We do not assume that its informal name proves a theorem.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.30\linewidth}p{.64\linewidth}@{}}
+\toprule
+\textbf{Condition} & \textbf{Formal interpretation}\\
+\midrule
+Internal opacity & An internal feature can differ across two worlds sharing a view.\\
+External blindness & An external feature can also vary without changing the view.\\
+Local frames only & The view need not decode the entire world. A decision rule receives only its question and available information.\\
+Forced prediction & A forced-answer policy must return a value rather than abstain, even when parts of the state are unknown.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Why REVAS?}
+When two indistinguishable situations require different answers, a deterministic policy cannot guarantee both. One response would be to abstain. Another is to protect an existing answer from an unsupported replacement. We call the latter selection rule REVAS. Preserving every correct baseline answer is a design objective added to the observation model, not a consequence of incomplete information alone.
+
+The distinction is practical. If a proposed replacement fixes one case but spoils another that looks identical, a safe selector must defer that change until it has more information. The next sections characterize which evidence is enough and what can be lost when its location is forgotten.
+
+\src{audit/RCCPremises}{hidden\_noDecoder, forcedConflict, holdIsSound}
+\newpage
 
 \topic{02 \quad MODEL}{Correctness relative to a baseline}
+We compare information channels on the same decision problem. The observer sees the data already obtained, not the hidden state or the grader's later judgment. In this section the view may include all available history.
+
+
 Let \(S\) be the possible worlds, \(V:S\to X\) the view, \(b(s),d(s)\) the baseline and proposed answer, and \(L(s,y)\) a predicate meaning that answer \(y\) is acceptable. Multiple acceptable answers are allowed. Define
 \[
 \begin{aligned}
@@ -87,6 +116,9 @@ One gate can correct the entire set at once.
 This is an information bound. Its existence proof reasons about the possible worlds. It neither supplies an efficient gate nor authorizes feeding reference answers to a deployed verifier. If the entire view is retained, adding a transcript computed deterministically from that view cannot change the bound. It may still help a particular implementation.
 \src{audit/RCCAdoption}{repairable\_iff, jointMaximum, fullRepair\_iff}
 \src{audit/RCCChannels}{postprocess\_bound, sameViewRecursion}
+
+\lead{A minimal example.}
+A verifier sees the same receipt number in two records. In one, the candidate corrects the baseline by assigning the right invoice. In the other, it assigns a different customer's invoice to a baseline that was already right. The number alone does not permit a safe replacement. The relation between invoice and customer, if available, may separate the two cases. Merely reformatting the number cannot do so.
 
 \newpage
 \topic{03 \quad DISCLOSURE}{Which distinctions must survive?}
@@ -222,11 +254,43 @@ The RCC assumptions are modeled as inaccessible internal and external features, 
 \lead{Possible error versus recurring error.}
 Consider a deterministic next-bit policy that sees the true past. Compare all infinite binary sequences with sequences eventually equal to zero. Every finite prefix of either is a prefix in both classes. A violation of a pointwise floor has a finite witness and transfers. Recurrence need not: in the first class, answering opposite the policy recursively constructs one stream on which the policy is always wrong. In the second, predicting zero is eventually correct on every stream. A different finite error witness at each horizon is not a single infinite run.
 
-Even on a fixed all-zero run there can always be a possible next 1: allow streams with at most one pulse. A constant-zero predictor still makes at most one mistake on every admissible run. These distinctions accord with earlier work on safety, liveness and next-value prediction \cite{alpern,belot}. They do not establish that all proposed behavioral signatures recur.
+Even on a fixed all-zero run there can always be a possible next 1: allow streams with at most one pulse. A constant-zero predictor still makes at most one mistake on every admissible run. These distinctions accord with earlier work on safety, liveness and next-value prediction \cite{alpern,belot}. The seven proposed signatures (hallucination, uncertainty, local inconsistency, drift, symmetry fracture, self-repair and recursive misinterpretation) remain behavioral hypotheses. Their necessary recurrence does not follow here.
 \src{audit/RCCRecurrence}{floorTransfer, recurrenceDoesNotTransfer, noUniformHorizon}
 
 \lead{Relation to prior work.}
 Region-preserving reduction \cite{miao}, robust signal comparisons \cite{bfk} and graph-based compression \cite{feizi} provide related mathematical descriptions. Decision-tree costs \cite{saettler} and dynamic information states \cite{ais} already distinguish decisions from observation dynamics. Our claim concerns the specific repair objective, its universal test family and its separation from active cost, not the invention of graph coloring or adaptive search.
+
+\newpage
+\topic{07A \quad EMPIRICAL PILOT}{What did one local model actually do?}
+
+This exploratory test is separate from the proofs. We ran Qwen3.5 9B (Q4\_K\_M) locally through Ollama 0.35.1 with temperature zero, seed 42, structured actions and thinking output disabled by request. Eight routes each have a present and an absent world. A route is represented by one of \(k\) equal contiguous ranges. This changes route information, not necessarily prompt length.
+
+\lead{Initial protocol.}
+When given the complete lookup, the model answered all 64 decisions correctly. When allowed up to two individual drawer probes, it made no queries and said NO in every case. The prompt preferred NO without evidence. That outcome cannot measure how well the model chooses a drawer.
+
+\lead{Follow-up, designed after the first run.}
+We changed the permitted actions and user instruction. The model had to select a drawer until it found the receipt or exhausted two probes, then answer YES or NO. All eight drawers were available. We kept repeated and out-of-range probes. No rule corrected a wrong choice.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Correct out of 16} & \(k=8\)& \(k=4\)& \(k=2\)& \(k=1\)\\
+\midrule
+Complete lookup supplied & 16 & 16 & 16 & 16\\
+Optional search & 8 & 8 & 8 & 8\\
+Required search & 16 & 12 & 10 & 10\\
+\midrule
+Required: logical probes & 31 & 31 & 31 & 31\\
+Required: lost successes vs.\ \(k=8\) & 0 & 4 & 6 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Interpretation.}
+Each arm had zero losses relative to the always-NO baseline. Yet removing route information lost six of the full-route model's successes at \(k=1\) in the follow-up. At \(k=4\) the theorem permits a perfect two-probe policy, but the model missed four cases. The bound describes what an optimal policy can achieve, not what this particular policy will do.
+
+\lead{Accounting and limits.}
+We reused byte-identical requests within a capture. Across 192 paired-condition decisions, 123 distinct local calls reported 16,352 input and 1,309 generated tokens. These are not 192 independent observations, evidence of token savings, or an estimate of deployed performance. The intervention changed the menu and prompt together. \href{https://github.com/effacermonexistence/rcc-lean/tree/v1.1.0/experiments/route-memory}{Prompts, actions, locks, usage and replay code} accompany the release.
 
 \newpage
 \topic{08 \quad VERIFICATION}{How to challenge the results}
@@ -234,7 +298,7 @@ Region-preserving reduction \cite{miao}, robust signal comparisons \cite{bfk} an
 The distribution contains the complete formal source, two frozen research packages, and a joint checker. The paper uses the same definitions as the accompanying Lean modules. A reader can challenge that correspondence even if every proof compiles.
 
 \lead{Protocol.}
-With Lean 4.19.0 and Python 3.9 or later, run \id{python3 verify.py}. It checks source hashes, compiles the unique modules in a fresh directory, imports them together, inspects axiom dependencies and attempts a deliberately impossible two-route claim. The latter must be rejected at the false inequality. The script then runs finite comparisons independent of the Lean proofs. No hosted models, accounts or training records are needed.
+With Lean 4.19.0 and Python 3.9 or later, run \id{python3 verify.py}. It checks source hashes, compiles the unique modules in a fresh directory, imports them together, inspects axiom dependencies and attempts a deliberately impossible two-route claim. The latter must be rejected at the false inequality. The script also runs finite comparisons and replays logged actions without invoking a model. No account or model weights are needed.
 
 \begin{center}\small
 \begin{tabular}{@{}p{0.53\linewidth}rl@{}}
@@ -254,7 +318,7 @@ These are finite checks on constructed mathematical instances, not empirical err
 A gain lost while condition \eqref{support} holds, a universal battery with fewer than \(m\) tests under the specified quantifiers, or a depth-\(q\) policy serving \(n>kq\) under the stated probe menu would contradict the respective statements. Report the smallest witness, view and code, permitted readouts or queries, and baseline and candidate outcomes. A paper proving the same result under equivalent definitions would alter the originality assessment even if the proofs remain correct.
 
 \topic{09 \quad CONCLUSION}{Keep the information needed to ask}
-In this model, preserving every passively attainable correction does not bound the price of finding the evidence. The same family admits an exact static retention test and an arbitrarily large active search penalty. A compression evaluation should therefore distinguish the evidence supplied to a system from the evidence it must acquire. The size of this effect in deployed agents remains an empirical question.
+In this model, preserving every passively attainable correction does not bound the price of finding the evidence. The same family admits an exact static retention test and an arbitrarily large active search penalty. A compression evaluation should therefore distinguish the evidence supplied to a system from the evidence it must acquire. The local pilot illustrates why the choice of baseline and search protocol matters. The size of this effect in deployed agents remains an empirical question.
 
 \newpage
 \topic{BIBLIOGRAPHY}{Sources and reproducibility}
@@ -274,8 +338,11 @@ The links below give the mathematical context for the report. The accompanying s
 \end{thebibliography}
 }
 \lead{Materials.}
-\href{https://github.com/effacermonexistence/rcc-lean/tree/v1.0.0}{Versioned source} includes the proof inventory, source digests, both finite enumerators, a JSON challenge tool, and more detailed prior-work notes. RCC and REVAS label the source framework and its adoption rule; the report is self-contained.
+\href{https://github.com/effacermonexistence/rcc-lean/tree/v1.1.0}{Versioned source} includes the proof inventory, source digests, both finite enumerators, a JSON challenge tool, and more detailed prior-work notes. RCC and REVAS label the source framework and its adoption rule; the report is self-contained.
 
-\lead{Preparation.}
-The formalization, examples and writing were developed with AI assistance. Machine checking concerns the Lean statements; it is distinct from independent review of the mathematical modeling, historical priority or real-world performance.
+\lead{Contribution and credit.}
+Ben Bae (OmarAGI) supplied the RCC concept and research direction. Lua (AI collaborator) assisted with formalization, Lean proofs, counterexamples, literature comparison, experiments and writing. Proof checking does not determine historical priority or replace independent peer review.
+
+{\small\textbf{Ben Bae \textperiodcentered{} Lua (AI collaborator) \textperiodcentered{} Omar AGI.}
+Report: \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Code: \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.1.0/LICENSE}{MIT}.}
 \end{document}

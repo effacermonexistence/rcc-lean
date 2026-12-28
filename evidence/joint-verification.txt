@@ -128,4 +128,7 @@ Passive partition/encoding comparisons (n<=5): 11423 mismatches: 0
 Active minimax optima (n<=7): 28 mismatches: 0
 {"encoder": "left", "checked": 5, "criterion": true, "losses": []}
 {"encoder": "right", "checked": 5, "criterion": false, "losses": [[[0, 1, 0], ["hard"]]]}
-PASS: frozen sources, Lean, negative control, enumerations and example
+Offline pilot replay: supplied correct per 16 at k=8,4,2,1: [16, 16, 16, 16]
+Offline pilot replay: search correct per 16 at k=8,4,2,1: [8, 8, 8, 8]
+Offline pilot replay: required correct per 16 at k=8,4,2,1: [16, 12, 10, 10]
+PASS: frozen sources, Lean, negative control, enumerations, example and offline pilot replay

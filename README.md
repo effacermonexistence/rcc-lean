@@ -1,10 +1,14 @@
 # Safe Correction under Information Compression
 
-**RCC / OmarAGI · Research note 1.0 · Lean 4.19.0**
+**Ben Bae** (OmarAGI) · **Lua** (AI collaborator)
 
-[Read the paper (PDF)](paper/rcc.pdf) · [Reproduce the proofs](REPRODUCE.md) · [Challenge a result](FALSIFY.md) · [Theorem index](THEOREMS.md) · [한국어](README.ko.md)
+Technical report 1.1.0 · Lean 4.19.0 · [MIT code](LICENSE) · [CC BY 4.0 paper](REUSE.md)
+
+[Read the paper (PDF)](paper/rcc.pdf) · [What is RCC?](RCC.md) · [Reproduce the proofs](REPRODUCE.md) · [Challenge a result](FALSIFY.md) · [Theorem index](THEOREMS.md) · [한국어](README.ko.md)
 
 A system can forget **where to look** without losing any ability to evaluate evidence it is given. How expensive can that distinction be?
+
+**RCC (Recursive Collapse Constraint)** describes a limit of an observer that has only a local view and can reuse its own earlier decisions as evidence. An answer can reappear in memory without becoming better supported. A practical question follows: when is it safe to replace a baseline answer? **REVAS** is the selection rule studied here. It adds an explicit objective: never turn a baseline success into a failure. [Four conditions, limits and countermodels](RCC.md)
 
 ## Main result
 
@@ -27,12 +31,16 @@ These are consequences of the [equality-query theorem](study/RCCActive.lean), no
 With Git, Python 3.9+ and Lean 4.19.0 available:
 
 ```sh
-git clone --branch v1.0.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
+git clone --branch v1.1.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
 cd rcc-lean
 python3 verify.py
 ```
 
-No account, API key, benchmark answers, external Python package or mathlib dependency is required. [Installation, direct compiler commands and expected output](REPRODUCE.md) · [Local verification record](evidence/joint-verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml)
+The checker compiles the proofs and replays the frozen pilot offline. No account, model weights, API key, external Python package or mathlib dependency is required. [Installation, direct compiler commands and expected output](REPRODUCE.md) · [Local verification record](evidence/joint-verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml)
+
+## Local language-model pilot
+
+[See the paired results, prompts, decision traces and usage](experiments/route-memory/README.md). Eight routes, four retention levels, a supplied lookup and two search protocols. Qwen3.5 9B scored 64/64 with the lookup supplied. When allowed to search, it made no queries and scored 32/64. In a separate exploratory follow-up requiring search, it scored **16, 12, 10 and 10 out of 16** as retained route symbols fell from 8 to 1. This checks a concrete policy; it is not part of the Lean proof.
 
 ## A counterexample you can change
 
@@ -76,9 +84,15 @@ The formal claims are conditional. Neither the inevitability of seven behavioral
 3. [Contribution study](study/) — 40 declarations, 17 shared with the audit, 23 additional.
 4. [Joint check](evidence/joint-verification.txt) — **77 distinct public declarations in 16 distinct modules**, including lemmas. Three shared modules are byte-identical. Finite enumeration is a separate check, not a count of discoveries.
 
-[LaTeX source](paper/rcc.tex) · [Release archives](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.0.0) · [Checksums](SHA256SUMS.txt)
+[LaTeX source](paper/rcc.tex) · [Release archives](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.1.0) · [Checksums](SHA256SUMS.txt)
 
-The formalization, writing and checks were prepared with AI assistance. The package contains the mathematical model and all inputs required for verification, not private operational prompts, product source or credentials.
+## Credit, citation and reuse
+
+**Ben Bae · Lua (AI collaborator) · Omar AGI.** Ben Bae supplied the RCC concept and research direction. Lua assisted with formalization, proofs, counterexamples, experiments, writing and packaging. [Contribution roles and license scope](REUSE.md)
+
+[Citation metadata](CITATION.cff) · [BibTeX for the paper and artifact](references.bib) · [Version history](CHANGELOG.md) · [Original v1.0.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.0.0)
+
+This release includes all public verification inputs and the synthetic pilot prompts. Private product prompts, implementations and credentials are outside the package.
 
 ## Conclusion
 
