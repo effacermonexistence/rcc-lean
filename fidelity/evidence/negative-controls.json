@@ -1,0 +1,38 @@
+[
+  {
+    "diagnostic": "Control.lean:26:73: error: type mismatch\n  RCC.Fidelity.ordinaryError.left\nhas type\n  RCC.Fidelity.Error (RCC.Fidelity.slip (some true)) true : Prop\nbut is expected to have type\n  ¬RCC.Fidelity.Error (RCC.Fidelity.slip (some true)) true : Prop\n",
+    "expected": "RCC.Fidelity.Error (RCC.Fidelity.slip (some true)) true",
+    "label": "universal-no-error",
+    "negative_exit": 1,
+    "negative_statement": "¬ (RCC.Fidelity.Error (RCC.Fidelity.slip (some true)) true)",
+    "positive_exit": 0,
+    "witness": "RCC.Fidelity.ordinaryError.1"
+  },
+  {
+    "diagnostic": "Control.lean:26:70: error: type mismatch\n  RCC.Paths.realizedGap.right\nhas type\n  ¬RCC.Level.I5 (RCC.Paths.event RCC.Horizon.AllRuns) : Prop\nbut is expected to have type\n  ¬¬RCC.Level.I5 (RCC.Paths.event RCC.Horizon.AllRuns) : Prop\n",
+    "expected": "¬ RCC.Level.I5 (RCC.Paths.event RCC.Horizon.AllRuns)",
+    "label": "force-universal-recurrence",
+    "negative_exit": 1,
+    "negative_statement": "¬ (¬ RCC.Level.I5 (RCC.Paths.event RCC.Horizon.AllRuns))",
+    "positive_exit": 0,
+    "witness": "RCC.Paths.realizedGap.2"
+  },
+  {
+    "diagnostic": "Control.lean:26:72: error: type mismatch\n  RCC.Fidelity.driftCorrect.left\nhas type\n  RCC.Fidelity.InferenceDrift (RCC.Fidelity.wander none) : Prop\nbut is expected to have type\n  ¬RCC.Fidelity.InferenceDrift (RCC.Fidelity.wander none) : Prop\n",
+    "expected": "RCC.Fidelity.InferenceDrift (RCC.Fidelity.wander none)",
+    "label": "forbid-correct-drift",
+    "negative_exit": 1,
+    "negative_statement": "¬ (RCC.Fidelity.InferenceDrift (RCC.Fidelity.wander none))",
+    "positive_exit": 0,
+    "witness": "RCC.Fidelity.driftCorrect.1"
+  },
+  {
+    "diagnostic": "Control.lean:26:99: error: type mismatch\n  RCC.Fidelity.causalVersionFails.right.right\nhas type\n  ¬∃ s, RCC.Fidelity.ButFor RCC.Fidelity.openTask (RCC.Fidelity.quietRule false) s : Prop\nbut is expected to have type\n  ¬¬∃ s, RCC.Fidelity.ButFor RCC.Fidelity.openTask (RCC.Fidelity.quietRule false) s : Prop\n",
+    "expected": "¬ ∃ s, RCC.Fidelity.ButFor RCC.Fidelity.openTask (RCC.Fidelity.quietRule false) s",
+    "label": "force-causality",
+    "negative_exit": 1,
+    "negative_statement": "¬ (¬ ∃ s, RCC.Fidelity.ButFor RCC.Fidelity.openTask (RCC.Fidelity.quietRule false) s)",
+    "positive_exit": 0,
+    "witness": "RCC.Fidelity.causalVersionFails.2.2"
+  }
+]

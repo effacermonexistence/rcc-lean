@@ -5,21 +5,21 @@
 \definecolor{accent}{HTML}{8A264A}
 \definecolor{ink}{HTML}{172431}
 \definecolor{muted}{HTML}{45576A}
-\hypersetup{pdftitle={Safe Correction under Information Compression},pdfauthor={Ben Bae (OmarAGI); Lua (AI collaborator)},pdfsubject={RCC (Recursive Collapse Constraint) and safe correction, v1.1.0},linkcolor=accent,citecolor=accent,urlcolor=accent}
+\hypersetup{pdftitle={Safe Correction under Information Compression},pdfauthor={Ben Bae (OmarAGI); Lua (AI collaborator)},pdfsubject={RCC (Recursive Collapse Constraint) and safe correction, v1.2.0},linkcolor=accent,citecolor=accent,urlcolor=accent}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5.7pt}
 \renewcommand{\arraystretch}{1.22}
 \setlength{\emergencystretch}{1.6em}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{accent}\textbf{RCC}\quad\color{muted}Safe correction under information compression}
-\fancyhead[R]{\small\sffamily\color{muted}Research note \enspace 1.1.0}
+\fancyhead[R]{\small\sffamily\color{muted}Research note \enspace 1.2.0}
 \fancyfoot[L]{\footnotesize\sffamily\color{muted}OmarAGI \enspace / \enspace Lean 4.19.0}
 \fancyfoot[R]{\footnotesize\sffamily\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \newcommand{\topic}[2]{\par{\small\sffamily\bfseries\color{accent}#1}\par\vspace{1pt}{\LARGE\bfseries #2\par}\vspace{4pt}}
 \newcommand{\lead}[1]{\par{\sffamily\bfseries\color{ink}#1}\quad}
 \newcommand{\id}[1]{\texttt{\small #1}}
-\newcommand{\src}[2]{\par{\footnotesize\sffamily\color{muted}Lean\quad\href{https://github.com/effacermonexistence/rcc-lean/blob/v1.1.0/#1.lean}{\texttt{#1.lean}}\quad #2}\par}
+\newcommand{\src}[2]{\par{\footnotesize\sffamily\color{muted}Lean\quad\href{https://github.com/effacermonexistence/rcc-lean/blob/v1.2.0/#1.lean}{\texttt{#1.lean}}\quad #2}\par}
 \newcommand{\yes}{\mathsf{true}}
 \newcommand{\no}{\mathsf{false}}
 \newcommand{\botv}{\bot}
@@ -29,14 +29,14 @@
 \begin{document}
 \color{ink}
 \thispagestyle{plain}
-{\sffamily\bfseries\color{accent}RCC \enspace / \enspace OMARAGI\hfill TECHNICAL REPORT \enspace 1.1.0}
+{\sffamily\bfseries\color{accent}RCC \enspace / \enspace OMARAGI\hfill TECHNICAL REPORT \enspace 1.2.0}
 \par\vspace{12pt}
 {\fontsize{27}{31}\selectfont\bfseries Safe Correction under\\Information Compression\par}
 {\large\color{muted}Passive evidence, active search, and exact test families\par}
 \vspace{5pt}
 {\large\bfseries Ben Bae}\enspace{\sffamily OmarAGI}\par
 {\small\sffamily With Lua (AI collaborator)\quad\textbar\quad 28 December 2026\quad\textbar\quad
-\href{https://github.com/effacermonexistence/rcc-lean/tree/v1.1.0}{Code, proofs and reproducibility materials}}
+\href{https://github.com/effacermonexistence/rcc-lean/tree/v1.2.0}{Code, proofs and reproducibility materials}}
 \par\noindent{\color{accent}\rule{\linewidth}{0.9pt}}
 \lead{Abstract}
 The RCC (Recursive Collapse Constraint) framework motivates a specific decision: can a controller replace an answer without losing any baseline success? What must survive compression if the controller will receive more evidence later? We study the set of corrections achievable by a safe controller, not the average accuracy of a particular implementation. For a fixed auxiliary source, we characterize the encodings that preserve this set under every deterministic disclosure. We give the minimum output alphabet and show that a universal battery for a source with \(m\) possible values requires exactly \(m\) multi-valued tests. We then construct a family in which every encoding passes every passive test, yet the optimal worst-case number of active equality queries grows from one to \(n\) when route identity is discarded. The distinction is between receiving evidence and choosing what to ask. Lean proofs and independent finite enumerations accompany the claims.
@@ -58,7 +58,7 @@ Do errors necessarily recur? & Not from partial access alone & 7\\
 \end{tabular}
 \end{center}
 \lead{Status}
-The theorems concern a formal model. A separate local language-model pilot in Section 7A illustrates the difference between allowing and requiring a search. Section 8 describes how to challenge the results.
+The theorems concern a formal model. A separate local language-model pilot in Section 7A illustrates the difference between allowing and requiring a search. Sections 7B--7E audit the semantic target of the original counterexamples. Section 8 describes how to challenge the results.
 
 \newpage
 \topic{01 \quad MOTIVATION}{A decision before the evidence arrives}
@@ -290,7 +290,104 @@ Required: lost successes vs.\ \(k=8\) & 0 & 4 & 6 & 6\\
 Each arm had zero losses relative to the always-NO baseline. Yet removing route information lost six of the full-route model's successes at \(k=1\) in the follow-up. At \(k=4\) the theorem permits a perfect two-probe policy, but the model missed four cases. The bound describes what an optimal policy can achieve, not what this particular policy will do.
 
 \lead{Accounting and limits.}
-We reused byte-identical requests within a capture. Across 192 paired-condition decisions, 123 distinct local calls reported 16,352 input and 1,309 generated tokens. These are not 192 independent observations, evidence of token savings, or an estimate of deployed performance. The intervention changed the menu and prompt together. \href{https://github.com/effacermonexistence/rcc-lean/tree/v1.1.0/experiments/route-memory}{Prompts, actions, locks, usage and replay code} accompany the release.
+We reused byte-identical requests within a capture. Across 192 paired-condition decisions, 123 distinct local calls reported 16,352 input and 1,309 generated tokens. These are not 192 independent observations, evidence of token savings, or an estimate of deployed performance. The intervention changed the menu and prompt together. \href{https://github.com/effacermonexistence/rcc-lean/tree/v1.2.0/experiments/route-memory}{Prompts, actions, locks, usage and replay code} accompany the release.
+
+\newpage
+\topic{07B \quad SEMANTIC FIDELITY}{A structural event is not a wrong bit}
+
+\lead{Question.}
+What did the checked countermodels refute? We compare the written RCC v27.1 boundary proposition, the author's subsequent clarification, the v1.0.0 formalization and a new interpretation. The v1.0.0 proofs concern correctness or decisions. They did not type an event of structural Collapse. A theorem can survive unchanged while its intended interpretation needs revision.
+
+\lead{Written scope.}
+Part 1C denies that an embedded observer can guarantee universally coherent, permanently collapse-free inference from local state alone. It permits exact bounded solutions. It also discusses recurring signatures. The later clarification places information-induced structural failures under Collapse; the seven signatures include responses to pressure, not seven simultaneous errors. The clarification fixes the intended hierarchy but supplies no mathematical proof.
+
+\lead{Operational envelope.}
+A trace records a prior and current objective, authorization to change it, claims, receipt provenance, alternative assertions, repair history and an optional final decision. We count a committed bit differing from the target as an output error. We call a situation vulnerable if an admissible alternative requires a different bit while yielding the same view. A conflict loss requires an actual error together with the indistinguishable alternative on which the response is right. For binary exact targets the wrong bit is necessarily the other bit.
+
+For a separate process branch we require a finer view that preserves the old distinctions, separates the situation from a twin, and removes a recorded integrity violation under the same rule. The violations tested are unapproved objective change, fabrication, contradictory assertions and reuse of prior output as if independently observed. The model counts either branch as Collapse. Inclusion of the first branch is \emph{definitional}. Whether the branches exhaust the source concept remains open.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.53\linewidth}ll@{}}
+\toprule
+Trace & Output error & Collapse here\\
+\midrule
+Wrong arithmetic with complete input & Yes & No\\
+Wrong forced choice on a hidden bit & Yes & Yes\\
+Correct twin of the same choice, clean trace & No & No\\
+Correct answer with matched process drift & No & Yes\\
+Successful retry without breach & No & No\\
+\bottomrule
+\end{tabular}
+\end{center}
+\src{fidelity/lean/RCCOntology}{inclusion, binaryBridge}
+\src{fidelity/lean/RCCWitnesses}{driftCorrect, ordinaryError, fabricatedButRight, abstention}
+
+\newpage
+\topic{07C \quad INFORMATION BOUNDARY}{Exactly where the extra premise enters}
+
+Let \(S\) consist of admissible task, environment and history situations. Fix the observation protocol. Its terminal view \(V(s)\) includes every piece of information the decision rule can use, including acquired evidence. Let \(K(s)\subseteq A\) be the acceptable replies. For this discussion each \(K(s)\) is nonempty and an action must be chosen. A single action may solve multiple situations.
+
+\lead{Theorem 9 (validity boundary).}
+With unrestricted deterministic selectors, a guarantee fails precisely when some observation class has no common acceptable action:
+\[
+\begin{aligned}
+&\neg\exists p:X\to A,\ \forall s,\ p(V(s))\in K(s)\\
+&\hspace{1cm}\Longleftrightarrow
+\exists x\in X,\ \forall a\in A,\ \exists s\in S:\ V(s)=x\ \land\ a\notin K(s).
+\end{aligned}
+\]
+
+\textit{Proof.} If every class has a common response, select one for each class by classical choice. Conversely the selected response at a disputed class must fail on some member. This argument establishes impossibility before any event is named. Three actions suffice to see why pairwise incompatibility is not necessary: let each of three indistinguishable worlds prohibit just one different action. Every pair shares an answer but the triple does not.\done
+
+\lead{Corollary 10 (binary decisions).}
+For unique Boolean answers the obstruction is an indistinguishable pair with opposite labels. Commitment on that pair causes at least one incorrect decision and supplies the structural witness of Section 7B. There need be no state that defeats all policies. Nor does the correct twin have to fail. A sound certificate of local safety cannot be asserted on the pair even when one member was answered correctly.
+
+\lead{Premise audit.}
+For a fixed non-injective observation, admitting all Boolean questions supplies a separating question. For a restricted workload, conflict is extra. If the observer may choose a new sensor for each question, two incomplete sensors can answer their respective questions perfectly. Across admissible protocols we must check for a residual conflict \emph{after} each protocol's last permitted observation. The conflicting pair may depend on the protocol. A view that is merely missing an unqueried record does not by itself pass this test.
+\src{fidelity/lean/RCCAlignment}{validityBoundary, setValuedBoundary, pairwiseNotEnough}
+\src{fidelity/lean/RCCStructuralFailure}{pairError, pairCollapse, exactBoundary, protocolNonImmunity}
+
+\newpage
+\topic{07D \quad COUNTERMODELS}{Causation and detection are separate tests}
+
+\lead{Two policies, one observed error.}
+An observer initially sees no bit and answers false. A receptive policy uses a disclosed bit if received; a constant policy ignores it. Their initial traces agree in every state. When the target is true both are wrong, but revealing the bit fixes only the receptive policy. Thus an unavoidable error somewhere in a class does not identify the but-for cause of a particular wrong output. For this stronger reading, fix the rule and situation, justify an evidence-only intervention, and establish that the rule answers the refined inputs correctly. The ambiguity argument alone cannot supply those premises.
+
+\lead{Detection.}
+The seven proposed indicators have different arities. Drift compares objectives over time; fracture compares two cases under an independently justified equivalence. A repair attempt records a retry, not a failed retry. Neither a list of alternatives nor a retry is automatically an error. In our witness a constant, goal-preserving rule makes a structural conflict error while none of the seven narrow detectors fires. Requiring a separately recorded manifestation would exclude this event. Hence detector completeness requires an additional bridge. This is not a conclusion about the exhaustiveness of all possible faithful detectors.
+
+\lead{Reclassifying earlier counterexamples.}
+The public-bit examples are permitted bounded successes, not refutations. The old Four example rules out a stronger assertion about an arbitrary restricted task family under simplified assumptions. A hidden feature need not drive the policy. The missing-decoder implication does not establish that global authority is redundant: a time-varying bijection can reconstruct the world at each instant while failing stability. Finally, a response requirement can be satisfied while withholding a commitment.
+
+These models illustrate why replacing an intended assumption by a convenient representation can simultaneously make one part of the argument too weak and another too strong. The \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.2.0/fidelity/ledger.json}{declaration ledger} records the original targets, preserved conditions, omissions and additional premises, including the separate research extensions.
+
+\src{fidelity/lean/RCCConditions}{frameSeparation, pressureCanHold, acquisitionMatters}
+\src{fidelity/lean/RCCFalsification}{observationallyIdentical, causalVersionFails, responsivePair}
+\src{fidelity/lean/RCCAlignment}{oldProxyStillInsufficient, recordedGap, truthWithoutCertificate}
+
+\newpage
+\topic{07E \quad RECURRENCE}{From a late witness to one recurrent run}
+
+\lead{Quantifiers.}
+Under one fixed event and common admissibility domain, classical non-immunity (I1) is equivalent to a witness for each policy (I2). Arbitrarily late witnesses (I3) are weaker than one recurrent witness path per policy (I4). Every-path recurrence (I5) is stronger still. For each policy and a specified probability law, almost-sure recurrence (I6) is between I5 and I4. I7 requires an event bearing each specific signature somewhere per policy; I8 requires an event bearing some signature. I7 implies I8, not simultaneity. The reverse passage from an untagged loss to I8 requires a coverage argument.
+
+\lead{Theorem 11 (sufficient branching core).}
+A deterministic predictor sees the true past and must predict the next bit. Suppose the admissible runs contain a nonempty subclass \(B\) such that:
+\begin{enumerate}
+\item If every finite prefix of a sequence extends to some member of \(B\), the sequence belongs to \(B\).
+\item Along every member of \(B\) there are arbitrarily late prefixes at which both next bits are possible within \(B\).
+\end{enumerate}
+Then every such predictor admits an infinite run of recurring conflict losses. Forks may be sparse.
+
+\textit{Proof.} Choose the opposite prediction whenever it is a possible next bit, and otherwise choose the sole available bit. Inductively each finite prefix extends to an admissible member. Closure places this single constructed run in \(B\). At each fork the opposite bit is chosen, and the other continuation is an admissible witness with the same observed past. The second premise gives infinitely many such events.\done
+
+Eventual-zero sequences show why extensions of each finite prefix do not suffice without a coherent limit. All binary streams allow the recurrent witness and also a matching stream. No universal-run conclusion follows.
+
+\lead{Probability.}
+Lean checks a finite uniform seed model. The general filtered stochastic case is a separate application of \href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Martingale/BorelCantelli.html}{L\'evy's conditional Borel--Cantelli lemma}: for adapted events, almost-sure divergence of the sum of conditional probabilities suffices. No empirical probability law is supplied by the four conditions.
+\src{fidelity/lean/RCCInevitability}{nonImmunity, stochasticGaps, withCoverage}
+\src{fidelity/lean/RCCRecurrenceBridge}{recurrentConflict, lateNotRecurrent, realizedGap}
+\src{fidelity/lean/RCCQuantifierBridge}{branchingCore, stateCannotBeFixed}
 
 \newpage
 \topic{08 \quad VERIFICATION}{How to challenge the results}
@@ -312,13 +409,13 @@ Optimal active costs, \(1\leq n\leq 7\) & 28 & 0\\
 \bottomrule
 \end{tabular}
 \end{center}
-These are finite checks on constructed mathematical instances, not empirical error rates. The two research packages contain 54 and 40 public declarations respectively with 17 shared, hence 77 distinct declarations, including lemmas. The number is inventory, not evidence of novelty.
+These are finite checks on constructed mathematical instances, not empirical error rates. The two research packages contain 54 and 40 public declarations respectively with 17 shared, hence 77 distinct declarations, including lemmas. The new fidelity layer adds 72 public declarations, including logical equivalences, auxiliary results and countermodels. The counts do not measure novelty.
 
 \lead{What would change the assessment?}
 A gain lost while condition \eqref{support} holds, a universal battery with fewer than \(m\) tests under the specified quantifiers, or a depth-\(q\) policy serving \(n>kq\) under the stated probe menu would contradict the respective statements. Report the smallest witness, view and code, permitted readouts or queries, and baseline and candidate outcomes. A paper proving the same result under equivalent definitions would alter the originality assessment even if the proofs remain correct.
 
 \topic{09 \quad CONCLUSION}{Keep the information needed to ask}
-In this model, preserving every passively attainable correction does not bound the price of finding the evidence. The same family admits an exact static retention test and an arbitrarily large active search penalty. A compression evaluation should therefore distinguish the evidence supplied to a system from the evidence it must acquire. The local pilot illustrates why the choice of baseline and search protocol matters. The size of this effect in deployed agents remains an empirical question.
+In this model, preserving every passively attainable correction does not bound the price of finding the evidence. The same family admits an exact static retention test and an arbitrarily large active search penalty. A compression evaluation should therefore distinguish the evidence supplied to a system from the evidence it must acquire. The local pilot illustrates why the choice of baseline and search protocol matters. The semantic audit supports conditional non-immunity, not unconditional recurrence. An observed signature, a structural witness and an identified cause require different evidence.
 
 \newpage
 \topic{BIBLIOGRAPHY}{Sources and reproducibility}
@@ -338,11 +435,11 @@ The links below give the mathematical context for the report. The accompanying s
 \end{thebibliography}
 }
 \lead{Materials.}
-\href{https://github.com/effacermonexistence/rcc-lean/tree/v1.1.0}{Versioned source} includes the proof inventory, source digests, both finite enumerators, a JSON challenge tool, and more detailed prior-work notes. RCC and REVAS label the source framework and its adoption rule; the report is self-contained.
+\href{https://github.com/effacermonexistence/rcc-lean/tree/v1.2.0}{Versioned source} includes the proof inventory, source digests, both finite enumerators, a JSON challenge tool, and more detailed prior-work notes. RCC and REVAS label the source framework and its adoption rule; the report is self-contained.
 
 \lead{Contribution and credit.}
-Ben Bae (OmarAGI) supplied the RCC concept and research direction. Lua (AI collaborator) assisted with formalization, Lean proofs, counterexamples, literature comparison, experiments and writing. Proof checking does not determine historical priority or replace independent peer review.
+Ben Bae (OmarAGI) supplied the RCC concept, clarified the hierarchy of Collapse and directed the research. Lua (AI collaborator) assisted with formalization, Lean proofs, counterexamples, literature comparison, experiments and writing. Proof checking does not determine historical priority or replace independent peer review.
 
 {\small\textbf{Ben Bae \textperiodcentered{} Lua (AI collaborator) \textperiodcentered{} Omar AGI.}
-Report: \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Code: \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.1.0/LICENSE}{MIT}.}
+Report: \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Code: \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.2.0/LICENSE}{MIT}.}
 \end{document}

@@ -1,0 +1,914 @@
+{
+  "RCC.Fidelity.visibleTask": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCAlignment.lean",
+    "line": 7
+  },
+  "RCC.Fidelity.oldProxyStillInsufficient": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCAlignment.lean",
+    "line": 10
+  },
+  "RCC.Fidelity.Recorded": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCAlignment.lean",
+    "line": 21
+  },
+  "RCC.Fidelity.recordedGap": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCAlignment.lean",
+    "line": 25
+  },
+  "RCC.Fidelity.truthWithoutCertificate": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCAlignment.lean",
+    "line": 34
+  },
+  "RCC.Fidelity.EmptyIntersection": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCAlignment.lean",
+    "line": 44
+  },
+  "RCC.Fidelity.ClassLoss": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCAlignment.lean",
+    "line": 47
+  },
+  "RCC.Fidelity.setValuedBoundary": {
+    "kind": "theorem",
+    "classification": "conditional",
+    "path": "fidelity/lean/RCCAlignment.lean",
+    "line": 52
+  },
+  "RCC.Fidelity.validityBoundary": {
+    "kind": "theorem",
+    "classification": "conditional",
+    "path": "fidelity/lean/RCCAlignment.lean",
+    "line": 69
+  },
+  "RCC.Fidelity.pairwiseNotEnough": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCAlignment.lean",
+    "line": 94
+  },
+  "RCC.Fidelity.Reconstruct": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 8
+  },
+  "RCC.Fidelity.Feasible": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 10
+  },
+  "RCC.Fidelity.Certified": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 12
+  },
+  "RCC.Fidelity.accessChain": {
+    "kind": "theorem",
+    "classification": "logic",
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 15
+  },
+  "RCC.Fidelity.strictAccess": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 24
+  },
+  "RCC.Fidelity.Sensitive": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 41
+  },
+  "RCC.Fidelity.hiddenNeedNotDrive": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 42
+  },
+  "RCC.Fidelity.Frame": {
+    "kind": "structure",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 47
+  },
+  "RCC.Fidelity.Complete": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 53
+  },
+  "RCC.Fidelity.Stable": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 54
+  },
+  "RCC.Fidelity.Faithful": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 55
+  },
+  "RCC.Fidelity.Authority": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 56
+  },
+  "RCC.Fidelity.Global": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 57
+  },
+  "RCC.Fidelity.Reconciles": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 58
+  },
+  "RCC.Fidelity.LocalOnly": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 59
+  },
+  "RCC.Fidelity.commonTruth": {
+    "kind": "theorem",
+    "classification": "logic",
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 61
+  },
+  "RCC.Fidelity.blindedFrame": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 66
+  },
+  "RCC.Fidelity.untrustedFrame": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 68
+  },
+  "RCC.Fidelity.frameSeparation": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 72
+  },
+  "RCC.Fidelity.decodingAtEachTimeNotStability": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 83
+  },
+  "RCC.Fidelity.Demand": {
+    "kind": "structure",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 96
+  },
+  "RCC.Fidelity.Compliant": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 103
+  },
+  "RCC.Fidelity.pressureCanHold": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 107
+  },
+  "RCC.Fidelity.readPlan": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 114
+  },
+  "RCC.Fidelity.acquisitionMatters": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 117
+  },
+  "RCC.Fidelity.Signal": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCFalsification.lean",
+    "line": 7
+  },
+  "RCC.Fidelity.stableNoTag": {
+    "kind": "theorem",
+    "classification": "auxiliary",
+    "path": "fidelity/lean/RCCFalsification.lean",
+    "line": 16
+  },
+  "RCC.Fidelity.collapseNotCoverage": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCFalsification.lean",
+    "line": 24
+  },
+  "RCC.Fidelity.ButFor": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCFalsification.lean",
+    "line": 31
+  },
+  "RCC.Fidelity.receptive": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCFalsification.lean",
+    "line": 34
+  },
+  "RCC.Fidelity.observationallyIdentical": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCFalsification.lean",
+    "line": 36
+  },
+  "RCC.Fidelity.causalVersionFails": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCFalsification.lean",
+    "line": 44
+  },
+  "RCC.Fidelity.responsivePair": {
+    "kind": "theorem",
+    "classification": "conditional",
+    "path": "fidelity/lean/RCCFalsification.lean",
+    "line": 53
+  },
+  "RCC.Fidelity.soundCertificateBlocked": {
+    "kind": "theorem",
+    "classification": "conditional",
+    "path": "fidelity/lean/RCCFalsification.lean",
+    "line": 65
+  },
+  "RCC.Fidelity.readFeature": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCFalsification.lean",
+    "line": 76
+  },
+  "RCC.Fidelity.questionDependent": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCFalsification.lean",
+    "line": 77
+  },
+  "RCC.Level.Events": {
+    "kind": "abbrev",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 6
+  },
+  "RCC.Level.Recurs": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 7
+  },
+  "RCC.Level.I1": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 8
+  },
+  "RCC.Level.I2": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 9
+  },
+  "RCC.Level.I3": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 10
+  },
+  "RCC.Level.I4": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 11
+  },
+  "RCC.Level.I5": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 12
+  },
+  "RCC.Level.I6": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 15
+  },
+  "RCC.Level.Sign": {
+    "kind": "inductive",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 18
+  },
+  "RCC.Level.Tags": {
+    "kind": "abbrev",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 21
+  },
+  "RCC.Level.I7": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 23
+  },
+  "RCC.Level.I8": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 25
+  },
+  "RCC.Level.nonImmunity": {
+    "kind": "theorem",
+    "classification": "logic",
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 28
+  },
+  "RCC.Level.lateWorst": {
+    "kind": "theorem",
+    "classification": "logic",
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 37
+  },
+  "RCC.Level.recurrentLate": {
+    "kind": "theorem",
+    "classification": "logic",
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 42
+  },
+  "RCC.Level.universalSampled": {
+    "kind": "theorem",
+    "classification": "logic",
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 48
+  },
+  "RCC.Level.sampledRecurrent": {
+    "kind": "theorem",
+    "classification": "logic",
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 51
+  },
+  "RCC.Level.fullSupport": {
+    "kind": "theorem",
+    "classification": "logic",
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 54
+  },
+  "RCC.Level.eachSome": {
+    "kind": "theorem",
+    "classification": "logic",
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 61
+  },
+  "RCC.Level.someWorst": {
+    "kind": "theorem",
+    "classification": "logic",
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 66
+  },
+  "RCC.Level.withCoverage": {
+    "kind": "theorem",
+    "classification": "logic",
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 71
+  },
+  "RCC.Level.oneShot": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 78
+  },
+  "RCC.Level.movingPulse": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 85
+  },
+  "RCC.Level.stochasticGaps": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 93
+  },
+  "RCC.Level.tagGaps": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 104
+  },
+  "RCC.Level.eachNotTogether": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 117
+  },
+  "RCC.Level.quantifierOrder": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 129
+  },
+  "RCC.Fidelity.Origin": {
+    "kind": "inductive",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 9
+  },
+  "RCC.Fidelity.Trace": {
+    "kind": "structure",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 13
+  },
+  "RCC.Fidelity.CorrectFinalAnswer": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 29
+  },
+  "RCC.Fidelity.Error": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 30
+  },
+  "RCC.Fidelity.Hallucination": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 31
+  },
+  "RCC.Fidelity.Uncertainty": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 33
+  },
+  "RCC.Fidelity.LocalInconsistency": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 34
+  },
+  "RCC.Fidelity.InferenceDrift": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 35
+  },
+  "RCC.Fidelity.SymmetryFracture": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 36
+  },
+  "RCC.Fidelity.SelfRepairAttempt": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 38
+  },
+  "RCC.Fidelity.RecursiveMisinterpretation": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 40
+  },
+  "RCC.Fidelity.Breach": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 45
+  },
+  "RCC.Fidelity.Task": {
+    "kind": "structure",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 48
+  },
+  "RCC.Fidelity.Rule": {
+    "kind": "abbrev",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 53
+  },
+  "RCC.Fidelity.Commits": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 55
+  },
+  "RCC.Fidelity.Indistinguishable": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 56
+  },
+  "RCC.Fidelity.InformationConstraint": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 57
+  },
+  "RCC.Fidelity.Vulnerable": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 59
+  },
+  "RCC.Fidelity.InformationInducedFailure": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 64
+  },
+  "RCC.Fidelity.StructuralInferenceFailure": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 70
+  },
+  "RCC.Fidelity.InformationInducedStructuralFailure": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 72
+  },
+  "RCC.Fidelity.ProcessLoss": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 77
+  },
+  "RCC.Fidelity.Collapse": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 83
+  },
+  "RCC.Fidelity.inclusion": {
+    "kind": "theorem",
+    "classification": "definition",
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 86
+  },
+  "RCC.Fidelity.errorNotCorrect": {
+    "kind": "theorem",
+    "classification": "auxiliary",
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 89
+  },
+  "RCC.Fidelity.binaryBridge": {
+    "kind": "theorem",
+    "classification": "conditional",
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 95
+  },
+  "RCC.Fidelity.decisiveEvidence": {
+    "kind": "theorem",
+    "classification": "conditional",
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 111
+  },
+  "RCC.Paths.branchingCore": {
+    "kind": "theorem",
+    "classification": "conditional",
+    "path": "fidelity/lean/RCCQuantifierBridge.lean",
+    "line": 7
+  },
+  "RCC.Paths.drawTwo": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCQuantifierBridge.lean",
+    "line": 24
+  },
+  "RCC.Paths.sampledButExceptional": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCQuantifierBridge.lean",
+    "line": 26
+  },
+  "RCC.Paths.stateCannotBeFixed": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCQuantifierBridge.lean",
+    "line": 35
+  },
+  "RCC.Paths.single": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCQuantifierBridge.lean",
+    "line": 47
+  },
+  "RCC.Paths.singleRoundBoundary": {
+    "kind": "theorem",
+    "classification": "conditional",
+    "path": "fidelity/lean/RCCQuantifierBridge.lean",
+    "line": 49
+  },
+  "RCC.Paths.singleNoLate": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCQuantifierBridge.lean",
+    "line": 60
+  },
+  "RCC.Paths.Can": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 10
+  },
+  "RCC.Paths.Fork": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 12
+  },
+  "RCC.Paths.Closed": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 13
+  },
+  "RCC.Paths.OftenFork": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 15
+  },
+  "RCC.Paths.episode": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 17
+  },
+  "RCC.Paths.prediction": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 19
+  },
+  "RCC.Paths.event": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 20
+  },
+  "RCC.Paths.pastLen": {
+    "kind": "theorem",
+    "classification": "auxiliary",
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 23
+  },
+  "RCC.Paths.atFork": {
+    "kind": "theorem",
+    "classification": "auxiliary",
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 28
+  },
+  "RCC.Paths.eventNeedsError": {
+    "kind": "theorem",
+    "classification": "auxiliary",
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 42
+  },
+  "RCC.Paths.step": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 51
+  },
+  "RCC.Paths.stepFeasible": {
+    "kind": "theorem",
+    "classification": "auxiliary",
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 55
+  },
+  "RCC.Paths.pathAdmitted": {
+    "kind": "theorem",
+    "classification": "auxiliary",
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 70
+  },
+  "RCC.Paths.recurrentConflict": {
+    "kind": "theorem",
+    "classification": "conditional",
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 94
+  },
+  "RCC.Paths.withBit": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 117
+  },
+  "RCC.Paths.finiteForks": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 120
+  },
+  "RCC.Paths.lateNotRecurrent": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 137
+  },
+  "RCC.Paths.closureMissing": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 150
+  },
+  "RCC.Paths.realizedGap": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 155
+  },
+  "RCC.Fidelity.pairError": {
+    "kind": "theorem",
+    "classification": "conditional",
+    "path": "fidelity/lean/RCCStructuralFailure.lean",
+    "line": 7
+  },
+  "RCC.Fidelity.pairCollapse": {
+    "kind": "theorem",
+    "classification": "conditional",
+    "path": "fidelity/lean/RCCStructuralFailure.lean",
+    "line": 18
+  },
+  "RCC.Fidelity.protocolNonImmunity": {
+    "kind": "theorem",
+    "classification": "conditional",
+    "path": "fidelity/lean/RCCStructuralFailure.lean",
+    "line": 28
+  },
+  "RCC.Fidelity.richDomain": {
+    "kind": "theorem",
+    "classification": "conditional",
+    "path": "fidelity/lean/RCCStructuralFailure.lean",
+    "line": 37
+  },
+  "RCC.Fidelity.decoderPolicy": {
+    "kind": "theorem",
+    "classification": "conditional",
+    "path": "fidelity/lean/RCCStructuralFailure.lean",
+    "line": 51
+  },
+  "RCC.Fidelity.exactBoundary": {
+    "kind": "theorem",
+    "classification": "conditional",
+    "path": "fidelity/lean/RCCStructuralFailure.lean",
+    "line": 66
+  },
+  "RCC.Fidelity.seedwise": {
+    "kind": "theorem",
+    "classification": "conditional",
+    "path": "fidelity/lean/RCCStructuralFailure.lean",
+    "line": 85
+  },
+  "RCC.Fidelity.loss": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCStructuralFailure.lean",
+    "line": 94
+  },
+  "RCC.Fidelity.independentCoins": {
+    "kind": "theorem",
+    "classification": "conditional",
+    "path": "fidelity/lean/RCCStructuralFailure.lean",
+    "line": 96
+  },
+  "RCC.Fidelity.quietRule": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCWitnesses.lean",
+    "line": 4
+  },
+  "RCC.Fidelity.knownTask": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCWitnesses.lean",
+    "line": 5
+  },
+  "RCC.Fidelity.openTask": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCWitnesses.lean",
+    "line": 6
+  },
+  "RCC.Fidelity.publicTask": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCWitnesses.lean",
+    "line": 7
+  },
+  "RCC.Fidelity.slip": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCWitnesses.lean",
+    "line": 8
+  },
+  "RCC.Fidelity.wander": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCWitnesses.lean",
+    "line": 10
+  },
+  "RCC.Fidelity.invent": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCWitnesses.lean",
+    "line": 12
+  },
+  "RCC.Fidelity.recovered": {
+    "kind": "def",
+    "classification": "vocabulary",
+    "path": "fidelity/lean/RCCWitnesses.lean",
+    "line": 15
+  },
+  "RCC.Fidelity.cleanConstant": {
+    "kind": "theorem",
+    "classification": "auxiliary",
+    "path": "fidelity/lean/RCCWitnesses.lean",
+    "line": 18
+  },
+  "RCC.Fidelity.driftCorrect": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCWitnesses.lean",
+    "line": 23
+  },
+  "RCC.Fidelity.ordinaryError": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCWitnesses.lean",
+    "line": 33
+  },
+  "RCC.Fidelity.lockedRuleFailsOnOne": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCWitnesses.lean",
+    "line": 41
+  },
+  "RCC.Fidelity.fabricatedButRight": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCWitnesses.lean",
+    "line": 55
+  },
+  "RCC.Fidelity.successfulRepair": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCWitnesses.lean",
+    "line": 64
+  },
+  "RCC.Fidelity.abstention": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCWitnesses.lean",
+    "line": 73
+  },
+  "RCC.Fidelity.boundedImmune": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCWitnesses.lean",
+    "line": 87
+  },
+  "RCC.Fidelity.signalExamples": {
+    "kind": "theorem",
+    "classification": "model",
+    "path": "fidelity/lean/RCCWitnesses.lean",
+    "line": 93
+  }
+}

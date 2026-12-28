@@ -2,6 +2,10 @@
 
 **Ben Bae (OmarAGI) · Lua (AI collaborator)** · [Report](paper/rcc.pdf) · [한국어](README.ko.md)
 
+## Semantic status in v1.2.0
+
+The author's clarification treats Collapse as the parent of information-constrained structural failures. A logged signature, a wrong answer, a vulnerable class and an identified cause are separate things. The original operationalization below is retained for comparison. See the [fidelity audit](SEMANTIC_FIDELITY_AUDIT.md), [event model](fidelity/ONTOLOGY.md) and [revised proof layer](fidelity/INDEX.md).
+
 ## Why distinguish evidence from the route to it?
 
 An agent receives a long support record. It remembers that a customer may have paid and forgets which invoice to check. If the evaluator supplies the matching receipt, the agent can still answer correctly. If the agent must find the receipt, the missing invoice number can matter more than a paragraph of retained detail.

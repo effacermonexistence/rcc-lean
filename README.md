@@ -2,15 +2,25 @@
 
 **Ben Bae** (OmarAGI) · **Lua** (AI collaborator)
 
-Technical report 1.1.0 · Lean 4.19.0 · [MIT code](LICENSE) · [CC BY 4.0 paper](REUSE.md)
+Technical report 1.2.0 · Lean 4.19.0 · [MIT code](LICENSE) · [CC BY 4.0 paper](REUSE.md)
 
 [Read the paper (PDF)](paper/rcc.pdf) · [What is RCC?](RCC.md) · [Reproduce the proofs](REPRODUCE.md) · [Challenge a result](FALSIFY.md) · [Theorem index](THEOREMS.md) · [한국어](README.ko.md)
+
+## What the formalization verifies
+
+[Semantic audit](SEMANTIC_FIDELITY_AUDIT.md) · [한국어 판정서](SEMANTIC_FIDELITY_AUDIT.ko.md) · [All original targets](fidelity/LEDGER.md) · [Revised proofs](fidelity/INDEX.md) · [Assumption graph](fidelity/DEPENDENCIES.md)
+
+**Collapse is the parent structural phenomenon; an incorrect answer is not its definition.** The original countermodels still compile, but none directly falsifies the entire author-clarified claim. A hidden feature need not change the right answer, and pressure to respond need not force a commitment.
+
+With forced decisions, a guarantee fails exactly when some terminal information class has no common valid response. A separate [closed branching core](fidelity/lean/RCCQuantifierBridge.lean) suffices to construct a recurring loss on one run per deterministic next-bit predictor. This is not a theorem of recurrence on every run or of seven inevitable signatures. The new [counterexample register](fidelity/COUNTERMODELS.md) preserves the negative cases, including a constant policy that remains wrong even when shown new evidence.
+
+The release checks **77 historical plus 72 additional public theorem declarations**. These include auxiliaries and countermodels. [Reproduction contract](fidelity/RUN.md) · [Clean build log](fidelity/evidence/verification.txt) · [Precise quantifiers](fidelity/QUANTIFIERS.md)
 
 A system can forget **where to look** without losing any ability to evaluate evidence it is given. How expensive can that distinction be?
 
 **RCC (Recursive Collapse Constraint)** describes a limit of an observer that has only a local view and can reuse its own earlier decisions as evidence. An answer can reappear in memory without becoming better supported. A practical question follows: when is it safe to replace a baseline answer? **REVAS** is the selection rule studied here. It adds an explicit objective: never turn a baseline success into a failure. [Four conditions, limits and countermodels](RCC.md)
 
-## Main result
+## Main derived result: evidence acquisition
 
 Suppose a receipt is at a designated location or absent. A controller can inspect one location per query. We construct a family in which **every compression preserves every passively achievable safe correction**, yet forgetting the location can raise the optimal worst-case search cost from one query to *n*.
 
@@ -31,12 +41,12 @@ These are consequences of the [equality-query theorem](study/RCCActive.lean), no
 With Git, Python 3.9+ and Lean 4.19.0 available:
 
 ```sh
-git clone --branch v1.1.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
+git clone --branch v1.2.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
 cd rcc-lean
 python3 verify.py
 ```
 
-The checker compiles the proofs and replays the frozen pilot offline. No account, model weights, API key, external Python package or mathlib dependency is required. [Installation, direct compiler commands and expected output](REPRODUCE.md) · [Local verification record](evidence/joint-verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml)
+The checker compiles the proofs and replays the frozen pilot offline. No account, model weights, API key, external Python package or mathlib dependency is required. [Installation, direct compiler commands and expected output](REPRODUCE.md) · [Local verification record](fidelity/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml)
 
 ## Local language-model pilot
 
@@ -82,9 +92,11 @@ The formal claims are conditional. Neither the inevitability of seven behavioral
 1. [Original formalization](audit/original/) — 12 declarations, original archive, checksums and build record.
 2. [Assumptions and reductions](audit/) — 54 declarations **including** those 12, with countermodels.
 3. [Contribution study](study/) — 40 declarations, 17 shared with the audit, 23 additional.
-4. [Joint check](evidence/joint-verification.txt) — **77 distinct public declarations in 16 distinct modules**, including lemmas. Three shared modules are byte-identical. Finite enumeration is a separate check, not a count of discoveries.
+4. [v1.1.0 joint check](evidence/joint-verification.txt) — **77 distinct public declarations in 16 distinct modules**, including lemmas. Three shared modules are byte-identical. Finite enumeration is a separate check, not a count of discoveries.
 
-[LaTeX source](paper/rcc.tex) · [Release archives](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.1.0) · [Checksums](SHA256SUMS.txt)
+5. [Fidelity layer](fidelity/INDEX.md) — nine additional proof modules, explicit hypothesis tests and negative controls. [Historical release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.1.0).
+
+[LaTeX source](paper/rcc.tex) · [Release archives](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.2.0) · [Checksums](SHA256SUMS.txt)
 
 ## Credit, citation and reuse
 

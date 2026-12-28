@@ -2,10 +2,10 @@
 
 ## 1. Get the artifact
 
-Use the [v1.1.0 release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.1.0) or the following command. No GitHub login is required.
+Use the [v1.2.0 release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.2.0) or the following command. No GitHub login is required.
 
 ```sh
-git clone --depth 1 --branch v1.1.0 https://github.com/effacermonexistence/rcc-lean.git
+git clone --depth 1 --branch v1.2.0 https://github.com/effacermonexistence/rcc-lean.git
 cd rcc-lean
 git rev-parse HEAD
 ```
@@ -27,10 +27,14 @@ The verifier checks the embedded manifests and original ZIP, deduplicates the th
 An invalid temporary theorem exercises the negative control: two routes cannot be served with one retained symbol and one equality probe. Its arithmetic goal must be rejected. The positive proof of the general bound is checked separately. Expect exit code 0 and this final line:
 
 ```text
-PASS: frozen sources, Lean, negative control, enumerations, example and offline pilot replay
+PASS: frozen sources, Lean, fidelity, controls, enumerations, example and offline pilot replay
 ```
 
-[Joint output](evidence/joint-verification.txt) records this run. Release checksums are separate from Lean verification. For a deliberate scratch edit, use `python3 verify.py --experiment` on a copy. It skips historical source hashes but still checks Lean, inventory, the negative control and finite tests. Do not describe scratch results as verification of the frozen version.
+[Joint output](fidelity/evidence/verification.txt) records this run. Release checksums are separate from Lean verification. For a deliberate scratch edit, use `python3 verify.py --experiment` on a copy. It skips historical source hashes but still checks Lean, inventory, the negative control and finite tests. Do not describe scratch results as verification of the frozen version.
+
+### Fidelity pass (v1.2.0)
+
+The same command also compiles nine additional modules, checks the v1.0.0 ledger, imports the two layers together and evaluates four paired negative controls. Use the full Lean 4.19.0 distribution: the environment reader imports Lean itself **after** the proofs. No mathlib dependency is needed. Run `python3 verify.py --export-audit /path/to/new-directory` for the compiler inventory and control diagnostics. The [assumption graph](fidelity/DEPENDENCIES.md) explains generated IR and the unchanged proof allowlist. Original ledger hashes and the new declaration inventory remain enforced in experiment mode; test changes in a copy, not in the frozen tree.
 
 ## 3. Check without trusting the Python wrapper
 

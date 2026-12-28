@@ -2,6 +2,10 @@
 
 This directory connects the versioned research note to the source packages. The [joint transcript](joint-verification.txt) is the output of the root verifier. GitHub Actions provides a separate Linux run on the uploaded revision. Ben Bae (OmarAGI) is the credited human author. Lua is credited separately as an AI collaborator. [Roles and reuse terms](../REUSE.md). No peer review or external endorsement is implied.
 
+## v1.2.0
+
+The new [joint log](../fidelity/evidence/verification.txt) and [dependency audit](../fidelity/DEPENDENCIES.md) are separate from this directory’s retained historical outputs. The existing records were not rewritten.
+
 ## v1.1.0
 
 All Lean sources are unchanged relative to v1.0.0. The joint checker now also scores the [frozen empirical pilot](../experiments/route-memory/README.md) without inference. [Historical joint receipt](https://github.com/effacermonexistence/rcc-lean/blob/v1.0.0/evidence/joint-verification.txt). The two expanded source directories remain aligned with their original archives below.

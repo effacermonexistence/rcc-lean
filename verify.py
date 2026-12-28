@@ -70,6 +70,7 @@ def collect():
 
 def run():
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--export-audit',type=Path,help='Save checked declaration/dependency metadata to a new directory')
     parser.add_argument('--lean',default='lean',help='path to the Lean 4.19.0 executable')
     parser.add_argument('--experiment',action='store_true',help='test a scratch edit, skipping frozen hashes')
     args=parser.parse_args()
@@ -124,6 +125,12 @@ def run():
         require(bad.returncode!=0 and 'decide' in bad.stdout and 'false' in bad.stdout.lower(),
                 'expected an arithmetic rejection of 2 <= 1*1, got:\n'+bad.stdout)
         print('Negative control: rejected Works 2 1 1 at the false inequality')
+        from fidelity.check import verify as verify_fidelity
+        graph,imports,decls,controls=verify_fidelity(d,env,lean,modules,ALLOWED)
+        if args.export_audit:
+            args.export_audit.mkdir(parents=True,exist_ok=False)
+            for key,value in [('kernel',graph),('imports',imports),('declarations',decls),('negative-controls',controls)]:
+                (args.export_audit/(key+'.json')).write_text(json.dumps(value,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
     for script in ('audit/check_small.py','study/enumerate_cases.py'):
         print('Replaying',script,flush=True)
         subprocess.run([sys.executable,str(ROOT/script)],cwd=ROOT,check=True)
@@ -153,7 +160,7 @@ def run():
             require(all(r['probes']==(31 if arm=='required' else 0) for r in cells),
                     'pilot probes: '+arm)
             print('Offline pilot replay:',arm,'correct per 16 at k=8,4,2,1:',scores)
-    print('PASS: '+('scratch experiment only' if args.experiment else 'frozen sources, Lean, negative control, enumerations, example and offline pilot replay'))
+    print('PASS: '+('scratch experiment only' if args.experiment else 'frozen sources, Lean, fidelity, controls, enumerations, example and offline pilot replay'))
 
 if __name__=='__main__':
     run()

@@ -2,6 +2,13 @@
 
 A useful objection can be a countermodel, a discrepancy between prose and a formal statement, a failure to reproduce, or a prior result. They require different evidence. [Open an issue](https://github.com/effacermonexistence/rcc-lean/issues/new/choose) with the release tag and theorem name.
 
+## Semantic challenges (v1.2.0)
+
+- For the [validity theorem](fidelity/lean/RCCAlignment.lean), exhibit a total view-only solution despite an empty intersection of acceptable answers at a reachable view. Keep the protocol, permitted evidence and objective fixed.
+- For the [recurrence theorem](fidelity/lean/RCCRecurrenceBridge.lean), exhibit an admitted nonempty prefix-limit-closed branching core and a policy making only finitely many conflict losses on every admitted run. Changing the class to eventually-zero sequences drops closure; this negative test is retained.
+- For a fidelity challenge, identify a missing causal assumption or a mismatch between original and formal quantifiers in a [specific ledger row](fidelity/LEDGER.md). A sensor that receives more evidence can be a legitimate scope correction rather than a theorem counterexample. Do not post private source material.
+- For detector completeness and causal necessity, see the already [verified countermodels](fidelity/lean/RCCFalsification.lean).
+
 ## A five-world experiment in one command
 
 ```sh

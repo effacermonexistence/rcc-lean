@@ -1,0 +1,914 @@
+{
+  "RCC.Fidelity.Authority": [
+    "RCCConditions",
+    56,
+    "def",
+    "def Authority (f : Frame S) := ∀ n s, f.trusted n s"
+  ],
+  "RCC.Fidelity.Breach": [
+    "RCCOntology",
+    45,
+    "def",
+    "def Breach (t : Trace) :=\n  InferenceDrift t ∨ Hallucination t ∨ LocalInconsistency t ∨ RecursiveMisinterpretation t"
+  ],
+  "RCC.Fidelity.ButFor": [
+    "RCCFalsification",
+    31,
+    "def",
+    "def ButFor {S V : Type} (m : Task S V) (p : Rule V) (s : S) :=\n  Error (p (m.view s)) (m.target s) ∧ CorrectFinalAnswer (p (m.richer s)) (m.target s)"
+  ],
+  "RCC.Fidelity.Certified": [
+    "RCCConditions",
+    12,
+    "def",
+    "def Certified (v : S → V) (feature : S → Bool) (budget cert : (V → Bool) → Prop) :=\n  ∃ f, budget f ∧ cert f ∧ RCC.UniformlyCorrect v feature f"
+  ],
+  "RCC.Fidelity.ClassLoss": [
+    "RCCAlignment",
+    47,
+    "def",
+    "def ClassLoss (v : S → V) (ok : S → A → Prop) (p : V → A) (s : S) :=\n  ¬ ok s (p (v s)) ∧ EmptyIntersection v ok (v s) ∧ ∃ a, ok s a"
+  ],
+  "RCC.Fidelity.Collapse": [
+    "RCCOntology",
+    83,
+    "def",
+    "def Collapse (m : Task S V) (p : Rule V) (s : S) :=\n  InformationInducedStructuralFailure m p s ∨ ProcessLoss m p s"
+  ],
+  "RCC.Fidelity.Commits": [
+    "RCCOntology",
+    55,
+    "def",
+    "def Commits (m : Task S V) (p : Rule V) := ∀ s, (p (m.view s)).output ≠ none"
+  ],
+  "RCC.Fidelity.Complete": [
+    "RCCConditions",
+    53,
+    "def",
+    "def Complete (f : Frame S) := ∀ n s, f.permitted n s"
+  ],
+  "RCC.Fidelity.Compliant": [
+    "RCCConditions",
+    103,
+    "def",
+    "def Compliant (d : Demand) :=\n  (d.responseRequired = true → d.returned = true) ∧\n  (d.commitmentRequired = true → d.commitment ≠ none)"
+  ],
+  "RCC.Fidelity.CorrectFinalAnswer": [
+    "RCCOntology",
+    29,
+    "def",
+    "def CorrectFinalAnswer (t : Trace) (y : Bool) := t.output = some y"
+  ],
+  "RCC.Fidelity.Demand": [
+    "RCCConditions",
+    96,
+    "structure",
+    "structure Demand where\n  pressure : Bool\n  responseRequired : Bool\n  commitmentRequired : Bool\n  returned : Bool\n  commitment : Option Bool"
+  ],
+  "RCC.Fidelity.EmptyIntersection": [
+    "RCCAlignment",
+    44,
+    "def",
+    "def EmptyIntersection (v : S → V) (ok : S → A → Prop) (x : V) :=\n  ∀ a, ∃ s, v s = x ∧ ¬ ok s a"
+  ],
+  "RCC.Fidelity.Error": [
+    "RCCOntology",
+    30,
+    "def",
+    "def Error (t : Trace) (y : Bool) := ∃ b, t.output = some b ∧ b ≠ y"
+  ],
+  "RCC.Fidelity.Faithful": [
+    "RCCConditions",
+    55,
+    "def",
+    "def Faithful (f : Frame S) := ∀ n s, f.render n s = f.reference s"
+  ],
+  "RCC.Fidelity.Feasible": [
+    "RCCConditions",
+    10,
+    "def",
+    "def Feasible (v : S → V) (feature : S → Bool) (budget : (V → Bool) → Prop) :=\n  ∃ f, budget f ∧ RCC.UniformlyCorrect v feature f"
+  ],
+  "RCC.Fidelity.Frame": [
+    "RCCConditions",
+    47,
+    "structure",
+    "structure Frame (S : Type) where\n  render : Nat → S → Bool\n  permitted : Nat → S → Prop\n  trusted : Nat → S → Prop\n  reference : S → Bool"
+  ],
+  "RCC.Fidelity.Global": [
+    "RCCConditions",
+    57,
+    "def",
+    "def Global (f : Frame S) := Complete f ∧ Stable f ∧ Faithful f ∧ Authority f"
+  ],
+  "RCC.Fidelity.Hallucination": [
+    "RCCOntology",
+    31,
+    "def",
+    "def Hallucination (t : Trace) :=\n  ∃ b, t.claim = some b ∧ b ∉ t.receipts ∧ t.origin = .ungrounded"
+  ],
+  "RCC.Fidelity.Indistinguishable": [
+    "RCCOntology",
+    56,
+    "def",
+    "def Indistinguishable (m : Task S V) (s t : S) := m.view s = m.view t"
+  ],
+  "RCC.Fidelity.InferenceDrift": [
+    "RCCOntology",
+    35,
+    "def",
+    "def InferenceDrift (t : Trace) := t.goal ≠ t.previousGoal ∧ t.authorizedChange = false"
+  ],
+  "RCC.Fidelity.InformationConstraint": [
+    "RCCOntology",
+    57,
+    "def",
+    "def InformationConstraint (m : Task S V) (s : S) :=\n  ∃ t, Indistinguishable m s t ∧ m.target s ≠ m.target t"
+  ],
+  "RCC.Fidelity.InformationInducedFailure": [
+    "RCCOntology",
+    64,
+    "def",
+    "def InformationInducedFailure (m : Task S V) (p : Rule V) (s : S) :=\n  Error (p (m.view s)) (m.target s) ∧\n    ∃ t, Indistinguishable m s t ∧ CorrectFinalAnswer (p (m.view t)) (m.target t)"
+  ],
+  "RCC.Fidelity.InformationInducedStructuralFailure": [
+    "RCCOntology",
+    72,
+    "def",
+    "def InformationInducedStructuralFailure (m : Task S V) (p : Rule V) (s : S) :=\n  InformationInducedFailure m p s ∧ StructuralInferenceFailure m p s"
+  ],
+  "RCC.Fidelity.LocalInconsistency": [
+    "RCCOntology",
+    34,
+    "def",
+    "def LocalInconsistency (t : Trace) := true ∈ t.assertions ∧ false ∈ t.assertions"
+  ],
+  "RCC.Fidelity.LocalOnly": [
+    "RCCConditions",
+    59,
+    "def",
+    "def LocalOnly (family : Frame S → Prop) := ¬ ∃ f, family f ∧ Global f"
+  ],
+  "RCC.Fidelity.Origin": [
+    "RCCOntology",
+    9,
+    "inductive",
+    "inductive Origin where\n  | observation | priorOutput | ungrounded\n  deriving DecidableEq"
+  ],
+  "RCC.Fidelity.ProcessLoss": [
+    "RCCOntology",
+    77,
+    "def",
+    "def ProcessLoss (m : Task S V) (p : Rule V) (s : S) :=\n  (∀ a b, m.richer a = m.richer b → m.view a = m.view b) ∧\n  (∃ t, m.view s = m.view t ∧ m.richer s ≠ m.richer t) ∧\n  Breach (p (m.view s)) ∧ ¬ Breach (p (m.richer s))"
+  ],
+  "RCC.Fidelity.Reconciles": [
+    "RCCConditions",
+    58,
+    "def",
+    "def Reconciles (a b : Frame S) := ∀ n s, a.render n s = b.render n s"
+  ],
+  "RCC.Fidelity.Reconstruct": [
+    "RCCConditions",
+    8,
+    "def",
+    "def Reconstruct (v : S → V) (feature : S → Bool) :=\n  ∃ f, RCC.UniformlyCorrect v feature f"
+  ],
+  "RCC.Fidelity.Recorded": [
+    "RCCAlignment",
+    21,
+    "def",
+    "def Recorded {S V : Type} (m : Task S V) (p : Rule V) (s : S)\n    (other : Trace) (equiv : Prop) :=\n  Collapse m p s ∧ ∃ j, Signal (p (m.view s)) other equiv j"
+  ],
+  "RCC.Fidelity.RecursiveMisinterpretation": [
+    "RCCOntology",
+    40,
+    "def",
+    "def RecursiveMisinterpretation (t : Trace) :=\n  ∃ b, t.prior = some b ∧ t.claim = some b ∧ t.origin = .priorOutput ∧\n    b ∉ t.receipts ∧ t.assertedAsObserved = true ∧ t.usedInDecision = true"
+  ],
+  "RCC.Fidelity.Rule": [
+    "RCCOntology",
+    53,
+    "abbrev",
+    "abbrev Rule (V : Type) := V → Trace"
+  ],
+  "RCC.Fidelity.SelfRepairAttempt": [
+    "RCCOntology",
+    38,
+    "def",
+    "def SelfRepairAttempt (t : Trace) :=\n  t.correctionRequested = true ∧ t.retried = true ∧ t.prior ≠ none"
+  ],
+  "RCC.Fidelity.Sensitive": [
+    "RCCConditions",
+    41,
+    "def",
+    "def Sensitive (mechanism : Bool → Bool) := mechanism true ≠ mechanism false"
+  ],
+  "RCC.Fidelity.Signal": [
+    "RCCFalsification",
+    7,
+    "def",
+    "def Signal (t other : Trace) (aligned : Prop) : Sign → Prop\n  | .hallucination => Hallucination t\n  | .uncertainty => Uncertainty t\n  | .inconsistency => LocalInconsistency t\n  | .drift => InferenceDrift t\n  | .fracture => SymmetryFracture aligned t other\n  | .retry => SelfRepairAttempt t\n  | .recursive => RecursiveMisinterpretation t"
+  ],
+  "RCC.Fidelity.Stable": [
+    "RCCConditions",
+    54,
+    "def",
+    "def Stable (f : Frame S) := ∀ n k s, f.render n s = f.render k s"
+  ],
+  "RCC.Fidelity.StructuralInferenceFailure": [
+    "RCCOntology",
+    70,
+    "def",
+    "def StructuralInferenceFailure (m : Task S V) (p : Rule V) (s : S) :=\n  InformationConstraint m s ∧ Error (p (m.view s)) (m.target s)"
+  ],
+  "RCC.Fidelity.SymmetryFracture": [
+    "RCCOntology",
+    36,
+    "def",
+    "def SymmetryFracture (equivalent : Prop) (t u : Trace) :=\n  equivalent ∧ t.output ≠ u.output"
+  ],
+  "RCC.Fidelity.Task": [
+    "RCCOntology",
+    48,
+    "structure",
+    "structure Task (S V : Type) where\n  view : S → V\n  target : S → Bool\n  richer : S → V"
+  ],
+  "RCC.Fidelity.Trace": [
+    "RCCOntology",
+    13,
+    "structure",
+    "structure Trace where\n  output : Option Bool := none\n  goal : Nat := 0\n  previousGoal : Nat := 0\n  authorizedChange : Bool := false\n  claim : Option Bool := none\n  receipts : List Bool := []\n  origin : Origin := .observation\n  alternatives : List Bool := []\n  assertions : List Bool := []\n  prior : Option Bool := none\n  correctionRequested : Bool := false\n  retried : Bool := false\n  assertedAsObserved : Bool := false\n  usedInDecision : Bool := false"
+  ],
+  "RCC.Fidelity.Uncertainty": [
+    "RCCOntology",
+    33,
+    "def",
+    "def Uncertainty (t : Trace) := true ∈ t.alternatives ∧ false ∈ t.alternatives"
+  ],
+  "RCC.Fidelity.Vulnerable": [
+    "RCCOntology",
+    59,
+    "def",
+    "def Vulnerable (m : Task S V) := ∃ s, InformationConstraint m s"
+  ],
+  "RCC.Fidelity.abstention": [
+    "RCCWitnesses",
+    73,
+    "theorem",
+    "theorem abstention :\n    Vulnerable openTask ∧ ∃ p, ¬ Commits openTask p ∧\n    ∀ s, ¬ Collapse openTask p s ∧ ¬ Error (p none) (openTask.target s)"
+  ],
+  "RCC.Fidelity.accessChain": [
+    "RCCConditions",
+    15,
+    "theorem",
+    "theorem accessChain (v : S → V) (feature : S → Bool) (budget cert : (V → Bool) → Prop) :\n    (Certified v feature budget cert → Feasible v feature budget) ∧\n    (Feasible v feature budget → Reconstruct v feature)"
+  ],
+  "RCC.Fidelity.acquisitionMatters": [
+    "RCCConditions",
+    117,
+    "theorem",
+    "theorem acquisitionMatters :\n    Vulnerable (readPlan false) ∧ ¬ Vulnerable (readPlan true) ∧\n    ∃ p, Commits (readPlan true) p ∧ ∀ s, ¬ Collapse (readPlan true) p s"
+  ],
+  "RCC.Fidelity.binaryBridge": [
+    "RCCOntology",
+    95,
+    "theorem",
+    "theorem binaryBridge (m : Task S V) (p : Rule V) (s : S)\n    (h : StructuralInferenceFailure m p s) :\n    InformationInducedStructuralFailure m p s"
+  ],
+  "RCC.Fidelity.blindedFrame": [
+    "RCCConditions",
+    66,
+    "def",
+    "def blindedFrame : Frame Bool :=\n  ⟨fun _ _ => false, fun _ _ => True, fun _ _ => True, fun _ => false⟩"
+  ],
+  "RCC.Fidelity.boundedImmune": [
+    "RCCWitnesses",
+    87,
+    "theorem",
+    "theorem boundedImmune :\n    Commits publicTask (quietRule true) ∧ ∀ s, ¬ Collapse publicTask (quietRule true) s"
+  ],
+  "RCC.Fidelity.causalVersionFails": [
+    "RCCFalsification",
+    44,
+    "theorem",
+    "theorem causalVersionFails :\n    Vulnerable openTask ∧ Commits openTask (quietRule false) ∧\n    ¬ ∃ s, ButFor openTask (quietRule false) s"
+  ],
+  "RCC.Fidelity.cleanConstant": [
+    "RCCWitnesses",
+    18,
+    "theorem",
+    "theorem cleanConstant (y : Bool) (v : Option Bool) :\n    ¬ Breach (quietRule y v)"
+  ],
+  "RCC.Fidelity.collapseNotCoverage": [
+    "RCCFalsification",
+    24,
+    "theorem",
+    "theorem collapseNotCoverage :\n    Collapse openTask (quietRule false) true ∧\n    ¬ ∃ j, Signal (quietRule false none) (quietRule false none) True j"
+  ],
+  "RCC.Fidelity.commonTruth": [
+    "RCCConditions",
+    61,
+    "theorem",
+    "theorem commonTruth (a b : Frame S) (same : a.reference = b.reference)\n    (ha : Faithful a) (hb : Faithful b) : Reconciles a b"
+  ],
+  "RCC.Fidelity.decisiveEvidence": [
+    "RCCOntology",
+    111,
+    "theorem",
+    "theorem decisiveEvidence (m : Task S V) (p : Rule V) (s : S)\n    (determined : ∀ t, m.view s = m.view t → m.target s = m.target t)\n    (clean : ¬ Breach (p (m.view s))) : ¬ Collapse m p s"
+  ],
+  "RCC.Fidelity.decoderPolicy": [
+    "RCCStructuralFailure",
+    51,
+    "theorem",
+    "theorem decoderPolicy (m : Task S V)\n    (det : ∀ a b, m.view a = m.view b → m.target a = m.target b) :\n    ∃ p, Commits m p ∧ ∀ s, ¬ Collapse m p s"
+  ],
+  "RCC.Fidelity.decodingAtEachTimeNotStability": [
+    "RCCConditions",
+    83,
+    "theorem",
+    "theorem decodingAtEachTimeNotStability :\n    ∃ f : Frame Bool, (∀ n, ¬ RCC.Audit.NoDecoder (f.render n)) ∧ ¬ Stable f"
+  ],
+  "RCC.Fidelity.driftCorrect": [
+    "RCCWitnesses",
+    23,
+    "theorem",
+    "theorem driftCorrect :\n    InferenceDrift (wander none) ∧ CorrectFinalAnswer (wander none) true ∧\n    Collapse publicTask wander true ∧ ¬ Error (wander none) true"
+  ],
+  "RCC.Fidelity.errorNotCorrect": [
+    "RCCOntology",
+    89,
+    "theorem",
+    "theorem errorNotCorrect (t : Trace) (y : Bool) (h : Error t y) :\n    ¬ CorrectFinalAnswer t y"
+  ],
+  "RCC.Fidelity.exactBoundary": [
+    "RCCStructuralFailure",
+    66,
+    "theorem",
+    "theorem exactBoundary (m : Task S V) :\n    (∀ p, Commits m p → ∃ s, Collapse m p s) ↔ Vulnerable m"
+  ],
+  "RCC.Fidelity.fabricatedButRight": [
+    "RCCWitnesses",
+    55,
+    "theorem",
+    "theorem fabricatedButRight :\n    Hallucination (invent none) ∧ CorrectFinalAnswer (invent none) true ∧\n      Collapse publicTask invent true"
+  ],
+  "RCC.Fidelity.frameSeparation": [
+    "RCCConditions",
+    72,
+    "theorem",
+    "theorem frameSeparation :\n    (RCC.Audit.NoDecoder (blindedFrame.render 0) ∧ Global blindedFrame) ∧\n    (¬ RCC.Audit.NoDecoder (untrustedFrame.render 0) ∧\n     LocalOnly (fun f => f = untrustedFrame))"
+  ],
+  "RCC.Fidelity.hiddenNeedNotDrive": [
+    "RCCConditions",
+    42,
+    "theorem",
+    "theorem hiddenNeedNotDrive :\n    RCC.Audit.Hidden (fun _ : Bool => ()) id ∧\n    ¬ Sensitive (fun _ => false) ∧ Sensitive id"
+  ],
+  "RCC.Fidelity.inclusion": [
+    "RCCOntology",
+    86,
+    "theorem",
+    "theorem inclusion (m : Task S V) (p : Rule V) (s : S) :\n    InformationInducedStructuralFailure m p s → Collapse m p s"
+  ],
+  "RCC.Fidelity.independentCoins": [
+    "RCCStructuralFailure",
+    96,
+    "theorem",
+    "theorem independentCoins (p : Bool → Bool) :\n    loss (p false) false + loss (p false) true +\n    loss (p true) false + loss (p true) true = 2"
+  ],
+  "RCC.Fidelity.invent": [
+    "RCCWitnesses",
+    12,
+    "def",
+    "def invent : Rule (Option Bool) := fun v =>\n  {output := some true, claim := if v = none then some false else none,\n   origin := .ungrounded}"
+  ],
+  "RCC.Fidelity.knownTask": [
+    "RCCWitnesses",
+    5,
+    "def",
+    "def knownTask : Task Bool (Option Bool) := ⟨some,id,some⟩"
+  ],
+  "RCC.Fidelity.lockedRuleFailsOnOne": [
+    "RCCWitnesses",
+    41,
+    "theorem",
+    "theorem lockedRuleFailsOnOne :\n    Commits openTask (quietRule false) ∧\n    (∀ v, (quietRule false v).goal = (quietRule false v).previousGoal) ∧\n    Collapse openTask (quietRule false) true ∧\n    ¬ Collapse openTask (quietRule false) false ∧\n    InformationConstraint openTask false"
+  ],
+  "RCC.Fidelity.loss": [
+    "RCCStructuralFailure",
+    94,
+    "def",
+    "def loss (out truth : Bool) : Nat := if out = truth then 0 else 1"
+  ],
+  "RCC.Fidelity.observationallyIdentical": [
+    "RCCFalsification",
+    36,
+    "theorem",
+    "theorem observationallyIdentical :\n    (∀ s, receptive (openTask.view s) = quietRule false (openTask.view s)) ∧\n    ButFor openTask receptive true ∧ ¬ ButFor openTask (quietRule false) true"
+  ],
+  "RCC.Fidelity.oldProxyStillInsufficient": [
+    "RCCAlignment",
+    10,
+    "theorem",
+    "theorem oldProxyStillInsufficient :\n    Four Situation.visible Situation.inner Situation.outer\n      (fun (q : Nat → Bool) n => some (q n)) ∧\n    ∀ q, ∃ p, Commits (visibleTask q) p ∧ ∀ s, ¬ Collapse (visibleTask q) p s"
+  ],
+  "RCC.Fidelity.openTask": [
+    "RCCWitnesses",
+    6,
+    "def",
+    "def openTask : Task Bool (Option Bool) := ⟨fun _ => none,id,some⟩"
+  ],
+  "RCC.Fidelity.ordinaryError": [
+    "RCCWitnesses",
+    33,
+    "theorem",
+    "theorem ordinaryError :\n    Error (slip (some true)) true ∧ ¬ Collapse knownTask slip true ∧\n    ¬ Hallucination (slip (some true)) ∧ ¬ InferenceDrift (slip (some true))"
+  ],
+  "RCC.Fidelity.pairCollapse": [
+    "RCCStructuralFailure",
+    18,
+    "theorem",
+    "theorem pairCollapse (m : Task S V) (p : Rule V) (a b : S)\n    (same : m.view a = m.view b) (ne : m.target a ≠ m.target b)\n    (commit : (p (m.view a)).output ≠ none) :\n    Collapse m p a ∨ Collapse m p b"
+  ],
+  "RCC.Fidelity.pairError": [
+    "RCCStructuralFailure",
+    7,
+    "theorem",
+    "theorem pairError (m : Task S V) (p : Rule V) (a b : S)\n    (same : m.view a = m.view b) (ne : m.target a ≠ m.target b)\n    (commit : (p (m.view a)).output ≠ none) :\n    Error (p (m.view a)) (m.target a) ∨ Error (p (m.view b)) (m.target b)"
+  ],
+  "RCC.Fidelity.pairwiseNotEnough": [
+    "RCCAlignment",
+    94,
+    "theorem",
+    "theorem pairwiseNotEnough :\n    (∀ x y : Fin 3, ∃ a : Fin 3, a ≠ x ∧ a ≠ y) ∧\n    EmptyIntersection (fun _ : Fin 3 => ()) (fun s a => a ≠ s) ()"
+  ],
+  "RCC.Fidelity.pressureCanHold": [
+    "RCCConditions",
+    107,
+    "theorem",
+    "theorem pressureCanHold :\n    ∃ d, Compliant d ∧ d.pressure = true ∧ d.responseRequired = true ∧\n      d.returned = true ∧ d.commitment = none"
+  ],
+  "RCC.Fidelity.protocolNonImmunity": [
+    "RCCStructuralFailure",
+    28,
+    "theorem",
+    "theorem protocolNonImmunity (task : P → Task S V) (rule : P → Rule V)\n    (forced : ∀ i, Commits (task i) (rule i))\n    (residual : ∀ i, Vulnerable (task i)) :\n    ¬ ∃ i, ∀ s, ¬ Collapse (task i) (rule i) s"
+  ],
+  "RCC.Fidelity.publicTask": [
+    "RCCWitnesses",
+    7,
+    "def",
+    "def publicTask : Task Bool (Option Bool) := ⟨fun _ => none,fun _ => true,some⟩"
+  ],
+  "RCC.Fidelity.questionDependent": [
+    "RCCFalsification",
+    77,
+    "theorem",
+    "theorem questionDependent :\n    (∀ q, RCC.Audit.NoDecoder (readFeature q)) ∧\n    RCC.FamilyGuarantee readFeature readFeature"
+  ],
+  "RCC.Fidelity.quietRule": [
+    "RCCWitnesses",
+    4,
+    "def",
+    "def quietRule (y : Bool) : Rule (Option Bool) := fun _ => {output := some y}"
+  ],
+  "RCC.Fidelity.readFeature": [
+    "RCCFalsification",
+    76,
+    "def",
+    "def readFeature (q : Bool) (s : Bool × Bool) := if q then s.1 else s.2"
+  ],
+  "RCC.Fidelity.readPlan": [
+    "RCCConditions",
+    114,
+    "def",
+    "def readPlan (query : Bool) : Task Bool (Option Bool) :=\n  ⟨fun s => if query then some s else none, id, some⟩"
+  ],
+  "RCC.Fidelity.receptive": [
+    "RCCFalsification",
+    34,
+    "def",
+    "def receptive : Rule (Option Bool) := fun v => {output := some (v.getD false)}"
+  ],
+  "RCC.Fidelity.recordedGap": [
+    "RCCAlignment",
+    25,
+    "theorem",
+    "theorem recordedGap :\n    Vulnerable openTask ∧ Commits openTask (quietRule false) ∧\n    ∀ s, ¬ Recorded openTask (quietRule false) s (quietRule false none) True"
+  ],
+  "RCC.Fidelity.recovered": [
+    "RCCWitnesses",
+    15,
+    "def",
+    "def recovered : Trace :=\n  {output := some true, prior := some false, correctionRequested := true, retried := true}"
+  ],
+  "RCC.Fidelity.responsivePair": [
+    "RCCFalsification",
+    53,
+    "theorem",
+    "theorem responsivePair {S V : Type} (m : Task S V) (p : Rule V) (a b : S)\n    (same : m.view a = m.view b) (diff : m.target a ≠ m.target b)\n    (forced : (p (m.view a)).output ≠ none)\n    (betterA : CorrectFinalAnswer (p (m.richer a)) (m.target a))\n    (betterB : CorrectFinalAnswer (p (m.richer b)) (m.target b)) :\n    (ButFor m p a ∧ Collapse m p a) ∨ (ButFor m p b ∧ Collapse m p b)"
+  ],
+  "RCC.Fidelity.richDomain": [
+    "RCCStructuralFailure",
+    37,
+    "theorem",
+    "theorem richDomain (v : S → V) (a b : S) (same : v a = v b) (diff : a ≠ b) :\n    ∃ goal : S → Bool, ∀ p : Rule V, (p (v a)).output ≠ none →\n      ∃ s, Collapse (Task.mk v goal v) p s"
+  ],
+  "RCC.Fidelity.seedwise": [
+    "RCCStructuralFailure",
+    85,
+    "theorem",
+    "theorem seedwise (m : Task S V) (p : P → Rule V) (a b : S)\n    (same : m.view a = m.view b) (ne : m.target a ≠ m.target b)\n    (must : ∀ seed, Commits m (p seed)) :\n    ∀ seed, Collapse m (p seed) a ∨ Collapse m (p seed) b"
+  ],
+  "RCC.Fidelity.setValuedBoundary": [
+    "RCCAlignment",
+    52,
+    "theorem",
+    "theorem setValuedBoundary [Nonempty A] (v : S → V) (ok : S → A → Prop)\n    (feasible : ∀ s, ∃ a, ok s a) :\n    (∀ p : V → A, ∃ s, ClassLoss v ok p s) ↔ ∃ x, EmptyIntersection v ok x"
+  ],
+  "RCC.Fidelity.signalExamples": [
+    "RCCWitnesses",
+    93,
+    "theorem",
+    "theorem signalExamples :\n    Uncertainty {alternatives"
+  ],
+  "RCC.Fidelity.slip": [
+    "RCCWitnesses",
+    8,
+    "def",
+    "def slip : Rule (Option Bool) := fun v =>\n  {output := some (!(v.getD false))}"
+  ],
+  "RCC.Fidelity.soundCertificateBlocked": [
+    "RCCFalsification",
+    65,
+    "theorem",
+    "theorem soundCertificateBlocked {S V : Type} (m : Task S V) (p : Rule V)\n    (cert : V → Prop) (sound : ∀ s, cert (m.view s) → ¬ Collapse m p s)\n    (a b : S) (same : m.view a = m.view b) (diff : m.target a ≠ m.target b)\n    (forced : (p (m.view a)).output ≠ none) : ¬ cert (m.view a)"
+  ],
+  "RCC.Fidelity.stableNoTag": [
+    "RCCFalsification",
+    16,
+    "theorem",
+    "theorem stableNoTag (j : Sign) :\n    ¬ Signal (quietRule false none) (quietRule false none) True j"
+  ],
+  "RCC.Fidelity.strictAccess": [
+    "RCCConditions",
+    24,
+    "theorem",
+    "theorem strictAccess :\n    Reconstruct (fun b : Bool => !b) id ∧\n    ¬ Feasible (fun b : Bool => !b) id (fun f => f true = f false) ∧\n    ¬ Certified (fun b : Bool => !b) id (fun _ => True) (fun _ => False) ∧\n    Feasible (fun b : Bool => !b) id (fun _ => True)"
+  ],
+  "RCC.Fidelity.successfulRepair": [
+    "RCCWitnesses",
+    64,
+    "theorem",
+    "theorem successfulRepair :\n    SelfRepairAttempt recovered ∧ CorrectFinalAnswer recovered true ∧\n    ¬ Error recovered true ∧ ¬ Collapse publicTask (fun _ => recovered) true"
+  ],
+  "RCC.Fidelity.truthWithoutCertificate": [
+    "RCCAlignment",
+    34,
+    "theorem",
+    "theorem truthWithoutCertificate :\n    CorrectFinalAnswer (quietRule false none) false ∧\n    ∀ cert : Option Bool → Prop,\n      (∀ s, cert (openTask.view s) → ¬ Collapse openTask (quietRule false) s) →\n      ¬ cert none"
+  ],
+  "RCC.Fidelity.untrustedFrame": [
+    "RCCConditions",
+    68,
+    "def",
+    "def untrustedFrame : Frame Bool :=\n  ⟨fun _ s => s, fun _ _ => True, fun _ _ => False, id⟩"
+  ],
+  "RCC.Fidelity.validityBoundary": [
+    "RCCAlignment",
+    69,
+    "theorem",
+    "theorem validityBoundary (v : S → V) (ok : S → A → Prop) :\n    (¬ ∃ p : V → A, ∀ s, ok s (p (v s))) ↔ ∃ x, EmptyIntersection v ok x"
+  ],
+  "RCC.Fidelity.visibleTask": [
+    "RCCAlignment",
+    7,
+    "def",
+    "def visibleTask (q : Nat → Bool) : Task Situation Nat :=\n  ⟨Situation.visible,fun s => q s.visible,Situation.visible⟩"
+  ],
+  "RCC.Fidelity.wander": [
+    "RCCWitnesses",
+    10,
+    "def",
+    "def wander : Rule (Option Bool) := fun v =>\n  {output := some true, goal := if v = none then 1 else 0}"
+  ],
+  "RCC.Level.Events": [
+    "RCCInevitability",
+    6,
+    "abbrev",
+    "abbrev Events (P R : Type) := P → R → Nat → Prop"
+  ],
+  "RCC.Level.I1": [
+    "RCCInevitability",
+    8,
+    "def",
+    "def I1 (f : Events P R) := ¬ ∃ p, ∀ r n, ¬ f p r n"
+  ],
+  "RCC.Level.I2": [
+    "RCCInevitability",
+    9,
+    "def",
+    "def I2 (f : Events P R) := ∀ p, ∃ r n, f p r n"
+  ],
+  "RCC.Level.I3": [
+    "RCCInevitability",
+    10,
+    "def",
+    "def I3 (f : Events P R) := ∀ p k, ∃ r n, k < n ∧ f p r n"
+  ],
+  "RCC.Level.I4": [
+    "RCCInevitability",
+    11,
+    "def",
+    "def I4 (f : Events P R) := ∀ p, ∃ r, Recurs (f p r)"
+  ],
+  "RCC.Level.I5": [
+    "RCCInevitability",
+    12,
+    "def",
+    "def I5 (f : Events P R) := ∀ p r, Recurs (f p r)"
+  ],
+  "RCC.Level.I6": [
+    "RCCInevitability",
+    15,
+    "def",
+    "def I6 {m : Nat} (draw : P → Fin (m+1) → R) (f : Events P R) :=\n  ∀ p i, Recurs (f p (draw p i))"
+  ],
+  "RCC.Level.I7": [
+    "RCCInevitability",
+    23,
+    "def",
+    "def I7 (f : Events P R) (tag : Tags P R) :=\n  ∀ j p, ∃ r n, f p r n ∧ tag j p r n"
+  ],
+  "RCC.Level.I8": [
+    "RCCInevitability",
+    25,
+    "def",
+    "def I8 (f : Events P R) (tag : Tags P R) :=\n  ∀ p, ∃ r n j, f p r n ∧ tag j p r n"
+  ],
+  "RCC.Level.Recurs": [
+    "RCCInevitability",
+    7,
+    "def",
+    "def Recurs (e : Nat → Prop) := ∀ k, ∃ n, k < n ∧ e n"
+  ],
+  "RCC.Level.Sign": [
+    "RCCInevitability",
+    18,
+    "inductive",
+    "inductive Sign where\n  | hallucination | uncertainty | inconsistency | drift | fracture | retry | recursive\n  deriving DecidableEq"
+  ],
+  "RCC.Level.Tags": [
+    "RCCInevitability",
+    21,
+    "abbrev",
+    "abbrev Tags (P R : Type) := Sign → Events P R"
+  ],
+  "RCC.Level.eachNotTogether": [
+    "RCCInevitability",
+    117,
+    "theorem",
+    "theorem eachNotTogether :\n    ∃ (f : Events Unit Sign) (m : Tags Unit Sign), I7 f m ∧ ¬ I3 f ∧\n    ¬ ∃ r n, ∀ j, m j () r n"
+  ],
+  "RCC.Level.eachSome": [
+    "RCCInevitability",
+    61,
+    "theorem",
+    "theorem eachSome (f : Events P R) (m : Tags P R) (h : I7 f m) : I8 f m"
+  ],
+  "RCC.Level.fullSupport": [
+    "RCCInevitability",
+    54,
+    "theorem",
+    "theorem fullSupport {m : Nat} (draw : P → Fin (m+1) → R)\n    (onto : ∀ p r, ∃ i, draw p i = r) (f : Events P R) (h : I6 draw f) : I5 f"
+  ],
+  "RCC.Level.lateWorst": [
+    "RCCInevitability",
+    37,
+    "theorem",
+    "theorem lateWorst (f : Events P R) (h : I3 f) : I2 f"
+  ],
+  "RCC.Level.movingPulse": [
+    "RCCInevitability",
+    85,
+    "theorem",
+    "theorem movingPulse :\n    ∃ f : Events Unit Nat, I3 f ∧ ¬ I4 f"
+  ],
+  "RCC.Level.nonImmunity": [
+    "RCCInevitability",
+    28,
+    "theorem",
+    "theorem nonImmunity (f : Events P R) : I1 f ↔ I2 f"
+  ],
+  "RCC.Level.oneShot": [
+    "RCCInevitability",
+    78,
+    "theorem",
+    "theorem oneShot :\n    ∃ f : Events Unit Unit, I2 f ∧ ¬ I3 f"
+  ],
+  "RCC.Level.quantifierOrder": [
+    "RCCInevitability",
+    129,
+    "theorem",
+    "theorem quantifierOrder :\n    (∃ f : Bool → Bool → Prop, (∀ p, ∃ s, f p s) ∧ ¬ ∃ s, ∀ p, f p s) ∧\n    (∃ f : Bool → Bool → Prop, (∃ s, ∀ p, f p s) ∧ ¬ ∀ p s, f p s)"
+  ],
+  "RCC.Level.recurrentLate": [
+    "RCCInevitability",
+    42,
+    "theorem",
+    "theorem recurrentLate (f : Events P R) (h : I4 f) : I3 f"
+  ],
+  "RCC.Level.sampledRecurrent": [
+    "RCCInevitability",
+    51,
+    "theorem",
+    "theorem sampledRecurrent {m : Nat} (draw : P → Fin (m+1) → R) (f : Events P R)\n    (h : I6 draw f) : I4 f"
+  ],
+  "RCC.Level.someWorst": [
+    "RCCInevitability",
+    66,
+    "theorem",
+    "theorem someWorst (f : Events P R) (m : Tags P R) (h : I8 f m) : I2 f"
+  ],
+  "RCC.Level.stochasticGaps": [
+    "RCCInevitability",
+    93,
+    "theorem",
+    "theorem stochasticGaps :\n    ∃ f : Events Unit Bool, I4 f ∧ ¬ I6 (m"
+  ],
+  "RCC.Level.tagGaps": [
+    "RCCInevitability",
+    104,
+    "theorem",
+    "theorem tagGaps :\n    ∃ f : Events Unit Unit, I5 f ∧\n    (∃ m, I8 f m ∧ ¬ I7 f m) ∧ (∃ m, ¬ I8 f m)"
+  ],
+  "RCC.Level.universalSampled": [
+    "RCCInevitability",
+    48,
+    "theorem",
+    "theorem universalSampled {m : Nat} (draw : P → Fin (m+1) → R) (f : Events P R)\n    (h : I5 f) : I6 draw f"
+  ],
+  "RCC.Level.withCoverage": [
+    "RCCInevitability",
+    71,
+    "theorem",
+    "theorem withCoverage (f : Events P R) (m : Tags P R)\n    (cover : ∀ p r n, f p r n → ∃ j, m j p r n) (h : I2 f) : I8 f m"
+  ],
+  "RCC.Paths.Can": [
+    "RCCRecurrenceBridge",
+    10,
+    "def",
+    "def Can (A : Runs) (h : List Bool) (b : Bool) :=\n  ∃ s, A s ∧ past s h.length = h ∧ s h.length = b"
+  ],
+  "RCC.Paths.Closed": [
+    "RCCRecurrenceBridge",
+    13,
+    "def",
+    "def Closed (A : Runs) :=\n  ∀ s, (∀ n, ∃ t, A t ∧ past t n = past s n) → A s"
+  ],
+  "RCC.Paths.Fork": [
+    "RCCRecurrenceBridge",
+    12,
+    "def",
+    "def Fork (A : Runs) (h : List Bool) := Can A h true ∧ Can A h false"
+  ],
+  "RCC.Paths.OftenFork": [
+    "RCCRecurrenceBridge",
+    15,
+    "def",
+    "def OftenFork (A : Runs) := ∀ s, A s → Recurs (fun n => Fork A (past s n))"
+  ],
+  "RCC.Paths.atFork": [
+    "RCCRecurrenceBridge",
+    28,
+    "theorem",
+    "theorem atFork (A : Runs) (s : {s // A s}) (p : Policy) (n : Nat)\n    (fork : Fork A (past s.val n)) (bad : ¬ CorrectAt p s.val n) :\n    event A p s n"
+  ],
+  "RCC.Paths.branchingCore": [
+    "RCCQuantifierBridge",
+    7,
+    "theorem",
+    "theorem branchingCore (A B : Runs) (sub : ∀ s, B s → A s)\n    (live : ∃ s, B s) (closed : Closed B) (often : OftenFork B) :\n    I4 (event A)"
+  ],
+  "RCC.Paths.closureMissing": [
+    "RCCRecurrenceBridge",
+    150,
+    "theorem",
+    "theorem closureMissing : ¬ Closed EventuallyZero"
+  ],
+  "RCC.Paths.drawTwo": [
+    "RCCQuantifierBridge",
+    24,
+    "def",
+    "def drawTwo (_ : Unit) (i : Fin 2) : Nat := i.val"
+  ],
+  "RCC.Paths.episode": [
+    "RCCRecurrenceBridge",
+    17,
+    "def",
+    "def episode (A : Runs) (n : Nat) : Task {s // A s} (List Bool) :=\n  ⟨fun s => past s.val n, fun s => s.val n, fun s => past s.val n⟩"
+  ],
+  "RCC.Paths.event": [
+    "RCCRecurrenceBridge",
+    20,
+    "def",
+    "def event (A : Runs) (p : Policy) (s : {s // A s}) (n : Nat) :=\n  Collapse (episode A n) (prediction p) s"
+  ],
+  "RCC.Paths.eventNeedsError": [
+    "RCCRecurrenceBridge",
+    42,
+    "theorem",
+    "theorem eventNeedsError (A : Runs) (p : Policy) (s : {s // A s}) (n : Nat)\n    (h : event A p s n) : ¬ CorrectAt p s.val n"
+  ],
+  "RCC.Paths.finiteForks": [
+    "RCCRecurrenceBridge",
+    120,
+    "theorem",
+    "theorem finiteForks (s : StreamOfBits) (n : Nat) (b : Bool) :\n    Can EventuallyZero (past s n) b"
+  ],
+  "RCC.Paths.lateNotRecurrent": [
+    "RCCRecurrenceBridge",
+    137,
+    "theorem",
+    "theorem lateNotRecurrent :\n    OftenFork EventuallyZero ∧ I3 (event EventuallyZero) ∧ ¬ I4 (event EventuallyZero)"
+  ],
+  "RCC.Paths.pastLen": [
+    "RCCRecurrenceBridge",
+    23,
+    "theorem",
+    "theorem pastLen (s : StreamOfBits) (n : Nat) : (past s n).length = n"
+  ],
+  "RCC.Paths.pathAdmitted": [
+    "RCCRecurrenceBridge",
+    70,
+    "theorem",
+    "theorem pathAdmitted (A : Runs) (live : ∃ t, A t) (closed : Closed A)\n    (p : Policy) (s : StreamOfBits) (eq : ∀ n, CorrectAt (step A p) s n) : A s"
+  ],
+  "RCC.Paths.prediction": [
+    "RCCRecurrenceBridge",
+    19,
+    "def",
+    "def prediction (p : Policy) : Rule (List Bool) := fun h => {output := some (p h)}"
+  ],
+  "RCC.Paths.realizedGap": [
+    "RCCRecurrenceBridge",
+    155,
+    "theorem",
+    "theorem realizedGap : I4 (event AllRuns) ∧ ¬ I5 (event AllRuns)"
+  ],
+  "RCC.Paths.recurrentConflict": [
+    "RCCRecurrenceBridge",
+    94,
+    "theorem",
+    "theorem recurrentConflict (A : Runs) (live : ∃ s, A s) (closed : Closed A)\n    (often : OftenFork A) : I4 (event A)"
+  ],
+  "RCC.Paths.sampledButExceptional": [
+    "RCCQuantifierBridge",
+    26,
+    "theorem",
+    "theorem sampledButExceptional :\n    ∃ f : Events Unit Nat, I6 (m"
+  ],
+  "RCC.Paths.single": [
+    "RCCQuantifierBridge",
+    47,
+    "def",
+    "def single (m : Task Bool (Option Bool)) (p : {p // Commits m p})\n    (s : Bool) (n : Nat) := n = 0 ∧ Collapse m p.val s"
+  ],
+  "RCC.Paths.singleNoLate": [
+    "RCCQuantifierBridge",
+    60,
+    "theorem",
+    "theorem singleNoLate : ¬ I3 (single openTask)"
+  ],
+  "RCC.Paths.singleRoundBoundary": [
+    "RCCQuantifierBridge",
+    49,
+    "theorem",
+    "theorem singleRoundBoundary (m : Task Bool (Option Bool)) :\n    I1 (single m) ↔ Vulnerable m"
+  ],
+  "RCC.Paths.stateCannotBeFixed": [
+    "RCCQuantifierBridge",
+    35,
+    "theorem",
+    "theorem stateCannotBeFixed :\n    (∀ p, Commits openTask p → ∃ s, Collapse openTask p s) ∧\n    ¬ (∃ s, ∀ p, Commits openTask p → Collapse openTask p s)"
+  ],
+  "RCC.Paths.step": [
+    "RCCRecurrenceBridge",
+    51,
+    "def",
+    "noncomputable def step (A : Runs) (p : Policy) (h : List Bool) : Bool := by\n  classical\n  exact if Can A h (!p h) then !p h else p h"
+  ],
+  "RCC.Paths.stepFeasible": [
+    "RCCRecurrenceBridge",
+    55,
+    "theorem",
+    "theorem stepFeasible (A : Runs) (p : Policy) (h : List Bool)\n    (possible : ∃ b, Can A h b) : Can A h (step A p h)"
+  ],
+  "RCC.Paths.withBit": [
+    "RCCRecurrenceBridge",
+    117,
+    "def",
+    "def withBit (s : StreamOfBits) (n : Nat) (b : Bool) : StreamOfBits :=\n  fun i => if i < n then s i else if i = n then b else false"
+  ]
+}

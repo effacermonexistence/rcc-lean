@@ -1,0 +1,51 @@
+{
+  "authority": "v27.1, private source verified locally. Public reconstruction is not a transcript.",
+  "basis": "audit/PRIOR-WORK.md at v1.0.0 plus requested digest",
+  "comparators": [
+    {
+      "version": "v26.1",
+      "sha256": "38fdbb6c4c24e18ebcaee1a639916ae37f54c4895b800023653639ebdae00811",
+      "part_1c_line": 2750,
+      "sections_0_14_start": 2754,
+      "sections_0_14_end": 3248,
+      "normalized_section_sha256": "ae0c93513b6226e57fb2479bcd1544d71e915b4ac49b97d2ae4941a50fafd4cf"
+    },
+    {
+      "version": "v26.2",
+      "sha256": "988e7f5a60a864e6b78feba8a2d869a06245aa557f18c173da4cd222662bc505",
+      "part_1c_line": 2750,
+      "sections_0_14_start": 2754,
+      "sections_0_14_end": 3248,
+      "normalized_section_sha256": "ae0c93513b6226e57fb2479bcd1544d71e915b4ac49b97d2ae4941a50fafd4cf"
+    },
+    {
+      "version": "v27.1",
+      "sha256": "ddebcc0371b12134cfbe7faba9e2f10f0864b8c8fc8f0e28b415548a88434c8a",
+      "part_1c_line": 2281,
+      "sections_0_14_start": 2284,
+      "sections_0_14_end": 2655,
+      "normalized_section_sha256": "ae0c93513b6226e57fb2479bcd1544d71e915b4ac49b97d2ae4941a50fafd4cf"
+    }
+  ],
+  "comparison": "Sections 0–14: trim line edges, omit blank lines and punctuation-only separators consisting of - or =, join by LF without trailing newline. Whole-file digests remain distinct.",
+  "source_lines": {
+    "0": "2284–2307",
+    "2.1": "2325–2337",
+    "2.2": "2338–2349",
+    "2.3": "2350–2362",
+    "2.4": "2363–2375",
+    "3": "2376–2409",
+    "4": "2410–2427",
+    "5": "2428–2455",
+    "6": "2456–2477",
+    "7": "2478–2489",
+    "8": "2490–2506",
+    "9": "2507–2532",
+    "12": "2600–2620",
+    "14": "2638–2655",
+    "15": "2656–2675"
+  },
+  "later_author_clarification": "Separate interpretive authority from the author-supplied audit request. Not printed history and not mathematical evidence.",
+  "v1_0_0": "d6304fa6526980f8976c958188b080e1780e0ee0",
+  "v1_1_0": "54ce7de7701efb32deb9292f23cc75e45031b812"
+}

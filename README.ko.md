@@ -2,9 +2,17 @@
 
 **Ben Bae (OmarAGI) · Lua (AI 협업자)**
 
-기술 보고서 1.1.0 · [코드 MIT](LICENSE) · [논문 및 해설 CC BY 4.0](REUSE.md) · [BibTeX](references.bib)
+기술 보고서 1.2.0 · [코드 MIT](LICENSE) · [논문 및 해설 CC BY 4.0](REUSE.md) · [BibTeX](references.bib)
 
-[영문 논문 PDF](paper/rcc.pdf) · [원문 가정 및 반례](audit/AUDIT.ko.md) · [후속 연구 해설](study/FINDINGS.ko.md) · [통합 검증 기록](evidence/joint-verification.txt)
+[영문 논문 PDF](paper/rcc.pdf) · [원문 가정 및 반례](audit/AUDIT.ko.md) · [후속 연구 해설](study/FINDINGS.ko.md) · [통합 검증 기록](fidelity/evidence/verification.txt)
+
+## 원문과 형식화는 같은 주장을 다루는가?
+
+[한국어 감사 판정서](SEMANTIC_FIDELITY_AUDIT.ko.md) · [영문 상세 보고서](SEMANTIC_FIDELITY_AUDIT.md) · [반례별 대조](fidelity/COUNTERMODELS.md) · [새 증명](fidelity/INDEX.md)
+
+Collapse는 정보 제약에서 생기는 구조적 추론 실패의 상위 범주다. 오답 자체와 같지 않다. 기존 반례는 유지하되 무엇을 반박하는지 바로잡았다. 원문과 전제가 모두 일치하는 직접 반례는 확인하지 못했으며, 네 조건만으로 무한한 재발이나 일곱 징후 각각의 필연성이 증명된 것도 아니다.
+
+v1.2.0은 이전 공개 선언 77개를 그대로 두고 72개를 추가했다. 정리·보조정리·반례를 합한 수다.
 
 **답을 검증할 능력과 검증에 필요한 증거를 찾을 능력은 다르다.** 이 연구는 기준 답이 맞았던 경우를 하나도 틀리게 만들지 않으면서, 틀린 답을 얼마나 바로잡을 수 있는지 살펴본다.
 
@@ -33,7 +41,7 @@
 Lean 4.19.0과 Python 3.9 이상에서 다음을 실행한다.
 
 ```sh
-git clone --branch v1.1.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
+git clone --branch v1.2.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
 cd rcc-lean
 python3 verify.py
 ```

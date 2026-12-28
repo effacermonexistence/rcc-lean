@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.2.0) — 2026-12-28
+
+- Audit the semantic targets of v1.0.0 against the verified v27.1 source and later author clarification. Keep both previous releases, license terms, old proofs, their receipts and the v1.1.0 empirical pilot unchanged.
+- Add 72 declarations on typed events, information conflicts, frames, quantifiers, alternative causal readings and recurrence. Add the declaration ledger, compiler inventory, paired controls, English paper sections 7B–7E and Korean report.
+- Separate structural non-immunity from single-run, universal, almost-sure and signature-specific recurrence. No new model generation or change to earlier results.
+
+[Compare v1.1.0 to v1.2.0](https://github.com/effacermonexistence/rcc-lean/compare/v1.1.0...v1.2.0)
+
 ## [1.1.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.1.0) — 2026-12-28
 
 - Identify Ben Bae (OmarAGI) as the human author and credit Lua as the AI collaborator. Show the roles on the landing page, in the report and in citation materials.
