@@ -2,10 +2,10 @@
 
 ## 1. Get the artifact
 
-Use the [v1.2.0 release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.2.0) or the following command. No GitHub login is required.
+Use the [v1.3.0 release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.3.0) or the following command. No GitHub login is required.
 
 ```sh
-git clone --depth 1 --branch v1.2.0 https://github.com/effacermonexistence/rcc-lean.git
+git clone --depth 1 --branch v1.3.0 https://github.com/effacermonexistence/rcc-lean.git
 cd rcc-lean
 git rev-parse HEAD
 ```
@@ -22,15 +22,21 @@ python3 verify.py
 # If needed instead: python3 verify.py --lean /absolute/path/to/bin/lean
 ```
 
-The verifier checks the embedded manifests and original ZIP, deduplicates the three shared modules by name and digest, and compiles in dependency order with warnings treated as errors. It imports the 16 modules together, runs `#print axioms` on all 77 public theorem declarations, and rejects unexpected dependencies. The explicit allowed list is `propext`, `Classical.choice`, `Quot.sound`. This is not an assertion that all proofs are constructive. See [Lean's discussion of axioms](https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/). No `sorry`, declared project axioms, or native-decision proofs are used.
+The verifier checks the embedded manifests and original ZIP, deduplicates the three shared modules by name and digest, and compiles in dependency order with warnings treated as errors. It first checks the original 16 modules and 77 public declarations, then the nine semantic-fidelity modules, then 21 observer and causal modules. The final import checks all 331 distinct public declarations in 46 modules with `#print axioms` and a separate Lean environment reader. The explicit allowed list is `propext`, `Classical.choice`, `Quot.sound`. This is not an assertion that all proofs are constructive. See [Lean's discussion of axioms](https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/). No `sorry`, declared project axioms, or native-decision proofs are used.
 
 An invalid temporary theorem exercises the negative control: two routes cannot be served with one retained symbol and one equality probe. Its arithmetic goal must be rejected. The positive proof of the general bound is checked separately. Expect exit code 0 and this final line:
 
 ```text
-PASS: frozen sources, Lean, fidelity, controls, enumerations, example and offline pilot replay
+PASS: v1.3.0 | 331 declarations, fidelity, boundary, causal controls, enumerations and offline pilot replay
 ```
 
-[Joint output](fidelity/evidence/verification.txt) records this run. Release checksums are separate from Lean verification. For a deliberate scratch edit, use `python3 verify.py --experiment` on a copy. It skips historical source hashes but still checks Lean, inventory, the negative control and finite tests. Do not describe scratch results as verification of the frozen version.
+[Joint output](boundary/evidence/verification.txt) records this run. Release checksums are separate from Lean verification. For a deliberate scratch edit, use `python3 verify.py --experiment` on a copy. It skips historical source hashes but still checks Lean, inventory, the negative control and finite tests. Do not describe scratch results as verification of the frozen version.
+
+### Observer and causal pass (v1.3.0)
+
+The existing main-branch GitHub Actions job invokes the root checker, so this pass is part of CI. The [source ledger](boundary/SOURCES.json) reconciles the four cumulative snapshots. The checker imports their non-overlapping increments against the original modules. It requires the [source index](boundary/theorems.json), [paper map](boundary/paper-map.json), paired positive and negated types, [recorded axiom lists](boundary/evidence/axioms.json) and the source/proof dependency closure to agree. See the [audit code](boundary/check.py). The full-distribution reader runs separately from the proof modules. The graphs are project-local, not a list of every Lean library dependency.
+
+The 33 pairs here are additional to the fidelity controls and the original false inequality. Finite tests of the 304 mode disagreements deliberately remove a required hypothesis; they are not in-scope verification failures. With `--export-audit`, files named `release-*.json` cover the full import or extension controls, and the unprefixed records retain the v1.2.0 audit scope. Experiment mode still enforces the historical ledger and the public inventory. Use direct Lean commands on a copy for edits that change the interface or line numbers.
 
 ### Fidelity pass (v1.2.0)
 
@@ -54,6 +60,31 @@ lean "$D/Inspect.lean"
 
 Compare the definitions of `Retains`, `Works`, `run` and `depth` with the [paper](paper/rcc.pdf), not only the theorem names. Compiling a proposition is not a test of its fidelity to the prose.
 
+### Inspect the causal result directly
+
+From the repository root, this alternative builds only the dependencies required for the causal theorem and the one-tick result. No Python wrapper, project metaprogram or network is involved. Use a preinstalled Lean 4.19.0.
+
+```sh
+set -eu
+build="$(mktemp -d)"
+export LEAN_PATH="$build"
+cp lean-toolchain "$build/"
+for unit in audit/original/RCCBoundary audit/original/RCCScope audit/original/RCCDynamics \
+  audit/RCCPremises fidelity/lean/RCCOntology fidelity/lean/RCCStructuralFailure \
+  fidelity/lean/RCCConditions audit/RCCAdoption audit/RCCChannels audit/RCCFutureEvidence \
+  study/RCCBattery study/RCCRounds; do
+  lean -DwarningAsError=true -o "$build/${unit##*/}.olean" "$unit.lean"
+done
+for unit in FourOnly ChangingViews MenuCriterion Observer FourBridge BinaryWork Calibration \
+  Robust Results Compression Locality Feedback Horizon CapacityTest History CausalCone \
+  PhysicalBoundary LineWorld IncomingWave SideInformation Neighbor; do
+  lean -DwarningAsError=true -o "$build/$unit.olean" "boundary/lean/$unit.lean"
+done
+printf '%s\n' 'import Neighbor' '#check RCC.Sync.Physical.derivedBoundary' \
+  '#check RCC.Sync.Neighbor.oneTick' '#print axioms RCC.Sync.Neighbor.oneTick' > "$build/Inspect.lean"
+lean "$build/Inspect.lean"
+```
+
 ## 4. Replay the component packages
 
 | Package | Command | Earlier record |
@@ -70,11 +101,17 @@ All three accept `--lean /path/to/lean`. Original archives are also available fr
 python3 audit/check_small.py
 python3 study/enumerate_cases.py
 python3 examples/challenge.py
+python3 boundary/checks/questions.py
+python3 boundary/checks/observer.py
+python3 boundary/checks/embedding.py
+python3 boundary/checks/sync.py
 ```
 
 - Four labelled worlds: 18,225 assignments of roles, view and raw partition, covering 72,900 trial/encoder combinations. Of those combinations 792 pass both endpoints yet lose a repair under an intermediate disclosure.
 - Missing-cell witnesses: 5,230 checks for source sizes 1 to 6. Minimum test counts by exhaustive cover for those sizes are 1, 2, 3, 4, 5, 6 with arbitrary outputs, versus 1, 2, 3, 7, 15, 21 with Boolean outputs. Explicit round construction checked through size 100.
 - Active example: 11,423 passive partition/encoding comparisons for up to five routes and 28 minimax optima for up to seven routes. Counts refer to these exact generators, not independent replications or empirical frequencies.
+
+The new checks cover routed questions, expressivity, execution modes, reachable states, causal delay and auxiliary labels. See [recorded outputs](boundary/evidence/verification.txt) and [interpretation](boundary/README.md).
 
 ## 6. Local-model pilot: replay vs generation
 

@@ -1,0 +1,156 @@
+{
+  "RCC-Four-Only": {
+    "parent_zip_sha256": "eaab1a2e52d0d325667920c4ed9d23eccee91a094876d0f3b8c5a915438d3762",
+    "modules": [
+      {
+        "module": "FourOnly",
+        "source_sha256": "90046920091916251285be87eef3a2c9bdee4c71107ce8c6a8d04b5d4ac79d9c",
+        "sha256": "90046920091916251285be87eef3a2c9bdee4c71107ce8c6a8d04b5d4ac79d9c",
+        "count": 11
+      },
+      {
+        "module": "ChangingViews",
+        "source_sha256": "2bc8f6d04f50c3c588c113e056399807de98720672f1490fe147b65c6a392785",
+        "sha256": "2bc8f6d04f50c3c588c113e056399807de98720672f1490fe147b65c6a392785",
+        "count": 9
+      },
+      {
+        "module": "MenuCriterion",
+        "source_sha256": "40559102fc1e70dd03502692298d99d8c1fa164d2f460d82fb1894a018a11076",
+        "sha256": "40559102fc1e70dd03502692298d99d8c1fa164d2f460d82fb1894a018a11076",
+        "count": 4
+      }
+    ],
+    "checks": "questions.py",
+    "checks_sha256": "dfcb5f683a7adcbdb88ff9be7b22f2c03cea1c6ce92f8ac2cf021a68df518677"
+  },
+  "RCC-Observer": {
+    "parent_zip_sha256": "e76b72cc5a664566bc09523d6830d35e01651f43791de59e705cd59b03396bde",
+    "modules": [
+      {
+        "module": "Observer",
+        "source_sha256": "b1b60172f4ea52791d9ceaaac75c8ce5379999b67d258014c6ebcfe42af98cfd",
+        "sha256": "b1b60172f4ea52791d9ceaaac75c8ce5379999b67d258014c6ebcfe42af98cfd",
+        "count": 10
+      },
+      {
+        "module": "FourBridge",
+        "source_sha256": "4c7055832ac448762cb495dc9450febbd7abbc255eae2fce4a09f89531e08dd2",
+        "sha256": "4c7055832ac448762cb495dc9450febbd7abbc255eae2fce4a09f89531e08dd2",
+        "count": 10
+      },
+      {
+        "module": "BinaryWork",
+        "source_sha256": "7e42a20f84e5c3fca6ddb12e71911020fa9addc3533034cf5c322acd3597836b",
+        "sha256": "7e42a20f84e5c3fca6ddb12e71911020fa9addc3533034cf5c322acd3597836b",
+        "count": 4
+      },
+      {
+        "module": "Calibration",
+        "source_sha256": "3d5ae006b09ec87a7c60d75665183212a2433443bf804bf6c6ecef3b7a4012d2",
+        "sha256": "3d5ae006b09ec87a7c60d75665183212a2433443bf804bf6c6ecef3b7a4012d2",
+        "count": 17
+      },
+      {
+        "module": "Robust",
+        "source_sha256": "6120f752d035e937aec98fa949211628d2f38f070d61c6d1c332d2ad83c9df56",
+        "sha256": "6120f752d035e937aec98fa949211628d2f38f070d61c6d1c332d2ad83c9df56",
+        "count": 8
+      },
+      {
+        "module": "Results",
+        "source_sha256": "f81d09ce818f334e5ac4f363dbc5027fd52907c19db08e500f00d61ef4faf3ed",
+        "sha256": "f81d09ce818f334e5ac4f363dbc5027fd52907c19db08e500f00d61ef4faf3ed",
+        "count": 10
+      },
+      {
+        "module": "Compression",
+        "source_sha256": "6e18f6ca893177f1566aea03f8cd6190be9d41cedde54510e6f4b9db4c74c709",
+        "sha256": "6e18f6ca893177f1566aea03f8cd6190be9d41cedde54510e6f4b9db4c74c709",
+        "count": 12
+      }
+    ],
+    "checks": "observer.py",
+    "checks_sha256": "83f0464c87deb70b61d102360a7646246903b9ec2c0f5effb494d87480856f0c"
+  },
+  "RCC-Embedding": {
+    "parent_zip_sha256": "9a781356f751a1f2115517c06c2cbeba256e85d92a1c51634b4b0afde3bf0574",
+    "modules": [
+      {
+        "module": "Locality",
+        "source_sha256": "bf4165b500c3046959f315e018dbaecdc5e28f064db903b40e3f0c20f371a404",
+        "sha256": "bf4165b500c3046959f315e018dbaecdc5e28f064db903b40e3f0c20f371a404",
+        "count": 9
+      },
+      {
+        "module": "Feedback",
+        "source_sha256": "3e85c4fc78d355c644073efdaf87893a2450e436ec7dd1f173863bf42058d2d8",
+        "sha256": "3e85c4fc78d355c644073efdaf87893a2450e436ec7dd1f173863bf42058d2d8",
+        "count": 15
+      },
+      {
+        "module": "Horizon",
+        "source_sha256": "09d040a621aec250397160981dff915736bf70f74b6a90acd695624d86a35844",
+        "sha256": "09d040a621aec250397160981dff915736bf70f74b6a90acd695624d86a35844",
+        "count": 9
+      },
+      {
+        "module": "CapacityTest",
+        "source_sha256": "ef481860777a475b5c7df3cd378a99c7eae7effa0d70660c838fce6497293710",
+        "sha256": "d718ed4f66d6ec9d5cafce62f2ba81754c8cbd190b36f2679a96aa4a5660f1e4",
+        "count": 6
+      },
+      {
+        "module": "History",
+        "source_sha256": "4f04eebd92a7617d0babfe0298f238c6e628e9fa1a64bc0a2eff2111d0d79ba7",
+        "sha256": "4f04eebd92a7617d0babfe0298f238c6e628e9fa1a64bc0a2eff2111d0d79ba7",
+        "count": 5
+      }
+    ],
+    "checks": "embedding.py",
+    "checks_sha256": "e70c331bca3ee49b07aecaade9509dd17089235a7e3a767f326d4efa2bea9051"
+  },
+  "RCC-Sync": {
+    "parent_zip_sha256": "b5d7de1db60b749ee1ab7dc2dc6ddf6b98ec9f5d157a4df6b98330da10518653",
+    "modules": [
+      {
+        "module": "CausalCone",
+        "source_sha256": "513572782d5596c7c1759c3b072c2c57dcabfbfe272df8ae61ab11d95edd95ca",
+        "sha256": "513572782d5596c7c1759c3b072c2c57dcabfbfe272df8ae61ab11d95edd95ca",
+        "count": 8
+      },
+      {
+        "module": "PhysicalBoundary",
+        "source_sha256": "119ee6559dee50de380b04ea7812de2aff32e7616e293ee10ccff3f310cd469c",
+        "sha256": "119ee6559dee50de380b04ea7812de2aff32e7616e293ee10ccff3f310cd469c",
+        "count": 9
+      },
+      {
+        "module": "LineWorld",
+        "source_sha256": "581ab49d44091b903b3ddff7ab65cc044df54013f12e76ac95c9a765e152b63e",
+        "sha256": "581ab49d44091b903b3ddff7ab65cc044df54013f12e76ac95c9a765e152b63e",
+        "count": 9
+      },
+      {
+        "module": "IncomingWave",
+        "source_sha256": "f84dde10559a7c2dda2c48b2e4643569325943aa6eaf2369d56cad1461cc5071",
+        "sha256": "f84dde10559a7c2dda2c48b2e4643569325943aa6eaf2369d56cad1461cc5071",
+        "count": 5
+      },
+      {
+        "module": "SideInformation",
+        "source_sha256": "e579300beb9344c571d5bde6766328007df3771009315c7fd716856361d8c7ac",
+        "sha256": "e579300beb9344c571d5bde6766328007df3771009315c7fd716856361d8c7ac",
+        "count": 5
+      },
+      {
+        "module": "Neighbor",
+        "source_sha256": "05520c782d8d60763c6ec8b76b1f092a10ec08c72520ec01b065366b9ee892fa",
+        "sha256": "05520c782d8d60763c6ec8b76b1f092a10ec08c72520ec01b065366b9ee892fa",
+        "count": 7
+      }
+    ],
+    "checks": "sync.py",
+    "checks_sha256": "38ee717e92509a2327b98fed8f88085987d86e6eebed9caab44a9f9342ee48af"
+  }
+}

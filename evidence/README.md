@@ -1,6 +1,10 @@
 # Evidence and provenance
 
-This directory connects the versioned research note to the source packages. The [joint transcript](joint-verification.txt) is the output of the root verifier. GitHub Actions provides a separate Linux run on the uploaded revision. Ben Bae (OmarAGI) is the credited human author. Lua is credited separately as an AI collaborator. [Roles and reuse terms](../REUSE.md). No peer review or external endorsement is implied.
+This directory connects the versioned research note to the source packages. The [v1.1.0 transcript](joint-verification.txt) is the output of the root verifier. GitHub Actions provides a separate Linux run on the uploaded revision. Ben Bae (OmarAGI) is the credited human author. Lua is credited separately as an AI collaborator. [Roles and reuse terms](../REUSE.md). No peer review or external endorsement is implied.
+
+## v1.3.0
+
+The [integrated build](../boundary/evidence/verification.txt) checks all 331 declarations in one import. See the [lineage manifest](../boundary/SOURCES.json), [source map](../boundary/theorems.json), [axiom report](../boundary/evidence/axioms.json) and [environment record](../boundary/evidence/kernel.json). The earlier receipts below keep their own original coverage.
 
 ## v1.2.0
 

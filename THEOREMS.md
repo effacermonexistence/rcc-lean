@@ -1,5 +1,9 @@
 # Theorem index
 
+**[Complete v1.3.0 index: 331 public declarations in 46 modules](boundary/INDEX.md)** · [Joint compiler transcript](boundary/evidence/verification.txt) · [§§8–13 correspondence](boundary/paper-map.json) · [Semantic fidelity: 72](fidelity/INDEX.md)
+
+## Historical audit and study: 77
+
 Each link goes directly to a declaration. The three shared modules are linked once, using the audit copy. The compiler prints axiom dependencies in the [joint transcript](evidence/joint-verification.txt).
 
 ## Foundations

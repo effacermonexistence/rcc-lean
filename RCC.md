@@ -2,6 +2,12 @@
 
 **Ben Bae (OmarAGI) · Lua (AI collaborator)** · [Report](paper/rcc.pdf) · [한국어](README.ko.md)
 
+## Joint observation and causal limits · v1.3.0
+
+For an observer, combine all information actually available at the decision. One residual condition captures the conclusion under a fixed view and unrestricted Boolean decoders: some **same pair** of distinct situations agrees on every channel. The four operational predicates imply that condition; it does not recover each predicate. This is a reduction of the conclusion, not a claim that four meanings are identical. [Proof and reverse countermodel](boundary/lean/Compression.lean).
+
+Embedding alone does not force this pair. In the [feedback example](boundary/lean/Feedback.lean), the joint readings determine every permitted post-update state. In the [causal derivation](boundary/lean/PhysicalBoundary.lean), a separately variable remote site cannot yet affect the observer, but the distinction still exists at the decision time. The observer and the exterior share the same evolution law. [Discussion and scope](boundary/README.md) · [한국어](boundary/README.ko.md).
+
 ## Semantic status in v1.2.0
 
 The author's clarification treats Collapse as the parent of information-constrained structural failures. A logged signature, a wrong answer, a vulnerable class and an identified cause are separate things. The original operationalization below is retained for comparison. See the [fidelity audit](SEMANTIC_FIDELITY_AUDIT.md), [event model](fidelity/ONTOLOGY.md) and [revised proof layer](fidelity/INDEX.md).

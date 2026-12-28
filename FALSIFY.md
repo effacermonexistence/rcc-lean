@@ -2,6 +2,16 @@
 
 A useful objection can be a countermodel, a discrepancy between prose and a formal statement, a failure to reproduce, or a prior result. They require different evidence. [Open an issue](https://github.com/effacermonexistence/rcc-lean/issues/new/choose) with the release tag and theorem name.
 
+## Observer and causal challenges (v1.3.0)
+
+1. **Pooled information.** Exhibit an exact answerer to every Boolean question using the same joint record for two distinct situations. A different hidden pair per sensor is not the required hypothesis. [§8](boundary/lean/Compression.lean).
+2. **Modes and embedding.** Compare the legal mode sets. Keep the same question-specific program across modes. In the synchronized feedback example, check the four-state image against all eight initial triples. Changing the decision time changes the support. [§9](boundary/lean/Robust.lean) · [§10](boundary/lean/Feedback.lean).
+3. **Causal access.** Specify the site, time T, notion of distance, propagation bound, preparation set and all channels. A difference in initial data that has vanished by T is not a present-state witness. A nonlocal channel or correlated initial constraint changes applicability. [§11](boundary/lean/PhysicalBoundary.lean).
+4. **A small target.** Keep both update equations in §12. Try to identify the current neighbor from the identical cone records, or provide a field and T ≥ 1 where the delayed identity fails. The [finite check](boundary/checks/sync.py) treats wraparound separately. [§12](boundary/lean/Neighbor.lean).
+5. **Physical interpretation.** A real-world challenge may dispute that the preparations can be varied independently while holding all evidence paths fixed. Identify which premise is in question. The §13 PDE illustration is analytic; the [Lean theorem](boundary/lean/IncomingWave.lean) concerns the signal algebra.
+
+Use a scratch copy for modified inputs. For an earlier theorem that subsumes the result, include a mapping of variables and quantifiers. [Current source index](boundary/INDEX.md).
+
 ## Semantic challenges (v1.2.0)
 
 - For the [validity theorem](fidelity/lean/RCCAlignment.lean), exhibit a total view-only solution despite an empty intersection of acceptable answers at a reachable view. Keep the protocol, permitted evidence and objective fixed.

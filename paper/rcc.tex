@@ -5,21 +5,21 @@
 \definecolor{accent}{HTML}{8A264A}
 \definecolor{ink}{HTML}{172431}
 \definecolor{muted}{HTML}{45576A}
-\hypersetup{pdftitle={Safe Correction under Information Compression},pdfauthor={Ben Bae (OmarAGI); Lua (AI collaborator)},pdfsubject={RCC (Recursive Collapse Constraint) and safe correction, v1.2.0},linkcolor=accent,citecolor=accent,urlcolor=accent}
+\hypersetup{pdftitle={Safe Correction under Information Compression},pdfauthor={Ben Bae (OmarAGI); Lua (AI collaborator)},pdfsubject={RCC (Recursive Collapse Constraint) and causal observation, v1.3.0},linkcolor=accent,citecolor=accent,urlcolor=accent}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5.7pt}
 \renewcommand{\arraystretch}{1.22}
 \setlength{\emergencystretch}{1.6em}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{accent}\textbf{RCC}\quad\color{muted}Safe correction under information compression}
-\fancyhead[R]{\small\sffamily\color{muted}Research note \enspace 1.2.0}
+\fancyhead[R]{\small\sffamily\color{muted}Research note \enspace 1.3.0}
 \fancyfoot[L]{\footnotesize\sffamily\color{muted}OmarAGI \enspace / \enspace Lean 4.19.0}
 \fancyfoot[R]{\footnotesize\sffamily\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \newcommand{\topic}[2]{\par{\small\sffamily\bfseries\color{accent}#1}\par\vspace{1pt}{\LARGE\bfseries #2\par}\vspace{4pt}}
 \newcommand{\lead}[1]{\par{\sffamily\bfseries\color{ink}#1}\quad}
 \newcommand{\id}[1]{\texttt{\small #1}}
-\newcommand{\src}[2]{\par{\footnotesize\sffamily\color{muted}Lean\quad\href{https://github.com/effacermonexistence/rcc-lean/blob/v1.2.0/#1.lean}{\texttt{#1.lean}}\quad #2}\par}
+\newcommand{\src}[2]{\par{\footnotesize\sffamily\color{muted}Lean\quad\href{https://github.com/effacermonexistence/rcc-lean/blob/v1.3.0/#1.lean}{\texttt{#1.lean}}\quad #2}\par}
 \newcommand{\yes}{\mathsf{true}}
 \newcommand{\no}{\mathsf{false}}
 \newcommand{\botv}{\bot}
@@ -29,17 +29,17 @@
 \begin{document}
 \color{ink}
 \thispagestyle{plain}
-{\sffamily\bfseries\color{accent}RCC \enspace / \enspace OMARAGI\hfill TECHNICAL REPORT \enspace 1.2.0}
+{\sffamily\bfseries\color{accent}RCC \enspace / \enspace OMARAGI\hfill TECHNICAL REPORT \enspace 1.3.0}
 \par\vspace{12pt}
 {\fontsize{27}{31}\selectfont\bfseries Safe Correction under\\Information Compression\par}
-{\large\color{muted}Passive evidence, active search, and exact test families\par}
+{\large\color{muted}Evidence acquisition and the limits of causal observation\par}
 \vspace{5pt}
 {\large\bfseries Ben Bae}\enspace{\sffamily OmarAGI}\par
 {\small\sffamily With Lua (AI collaborator)\quad\textbar\quad 28 December 2026\quad\textbar\quad
-\href{https://github.com/effacermonexistence/rcc-lean/tree/v1.2.0}{Code, proofs and reproducibility materials}}
+\href{https://github.com/effacermonexistence/rcc-lean/tree/v1.3.0}{Code, proofs and reproducibility materials}}
 \par\noindent{\color{accent}\rule{\linewidth}{0.9pt}}
 \lead{Abstract}
-The RCC (Recursive Collapse Constraint) framework motivates a specific decision: can a controller replace an answer without losing any baseline success? What must survive compression if the controller will receive more evidence later? We study the set of corrections achievable by a safe controller, not the average accuracy of a particular implementation. For a fixed auxiliary source, we characterize the encodings that preserve this set under every deterministic disclosure. We give the minimum output alphabet and show that a universal battery for a source with \(m\) possible values requires exactly \(m\) multi-valued tests. We then construct a family in which every encoding passes every passive test, yet the optimal worst-case number of active equality queries grows from one to \(n\) when route identity is discarded. The distinction is between receiving evidence and choosing what to ask. Lean proofs and independent finite enumerations accompany the claims.
+A controller can keep enough information to evaluate evidence while forgetting how to find it. We characterize the encodings that preserve every safe correction under future disclosures and determine the minimum alphabet and the size of a universal test family. We construct an equality-query problem in which all encodings preserve passive corrections but the cost of finding evidence grows by an unbounded factor. We then ask when the evidence needed for a decision can reach the observer at all. In a discrete causal medium we derive a residual distinction from locality, freedom of preparation and persistence. A reversible lattice separates exact reconstruction one tick later from identification at the decision itself. We give countermodels to unconditional versions of these claims and distinguish the Lean results from an empirical pilot.
 
 \lead{A two-route example}
 A receipt exists at the indicated location or nowhere. A fixed report that distinguishes the receipt from absence permits a correction even if the location name was forgotten. But to retrieve the receipt using only single-location lookups, a controller that forgot the name may have to check both locations. Section 6 proves the exact bound for any number of routes.
@@ -54,18 +54,20 @@ Do endpoint tests suffice? & No; five-world separation & 4\\
 How many disclosure tests? & Exactly \(m\), with arbitrary labels & 5\\
 How much active search? & \(\ceil{n/k}\) equality probes & 6\\
 Do errors necessarily recur? & Not from partial access alone & 7\\
+Does embedding imply blindness? & No, not from interaction alone & 10\\
+Can delay change the answer? & Yes, for the same target bit & 12\\
 \bottomrule
 \end{tabular}
 \end{center}
 \lead{Status}
-The theorems concern a formal model. A separate local language-model pilot in Section 7A illustrates the difference between allowing and requiring a search. Sections 7B--7E audit the semantic target of the original counterexamples. Section 8 describes how to challenge the results.
+RCC stands for Recursive Collapse Constraint. Sections 7A--7E report the pilot and audit the original interpretation. Sections 8--13 develop the observer model. Section 14 describes how to reproduce and challenge the results.
 
 \newpage
 \topic{01 \quad MOTIVATION}{A decision before the evidence arrives}
 Consider a system that condenses a record before a verifier chooses whether to keep or replace an answer. A compression check that scores only today's output overlooks what a later verifier could do. Even an evaluation that supplies every useful record may conceal the cost of locating one. We separate those questions.
 
 \lead{What is recursive?}
-An observer embedded in a larger system must reason with partial access to itself and to its surroundings. An earlier answer may be entered into a record and retrieved on the next turn. If the answer lacked support, retrieving it again does not make it an independent observation. The concern is the reuse of an uncertain output as a premise, not that every answer is wrong.
+We study observers whose access to themselves or their surroundings may be incomplete. An earlier answer may be entered into a record and retrieved on the next turn. If the answer lacked support, retrieving it again does not make it an independent observation. The concern is the reuse of an uncertain output as a premise, not that every answer is wrong.
 
 \lead{Four conditions, one interpretation.}
 We give each condition a precise role in a deterministic information model. We do not assume that its informal name proves a theorem.
@@ -290,7 +292,7 @@ Required: lost successes vs.\ \(k=8\) & 0 & 4 & 6 & 6\\
 Each arm had zero losses relative to the always-NO baseline. Yet removing route information lost six of the full-route model's successes at \(k=1\) in the follow-up. At \(k=4\) the theorem permits a perfect two-probe policy, but the model missed four cases. The bound describes what an optimal policy can achieve, not what this particular policy will do.
 
 \lead{Accounting and limits.}
-We reused byte-identical requests within a capture. Across 192 paired-condition decisions, 123 distinct local calls reported 16,352 input and 1,309 generated tokens. These are not 192 independent observations, evidence of token savings, or an estimate of deployed performance. The intervention changed the menu and prompt together. \href{https://github.com/effacermonexistence/rcc-lean/tree/v1.2.0/experiments/route-memory}{Prompts, actions, locks, usage and replay code} accompany the release.
+We reused byte-identical requests within a capture. Across 192 paired-condition decisions, 123 distinct local calls reported 16,352 input and 1,309 generated tokens. These are not 192 independent observations, evidence of token savings, or an estimate of deployed performance. The intervention changed the menu and prompt together. \href{https://github.com/effacermonexistence/rcc-lean/tree/v1.3.0/experiments/route-memory}{Prompts, actions, locks, usage and replay code} accompany the release.
 
 \newpage
 \topic{07B \quad SEMANTIC FIDELITY}{A structural event is not a wrong bit}
@@ -359,7 +361,7 @@ The seven proposed indicators have different arities. Drift compares objectives 
 \lead{Reclassifying earlier counterexamples.}
 The public-bit examples are permitted bounded successes, not refutations. The old Four example rules out a stronger assertion about an arbitrary restricted task family under simplified assumptions. A hidden feature need not drive the policy. The missing-decoder implication does not establish that global authority is redundant: a time-varying bijection can reconstruct the world at each instant while failing stability. Finally, a response requirement can be satisfied while withholding a commitment.
 
-These models illustrate why replacing an intended assumption by a convenient representation can simultaneously make one part of the argument too weak and another too strong. The \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.2.0/fidelity/ledger.json}{declaration ledger} records the original targets, preserved conditions, omissions and additional premises, including the separate research extensions.
+These models illustrate why replacing an intended assumption by a convenient representation can simultaneously make one part of the argument too weak and another too strong. The \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.3.0/fidelity/ledger.json}{declaration ledger} records the original targets, preserved conditions, omissions and additional premises, including the separate research extensions.
 
 \src{fidelity/lean/RCCConditions}{frameSeparation, pressureCanHold, acquisitionMatters}
 \src{fidelity/lean/RCCFalsification}{observationallyIdentical, causalVersionFails, responsivePair}
@@ -390,9 +392,199 @@ Lean checks a finite uniform seed model. The general filtered stochastic case is
 \src{fidelity/lean/RCCQuantifierBridge}{branchingCore, stateCannotBeFixed}
 
 \newpage
-\topic{08 \quad VERIFICATION}{How to challenge the results}
+\topic{08 \quad JOINT OBSERVATION}{From four conditions to one question}
 
-The distribution contains the complete formal source, two frozen research packages, and a joint checker. The paper uses the same definitions as the accompanying Lean modules. A reader can challenge that correspondence even if every proof compiles.
+Which distinctions still cannot be made when the observer pools everything it can actually use? Fix the admissible situations \(S\), including the observer, and write \(V(s)=(V_i(s))_{i\in I}\) for their joint record. Define the residual condition
+\[
+ R(V) \quad\Longleftrightarrow\quad
+ \exists s\ne t\;\;\forall i\in I,\quad V_i(s)=V_i(t).
+\]
+The same pair must survive every channel. The pair may differ between observers. Nothing in the definition of the observer assumes that such a pair exists.
+
+\lead{Theorem 12 (compression of a conclusion).}
+There is no rule that always answers every Boolean question about \(S\) from the question and \(V\) exactly when \(R(V)\) holds. Here rules are unrestricted mathematical functions. The four formal conditions in Section 1 imply \(R(V)\); they are not equivalent to it.
+
+\textit{Proof.} If two situations coincide in the record, ask whether the situation is the first one. A rule given identical inputs cannot be correct in both. Conversely an injective record identifies a unique situation at every reachable view; apply the question to it. A hidden internal or external feature already supplies distinct situations with equal records.\done
+
+\lead{What the reduction discards.}
+When the internal bit alone is visible, the external bit may be hidden even though the internal bit is fully known. Moreover, a rule that holds and one that commits can receive the same record. A condition on that record alone cannot recover an obligation to commit. With commitment fixed, the archived four conditions admit a lossless restatement: for each of the internal and external features there is a collision hiding that feature. The two witnesses need not coincide.
+
+\lead{Choose a sensor or pool the sensors?}
+For mutually exclusive plans \(i\), let \(V_i\) be the terminal transcript of plan \(i\). A question-dependent plan selector fails to admit a universal solver exactly when
+\[
+ \exists q\;\forall i\;\exists s,t:\quad V_i(s)=V_i(t),\quad q(s)\ne q(t).
+\]
+A common blind spot suffices but is not necessary. For example, two sensors revealing one bit apiece jointly recover a pair of bits, but neither alone can decide equality for every pair. Conversely our nine-sensor construction answers all 4,096 truth tables at a fixed clock even though each fixed sensor solves only 1,024.
+
+\src{boundary/lean/Compression}{fourToOne, singleAxiomIff, reverseFails, cannotRecoverA4}
+\src{boundary/lean/MenuCriterion}{menuCriterion, pooledBlindness, pooledRecoveryNotEnough}
+
+\newpage
+\topic{09 \quad COMPUTATION}{When information is not enough}
+
+An observation can identify a situation without giving the available program a way to compute its answer. Even a successful program can fail when the executor changes mode. We test these claims separately.
+
+Let \(Y(s)\) be the target, \(V(s)\) the observation, and \(E(p,m,V(s))\) the bit returned by a permitted program \(p\) in mode \(m\). Fix which modes are legal in each situation. A program may depend on the question but is chosen before the actual situation and mode. We ask for
+\[
+ \exists c\;\forall q,s,m\text{ legal at }s:\quad
+ E(c(q),m,V(s))=q(Y(s)).
+\]
+
+\lead{Theorem 13 (robust inference).}
+If a reference mode is legal everywhere, three properties are jointly necessary and sufficient:
+\begin{enumerate}
+\item Equal observations imply equal targets.
+\item At the reference mode, the program class realizes every Boolean labeling of reachable observations that is constant for a fixed target.
+\item Each such target-consistent behavior already realizable at the reference mode can be preserved in every legal mode by a program in the same class.
+\end{enumerate}
+\textit{Proof.} A robust solver also works in the reference mode. A target-consistent labeling factors through the target and so can be posed as a question. Conversely the first condition factors any question through the observations. The second implements the resulting labeling; the third makes it robust.\done
+
+Each condition can fail alone. In particular, an executor that may complement the final bit defeats every fixed program although either mode alone supports every question. Without a common mode, compare legal trials: equal observations require equal targets only where mode supports overlap, and capacity must be tested on the actual observation--mode pairs.
+
+\lead{A sharp cost example.}
+The report is \(r=y\oplus u_1\oplus\cdots\oplus u_n\). Supply \(r\) and any fixed subset of the calibration bits. A missing bit can flip with \(y\) without changing the input. With all bits present, a formula tree using \(B\) binary gates and free unary operations can recover \(y\) exactly iff \(B\ge n\). Every input matters, and a tree with \(B\) binary gates has at most \(B+1\) leaves. Successive XORs attain the bound. An uncontrolled final inversion must also be excluded. This is a gate count, not a token estimate.
+
+\src{boundary/lean/Robust}{robustIff, generalIff, instabilityOnly}
+\src{boundary/lean/Results}{jointThreshold, nextBudget, freeDownstreamOnly}
+
+\newpage
+\topic{10 \quad EMBEDDED OBSERVERS}{What embedding alone does not imply}
+
+Does interaction with an environment guarantee a residual distinction? This question is different from Theorem 12. We must specify what counts as an embedded device without building blindness into the definition.
+
+\lead{Proposition 14 (synchronized countermodel).}
+Consider a device with two local bits \(a,z\), an environment bit \(e\), and a disturbance \(d\) entering at the next update. The device acts through \(a\). The update is
+\[
+ e'=e\oplus a\oplus d,\qquad a'=a\oplus z,\qquad z'=a'\oplus e'.
+\]
+The cell affects the environment and receives feedback from it. A change of disturbance changes both components. At decision time the device reads only the local registers.
+
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\(a\) & \(z\) & \(e\) & Reconstructed \(a\oplus z\)\\
+\midrule
+0 & 0 & 0 & 0\\
+0 & 1 & 1 & 1\\
+1 & 0 & 1 & 1\\
+1 & 1 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textit{Proof.} Starting from all eight raw triples, a single update yields exactly these four states. Each is reachable again from a synchronized state. On this support the two registers identify the whole current state. Each register alone loses distinctions. If the initial unsynchronized triples are included, the same two readings no longer suffice.\done
+
+\lead{Which world is the target?}
+The full record from initialization through tick \(n\) recovers every completed disturbance: consecutive states determine the intervening input. A final reading alone can lose that history. Neither current nor historical recovery determines a freely chosen next disturbance. On all binary input streams, a readout determined by a finite prefix on each run misses an alternative continuation. The mathematical union over all times can still distinguish every stream.
+
+\lead{Exact scope.}
+If internal and external components describe the situation completely, all observations pass through the local register, and its contents can be read faithfully, a residual distinction exists exactly when two exterior values are possible at one register value. The countermodel refutes bare feedback as a sufficient premise. It does not exhibit a human with complete physical information.
+
+\src{boundary/lean/Feedback}{exactImage, loopCounterexample, cutMatters, forecastLimit}
+\src{boundary/lean/Locality}{preciseTest, graphCriterion, productBoundary}
+
+\newpage
+\topic{11 \quad CAUSAL ACCESS}{Can a local observer recover the present?}
+
+Fix a decision site \(p\), a time \(T\) and a discrete medium. An initial field \(f\) evolves to \(W_T(f)\), including the observer. At each tick a site can depend on cells within distance \(c\) only. Distance has zero diagonal and satisfies the triangle bound. Grant the observer the entire record
+\[
+ C_{p,T}(f)=\big(W_t(f)(x):0\le t\le T,\ d(p,x)+ct\le cT\big).
+\]
+This includes every raw value in the backward cone, not just a particular device's measurements. The joint observation is any function of this record. Exact synchronization means one decoder recovers the \emph{present} field \(W_T(f)\) on all allowed preparations.
+
+\lead{Theorem 15 (causal obstruction).}
+Suppose a site \(y\) lies beyond radius \(cT\). Suppose two allowed initial fields can differ there and nowhere else. If the difference survives to \(T\), no such decoder exists. Injectivity of each global update suffices for survival.
+
+\textit{Proof.} By induction, the value at \(x,t\) depends only on the initial radius \(ct\) around \(x\). The triangle bound puts this ball inside the initial radius \(cT\) around \(p\) for each event in the cone. Thus the two complete records agree; so do all computations on those records. The two current fields differ. In the formal embedding the observer has the same local state, leaving an exterior difference. This supplies the shared pair of Theorem 12 without assuming any of the original four predicates.\done
+
+\lead{Exact criterion.}
+The full cone contains its entire initial ball. Hence synchronization from the full cone is possible exactly when all preparations agreeing on that ball lead to identical current fields. This test still applies when old differences can be erased.
+
+With unrestricted initial assignments, at least two values at each site and injective updates, the criterion reduces to
+\[
+ \text{recovery from the full cone}
+ \quad\Longleftrightarrow\quad \forall y,\ d(p,y)\le cT.
+\]
+Coverage is sufficient for this ideal record, not for a real sensor that discards part of it. The geometry is discrete; this is not a distance law for general spacetimes.
+
+\src{boundary/lean/CausalCone}{propagates, coneIff, coneSyncIff, remoteWitness}
+\src{boundary/lean/PhysicalBoundary}{exactRadius, sameSelfDifferentOutside, derivedBoundary}
+
+\newpage
+\topic{12 \quad EXACT DELAY}{One bit next door, one tick later}
+
+What if the observer asks about a single adjacent bit rather than the entire universe? On the integer line, site \(x\) has two bits \(a_x(t),b_x(t)\). All initial assignments are allowed. For every site, including the observer at zero,
+\[
+ a_x(t+1)=a_{x+1}(t)\oplus b_{x+1}(t),\qquad
+ b_x(t+1)=a_{x-1}(t).
+\]
+The update is injective. Recover the old \(a_x\) from the new \(b_{x+1}\) and XOR it with the new \(a_{x-1}\) to recover the old \(b_x\).
+
+\lead{Theorem 16 (a moving boundary).}
+For every initial field and every finite \(T\), a second field has the identical complete cone at the observer but the opposite bit \(a_1(T)\). For \(T\ge1\), two local samples recover that same bit one tick later:
+\[
+ \boxed{a_1(T)=a_0(T+1)\oplus a_0(T-1).}
+\]
+
+\textit{Proof.} Toggle only the initial first bit at site \(T+1\). It lies outside the initial ball. At the leftmost site reached by the difference at each tick, only the first bit differs: the second bit came from the still unaffected site to its left. Thus the first bit at site 1 differs at time \(T\), and the difference reaches site 0 at \(T+1\). The decoding equation follows by substituting \(b_1(T)=a_0(T-1)\) into the update.\done
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Evidence through & Fixed question & Exact recovery\\
+\midrule
+\(T\) & \(a_1(T)\) & No, even with the full cone\\
+\(T+1\) & \(a_1(T)\) & Yes, with two local samples\\
+\(T+1\) & \(a_1(T+1)\) & No, even with the full cone\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The twin may depend on the deadline. The result does not say that the same two histories remain indistinguishable forever or that a particular predictor makes recurring errors.
+
+\lead{Additional information.}
+For \(N\) distant pulse positions with the same cone and different current fields, a freely designed side label with \(K\) values permits recovery exactly when \(N\le K\). Labels must distinguish the positions, and naming the position suffices. The line admits \(K+1\) such positions for every finite \(K\). This bound concerns the whole field, not the one-bit query.
+
+\src{boundary/lean/Neighbor}{twinAtEveryWorld, forcedPair, delayedDecoder, oneTick}
+\src{boundary/lean/SideInformation}{exactSideLimit, noFiniteSide}
+
+\newpage
+\topic{13 \quad SCOPE CONTROLS}{Why the assumptions matter}
+
+\lead{Correlation.}
+In the same lattice, allow just two initial patterns, each determined by the observer's initial bit. The observer can identify the pattern and calculate its evolution without a fresh distant signal. Limited propagation alone does not imply incomplete identification.
+
+\lead{Erasure.}
+Suppose an update keeps the local bit and sets all other cells to zero. Two initial worlds that disagree far away may become identical. A lost distinction about the past does not prove inability to reconstruct the present.
+
+\lead{An extra channel.}
+If the whole current field is supplied as an additional input, a projection decodes it. The question is whether that input can reach the decision at the stipulated time. Theorem 15 does not silently grant it or prohibit arbitrary computation on evidence that does arrive.
+
+\lead{An unbounded past.}
+In characteristic coordinates, suppose an incoming profile determines a reply whose past depends only on the incoming past. Two profiles agreeing throughout that past give identical incoming and outgoing histories. Any register computed from those histories agrees. A difference in the incident profile at a positive spatial coordinate can still distinguish the present. Lean checks this signal argument and a discrete echo example.
+
+\lead{Analytical illustration, separate from Lean.}
+Consider a scalar wave on a fixed flat half-line \(x\ge0\), with speed one and a reflecting boundary. Write
+\[
+ g(v)=
+ \begin{cases}
+ v^3(2-v)^3,&0<v<2,\\
+ 0,&\text{otherwise},
+ \end{cases}
+ \qquad \phi(t,x)=g(t+x)+g(t-x).
+\]
+The endpoint derivatives through order two match. Direct differentiation gives \(\phi_{tt}=\phi_{xx}\) and \(\phi_x(t,0)=0\). Throughout \(t+x\le0\) the field agrees with the zero solution. Yet at the same present time, \(\phi(0,1)=1\). No finite starting time is needed. The example does not model all physical interactions or establish the required freedom of data in a universe with dynamical gravity.
+
+\lead{Application test.}
+Specify the admissible states, the time slice, every causal input, and the distinction that survives. Omitting a correlated source or counting different descriptions of one state would invalidate the application even if the formal theorem remains true.
+
+\src{boundary/lean/LineWorld}{correlationRescue, erasureRescue, fullSideRescue}
+\src{boundary/lean/IncomingWave}{incomingPair, pulseObstruction, echoExample, constantRescue}
+
+\newpage
+\topic{14 \quad VERIFICATION}{How to challenge the results}
+
+The distribution includes formal sources, historical packages and a joint checker. A reader can challenge the correspondence between the paper and a definition even if every proof compiles.
 
 \lead{Protocol.}
 With Lean 4.19.0 and Python 3.9 or later, run \id{python3 verify.py}. It checks source hashes, compiles the unique modules in a fresh directory, imports them together, inspects axiom dependencies and attempts a deliberately impossible two-route claim. The latter must be rejected at the false inequality. The script also runs finite comparisons and replays logged actions without invoking a model. No account or model weights are needed.
@@ -406,23 +598,45 @@ Minimum alphabet, four worlds & 18,225 & 0\\
 Isolating trials, \(1\leq m\leq 6\) & 5,230 & 0\\
 Passive comparisons, \(1\leq n\leq 5\) & 11,423 & 0\\
 Optimal active costs, \(1\leq n\leq 7\) & 28 & 0\\
+Two-mode execution models & 19,584 & 0\\
+Periodic ring, state--deadline pairs & 107,768 & 0\\
+One-tick retrospective checks & 85,924 & 0\\
+Additional label functions & 26,214 & 0\\
 \bottomrule
 \end{tabular}
 \end{center}
-These are finite checks on constructed mathematical instances, not empirical error rates. The two research packages contain 54 and 40 public declarations respectively with 17 shared, hence 77 distinct declarations, including lemmas. The new fidelity layer adds 72 public declarations, including logical equivalences, auxiliary results and countermodels. The counts do not measure novelty.
+These checks overlap and are not empirical error rates. The ring check uses one to seven sites; the delay test is a subset. Of the mode models, 8,704 admit the common reference mode. Misapplying its criterion outside that domain gives 304 disagreements, as recorded in the release. The joint import checks \(54+40-17=77\) early declarations, 72 fidelity declarations and 182 further declarations, or 331 in all, including lemmas and countermodels.
 
 \lead{What would change the assessment?}
 A gain lost while condition \eqref{support} holds, a universal battery with fewer than \(m\) tests under the specified quantifiers, or a depth-\(q\) policy serving \(n>kq\) under the stated probe menu would contradict the respective statements. Report the smallest witness, view and code, permitted readouts or queries, and baseline and candidate outcomes. A paper proving the same result under equivalent definitions would alter the originality assessment even if the proofs remain correct.
 
-\topic{09 \quad CONCLUSION}{Keep the information needed to ask}
+\lead{A causal challenge.}
+Keep the update equations of Section 12, the site, and both time indices fixed. An input violating the delayed identity or an exact instantaneous decoder using only the stipulated cone would contradict Theorem 16. Changing the admissible input set instead challenges its application.
+
+\newpage
+\topic{15 \quad CONCLUSION}{Evidence, access and timing}
+\lead{Two different limits.}
 In this model, preserving every passively attainable correction does not bound the price of finding the evidence. The same family admits an exact static retention test and an arbitrarily large active search penalty. A compression evaluation should therefore distinguish the evidence supplied to a system from the evidence it must acquire. The local pilot illustrates why the choice of baseline and search protocol matters. The semantic audit supports conditional non-immunity, not unconditional recurrence. An observed signature, a structural witness and an identified cause require different evidence.
+
+
+\lead{A limitation on the present, not on all learning.}
+An observer can reconstruct the past more accurately without catching up with the present. This is true even for a single moving deadline on a reversible line. The obstruction comes from a distinction that has not arrived, not from a lack of effort spent examining the observations. The synchronized countermodel matters just as much: when admissible states correlate the observer and its environment, direct access to a component need not be necessary to identify it.
+
+\lead{Relation to prior work.}
+Demski and Garrabrant distinguish fitting a world model from deriving its consequences \cite{embedded}. Xu et al.\ study usable information under computational restrictions \cite{usable}; Section 9 instead asks about exact Boolean realization and stability. Wolpert's impossibility result concerns setup and conclusion functions on worldlines \cite{wolpert}. We test a different property: existence of two admissible present states with the same pooled observation. The finite propagation argument is an induction in a discrete medium. The support theorem for normally hyperbolic operators \cite{wave} provides continuous background, not a premise of our Lean proof or a result about a coupled cosmological model.
+
+\lead{What we contribute.}
+The proposed contribution is the explicit connection between the correction criterion, the distinction between evidence supplied and evidence sought, and a checkable boundary for evidence that can arrive by a deadline. The direct factorization, counting and finite-propagation arguments use established mathematics. We provide the examples and exact hypotheses so that an equivalent earlier result can be identified.
+
+\lead{Scope.}
+The conditional result derives the shared information obstruction without assuming the archived four predicates. It does not prove that every physical observer satisfies the sufficient hypotheses. Determining admissible preparations and the actual evidence paths for a given system remains a separate task.
 
 \newpage
 \topic{BIBLIOGRAPHY}{Sources and reproducibility}
 The links below give the mathematical context for the report. The accompanying source package also includes a comparison by claim, with the scope and assumptions of each comparison.
 {\small
-\begin{thebibliography}{9}
-\setlength{\itemsep}{6pt}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
 \bibitem{lean} Mathlib contributors. \href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/Basic.html}{\texttt{Function.factorsThrough\_iff}}. Mathlib.Logic.Function.Basic. Used for mathematical comparison, not imported by the proofs.
 \bibitem{moses} Y. Moses. \href{https://arxiv.org/abs/1606.07525}{Relating Knowledge and Coordinated Action: The Knowledge of Preconditions Principle}. 2016, Theorem 3.1.
 \bibitem{alpern} B. Alpern and F. B. Schneider. \href{https://www.cs.cornell.edu/fbs/publications/DefLiveness.pdf}{Defining Liveness}. Information Processing Letters 21, 181--185, 1985.
@@ -432,14 +646,18 @@ The links below give the mathematical context for the report. The accompanying s
 \bibitem{feizi} S. Feizi and M. M\'edard. \href{https://arxiv.org/abs/1011.5496}{On Network Functional Compression}. arXiv:1011.5496, 2010. See the multi-functional characteristic graph.
 \bibitem{saettler} A. Saettler, E. Laber and F. Cicalese. \href{https://arxiv.org/abs/1406.3655}{Trading off Worst and Expected Cost in Decision Tree Problems and a Value Dependent Model}. arXiv:1406.3655, 2014.
 \bibitem{ais} J. Subramanian, A. Sinha, R. Seraj and A. Mahajan. \href{https://www.jmlr.org/papers/volume23/20-1165/20-1165.pdf}{Approximate Information State for Approximate Planning and Reinforcement Learning in Partially Observed Systems}. Journal of Machine Learning Research 23, 1--83, 2022.
+\bibitem{embedded} A. Demski and S. Garrabrant. \href{https://arxiv.org/abs/1902.09469}{Embedded Agency}. arXiv:1902.09469, Section 3.3.
+\bibitem{usable} Y. Xu, S. Zhao, J. Song, R. Stewart and S. Ermon. \href{https://arxiv.org/abs/2002.10689}{A Theory of Usable Information Under Computational Constraints}. arXiv:2002.10689, 2020.
+\bibitem{wolpert} D. H. Wolpert. \href{https://arxiv.org/abs/0708.1362}{Physical limits of inference}. arXiv:0708.1362, Proposition 1(ii).
+\bibitem{wave} C. B\"ar, N. Ginoux and F. Pf\"affle. \href{https://arxiv.org/abs/0806.1036}{Wave Equations on Lorentzian Manifolds and Quantization}. arXiv:0806.1036, Theorem 3.2.11.
 \end{thebibliography}
 }
 \lead{Materials.}
-\href{https://github.com/effacermonexistence/rcc-lean/tree/v1.2.0}{Versioned source} includes the proof inventory, source digests, both finite enumerators, a JSON challenge tool, and more detailed prior-work notes. RCC and REVAS label the source framework and its adoption rule; the report is self-contained.
+\href{https://github.com/effacermonexistence/rcc-lean/tree/v1.3.0}{Versioned source} includes the proof inventory, source digests, the finite enumerators, a JSON challenge tool, and more detailed prior-work notes. RCC and REVAS label the source framework and its adoption rule; the report is self-contained.
 
 \lead{Contribution and credit.}
 Ben Bae (OmarAGI) supplied the RCC concept, clarified the hierarchy of Collapse and directed the research. Lua (AI collaborator) assisted with formalization, Lean proofs, counterexamples, literature comparison, experiments and writing. Proof checking does not determine historical priority or replace independent peer review.
 
 {\small\textbf{Ben Bae \textperiodcentered{} Lua (AI collaborator) \textperiodcentered{} Omar AGI.}
-Report: \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Code: \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.2.0/LICENSE}{MIT}.}
+Report: \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Code: \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.3.0/LICENSE}{MIT}.}
 \end{document}

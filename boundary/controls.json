@@ -1,0 +1,134 @@
+{
+  "one-suffices": [
+    "¬ GloballyExact (Prod.fst : Bool × Bool → Bool)",
+    "(oneIffImpossible _).mp reverseFails.1"
+  ],
+  "one-not-four": [
+    "¬ Four (Prod.fst : Bool × Bool → Bool) Prod.fst Prod.snd (fun (_ : Bool × Bool → Bool) (_ : Bool) => some false)",
+    "reverseFails.2.2"
+  ],
+  "one-universal": [
+    "∀ embedded : ObserverSpec → Prop, BoundaryAxiom embedded ↔ ∀ o, embedded o → ¬ GloballyExact (total o)",
+    "singleAxiomIff"
+  ],
+  "old-visible-domain": [
+    "∃ p : Local (Nat → Bool) Nat, Four Situation.visible Situation.inner Situation.outer p ∧ Perfect Situation.visible (fun q s => q s.visible) p",
+    "arbitraryFamilyFails"
+  ],
+  "old-menu": [
+    "¬ Selectable RCC.FourCheck.coord",
+    "pooledRecoveryNotEnough.2"
+  ],
+  "hidden-bit": [
+    "¬ Reconstruct (view 3 off) target",
+    "noComputeRepair 3 off 1 (by decide) rfl"
+  ],
+  "below-threshold": [
+    "¬ Exact id (report 3) (budget 2)",
+    "(nextBudget 2).1"
+  ],
+  "at-threshold": [
+    "Exact id (report 3) (budget 3)",
+    "(nextBudget 2).2"
+  ],
+  "unstable": [
+    "¬ Robust id id anyMode Robustness.flip",
+    "instabilityOnly.2.2.2"
+  ],
+  "compensated": [
+    "Robust id id anyMode compensated",
+    "compensationWorks"
+  ],
+  "all-three": [
+    "Robust (view 3 full) target (modes false) (channel 3)",
+    "(jointThreshold 3 3 full false).mpr ⟨fun _ _ => rfl,Nat.le_refl _,rfl⟩"
+  ],
+  "missing-common-mode": [
+    "¬ Separates (fun _ : Bool => ()) id",
+    "noCommonMode.2"
+  ],
+  "variable-report": [
+    "Universal (view 3 full) target (budget 3)",
+    "(changeWithoutBlindness 3 (by decide)).2"
+  ],
+  "loop-axiom": [
+    "¬ BoundaryAxiom RCC.Embedding.Feedback.InLoop",
+    "RCC.Embedding.Feedback.loopCounterexample"
+  ],
+  "product-axiom": [
+    "BoundaryAxiom (fun o => RCC.Embedding.Mediated o ∧ RCC.Embedding.ProductSupport o)",
+    "RCC.Embedding.productBoundary"
+  ],
+  "synchronized": [
+    "¬ Residual (total RCC.Embedding.Feedback.agent)",
+    "RCC.Embedding.Feedback.noResidual"
+  ],
+  "same-wires-initial": [
+    "Residual (total RCC.Embedding.Feedback.before)",
+    "RCC.Embedding.Feedback.beforeBlind"
+  ],
+  "causal-axiom": [
+    "BoundaryAxiom RCC.Embedding.Horizon.OpenFuture",
+    "RCC.Embedding.Horizon.openFutureBoundary"
+  ],
+  "capacity-axiom": [
+    "BoundaryAxiom RCC.Embedding.Size.Outnumbered",
+    "RCC.Embedding.Size.sizeBoundary"
+  ],
+  "same-machine-end": [
+    "Residual (fun s : RCC.Embedding.History.Paths 3 => total RCC.Embedding.Feedback.agent (RCC.Embedding.History.run s 3))",
+    "RCC.Embedding.History.lastOnlyMisses"
+  ],
+  "same-machine-full": [
+    "¬ Residual (@RCC.Embedding.History.transcript 3)",
+    "RCC.Embedding.History.pathExact 3"
+  ],
+  "causal-boundary": [
+    "BoundaryAxiom RCC.Sync.Physical.InScope",
+    "RCC.Sync.Physical.derivedBoundary"
+  ],
+  "arbitrary-deadline": [
+    "∀ t, ¬ Syncs (cone lattice 0 t) (fun f => atTick lattice f t)",
+    "everyCone"
+  ],
+  "neighbor-now": [
+    "¬ Syncs (cone lattice 0 4) (neighbor 4)",
+    "noInstant 4"
+  ],
+  "neighbor-then": [
+    "Syncs (fun f => (here 3 f, here 5 f)) (neighbor 4)",
+    "(oneTick 3).2.1"
+  ],
+  "neighbor-next": [
+    "¬ Syncs (cone lattice 0 5) (neighbor 5)",
+    "(oneTick 3).2.2"
+  ],
+  "finite-side": [
+    "∀ side : Field → Fin 16, ¬ Syncs (fun f => (cone lattice 0 4 f, side f)) (fun f => atTick lattice f 4)",
+    "RCC.Sync.Side.noFiniteSide 4 16"
+  ],
+  "unlimited-side": [
+    "Syncs (fun f => (cone lattice 0 4 f,atTick lattice f 4)) (fun f => atTick lattice f 4)",
+    "fullSideRescue 4"
+  ],
+  "no-erasure-assumption": [
+    "Syncs (fun f : Int → Bool => f 0) (fun f => atTick eraser f 1)",
+    "erasureRescue.2.2"
+  ],
+  "correlated-support": [
+    "∀ r : Rule 3, Syncs (fun b => total (site 3 r) (correlated b)) (fun b => atTick lattice (correlated b) 3)",
+    "correlationRescue 3"
+  ],
+  "unbounded-past": [
+    "¬ Syncs (fun b => history pastZero id (bitWave b)) (fun b => present pastZero halfLine (fun x => -x) id id (bitWave b))",
+    "echoExample"
+  ],
+  "constant-profile": [
+    "Syncs (fun b : Bool => history pastZero id (fun _ => b)) (fun b => present pastZero halfLine (fun x => -x) id id (fun _ => b))",
+    "constantRescue"
+  ],
+  "question-routed": [
+    "∀ q w, Menu.policy q (Menu.observe q w) = some (q w)",
+    "Menu.rightForEveryQuestion"
+  ]
+}

@@ -1,0 +1,27 @@
+-- Adapted from v1.2.0 fidelity/inspect.txt. Read the finished environment
+-- from a separate process. No proof source imports this reader.
+open Lean
+run_cmd do
+  let env ← getEnv
+  let ours := fun (mod : Name) => proofModules.contains mod.toString
+  for (name, info) in env.constants.toList do
+    let some idx := env.getModuleIdxFor? name | continue
+    let mod := env.header.moduleNames[idx.toNat]!
+    if !ours mod then continue
+    let kind := match info with
+      | .axiomInfo _ => "axiom"
+      | .thmInfo _ => "theorem"
+      | .defnInfo _ => "definition"
+      | .ctorInfo _ => "constructor"
+      | .recInfo _ => "recursor"
+      | .inductInfo _ => "inductive"
+      | .opaqueInfo _ => "opaque"
+      | .quotInfo _ => "quotient"
+    let deps := info.getUsedConstantsAsSet.toList.filter fun nm =>
+      match env.getModuleIdxFor? nm with
+      | some ix => ours env.header.moduleNames[ix.toNat]!
+      | none => false
+    let axs ← collectAxioms name
+    let values := [mod.toString, name.toString, kind, String.intercalate "," (deps.map toString),
+                   String.intercalate "," (axs.toList.map toString)]
+    IO.println ("RCCDEP|" ++ String.intercalate "|" values)

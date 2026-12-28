@@ -2,13 +2,24 @@
 
 **Ben Bae (OmarAGI) · Lua (AI 협업자)**
 
-기술 보고서 1.2.0 · [코드 MIT](LICENSE) · [논문 및 해설 CC BY 4.0](REUSE.md) · [BibTeX](references.bib)
+기술 보고서 1.3.0 · [코드 MIT](LICENSE) · [논문 및 해설 CC BY 4.0](REUSE.md) · [BibTeX](references.bib)
 
-[영문 논문 PDF](paper/rcc.pdf) · [원문 가정 및 반례](audit/AUDIT.ko.md) · [후속 연구 해설](study/FINDINGS.ko.md) · [통합 검증 기록](fidelity/evidence/verification.txt)
+[영문 논문 PDF](paper/rcc.pdf) · [원문 가정 및 반례](audit/AUDIT.ko.md) · [후속 연구 해설](study/FINDINGS.ko.md) · [통합 검증 기록](boundary/evidence/verification.txt)
+
+## v1.3.0 · 관찰자가 현재를 완전히 복원할 수 있는가?
+
+**바로 옆 지점의 비트 하나조차 지금은 모를 수 있지만, 한 단계 뒤에는 그때의 값을 정확히 알 수 있다.** 양방향으로 정보를 주고받는 격자에서 이 차이를 증명했다. 그때의 답을 알아내더라도 새 시점의 현재를 식별하는 한계는 다시 생긴다.
+
+- [네 조건과 단일 공리](boundary/lean/Compression.lean#L173): 모든 채널에 같은 구별 불가능한 쌍이 남는다는 조건은 전역적 무오류가 불가능하다는 결론과 동치다. 이를 네 조건 각각과의 동치로 확대하지 않는다.
+- [임베디드 구조의 반례](boundary/lean/Feedback.lean#L139): 환경과 상호작용하더라도 동기화된 현재 상태가 네 가지뿐이면 두 내부 비트로 전부 복원할 수 있다.
+- [국소적 전파에서 공리 도출](boundary/lean/PhysicalBoundary.lean#L88): 모든 관측이 인과 영역에서 오고, 영역 밖 초기값이 따로 달라질 수 있으며, 그 차이가 현재까지 남으면 공동 사각지대가 생긴다. 실제 인간·AI 전체에 이 전제가 성립하는지는 별도의 문제다.
+- [한 단계 지연 정리](boundary/lean/Neighbor.lean#L86) · [한국어 검증 보고서](boundary/README.ko.md) · [전체 정리 색인](boundary/INDEX.md) · [배포본](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.3.0)
+
+기존 149개와 추가 182개를 한 번에 가져와 **46개 모듈, 중복 없는 공개 선언 331개**를 검증한다. 정리·보조정리·반례를 포함한 수다.
 
 ## 원문과 형식화는 같은 주장을 다루는가?
 
-[한국어 감사 판정서](SEMANTIC_FIDELITY_AUDIT.ko.md) · [영문 상세 보고서](SEMANTIC_FIDELITY_AUDIT.md) · [반례별 대조](fidelity/COUNTERMODELS.md) · [새 증명](fidelity/INDEX.md)
+[한국어 감사 판정서](SEMANTIC_FIDELITY_AUDIT.ko.md) · [영문 상세 보고서](SEMANTIC_FIDELITY_AUDIT.md) · [반례별 대조](fidelity/COUNTERMODELS.md) · [v1.2.0 증명](fidelity/INDEX.md)
 
 Collapse는 정보 제약에서 생기는 구조적 추론 실패의 상위 범주다. 오답 자체와 같지 않다. 기존 반례는 유지하되 무엇을 반박하는지 바로잡았다. 원문과 전제가 모두 일치하는 직접 반례는 확인하지 못했으며, 네 조건만으로 무한한 재발이나 일곱 징후 각각의 필연성이 증명된 것도 아니다.
 
@@ -24,7 +35,7 @@ v1.2.0은 이전 공개 선언 77개를 그대로 두고 72개를 추가했다. 
 
 가설로 제안된 환각·불확실성·국소 모순·추론 이탈·대칭 붕괴·자기 수정 시도·재귀적 오해석이 매번 필연적으로 재발한다는 명제는 증명되지 않았다. 불확실성이 계속되는데도 최대 한 번만 틀리는 반례를 그대로 보존했다. [이론과 형식화](RCC.md)
 
-## 가장 중요한 결과
+## 증거를 찾는 비용
 
 확인서가 지정된 서랍에 있거나 아예 없다고 하자. 정해진 방식으로 증거를 건네줄 때는 서랍 번호를 지운 뒤에도 안전하게 고칠 수 있는 사례가 하나도 줄지 않는 모형이 있다. 하지만 스스로 확인서를 찾아야 하고 한 번에 한 서랍만 확인할 수 있다면, 그 번호의 가치는 달라진다.
 
@@ -41,7 +52,7 @@ v1.2.0은 이전 공개 선언 77개를 그대로 두고 72개를 추가했다. 
 Lean 4.19.0과 Python 3.9 이상에서 다음을 실행한다.
 
 ```sh
-git clone --branch v1.2.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
+git clone --branch v1.3.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
 cd rcc-lean
 python3 verify.py
 ```
