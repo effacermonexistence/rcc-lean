@@ -1,0 +1,100 @@
+UTC 2026-12-28T20:15:11.938568+00:00
+Original ZIP and 8 members verified: 7a67ccfc2a4f4220a491be71cff777c9d4ad0eb469bfce48db69bb4d813793a2
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Lean flags: -DwarningAsError=true -o <fresh>/<module>.olean
+
+ original/RCCBoundary.lean 5275 bytes; SHA-256 87612bab69e4f561ab9dbf20eb68d7dd28c81b948e4b9fc8edc4ccff7a3d8f89
+'RCC.noUniformGuarantee' does not depend on any axioms
+'RCC.someTaskCannotBeGuaranteed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.exactCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.partialAccessCanStillBeExact' does not depend on any axioms
+'RCC.hiddenTargetCannotBeGuaranteed' does not depend on any axioms
+Exit: 0
+
+ original/RCCScope.lean 3694 bytes; SHA-256 4125ae56f2fd219592636753f2dd9b2e243ed2b5f53c68212670a498f3963700
+'RCC.familyCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.separatingFamilyBarrier' does not depend on any axioms
+'RCC.restrictedFamilyExact' does not depend on any axioms
+'RCC.soundGateMustHold' does not depend on any axioms
+Exit: 0
+
+ original/RCCDynamics.lean 3112 bytes; SHA-256 292e80474d3bc14b6943f1ae4bf7433a1d1bea274bfe8dc13013eb8a99257be0
+'RCC.Temporal.possiblePersistentFailure' does not depend on any axioms
+'RCC.Temporal.possiblePersistentSuccess' does not depend on any axioms
+'RCC.Temporal.recurrenceBoundary' does not depend on any axioms
+Exit: 0
+
+ RCCPremises.lean 6549 bytes; SHA-256 ac6fde3b425273bced2c97c277d5d3dce68c008c34d59bef4b0b7597e17a919b
+'RCC.Audit.hidden_noDecoder' does not depend on any axioms
+'RCC.Audit.unrestrictedBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Audit.forcedConflict' does not depend on any axioms
+'RCC.Audit.holdIsSound' does not depend on any axioms
+'RCC.Audit.fourDoNotForceFailure' does not depend on any axioms
+'RCC.Audit.atMostOneMistake' depends on axioms: [propext]
+'RCC.Audit.perpetualAmbiguityWithoutRecurrence' depends on axioms: [propext]
+Exit: 0
+
+ RCCRecurrence.lean 4913 bytes; SHA-256 8ef94b26f28e63828418dca0cd75f594d1b7f1553fb0ae95d9cedc774693b1bf
+'RCC.Horizon.finitePrefixesAgree' does not depend on any axioms
+'RCC.Horizon.floorTransfer' does not depend on any axioms
+'RCC.Horizon.recurrenceDoesNotTransfer' does not depend on any axioms
+'RCC.Horizon.noUniformHorizon' does not depend on any axioms
+'RCC.Horizon.forcedFallback' does not depend on any axioms
+'RCC.Horizon.finiteRegressionsCanStarve' does not depend on any axioms
+Exit: 0
+
+ RCCAdoption.lean 5327 bytes; SHA-256 41944a972008a94b3f52416975380f2216045b4a124442c846bf254aa9e87417
+'RCC.REVAS.safe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.fixed_iff' does not depend on any axioms
+'RCC.REVAS.collision_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.repairable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.jointMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.fullRepair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit: 0
+
+ RCCChannels.lean 5028 bytes; SHA-256 f9c43531b09b038d96515eae9bf00a0388f6198bf866cf4eaf974be8a1449f56
+'RCC.REVAS.postprocess_bound' does not depend on any axioms
+'RCC.REVAS.sameViewRecursion' does not depend on any axioms
+'RCC.REVAS.anchor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.compression_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.gatePreservation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.allPolicies_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit: 0
+
+ RCCReduction.lean 5124 bytes; SHA-256 1d04a2f6b84fb461ccf7a80b23c1931be2ff86c474251fd6d0301952d9642e12
+'RCC.Reduction.safetyAsKnowledge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.repairAsLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.sameGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.reverseEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.asPrediction' does not depend on any axioms
+'RCC.Reduction.fullRepairIsFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit: 0
+
+ RCCFutureEvidence.lean 5659 bytes; SHA-256 e6e9e3f5628385202173005cc885bbd88fd9f5f694e7bd5283ac7dbb7963666e
+'RCC.Future.covered_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.pairCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.oneBitCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.binaryTestsSuffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.unrestrictedLimit' does not depend on any axioms
+Exit: 0
+
+ RCCGraph.lean 2153 bytes; SHA-256 2c970aac32ecab4b23463797b31afe5c55242ffc5316ee3ee19c1180c5d7a673
+'RCC.Future.loopFree' does not depend on any axioms
+'RCC.Future.asColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit: 0
+
+ RCCExample.lean 3894 bytes; SHA-256 a88f7b5be51c1d9476b8d18dc292f11f5b0703b956ce99bc11f4c7f4008059af
+'RCC.Example.noEvidencePasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Example.fullEvidencePasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Example.readerExact' does not depend on any axioms
+'RCC.Example.oneBitFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit: 0
+
+Lean PASS: 54 public declarations; 26 without axiom dependencies; 28 using only allowed standard axioms.
+Separate finite cross-check:
+none before [0] after [0]
+full before [0, 1] after [0, 1]
+one bit: raw == 1 before [0, 1] after [0]
+Four labelled worlds. Configurations: 72900
+Criterion / all readouts / pair tests disagreements: 0
+Configurations passing both endpoints but failing an intermediate readout: 792

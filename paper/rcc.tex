@@ -1,0 +1,281 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=0.97in,bottom=0.93in,left=1.05in,right=1.05in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{accent}{HTML}{8A264A}
+\definecolor{ink}{HTML}{172431}
+\definecolor{muted}{HTML}{45576A}
+\hypersetup{pdftitle={Safe Correction under Information Compression},pdfauthor={RCC / OmarAGI},linkcolor=accent,citecolor=accent,urlcolor=accent}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.7pt}
+\renewcommand{\arraystretch}{1.22}
+\setlength{\emergencystretch}{1.6em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{accent}\textbf{RCC}\quad\color{muted}Safe correction under information compression}
+\fancyhead[R]{\small\sffamily\color{muted}Research note \enspace 1.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}OmarAGI \enspace / \enspace Lean 4.19.0}
+\fancyfoot[R]{\footnotesize\sffamily\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\topic}[2]{\par{\small\sffamily\bfseries\color{accent}#1}\par\vspace{1pt}{\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\lead}[1]{\par{\sffamily\bfseries\color{ink}#1}\quad}
+\newcommand{\id}[1]{\texttt{\small #1}}
+\newcommand{\src}[2]{\par{\footnotesize\sffamily\color{muted}Lean\quad\href{https://github.com/effacermonexistence/rcc-lean/blob/v1.0.0/#1.lean}{\texttt{#1.lean}}\quad #2}\par}
+\newcommand{\yes}{\mathsf{true}}
+\newcommand{\no}{\mathsf{false}}
+\newcommand{\botv}{\bot}
+\newcommand{\Rset}{\mathcal R}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\done}{\hfill\(\square\)}
+\begin{document}
+\color{ink}
+\thispagestyle{plain}
+{\sffamily\bfseries\color{accent}RCC \enspace / \enspace OMARAGI\hfill TECHNICAL REPORT \enspace 1.0}
+\par\vspace{12pt}
+{\fontsize{27}{31}\selectfont\bfseries Safe Correction under\\Information Compression\par}
+{\large\color{muted}Passive evidence, active search, and exact test families\par}
+\vspace{5pt}
+{\small\sffamily RCC research artifact\quad\textbar\quad
+\href{https://github.com/effacermonexistence/rcc-lean/tree/v1.0.0}{Code, proofs and reproducibility materials}}
+\par\noindent{\color{accent}\rule{\linewidth}{0.9pt}}
+\lead{Abstract}
+A controller must choose between a baseline and a candidate without losing any correct baseline answer. What must survive compression if the controller will receive more evidence later? We study the set of corrections achievable by a safe controller, not the average accuracy of a particular implementation. For a fixed auxiliary source, we characterize the encodings that preserve this set under every deterministic disclosure. We give the minimum output alphabet and show that a universal battery for a source with \(m\) possible values requires exactly \(m\) multi-valued tests. We then construct a family in which every encoding passes every passive test, yet the optimal worst-case number of active equality queries grows from one to \(n\) when route identity is discarded. The distinction is between receiving evidence and choosing what to ask. Lean proofs and independent finite enumerations accompany the claims.
+
+\lead{A two-route example}
+A receipt exists at the indicated location or nowhere. A fixed report that distinguishes the receipt from absence permits a correction even if the location name was forgotten. But to retrieve the receipt using only single-location lookups, a controller that forgot the name may have to check both locations. Section 6 proves the exact bound for any number of routes.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.40\linewidth}p{.42\linewidth}r@{}}
+\toprule
+\textbf{Question} & \textbf{Result} & \textbf{Section}\\
+\midrule
+What must an encoder retain? & Active hazard supports & 3\\
+Do endpoint tests suffice? & No; five-world separation & 4\\
+How many disclosure tests? & Exactly \(m\), with arbitrary labels & 5\\
+How much active search? & \(\ceil{n/k}\) equality probes & 6\\
+Do errors necessarily recur? & Not from partial access alone & 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{Status}
+This report presents a formal model and research contributions, not a claim of historical priority or empirical model performance. Section 8 gives ways to challenge the results and a concluding assessment.
+
+\newpage
+\topic{01 \quad MOTIVATION}{A decision before the evidence arrives}
+Consider a system that condenses a record before a verifier chooses whether to keep or replace an answer. A compression check that scores only today's output overlooks what a later verifier could do. Even an evaluation that supplies every useful record may conceal the cost of locating one. We separate those questions.
+
+RCC motivates three constraints: a local observation, a protected baseline, and a decision based on available evidence. We use REVAS for the baseline-versus-candidate policy. The formal definitions below, rather than any private instructions or implementation, determine the claims.
+
+\topic{02 \quad MODEL}{Correctness relative to a baseline}
+Let \(S\) be the possible worlds, \(V:S\to X\) the view, \(b(s),d(s)\) the baseline and proposed answer, and \(L(s,y)\) a predicate meaning that answer \(y\) is acceptable. Multiple acceptable answers are allowed. Define
+\[
+\begin{aligned}
+G &= \{s:\neg L(s,b(s))\land L(s,d(s))\},\\
+H &= \{s:L(s,b(s))\land\neg L(s,d(s))\}.
+\end{aligned}
+\]
+These are gains and hazards. Other worlds are neutral for changes in correctness. A gate \(g:X\to\{0,1\}\) delivers the candidate on 1 and the baseline on 0. It is safe if, in every world, a correct baseline implies a correct delivered answer. This is stronger than nonnegative net score.
+
+\lead{Lemma 1 (achievable corrections).}
+The worlds correctable by some safe gate are exactly
+\begin{equation}
+ P(V)=\{s\in G:\ \nexists h\in H,\ V(h)=V(s)\}. \label{repair}
+\end{equation}
+One gate can correct the entire set at once.
+
+\textit{Proof.} A gate that accepts a gain accepts every world with that same view. It cannot be safe if the view contains a hazard. Conversely, allow precisely those views with no hazard. This gate is safe and fixes every gain in \eqref{repair}.\done
+
+This is an information bound. Its existence proof reasons about the possible worlds. It neither supplies an efficient gate nor authorizes feeding reference answers to a deployed verifier. If the entire view is retained, adding a transcript computed deterministically from that view cannot change the bound. It may still help a particular implementation.
+\src{audit/RCCAdoption}{repairable\_iff, jointMaximum, fullRepair\_iff}
+\src{audit/RCCChannels}{postprocess\_bound, sameViewRecursion}
+
+\newpage
+\topic{03 \quad DISCLOSURE}{Which distinctions must survive?}
+Let \(R:S\to Y\) be a fixed source of supplementary evidence. A disclosure \(f:Y\to D\) is a deterministic function; both systems receive the same one. A code \(C:X\to Z\) is robust if, for every \(D,f\),
+\begin{equation}
+ P((V,f\circ R))=P((C\circ V,f\circ R)). \label{ret}
+\end{equation}
+Here a pair denotes the joint observation. The two gates may differ and may be chosen for each disclosure. We keep the world set, baseline, candidate, criterion and source fixed.
+
+Set \(B_x=\{R(h):h\in H,\ V(h)=x\}\). A view \(x\) is \emph{active} if some \(s\in G\) with \(V(s)=x\) has \(R(s)\notin B_x\). Such a gain is correctable under full disclosure. If \(x\) is inactive, no disclosure permits a gain there.
+
+\lead{Theorem 2 (robust retention).}
+Equation \eqref{ret} holds for all disclosures if and only if
+\begin{equation}
+ x\text{ active},\quad C(x)=C(y)\quad\Longrightarrow\quad B_y\subseteq B_x. \label{support}
+\end{equation}
+
+\textit{Proof.} Let \(s\) witness activity at \(x\). If \(b\in B_y\setminus B_x\) and \(x,y\) merge, reveal whether the raw value belongs to \(\{R(s),b\}\). Neither value is a hazard value at \(x\), so \(s\) is repairable there. After compression a hazard at \(y\) blocks it. Conversely, under \eqref{support} a merged hazard matching a previously repairable gain's disclosure would have a raw value already present among hazards at the original view. That gain would not have been repairable. Compression alone cannot create new repairs.\done
+
+\lead{Corollary 3 (minimum alphabet).}
+For finite views, let \(\mathcal B\) be the distinct active hazard sets. The minimum number of code symbols is
+\[
+ |\mathcal B|+\mathbf 1\{\exists y:\ \forall B\in\mathcal B,\ B_y\not\subseteq B\}.
+\]
+Two merged active views must have equal hazard sets by applying \eqref{support} both ways. Assign one symbol to each distinct set, place inactive views under any active superset, and use one spare symbol for all remaining views. Such a spare is necessary exactly in the indicated case. The Lean statement gives a sufficient palette and an injection into any valid alphabet, without assuming finiteness.
+\src{audit/RCCFutureEvidence}{pairCriterion, oneBitCriterion, covered\_suffices}
+\src{study/RCCAlphabet}{supportCriterion, minimumAlphabet}
+
+\newpage
+\topic{04 \quad SEPARATION}{Two endpoint checks can both pass}
+
+The following example holds the five worlds and the evidence source fixed. Both encoders use three symbols. The number of gains and hazards per symbol is identical under the two encoders. Nevertheless, only the left encoding is robust.
+
+\begin{center}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+World & Role & View \(V\) & Source \(R\) & Left & Right\\
+\midrule
+easy & gain & 0 & 0 & 0 & 0\\
+hard & gain & 1 & 0 & 1 & 1\\
+old & hazard & 1 & 1 & 1 & 1\\
+shadow & hazard & 2 & 1 & 1 & 2\\
+other & hazard & 3 & 2 & 2 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Proposition 4 (matched separation).}
+Without supplementary evidence, only \emph{easy} can be repaired. With full evidence, both gains can be repaired. These conclusions hold before compression and for both encoders. Now reveal just the bit \(f(r)=\mathbf 1\{r=1\}\).
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Disclosure & Original & Left & Right\\
+\midrule
+None & easy & easy & easy\\
+Full & easy, hard & easy, hard & easy, hard\\
+\(R=1\)? & easy, hard & easy, hard & \textcolor{accent}{\textbf{easy only}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textit{Proof.} At view 1 the bit separates \emph{hard} from \emph{old}. The left code groups these with \emph{shadow}, which has the same raw value as \emph{old}; this introduces no new hazard value. The right code instead groups them with \emph{other}. Its value 2 and the gain's value 0 both give bit 0. The new collision blocks the gain. By Theorem 2 the left code works for every disclosure. The two active sets are \(\varnothing\) and \(\{1\}\); the remaining hazard set \(\{2\}\) needs a spare. The left code is therefore optimal.\done
+
+There is no violation of monotonicity. For a fixed encoding, adding evidence does not remove a repair. What changes is the \emph{gap} between two representations at the same intermediate disclosure. The example separates the endpoint criterion, not every existing mathematical framework.
+
+\lead{Try it.} Run \id{python3 examples/challenge.py}. It enumerates all five partitions and every Boolean gate on the resulting observation classes. Change the JSON to challenge the criterion with a new finite instance.
+\src{study/RCCSeparation}{staticMatch, leftAlways, rightNoSignal, rightFullSignal, bitSeparates}
+
+\newpage
+\topic{05 \quad UNIVERSAL TESTS}{A sharp bound on the number of readouts}
+Suppose \(Y\) has \(m\geq1\) values. Fix a family of tests \emph{before} knowing the trial, view, code or assignment of raw values to worlds. Each test supplies one partition of \(Y\) and checks the entire equality \eqref{ret} for that partition. Multiple output labels are permitted. A family is universal if passing it implies robustness for every instance.
+
+\lead{Theorem 5 (cell criterion).}
+A test family is universal if and only if every singleton and every unordered pair of distinct values occurs as a whole cell of some test.
+
+\textit{Sufficiency.} If \eqref{ret} fails, a gain with value \(a\) and a merged hazard with value \(b\) have the same disclosure. No hazard in the gain's original view lies in their disclosure cell. Shrinking this cell to \(\{a,b\}\) preserves the loss no matter how the other cells are partitioned.
+
+\textit{Necessity.} For any demanded cell \(\{a,b\}\), place a gain of value \(a\) in the first view, with hazards at every raw value outside that cell. Put one hazard of value \(b\) in a second view and merge the views. The gain is repairable before and blocked after exactly when the cell containing \(a\) includes \(b\) and includes no outside value. This is precisely the demanded cell. The argument includes \(a=b\). Neutral guard rows in the formalization do not affect either side.\done
+
+\lead{Theorem 6 (minimum battery).}
+Exactly \(m\) tests are necessary and sufficient. Fix \(a\). It must appear once alone and once with each of its \(m-1\) partners. Each test can supply only one cell containing \(a\), giving the lower bound. For the matching construction, index the values modulo \(m\). In round \(k\), pair \(x\) with \(k-x\) modulo \(m\), using a singleton for a fixed point. This map is an involution, and the pair \(a,b\) appears in round \(a+b\) modulo \(m\).\done
+
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Example, \(m=4\)& Round 0 & Round 1 & Round 2 & Round 3\\
+\midrule
+Cells & 0 / 13 / 2 & 01 / 23 & 02 / 1 / 3 & 03 / 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here 13 means the pair \(\{1,3\}\). This is a count of partition tests, not instances, model calls, bits, or elapsed time. A single binary disclosure can expose a loss, but that does not make a particular binary disclosure sufficient for all instances.
+\src{study/RCCBattery}{isolatingTrial, universal\_iff\_hits, indexLowerBound}
+\src{study/RCCRounds}{roundsHit, roundsNecessary, optimalRounds}
+
+\newpage
+\topic{06 \quad ACTIVE SEARCH}{The cost of choosing the evidence}
+
+There are \(n\geq1\) routes. A world is \((i,b)\) with \(1\leq i\leq n\) and a Boolean \(b\). The initial view is \(i\); the correct answer is \(b\). The baseline always says false and the candidate always says true. Let \(R(i,1)=i\) and \(R(i,0)=\botv\), an additional value denoting absence.
+
+\lead{Proposition 7 (all passive disclosures).}
+Every encoding of \(i\), even a constant one, preserves the repair set under every fixed deterministic disclosure \(f\). The gain on route \(i\) is correctable precisely if \(f(i)\ne f(\botv)\). Every view contains a hazard of the same raw value \(\botv\), so the condition is independent of how views are merged.\done
+
+\lead{The active protocol.}
+The controller has only a code symbol. It may ask whether \(R=j\) for a single index \(j\) at unit cost. It can stop or choose its next probe based on earlier responses. It receives no free source value or aggregate existence test. The goal is to protect every baseline success and recover every gain. Here that means correctly returning \(b\) on every world.
+
+\lead{Theorem 8 (active capacity).}
+For positive \(n,k,q\), some encoding into at most \(k\) symbols and some adaptive decision policy of worst-case depth at most \(q\) achieve this goal if and only if
+\[
+                         n\leq kq.
+\]
+Thus the optimal worst-case cost is \(\ceil{n/k}\).
+
+\textit{Lower bound.} For each symbol follow the path of all negative answers. Every route mapped to that symbol must occur on this path. Otherwise a positive world on an unasked route gives exactly the transcript of an absence world, yet requires the opposite answer. Assign each route the pair consisting of its symbol and first probe position. This is an injection into \(kq\) slots.
+
+\textit{Upper bound.} Split the routes into at most \(k\) groups of size at most \(q\). Retain the group and scan its members, accepting on the first positive answer and falling back otherwise.\done
+
+\lead{Consequence.}
+Keeping \(n\) symbols permits one probe; keeping one requires \(n\). Proposition 7 still holds in both cases. This is a representation gap with adaptivity allowed on both sides. If a unit-cost probe asks whether \(R\ne\botv\), one query suffices regardless of the encoding. This modified problem is a useful control, not a counterexample to Theorem 8.
+\src{study/RCCActive}{allPassive, capacityNecessary, capacitySufficient, exactCapacity, activeGap}
+
+\newpage
+\topic{07 \quad BOUNDARIES}{What the model does not force}
+
+\lead{Hidden state versus a hidden answer.}
+For a nonempty answer type, an unrestricted correct function of the observation exists precisely when the answer is constant on each observation class. This is standard factorization \cite{lean}. Restrict the domain to gains and hazards with desired decisions 1 and 0. Then safe recovery of every gain is just partial binary separation. Conversely, any two disjoint classes can be represented as a baseline and candidate trial with neutral rows elsewhere.
+
+The RCC assumptions are modeled as inaccessible internal and external features, absence of a full decoder, and a forced local decision. Even one inaccessible feature already rules out a full decoder. If all Boolean questions about the hidden state are admitted, some question cannot be answered uniformly. If only questions about a public natural number are admitted, two further hidden bits need not prevent perfect accuracy. Knowledge of a prerequisite for a local action is a related existing constraint \cite{moses}.
+\src{audit/RCCPremises}{hidden\_noDecoder, unrestrictedBarrier, forcedConflict, fourDoNotForceFailure}
+\src{audit/RCCReduction}{sameGate, reverseEncoding, fullRepairIsFactorization}
+
+\lead{Possible error versus recurring error.}
+Consider a deterministic next-bit policy that sees the true past. Compare all infinite binary sequences with sequences eventually equal to zero. Every finite prefix of either is a prefix in both classes. A violation of a pointwise floor has a finite witness and transfers. Recurrence need not: in the first class, answering opposite the policy recursively constructs one stream on which the policy is always wrong. In the second, predicting zero is eventually correct on every stream. A different finite error witness at each horizon is not a single infinite run.
+
+Even on a fixed all-zero run there can always be a possible next 1: allow streams with at most one pulse. A constant-zero predictor still makes at most one mistake on every admissible run. These distinctions accord with earlier work on safety, liveness and next-value prediction \cite{alpern,belot}. They do not establish that all proposed behavioral signatures recur.
+\src{audit/RCCRecurrence}{floorTransfer, recurrenceDoesNotTransfer, noUniformHorizon}
+
+\lead{Relation to prior work.}
+Region-preserving reduction \cite{miao}, robust signal comparisons \cite{bfk} and graph-based compression \cite{feizi} provide related mathematical descriptions. Decision-tree costs \cite{saettler} and dynamic information states \cite{ais} already distinguish decisions from observation dynamics. Our claim concerns the specific repair objective, its universal test family and its separation from active cost, not the invention of graph coloring or adaptive search.
+
+\newpage
+\topic{08 \quad VERIFICATION}{How to challenge the results}
+
+The distribution contains the complete formal source, two frozen research packages, and a joint checker. The paper uses the same definitions as the accompanying Lean modules. A reader can challenge that correspondence even if every proof compiles.
+
+\lead{Protocol.}
+With Lean 4.19.0 and Python 3.9 or later, run \id{python3 verify.py}. It checks source hashes, compiles the unique modules in a fresh directory, imports them together, inspects axiom dependencies and attempts a deliberately impossible two-route claim. The latter must be rejected at the false inequality. The script then runs finite comparisons independent of the Lean proofs. No hosted models, accounts or training records are needed.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.53\linewidth}rl@{}}
+\toprule
+Cross-check & Cases & Disagreements\\
+\midrule
+Minimum alphabet, four worlds & 18,225 & 0\\
+Isolating trials, \(1\leq m\leq 6\) & 5,230 & 0\\
+Passive comparisons, \(1\leq n\leq 5\) & 11,423 & 0\\
+Optimal active costs, \(1\leq n\leq 7\) & 28 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are finite checks on constructed mathematical instances, not empirical error rates. The two research packages contain 54 and 40 public declarations respectively with 17 shared, hence 77 distinct declarations, including lemmas. The number is inventory, not evidence of novelty.
+
+\lead{What would change the assessment?}
+A gain lost while condition \eqref{support} holds, a universal battery with fewer than \(m\) tests under the specified quantifiers, or a depth-\(q\) policy serving \(n>kq\) under the stated probe menu would contradict the respective statements. Report the smallest witness, view and code, permitted readouts or queries, and baseline and candidate outcomes. A paper proving the same result under equivalent definitions would alter the originality assessment even if the proofs remain correct.
+
+\topic{09 \quad CONCLUSION}{Keep the information needed to ask}
+In this model, preserving every passively attainable correction does not bound the price of finding the evidence. The same family admits an exact static retention test and an arbitrarily large active search penalty. A compression evaluation should therefore distinguish the evidence supplied to a system from the evidence it must acquire. The size of this effect in deployed agents remains an empirical question.
+
+\newpage
+\topic{BIBLIOGRAPHY}{Sources and reproducibility}
+The links below give the mathematical context for the report. The accompanying source package also includes a comparison by claim, with the scope and assumptions of each comparison.
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{6pt}
+\bibitem{lean} Mathlib contributors. \href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/Basic.html}{\texttt{Function.factorsThrough\_iff}}. Mathlib.Logic.Function.Basic. Used for mathematical comparison, not imported by the proofs.
+\bibitem{moses} Y. Moses. \href{https://arxiv.org/abs/1606.07525}{Relating Knowledge and Coordinated Action: The Knowledge of Preconditions Principle}. 2016, Theorem 3.1.
+\bibitem{alpern} B. Alpern and F. B. Schneider. \href{https://www.cs.cornell.edu/fbs/publications/DefLiveness.pdf}{Defining Liveness}. Information Processing Letters 21, 181--185, 1985.
+\bibitem{belot} G. Belot. \href{https://doi.org/10.1016/j.tcs.2020.09.013}{Absolutely no free lunches!} Theoretical Computer Science, Section 3.
+\bibitem{miao} D. Q. Miao, Y. Zhao, Y. Y. Yao, H. X. Li and F. F. Xu. \href{https://iip.tongji.edu.cn/2009INS_MDQ.pdf}{Relative reducts in consistent and inconsistent decision tables of the Pawlak rough set model}. Information Sciences 179, 4140--4150, 2009.
+\bibitem{bfk} B. Brooks, A. Frankel and E. Kamenica. \href{https://doi.org/10.1257/aer.20230430}{Comparisons of Signals}. American Economic Review 114(9), 2981--3006, 2024.
+\bibitem{feizi} S. Feizi and M. M\'edard. \href{https://arxiv.org/abs/1011.5496}{On Network Functional Compression}. arXiv:1011.5496, 2010. See the multi-functional characteristic graph.
+\bibitem{saettler} A. Saettler, E. Laber and F. Cicalese. \href{https://arxiv.org/abs/1406.3655}{Trading off Worst and Expected Cost in Decision Tree Problems and a Value Dependent Model}. arXiv:1406.3655, 2014.
+\bibitem{ais} J. Subramanian, A. Sinha, R. Seraj and A. Mahajan. \href{https://www.jmlr.org/papers/volume23/20-1165/20-1165.pdf}{Approximate Information State for Approximate Planning and Reinforcement Learning in Partially Observed Systems}. Journal of Machine Learning Research 23, 1--83, 2022.
+\end{thebibliography}
+}
+\lead{Materials.}
+\href{https://github.com/effacermonexistence/rcc-lean/tree/v1.0.0}{Versioned source} includes the proof inventory, source digests, both finite enumerators, a JSON challenge tool, and more detailed prior-work notes. RCC and REVAS label the source framework and its adoption rule; the report is self-contained.
+
+\lead{Preparation.}
+The formalization, examples and writing were developed with AI assistance. Machine checking concerns the Lean statements; it is distinct from independent review of the mathematical modeling, historical priority or real-world performance.
+\end{document}

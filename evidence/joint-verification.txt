@@ -1,0 +1,131 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Original archive and source manifests: OK
+Audit 54 | study 40 | identical overlap 17 | distinct 77
+Checking audit/original/RCCBoundary.lean 87612bab69e4f561ab9dbf20eb68d7dd28c81b948e4b9fc8edc4ccff7a3d8f89
+Checking audit/original/RCCDynamics.lean 292e80474d3bc14b6943f1ae4bf7433a1d1bea274bfe8dc13013eb8a99257be0
+Checking audit/original/RCCScope.lean 4125ae56f2fd219592636753f2dd9b2e243ed2b5f53c68212670a498f3963700
+Checking audit/RCCPremises.lean ac6fde3b425273bced2c97c277d5d3dce68c008c34d59bef4b0b7597e17a919b
+Checking audit/RCCRecurrence.lean 8ef94b26f28e63828418dca0cd75f594d1b7f1553fb0ae95d9cedc774693b1bf
+Checking audit/RCCAdoption.lean 41944a972008a94b3f52416975380f2216045b4a124442c846bf254aa9e87417
+Checking audit/RCCChannels.lean f9c43531b09b038d96515eae9bf00a0388f6198bf866cf4eaf974be8a1449f56
+Checking audit/RCCReduction.lean 1d04a2f6b84fb461ccf7a80b23c1931be2ff86c474251fd6d0301952d9642e12
+Checking audit/RCCFutureEvidence.lean e6e9e3f5628385202173005cc885bbd88fd9f5f694e7bd5283ac7dbb7963666e
+Checking audit/RCCGraph.lean 2c970aac32ecab4b23463797b31afe5c55242ffc5316ee3ee19c1180c5d7a673
+Checking audit/RCCExample.lean a88f7b5be51c1d9476b8d18dc292f11f5b0703b956ce99bc11f4c7f4008059af
+Checking study/RCCAlphabet.lean 73124777b3fbd5b1f1f9894e2a1469cc752eed2c8be61c142bbb28046133f208
+Checking study/RCCSeparation.lean cca01dd17745c383224ce47581b972f27ceb6e92b704fdcca12b9628caa353ce
+Checking study/RCCBattery.lean 3310d3bf8780f834bbf2bc04ced290d75b171062ed58db1239dc53d656936243
+Checking study/RCCRounds.lean 5b61b9a46a3c36f2bcff278f582326ad3905363ba880f7a104b4d9b6d806c835
+Checking study/RCCActive.lean bfd0a6643d14341a7407918269f772bb833864e9867815569f97ade032fc5a2d
+'RCC.noUniformGuarantee' does not depend on any axioms
+'RCC.someTaskCannotBeGuaranteed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.exactCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.partialAccessCanStillBeExact' does not depend on any axioms
+'RCC.hiddenTargetCannotBeGuaranteed' does not depend on any axioms
+'RCC.Temporal.possiblePersistentFailure' does not depend on any axioms
+'RCC.Temporal.possiblePersistentSuccess' does not depend on any axioms
+'RCC.Temporal.recurrenceBoundary' does not depend on any axioms
+'RCC.familyCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.separatingFamilyBarrier' does not depend on any axioms
+'RCC.restrictedFamilyExact' does not depend on any axioms
+'RCC.soundGateMustHold' does not depend on any axioms
+'RCC.Audit.hidden_noDecoder' does not depend on any axioms
+'RCC.Audit.unrestrictedBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Audit.forcedConflict' does not depend on any axioms
+'RCC.Audit.holdIsSound' does not depend on any axioms
+'RCC.Audit.fourDoNotForceFailure' does not depend on any axioms
+'RCC.Audit.atMostOneMistake' depends on axioms: [propext]
+'RCC.Audit.perpetualAmbiguityWithoutRecurrence' depends on axioms: [propext]
+'RCC.Horizon.finitePrefixesAgree' does not depend on any axioms
+'RCC.Horizon.floorTransfer' does not depend on any axioms
+'RCC.Horizon.recurrenceDoesNotTransfer' does not depend on any axioms
+'RCC.Horizon.noUniformHorizon' does not depend on any axioms
+'RCC.Horizon.forcedFallback' does not depend on any axioms
+'RCC.Horizon.finiteRegressionsCanStarve' does not depend on any axioms
+'RCC.REVAS.safe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.fixed_iff' does not depend on any axioms
+'RCC.REVAS.collision_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.repairable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.jointMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.fullRepair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.postprocess_bound' does not depend on any axioms
+'RCC.REVAS.sameViewRecursion' does not depend on any axioms
+'RCC.REVAS.anchor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.compression_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.gatePreservation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.allPolicies_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.safetyAsKnowledge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.repairAsLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.sameGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.reverseEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.asPrediction' does not depend on any axioms
+'RCC.Reduction.fullRepairIsFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.covered_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.pairCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.oneBitCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.binaryTestsSuffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.unrestrictedLimit' does not depend on any axioms
+'RCC.Future.loopFree' does not depend on any axioms
+'RCC.Future.asColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Example.noEvidencePasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Example.fullEvidencePasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Example.readerExact' does not depend on any axioms
+'RCC.Example.oneBitFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Alphabet.supportCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Alphabet.achievable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Alphabet.unavoidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Alphabet.minimumAlphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Separation.staticMatch' does not depend on any axioms
+'RCC.Separation.leftAlways' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Separation.rightNoSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Separation.rightFullSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Separation.bitSeparates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.isolatingTrial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.universal_iff_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.indexLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.roundsHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.roundsSuffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.injectionSize' depends on axioms: [propext, Quot.sound]
+'RCC.Battery.roundsNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.optimalRounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Active.allPassive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Active.capacityNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Active.capacitySufficient' depends on axioms: [propext]
+'RCC.Active.exactCapacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Active.activeGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint Lean check: 77 distinct public declarations; 27 without axioms
+Negative control: rejected Works 2 1 1 at the false inequality
+Replaying audit/check_small.py
+none before [0] after [0]
+full before [0, 1] after [0, 1]
+one bit: raw == 1 before [0, 1] after [0]
+Four labelled worlds. Configurations: 72900
+Criterion / all readouts / pair tests disagreements: 0
+Configurations passing both endpoints but failing an intermediate readout: 792
+Replaying study/enumerate_cases.py
+Raw readout     Original  Left  Right   [world 0 = easy, 1 = hard]
+none            [0] [0] [0]
+full            [0, 1] [0, 1] [0, 1]
+r == 1          [0, 1] [0, 1] [0]
+Exact alphabet vs exhaustive gates and encoders: 18225 trials; 72900 trial-encoder cases; 0 differences
+Isolating trials vs every partition, m=1..6: 5230 cases; 0 differences
+m = 1 all partitions = 1 min unrestricted = 1 min binary = 1
+m = 2 all partitions = 2 min unrestricted = 2 min binary = 2
+m = 3 all partitions = 5 min unrestricted = 3 min binary = 3
+m = 4 all partitions = 15 min unrestricted = 4 min binary = 7
+m = 5 all partitions = 52 min unrestricted = 5 min binary = 15
+m = 6 all partitions = 203 min unrestricted = 6 min binary = 21
+Explicit round construction checked for m=1..100; 0 missing or duplicate target blocks
+n = 1 optimal worst-case probes by k = 1..n: [1]
+n = 2 optimal worst-case probes by k = 1..n: [2, 1]
+n = 3 optimal worst-case probes by k = 1..n: [3, 2, 1]
+n = 4 optimal worst-case probes by k = 1..n: [4, 2, 2, 1]
+n = 5 optimal worst-case probes by k = 1..n: [5, 3, 2, 2, 1]
+n = 6 optimal worst-case probes by k = 1..n: [6, 3, 2, 2, 2, 1]
+n = 7 optimal worst-case probes by k = 1..n: [7, 4, 3, 2, 2, 2, 1]
+Passive partition/encoding comparisons (n<=5): 11423 mismatches: 0
+Active minimax optima (n<=7): 28 mismatches: 0
+{"encoder": "left", "checked": 5, "criterion": true, "losses": []}
+{"encoder": "right", "checked": 5, "criterion": false, "losses": [[[0, 1, 0], ["hard"]]]}
+PASS: frozen sources, Lean, negative control, enumerations and example

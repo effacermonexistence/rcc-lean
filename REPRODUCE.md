@@ -1,0 +1,77 @@
+# Reproduce the results
+
+## 1. Get the artifact
+
+Use the [v1.0.0 release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.0.0) or the following command. No GitHub login is required.
+
+```sh
+git clone --depth 1 --branch v1.0.0 https://github.com/effacermonexistence/rcc-lean.git
+cd rcc-lean
+git rev-parse HEAD
+```
+
+The root [SHA256SUMS.txt](SHA256SUMS.txt) covers every tracked file except itself. From the checkout root run `shasum -a 256 -c SHA256SUMS.txt` on macOS, or `sha256sum -c SHA256SUMS.txt` on Linux. A digest establishes byte identity relative to the manifest, not originality or publication time. For an exact citation record the commit as well as the tag.
+
+## 2. Verify with Lean
+
+Use Python 3.9 or later, and [Lean 4.19.0](https://github.com/leanprover/lean4/releases/tag/v4.19.0). With [Elan](https://github.com/leanprover/elan) installed, the checked-in `lean-toolchain` selects the version. You can also give the verifier the path to an existing binary. With the toolchain installed, verification can run offline. There is no Lake build, mathlib download, paid call, benchmark, password or key.
+
+```sh
+lean --version
+python3 verify.py
+# If needed instead: python3 verify.py --lean /absolute/path/to/bin/lean
+```
+
+The verifier checks the embedded manifests and original ZIP, deduplicates the three shared modules by name and digest, and compiles in dependency order with warnings treated as errors. It imports the 16 modules together, runs `#print axioms` on all 77 public theorem declarations, and rejects unexpected dependencies. The explicit allowed list is `propext`, `Classical.choice`, `Quot.sound`. This is not an assertion that all proofs are constructive. See [Lean's discussion of axioms](https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/). No `sorry`, declared project axioms, or native-decision proofs are used.
+
+An invalid temporary theorem exercises the negative control: two routes cannot be served with one retained symbol and one equality probe. Its arithmetic goal must be rejected. The positive proof of the general bound is checked separately. Expect exit code 0 and this final line:
+
+```text
+PASS: frozen sources, Lean, negative control, enumerations and example
+```
+
+[Joint output](evidence/joint-verification.txt) records this run. Release checksums are separate from Lean verification. For a deliberate scratch edit, use `python3 verify.py --experiment` on a copy. It skips historical source hashes but still checks Lean, inventory, the negative control and finite tests. Do not describe scratch results as verification of the frozen version.
+
+## 3. Check without trusting the Python wrapper
+
+Read a theorem directly in the [index](THEOREMS.md). For the primary active-search result, this minimal shell path writes only to a new temporary folder. Use a POSIX shell from the root:
+
+```sh
+set -eu
+D="$(mktemp -d)"
+export LEAN_PATH="$D"
+cd study
+for M in RCCAdoption RCCChannels RCCFutureEvidence RCCBattery RCCRounds RCCActive; do
+    lean -DwarningAsError=true -o "$D/$M.olean" "$M.lean"
+done
+printf '%s\n' 'import RCCActive' '#check RCC.Active.allPassive' '#check RCC.Active.exactCapacity' '#print axioms RCC.Active.exactCapacity' > "$D/Inspect.lean"
+lean "$D/Inspect.lean"
+```
+
+Compare the definitions of `Retains`, `Works`, `run` and `depth` with the [paper](paper/rcc.pdf), not only the theorem names. Compiling a proposition is not a test of its fidelity to the prose.
+
+## 4. Replay the component packages
+
+| Package | Command | Earlier record |
+|---|---|---|
+| First proofs | `python3 audit/original/verify.py` | [12 declarations](audit/original/verification.txt) |
+| Assumptions and reductions | `python3 audit/verify.py` | [54 including the first 12](audit/evidence/verification.txt) |
+| Contribution study | `python3 study/verify.py` | [40 including 17 reused](study/verification.txt) |
+
+All three accept `--lean /path/to/lean`. Original archives are also available from the release. The original file and section references in the historical notes identify provenance; readers need no private document to review the mathematical definitions or proofs.
+
+## 5. Finite checks without Lean
+
+```sh
+python3 audit/check_small.py
+python3 study/enumerate_cases.py
+python3 examples/challenge.py
+```
+
+- Four labelled worlds: 18,225 assignments of roles, view and raw partition, covering 72,900 trial/encoder combinations. Of those combinations 792 pass both endpoints yet lose a repair under an intermediate disclosure.
+- Missing-cell witnesses: 5,230 checks for source sizes 1 to 6. Minimum test counts by exhaustive cover for those sizes are 1, 2, 3, 4, 5, 6 with arbitrary outputs, versus 1, 2, 3, 7, 15, 21 with Boolean outputs. Explicit round construction checked through size 100.
+- Active example: 11,423 passive partition/encoding comparisons for up to five routes and 28 minimax optima for up to seven routes. Counts refer to these exact generators, not independent replications or empirical frequencies.
+
+## 6. Build the paper
+
+From the root, run `cd paper && tectonic --untrusted rcc.tex`. The release PDF was built with Tectonic 0.17.0. The first typesetting run can require network access for TeX resources. Rebuilding the PDF is optional and outside the proof check. PDF hashes need not match after rebuilding with a different TeX bundle or timestamp.

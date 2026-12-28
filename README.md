@@ -1,0 +1,85 @@
+# Safe Correction under Information Compression
+
+**RCC / OmarAGI · Research note 1.0 · Lean 4.19.0**
+
+[Read the paper (PDF)](paper/rcc.pdf) · [Reproduce the proofs](REPRODUCE.md) · [Challenge a result](FALSIFY.md) · [Theorem index](THEOREMS.md) · [한국어](README.ko.md)
+
+A system can forget **where to look** without losing any ability to evaluate evidence it is given. How expensive can that distinction be?
+
+## Main result
+
+Suppose a receipt is at a designated location or absent. A controller can inspect one location per query. We construct a family in which **every compression preserves every passively achievable safe correction**, yet forgetting the location can raise the optimal worst-case search cost from one query to *n*.
+
+For *n* routes, at most *k* retained symbols and depth budget *q*, there exists an encoding and an adaptive policy covering every improvement with no regression exactly when
+
+$$n \le kq.$$
+
+| Locations | Retained symbols | Minimum worst-case queries |
+|---:|---:|---:|
+| 100 | 100 | 1 |
+| 100 | 10 | 10 |
+| 100 | 1 | 100 |
+
+These are consequences of the [equality-query theorem](study/RCCActive.lean), not measurements of a deployed model. A single cheap “does a receipt exist anywhere?” query would change the problem and remove the gap.
+
+## Verify independently
+
+With Git, Python 3.9+ and Lean 4.19.0 available:
+
+```sh
+git clone --branch v1.0.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
+cd rcc-lean
+python3 verify.py
+```
+
+No account, API key, benchmark answers, external Python package or mathlib dependency is required. [Installation, direct compiler commands and expected output](REPRODUCE.md) · [Local verification record](evidence/joint-verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml)
+
+## A counterexample you can change
+
+```sh
+python3 examples/challenge.py
+```
+
+Two encodings match per-symbol gain and hazard counts. Both pass the no-evidence and full-evidence checks. A third disclosure, *“is the raw value 1?”*, separates them:
+
+| Repairs attainable with no regression | Original view | Left | Right |
+|---|---|---|---|
+| No extra information | easy | easy | easy |
+| Full information | easy, hard | easy, hard | easy, hard |
+| One bit | easy, hard | easy, hard | **easy only** |
+
+The program tries all five evidence partitions and enumerates the gates. Change [the five worlds](examples/five.json) or provide another instance. [How to report a counterexample](FALSIFY.md)
+
+## Results and proof boundaries
+
+The model fixes the possible worlds, baseline answer, candidate answer and criterion. **Safe** means never losing an individual success of the baseline. **Repairable** means a safe selector exists; it need not be an efficient deployed algorithm. The original boundary conditions are operationalized in [the assumptions audit](audit/RCCPremises.lean).
+
+| Question | Finding | Formal source |
+|---|---|---|
+| Is incomplete access enough to force an error on a given task? | No. The missing distinction must matter to the answer. | [Premises](audit/RCCPremises.lean) |
+| Do indefinite ambiguity and arbitrarily long error histories force repeated errors on one admissible run? | No. Two classes can share every finite prefix and differ on recurrence. | [Horizon](audit/RCCRecurrence.lean) |
+| Which corrections can a safe gate make? | Exactly those gains whose observation class contains no hazard. | [Adoption](audit/RCCAdoption.lean) |
+| Can a compressed view survive all future disclosures of a fixed source? | Yes, exactly under a hazard-support inclusion condition. There is a matching minimum symbol count. | [Alphabet](study/RCCAlphabet.lean) |
+| How many whole-partition tests suffice for *m* raw values? | Exactly *m* in the worst case for a fixed universal battery with multi-valued outputs. | [Necessity](study/RCCBattery.lean) · [Construction](study/RCCRounds.lean) |
+| Does passive preservation protect active search cost? | No. The family above has an unbounded multiplicative gap as *n* grows. | [Active search](study/RCCActive.lean) |
+
+## Contribution and provenance
+
+The contribution we put forward is the **combination of a one-sided correction objective, an exact disclosure-test criterion and the separation from active search cost**. Factorization, partial binary classification, graph coloring and decision trees are established tools. We give the reductions, rather than counting the use of those tools as novelty. [Prior work and equivalences](audit/PRIOR-WORK.md) · [Closest comparisons and open priority questions](study/COMPARISON.md)
+
+The formal claims are conditional. Neither the inevitability of seven behavioral signatures nor a particular token saving or accuracy increase in an LLM follows from them. A prior result with equivalent hypotheses and conclusions would change the novelty assessment.
+
+### Evidence trail
+
+1. [Original formalization](audit/original/) — 12 declarations, original archive, checksums and build record.
+2. [Assumptions and reductions](audit/) — 54 declarations **including** those 12, with countermodels.
+3. [Contribution study](study/) — 40 declarations, 17 shared with the audit, 23 additional.
+4. [Joint check](evidence/joint-verification.txt) — **77 distinct public declarations in 16 distinct modules**, including lemmas. Three shared modules are byte-identical. Finite enumeration is a separate check, not a count of discoveries.
+
+[LaTeX source](paper/rcc.tex) · [Release archives](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.0.0) · [Checksums](SHA256SUMS.txt)
+
+The formalization, writing and checks were prepared with AI assistance. The package contains the mathematical model and all inputs required for verification, not private operational prompts, product source or credentials.
+
+## Conclusion
+
+Giving a system evidence and asking it to find evidence test different capabilities. In the model above, preserving every possible safe correction for each supplied readout still permits an arbitrarily large increase in the cost of locating that evidence. Test both capabilities before treating a compressed representation as operationally equivalent.

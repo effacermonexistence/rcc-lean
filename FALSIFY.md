@@ -1,0 +1,51 @@
+# How to challenge this research
+
+A useful objection can be a countermodel, a discrepancy between prose and a formal statement, a failure to reproduce, or a prior result. They require different evidence. [Open an issue](https://github.com/effacermonexistence/rcc-lean/issues/new/choose) with the release tag and theorem name.
+
+## A five-world experiment in one command
+
+```sh
+python3 examples/challenge.py
+```
+
+The checker enumerates all ways of grouping the three raw values and all Boolean gates on each resulting view. Left loses nothing; right loses the world named **hard** on the grouping `[0,1,0]`. This intentionally refutes the claim that the two endpoints suffice. It is not a failed proof.
+
+Copy [five.json](examples/five.json), then run `python3 examples/challenge.py /path/to/your.json`.
+
+- Use 1–10 distinct world names, one entry per world in every column. Use G for a gain, H for a hazard, N for neither. The two neutral cases (both answers right or both wrong) are interchangeable only for this correctness-change question.
+- Use integer view and encoder labels. Equal original views must have equal code labels. Use contiguous raw values 0 through m−1, m ≤ 6. The tool limits are for enumeration cost, not hypotheses of the Lean results.
+- Each encoder is checked against a direct search over gates. A failed encoding is expected sometimes. The important discrepancy is an encoding where the formal criterion and exhaustive search **disagree**. Report the smallest such input, the observed sets and any relevant code changes. A checker bug and an incorrect theorem are different possibilities.
+
+## Targets that would matter
+
+| Claim | Challenge within the stated model | Nearby claim that is not being made |
+|---|---|---|
+| [Repair set](audit/RCCAdoption.lean) | Give a single view-only gate that corrects a gain sharing its view with a hazard and never loses a baseline success. | Choosing per-world actions from hidden labels is not allowed. |
+| [Future evidence](audit/RCCFutureEvidence.lean) | Find a lost repair despite coverage, or a violated pair condition with no losing readout. Keep both outputs and the evidence source fixed. | Changing the generator or allowing a different source is a different task. |
+| [Minimum alphabet](study/RCCAlphabet.lean) | Give an encoding smaller than the stated palette that preserves every repair for every readout or an instance in which the palette cannot suffice. | Symbol count is not tokenizer length or entropy. |
+| [Universal battery](study/RCCBattery.lean) | Find a fixed family omitting a singleton/pair cell that still catches every loss, including its isolating trial. | Tests chosen for one known instance need not be universal. |
+| [Minimum rounds](study/RCCRounds.lean) | Give fewer than m partitions with the required cell coverage or a missing cell in the construction. | One test is a complete comparison for one partition; it is not one sample. |
+| [Active capacity](study/RCCActive.lean) | Supply the encoding and decision trees using at most q individual equality probes with n > kq, correct on all 2n worlds. Show the entire all-negative paths. | Aggregate probes, probabilistic error and free route access change the protocol. |
+| [Recurrence](audit/RCCRecurrence.lean) | Check the quantifiers: does a single admitted infinite run witness recurrence, or only a different run for each finite prefix? | A long finite error trace does not itself establish recurrence. |
+
+## A negative control you can read
+
+The root checker creates this statement only in a temporary build directory. The surrounding successful build checks the theorem it invokes. The last tactic should fail because the goal is false.
+
+```lean
+import RCCActive
+example : RCC.Active.Works 2 1 1 := by
+  apply (RCC.Active.exactCapacity 2 1 1 (by decide) (by decide)).mpr
+  decide
+```
+
+An even stronger modeling challenge is to identify an assumption omitted from the report but required by the formalization. Quote the exact definition and the conflicting passage.
+
+## What would change our assessment?
+
+- A reproducible compiler or harness failure blocks the affected verification claim until resolved.
+- A valid mismatch between formal and stated hypotheses narrows or withdraws the prose claim even if Lean accepts the proof.
+- An earlier theorem with the same result under equivalent assumptions changes the priority assessment. Supply a stable citation, theorem number and explicit variable/quantifier mapping.
+- To test an applied hypothesis, freeze the baseline and candidate, compare supplied evidence with paid retrieval, and report regressions, recovered gains and worst-case lookups separately. A deployed agent may have group tests, residual cues or tool access outside the equality model.
+
+Do not include credentials, private traces, third-party records or proprietary prompts in an issue. Use a synthetic minimal example.
