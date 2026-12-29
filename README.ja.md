@@ -10,9 +10,9 @@
 
 ## v1.6.0 · 期限内の検証に必要な情報量
 
-指定した分岐木の加重評価と級数の条件を Lean 4.37.1 と Matveev の形式証明で検証する。従来の Lean 4.19.0 では整数部分を検証する。1,000 語の問題は **20～30** に改善したが、最適値と先取性は未確定。
+指定した分岐木の加重評価と級数の条件を Lean 4.37.1 と Matveev の形式証明で検証する。従来の Lean 4.19.0 では整数部分を検証する。1,000 語の問題は **20～29** に改善したが、最適値と先取性は未確定。
 
-[Paper · PDF](paper/rate.pdf) · [한국어](rate/KOREAN.md) · [Lean](rate/math/VerifiedRate.lean) · [Compiler output](rate/evidence/analytic.txt) · [Build](rate/BUILD.md) · [Priority](rate/PRIOR.md) · [Noise](rate/CHANNELS.md) · [20–30](rate/CUBE.md) · [Release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.6.0)
+[Paper · PDF](paper/rate.pdf) · [한국어](rate/KOREAN.md) · [Lean](rate/math/VerifiedRate.lean) · [Compiler output](rate/evidence/analytic.txt) · [Build](rate/BUILD.md) · [Priority](rate/PRIOR.md) · [Noise](rate/CHANNELS.md) · [20–29](rate/CUBE.md) · [Release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.6.0)
 
 関連する証明：[Nairne の数列と追加ビットがない場合](nairne/README.md)。加重評価はこの木で累積追加ビット数が減少しないすべての日程に適用できる。
 

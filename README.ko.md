@@ -10,9 +10,9 @@
 
 ## v1.6.0 · 제때 검증하려면 정보가 얼마나 필요한가?
 
-고정 분기 일정에 대한 가중 점근식과 급수 수렴 조건을 Lean 4.37.1에서 Matveev 정리까지 연결해 검증한다. 4.19.0 기본 경로는 이와 별도로 정수 부등식의 유도를 검증한다. 1,000개 원시값의 이진 시험 수는 **20~30개**로 좁혔다. 정확한 최솟값과 역사적 최초성은 미확정이다.
+고정 분기 일정에 대한 가중 점근식과 급수 수렴 조건을 Lean 4.37.1에서 Matveev 정리까지 연결해 검증한다. 4.19.0 기본 경로는 이와 별도로 정수 부등식의 유도를 검증한다. 1,000개 원시값의 이진 시험 수는 **20~29개**로 좁혔다. 정확한 최솟값과 역사적 최초성은 미확정이다.
 
-[Paper · PDF](paper/rate.pdf) · [한국어](rate/KOREAN.md) · [Lean](rate/math/VerifiedRate.lean) · [Compiler output](rate/evidence/analytic.txt) · [Build](rate/BUILD.md) · [Priority](rate/PRIOR.md) · [Noise](rate/CHANNELS.md) · [20–30](rate/CUBE.md) · [Release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.6.0)
+[Paper · PDF](paper/rate.pdf) · [한국어](rate/KOREAN.md) · [Lean](rate/math/VerifiedRate.lean) · [Compiler output](rate/evidence/analytic.txt) · [Build](rate/BUILD.md) · [Priority](rate/PRIOR.md) · [Noise](rate/CHANNELS.md) · [20–29](rate/CUBE.md) · [Release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.6.0)
 
 관련 증명: [Nairne 수열과 추가 비트가 없는 경우](nairne/Nairne-RCC.ko.md). 가중합 정리는 이 트리에서 추가 비트의 누적량이 감소하지 않는 모든 일정을 다룬다.
 

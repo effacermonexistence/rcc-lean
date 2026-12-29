@@ -1,4 +1,4 @@
-# The 1,000-word question: 20 to 30, not an exact answer
+# The 1,000-word question: 20 to 29, not an exact answer
 
 [Old problem and construction](../verification-complexity/README.md) · [Finite incidence lemmas](lean/Cube.lean) · [Search and checker](cube.py)
 
@@ -20,6 +20,14 @@ Project to a set of coordinates and count the projection patterns with zero, exa
 
 [Cube.lean](lean/Cube.lean) checks the complementary uniqueness and forbidden-pattern lemmas, the distance and fibre arithmetic, and the contradiction given the aggregate inequalities. The projection counts and uniform averaging in steps 2–4 are hand proofs. The test script checks the counting relations on 70 small families. It does not enumerate all 19-cubes. This is not a full kernel proof of the minimum.
 
+## A published 29-test upper certificate
+
+Use the first matrix on printed p. 17 of [V. Chubenko and S. Kurz, *Divisible minimal codes*, v3](https://arxiv.org/pdf/2312.00885v3#page=17). This **is not our construction**. The old 30-column example is valid but not the best upper certificate available in that source. Do not transfer a lower bound for even-weight linear codes to arbitrary sets.
+
+In [cube.py](cube.py), `published29` encodes each column as a ten-bit integer with the first row at bit zero. For input x use the parity of its intersection with each column. The last ten coordinates are systematic. All 1,024 words are different and the weight counts are 1, 92, 234, 264, 231, 156, 46 at weights 0, 10, 12, 14, 16, 18, 20 respectively. The intersection test on all distinct nonzero pairs passes. For any triple, add its outsider to all three words. The other two nonzero words meet on a one, separating the translated outsider zero. Translation preserves this property. Keeping any 1,000 rows preserves it as well.
+
+Independently, `certificate29` takes the actual rows indexed by 0 through 999. For each singleton or pair, intersect all coordinate cells containing that positive set. The result must equal the set itself, equivalently every outsider has a distinguishing coordinate. This passes all 500,500 cases in the [stock transcript](evidence/verification.txt). Thus **20 ≤ V(1000,1,2) ≤ 29**. The upper certificate is a finite computation and the preceding elementary argument, not a kernel proof.
+
 ## Why simply shortening the 30-test construction fails
 
 The inherited length-30 witness is still checked. We examined two binary 31-coordinate parent constructions (multipliers 3 and 5 in the executable recipe). In each case start with 1,024 indexed words. Delete any three coordinates, retain any 1,000 words and append **one arbitrary binary column**, even one not given by a linear rule. This would give length 29. All 4,495 deletion choices per parent fail.
@@ -31,4 +39,20 @@ Here is a compact witness for each failure. Write W(x) for the original linear w
 | 3 | 1,471 | 2,106 | 868 | 50 |
 | 5 | 1,285 | 2,301 | 864 | 45 |
 
-The deterministic elimination routine constructs the witnesses; only their checked properties are needed. Run `python3 -B rate/cube.py`. The reported exclusion does not address other 29-coordinate designs. Neither a global lower bound of 30 nor an example of size 1,000 in 20–29 coordinates is provided. The exact minimum remains unresolved.
+The deterministic elimination routine constructs the witnesses; only their checked properties are needed. Run `python3 -B rate/cube.py`. These exclusions are about two parents only. The published 29-column design above therefore causes no contradiction.
+
+## Can the 29-test family reach 28 by changing a few tests?
+
+Start with all 1,024 indices of the published family. Keep any 1,000, delete k columns and add k−1 new binary columns with arbitrary values on the retained rows. All newly supplied columns can be nonlinear.
+
+| k | Deletion masks | Certified impossible | Unresolved | Witness |
+|---:|---:|---:|---:|---|
+| 2 | 406 | 406 | 0 | Odd walks of lengths 3, 5, 7, 9 occur 308, 88, 9, 1 times |
+| 3 | 3,654 | 3,654 | 0 | Five vertices with pairwise distinct required suffixes |
+| 4 | 23,751 | 22,461 | 1,290 | Nine such vertices when a certificate was found |
+
+For k=2 use the odd-walk argument above. For k=3,4 the [supplementary search](extensions.py) finds a set of more than 2^(k−1) vertices and a set P of at most 42 indices containing those vertices. For each vertex pair x,y, a third index z in P prevents one endpoint from being singled out on the remaining columns. For example, if the remaining supports of W(x) xor W(y) and W(x) xor W(z) are disjoint, then x has no distinguishing old coordinate. This forces the new labels of x and y to differ, since otherwise not even a new coordinate can single x out. The checker uses the original word differences, not the search graph.
+
+The test explicitly checks linearity on the ten basis directions, hence translation of all indices by any fixed vector preserves these differences. Deleting 24 rows spoils at most 24·42=1,008 translations out of 1,024. A surviving translate of P would need strictly more distinct suffixes than there are labels. This proves the claimed exclusions, even if the choice of replacement bits depends on which rows survive.
+
+Run `python3 -B rate/extensions.py --four` from the root to reproduce both clique searches. The [separate log](evidence/extensions.txt) records a digest of the remaining masks in lexicographic tuple order (sum of 2^i for the deleted zero-based columns). The search looks for a particular kind of witness. Failure to find it is **not** a construction. Neither these tests nor a proof eliminating every such local modification would resolve the unrestricted interval 20–29. A new family of length 28 or less or a stronger universal obstruction is needed.

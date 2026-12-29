@@ -10,9 +10,9 @@
 
 ## v1.6.0 · Quelle information doit arriver à temps ?
 
-Pour un arbre fixé, la preuve Lean 4.37.1 de la borne pondérée et du critère de convergence utilise le théorème de Matveev. Lean 4.19.0 contrôle séparément la partie entière. Le cas de 1 000 valeurs passe à **20–30** tests ; optimum et priorité restent à établir.
+Pour un arbre fixé, la preuve Lean 4.37.1 de la borne pondérée et du critère de convergence utilise le théorème de Matveev. Lean 4.19.0 contrôle séparément la partie entière. Le cas de 1 000 valeurs passe à **20–29** tests ; optimum et priorité restent à établir.
 
-[Paper · PDF](paper/rate.pdf) · [한국어](rate/KOREAN.md) · [Lean](rate/math/VerifiedRate.lean) · [Compiler output](rate/evidence/analytic.txt) · [Build](rate/BUILD.md) · [Priority](rate/PRIOR.md) · [Noise](rate/CHANNELS.md) · [20–30](rate/CUBE.md) · [Release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.6.0)
+[Paper · PDF](paper/rate.pdf) · [한국어](rate/KOREAN.md) · [Lean](rate/math/VerifiedRate.lean) · [Compiler output](rate/evidence/analytic.txt) · [Build](rate/BUILD.md) · [Priority](rate/PRIOR.md) · [Noise](rate/CHANNELS.md) · [20–29](rate/CUBE.md) · [Release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.6.0)
 
 Preuve connexe : [la suite de Nairne et le cas sans bits supplémentaires](nairne/README.md). Le résultat pondéré couvre tout calendrier où le nombre cumulé de bits supplémentaires ne décroît pas sur cet arbre.
 

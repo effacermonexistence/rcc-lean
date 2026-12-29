@@ -10,6 +10,8 @@ python3 -B verify.py --export-audit ../new-stock-audit
 
 The destination must be new. This includes all earlier tests, 10 extra modules, 55 new public stock declarations, 12 further type-rejection pairs and two finite check scripts. The 536-entry stock inventory includes the **conditional** inequality, auxiliary lemmas and examples, not a full proof of the logarithmic input. This is the build run by the existing GitHub workflow. The offline replay of previous studies does not issue new model requests.
 
+For the separate, optional binary shortening experiment run `python3 -B rate/extensions.py --four` from the root. This recomputes clique certificates for three and four deletions; compare [the recorded counts](evidence/extensions.txt). It is outside the stock theorem count and workflow. The 29-column upper certificate and the two-deletion checks are in the stock run.
+
 ## B. Closed analytic proof
 
 The second toolchain is deliberately separate. The upstream Matveev formalization used here depends on Lean 4.37.1 and Mathlib v4.37.1, not the historical stock version. Need: the official Lean 4.37.1 distribution including Lake, curl, Git, Python 3.9+, sufficient free disk space for the toolchain, Mathlib artifacts and local builds, and initial access to the public dependencies. Use an empty working directory outside the checkout. No token, account or paid inference service is needed.

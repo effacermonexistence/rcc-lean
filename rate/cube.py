@@ -115,7 +115,51 @@ def shadows():
     assert 993*R > (512+15*(1024-993))*R+499500
     return n
 
+def published29():
+    # Chubenko & Kurz, arXiv:2312.00885, printed p. 17, first matrix.
+    # Columns as integers, first generator = bit zero; last ten are the identity.
+    columns=[365,375,791,91,613,197,313,153,457,470,678,582,1018,170,330,
+             658,802,828,960]+[1<<j for j in range(10)]
+    words=[sum((size(x&c)%2)<<j for j,c in enumerate(columns)) for x in range(1024)]
+    assert len(set(words))==1024 and all(x>>19==i for i,x in enumerate(words))
+    assert Counter(map(size,words))=={0:1,10:92,12:234,14:264,16:231,18:156,20:46}
+    lost=holes(words)
+    assert 0 not in lost  # all nonzero pairs intersect in the full linear code
+    return words,lost
+
+def certificate29():
+    words,lost=published29()
+    # Direct outsider check on the 1000 actual labels. No linearity assumption here.
+    family=words[:1000]
+    universe=(1<<len(family))-1
+    cells=[]
+    for j in range(29):
+        mask=sum(1<<i for i,w in enumerate(family) if (w>>j)&1)
+        cells.append((universe^mask,mask))
+    checked=0
+    for i,x in enumerate(family):
+        for k,y in enumerate(family[:i+1]):
+            keep=universe
+            for j,col in enumerate(cells):
+                if ((x^y)>>j)&1==0:
+                    keep &= col[(x>>j)&1]
+            assert keep==((1<<i)|(1<<k))
+            checked+=1
+    assert checked==500500
+    # Try deleting any two columns, retaining any 1000 rows, appending any bit.
+    lengths=Counter()
+    for i,j in combinations(range(29),2):
+        mask=(1<<i)|(1<<j)
+        pairs=[z for r in submasks(mask) for z in lost.get(r,[])]
+        ob=obstruction(pairs)
+        check(words,mask,ob)
+        lengths[len(ob)]+=1
+    assert lengths=={3:308,5:88,7:9,9:1}
+    return dict(length=29,words=len(words),positive_sets=checked,
+                masks_to_28=sum(lengths.values()),odd_lengths=sorted(lengths.items()))
+
 if __name__=='__main__':
     if not __debug__:raise SystemExit('assertions required')
     print('projection checks',shadows(),flush=True)
+    print(certificate29(),flush=True)
     for d in [3,5]:print(test(d),flush=True)

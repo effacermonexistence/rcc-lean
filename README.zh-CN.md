@@ -10,9 +10,9 @@
 
 ## v1.6.0 · 按时验证需要多少信息？
 
-对于指定分支树，使用 Lean 4.37.1 和 Matveev 定理的形式证明验证加权估计和级数收敛条件。4.19.0 另行验证整数推导。1,000 个值所需的二元测试数缩小到 **20～30**；精确值及历史首创性仍未确定。
+对于指定分支树，使用 Lean 4.37.1 和 Matveev 定理的形式证明验证加权估计和级数收敛条件。4.19.0 另行验证整数推导。1,000 个值所需的二元测试数缩小到 **20～29**；精确值及历史首创性仍未确定。
 
-[Paper · PDF](paper/rate.pdf) · [한국어](rate/KOREAN.md) · [Lean](rate/math/VerifiedRate.lean) · [Compiler output](rate/evidence/analytic.txt) · [Build](rate/BUILD.md) · [Priority](rate/PRIOR.md) · [Noise](rate/CHANNELS.md) · [20–30](rate/CUBE.md) · [Release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.6.0)
+[Paper · PDF](paper/rate.pdf) · [한국어](rate/KOREAN.md) · [Lean](rate/math/VerifiedRate.lean) · [Compiler output](rate/evidence/analytic.txt) · [Build](rate/BUILD.md) · [Priority](rate/PRIOR.md) · [Noise](rate/CHANNELS.md) · [20–29](rate/CUBE.md) · [Release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.6.0)
 
 相关证明：[Nairne 序列与无额外比特的情形](nairne/README.md)。加权结果适用于此树上所有累积额外比特数不减的安排。
 

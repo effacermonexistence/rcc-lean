@@ -2,7 +2,7 @@
 
 ## Weighted bounds and noisy channels · v1.6.0
 
-[Formal assumptions](rate/README.md) · [Analytic proof](rate/math/VerifiedRate.lean) · [Build](rate/BUILD.md) · [Binary projection inequalities](rate/CUBE.md) · [Channel formula](rate/CHANNELS.md). For a rate challenge preserve the original fanout schedule, initial label and deadlines. A single finite result does not disprove existence of a uniform but unspecified comparison constant. To challenge the binary bound, supply a family satisfying all outsider constraints or identify a particular invalid step in the projection count. Noise-law comparisons require identical success criteria.
+[Formal assumptions](rate/README.md) · [Analytic proof](rate/math/VerifiedRate.lean) · [Build](rate/BUILD.md) · [Binary projection inequalities](rate/CUBE.md) · [Channel formula](rate/CHANNELS.md). For a rate challenge preserve the original fanout schedule, initial label and deadlines. A single finite result does not disprove existence of a uniform but unspecified comparison constant. To challenge the lower bound, supply 1,000 words of length 19 satisfying all outsider constraints or identify a particular invalid step in the projection count. To challenge the upper certificate, exhibit a failed positive set for the first 1,000 labels of the cited length-29 construction. A valid length-28 example would improve the upper bound, not contradict it. Noise-law comparisons require identical success criteria.
 
 ## Arithmetic, coding and deadlines · v1.5.0
 

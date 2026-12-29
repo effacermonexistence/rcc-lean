@@ -39,7 +39,7 @@
 \href{https://github.com/effacermonexistence/rcc-lean/tree/v1.6.0}{Source, proofs and data}}
 \par\noindent{\color{accent}\rule{\linewidth}{0.9pt}}
 \lead{Abstract}
-For one fixed tree, separate the number of possible verdicts from the evidence capacity required to communicate them at successive deadlines. The number of paths at each level fits the available bits. Still, when an earlier answer cannot be changed, finite overhead may not suffice. We give a Lean proof of the uniform cost law previously proved by hand, using a bound for two logarithms. In particular the initial alphabet grows linearly in the horizon without extra capacity. We give a separate finite formula for arbitrary report supports. Finally, we rule out 19 binary tests for the 1,000-value, one-hazard problem by a projection argument. The remaining interval is 20 to 30.
+For one fixed tree, separate the number of possible verdicts from the evidence capacity required to communicate them at successive deadlines. The number of paths at each level fits the available bits. Still, when an earlier answer cannot be changed, finite overhead may not suffice. We give a Lean proof of the uniform cost law previously proved by hand, using a bound for two logarithms. In particular the initial alphabet grows linearly in the horizon without extra capacity. We give a separate finite formula for arbitrary report supports. Finally, we rule out 19 binary tests for the 1,000-value, one-hazard problem by a projection argument. A prior construction gives 29 tests, leaving the interval 20 to 29.
 
 \lead{Statement}
 Let $h$ be a finite horizon. Put $P_t=3^{\lfloor t\log_3 2\rfloor}$ and $b_t=P_{t+1}/P_t$. Let $g$ be any nondecreasing sequence of nonnegative integers with $g(0)=0$. A sender who knows the entire verdict history may choose one of $K$ initial messages. By time $t$ the sender can also transmit $t+g(t)$ bits. Every verdict prefix must be decoded exactly at its own deadline. The least number of initial messages satisfies, for a single constant $C$ independent of $g$ and $h$,
@@ -172,10 +172,10 @@ For complementary sets again, a pair agreeing on ten coordinates differs on a se
 \[
  M=\mathbb E(t+u)\le512+15(1024-M)+499500/92378 <993.
 \]
-This contradiction rules out length 19 and shorter. The inherited 30-test witness remains, hence $20\le V(1000,1,2)\le30$.
+This contradiction rules out length 19 and shorter. Together with the construction below, $20\le V(1000,1,2)\le29$.
 \src{rate/lean/Cube}{geometric lemmas and arithmetic certificate; averaging by hand}
 
-The \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.6.0/rate/CUBE.md}{finite search} also excludes two natural shortening families even with an arbitrary replacement bit. It does not exclude all 29-coordinate constructions.
+Chubenko and Kurz [6, second paper, p.~17] give a generator for a binary $[29,10]$ code. Its nonzero words have pairwise intersecting supports. Translate any triple by its outsider, leaving two nonzero words that agree on a one where the translated outsider has a zero. Restrict to the first 1,000 words. We also \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.6.0/rate/CUBE.md}{checked} all 500,500 singleton and pair demands directly. The optimum is open here.
 \newpage
 \topic{07 \enspace / \enspace EVIDENCE}{Provenance and limitations}
 \lead{Two toolchains}
@@ -191,7 +191,7 @@ The recurrence has a precedent in Nairne's Section 3. The upper estimate follows
 \bibitem{bk} R. Balka and T. Keleti. \href{https://arxiv.org/abs/2308.02639}{Lipschitz images and dimensions}, Theorem 7.7 (2024).
 \bibitem{layer} G. Barmpalias and A. Lewis-Pye. \href{https://arxiv.org/abs/1710.02092}{Compression of data streams down to their information content}, Theorem 2.9 (preprint numbering).
 \bibitem{wit} H. Witsenhausen. \href{https://doi.org/10.1109/TIT.1976.1055607}{The zero-error side information problem and chromatic numbers} (1976).
-\bibitem{codes} Y. Zhao and X. Zhang. \href{https://arxiv.org/abs/2402.05596}{Improved upper bounds for wide-sense frameproof codes} (2024). V. Chubenko and S. Kurz. \href{https://arxiv.org/abs/2312.00885}{Divisible minimal codes} (2023).
+\bibitem{codes} Y. Zhao and X. Zhang. \href{https://arxiv.org/abs/2402.05596}{Improved upper bounds for wide-sense frameproof codes} (2024). V. Chubenko and S. Kurz. \href{https://arxiv.org/abs/2312.00885v3}{Divisible minimal codes} (v3, 2025).
 \end{thebibliography}
 }
 {\footnotesize Ben Bae: RCC concept and direction. Lua: AI-assisted proofs, implementation, literature comparison and writing. Omar AGI. Text CC BY 4.0; project code MIT. External dependencies retain their own terms.}

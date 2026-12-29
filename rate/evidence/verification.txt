@@ -2568,6 +2568,7 @@ Stream replay: 7381 ratio words; 112 fractional capacity maxima; 12 additional e
 Channel success increments: {'base': [179, 60, 4], 'early': [243], 'late': [207, 36]} last finite row: {'h': 65536, 'base': 9914, 'extra': [[9914, '65536'], [2, '1048577/131072'], [1, '8589803521/17179869184']], 'forward': 19718}
 {"arms": {"base": {"certified_paths": 0, "correct_paths": 0, "holds": 1944, "mixed": 212, "optimal_forced": 179, "policy_errors": 1732, "sound_ceiling": 131, "steps": 1944, "unsafe_actions": 0, "wrong_edits": 0}, "early": {"certified_paths": 0, "correct_paths": 0, "holds": 1944, "mixed": 0, "optimal_forced": 243, "policy_errors": 1944, "sound_ceiling": 243, "steps": 1944, "unsafe_actions": 0, "wrong_edits": 0}, "late": {"certified_paths": 0, "correct_paths": 0, "holds": 1944, "mixed": 160, "optimal_forced": 207, "policy_errors": 1784, "sound_ceiling": 171, "steps": 1944, "unsafe_actions": 0, "wrong_edits": 0}}, "calls": 22, "input": 2146, "invalid": 0, "output": 154}
 projection checks 70
+{'length': 29, 'words': 1024, 'positive_sets': 500500, 'masks_to_28': 406, 'odd_lengths': [(3, 308), (5, 88), (7, 9), (9, 1)]}
 {'multiplier': 3, 'masks': 4495, 'odd_lengths': [(3, 1471), (5, 2106), (7, 868), (9, 50)]}
 {'multiplier': 5, 'masks': 4495, 'odd_lengths': [(3, 1285), (5, 2301), (7, 864), (9, 45)]}
 Heterogeneous channel: direct decoder enumeration = inclusion-exclusion in 21870 cases
