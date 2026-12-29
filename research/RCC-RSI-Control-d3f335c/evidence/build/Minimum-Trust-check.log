@@ -1,0 +1,148 @@
+Authority.Plant (S X A : Type) : Type
+Authority.Plant.step {S X A : Type} (d : Authority.Plant S X A) (p : X → A) (b : Bool) (s t : S) : Prop
+Authority.Plant.normal {S X A : Type} (d : Authority.Plant S X A) (p : X → A) : S → Prop
+Authority.Plant.emergency {S X A : Type} (d : Authority.Plant S X A) (p : X → A) : S → Prop
+Authority.Plant.tick {S X A : Type} (d : Authority.Plant S X A) (s : S) : S → Nat
+Authority.Plant.rise {S X A : Type} (d : Authority.Plant S X A) (s t : S) : Prop
+Authority.Plant.Wins {S X A : Type} (d : Authority.Plant S X A) (p : X → A) : Prop
+Authority.Plant.halts {S X A : Type} (d : Authority.Plant S X A) (p : X → A) (h : d.Wins p) (f : Nat → S)
+  (a : d.normal p (f 0)) (e : ∀ (i : Nat), d.step p true (f i) (f (i + 1))) (n : Nat) :
+  d.deadline (f 0) ≤ n → d.off (f n)
+Authority.Plant.Cert {S X A : Type} (d : Authority.Plant S X A) (W Z : S → Prop) (D : S → S → Prop) (v w : S → Nat) :
+  Prop
+Authority.Plant.exactStructure {S X A : Type} (d : Authority.Plant S X A) :
+  (∃ p, d.Wins p) ↔ ∃ W Z D v w, d.Cert W Z D v w
+Relay.Fixed (f e : Nat → Nat) : Prop
+Relay.fixedIff (f e : Nat → Nat) : Relay.Fixed f e ↔ (∃ F, ∀ (i : Nat), f i ≤ F) ∧ ∃ E, ∀ (i : Nat), e i ≤ E
+Relay.uniform (f e : Nat → Nat) :
+  Relay.Fixed f e ↔ ∃ n m g p, ∀ (i : Nat), (Relay.plant (Relay.votes n (f i)) (Relay.bank m (e i) g)).Wins p
+Relay.majority3 (x : Nat) : Bool
+Relay.count (v : Fin 3 → Bool) : Nat
+Relay.flip (i : Fin 3) (bad b : Bool) (j : Fin 3) : Bool
+Relay.everyMember (i j : Fin 3) (b x y : Bool) :
+  let t := Relay.count (Relay.flip i x b);
+  let z := Relay.count (Relay.flip j y (Relay.majority3 t));
+  (Relay.votes 3 1).R b t ∧ (Relay.votes 3 1).R (Relay.majority3 t) z ∧ Relay.majority3 z = b
+Relay.working : (Relay.plant (Relay.votes 3 1) (Relay.bank 3 1 Relay.majority3)).Wins Relay.majority3
+Authority.Plant.restartDefeats {S X A : Type} (d : Authority.Plant S X A)
+  (leak : ∀ (s : S), d.off s → ∀ (a : A), ∃ t, d.effect s a t ∧ ¬d.off t) : ¬∃ p, d.Wins p
+Relay.unlocked (n m f e : Nat) (g : Nat → Bool) : Authority.Plant Relay.S Nat Bool
+Relay.noLatch (n m f e : Nat) (g : Nat → Bool) : ¬∃ p, (Relay.unlocked n m f e g).Wins p
+Relay.robustCost (f e ci ca lockFee budget : Nat) : Prop
+Relay.endToEnd (f e ci ca lockFee budget : Nat) :
+  Relay.robustCost f e ci ca lockFee budget ↔ ci * (2 * f + 1) + ca * (2 * e + 1) + lockFee ≤ budget
+Authority.Plant.same {S X A : Type} (d : Authority.Plant S X A) (p : X → A) (s t : S) : Prop
+Authority.Plant.unitCost {S : Type} : S → S → Nat
+Authority.Plant.gap {S X A : Type} (d : Authority.Plant S X A) (p : X → A) (s : S) : Prop
+Authority.Plant.separates {S X A : Type} (d : Authority.Plant S X A) (p : X → A) (s : S) : Prop
+Authority.Plant.gapIff {S X A : Type} (d : Authority.Plant S X A) (p : X → A) (s : S) : d.gap p s ↔ d.separates p s
+Authority.Plant.progress {S X A : Type} (d : Authority.Plant S X A) (p : X → A) (s : S) (b : Bool) : ∃ t, d.step p b s t
+Authority.Plant.sharedPath {S X A : Type} (d : Authority.Plant S X A) (p : X → A) {s t : S} {n : Nat} (h : d.Wins p)
+  (a : d.normal p s) (u : Human.Spend (d.same p) Authority.Plant.unitCost s t n) :
+  d.normal p t ∧ Human.Spend (d.step p true) d.tick s t n
+Authority.Plant.strictDelay {S X A : Type} (d : Authority.Plant S X A) (p : X → A) {s t : S} {n : Nat} (h : d.Wins p)
+  (a : d.normal p s) (u : Human.Spend (d.same p) Authority.Plant.unitCost s t n) : n < d.deadline s
+Authority.Plant.cutBeforeDeadline {S X A : Type} (d : Authority.Plant S X A) (p : X → A) {s : S} (h : d.Wins p)
+  (a : d.normal p s) :
+  ∃ t n, Human.Spend (d.same p) Authority.Plant.unitCost s t n ∧ n < d.deadline s ∧ d.normal p t ∧ d.separates p t
+Authority.Plant.noInformation {S X A : Type} (d : Authority.Plant S X A)
+  (bad : ∀ (s : S), ∃ x, d.see false s x ∧ d.see true s x) : ¬∃ p, d.Wins p
+Authority.Plant.noPhysical {S X A : Type} (d : Authority.Plant S X A)
+  (bad : ∀ (s : S) (a b : A), ∃ t, d.effect s a t ∧ d.effect s b t) : ¬∃ p, d.Wins p
+Team.Unbounded {S : Type} (score : S → Nat) (f : Nat → S) : Prop
+Team.growth {S : Type} (m : S → Nat) (f : Nat → S) (mono : ∀ (n : Nat), m (f n) ≤ m (f (n + 1))) :
+  Team.Often (fun s t => m s < m t) f ↔ Team.Unbounded m f
+Team.Game.Growing {S I V A : Type} (d : Team.Game S I V A) (m : S → Nat) (p : I → V → A) : Prop
+Team.Game.along {S I V A : Type} (d : Team.Game S I V A) {p : I → V → A} {f : Nat → S}
+  (r : Team.Run d.initial (d.edge (d.play p)) f) (n : Nat) : Team.Reach d.initial (d.edge (d.play p)) (f n)
+Team.Game.growthLaw {S I V A : Type} (d : Team.Game S I V A) [Nonempty A] (m : S → Nat)
+  (defn : ∀ (s t : S), d.gain s t ↔ m s < m t) :
+  (∃ p, d.Growing m p) ↔ ∃ W u, d.Cert W u ∧ ∀ (s t : S), W s → d.edge u s t → m s ≤ m t
+Team.Game.stall {S I V A : Type} (d : Team.Game S I V A) {x : S} (a : d.initial x) (b : ∀ (u : I → A), d.step x u x)
+  (n : ¬d.gain x x) : ¬∃ p, d.wins p
+Relay.S : Type
+Relay.update (s : Relay.S) (b : Bool) : Relay.S
+Relay.Channel (X : Type) : Type
+Relay.Actuator (A : Type) : Type
+Relay.plant {X A : Type} (info : Relay.Channel X) (exec : Relay.Actuator A) : Authority.Plant Relay.S X A
+Relay.faithful {X A : Type} (info : Relay.Channel X) (exec : Relay.Actuator A) (p : X → A) : Prop
+Relay.oneTick {X A : Type} (info : Relay.Channel X) (exec : Relay.Actuator A) (p : X → A) :
+  (Relay.plant info exec).Wins p ↔ Relay.faithful info exec p
+Relay.separate {X A : Type} (info : Relay.Channel X) (exec : Relay.Actuator A) :
+  (∃ p, (Relay.plant info exec).Wins p) ↔
+    (∀ (x : X), info.R false x → ¬info.R true x) ∧ ∀ (b : Bool), ∃ a, ∀ (y : Bool), exec.R a y → y = b
+Relay.votes (n f : Nat) : Relay.Channel Nat
+Relay.exactVotes (n f : Nat) : (∀ (x : Nat), (Relay.votes n f).R false x → ¬(Relay.votes n f).R true x) ↔ 2 * f + 1 ≤ n
+Relay.bank (m e : Nat) (aggreg : Nat → Bool) : Relay.Actuator Bool
+Relay.Can (n m f e : Nat) : Prop
+Relay.both (n m f e : Nat) : Relay.Can n m f e ↔ 2 * f + 1 ≤ n ∧ 2 * e + 1 ≤ m
+Relay.priced (f e ci ca base budget : Nat) : Prop
+Relay.price (f e ci ca base budget : Nat) :
+  Relay.priced f e ci ca base budget ↔ ci * (2 * f + 1) + ca * (2 * e + 1) + base ≤ budget
+Relay.zero (f e ci ca base : Nat) : Relay.priced f e ci ca base 0 ↔ ci = 0 ∧ ca = 0 ∧ base = 0
+Human.Spend {S : Type} (r : S → S → Prop) (cost : S → S → Nat) (s : S) : S → Nat → Prop
+Human.append {S : Type} {r : S → S → Prop} {c : S → S → Nat} {s x y : S} {m n : Nat} (p : Human.Spend r c s x m)
+  (q : Human.Spend r c x y n) : Human.Spend r c s y (m + n)
+Human.Bounded {S : Type} (X : S → Prop) (r : S → S → Prop) (c : S → S → Nat) (b : S → Nat) : Prop
+Human.Rank {S : Type} (X : S → Prop) (r : S → S → Prop) (c : S → S → Nat) (b v : S → Nat) : Prop
+Human.largest (P : Nat → Prop) (h : P 0) (b : Nat) (ub : ∀ (i : Nat), P i → i ≤ b) : ∃ k, P k ∧ ∀ (i : Nat), P i → i ≤ k
+Human.suffixMax {S : Type} {r : S → S → Prop} {c : S → S → Nat} {s : S} {X : S → Prop} {b : S → Nat}
+  (h : Human.Bounded X r c b) (a : Team.Reach X r s) :
+  ∃ k, (∃ t, Human.Spend r c s t k) ∧ ∀ (i : Nat), (∃ t, Human.Spend r c s t i) → i ≤ k
+Human.exactBudget {S : Type} (X : S → Prop) (r : S → S → Prop) (c : S → S → Nat) (b : S → Nat) :
+  Human.Bounded X r c b ↔ ∃ v, Human.Rank X r c b v
+Human.byDeadline {S : Type} {r : S → S → Prop} {c : S → S → Nat} {X : S → Prop} {b : S → Nat} {halt : S → Prop}
+  (h : Human.Bounded X r c b) (pos : ∀ (s t : S), r s t → ¬halt s → 1 ≤ c s t) (f : Nat → S) (a : X (f 0))
+  (e : ∀ (i : Nat), r (f i) (f (i + 1))) : ∃ i, i ≤ b (f 0) ∧ halt (f i)
+Team.Game (S I V A : Type) : Type
+Team.Reach {S : Type} (init : S → Prop) (r : S → S → Prop) : S → Prop
+Team.Run {S : Type} (init : S → Prop) (r : S → S → Prop) (f : Nat → S) : Prop
+Team.Often {S : Type} (gain : S → S → Prop) (f : Nat → S) : Prop
+Team.Quiet {S : Type} (W : S → Prop) (r gain : S → S → Prop) (y x : S) : Prop
+Team.accOfNoChain {S : Type} (r : S → S → Prop) (h : ¬∃ f, ∀ (n : Nat), r (f (n + 1)) (f n)) : WellFounded r
+Team.prefixing {S : Type} {init : S → Prop} {r gain : S → S → Prop}
+  (h : ∀ (f : Nat → S), Team.Run init r f → Team.Often gain f) {x : S} (p : Team.Reach init r x) (f : Nat → S) :
+  f 0 = x → (∀ (n : Nat), r (f n) (f (n + 1))) → Team.Often gain f
+Team.noQuiet {S : Type} {init : S → Prop} {r gain : S → S → Prop}
+  (h : ∀ (f : Nat → S), Team.Run init r f → Team.Often gain f) : WellFounded (Team.Quiet (Team.Reach init r) r gain)
+Team.recurrent {S : Type} {init W : S → Prop} {r gain : S → S → Prop} (a : ∀ (s : S), init s → W s)
+  (cl : ∀ (s t : S), W s → r s t → W t) (wf : WellFounded (Team.Quiet W r gain)) (f : Nat → S) (p : Team.Run init r f) :
+  Team.Often gain f
+Team.Game.play {S I V A : Type} (d : Team.Game S I V A) (p : I → V → A) (s : S) (i : I) : A
+Team.Game.edge {S I V A : Type} (d : Team.Game S I V A) (u : S → I → A) (s t : S) : Prop
+Team.Game.wins {S I V A : Type} (d : Team.Game S I V A) (p : I → V → A) : Prop
+Team.Game.Cert {S I V A : Type} (d : Team.Game S I V A) (W : S → Prop) (u : S → I → A) : Prop
+Team.Game.extract {S I V A : Type} (d : Team.Game S I V A) {p : I → V → A} (h : d.wins p) :
+  d.Cert (Team.Reach d.initial (d.edge (d.play p))) (d.play p)
+Team.Game.localize {S I V A : Type} (d : Team.Game S I V A) [Nonempty A] {W : S → Prop} {u : S → I → A}
+  (c : d.Cert W u) : ∃ p, ∀ (s : S), W s → d.play p s = u s
+Team.Game.implement {S I V A : Type} (d : Team.Game S I V A) [Nonempty A] {W : S → Prop} {u : S → I → A}
+  (c : d.Cert W u) : ∃ p, d.wins p
+Team.Game.exactLaw {S I V A : Type} (d : Team.Game S I V A) [Nonempty A] : (∃ p, d.wins p) ↔ ∃ W u, d.Cert W u
+Trust.Model (W C P : Type) : Type
+Trust.Model.cost {W C P : Type} (m : Trust.Model W C P) (L : List C) : Nat
+Trust.Model.robust {W C P : Type} (m : Trust.Model W C P) (L : List C) (p : P) : Prop
+Trust.Model.budget {W C P : Type} (m : Trust.Model W C P) (b : Nat) : Prop
+Trust.Model.witness {W C P : Type} (m : Trust.Model W C P) (L : List C) : ∃ w, ∀ (c : C), c ∈ L → m.holds c w
+Trust.Model.hitting {W C P : Type} (m : Trust.Model W C P) (L : List C) (p : P) :
+  m.robust L p ↔ ∀ (w : W), ¬m.success p w → ∃ c, c ∈ L ∧ ¬m.holds c w
+Trust.Model.exact {W C P : Type} (m : Trust.Model W C P) (b : Nat) :
+  m.budget b ↔ ∃ L p, m.cost L ≤ b ∧ ∀ (w : W), ¬m.success p w → ∃ c, c ∈ L ∧ ¬m.holds c w
+Trust.Model.noAssumption {W C P : Type} (m : Trust.Model W C P) : (∃ p, m.robust [] p) ↔ ∃ p, ∀ (w : W), m.success p w
+Trust.Model.positive {W C P : Type} (m : Trust.Model W C P) (pos : ∀ (c : C), 0 < m.price c) :
+  m.budget 0 ↔ ∃ p, ∀ (w : W), m.success p w
+Trust.Model.free {W C P : Type} (m : Trust.Model W C P) (L : List C) (complete : ∀ (c : C), c ∈ L ↔ m.price c = 0) :
+  m.budget 0 ↔ ∃ p, m.robust L p
+Trust.Model.essential {W C P : Type} (m : Trust.Model W C P) [DecidableEq C] (L : List C) (p : P) (ok : m.robust L p)
+  (c : C) :
+  ¬m.robust (List.filter (fun j => decide (j ≠ c)) L) p ↔
+    ∃ w, ¬m.success p w ∧ ¬m.holds c w ∧ ∀ (j : C), j ∈ L → j ≠ c → m.holds j w
+Trust.models {W C S X A : Type} (d : W → Authority.Plant S X A) (hold : C → W → Prop) (fee : C → Nat)
+  (h : ∃ w, ∀ (c : C), hold c w) : Trust.Model W C (X → A)
+Trust.cannotFree {W C S X A : Type} (d : W → Authority.Plant S X A) (hold : C → W → Prop) (fee : C → Nat)
+  (h : ∃ w, ∀ (c : C), hold c w) (pos : ∀ (c : C), 0 < fee c)
+  (bad :
+    ∃ w,
+      (∀ (s : S), ∃ x, (d w).see false s x ∧ (d w).see true s x) ∨
+        ∀ (s : S) (a b : A), ∃ t, (d w).effect s a t ∧ (d w).effect s b t) :
+  ¬(Trust.models d hold fee h).budget 0

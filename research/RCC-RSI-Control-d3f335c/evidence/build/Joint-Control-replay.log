@@ -1,0 +1,65 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Team PASS
+Growth PASS
+Stop PASS
+Control PASS
+Lease PASS
+Design PASS
+TreeSlots PASS
+EClasses PASS
+Pressure PASS
+ClockGap PASS
+Deadline PASS
+Phases PASS
+Schedule PASS
+Parameters PASS
+Chunks PASS
+ScaleChoice PASS
+Credit PASS
+Threshold PASS
+Conclusions PASS
+EWire PASS
+ECoherent PASS
+EOriginCost PASS
+VPulse PASS
+VClock PASS
+VMargin PASS
+Cuts PASS
+Block PASS
+Selector PASS
+Decode PASS
+Joint PASS
+
+Online PASS
+
+Example PASS
+
+'Joint.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.deterministic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.equalRec' depends on axioms: [propext, Quot.sound]
+'Joint.splitCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.wireFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.executablePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guard.fromLease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guard.permanent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guard.System.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guard.System.fullFrontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guard.System.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guard.prune' does not depend on any axioms
+'Guard.intersection' depends on axioms: [Classical.choice]
+'Guard.System.composed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestRig.api' depends on axioms: [propext]
+'TestRig.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestRig.operational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestRig.pairCheck' depends on axioms: [propext]
+'TestRig.tripleCheck' does not depend on any axioms
+'TestRig.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestRig.majority' depends on axioms: [propext, Quot.sound]
+'TestRig.sensors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestRig.exactMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestRig.noNewEvidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestRig.charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestRig.nonvacuous' depends on axioms: [propext]
+
+PASS 26 theorems; 4 false claims rejected
+PASS enumerated 105 priced configurations

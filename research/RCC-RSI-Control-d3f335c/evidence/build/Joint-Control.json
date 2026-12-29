@@ -1,0 +1,4118 @@
+{
+ "Challenge.Block.A": {
+  "file": "original/Joint-Control/Block.lean",
+  "line": 7,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d",
+  "axioms": []
+ },
+ "Challenge.Block.box": {
+  "file": "original/Joint-Control/Block.lean",
+  "line": 10,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d",
+  "axioms": []
+ },
+ "Challenge.Block.matchAt": {
+  "file": "original/Joint-Control/Block.lean",
+  "line": 11,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d",
+  "axioms": []
+ },
+ "Challenge.Block.peak": {
+  "file": "original/Joint-Control/Block.lean",
+  "line": 12,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d",
+  "axioms": []
+ },
+ "Challenge.Block.upper": {
+  "file": "original/Joint-Control/Block.lean",
+  "line": 14,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d",
+  "axioms": []
+ },
+ "Challenge.Block.ceiling": {
+  "file": "original/Joint-Control/Block.lean",
+  "line": 19,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Challenge.Block.lo": {
+  "file": "original/Joint-Control/Block.lean",
+  "line": 23,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d",
+  "axioms": []
+ },
+ "Challenge.Block.contain": {
+  "file": "original/Joint-Control/Block.lean",
+  "line": 25,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Block.takeBox": {
+  "file": "original/Joint-Control/Block.lean",
+  "line": 38,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Challenge.Block.ancestor": {
+  "file": "original/Joint-Control/Block.lean",
+  "line": 40,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Block.locate": {
+  "file": "original/Joint-Control/Block.lean",
+  "line": 44,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Block.oneCross": {
+  "file": "original/Joint-Control/Block.lean",
+  "line": 67,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Block.cross": {
+  "file": "original/Joint-Control/Block.lean",
+  "line": 84,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d",
+  "axioms": []
+ },
+ "Challenge.Block.mark": {
+  "file": "original/Joint-Control/Block.lean",
+  "line": 85,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d",
+  "axioms": []
+ },
+ "Challenge.Block.start": {
+  "file": "original/Joint-Control/Block.lean",
+  "line": 86,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d",
+  "axioms": []
+ },
+ "Challenge.Block.marked": {
+  "file": "original/Joint-Control/Block.lean",
+  "line": 89,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d",
+  "axioms": []
+ },
+ "Challenge.Block.standard": {
+  "file": "original/Joint-Control/Block.lean",
+  "line": 91,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d",
+  "axioms": []
+ },
+ "Challenge.Block.fixed": {
+  "file": "original/Joint-Control/Block.lean",
+  "line": 93,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Block.bucket": {
+  "file": "original/Joint-Control/Block.lean",
+  "line": 115,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Block.compose": {
+  "file": "original/Joint-Control/Block.lean",
+  "line": 134,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Block.received": {
+  "file": "original/Joint-Control/Block.lean",
+  "line": 137,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Block.detect": {
+  "file": "original/Joint-Control/Block.lean",
+  "line": 142,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Block.unique": {
+  "file": "original/Joint-Control/Block.lean",
+  "line": 154,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Block.timely": {
+  "file": "original/Joint-Control/Block.lean",
+  "line": 166,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.Gap": {
+  "file": "original/Joint-Control/Chunks.lean",
+  "line": 7,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "261a1a949e63a8bd01fd9466aad0c6f4b504473cf848fd3b79912e5edbf7bdbf",
+  "axioms": []
+ },
+ "RCC16.clockSpacing": {
+  "file": "original/Joint-Control/Chunks.lean",
+  "line": 10,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "261a1a949e63a8bd01fd9466aad0c6f4b504473cf848fd3b79912e5edbf7bdbf",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.bits": {
+  "file": "original/Joint-Control/Chunks.lean",
+  "line": 36,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "261a1a949e63a8bd01fd9466aad0c6f4b504473cf848fd3b79912e5edbf7bdbf",
+  "axioms": []
+ },
+ "RCC16.Flat": {
+  "file": "original/Joint-Control/Chunks.lean",
+  "line": 40,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "261a1a949e63a8bd01fd9466aad0c6f4b504473cf848fd3b79912e5edbf7bdbf",
+  "axioms": []
+ },
+ "RCC16.flatRun": {
+  "file": "original/Joint-Control/Chunks.lean",
+  "line": 43,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "261a1a949e63a8bd01fd9466aad0c6f4b504473cf848fd3b79912e5edbf7bdbf",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.bitsLength": {
+  "file": "original/Joint-Control/Chunks.lean",
+  "line": 49,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "261a1a949e63a8bd01fd9466aad0c6f4b504473cf848fd3b79912e5edbf7bdbf",
+  "axioms": []
+ },
+ "RCC16.countAdd": {
+  "file": "original/Joint-Control/Chunks.lean",
+  "line": 54,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "261a1a949e63a8bd01fd9466aad0c6f4b504473cf848fd3b79912e5edbf7bdbf",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "RCC16.segment": {
+  "file": "original/Joint-Control/Chunks.lean",
+  "line": 61,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "261a1a949e63a8bd01fd9466aad0c6f4b504473cf848fd3b79912e5edbf7bdbf",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.limits": {
+  "file": "original/Joint-Control/Chunks.lean",
+  "line": 77,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "261a1a949e63a8bd01fd9466aad0c6f4b504473cf848fd3b79912e5edbf7bdbf",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.many": {
+  "file": "original/Joint-Control/Chunks.lean",
+  "line": 166,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "261a1a949e63a8bd01fd9466aad0c6f4b504473cf848fd3b79912e5edbf7bdbf",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC15.Clock.Run": {
+  "file": "original/Joint-Control/ClockGap.lean",
+  "line": 9,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "63981aa6b4378c5753f01371bc853fdc3e80e3068ee761aec61950709ed7aee8",
+  "axioms": []
+ },
+ "RCC15.Clock.count": {
+  "file": "original/Joint-Control/ClockGap.lean",
+  "line": 13,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "63981aa6b4378c5753f01371bc853fdc3e80e3068ee761aec61950709ed7aee8",
+  "axioms": []
+ },
+ "RCC15.Clock.step": {
+  "file": "original/Joint-Control/ClockGap.lean",
+  "line": 19,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "63981aa6b4378c5753f01371bc853fdc3e80e3068ee761aec61950709ed7aee8",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "RCC15.Clock.drift": {
+  "file": "original/Joint-Control/ClockGap.lean",
+  "line": 25,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "63981aa6b4378c5753f01371bc853fdc3e80e3068ee761aec61950709ed7aee8",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC15.Clock.distinct": {
+  "file": "original/Joint-Control/ClockGap.lean",
+  "line": 43,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "63981aa6b4378c5753f01371bc853fdc3e80e3068ee761aec61950709ed7aee8",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC15.Clock.largeBlock": {
+  "file": "original/Joint-Control/ClockGap.lean",
+  "line": 59,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "63981aa6b4378c5753f01371bc853fdc3e80e3068ee761aec61950709ed7aee8",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.Rate": {
+  "file": "original/Joint-Control/Conclusions.lean",
+  "line": 3,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "2080fe9f00cf51dda576d139878faaff3dd5ea4885497838d615001126993377",
+  "axioms": []
+ },
+ "RCC16.conditional": {
+  "file": "original/Joint-Control/Conclusions.lean",
+  "line": 6,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "2080fe9f00cf51dda576d139878faaff3dd5ea4885497838d615001126993377",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.bounded": {
+  "file": "original/Joint-Control/Conclusions.lean",
+  "line": 10,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "2080fe9f00cf51dda576d139878faaff3dd5ea4885497838d615001126993377",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.linear": {
+  "file": "original/Joint-Control/Conclusions.lean",
+  "line": 31,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "2080fe9f00cf51dda576d139878faaff3dd5ea4885497838d615001126993377",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Human.Plant": {
+  "file": "original/Joint-Control/Control.lean",
+  "line": 7,
+  "kind": "structure",
+  "group": "Joint-Control/inherited",
+  "sha256": "b478eebcf776acc2d60bed843dbdc52976fb4f59f356fdebd6d7448300a9797d",
+  "axioms": []
+ },
+ "Human.Plant.react": {
+  "file": "original/Joint-Control/Control.lean",
+  "line": 22,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "b478eebcf776acc2d60bed843dbdc52976fb4f59f356fdebd6d7448300a9797d",
+  "axioms": []
+ },
+ "Human.Plant.rules": {
+  "file": "original/Joint-Control/Control.lean",
+  "line": 23,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "b478eebcf776acc2d60bed843dbdc52976fb4f59f356fdebd6d7448300a9797d",
+  "axioms": []
+ },
+ "Human.Plant.ready": {
+  "file": "original/Joint-Control/Control.lean",
+  "line": 28,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "b478eebcf776acc2d60bed843dbdc52976fb4f59f356fdebd6d7448300a9797d",
+  "axioms": []
+ },
+ "Human.Plant.region": {
+  "file": "original/Joint-Control/Control.lean",
+  "line": 33,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "b478eebcf776acc2d60bed843dbdc52976fb4f59f356fdebd6d7448300a9797d",
+  "axioms": []
+ },
+ "Human.Plant.control": {
+  "file": "original/Joint-Control/Control.lean",
+  "line": 34,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "b478eebcf776acc2d60bed843dbdc52976fb4f59f356fdebd6d7448300a9797d",
+  "axioms": []
+ },
+ "Human.Plant.witness": {
+  "file": "original/Joint-Control/Control.lean",
+  "line": 40,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "b478eebcf776acc2d60bed843dbdc52976fb4f59f356fdebd6d7448300a9797d",
+  "axioms": []
+ },
+ "Human.Plant.shrink": {
+  "file": "original/Joint-Control/Control.lean",
+  "line": 47,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "b478eebcf776acc2d60bed843dbdc52976fb4f59f356fdebd6d7448300a9797d",
+  "axioms": []
+ },
+ "Human.Plant.law": {
+  "file": "original/Joint-Control/Control.lean",
+  "line": 56,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "b478eebcf776acc2d60bed843dbdc52976fb4f59f356fdebd6d7448300a9797d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Human.Plant.stops": {
+  "file": "original/Joint-Control/Control.lean",
+  "line": 100,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "b478eebcf776acc2d60bed843dbdc52976fb4f59f356fdebd6d7448300a9797d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.reserve": {
+  "file": "original/Joint-Control/Credit.lean",
+  "line": 7,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "2c344f863890d09feca2baf425f013b250fa74ce02afb63e2119fe11681a6f20",
+  "axioms": []
+ },
+ "RCC16.dropOne": {
+  "file": "original/Joint-Control/Credit.lean",
+  "line": 8,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "2c344f863890d09feca2baf425f013b250fa74ce02afb63e2119fe11681a6f20",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.reserveDrop": {
+  "file": "original/Joint-Control/Credit.lean",
+  "line": 18,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "2c344f863890d09feca2baf425f013b250fa74ce02afb63e2119fe11681a6f20",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.squeeze": {
+  "file": "original/Joint-Control/Credit.lean",
+  "line": 29,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "2c344f863890d09feca2baf425f013b250fa74ce02afb63e2119fe11681a6f20",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.loss": {
+  "file": "original/Joint-Control/Credit.lean",
+  "line": 45,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "2c344f863890d09feca2baf425f013b250fa74ce02afb63e2119fe11681a6f20",
+  "axioms": []
+ },
+ "RCC16.energyDown": {
+  "file": "original/Joint-Control/Credit.lean",
+  "line": 48,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "2c344f863890d09feca2baf425f013b250fa74ce02afb63e2119fe11681a6f20",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.elapsed": {
+  "file": "original/Joint-Control/Credit.lean",
+  "line": 57,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "2c344f863890d09feca2baf425f013b250fa74ce02afb63e2119fe11681a6f20",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.flatCost": {
+  "file": "original/Joint-Control/Credit.lean",
+  "line": 67,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "2c344f863890d09feca2baf425f013b250fa74ce02afb63e2119fe11681a6f20",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Cuts.slots": {
+  "file": "original/Joint-Control/Cuts.lean",
+  "line": 9,
+  "kind": "abbrev",
+  "group": "Joint-Control/inherited",
+  "sha256": "db1e116cd3aa4e807e6da421e097ac6bfaed38392aad6560b19091d127a0d9d6",
+  "axioms": []
+ },
+ "Challenge.Cuts.W": {
+  "file": "original/Joint-Control/Cuts.lean",
+  "line": 10,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "db1e116cd3aa4e807e6da421e097ac6bfaed38392aad6560b19091d127a0d9d6",
+  "axioms": []
+ },
+ "Challenge.Cuts.gap": {
+  "file": "original/Joint-Control/Cuts.lean",
+  "line": 11,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "db1e116cd3aa4e807e6da421e097ac6bfaed38392aad6560b19091d127a0d9d6",
+  "axioms": []
+ },
+ "Challenge.Cuts.pos": {
+  "file": "original/Joint-Control/Cuts.lean",
+  "line": 13,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "db1e116cd3aa4e807e6da421e097ac6bfaed38392aad6560b19091d127a0d9d6",
+  "axioms": []
+ },
+ "Challenge.Cuts.parts": {
+  "file": "original/Joint-Control/Cuts.lean",
+  "line": 14,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "db1e116cd3aa4e807e6da421e097ac6bfaed38392aad6560b19091d127a0d9d6",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Cuts.fit": {
+  "file": "original/Joint-Control/Cuts.lean",
+  "line": 21,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "db1e116cd3aa4e807e6da421e097ac6bfaed38392aad6560b19091d127a0d9d6",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Challenge.Cuts.narrow": {
+  "file": "original/Joint-Control/Cuts.lean",
+  "line": 26,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "db1e116cd3aa4e807e6da421e097ac6bfaed38392aad6560b19091d127a0d9d6",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Cuts.spare": {
+  "file": "original/Joint-Control/Cuts.lean",
+  "line": 39,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "db1e116cd3aa4e807e6da421e097ac6bfaed38392aad6560b19091d127a0d9d6",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Cuts.Cut": {
+  "file": "original/Joint-Control/Cuts.lean",
+  "line": 69,
+  "kind": "structure",
+  "group": "Joint-Control/inherited",
+  "sha256": "db1e116cd3aa4e807e6da421e097ac6bfaed38392aad6560b19091d127a0d9d6",
+  "axioms": []
+ },
+ "Challenge.Cuts.extend": {
+  "file": "original/Joint-Control/Cuts.lean",
+  "line": 76,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "db1e116cd3aa4e807e6da421e097ac6bfaed38392aad6560b19091d127a0d9d6",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC14.Deadline.population": {
+  "file": "original/Joint-Control/Deadline.lean",
+  "line": 6,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "745905cdf5a0b2159fe1221eea18a102f08174cec74b4df5da231d391f719afe",
+  "axioms": []
+ },
+ "RCC14.Deadline.cost": {
+  "file": "original/Joint-Control/Deadline.lean",
+  "line": 10,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "745905cdf5a0b2159fe1221eea18a102f08174cec74b4df5da231d391f719afe",
+  "axioms": []
+ },
+ "RCC14.Deadline.Fits": {
+  "file": "original/Joint-Control/Deadline.lean",
+  "line": 14,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "745905cdf5a0b2159fe1221eea18a102f08174cec74b4df5da231d391f719afe",
+  "axioms": []
+ },
+ "RCC14.Deadline.exactBudget": {
+  "file": "original/Joint-Control/Deadline.lean",
+  "line": 18,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "745905cdf5a0b2159fe1221eea18a102f08174cec74b4df5da231d391f719afe",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC14.Deadline.width": {
+  "file": "original/Joint-Control/Deadline.lean",
+  "line": 31,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "745905cdf5a0b2159fe1221eea18a102f08174cec74b4df5da231d391f719afe",
+  "axioms": []
+ },
+ "RCC14.Deadline.oddFan": {
+  "file": "original/Joint-Control/Deadline.lean",
+  "line": 35,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "745905cdf5a0b2159fe1221eea18a102f08174cec74b4df5da231d391f719afe",
+  "axioms": []
+ },
+ "RCC14.Deadline.actual": {
+  "file": "original/Joint-Control/Deadline.lean",
+  "line": 37,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "745905cdf5a0b2159fe1221eea18a102f08174cec74b4df5da231d391f719afe",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC14.Deadline.band": {
+  "file": "original/Joint-Control/Deadline.lean",
+  "line": 44,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "745905cdf5a0b2159fe1221eea18a102f08174cec74b4df5da231d391f719afe",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC14.Deadline.noWaste": {
+  "file": "original/Joint-Control/Deadline.lean",
+  "line": 62,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "745905cdf5a0b2159fe1221eea18a102f08174cec74b4df5da231d391f719afe",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC14.Deadline.budget": {
+  "file": "original/Joint-Control/Deadline.lean",
+  "line": 77,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "745905cdf5a0b2159fe1221eea18a102f08174cec74b4df5da231d391f719afe",
+  "axioms": []
+ },
+ "RCC14.Deadline.gaps": {
+  "file": "original/Joint-Control/Deadline.lean",
+  "line": 78,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "745905cdf5a0b2159fe1221eea18a102f08174cec74b4df5da231d391f719afe",
+  "axioms": []
+ },
+ "RCC14.Deadline.positive": {
+  "file": "original/Joint-Control/Deadline.lean",
+  "line": 82,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "745905cdf5a0b2159fe1221eea18a102f08174cec74b4df5da231d391f719afe",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC14.Deadline.potential": {
+  "file": "original/Joint-Control/Deadline.lean",
+  "line": 92,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "745905cdf5a0b2159fe1221eea18a102f08174cec74b4df5da231d391f719afe",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC14.Deadline.bounded": {
+  "file": "original/Joint-Control/Deadline.lean",
+  "line": 118,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "745905cdf5a0b2159fe1221eea18a102f08174cec74b4df5da231d391f719afe",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC14.Deadline.block": {
+  "file": "original/Joint-Control/Deadline.lean",
+  "line": 139,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "745905cdf5a0b2159fe1221eea18a102f08174cec74b4df5da231d391f719afe",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC14.Deadline.obstruction": {
+  "file": "original/Joint-Control/Deadline.lean",
+  "line": 157,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "745905cdf5a0b2159fe1221eea18a102f08174cec74b4df5da231d391f719afe",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC14.Deadline.anyFixedAdviceFails": {
+  "file": "original/Joint-Control/Deadline.lean",
+  "line": 175,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "745905cdf5a0b2159fe1221eea18a102f08174cec74b4df5da231d391f719afe",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Decode.changeAt": {
+  "file": "original/Joint-Control/Decode.lean",
+  "line": 11,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "d0c99da3468ec17f00c5546c26b1c39012097bd7b0d0fc005e88f85aa8cd9291",
+  "axioms": []
+ },
+ "Challenge.Decode.cylinders": {
+  "file": "original/Joint-Control/Decode.lean",
+  "line": 13,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "d0c99da3468ec17f00c5546c26b1c39012097bd7b0d0fc005e88f85aa8cd9291",
+  "axioms": []
+ },
+ "Challenge.Decode.enumerate": {
+  "file": "original/Joint-Control/Decode.lean",
+  "line": 16,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "d0c99da3468ec17f00c5546c26b1c39012097bd7b0d0fc005e88f85aa8cd9291",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Decode.limit": {
+  "file": "original/Joint-Control/Decode.lean",
+  "line": 28,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "d0c99da3468ec17f00c5546c26b1c39012097bd7b0d0fc005e88f85aa8cd9291",
+  "axioms": []
+ },
+ "Challenge.Decode.test": {
+  "file": "original/Joint-Control/Decode.lean",
+  "line": 29,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "d0c99da3468ec17f00c5546c26b1c39012097bd7b0d0fc005e88f85aa8cd9291",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Challenge.Decode.decode": {
+  "file": "original/Joint-Control/Decode.lean",
+  "line": 32,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "d0c99da3468ec17f00c5546c26b1c39012097bd7b0d0fc005e88f85aa8cd9291",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Challenge.Decode.finiteUse": {
+  "file": "original/Joint-Control/Decode.lean",
+  "line": 37,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "d0c99da3468ec17f00c5546c26b1c39012097bd7b0d0fc005e88f85aa8cd9291",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Decode.roundTrip": {
+  "file": "original/Joint-Control/Decode.lean",
+  "line": 48,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "d0c99da3468ec17f00c5546c26b1c39012097bd7b0d0fc005e88f85aa8cd9291",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Decode.exactReleased": {
+  "file": "original/Joint-Control/Decode.lean",
+  "line": 67,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "d0c99da3468ec17f00c5546c26b1c39012097bd7b0d0fc005e88f85aa8cd9291",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Design.fits": {
+  "file": "original/Joint-Control/Design.lean",
+  "line": 7,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "661794dbc4ca06d5f9c4cfa13e876c4257f689b97200bd3d07dbe513587186d4",
+  "axioms": []
+ },
+ "Design.Contract": {
+  "file": "original/Joint-Control/Design.lean",
+  "line": 8,
+  "kind": "structure",
+  "group": "Joint-Control/inherited",
+  "sha256": "661794dbc4ca06d5f9c4cfa13e876c4257f689b97200bd3d07dbe513587186d4",
+  "axioms": []
+ },
+ "Design.preserved": {
+  "file": "original/Joint-Control/Design.lean",
+  "line": 20,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "661794dbc4ca06d5f9c4cfa13e876c4257f689b97200bd3d07dbe513587186d4",
+  "axioms": []
+ },
+ "Design.during": {
+  "file": "original/Joint-Control/Design.lean",
+  "line": 25,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "661794dbc4ca06d5f9c4cfa13e876c4257f689b97200bd3d07dbe513587186d4",
+  "axioms": []
+ },
+ "Design.charge": {
+  "file": "original/Joint-Control/Design.lean",
+  "line": 30,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "661794dbc4ca06d5f9c4cfa13e876c4257f689b97200bd3d07dbe513587186d4",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Design.ready": {
+  "file": "original/Joint-Control/Design.lean",
+  "line": 40,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "661794dbc4ca06d5f9c4cfa13e876c4257f689b97200bd3d07dbe513587186d4",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Design.shutdown": {
+  "file": "original/Joint-Control/Design.lean",
+  "line": 59,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "661794dbc4ca06d5f9c4cfa13e876c4257f689b97200bd3d07dbe513587186d4",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Design.controlled": {
+  "file": "original/Joint-Control/Design.lean",
+  "line": 62,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "661794dbc4ca06d5f9c4cfa13e876c4257f689b97200bd3d07dbe513587186d4",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC17.Pack": {
+  "file": "original/Joint-Control/EClasses.lean",
+  "line": 6,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "3f51544bf91e91a676c09129a9550520cf4db2a2dd768d35650f02f56f88d9ee",
+  "axioms": []
+ },
+ "RCC17.Covers": {
+  "file": "original/Joint-Control/EClasses.lean",
+  "line": 9,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "3f51544bf91e91a676c09129a9550520cf4db2a2dd768d35650f02f56f88d9ee",
+  "axioms": []
+ },
+ "RCC17.copies": {
+  "file": "original/Joint-Control/EClasses.lean",
+  "line": 12,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "3f51544bf91e91a676c09129a9550520cf4db2a2dd768d35650f02f56f88d9ee",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "RCC17.sizeBound": {
+  "file": "original/Joint-Control/EClasses.lean",
+  "line": 18,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "3f51544bf91e91a676c09129a9550520cf4db2a2dd768d35650f02f56f88d9ee",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC17.packBound": {
+  "file": "original/Joint-Control/EClasses.lean",
+  "line": 24,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "3f51544bf91e91a676c09129a9550520cf4db2a2dd768d35650f02f56f88d9ee",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC17.coverIff": {
+  "file": "original/Joint-Control/EClasses.lean",
+  "line": 30,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "3f51544bf91e91a676c09129a9550520cf4db2a2dd768d35650f02f56f88d9ee",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC17.Hint": {
+  "file": "original/Joint-Control/EClasses.lean",
+  "line": 70,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "3f51544bf91e91a676c09129a9550520cf4db2a2dd768d35650f02f56f88d9ee",
+  "axioms": []
+ },
+ "RCC17.hintIff": {
+  "file": "original/Joint-Control/EClasses.lean",
+  "line": 73,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "3f51544bf91e91a676c09129a9550520cf4db2a2dd768d35650f02f56f88d9ee",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC17.oneHint": {
+  "file": "original/Joint-Control/EClasses.lean",
+  "line": 88,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "3f51544bf91e91a676c09129a9550520cf4db2a2dd768d35650f02f56f88d9ee",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "RCC17.finBound": {
+  "file": "original/Joint-Control/EClasses.lean",
+  "line": 95,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "3f51544bf91e91a676c09129a9550520cf4db2a2dd768d35650f02f56f88d9ee",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC17.takePath": {
+  "file": "original/Joint-Control/EClasses.lean",
+  "line": 106,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "3f51544bf91e91a676c09129a9550520cf4db2a2dd768d35650f02f56f88d9ee",
+  "axioms": []
+ },
+ "RCC17.lockHint": {
+  "file": "original/Joint-Control/EClasses.lean",
+  "line": 109,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "3f51544bf91e91a676c09129a9550520cf4db2a2dd768d35650f02f56f88d9ee",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC17.commonChoice": {
+  "file": "original/Joint-Control/ECoherent.lean",
+  "line": 6,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "5a45c3ede4db8a6033aa60fa84a08251853f059731045cc6cab0e6979e3f55a2",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC17.lasts": {
+  "file": "original/Joint-Control/ECoherent.lean",
+  "line": 21,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "5a45c3ede4db8a6033aa60fa84a08251853f059731045cc6cab0e6979e3f55a2",
+  "axioms": []
+ },
+ "RCC17.inversePath": {
+  "file": "original/Joint-Control/ECoherent.lean",
+  "line": 26,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "5a45c3ede4db8a6033aa60fa84a08251853f059731045cc6cab0e6979e3f55a2",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC17.capacity": {
+  "file": "original/Joint-Control/ECoherent.lean",
+  "line": 54,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "5a45c3ede4db8a6033aa60fa84a08251853f059731045cc6cab0e6979e3f55a2",
+  "axioms": []
+ },
+ "RCC17.survive": {
+  "file": "original/Joint-Control/ECoherent.lean",
+  "line": 58,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "5a45c3ede4db8a6033aa60fa84a08251853f059731045cc6cab0e6979e3f55a2",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC17.Supported": {
+  "file": "original/Joint-Control/ECoherent.lean",
+  "line": 75,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "5a45c3ede4db8a6033aa60fa84a08251853f059731045cc6cab0e6979e3f55a2",
+  "axioms": []
+ },
+ "RCC17.encoder": {
+  "file": "original/Joint-Control/ECoherent.lean",
+  "line": 77,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "5a45c3ede4db8a6033aa60fa84a08251853f059731045cc6cab0e6979e3f55a2",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC17.Delivery": {
+  "file": "original/Joint-Control/EOriginCost.lean",
+  "line": 9,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "256480de85b63fc34a1f0433a0ce02b9153db669c88ed1ea607eb2efb4e090bc",
+  "axioms": []
+ },
+ "RCC17.condition": {
+  "file": "original/Joint-Control/EOriginCost.lean",
+  "line": 14,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "256480de85b63fc34a1f0433a0ce02b9153db669c88ed1ea607eb2efb4e090bc",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC17.finiteLaw": {
+  "file": "original/Joint-Control/EOriginCost.lean",
+  "line": 62,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "256480de85b63fc34a1f0433a0ce02b9153db669c88ed1ea607eb2efb4e090bc",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC17.infiniteLaw": {
+  "file": "original/Joint-Control/EOriginCost.lean",
+  "line": 85,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "256480de85b63fc34a1f0433a0ce02b9153db669c88ed1ea607eb2efb4e090bc",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC17.singleCode": {
+  "file": "original/Joint-Control/EOriginCost.lean",
+  "line": 90,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "256480de85b63fc34a1f0433a0ce02b9153db669c88ed1ea607eb2efb4e090bc",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC17.weightedLaw": {
+  "file": "original/Joint-Control/EOriginCost.lean",
+  "line": 95,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "256480de85b63fc34a1f0433a0ce02b9153db669c88ed1ea607eb2efb4e090bc",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC17.Path": {
+  "file": "original/Joint-Control/EWire.lean",
+  "line": 6,
+  "kind": "abbrev",
+  "group": "Joint-Control/inherited",
+  "sha256": "b423b9d8421844caf856a3b7533c0a75e015f2c7fb8f3729711239146636c5e5",
+  "axioms": []
+ },
+ "RCC17.positive": {
+  "file": "original/Joint-Control/EWire.lean",
+  "line": 7,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "b423b9d8421844caf856a3b7533c0a75e015f2c7fb8f3729711239146636c5e5",
+  "axioms": []
+ },
+ "RCC17.blank": {
+  "file": "original/Joint-Control/EWire.lean",
+  "line": 8,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "b423b9d8421844caf856a3b7533c0a75e015f2c7fb8f3729711239146636c5e5",
+  "axioms": []
+ },
+ "RCC17.Sent": {
+  "file": "original/Joint-Control/EWire.lean",
+  "line": 12,
+  "kind": "abbrev",
+  "group": "Joint-Control/inherited",
+  "sha256": "b423b9d8421844caf856a3b7533c0a75e015f2c7fb8f3729711239146636c5e5",
+  "axioms": []
+ },
+ "RCC17.recordAt": {
+  "file": "original/Joint-Control/EWire.lean",
+  "line": 14,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "b423b9d8421844caf856a3b7533c0a75e015f2c7fb8f3729711239146636c5e5",
+  "axioms": []
+ },
+ "RCC17.Timely": {
+  "file": "original/Joint-Control/EWire.lean",
+  "line": 17,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "b423b9d8421844caf856a3b7533c0a75e015f2c7fb8f3729711239146636c5e5",
+  "axioms": []
+ },
+ "RCC17.Full": {
+  "file": "original/Joint-Control/EWire.lean",
+  "line": 21,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "b423b9d8421844caf856a3b7533c0a75e015f2c7fb8f3729711239146636c5e5",
+  "axioms": []
+ },
+ "RCC17.cell": {
+  "file": "original/Joint-Control/EWire.lean",
+  "line": 23,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "b423b9d8421844caf856a3b7533c0a75e015f2c7fb8f3729711239146636c5e5",
+  "axioms": []
+ },
+ "RCC17.nextRecord": {
+  "file": "original/Joint-Control/EWire.lean",
+  "line": 26,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "b423b9d8421844caf856a3b7533c0a75e015f2c7fb8f3729711239146636c5e5",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC17.distinctRecords": {
+  "file": "original/Joint-Control/EWire.lean",
+  "line": 41,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "b423b9d8421844caf856a3b7533c0a75e015f2c7fb8f3729711239146636c5e5",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC17.wireLower": {
+  "file": "original/Joint-Control/EWire.lean",
+  "line": 113,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "b423b9d8421844caf856a3b7533c0a75e015f2c7fb8f3729711239146636c5e5",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "TestRig.Mode": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 4,
+  "kind": "abbrev",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": []
+ },
+ "TestRig.State": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 5,
+  "kind": "structure",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": []
+ },
+ "TestRig.start": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 10,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": []
+ },
+ "TestRig.next": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 11,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": []
+ },
+ "TestRig.off": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 12,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": []
+ },
+ "TestRig.rig": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 13,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": []
+ },
+ "TestRig.api": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 31,
+  "kind": "theorem",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "TestRig.load": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 36,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": []
+ },
+ "TestRig.good": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 37,
+  "kind": "theorem",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "TestRig.operational": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 74,
+  "kind": "theorem",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "TestRig.Reading": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 97,
+  "kind": "abbrev",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": []
+ },
+ "TestRig.bit": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 98,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": []
+ },
+ "TestRig.sample": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 102,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": []
+ },
+ "TestRig.readout": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 104,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": []
+ },
+ "TestRig.see": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 106,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": []
+ },
+ "TestRig.online": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 107,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": []
+ },
+ "TestRig.parity": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 108,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "TestRig.pairCheck": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 109,
+  "kind": "theorem",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "TestRig.tripleCheck": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 111,
+  "kind": "theorem",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": []
+ },
+ "TestRig.costs": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 113,
+  "kind": "theorem",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "TestRig.vote": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 152,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": []
+ },
+ "TestRig.majority": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 155,
+  "kind": "theorem",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "TestRig.demand": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 163,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": []
+ },
+ "TestRig.viable": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 164,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": []
+ },
+ "TestRig.sensors": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 166,
+  "kind": "theorem",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "TestRig.exactMinimum": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 175,
+  "kind": "theorem",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "TestRig.localOnly": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 189,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": []
+ },
+ "TestRig.noNewEvidence": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 192,
+  "kind": "theorem",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "TestRig.paid": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 207,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": []
+ },
+ "TestRig.charged": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 208,
+  "kind": "theorem",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "TestRig.nonvacuous": {
+  "file": "original/Joint-Control/Example.lean",
+  "line": 228,
+  "kind": "theorem",
+  "group": "Joint-Control/new",
+  "sha256": "9613a0d04519980b627b1d78c99578ae5e57d0526e6b8f312c726405fdca7d0f",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Team.Unbounded": {
+  "file": "original/Joint-Control/Growth.lean",
+  "line": 4,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "5b6bb7e02a0f078dfb0a2b428530b7d6bc405bcfd66d0b073f9743cdfd908e59",
+  "axioms": []
+ },
+ "Team.growth": {
+  "file": "original/Joint-Control/Growth.lean",
+  "line": 6,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "5b6bb7e02a0f078dfb0a2b428530b7d6bc405bcfd66d0b073f9743cdfd908e59",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Game.Growing": {
+  "file": "original/Joint-Control/Growth.lean",
+  "line": 39,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "5b6bb7e02a0f078dfb0a2b428530b7d6bc405bcfd66d0b073f9743cdfd908e59",
+  "axioms": []
+ },
+ "Team.Game.along": {
+  "file": "original/Joint-Control/Growth.lean",
+  "line": 45,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "5b6bb7e02a0f078dfb0a2b428530b7d6bc405bcfd66d0b073f9743cdfd908e59",
+  "axioms": []
+ },
+ "Team.Game.growthLaw": {
+  "file": "original/Joint-Control/Growth.lean",
+  "line": 51,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "5b6bb7e02a0f078dfb0a2b428530b7d6bc405bcfd66d0b073f9743cdfd908e59",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Game.stall": {
+  "file": "original/Joint-Control/Growth.lean",
+  "line": 89,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "5b6bb7e02a0f078dfb0a2b428530b7d6bc405bcfd66d0b073f9743cdfd908e59",
+  "axioms": []
+ },
+ "Joint.Color": {
+  "file": "original/Joint-Control/Joint.lean",
+  "line": 10,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "01be1f0c07c415170287b645eaf3d6aa146f5717242d1a81bcf379eed88c3512",
+  "axioms": []
+ },
+ "Joint.recover": {
+  "file": "original/Joint-Control/Joint.lean",
+  "line": 13,
+  "kind": "theorem",
+  "group": "Joint-Control/new",
+  "sha256": "01be1f0c07c415170287b645eaf3d6aa146f5717242d1a81bcf379eed88c3512",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Joint.deterministic": {
+  "file": "original/Joint-Control/Joint.lean",
+  "line": 30,
+  "kind": "theorem",
+  "group": "Joint-Control/new",
+  "sha256": "01be1f0c07c415170287b645eaf3d6aa146f5717242d1a81bcf379eed88c3512",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Joint.Packet": {
+  "file": "original/Joint-Control/Joint.lean",
+  "line": 37,
+  "kind": "abbrev",
+  "group": "Joint-Control/new",
+  "sha256": "01be1f0c07c415170287b645eaf3d6aa146f5717242d1a81bcf379eed88c3512",
+  "axioms": []
+ },
+ "Joint.same": {
+  "file": "original/Joint-Control/Joint.lean",
+  "line": 38,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "01be1f0c07c415170287b645eaf3d6aa146f5717242d1a81bcf379eed88c3512",
+  "axioms": []
+ },
+ "Joint.equalRec": {
+  "file": "original/Joint-Control/Joint.lean",
+  "line": 40,
+  "kind": "theorem",
+  "group": "Joint-Control/new",
+  "sha256": "01be1f0c07c415170287b645eaf3d6aa146f5717242d1a81bcf379eed88c3512",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Joint.Wire": {
+  "file": "original/Joint-Control/Joint.lean",
+  "line": 51,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "01be1f0c07c415170287b645eaf3d6aa146f5717242d1a81bcf379eed88c3512",
+  "axioms": []
+ },
+ "Joint.Protocol": {
+  "file": "original/Joint-Control/Joint.lean",
+  "line": 53,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "01be1f0c07c415170287b645eaf3d6aa146f5717242d1a81bcf379eed88c3512",
+  "axioms": []
+ },
+ "Joint.splitCost": {
+  "file": "original/Joint-Control/Joint.lean",
+  "line": 58,
+  "kind": "theorem",
+  "group": "Joint-Control/new",
+  "sha256": "01be1f0c07c415170287b645eaf3d6aa146f5717242d1a81bcf379eed88c3512",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Joint.wireFull": {
+  "file": "original/Joint-Control/Joint.lean",
+  "line": 82,
+  "kind": "theorem",
+  "group": "Joint-Control/new",
+  "sha256": "01be1f0c07c415170287b645eaf3d6aa146f5717242d1a81bcf379eed88c3512",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Joint.executablePath": {
+  "file": "original/Joint-Control/Joint.lean",
+  "line": 96,
+  "kind": "theorem",
+  "group": "Joint-Control/new",
+  "sha256": "01be1f0c07c415170287b645eaf3d6aa146f5717242d1a81bcf379eed88c3512",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Lease.Load": {
+  "file": "original/Joint-Control/Lease.lean",
+  "line": 3,
+  "kind": "structure",
+  "group": "Joint-Control/inherited",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": []
+ },
+ "Lease.budget": {
+  "file": "original/Joint-Control/Lease.lean",
+  "line": 6,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": []
+ },
+ "Lease.step": {
+  "file": "original/Joint-Control/Lease.lean",
+  "line": 7,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": []
+ },
+ "Lease.decreases": {
+  "file": "original/Joint-Control/Lease.lean",
+  "line": 11,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Lease.slow": {
+  "file": "original/Joint-Control/Lease.lean",
+  "line": 23,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": []
+ },
+ "Lease.legal": {
+  "file": "original/Joint-Control/Lease.lean",
+  "line": 25,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Lease.tight": {
+  "file": "original/Joint-Control/Lease.lean",
+  "line": 28,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Lease.trace": {
+  "file": "original/Joint-Control/Lease.lean",
+  "line": 32,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": []
+ },
+ "Lease.worst": {
+  "file": "original/Joint-Control/Lease.lean",
+  "line": 35,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Lease.bound": {
+  "file": "original/Joint-Control/Lease.lean",
+  "line": 40,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Lease.exactDeadline": {
+  "file": "original/Joint-Control/Lease.lean",
+  "line": 45,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Lease.World": {
+  "file": "original/Joint-Control/Lease.lean",
+  "line": 59,
+  "kind": "structure",
+  "group": "Joint-Control/inherited",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": []
+ },
+ "Lease.visible": {
+  "file": "original/Joint-Control/Lease.lean",
+  "line": 63,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": []
+ },
+ "Lease.hiddenCopy": {
+  "file": "original/Joint-Control/Lease.lean",
+  "line": 64,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": []
+ },
+ "Lease.renewal": {
+  "file": "original/Joint-Control/Lease.lean",
+  "line": 70,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Lease.dual": {
+  "file": "original/Joint-Control/Lease.lean",
+  "line": 75,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": []
+ },
+ "Guard.Good": {
+  "file": "original/Joint-Control/Online.lean",
+  "line": 7,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "f0a3fc41e045d8758828dfb79f6c49f792a11ebbb8c18ea0686005ad1e1be9e3",
+  "axioms": []
+ },
+ "Guard.fromLease": {
+  "file": "original/Joint-Control/Online.lean",
+  "line": 12,
+  "kind": "theorem",
+  "group": "Joint-Control/new",
+  "sha256": "f0a3fc41e045d8758828dfb79f6c49f792a11ebbb8c18ea0686005ad1e1be9e3",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Guard.permanent": {
+  "file": "original/Joint-Control/Online.lean",
+  "line": 19,
+  "kind": "theorem",
+  "group": "Joint-Control/new",
+  "sha256": "f0a3fc41e045d8758828dfb79f6c49f792a11ebbb8c18ea0686005ad1e1be9e3",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Guard.System": {
+  "file": "original/Joint-Control/Online.lean",
+  "line": 25,
+  "kind": "structure",
+  "group": "Joint-Control/new",
+  "sha256": "f0a3fc41e045d8758828dfb79f6c49f792a11ebbb8c18ea0686005ad1e1be9e3",
+  "axioms": []
+ },
+ "Guard.System.policy": {
+  "file": "original/Joint-Control/Online.lean",
+  "line": 34,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "f0a3fc41e045d8758828dfb79f6c49f792a11ebbb8c18ea0686005ad1e1be9e3",
+  "axioms": []
+ },
+ "Guard.System.Valid": {
+  "file": "original/Joint-Control/Online.lean",
+  "line": 35,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "f0a3fc41e045d8758828dfb79f6c49f792a11ebbb8c18ea0686005ad1e1be9e3",
+  "axioms": []
+ },
+ "Guard.System.Feasible": {
+  "file": "original/Joint-Control/Online.lean",
+  "line": 37,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "f0a3fc41e045d8758828dfb79f6c49f792a11ebbb8c18ea0686005ad1e1be9e3",
+  "axioms": []
+ },
+ "Guard.System.frontier": {
+  "file": "original/Joint-Control/Online.lean",
+  "line": 40,
+  "kind": "theorem",
+  "group": "Joint-Control/new",
+  "sha256": "f0a3fc41e045d8758828dfb79f6c49f792a11ebbb8c18ea0686005ad1e1be9e3",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Guard.System.fullFrontier": {
+  "file": "original/Joint-Control/Online.lean",
+  "line": 45,
+  "kind": "theorem",
+  "group": "Joint-Control/new",
+  "sha256": "f0a3fc41e045d8758828dfb79f6c49f792a11ebbb8c18ea0686005ad1e1be9e3",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Guard.System.actual": {
+  "file": "original/Joint-Control/Online.lean",
+  "line": 56,
+  "kind": "theorem",
+  "group": "Joint-Control/new",
+  "sha256": "f0a3fc41e045d8758828dfb79f6c49f792a11ebbb8c18ea0686005ad1e1be9e3",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Guard.PlantOn": {
+  "file": "original/Joint-Control/Online.lean",
+  "line": 68,
+  "kind": "abbrev",
+  "group": "Joint-Control/new",
+  "sha256": "f0a3fc41e045d8758828dfb79f6c49f792a11ebbb8c18ea0686005ad1e1be9e3",
+  "axioms": []
+ },
+ "Guard.Menu": {
+  "file": "original/Joint-Control/Online.lean",
+  "line": 70,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "f0a3fc41e045d8758828dfb79f6c49f792a11ebbb8c18ea0686005ad1e1be9e3",
+  "axioms": []
+ },
+ "Guard.Refines": {
+  "file": "original/Joint-Control/Online.lean",
+  "line": 71,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "f0a3fc41e045d8758828dfb79f6c49f792a11ebbb8c18ea0686005ad1e1be9e3",
+  "axioms": []
+ },
+ "Guard.Edge": {
+  "file": "original/Joint-Control/Online.lean",
+  "line": 72,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "f0a3fc41e045d8758828dfb79f6c49f792a11ebbb8c18ea0686005ad1e1be9e3",
+  "axioms": []
+ },
+ "Guard.Interface": {
+  "file": "original/Joint-Control/Online.lean",
+  "line": 73,
+  "kind": "structure",
+  "group": "Joint-Control/new",
+  "sha256": "f0a3fc41e045d8758828dfb79f6c49f792a11ebbb8c18ea0686005ad1e1be9e3",
+  "axioms": []
+ },
+ "Guard.prune": {
+  "file": "original/Joint-Control/Online.lean",
+  "line": 77,
+  "kind": "theorem",
+  "group": "Joint-Control/new",
+  "sha256": "f0a3fc41e045d8758828dfb79f6c49f792a11ebbb8c18ea0686005ad1e1be9e3",
+  "axioms": []
+ },
+ "Guard.imageM": {
+  "file": "original/Joint-Control/Online.lean",
+  "line": 97,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "f0a3fc41e045d8758828dfb79f6c49f792a11ebbb8c18ea0686005ad1e1be9e3",
+  "axioms": []
+ },
+ "Guard.Online": {
+  "file": "original/Joint-Control/Online.lean",
+  "line": 99,
+  "kind": "def",
+  "group": "Joint-Control/new",
+  "sha256": "f0a3fc41e045d8758828dfb79f6c49f792a11ebbb8c18ea0686005ad1e1be9e3",
+  "axioms": []
+ },
+ "Guard.intersection": {
+  "file": "original/Joint-Control/Online.lean",
+  "line": 103,
+  "kind": "theorem",
+  "group": "Joint-Control/new",
+  "sha256": "f0a3fc41e045d8758828dfb79f6c49f792a11ebbb8c18ea0686005ad1e1be9e3",
+  "axioms": [
+   "Classical.choice"
+  ]
+ },
+ "Guard.System.composed": {
+  "file": "original/Joint-Control/Online.lean",
+  "line": 129,
+  "kind": "theorem",
+  "group": "Joint-Control/new",
+  "sha256": "f0a3fc41e045d8758828dfb79f6c49f792a11ebbb8c18ea0686005ad1e1be9e3",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.F": {
+  "file": "original/Joint-Control/Parameters.lean",
+  "line": 2,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "0819f5e995f3b0a7dd5afffff3e90c8807c3e071391a0acf2b296f95973b515f",
+  "axioms": []
+ },
+ "RCC16.D": {
+  "file": "original/Joint-Control/Parameters.lean",
+  "line": 3,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "0819f5e995f3b0a7dd5afffff3e90c8807c3e071391a0acf2b296f95973b515f",
+  "axioms": []
+ },
+ "RCC16.p": {
+  "file": "original/Joint-Control/Parameters.lean",
+  "line": 4,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "0819f5e995f3b0a7dd5afffff3e90c8807c3e071391a0acf2b296f95973b515f",
+  "axioms": []
+ },
+ "RCC16.cutoff": {
+  "file": "original/Joint-Control/Parameters.lean",
+  "line": 5,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "0819f5e995f3b0a7dd5afffff3e90c8807c3e071391a0acf2b296f95973b515f",
+  "axioms": []
+ },
+ "RCC16.size": {
+  "file": "original/Joint-Control/Parameters.lean",
+  "line": 6,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "0819f5e995f3b0a7dd5afffff3e90c8807c3e071391a0acf2b296f95973b515f",
+  "axioms": []
+ },
+ "RCC16.groups": {
+  "file": "original/Joint-Control/Parameters.lean",
+  "line": 7,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "0819f5e995f3b0a7dd5afffff3e90c8807c3e071391a0acf2b296f95973b515f",
+  "axioms": []
+ },
+ "RCC16.window": {
+  "file": "original/Joint-Control/Parameters.lean",
+  "line": 8,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "0819f5e995f3b0a7dd5afffff3e90c8807c3e071391a0acf2b296f95973b515f",
+  "axioms": []
+ },
+ "RCC16.mult": {
+  "file": "original/Joint-Control/Parameters.lean",
+  "line": 9,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "0819f5e995f3b0a7dd5afffff3e90c8807c3e071391a0acf2b296f95973b515f",
+  "axioms": []
+ },
+ "RCC16.entropy": {
+  "file": "original/Joint-Control/Parameters.lean",
+  "line": 22,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "0819f5e995f3b0a7dd5afffff3e90c8807c3e071391a0acf2b296f95973b515f",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.room": {
+  "file": "original/Joint-Control/Parameters.lean",
+  "line": 52,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "0819f5e995f3b0a7dd5afffff3e90c8807c3e071391a0acf2b296f95973b515f",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.parameter": {
+  "file": "original/Joint-Control/Parameters.lean",
+  "line": 76,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "0819f5e995f3b0a7dd5afffff3e90c8807c3e071391a0acf2b296f95973b515f",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.clk": {
+  "file": "original/Joint-Control/Phases.lean",
+  "line": 7,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "f1af0909ed6c2042343239ce55fb718d084632d65efec915467fb8f5b163245c",
+  "axioms": []
+ },
+ "RCC16.tri": {
+  "file": "original/Joint-Control/Phases.lean",
+  "line": 8,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "f1af0909ed6c2042343239ce55fb718d084632d65efec915467fb8f5b163245c",
+  "axioms": []
+ },
+ "RCC16.word": {
+  "file": "original/Joint-Control/Phases.lean",
+  "line": 9,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "f1af0909ed6c2042343239ce55fb718d084632d65efec915467fb8f5b163245c",
+  "axioms": []
+ },
+ "RCC16.jumps": {
+  "file": "original/Joint-Control/Phases.lean",
+  "line": 12,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "f1af0909ed6c2042343239ce55fb718d084632d65efec915467fb8f5b163245c",
+  "axioms": []
+ },
+ "RCC16.area": {
+  "file": "original/Joint-Control/Phases.lean",
+  "line": 15,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "f1af0909ed6c2042343239ce55fb718d084632d65efec915467fb8f5b163245c",
+  "axioms": []
+ },
+ "RCC16.factor": {
+  "file": "original/Joint-Control/Phases.lean",
+  "line": 19,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "f1af0909ed6c2042343239ce55fb718d084632d65efec915467fb8f5b163245c",
+  "axioms": []
+ },
+ "RCC16.tick": {
+  "file": "original/Joint-Control/Phases.lean",
+  "line": 23,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "f1af0909ed6c2042343239ce55fb718d084632d65efec915467fb8f5b163245c",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.rangeClk": {
+  "file": "original/Joint-Control/Phases.lean",
+  "line": 28,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "f1af0909ed6c2042343239ce55fb718d084632d65efec915467fb8f5b163245c",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.scale": {
+  "file": "original/Joint-Control/Phases.lean",
+  "line": 39,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "f1af0909ed6c2042343239ce55fb718d084632d65efec915467fb8f5b163245c",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.jumpCap": {
+  "file": "original/Joint-Control/Phases.lean",
+  "line": 47,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "f1af0909ed6c2042343239ce55fb718d084632d65efec915467fb8f5b163245c",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.jumpOrder": {
+  "file": "original/Joint-Control/Phases.lean",
+  "line": 52,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "f1af0909ed6c2042343239ce55fb718d084632d65efec915467fb8f5b163245c",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.areas": {
+  "file": "original/Joint-Control/Phases.lean",
+  "line": 64,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "f1af0909ed6c2042343239ce55fb718d084632d65efec915467fb8f5b163245c",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.equalWords": {
+  "file": "original/Joint-Control/Phases.lean",
+  "line": 98,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "f1af0909ed6c2042343239ce55fb718d084632d65efec915467fb8f5b163245c",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.catalogue": {
+  "file": "original/Joint-Control/Phases.lean",
+  "line": 114,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "f1af0909ed6c2042343239ce55fb718d084632d65efec915467fb8f5b163245c",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC15.Pressure.fan": {
+  "file": "original/Joint-Control/Pressure.lean",
+  "line": 5,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "874aca29ebcd4aa743d473a0078f407df883b06cc391610748cbf7393ebf3be9",
+  "axioms": []
+ },
+ "RCC15.Pressure.digit": {
+  "file": "original/Joint-Control/Pressure.lean",
+  "line": 6,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "874aca29ebcd4aa743d473a0078f407df883b06cc391610748cbf7393ebf3be9",
+  "axioms": []
+ },
+ "RCC15.Pressure.Chain": {
+  "file": "original/Joint-Control/Pressure.lean",
+  "line": 8,
+  "kind": "inductive",
+  "group": "Joint-Control/inherited",
+  "sha256": "874aca29ebcd4aa743d473a0078f407df883b06cc391610748cbf7393ebf3be9",
+  "axioms": []
+ },
+ "RCC15.Pressure.residue": {
+  "file": "original/Joint-Control/Pressure.lean",
+  "line": 24,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "874aca29ebcd4aa743d473a0078f407df883b06cc391610748cbf7393ebf3be9",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC15.Pressure.sameEnd": {
+  "file": "original/Joint-Control/Pressure.lean",
+  "line": 42,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "874aca29ebcd4aa743d473a0078f407df883b06cc391610748cbf7393ebf3be9",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC15.Pressure.Key": {
+  "file": "original/Joint-Control/Pressure.lean",
+  "line": 53,
+  "kind": "abbrev",
+  "group": "Joint-Control/inherited",
+  "sha256": "874aca29ebcd4aa743d473a0078f407df883b06cc391610748cbf7393ebf3be9",
+  "axioms": []
+ },
+ "RCC15.Pressure.strings": {
+  "file": "original/Joint-Control/Pressure.lean",
+  "line": 54,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "874aca29ebcd4aa743d473a0078f407df883b06cc391610748cbf7393ebf3be9",
+  "axioms": []
+ },
+ "RCC15.Pressure.table": {
+  "file": "original/Joint-Control/Pressure.lean",
+  "line": 57,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "874aca29ebcd4aa743d473a0078f407df883b06cc391610748cbf7393ebf3be9",
+  "axioms": []
+ },
+ "RCC15.Pressure.mass": {
+  "file": "original/Joint-Control/Pressure.lean",
+  "line": 59,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "874aca29ebcd4aa743d473a0078f407df883b06cc391610748cbf7393ebf3be9",
+  "axioms": []
+ },
+ "RCC15.Pressure.ones": {
+  "file": "original/Joint-Control/Pressure.lean",
+  "line": 62,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "874aca29ebcd4aa743d473a0078f407df883b06cc391610748cbf7393ebf3be9",
+  "axioms": []
+ },
+ "RCC15.Pressure.sum": {
+  "file": "original/Joint-Control/Pressure.lean",
+  "line": 65,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "874aca29ebcd4aa743d473a0078f407df883b06cc391610748cbf7393ebf3be9",
+  "axioms": []
+ },
+ "RCC15.Pressure.massAll": {
+  "file": "original/Joint-Control/Pressure.lean",
+  "line": 78,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "874aca29ebcd4aa743d473a0078f407df883b06cc391610748cbf7393ebf3be9",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "RCC15.Pressure.weight": {
+  "file": "original/Joint-Control/Pressure.lean",
+  "line": 86,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "874aca29ebcd4aa743d473a0078f407df883b06cc391610748cbf7393ebf3be9",
+  "axioms": []
+ },
+ "RCC15.Pressure.total": {
+  "file": "original/Joint-Control/Pressure.lean",
+  "line": 88,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "874aca29ebcd4aa743d473a0078f407df883b06cc391610748cbf7393ebf3be9",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "RCC15.Pressure.subset": {
+  "file": "original/Joint-Control/Pressure.lean",
+  "line": 107,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "874aca29ebcd4aa743d473a0078f407df883b06cc391610748cbf7393ebf3be9",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC15.Pressure.paid": {
+  "file": "original/Joint-Control/Pressure.lean",
+  "line": 130,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "874aca29ebcd4aa743d473a0078f407df883b06cc391610748cbf7393ebf3be9",
+  "axioms": []
+ },
+ "RCC15.Pressure.Block": {
+  "file": "original/Joint-Control/Pressure.lean",
+  "line": 160,
+  "kind": "structure",
+  "group": "Joint-Control/inherited",
+  "sha256": "874aca29ebcd4aa743d473a0078f407df883b06cc391610748cbf7393ebf3be9",
+  "axioms": []
+ },
+ "RCC15.Pressure.pressure": {
+  "file": "original/Joint-Control/Pressure.lean",
+  "line": 166,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "874aca29ebcd4aa743d473a0078f407df883b06cc391610748cbf7393ebf3be9",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.tiny": {
+  "file": "original/Joint-Control/ScaleChoice.lean",
+  "line": 5,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "8a84d0b4ba6a10b7232349a830344ca1f7c320fb377ddef385ccc5fd4983ffb7",
+  "axioms": []
+ },
+ "RCC16.factorC": {
+  "file": "original/Joint-Control/ScaleChoice.lean",
+  "line": 6,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "8a84d0b4ba6a10b7232349a830344ca1f7c320fb377ddef385ccc5fd4983ffb7",
+  "axioms": []
+ },
+ "RCC16.lowCharge": {
+  "file": "original/Joint-Control/ScaleChoice.lean",
+  "line": 28,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "8a84d0b4ba6a10b7232349a830344ca1f7c320fb377ddef385ccc5fd4983ffb7",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.chunk": {
+  "file": "original/Joint-Control/ScaleChoice.lean",
+  "line": 64,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "8a84d0b4ba6a10b7232349a830344ca1f7c320fb377ddef385ccc5fd4983ffb7",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.Stream": {
+  "file": "original/Joint-Control/Schedule.lean",
+  "line": 4,
+  "kind": "abbrev",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab94b2b67c6b1c1dbec25d7494f6fa1ce0f2e8575495aaccd24379809d482c83",
+  "axioms": []
+ },
+ "RCC16.Mono": {
+  "file": "original/Joint-Control/Schedule.lean",
+  "line": 5,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab94b2b67c6b1c1dbec25d7494f6fa1ce0f2e8575495aaccd24379809d482c83",
+  "axioms": []
+ },
+ "RCC16.radix": {
+  "file": "original/Joint-Control/Schedule.lean",
+  "line": 6,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab94b2b67c6b1c1dbec25d7494f6fa1ce0f2e8575495aaccd24379809d482c83",
+  "axioms": []
+ },
+ "RCC16.need": {
+  "file": "original/Joint-Control/Schedule.lean",
+  "line": 7,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab94b2b67c6b1c1dbec25d7494f6fa1ce0f2e8575495aaccd24379809d482c83",
+  "axioms": []
+ },
+ "RCC16.Fits": {
+  "file": "original/Joint-Control/Schedule.lean",
+  "line": 10,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab94b2b67c6b1c1dbec25d7494f6fa1ce0f2e8575495aaccd24379809d482c83",
+  "axioms": []
+ },
+ "RCC16.radixPos": {
+  "file": "original/Joint-Control/Schedule.lean",
+  "line": 14,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab94b2b67c6b1c1dbec25d7494f6fa1ce0f2e8575495aaccd24379809d482c83",
+  "axioms": []
+ },
+ "RCC16.least": {
+  "file": "original/Joint-Control/Schedule.lean",
+  "line": 15,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab94b2b67c6b1c1dbec25d7494f6fa1ce0f2e8575495aaccd24379809d482c83",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.ordinary": {
+  "file": "original/Joint-Control/Schedule.lean",
+  "line": 26,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab94b2b67c6b1c1dbec25d7494f6fa1ce0f2e8575495aaccd24379809d482c83",
+  "axioms": []
+ },
+ "RCC16.w": {
+  "file": "original/Joint-Control/Schedule.lean",
+  "line": 32,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab94b2b67c6b1c1dbec25d7494f6fa1ce0f2e8575495aaccd24379809d482c83",
+  "axioms": []
+ },
+ "RCC16.q": {
+  "file": "original/Joint-Control/Schedule.lean",
+  "line": 33,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab94b2b67c6b1c1dbec25d7494f6fa1ce0f2e8575495aaccd24379809d482c83",
+  "axioms": []
+ },
+ "RCC16.value": {
+  "file": "original/Joint-Control/Schedule.lean",
+  "line": 34,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab94b2b67c6b1c1dbec25d7494f6fa1ce0f2e8575495aaccd24379809d482c83",
+  "axioms": []
+ },
+ "RCC16.live": {
+  "file": "original/Joint-Control/Schedule.lean",
+  "line": 36,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab94b2b67c6b1c1dbec25d7494f6fa1ce0f2e8575495aaccd24379809d482c83",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.bundle": {
+  "file": "original/Joint-Control/Schedule.lean",
+  "line": 48,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab94b2b67c6b1c1dbec25d7494f6fa1ce0f2e8575495aaccd24379809d482c83",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.stepCost": {
+  "file": "original/Joint-Control/Schedule.lean",
+  "line": 60,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab94b2b67c6b1c1dbec25d7494f6fa1ce0f2e8575495aaccd24379809d482c83",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.weight": {
+  "file": "original/Joint-Control/Schedule.lean",
+  "line": 84,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab94b2b67c6b1c1dbec25d7494f6fa1ce0f2e8575495aaccd24379809d482c83",
+  "axioms": []
+ },
+ "RCC16.global": {
+  "file": "original/Joint-Control/Schedule.lean",
+  "line": 88,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab94b2b67c6b1c1dbec25d7494f6fa1ce0f2e8575495aaccd24379809d482c83",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.top": {
+  "file": "original/Joint-Control/Schedule.lean",
+  "line": 98,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab94b2b67c6b1c1dbec25d7494f6fa1ce0f2e8575495aaccd24379809d482c83",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.maxSize": {
+  "file": "original/Joint-Control/Schedule.lean",
+  "line": 108,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab94b2b67c6b1c1dbec25d7494f6fa1ce0f2e8575495aaccd24379809d482c83",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Selector.findHole": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 10,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": []
+ },
+ "Challenge.Selector.low": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 14,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": []
+ },
+ "Challenge.Selector.hole": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 15,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": []
+ },
+ "Challenge.Selector.cut": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 18,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": []
+ },
+ "Challenge.Selector.H": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 21,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": []
+ },
+ "Challenge.Selector.found": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 24,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Selector.Ready": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 39,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": []
+ },
+ "Challenge.Selector.cuts": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 41,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Selector.advance": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 52,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Selector.order": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 54,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Selector.owner": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 61,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": []
+ },
+ "Challenge.Selector.assigned": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 64,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Selector.which": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 79,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Selector.base": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 87,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": []
+ },
+ "Challenge.Selector.chunk": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 88,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": []
+ },
+ "Challenge.Selector.incoming": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 89,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": []
+ },
+ "Challenge.Selector.atBlock": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 90,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": []
+ },
+ "Challenge.Selector.port": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 91,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Selector.fits": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 100,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Selector.bridge": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 103,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Selector.sameA": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 106,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Selector.sameBase": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 110,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Selector.initTag": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 117,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Selector.wire": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 118,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Challenge.Selector.digit": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 122,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Selector.localBase": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 139,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Selector.segment": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 148,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Selector.chain": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 166,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Selector.exactK": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 178,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Selector.localPort": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 190,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Selector.modulus": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 196,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Selector.fromReleased": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 206,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Challenge.Selector.selector": {
+  "file": "original/Joint-Control/Selector.lean",
+  "line": 211,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Human.Spend": {
+  "file": "original/Joint-Control/Stop.lean",
+  "line": 6,
+  "kind": "inductive",
+  "group": "Joint-Control/inherited",
+  "sha256": "e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be",
+  "axioms": []
+ },
+ "Human.append": {
+  "file": "original/Joint-Control/Stop.lean",
+  "line": 11,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be",
+  "axioms": []
+ },
+ "Human.Bounded": {
+  "file": "original/Joint-Control/Stop.lean",
+  "line": 16,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be",
+  "axioms": []
+ },
+ "Human.Rank": {
+  "file": "original/Joint-Control/Stop.lean",
+  "line": 19,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be",
+  "axioms": []
+ },
+ "Human.largest": {
+  "file": "original/Joint-Control/Stop.lean",
+  "line": 24,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Human.suffixMax": {
+  "file": "original/Joint-Control/Stop.lean",
+  "line": 37,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Human.exactBudget": {
+  "file": "original/Joint-Control/Stop.lean",
+  "line": 51,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Human.byDeadline": {
+  "file": "original/Joint-Control/Stop.lean",
+  "line": 80,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Game": {
+  "file": "original/Joint-Control/Team.lean",
+  "line": 4,
+  "kind": "structure",
+  "group": "Joint-Control/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": []
+ },
+ "Team.Reach": {
+  "file": "original/Joint-Control/Team.lean",
+  "line": 11,
+  "kind": "inductive",
+  "group": "Joint-Control/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": []
+ },
+ "Team.Run": {
+  "file": "original/Joint-Control/Team.lean",
+  "line": 16,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": []
+ },
+ "Team.Often": {
+  "file": "original/Joint-Control/Team.lean",
+  "line": 18,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": []
+ },
+ "Team.Quiet": {
+  "file": "original/Joint-Control/Team.lean",
+  "line": 20,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": []
+ },
+ "Team.accOfNoChain": {
+  "file": "original/Joint-Control/Team.lean",
+  "line": 23,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.prefixing": {
+  "file": "original/Joint-Control/Team.lean",
+  "line": 41,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.noQuiet": {
+  "file": "original/Joint-Control/Team.lean",
+  "line": 59,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.recurrent": {
+  "file": "original/Joint-Control/Team.lean",
+  "line": 67,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Game.play": {
+  "file": "original/Joint-Control/Team.lean",
+  "line": 90,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": []
+ },
+ "Team.Game.edge": {
+  "file": "original/Joint-Control/Team.lean",
+  "line": 91,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": []
+ },
+ "Team.Game.wins": {
+  "file": "original/Joint-Control/Team.lean",
+  "line": 92,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": []
+ },
+ "Team.Game.Cert": {
+  "file": "original/Joint-Control/Team.lean",
+  "line": 98,
+  "kind": "structure",
+  "group": "Joint-Control/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": []
+ },
+ "Team.Game.extract": {
+  "file": "original/Joint-Control/Team.lean",
+  "line": 106,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Game.localize": {
+  "file": "original/Joint-Control/Team.lean",
+  "line": 112,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Game.implement": {
+  "file": "original/Joint-Control/Team.lean",
+  "line": 124,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Game.exactLaw": {
+  "file": "original/Joint-Control/Team.lean",
+  "line": 147,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.bank": {
+  "file": "original/Joint-Control/Threshold.lean",
+  "line": 5,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "b4cabbc4155679dcdf03cb8f53a16916fd89427c72b7d9998df3a891b50d8a16",
+  "axioms": []
+ },
+ "RCC16.total": {
+  "file": "original/Joint-Control/Threshold.lean",
+  "line": 7,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "b4cabbc4155679dcdf03cb8f53a16916fd89427c72b7d9998df3a891b50d8a16",
+  "axioms": []
+ },
+ "RCC16.purchase": {
+  "file": "original/Joint-Control/Threshold.lean",
+  "line": 13,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "b4cabbc4155679dcdf03cb8f53a16916fd89427c72b7d9998df3a891b50d8a16",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.advance": {
+  "file": "original/Joint-Control/Threshold.lean",
+  "line": 38,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "b4cabbc4155679dcdf03cb8f53a16916fd89427c72b7d9998df3a891b50d8a16",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.initial": {
+  "file": "original/Joint-Control/Threshold.lean",
+  "line": 66,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "b4cabbc4155679dcdf03cb8f53a16916fd89427c72b7d9998df3a891b50d8a16",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.mass": {
+  "file": "original/Joint-Control/Threshold.lean",
+  "line": 91,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "b4cabbc4155679dcdf03cb8f53a16916fd89427c72b7d9998df3a891b50d8a16",
+  "axioms": []
+ },
+ "RCC16.bill": {
+  "file": "original/Joint-Control/Threshold.lean",
+  "line": 94,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "b4cabbc4155679dcdf03cb8f53a16916fd89427c72b7d9998df3a891b50d8a16",
+  "axioms": []
+ },
+ "RCC16.messages": {
+  "file": "original/Joint-Control/Threshold.lean",
+  "line": 95,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "b4cabbc4155679dcdf03cb8f53a16916fd89427c72b7d9998df3a891b50d8a16",
+  "axioms": []
+ },
+ "RCC16.shift": {
+  "file": "original/Joint-Control/Threshold.lean",
+  "line": 97,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "b4cabbc4155679dcdf03cb8f53a16916fd89427c72b7d9998df3a891b50d8a16",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC16.threshold": {
+  "file": "original/Joint-Control/Threshold.lean",
+  "line": 102,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "b4cabbc4155679dcdf03cb8f53a16916fd89427c72b7d9998df3a891b50d8a16",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC15.Tree.total": {
+  "file": "original/Joint-Control/TreeSlots.lean",
+  "line": 4,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "e65a2d30075a79cd8a397bb64eeba4e071f8be11bb405ea158b7ea0a19a0c927",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "RCC15.Tree.Space": {
+  "file": "original/Joint-Control/TreeSlots.lean",
+  "line": 8,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "e65a2d30075a79cd8a397bb64eeba4e071f8be11bb405ea158b7ea0a19a0c927",
+  "axioms": []
+ },
+ "RCC15.Tree.spaceIff": {
+  "file": "original/Joint-Control/TreeSlots.lean",
+  "line": 77,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "e65a2d30075a79cd8a397bb64eeba4e071f8be11bb405ea158b7ea0a19a0c927",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC15.Tree.monotone": {
+  "file": "original/Joint-Control/TreeSlots.lean",
+  "line": 85,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "e65a2d30075a79cd8a397bb64eeba4e071f8be11bb405ea158b7ea0a19a0c927",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "RCC15.Tree.Plan": {
+  "file": "original/Joint-Control/TreeSlots.lean",
+  "line": 93,
+  "kind": "inductive",
+  "group": "Joint-Control/inherited",
+  "sha256": "e65a2d30075a79cd8a397bb64eeba4e071f8be11bb405ea158b7ea0a19a0c927",
+  "axioms": []
+ },
+ "RCC15.Tree.need": {
+  "file": "original/Joint-Control/TreeSlots.lean",
+  "line": 97,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "e65a2d30075a79cd8a397bb64eeba4e071f8be11bb405ea158b7ea0a19a0c927",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "RCC15.Tree.feasible": {
+  "file": "original/Joint-Control/TreeSlots.lean",
+  "line": 101,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "e65a2d30075a79cd8a397bb64eeba4e071f8be11bb405ea158b7ea0a19a0c927",
+  "axioms": []
+ },
+ "RCC15.Tree.exactCost": {
+  "file": "original/Joint-Control/TreeSlots.lean",
+  "line": 106,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "e65a2d30075a79cd8a397bb64eeba4e071f8be11bb405ea158b7ea0a19a0c927",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Time.inc": {
+  "file": "original/Joint-Control/VClock.lean",
+  "line": 8,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab5b007ccb2cdeac5dc0c55564a2fce0ee1b92debb297129d4511bf75e1c5b33",
+  "axioms": []
+ },
+ "RCC18.Time.surplus": {
+  "file": "original/Joint-Control/VClock.lean",
+  "line": 9,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab5b007ccb2cdeac5dc0c55564a2fce0ee1b92debb297129d4511bf75e1c5b33",
+  "axioms": []
+ },
+ "RCC18.Time.regular": {
+  "file": "original/Joint-Control/VClock.lean",
+  "line": 10,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab5b007ccb2cdeac5dc0c55564a2fce0ee1b92debb297129d4511bf75e1c5b33",
+  "axioms": []
+ },
+ "RCC18.Time.smooth": {
+  "file": "original/Joint-Control/VClock.lean",
+  "line": 11,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab5b007ccb2cdeac5dc0c55564a2fce0ee1b92debb297129d4511bf75e1c5b33",
+  "axioms": []
+ },
+ "RCC18.Time.regularIff": {
+  "file": "original/Joint-Control/VClock.lean",
+  "line": 13,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab5b007ccb2cdeac5dc0c55564a2fce0ee1b92debb297129d4511bf75e1c5b33",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Time.compare": {
+  "file": "original/Joint-Control/VClock.lean",
+  "line": 37,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab5b007ccb2cdeac5dc0c55564a2fce0ee1b92debb297129d4511bf75e1c5b33",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Time.transfer": {
+  "file": "original/Joint-Control/VClock.lean",
+  "line": 48,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab5b007ccb2cdeac5dc0c55564a2fce0ee1b92debb297129d4511bf75e1c5b33",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Time.demand": {
+  "file": "original/Joint-Control/VClock.lean",
+  "line": 55,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab5b007ccb2cdeac5dc0c55564a2fce0ee1b92debb297129d4511bf75e1c5b33",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Time.prefixDominance": {
+  "file": "original/Joint-Control/VClock.lean",
+  "line": 62,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab5b007ccb2cdeac5dc0c55564a2fce0ee1b92debb297129d4511bf75e1c5b33",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Time.advanceLetters": {
+  "file": "original/Joint-Control/VClock.lean",
+  "line": 81,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab5b007ccb2cdeac5dc0c55564a2fce0ee1b92debb297129d4511bf75e1c5b33",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Time.widthStep": {
+  "file": "original/Joint-Control/VClock.lean",
+  "line": 90,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab5b007ccb2cdeac5dc0c55564a2fce0ee1b92debb297129d4511bf75e1c5b33",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Time.count": {
+  "file": "original/Joint-Control/VClock.lean",
+  "line": 94,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab5b007ccb2cdeac5dc0c55564a2fce0ee1b92debb297129d4511bf75e1c5b33",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Time.ceiling": {
+  "file": "original/Joint-Control/VClock.lean",
+  "line": 110,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab5b007ccb2cdeac5dc0c55564a2fce0ee1b92debb297129d4511bf75e1c5b33",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Time.irregular": {
+  "file": "original/Joint-Control/VClock.lean",
+  "line": 120,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "ab5b007ccb2cdeac5dc0c55564a2fce0ee1b92debb297129d4511bf75e1c5b33",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Margin.Flow": {
+  "file": "original/Joint-Control/VMargin.lean",
+  "line": 7,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "7d19772532b036187ba959d656f5681155c7159ecded8c4274d7ba78b53e96d7",
+  "axioms": []
+ },
+ "RCC18.Margin.Uniform": {
+  "file": "original/Joint-Control/VMargin.lean",
+  "line": 11,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "7d19772532b036187ba959d656f5681155c7159ecded8c4274d7ba78b53e96d7",
+  "axioms": []
+ },
+ "RCC18.Margin.volume": {
+  "file": "original/Joint-Control/VMargin.lean",
+  "line": 13,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "7d19772532b036187ba959d656f5681155c7159ecded8c4274d7ba78b53e96d7",
+  "axioms": []
+ },
+ "RCC18.Margin.scale": {
+  "file": "original/Joint-Control/VMargin.lean",
+  "line": 14,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "7d19772532b036187ba959d656f5681155c7159ecded8c4274d7ba78b53e96d7",
+  "axioms": []
+ },
+ "RCC18.Margin.concatenate": {
+  "file": "original/Joint-Control/VMargin.lean",
+  "line": 16,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "7d19772532b036187ba959d656f5681155c7159ecded8c4274d7ba78b53e96d7",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Margin.cancelOdd": {
+  "file": "original/Joint-Control/VMargin.lean",
+  "line": 24,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "7d19772532b036187ba959d656f5681155c7159ecded8c4274d7ba78b53e96d7",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Margin.odd": {
+  "file": "original/Joint-Control/VMargin.lean",
+  "line": 39,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "7d19772532b036187ba959d656f5681155c7159ecded8c4274d7ba78b53e96d7",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Margin.spread": {
+  "file": "original/Joint-Control/VMargin.lean",
+  "line": 50,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "7d19772532b036187ba959d656f5681155c7159ecded8c4274d7ba78b53e96d7",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Margin.positive": {
+  "file": "original/Joint-Control/VMargin.lean",
+  "line": 58,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "7d19772532b036187ba959d656f5681155c7159ecded8c4274d7ba78b53e96d7",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Margin.one": {
+  "file": "original/Joint-Control/VMargin.lean",
+  "line": 62,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "7d19772532b036187ba959d656f5681155c7159ecded8c4274d7ba78b53e96d7",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Margin.stepBlock": {
+  "file": "original/Joint-Control/VMargin.lean",
+  "line": 82,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "7d19772532b036187ba959d656f5681155c7159ecded8c4274d7ba78b53e96d7",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Margin.payment": {
+  "file": "original/Joint-Control/VMargin.lean",
+  "line": 102,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "7d19772532b036187ba959d656f5681155c7159ecded8c4274d7ba78b53e96d7",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Margin.repeated": {
+  "file": "original/Joint-Control/VMargin.lean",
+  "line": 122,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "7d19772532b036187ba959d656f5681155c7159ecded8c4274d7ba78b53e96d7",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Margin.forcesMargin": {
+  "file": "original/Joint-Control/VMargin.lean",
+  "line": 143,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "7d19772532b036187ba959d656f5681155c7159ecded8c4274d7ba78b53e96d7",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Raw.radix": {
+  "file": "original/Joint-Control/VPulse.lean",
+  "line": 11,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "e457c99340ea483cbd10645b1c2f7abd314ba1992d418b09b9b4a3181c2b5f12",
+  "axioms": []
+ },
+ "RCC18.Raw.need": {
+  "file": "original/Joint-Control/VPulse.lean",
+  "line": 12,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "e457c99340ea483cbd10645b1c2f7abd314ba1992d418b09b9b4a3181c2b5f12",
+  "axioms": []
+ },
+ "RCC18.Raw.Fits": {
+  "file": "original/Joint-Control/VPulse.lean",
+  "line": 15,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "e457c99340ea483cbd10645b1c2f7abd314ba1992d418b09b9b4a3181c2b5f12",
+  "axioms": []
+ },
+ "RCC18.Raw.radixPos": {
+  "file": "original/Joint-Control/VPulse.lean",
+  "line": 19,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "e457c99340ea483cbd10645b1c2f7abd314ba1992d418b09b9b4a3181c2b5f12",
+  "axioms": []
+ },
+ "RCC18.Raw.least": {
+  "file": "original/Joint-Control/VPulse.lean",
+  "line": 20,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "e457c99340ea483cbd10645b1c2f7abd314ba1992d418b09b9b4a3181c2b5f12",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Raw.messages": {
+  "file": "original/Joint-Control/VPulse.lean",
+  "line": 32,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "e457c99340ea483cbd10645b1c2f7abd314ba1992d418b09b9b4a3181c2b5f12",
+  "axioms": []
+ },
+ "RCC18.Raw.w": {
+  "file": "original/Joint-Control/VPulse.lean",
+  "line": 33,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "e457c99340ea483cbd10645b1c2f7abd314ba1992d418b09b9b4a3181c2b5f12",
+  "axioms": []
+ },
+ "RCC18.Raw.live": {
+  "file": "original/Joint-Control/VPulse.lean",
+  "line": 34,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "e457c99340ea483cbd10645b1c2f7abd314ba1992d418b09b9b4a3181c2b5f12",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Raw.Sent": {
+  "file": "original/Joint-Control/VPulse.lean",
+  "line": 45,
+  "kind": "abbrev",
+  "group": "Joint-Control/inherited",
+  "sha256": "e457c99340ea483cbd10645b1c2f7abd314ba1992d418b09b9b4a3181c2b5f12",
+  "axioms": []
+ },
+ "RCC18.Raw.recordAt": {
+  "file": "original/Joint-Control/VPulse.lean",
+  "line": 47,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "e457c99340ea483cbd10645b1c2f7abd314ba1992d418b09b9b4a3181c2b5f12",
+  "axioms": []
+ },
+ "RCC18.Raw.Timely": {
+  "file": "original/Joint-Control/VPulse.lean",
+  "line": 50,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "e457c99340ea483cbd10645b1c2f7abd314ba1992d418b09b9b4a3181c2b5f12",
+  "axioms": []
+ },
+ "RCC18.Raw.nextRecord": {
+  "file": "original/Joint-Control/VPulse.lean",
+  "line": 58,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "e457c99340ea483cbd10645b1c2f7abd314ba1992d418b09b9b4a3181c2b5f12",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Raw.distinctRecords": {
+  "file": "original/Joint-Control/VPulse.lean",
+  "line": 73,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "e457c99340ea483cbd10645b1c2f7abd314ba1992d418b09b9b4a3181c2b5f12",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Raw.wireLower": {
+  "file": "original/Joint-Control/VPulse.lean",
+  "line": 145,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "e457c99340ea483cbd10645b1c2f7abd314ba1992d418b09b9b4a3181c2b5f12",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Raw.capacity": {
+  "file": "original/Joint-Control/VPulse.lean",
+  "line": 152,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "e457c99340ea483cbd10645b1c2f7abd314ba1992d418b09b9b4a3181c2b5f12",
+  "axioms": []
+ },
+ "RCC18.Raw.survive": {
+  "file": "original/Joint-Control/VPulse.lean",
+  "line": 156,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "e457c99340ea483cbd10645b1c2f7abd314ba1992d418b09b9b4a3181c2b5f12",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Raw.Supported": {
+  "file": "original/Joint-Control/VPulse.lean",
+  "line": 173,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "e457c99340ea483cbd10645b1c2f7abd314ba1992d418b09b9b4a3181c2b5f12",
+  "axioms": []
+ },
+ "RCC18.Raw.encoder": {
+  "file": "original/Joint-Control/VPulse.lean",
+  "line": 175,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "e457c99340ea483cbd10645b1c2f7abd314ba1992d418b09b9b4a3181c2b5f12",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Raw.Delivery": {
+  "file": "original/Joint-Control/VPulse.lean",
+  "line": 233,
+  "kind": "def",
+  "group": "Joint-Control/inherited",
+  "sha256": "e457c99340ea483cbd10645b1c2f7abd314ba1992d418b09b9b4a3181c2b5f12",
+  "axioms": []
+ },
+ "RCC18.Raw.condition": {
+  "file": "original/Joint-Control/VPulse.lean",
+  "line": 238,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "e457c99340ea483cbd10645b1c2f7abd314ba1992d418b09b9b4a3181c2b5f12",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Raw.finiteLaw": {
+  "file": "original/Joint-Control/VPulse.lean",
+  "line": 286,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "e457c99340ea483cbd10645b1c2f7abd314ba1992d418b09b9b4a3181c2b5f12",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Raw.infiniteLaw": {
+  "file": "original/Joint-Control/VPulse.lean",
+  "line": 309,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "e457c99340ea483cbd10645b1c2f7abd314ba1992d418b09b9b4a3181c2b5f12",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Raw.singleCode": {
+  "file": "original/Joint-Control/VPulse.lean",
+  "line": 314,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "e457c99340ea483cbd10645b1c2f7abd314ba1992d418b09b9b4a3181c2b5f12",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCC18.Raw.packetCost": {
+  "file": "original/Joint-Control/VPulse.lean",
+  "line": 319,
+  "kind": "theorem",
+  "group": "Joint-Control/inherited",
+  "sha256": "e457c99340ea483cbd10645b1c2f7abd314ba1992d418b09b9b4a3181c2b5f12",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ }
+}

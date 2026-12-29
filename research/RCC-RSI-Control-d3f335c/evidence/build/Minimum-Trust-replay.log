@@ -1,0 +1,47 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Team compiled
+Growth compiled
+Stop compiled
+Authority compiled
+Cuts compiled
+Relay compiled
+Trust compiled
+Boundary compiled
+'Authority.Plant.halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Authority.Plant.exactStructure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Authority.Plant.gapIff' does not depend on any axioms
+'Authority.Plant.progress' does not depend on any axioms
+'Authority.Plant.sharedPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Authority.Plant.strictDelay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Authority.Plant.cutBeforeDeadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Authority.Plant.noInformation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Authority.Plant.noPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.oneTick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.exactVotes' depends on axioms: [propext, Quot.sound]
+'Relay.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.Model.witness' does not depend on any axioms
+'Trust.Model.hitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.Model.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.Model.noAssumption' depends on axioms: [propext, Quot.sound]
+'Trust.Model.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.Model.free' depends on axioms: [propext, Quot.sound]
+'Trust.Model.essential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.cannotFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.fixedIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.everyMember' depends on axioms: [propext]
+'Relay.working' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Authority.Plant.restartDefeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.noLatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.endToEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+new declarations checked 30
+rejected Can 2 3 1 1
+rejected Can 3 2 1 1
+rejected Can 100 0 0 0
+rejected Can 0 100 0 0
+rejected robustCost 1 1 1 1 1 6
+count-channel configurations 2916 PASS

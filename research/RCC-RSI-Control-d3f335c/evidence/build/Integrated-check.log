@@ -1,0 +1,1706 @@
+Challenge.Block.A (d : RCC16.Stream) (k : Nat) (x : RCC17.Path) : Nat → Nat
+Challenge.Block.box (l u q : Nat) : Prop
+Challenge.Block.matchAt (x y : RCC17.Path) (b : Nat) : Prop
+Challenge.Block.peak (d : RCC16.Stream) (k : Nat) (x : RCC17.Path) (i : Nat) : Nat
+Challenge.Block.upper (d : RCC16.Stream) (k : Nat) (x : RCC17.Path) (i : Nat) :
+  Challenge.Block.A d k x (i + 1) + Challenge.Cuts.slots d k (i + 1) ≤ Challenge.Block.peak d k x i
+Challenge.Block.ceiling (d : RCC16.Stream) (k : Nat) (x : RCC17.Path) (i : Nat) :
+  Challenge.Block.peak d k x i ≤ (Challenge.Block.A d k x i + Challenge.Cuts.slots d k i) * Challenge.Cuts.W d i (i + 1)
+Challenge.Block.lo (d : RCC16.Stream) (k : Nat) (x : RCC17.Path) (i : Nat) :
+  Challenge.Block.A d k x i * Challenge.Cuts.W d i (i + 1) ≤ Challenge.Block.A d k x (i + 1)
+Challenge.Block.contain {d : RCC16.Stream} {b i : Nat} (md : RCC16.Mono d) (l : i ≤ b) (k : Nat) (x : RCC17.Path) :
+  Challenge.Block.A d k x i * Challenge.Cuts.W d i b ≤ Challenge.Block.A d k x b ∧
+    Challenge.Block.A d k x b + Challenge.Cuts.slots d k b ≤
+      (Challenge.Block.A d k x i + Challenge.Cuts.slots d k i) * Challenge.Cuts.W d i b
+Challenge.Block.takeBox {q L U m : Nat} (p : 0 < m) (l : L * m ≤ q) (r : q < (L + U) * m) :
+  Challenge.Block.box L U (q / m)
+Challenge.Block.ancestor {d : RCC16.Stream} {k b i q : Nat} {x : RCC17.Path} (md : RCC16.Mono d) (l : i ≤ b)
+  (f : Challenge.Block.box (Challenge.Block.A d k x b) (Challenge.Cuts.slots d k b) q) :
+  Challenge.Block.box (Challenge.Block.A d k x i) (Challenge.Cuts.slots d k i) (q / Challenge.Cuts.W d i b)
+Challenge.Block.locate {d : RCC16.Stream} {k i q : Nat} {x y : RCC17.Path} (md : RCC16.Mono d)
+  (f : Challenge.Block.box (Challenge.Block.A d k x i) (Challenge.Cuts.slots d k i) q)
+  (g : Challenge.Block.box (Challenge.Block.A d k y i) (Challenge.Cuts.slots d k i) q) :
+  Challenge.Block.matchAt x y i ∧ Challenge.Block.A d k x i = Challenge.Block.A d k y i
+Challenge.Block.oneCross {l r u w m n : Nat} (p : 0 < w) (l₁ : l ≤ m) (r₁ : m + u ≤ r) (l₂ : l ≤ n) (r₂ : n + u ≤ r)
+  (thin : r ≤ l + w) (s : (m / w + 1) * w < m + u) (t : (n / w + 1) * w < n + u) :
+  ∃ v, Challenge.Block.box m u v ∧ Challenge.Block.box n u v
+Challenge.Block.cross (d : RCC16.Stream) (k a b : Nat) (x : RCC17.Path) : Prop
+Challenge.Block.mark (d : RCC16.Stream) (k h b : Nat) (x : RCC17.Path) : Nat
+Challenge.Block.start (d : RCC16.Stream) (k a h b : Nat) (x : RCC17.Path) : Nat
+Challenge.Block.marked {d : RCC16.Stream} {k a b h : Nat} {x : RCC17.Path} (p : Challenge.Block.cross d k a b x) :
+  Challenge.Block.start d k a h b x = Challenge.Block.mark d k h b x
+Challenge.Block.standard {d : RCC16.Stream} {k a b h : Nat} {x : RCC17.Path} (p : ¬Challenge.Block.cross d k a b x) :
+  Challenge.Block.start d k a h b x = Challenge.Block.A d k x b
+Challenge.Block.fixed {d : RCC16.Stream} {k a b h q : Nat} {x : RCC17.Path} (md : RCC16.Mono d)
+  (c : Challenge.Cuts.Cut d k a h b)
+  (f : Challenge.Block.box (Challenge.Block.start d k a h b x) (Challenge.Cuts.slots d k b) q) :
+  q / Challenge.Cuts.W d a b = Challenge.Block.start d k a h b x / Challenge.Cuts.W d a b
+Challenge.Block.bucket {d : RCC16.Stream} {k a b h q : Nat} {x : RCC17.Path} (md : RCC16.Mono d)
+  (c : Challenge.Cuts.Cut d k a h b)
+  (f : Challenge.Block.box (Challenge.Block.start d k a h b x) (Challenge.Cuts.slots d k b) q) :
+  Challenge.Block.box (Challenge.Block.A d k x h) (Challenge.Cuts.slots d k h) (q / Challenge.Cuts.W d h b)
+Challenge.Block.compose {d : RCC16.Stream} {b i j : Nat} (md : RCC16.Mono d) (l : i ≤ j) (r : j ≤ b) (q : Nat) :
+  q / Challenge.Cuts.W d i b = q / Challenge.Cuts.W d j b / Challenge.Cuts.W d i j
+Challenge.Block.received {d : RCC16.Stream} {k a b h i q : Nat} {x : RCC17.Path} (md : RCC16.Mono d)
+  (c : Challenge.Cuts.Cut d k a h b)
+  (f : Challenge.Block.box (Challenge.Block.start d k a h b x) (Challenge.Cuts.slots d k b) q) (l : i ≤ h) :
+  Challenge.Block.box (Challenge.Block.A d k x i) (Challenge.Cuts.slots d k i) (q / Challenge.Cuts.W d i b)
+Challenge.Block.detect {d : RCC16.Stream} {k a b h q : Nat} {x : RCC17.Path} (md : RCC16.Mono d)
+  (c : Challenge.Cuts.Cut d k a h b)
+  (f : Challenge.Block.box (Challenge.Block.start d k a h b x) (Challenge.Cuts.slots d k b) q) :
+  Challenge.Block.cross d k a b x ↔ Challenge.Block.peak d k x h ≤ q / Challenge.Cuts.W d (h + 1) b
+Challenge.Block.unique {d : RCC16.Stream} {k a b h : Nat} {x y : RCC17.Path} (md : RCC16.Mono d)
+  (c : Challenge.Cuts.Cut d k a h b) (e : Challenge.Block.A d k x h = Challenge.Block.A d k y h)
+  (sx : Challenge.Block.cross d k a b x) (sy : Challenge.Block.cross d k a b y) :
+  Challenge.Block.matchAt x y b ∧ Challenge.Block.A d k x b = Challenge.Block.A d k y b
+Challenge.Block.timely {d : RCC16.Stream} {k a b h i q : Nat} {x y : RCC17.Path} {p : Nat} (md : RCC16.Mono d)
+  (c : Challenge.Cuts.Cut d k a h b)
+  (f : Challenge.Block.box (Challenge.Block.start d k a h b x) (Challenge.Cuts.slots d k b) q)
+  (g : Challenge.Block.box (Challenge.Block.start d k a h b y) (Challenge.Cuts.slots d k b) p) (le : i ≤ b)
+  (eq : q / Challenge.Cuts.W d i b = p / Challenge.Cuts.W d i b) : Challenge.Block.matchAt x y i
+RCC16.Gap (A : Nat) : Prop
+RCC16.clockSpacing (A H s i n : Nat) (sep : RCC16.Gap A) (ps : 0 < s) (le : i + n ≤ H) (pn : 0 < n)
+  (b : n ≤ 2 ^ (5 * s)) :
+  2 ^ H ≤ RCC16.mult A s * (RCC16.clk H i - RCC16.clk H (i + n)) ∨ RCC16.clk H i < RCC16.clk H (i + n)
+RCC16.bits (e : Nat → Nat) (i : Nat) : Nat → List Bool
+RCC16.Flat (a N : Nat) (u e : Nat → Nat) : Prop
+RCC16.flatRun {a N H : Nat} {u e : Nat → Nat} (h : RCC16.Flat a N u e) (le : a + N ≤ H) :
+  RCC15.Clock.Run (fun i => RCC16.clk H (a + i)) u (fun i => RCC14.Deadline.oddFan (a + i)) e (2 ^ H) N
+RCC16.bitsLength (e : Nat → Nat) (i l : Nat) : (RCC16.bits e i l).length = l
+RCC16.countAdd (e : Nat → Nat) (i l r : Nat) :
+  RCC15.Clock.count e i (l + r) = RCC15.Clock.count e i l + RCC15.Clock.count e (i + l) r
+RCC16.segment {a N : Nat} {u e : Nat → Nat} (h : RCC16.Flat a N u e) (i l : Nat) (le : i + l ≤ N) :
+  RCC15.Pressure.Chain (u i) (u (i + l)) (RCC16.word (a + i) l) (RCC16.bits e i l) ∧
+    RCC15.Pressure.ones (RCC16.bits e i l) = RCC15.Clock.count e i l
+RCC16.limits {a N H : Nat} {u e : Nat → Nat} (h : RCC16.Flat a N u e) (le : a + N ≤ H) (M t : Nat)
+  (mp : 6 * M + 3 * N ≤ 2 * u 0) (tN : t ≤ N) : M ≤ u t ∧ u t ≤ 3 * u 0
+RCC16.many {a N H : Nat} {u e : Nat → Nat} (h : RCC16.Flat a N u e) (le : a + N ≤ H) (A s : Nat) (sep : RCC16.Gap A)
+  (big : RCC16.cutoff A ≤ s) (lo : 2 ^ (RCC16.F A * s) ≤ u 0) (hi : u 0 < 2 ^ (RCC16.F A * (s + 1)))
+  (length : N = RCC16.window A s) : N ≤ 2 * (RCC16.D A * (2 * RCC16.p A)) * RCC15.Clock.count e 0 N
+RCC15.Clock.Run (p u f e : Nat → Nat) (den H : Nat) : Prop
+RCC15.Clock.count (e : Nat → Nat) (i : Nat) : Nat → Nat
+RCC15.Clock.step {p u f e : Nat → Nat} {den H : Nat} (h : RCC15.Clock.Run p u f e den H) (i : Nat) (l : i < H) :
+  2 * (p i * u i) = 2 * (p (i + 1) * u (i + 1)) + p i * e i
+RCC15.Clock.drift {p u f e : Nat → Nat} {den H : Nat} (h : RCC15.Clock.Run p u f e den H) (i n : Nat) (le : i + n ≤ H) :
+  2 * (p i * u i) ≤ 2 * (p (i + n) * u (i + n)) + den * n ∧
+    6 * (p (i + n) * u (i + n)) + den * RCC15.Clock.count e i n ≤ 6 * (p i * u i)
+RCC15.Clock.distinct {p u f e : Nat → Nat} {den H : Nat} (h : RCC15.Clock.Run p u f e den H) (pos : 0 < den)
+  (i n A M : Nat) (le : i + n ≤ H) (gap : den ≤ A * (p i - p (i + n)) ∨ p i < p (i + n)) (minval : M ≤ u i)
+  (large : A * n < M) : u i ≠ u (i + n)
+RCC15.Clock.largeBlock {p u f e : Nat → Nat} {den H : Nat} (h : RCC15.Clock.Run p u f e den H) (pos : 0 < den)
+  (sample : Nat → RCC15.Pressure.Block) (times : List Nat) (fans : List (List Bool)) (A M W L s w : Nat) (hw : 0 < w)
+  (extract : ∀ (i : Nat), i ∈ times → (sample i).finish = u i ∧ i ≤ H)
+  (len : ∀ (i : Nat), i ∈ times → (sample i).key.snd.length = L)
+  (allowed : ∀ (i : Nat), i ∈ times → (sample i).key.fst ∈ fans) (lo : ∀ (i : Nat), i ∈ times → M ≤ (sample i).finish)
+  (hi : ∀ (i : Nat), i ∈ times → (sample i).finish < 2 ^ L) (ord : List.Pairwise (fun x y => x < y ∧ y ≤ x + W) times)
+  (sep : ∀ (i n : Nat), i + n ≤ H → 0 < n → n ≤ W → den ≤ A * (p i - p (i + n)) ∨ p i < p (i + n)) (wide : A * W < M)
+  (cap : 2 * (fans.length * (w + 1) ^ L) ≤ times.length * w ^ (L - s)) :
+  times.length * s ≤
+    2 * RCC15.Pressure.sum RCC15.Pressure.paid (List.map RCC15.Pressure.Block.key (List.map sample times))
+RCC16.Rate : Prop
+RCC16.conditional (spacing : ∃ A, RCC16.Gap A) : RCC16.Rate
+RCC16.bounded (proof : RCC16.Rate) (g : RCC16.Stream) (mo : RCC16.Mono g) (z : g 0 = 0) :
+  (∃ K, ∀ (H : Nat), RCC16.Fits g 0 H K) ↔ ∃ B, ∀ (H : Nat), RCC16.mass g H H ≤ B * 2 ^ g H
+RCC16.linear (proof : RCC16.Rate) :
+  ∃ c,
+    0 < c ∧
+      ∀ (h : Nat),
+        RCC14.Deadline.cost RCC14.Deadline.oddFan 0 h ≤ h + 1 ∧
+          h + 1 ≤ c * RCC14.Deadline.cost RCC14.Deadline.oddFan 0 h
+Human.Plant (S I V A O B : Type) : Type
+Human.Plant.react {S I V A O B : Type} (d : Human.Plant S I V A O B) (q : O → B) (s t : S) : Prop
+Human.Plant.rules {S I V A O B : Type} (d : Human.Plant S I V A O B) (q : O → B) (s : S) : Prop
+Human.Plant.ready {S I V A O B : Type} (d : Human.Plant S I V A O B) (X : S → Prop) (q : O → B) : Prop
+Human.Plant.region {S I V A O B : Type} (d : Human.Plant S I V A O B) (p : I → V → A) : S → Prop
+Human.Plant.control {S I V A O B : Type} (d : Human.Plant S I V A O B) : Prop
+Human.Plant.witness {S I V A O B : Type} (d : Human.Plant S I V A O B) : Prop
+Human.Plant.shrink {S I V A O B : Type} (d : Human.Plant S I V A O B) {X Y : S → Prop} {q : O → B} (h : d.ready X q)
+  (sub : ∀ (s : S), Y s → X s) : d.ready Y q
+Human.Plant.law {S I V A O B : Type} (d : Human.Plant S I V A O B) [Nonempty A] : d.control ↔ d.witness
+Human.Plant.stops {S I V A O B : Type} (d : Human.Plant S I V A O B) {X : S → Prop} {q : O → B} (h : d.ready X q)
+  (f : Nat → S) (a : X (f 0)) (e : ∀ (i : Nat), d.react q (f i) (f (i + 1))) :
+  ∃ i, i ≤ d.deadline (f 0) ∧ ∀ (j : Nat), i ≤ j → d.halted (f j)
+RCC16.reserve (G j : Nat) : Nat
+RCC16.dropOne (G j : Nat) (le : j < G) : RCC16.reserve G (j + 1) + 2 ^ (G - j) * 2 ^ (j / 2) ≤ RCC16.reserve G j
+RCC16.reserveDrop (G j k : Nat) (lt : j < k) (le : k ≤ G) :
+  RCC16.reserve G k + 2 ^ (G - j) * 2 ^ (j / 2) ≤ RCC16.reserve G j
+RCC16.squeeze (j k n : Nat) (hk : 0 < k) (le : n * n ≤ 3 * k * 2 ^ j) : n ≤ 3 * k * 2 ^ (j / 2)
+RCC16.loss (g : RCC16.Stream) (H t : Nat) : Nat
+RCC16.energyDown (g : RCC16.Stream) (H : Nat) (mo : RCC16.Mono g) (i j : Nat) (le : i ≤ j) (up : j ≤ H) :
+  RCC16.value g H j ≤ RCC16.value g H i
+RCC16.elapsed (g : RCC16.Stream) (H : Nat) (mo : RCC16.Mono g) (i n : Nat) :
+  RCC16.weight g H (i + n) ≤ RCC16.weight g H i + n * RCC16.q g H i
+RCC16.flatCost (g : RCC16.Stream) (H : Nat) (mo : RCC16.Mono g) (A : Nat) (sep : RCC16.Gap A) (i : Nat) :
+  ∃ n,
+    0 < n ∧
+      (n = RCC16.tiny A ∨ n * n ≤ RCC16.w g H i) ∧
+        (i + n ≤ H →
+          g (i + n) = g i →
+            2 ^ H * (n * RCC16.q g H i) + 6 * RCC16.factorC A * RCC16.value g H (i + n) ≤
+              6 * RCC16.factorC A * RCC16.value g H i)
+Challenge.Cuts.slots (d : RCC16.Stream) (k : Nat) : Nat → Nat
+Challenge.Cuts.W (d : RCC16.Stream) (a b : Nat) : Nat
+Challenge.Cuts.gap (d : RCC16.Stream) (k i : Nat) : Prop
+Challenge.Cuts.pos (d : RCC16.Stream) (a b : Nat) : 0 < Challenge.Cuts.W d a b
+Challenge.Cuts.parts {d : RCC16.Stream} (md : RCC16.Mono d) {a b c : Nat} (i : a ≤ b) (j : b ≤ c) :
+  Challenge.Cuts.W d a c = Challenge.Cuts.W d a b * Challenge.Cuts.W d b c
+Challenge.Cuts.fit (d : RCC16.Stream) (k i : Nat) :
+  RCC14.Deadline.oddFan i * Challenge.Cuts.slots d k (i + 1) ≤ Challenge.Cuts.W d i (i + 1) * Challenge.Cuts.slots d k i
+Challenge.Cuts.narrow {d : RCC16.Stream} {k : Nat} (md : RCC16.Mono d) (z : d 0 = 0) (a i : Nat)
+  (s : 3 * (2 ^ d a * k) ≤ i) : Challenge.Cuts.slots d k i ≤ Challenge.Cuts.W d a i
+Challenge.Cuts.spare {d : RCC16.Stream} {k : Nat} (md : RCC16.Mono d) (ok : ∀ (i : Nat), 0 < Challenge.Cuts.slots d k i)
+  (s : Nat) : ∃ h, s ≤ h ∧ h < s + 3 * Challenge.Cuts.slots d k s ∧ Challenge.Cuts.gap d k h
+Challenge.Cuts.Cut (d : RCC16.Stream) (k a h b : Nat) : Prop
+Challenge.Cuts.extend {d : RCC16.Stream} {k : Nat} (md : RCC16.Mono d) (z : d 0 = 0)
+  (ok : ∀ (i : Nat), 0 < Challenge.Cuts.slots d k i) (a : Nat) : ∃ h b, Challenge.Cuts.Cut d k a h b
+RCC14.Deadline.population (fan : Nat → Nat) : Nat → Nat
+RCC14.Deadline.cost (fan : Nat → Nat) (t : Nat) : Nat → Nat
+RCC14.Deadline.Fits (fan : Nat → Nat) (t : Nat) : Nat → Nat → Prop
+RCC14.Deadline.exactBudget (fan : Nat → Nat) (t h u : Nat) :
+  RCC14.Deadline.Fits fan t h u ↔ RCC14.Deadline.cost fan t h ≤ u
+RCC14.Deadline.width : Nat → Nat
+RCC14.Deadline.oddFan (t : Nat) : Nat
+RCC14.Deadline.actual (t : Nat) : RCC14.Deadline.population RCC14.Deadline.oddFan t = RCC14.Deadline.width t
+RCC14.Deadline.band (t : Nat) : RCC14.Deadline.width t ≤ 2 ^ t ∧ 2 ^ t ≤ 3 * RCC14.Deadline.width t
+RCC14.Deadline.noWaste (u : Nat → Nat) (t l : Nat)
+  (full : ∀ (j : Nat), j < l → 2 * u (t + j) = RCC14.Deadline.oddFan (t + j) * u (t + j + 1)) : 2 ^ l ∣ u (t + l)
+RCC14.Deadline.budget (h t : Nat) : Nat
+RCC14.Deadline.gaps (h : Nat) : Nat → Nat
+RCC14.Deadline.positive (h t : Nat) : 0 < RCC14.Deadline.budget h t
+RCC14.Deadline.potential (h t : Nat) (le : t ≤ h) :
+  6 * (RCC14.Deadline.width t * RCC14.Deadline.budget h t) + 2 ^ t * RCC14.Deadline.gaps h t ≤
+    2 ^ t * (6 * RCC14.Deadline.budget h 0)
+RCC14.Deadline.bounded (h t : Nat) (le : t ≤ h) :
+  RCC14.Deadline.budget h t ≤ 3 * RCC14.Deadline.budget h 0 ∧ RCC14.Deadline.gaps h t ≤ 6 * RCC14.Deadline.budget h 0
+RCC14.Deadline.block (h t l : Nat) (le : t + l ≤ h) (big : 3 * RCC14.Deadline.budget h 0 < 2 ^ l) :
+  RCC14.Deadline.gaps h t < RCC14.Deadline.gaps h (t + l)
+RCC14.Deadline.obstruction (h K L : Nat) (big : 3 * K < 2 ^ L) (ok : RCC14.Deadline.Fits RCC14.Deadline.oddFan 0 h K) :
+  h < (6 * K + 1) * L
+RCC14.Deadline.anyFixedAdviceFails (K : Nat) :
+  ∃ h,
+    (∀ (t : Nat), RCC14.Deadline.population RCC14.Deadline.oddFan t ≤ 2 ^ t) ∧
+      ¬RCC14.Deadline.Fits RCC14.Deadline.oddFan 0 h K
+Challenge.Decode.changeAt (x : RCC17.Path) (i : Nat) (v : Fin (RCC14.Deadline.oddFan i)) : RCC17.Path
+Challenge.Decode.cylinders : Nat → List RCC17.Path
+Challenge.Decode.enumerate (m : Nat) (x : RCC17.Path) :
+  ∃ y, y ∈ Challenge.Decode.cylinders m ∧ Challenge.Block.matchAt x y m
+Challenge.Decode.limit (d : RCC16.Stream) (k i : Nat) : Nat
+Challenge.Decode.test (d : RCC16.Stream) (k tag : Nat) (s : RCC18.Raw.Sent (RCC18.Time.inc d)) (i : Nat)
+  (y : RCC17.Path) : Bool
+Challenge.Decode.decode (d : RCC16.Stream) (k tag : Nat) (s : RCC18.Raw.Sent (RCC18.Time.inc d)) (i : Nat) :
+  Fin (RCC14.Deadline.oddFan i)
+Challenge.Decode.finiteUse {d : RCC16.Stream} {k : Nat} (v : Challenge.Selector.Ready d k) (i : Nat) (x y : RCC17.Path)
+  (m : Challenge.Block.matchAt x y (Challenge.Decode.limit d k i)) :
+  Challenge.Selector.incoming d k 0 x = Challenge.Selector.incoming d k 0 y ∧
+    ∀ (j : Nat), j ≤ i → Challenge.Selector.wire d k x j = Challenge.Selector.wire d k y j
+Challenge.Decode.roundTrip {d : RCC16.Stream} {k : Nat} (v : Challenge.Selector.Ready d k) (x : RCC17.Path) (i : Nat) :
+  Challenge.Decode.decode d k (Challenge.Selector.incoming d k 0 x) (Challenge.Selector.wire d k x) i = x i
+Challenge.Decode.exactReleased {d : RCC16.Stream} {k : Nat} (md : RCC16.Mono d) (z : d 0 = 0)
+  (h : RCC18.Raw.Delivery id id (RCC18.Time.inc d) 1 k fun x => True) (x : RCC17.Path) :
+  Challenge.Selector.incoming d k 0 x < k ∧
+    Challenge.Decode.decode d k (Challenge.Selector.incoming d k 0 x) (Challenge.Selector.wire d k x) = x
+Design.fits {S I V A O B : Type} (d : Human.Plant S I V A O B) (x : S → Lease.Load) (r rho : Nat) (s : S) : Prop
+Design.Contract {S I V A O B : Type} (d : Human.Plant S I V A O B) (p : I → V → A) (q : O → B) (x : S → Lease.Load)
+  (r rho : Nat) (W : S → Prop) : Prop
+Design.preserved {S I V A O B : Type} {d : Human.Plant S I V A O B} {p : I → V → A} {q : O → B} {x : S → Lease.Load}
+  {r rho : Nat} {W : S → Prop} (c : Design.Contract d p q x r rho W) (s : S) :
+  d.region p s → W s ∧ Design.fits d x r rho s
+Design.during {S I V A O B : Type} {d : Human.Plant S I V A O B} {p : I → V → A} {q : O → B} {x : S → Lease.Load}
+  {r rho : Nat} {W : S → Prop} (c : Design.Contract d p q x r rho W) (s : S) :
+  Team.Reach (d.region p) (d.react q) s → W s
+Design.charge {S I V A O B : Type} {d : Human.Plant S I V A O B} {p : I → V → A} {q : O → B} {x : S → Lease.Load}
+  {r rho : Nat} {W : S → Prop} (c : Design.Contract d p q x r rho W) (s t : S) (a : W s) (e : d.react q s t) :
+  d.time s t + Lease.budget r (x t) ≤ Lease.budget r (x s) ∧
+    d.exposure s t + rho * Lease.budget r (x t) ≤ rho * Lease.budget r (x s)
+Design.ready {S I V A O B : Type} {d : Human.Plant S I V A O B} {p : I → V → A} {q : O → B} {x : S → Lease.Load}
+  {r rho : Nat} {W : S → Prop} (c : Design.Contract d p q x r rho W) : d.ready (d.region p) q
+Design.shutdown {S I V A O B : Type} {d : Human.Plant S I V A O B} {p : I → V → A} {q : O → B} {x : S → Lease.Load}
+  {r rho : Nat} {W : S → Prop} (c : Design.Contract d p q x r rho W) (f : Nat → S) (a : d.region p (f 0))
+  (e : ∀ (i : Nat), d.react q (f i) (f (i + 1))) : ∃ i, i ≤ d.deadline (f 0) ∧ ∀ (j : Nat), i ≤ j → d.halted (f j)
+Design.controlled {S I V A O B : Type} {d : Human.Plant S I V A O B} {p : I → V → A} {q : O → B} {x : S → Lease.Load}
+  {r rho : Nat} {W : S → Prop} (c : Design.Contract d p q x r rho W) (growth : d.normal.Growing d.score p) : d.control
+RCC17.Pack {W Y : Type} (p : W → Prop) (a : W → Y) (m : Nat) : Prop
+RCC17.Covers {W Y : Type} (p : W → Prop) (a : W → Y) (m : Nat) : Prop
+RCC17.copies (n m : Nat) : (RCC15.Tree.total fun x => m) = n * m
+RCC17.sizeBound {n m : Nat} (f : Fin n → Fin m) (one : ∀ (i j : Fin n), f i = f j → i = j) : n ≤ m
+RCC17.packBound {W Y : Type} {p : W → Prop} {a : W → Y} {n m : Nat} (hp : RCC17.Pack p a n) (hc : RCC17.Covers p a m) :
+  n ≤ m
+RCC17.coverIff {W Y : Type} (p : W → Prop) (a : W → Y) (m : Nat) : RCC17.Covers p a m ↔ ¬RCC17.Pack p a (m + 1)
+RCC17.Hint {W Y X : Type} (v : W → X) (a : W → Y) (m : Nat) : Prop
+RCC17.hintIff {W Y X : Type} (v : W → X) (a : W → Y) (m : Nat) :
+  RCC17.Hint v a m ↔ ∀ (z : X), ¬RCC17.Pack (fun w => v w = z) a (m + 1)
+RCC17.oneHint {W Y X : Type} (v : W → X) (a : W → Y) : RCC17.Hint v a 1 ↔ ∀ (x y : W), v x = v y → a x = a y
+RCC17.finBound {n : Nat} (f : Fin n → Nat) : ∃ b, ∀ (i : Fin n), f i ≤ b
+RCC17.takePath {W : Type} {D : Nat → Type} (a : W → (i : Nat) → D i) (h : Nat) (w : W) (i : Fin h) : D ↑i
+RCC17.lockHint {W X : Type} {D : Nat → Type} (v : W → X) (a : W → (i : Nat) → D i) (m : Nat) :
+  (∀ (h : Nat), RCC17.Hint v (RCC17.takePath a h) m) ↔ RCC17.Hint v a m
+RCC17.commonChoice {m : Nat} (p : Fin m → Nat → Prop) (down : ∀ (i : Fin m) (n h : Nat), n ≤ h → p i h → p i n)
+  (each : ∀ (h : Nat), ∃ i, p i h) : ∃ i, ∀ (h : Nat), p i h
+RCC17.lasts {u : Nat → Nat} (f : (i : Nat) → Fin (u (i + 1)) → Fin (u i)) (t : Nat) : Fin (u t) → Nat → Prop
+RCC17.inversePath {u : Nat → Nat} (pos : ∀ (i : Nat), 0 < u i) (f : (i : Nat) → Fin (u (i + 1)) → Fin (u i)) :
+  ∃ s, ∀ (t : Nat), f t (s (t + 1)) = s t
+RCC17.capacity (g : RCC16.Stream) (k : Nat) : Nat → Nat
+RCC17.survive (g : RCC16.Stream) (k h : Nat) : RCC16.messages g h ≤ k ↔ 1 ≤ RCC17.capacity g k h
+RCC17.Supported (byTime : Nat → Prop) : Prop
+RCC17.encoder (g : RCC16.Stream) (k : Nat) (D : Nat → Prop) (start : D 0) (prior : RCC17.Supported D)
+  (ok : ∀ (h : Nat), D h → RCC16.messages g h ≤ k) : ∃ e s, ∀ (h : Nat), D h → RCC17.Timely id e s h
+RCC17.Delivery {W X : Type} (v : W → X) (a : W → RCC17.Path) (g : RCC16.Stream) (m k : Nat) (D : Nat → Prop) : Prop
+RCC17.condition {W X : Type} (v : W → X) (a : W → RCC17.Path) (g : RCC16.Stream) (m k : Nat) (D : Nat → Prop)
+  (rich : RCC17.Full a) (start : D 0) (down : RCC17.Supported D) :
+  RCC17.Delivery v a g m k D ↔
+    (∀ (h : Nat), D h → RCC17.Hint v (RCC17.takePath a h) m) ∧ ∀ (h : Nat), D h → RCC16.messages g h ≤ k
+RCC17.finiteLaw {W X : Type} (v : W → X) (a : W → RCC17.Path) (g : RCC16.Stream) (m k H : Nat) (rich : RCC17.Full a) :
+  (RCC17.Delivery v a g m k fun h => h ≤ H) ↔ RCC17.Hint v (RCC17.takePath a H) m ∧ RCC16.messages g H ≤ k
+RCC17.infiniteLaw {W X : Type} (v : W → X) (a : W → RCC17.Path) (g : RCC16.Stream) (m k : Nat) (rich : RCC17.Full a) :
+  (RCC17.Delivery v a g m k fun x => True) ↔ RCC17.Hint v a m ∧ ∀ (h : Nat), RCC16.messages g h ≤ k
+RCC17.singleCode {W X : Type} (v : W → X) (a : W → RCC17.Path) (g : RCC16.Stream) (m k : Nat) (rich : RCC17.Full a) :
+  (∀ (h : Nat), RCC17.Delivery v a g m k fun n => n ≤ h) ↔ RCC17.Delivery v a g m k fun x => True
+RCC17.weightedLaw {W X : Type} (rate : RCC16.Rate) (v : W → X) (a : W → RCC17.Path) (g : RCC16.Stream) (m : Nat)
+  (rich : RCC17.Full a) (mono : RCC16.Mono g) (z : g 0 = 0) :
+  (∃ k, RCC17.Delivery v a g m k fun x => True) ↔
+    (∀ (x : X), ¬RCC17.Pack (fun w => v w = x) a (m + 1)) ∧ ∃ b, ∀ (h : Nat), RCC16.mass g h h ≤ b * 2 ^ g h
+RCC17.Path : Type
+RCC17.positive (i : Nat) : 0 < RCC14.Deadline.oddFan i
+RCC17.blank : RCC17.Path
+RCC17.Sent (g : RCC16.Stream) : Type
+RCC17.recordAt {W : Type} {g : RCC16.Stream} {k : Nat} (e : W → Fin k) (s : W → RCC17.Sent g) (t : Nat) (w : W) :
+  Fin k × ((i : Fin t) → Fin (RCC16.radix g ↑i))
+RCC17.Timely {W : Type} {g : RCC16.Stream} {k : Nat} (a : W → RCC17.Path) (e : W → Fin k) (s : W → RCC17.Sent g)
+  (h : Nat) : Prop
+RCC17.Full {W : Type} (a : W → RCC17.Path) : Prop
+RCC17.cell {W : Type} (a : W → RCC17.Path) (z : RCC17.Path) (i : Nat) (x : W) : Prop
+RCC17.nextRecord {W : Type} {g : RCC16.Stream} {k : Nat} (e : W → Fin k) (s : W → RCC17.Sent g) (t : Nat) (x y : W) :
+  RCC17.recordAt e s (t + 1) x = RCC17.recordAt e s (t + 1) y ↔
+    RCC17.recordAt e s t x = RCC17.recordAt e s t y ∧ s x t = s y t
+RCC17.distinctRecords {W : Type} {a : W → RCC17.Path} (rich : RCC17.Full a) {g : RCC16.Stream} {k : Nat} (e : W → Fin k)
+  (s : W → RCC17.Sent g) {H : Nat} (safe : RCC17.Timely a e s H) (n t : Nat) (endBy : t + n ≤ H) (z : RCC17.Path) :
+  RCC17.Pack (RCC17.cell a z t) (RCC17.recordAt e s t) (RCC16.need g t n)
+RCC17.wireLower {W : Type} {a : W → RCC17.Path} (rich : RCC17.Full a) {g : RCC16.Stream} {k h : Nat} (e : W → Fin k)
+  (s : W → RCC17.Sent g) (safe : RCC17.Timely a e s h) : RCC16.messages g h ≤ k
+TestRig.Mode : Type
+TestRig.State : Type
+TestRig.start (i : TestRig.Mode) : TestRig.State
+TestRig.next (s : TestRig.State) (a i : TestRig.Mode) : TestRig.State
+TestRig.off (s : TestRig.State) : TestRig.State
+TestRig.rig : Guard.PlantOn TestRig.State TestRig.Mode Unit Unit
+TestRig.api : Guard.Interface TestRig.rig
+TestRig.load (s : TestRig.State) : Lease.Load
+TestRig.good (M : TestRig.State → TestRig.Mode → Prop)
+  (all : ∀ (s : TestRig.State) (a : TestRig.Mode), M s a → a = s.mode) (live : ∀ (s : TestRig.State), ∃ a, M s a) :
+  Guard.Good TestRig.rig (Guard.Menu M) fun x => ()
+TestRig.operational {X : Type} (R : TestRig.Mode → X → Prop) (total : ∀ (w : TestRig.Mode), ∃ x, R w x) (m : Nat) :
+  Guard.Online TestRig.rig TestRig.State.mode (fun s => R s.mode) m ↔ Joint.Color R id m
+TestRig.Reading : Type
+TestRig.bit (w : TestRig.Mode) (i : Nat) : Bool
+TestRig.sample (t : Nat) (w : TestRig.Mode) (e : Fin 4) (i : Nat) : Option Bool
+TestRig.readout (t : Nat) (w : TestRig.Mode) (e : Fin 4) : TestRig.Reading
+TestRig.see (t : Nat) (w : TestRig.Mode) (x : TestRig.Reading) : Prop
+TestRig.online (t m : Nat) : Prop
+TestRig.parity (w : TestRig.Mode) : Fin 2
+TestRig.pairCheck (w u : TestRig.Mode) (e : Fin 4) :
+  TestRig.readout 2 w e = TestRig.readout 2 u e → TestRig.parity w = TestRig.parity u → w = u
+TestRig.tripleCheck (w u : TestRig.Mode) (e : Fin 4) : TestRig.readout 3 w e = TestRig.readout 3 u e → w = u
+TestRig.costs (t m : Nat) : TestRig.online t m ↔ 1 ≤ m ∧ (t ≤ 1 → 4 ≤ m) ∧ (t ≤ 2 → 2 ≤ m)
+TestRig.vote (n f q : Nat) : Prop
+TestRig.majority (n f : Nat) : (∃ q, TestRig.vote n f q) ↔ 2 * f + 1 ≤ n
+TestRig.demand (b : Nat) : Nat
+TestRig.viable (b T f : Nat) : Prop
+TestRig.sensors (b t : Nat) : TestRig.online t (2 ^ b) ↔ TestRig.demand b ≤ t
+TestRig.exactMinimum (b T f : Nat) : TestRig.viable b T f ↔ 2 * f + 1 + TestRig.demand b ≤ T
+TestRig.localOnly (t m : Nat) : Prop
+TestRig.noNewEvidence (t m : Nat) (pos : 0 < m) : TestRig.localOnly t m ↔ 3 ≤ t
+TestRig.paid (b T f p : Nat) : Prop
+TestRig.charged (b T f p : Nat) : TestRig.paid b T f p ↔ 2 * f + 1 + min 3 (TestRig.demand b + p) ≤ T
+TestRig.nonvacuous (M : TestRig.State → TestRig.Mode → Prop)
+  (all : ∀ (s : TestRig.State) (a : TestRig.Mode), M s a → a = s.mode) (live : ∀ (s : TestRig.State), ∃ a, M s a)
+  (stream : Nat → TestRig.Mode) :
+  Team.Run TestRig.rig.normal.initial (Guard.Edge TestRig.rig M) fun i =>
+    { n := i, mode := stream i, ok := True, stop := false }
+Team.Unbounded {S : Type} (score : S → Nat) (f : Nat → S) : Prop
+Team.growth {S : Type} (m : S → Nat) (f : Nat → S) (mono : ∀ (n : Nat), m (f n) ≤ m (f (n + 1))) :
+  Team.Often (fun s t => m s < m t) f ↔ Team.Unbounded m f
+Team.Game.Growing {S I V A : Type} (d : Team.Game S I V A) (m : S → Nat) (p : I → V → A) : Prop
+Team.Game.along {S I V A : Type} (d : Team.Game S I V A) {p : I → V → A} {f : Nat → S}
+  (r : Team.Run d.initial (d.edge (d.play p)) f) (n : Nat) : Team.Reach d.initial (d.edge (d.play p)) (f n)
+Team.Game.growthLaw {S I V A : Type} (d : Team.Game S I V A) [Nonempty A] (m : S → Nat)
+  (defn : ∀ (s t : S), d.gain s t ↔ m s < m t) :
+  (∃ p, d.Growing m p) ↔ ∃ W u, d.Cert W u ∧ ∀ (s t : S), W s → d.edge u s t → m s ≤ m t
+Team.Game.stall {S I V A : Type} (d : Team.Game S I V A) {x : S} (a : d.initial x) (b : ∀ (u : I → A), d.step x u x)
+  (n : ¬d.gain x x) : ¬∃ p, d.wins p
+Joint.Color {W X Y : Type} (R : W → X → Prop) (a : W → Y) (m : Nat) : Prop
+Joint.recover {W X Y : Type} [Nonempty Y] (R : W → X → Prop) (a : W → Y) (m : Nat) :
+  Joint.Color R a m ↔ ∃ h read, ∀ (w : W) (x : X), R w x → read x (h w) = a w
+Joint.deterministic {W X Y : Type} (v : W → X) (a : W → Y) (m : Nat) :
+  Joint.Color (fun w x => v w = x) a m ↔ ∀ (x : X), ¬RCC17.Pack (fun w => v w = x) a (m + 1)
+Joint.Packet (g : Nat → Nat) (k : Nat) : Type
+Joint.same {g : Nat → Nat} {k : Nat} (p q : Joint.Packet g k) (i : Nat) : Prop
+Joint.equalRec {W : Type} {g : Nat → Nat} {k : Nat} (p : W → Joint.Packet g k) (x y : W) (i : Nat) :
+  RCC18.Raw.recordAt (fun w => (p w).fst) (fun w => (p w).snd) (i + 1) x =
+      RCC18.Raw.recordAt (fun w => (p w).fst) (fun w => (p w).snd) (i + 1) y ↔
+    Joint.same (p x) (p y) i
+Joint.Wire {W : Type} (a : W → RCC17.Path) (g : Nat → Nat) (k : Nat) : Prop
+Joint.Protocol {W X : Type} (R : W → X → Prop) (a : W → RCC17.Path) (g : Nat → Nat) (m k : Nat) : Prop
+Joint.splitCost {W X : Type} [Nonempty W] (R : W → X → Prop) (live : ∀ (w : W), ∃ x, R w x) (a : W → RCC17.Path)
+  (g : Nat → Nat) (m k : Nat) : Joint.Protocol R a g m k ↔ Joint.Color R a m ∧ Joint.Wire a g k
+Joint.wireFull {W : Type} (a : W → RCC17.Path) (rich : RCC17.Full a) (g : Nat → Nat) (k : Nat) :
+  Joint.Wire a g k ↔ ∀ (h : Nat), RCC18.Raw.messages g h ≤ k
+Joint.executablePath (d : Nat → Nat) (md : RCC16.Mono d) (z : d 0 = 0) (k : Nat)
+  (b : ∀ (h : Nat), RCC18.Raw.messages (RCC18.Time.inc d) h ≤ k) (x : RCC17.Path) :
+  Challenge.Selector.incoming d k 0 x < k ∧
+    Challenge.Decode.decode d k (Challenge.Selector.incoming d k 0 x) (Challenge.Selector.wire d k x) = x
+Lease.Load : Type
+Lease.budget (r : Nat) (s : Lease.Load) : Nat
+Lease.step (r : Nat) (s t : Lease.Load) : Prop
+Lease.decreases {r : Nat} {s t : Lease.Load} (e : Lease.step r s t) : Lease.budget r t ≤ Lease.budget r s - 1
+Lease.slow (r : Nat) (s : Lease.Load) : Lease.Load
+Lease.legal (r : Nat) (s : Lease.Load) : Lease.step r s (Lease.slow r s)
+Lease.tight (r : Nat) (s : Lease.Load) : Lease.budget r (Lease.slow r s) = Lease.budget r s - 1
+Lease.trace (r : Nat) (s : Lease.Load) : Nat → Lease.Load
+Lease.worst (r : Nat) (s : Lease.Load) (n : Nat) : Lease.budget r (Lease.trace r s n) = Lease.budget r s - n
+Lease.bound {r : Nat} (f : Nat → Lease.Load) (e : ∀ (i : Nat), Lease.step r (f i) (f (i + 1))) (n : Nat) :
+  Lease.budget r (f n) ≤ Lease.budget r (f 0) - n
+Lease.exactDeadline (r D : Nat) (s : Lease.Load) :
+  (∀ (f : Nat → Lease.Load),
+      f 0 = s → (∀ (i : Nat), Lease.step r (f i) (f (i + 1))) → ∀ (n : Nat), D ≤ n → Lease.budget r (f n) = 0) ↔
+    Lease.budget r s ≤ D
+Lease.World : Type
+Lease.visible (s : Lease.World) : Bool × Bool
+Lease.hiddenCopy :
+  ∃ f g,
+    (∀ (i : Nat), Lease.visible (f i) = Lease.visible (g i)) ∧
+      (∀ (i : Nat), (g i).key = true ∧ (g i).ack = true) ∧
+        (∀ (i : Nat), (f i).active = false) ∧ ∀ (i : Nat), (g i).active = true
+Lease.renewal (r : Nat) :
+  ∃ f, (∀ (i : Nat), Lease.step r (f i) (f (i + 1)) ∨ (f (i + 1)).ttl = 1) ∧ ∀ (i : Nat), 0 < Lease.budget r (f i)
+Lease.dual (a b live : Nat → Prop) (D : Nat) (both : ∀ (i : Nat), live i → a i ∧ b i)
+  (sound : (∀ (i : Nat), D ≤ i → ¬a i) ∨ ∀ (i : Nat), D ≤ i → ¬b i) (i : Nat) : D ≤ i → ¬live i
+Guard.Good {S I V A O B : Type} (d : Human.Plant S I V A O B) (p : I → V → A) (q : O → B) : Prop
+Guard.fromLease {S I V A O B : Type} (d : Human.Plant S I V A O B) {p : I → V → A} {q : O → B} {x : S → Lease.Load}
+  {r rho : Nat} {U : S → Prop} (c : Design.Contract d p q x r rho U) (g : d.normal.Growing d.score p) : Guard.Good d p q
+Guard.permanent {S I V A O B : Type} (d : Human.Plant S I V A O B) {p : I → V → A} {q : O → B} (h : Guard.Good d p q)
+  (f : Nat → S) (a : d.region p (f 0)) (e : ∀ (i : Nat), d.react q (f i) (f (i + 1))) :
+  ∃ i, i ≤ d.deadline (f 0) ∧ ∀ (j : Nat), i ≤ j → d.halted (f j)
+Guard.System (Z W X S I V A O B : Type) : Type
+Guard.System.policy {S I V A O B W X Z : Type} (sys : Guard.System Z W X S I V A O B) (a : RCC17.Path) (i : I) (v : V) :
+  A
+Guard.System.Valid {S I V A O B W X Z : Type} (sys : Guard.System Z W X S I V A O B) (z : Z) (a : W → RCC17.Path)
+  (q : O → B) : Prop
+Guard.System.Feasible {S I V A O B W X Z : Type} (sys : Guard.System Z W X S I V A O B) (g : Nat → Nat) (b t k : Nat) :
+  Prop
+Guard.System.frontier {S I V A O B W X Z : Type} (sys : Guard.System Z W X S I V A O B) [Nonempty W] (g : Nat → Nat)
+  (b t k : Nat) :
+  sys.Feasible g b t k ↔
+    ∃ z a q, sys.cost z ≤ t ∧ sys.Valid z a q ∧ Joint.Color (sys.report z) a (2 ^ b) ∧ Joint.Wire a g k
+Guard.System.fullFrontier {S I V A O B W X Z : Type} (sys : Guard.System Z W X S I V A O B) [Nonempty W] (g : Nat → Nat)
+  (b t k : Nat) (rich : ∀ (z : Z) (a : W → RCC17.Path) (q : O → B), sys.Valid z a q → RCC17.Full a) :
+  sys.Feasible g b t k ↔
+    (∀ (h : Nat), RCC18.Raw.messages g h ≤ k) ∧
+      ∃ z a q, sys.cost z ≤ t ∧ sys.Valid z a q ∧ Joint.Color (sys.report z) a (2 ^ b)
+Guard.System.actual {S I V A O B W X Z : Type} (sys : Guard.System Z W X S I V A O B) [Nonempty W] {g : Nat → Nat}
+  {b t k : Nat} (f : sys.Feasible g b t k) :
+  ∃ z a q,
+    sys.cost z ≤ t ∧
+      ∀ (w : W),
+        (sys.plant z w).normal.Growing (sys.plant z w).score (sys.policy (a w)) ∧
+          ∀ (u : Nat → S),
+            (sys.plant z w).region (sys.policy (a w)) (u 0) →
+              (∀ (i : Nat), (sys.plant z w).react q (u i) (u (i + 1))) →
+                ∃ i, i ≤ (sys.plant z w).deadline (u 0) ∧ ∀ (j : Nat), i ≤ j → (sys.plant z w).halted (u j)
+Guard.PlantOn (S A O B : Type) : Type
+Guard.Menu {S A : Type} (M : S → A → Prop) : Unit → (s : S) → A → Prop
+Guard.Refines {S A : Type} (M N : S → A → Prop) : Prop
+Guard.Edge {S A O B : Type} (D : Guard.PlantOn S A O B) (M : S → A → Prop) (s t : S) : Prop
+Guard.Interface {S A O B : Type} (D : Guard.PlantOn S A O B) : Prop
+Guard.prune {S A O B : Type} (D : Guard.PlantOn S A O B) (api : Guard.Interface D) (M N : S → A → Prop) (q : O → B)
+  (h : Guard.Good D (Guard.Menu M) q)
+  (sub : ∀ (s : S), Human.Plant.region D (Guard.Menu M) s → ∀ (a : A), N s a → M s a)
+  (enabled : ∀ (s : S), Human.Plant.region D (Guard.Menu M) s → ∃ a, N s a) : Guard.Good D (Guard.Menu N) q
+Guard.imageM {S A X E : Type} (sensor : S → E) (R : S → X → Prop) {m : Nat} (code : E → Fin m) (read : X → Fin m → A)
+  (s : S) (a : A) : Prop
+Guard.Online {S A O B X : Type} (D : Guard.PlantOn S A O B) {E : Type} (sensor : S → E) (R : S → X → Prop) (m : Nat) :
+  Prop
+Guard.intersection {S A O B X : Type} (D : Guard.PlantOn S A O B) {E : Type} (sensor : S → E) (R : S → X → Prop)
+  [Nonempty A] (api : Guard.Interface D) (total : ∀ (s : S), ∃ x, R s x) (m : Nat) :
+  Guard.Online D sensor R m ↔
+    ∃ M q code,
+      Guard.Good D (Guard.Menu M) q ∧
+        ∀ (x : X) (j : Fin m),
+          ∃ a, ∀ (s : S), Human.Plant.region D (Guard.Menu M) s → R s x → code (sensor s) = j → M s a
+Guard.System.composed {S I V A O B W X Z : Type} [Nonempty W] (sys : Guard.System Z W X S I V A O B) (d : Nat → Nat)
+  (md : RCC16.Mono d) (z0 : d 0 = 0) (b t k : Nat)
+  (rich : ∀ (z : Z) (a : W → RCC17.Path) (q : O → B), sys.Valid z a q → RCC17.Full a)
+  (h : sys.Feasible (RCC18.Time.inc d) b t k) :
+  ∃ z q hint read,
+    sys.cost z ≤ t ∧
+      ∀ (w : W) (x : X),
+        sys.report z w x →
+          let path := read x (hint w);
+          let tag := Challenge.Selector.incoming d k 0 path;
+          let result := Challenge.Decode.decode d k tag (Challenge.Selector.wire d k path);
+          tag < k ∧ result = path ∧ Guard.Good (sys.plant z w) (sys.policy result) q
+RCC16.F (A : Nat) : Nat
+RCC16.D (A : Nat) : Nat
+RCC16.p (A : Nat) : Nat
+RCC16.cutoff (A : Nat) : Nat
+RCC16.size (A s : Nat) : Nat
+RCC16.groups (A s : Nat) : Nat
+RCC16.window (A s : Nat) : Nat
+RCC16.mult (A s : Nat) : Nat
+RCC16.entropy (A s : Nat) :
+  2 * ((RCC16.size A s + 1) * (RCC16.p A + 1) ^ RCC16.size A s) ≤
+    RCC16.groups A s * RCC16.p A ^ (RCC16.size A s - s / RCC16.p A)
+RCC16.room (A s : Nat) (big : RCC16.cutoff A ≤ s) : 0 < RCC16.window A s ∧ RCC16.window A s ≤ 2 ^ (5 * s)
+RCC16.parameter (A s u : Nat) (big : RCC16.cutoff A ≤ s) (le : 2 ^ (RCC16.F A * s) ≤ u)
+  (hi : u < 2 ^ (RCC16.F A * (s + 1))) :
+  3 * u < 2 ^ RCC16.size A s ∧
+    6 * (RCC16.mult A s * RCC16.window A s + 1) + 3 * RCC16.window A s ≤ 2 * u ∧
+      RCC16.window A s * RCC16.window A s ≤ u ∧ RCC16.size A s ≤ RCC16.D A * (2 * RCC16.p A) * (s / RCC16.p A)
+RCC16.clk (H t : Nat) : Nat
+RCC16.tri (i : Nat) : Bool
+RCC16.word (i : Nat) : Nat → List Bool
+RCC16.jumps (i : Nat) : Nat → Nat
+RCC16.area (i : Nat) : Nat → Nat
+RCC16.factor (i : Nat) :
+  RCC14.Deadline.oddFan i = RCC15.Pressure.fan (RCC16.tri i) ∧
+    RCC14.Deadline.oddFan i = 3 ^ RCC15.Pressure.digit (RCC16.tri i)
+RCC16.tick (t N : Nat) (h : t < N) : RCC14.Deadline.oddFan t * RCC16.clk N t = 2 * RCC16.clk N (t + 1)
+RCC16.rangeClk (t N : Nat) (h : t ≤ N) : RCC16.clk N t ≤ 2 ^ N ∧ 2 ^ N < 3 * RCC16.clk N t
+RCC16.scale (i l N : Nat) (e : i + l ≤ N) : 3 ^ RCC16.jumps i l * RCC16.clk N i = 2 ^ l * RCC16.clk N (i + l)
+RCC16.jumpCap (i l : Nat) : RCC16.jumps i l ≤ l
+RCC16.jumpOrder (N i j l : Nat) (a : i + l ≤ N) (b : j + l ≤ N) (o : RCC16.clk N i ≤ RCC16.clk N j) :
+  RCC16.jumps j l ≤ RCC16.jumps i l
+RCC16.areas (N i j l : Nat) (a : i + l ≤ N) (b : j + l ≤ N) (o : RCC16.clk N i ≤ RCC16.clk N j) :
+  RCC16.area j l ≤ RCC16.area i l ∧ RCC16.area i l ≤ RCC16.area j l + l
+RCC16.equalWords (N i j l : Nat) (a : i + l ≤ N) (b : j + l ≤ N) (o : RCC16.clk N i ≤ RCC16.clk N j)
+  (eq : RCC16.area i l = RCC16.area j l) : RCC16.word i l = RCC16.word j l ∧ RCC16.jumps i l = RCC16.jumps j l
+RCC16.catalogue (N l : Nat) (le : l ≤ N) : ∃ fs, fs.length = l + 1 ∧ ∀ (i : Nat), i + l ≤ N → RCC16.word i l ∈ fs
+RCC15.Pressure.fan (bit : Bool) : Nat
+RCC15.Pressure.digit (bit : Bool) : Nat
+RCC15.Pressure.Chain : Nat → Nat → List Bool → List Bool → Prop
+RCC15.Pressure.residue {x y : Nat} {bs es : List Bool} (a : RCC15.Pressure.Chain x y bs es) (x' y' n : Nat)
+  (b : RCC15.Pressure.Chain x' y' bs es) (h : 2 ^ n ∣ x - x') : 2 ^ (n + es.length) ∣ y - y'
+RCC15.Pressure.sameEnd {x x' y y' : Nat} {bs es : List Bool} (a : RCC15.Pressure.Chain x y bs es)
+  (b : RCC15.Pressure.Chain x' y' bs es) (l : y < 2 ^ es.length) (r : y' < 2 ^ es.length) : y = y'
+RCC15.Pressure.Key : Type
+RCC15.Pressure.strings : Nat → List (List Bool)
+RCC15.Pressure.table (fans : List (List Bool)) (l : Nat) : List RCC15.Pressure.Key
+RCC15.Pressure.mass (p : Nat) : List Bool → Nat
+RCC15.Pressure.ones : List Bool → Nat
+RCC15.Pressure.sum {α : Type} (f : α → Nat) : List α → Nat
+RCC15.Pressure.massAll (p l : Nat) : RCC15.Pressure.sum (RCC15.Pressure.mass p) (RCC15.Pressure.strings l) = (p + 1) ^ l
+RCC15.Pressure.weight (p : Nat) (x : RCC15.Pressure.Key) : Nat
+RCC15.Pressure.total (p l : Nat) (fans : List (List Bool)) :
+  RCC15.Pressure.sum (RCC15.Pressure.weight p) (RCC15.Pressure.table fans l) = fans.length * (p + 1) ^ l
+RCC15.Pressure.subset (f : RCC15.Pressure.Key → Nat) (xs ys : List RCC15.Pressure.Key) (n : xs.Nodup)
+  (h : ∀ (x : RCC15.Pressure.Key), x ∈ xs → x ∈ ys) : RCC15.Pressure.sum f xs ≤ RCC15.Pressure.sum f ys
+RCC15.Pressure.paid (k : RCC15.Pressure.Key) : Nat
+RCC15.Pressure.Block : Type
+RCC15.Pressure.pressure (p l s : Nat) (hp : 0 < p) (fans : List (List Bool)) (xs : List RCC15.Pressure.Block)
+  (len : ∀ (x : RCC15.Pressure.Block), x ∈ xs → x.key.snd.length = l)
+  (small : ∀ (x : RCC15.Pressure.Block), x ∈ xs → x.finish < 2 ^ l)
+  (allowed : ∀ (x : RCC15.Pressure.Block), x ∈ xs → x.key.fst ∈ fans)
+  (diff : List.Pairwise (fun x y => x.finish ≠ y.finish) xs)
+  (enough : 2 * (fans.length * (p + 1) ^ l) ≤ xs.length * p ^ (l - s)) :
+  xs.length * s ≤ 2 * RCC15.Pressure.sum RCC15.Pressure.paid (List.map RCC15.Pressure.Block.key xs)
+RCC16.tiny (A : Nat) : Nat
+RCC16.factorC (A : Nat) : Nat
+RCC16.lowCharge {a N H : Nat} {u e : Nat → Nat} (h : RCC16.Flat a N u e) (le : a + N ≤ H) (pos : 0 < u N)
+  (low : 3 * u 0 < 2 ^ N) : 1 ≤ RCC15.Clock.count e 0 N
+RCC16.chunk (A : Nat) (sep : RCC16.Gap A) (y : Nat) (py : 0 < y) :
+  ∃ n,
+    0 < n ∧
+      (n = RCC16.tiny A ∨ n * n ≤ y) ∧
+        ∀ (a H : Nat) (u e : Nat → Nat),
+          a + n ≤ H → RCC16.Flat a n u e → u 0 = y → 0 < u n → n ≤ RCC16.factorC A * RCC15.Clock.count e 0 n
+RCC16.Stream : Type
+RCC16.Mono (g : RCC16.Stream) : Prop
+RCC16.radix (g : RCC16.Stream) (t : Nat) : Nat
+RCC16.need (g : RCC16.Stream) (t : Nat) : Nat → Nat
+RCC16.Fits (g : RCC16.Stream) (t : Nat) : Nat → Nat → Prop
+RCC16.radixPos (g : RCC16.Stream) (i : Nat) : 0 < RCC16.radix g i
+RCC16.least (g : RCC16.Stream) (t n k : Nat) : RCC16.Fits g t n k ↔ RCC16.need g t n ≤ k
+RCC16.ordinary (n t : Nat) : RCC16.need (fun x => 0) t n = RCC14.Deadline.cost RCC14.Deadline.oddFan t n
+RCC16.w (g : RCC16.Stream) (H i : Nat) : Nat
+RCC16.q (g : RCC16.Stream) (H i : Nat) : Nat
+RCC16.value (g : RCC16.Stream) (H i : Nat) : Nat
+RCC16.live (g : RCC16.Stream) (H i : Nat) : 0 < RCC16.w g H i
+RCC16.bundle (g : RCC16.Stream) (H i : Nat) (hi : i < H) :
+  RCC14.Deadline.oddFan i * RCC16.w g H (i + 1) ≤ RCC16.radix g i * RCC16.w g H i ∧
+    RCC16.radix g i * RCC16.w g H i ≤ RCC14.Deadline.oddFan i * RCC16.w g H (i + 1) + RCC16.radix g i - 1
+RCC16.stepCost (g : RCC16.Stream) (H : Nat) (mo : RCC16.Mono g) (i : Nat) (hi : i < H) :
+  RCC16.value g H (i + 1) ≤ RCC16.value g H i ∧ RCC16.value g H i ≤ RCC16.value g H (i + 1) + RCC16.q g H i * 2 ^ H
+RCC16.weight (g : RCC16.Stream) (H : Nat) : Nat → Nat
+RCC16.global (g : RCC16.Stream) (H : Nat) (mo : RCC16.Mono g) (i : Nat) (hi : i ≤ H) :
+  RCC16.value g H i ≤ RCC16.value g H 0 ∧ RCC16.value g H 0 ≤ RCC16.value g H i + RCC16.weight g H i * 2 ^ H
+RCC16.top (g : RCC16.Stream) (H : Nat) (mo : RCC16.Mono g) (origin : g 0 = 0) :
+  2 ^ g H * RCC16.w g H 0 ≤ 1 + RCC16.weight g H H
+RCC16.maxSize (g : RCC16.Stream) (H : Nat) (mo : RCC16.Mono g) (origin : g 0 = 0) (t : Nat) (ht : t ≤ H) :
+  RCC16.w g H t ≤ 3 * RCC16.w g H 0 * 2 ^ g t
+Challenge.Selector.findHole (d : RCC16.Stream) (k s : Nat) : Nat → Nat
+Challenge.Selector.low (d : RCC16.Stream) (k i : Nat) : Nat
+Challenge.Selector.hole (d : RCC16.Stream) (k a : Nat) : Nat
+Challenge.Selector.cut (d : RCC16.Stream) (k : Nat) : Nat → Nat
+Challenge.Selector.H (d : RCC16.Stream) (k n : Nat) : Nat
+Challenge.Selector.found {d : RCC16.Stream} {k s n : Nat} (p : ∃ j, s ≤ j ∧ j ≤ s + n ∧ Challenge.Cuts.gap d k j) :
+  s ≤ Challenge.Selector.findHole d k s n ∧ Challenge.Cuts.gap d k (Challenge.Selector.findHole d k s n)
+Challenge.Selector.Ready (d : RCC16.Stream) (k : Nat) : Prop
+Challenge.Selector.cuts {d : RCC16.Stream} {k : Nat} (v : Challenge.Selector.Ready d k) (n : Nat) :
+  Challenge.Cuts.Cut d k (Challenge.Selector.cut d k n) (Challenge.Selector.H d k n)
+    (Challenge.Selector.cut d k (n + 1))
+Challenge.Selector.advance {d : RCC16.Stream} {k : Nat} (v : Challenge.Selector.Ready d k) (n : Nat) :
+  Challenge.Selector.cut d k n < Challenge.Selector.cut d k (n + 1)
+Challenge.Selector.order {d : RCC16.Stream} {k : Nat} (v : Challenge.Selector.Ready d k) (n m : Nat) (le : n ≤ m) :
+  Challenge.Selector.cut d k n ≤ Challenge.Selector.cut d k m
+Challenge.Selector.owner (d : RCC16.Stream) (k i : Nat) : Nat → Nat
+Challenge.Selector.assigned {d : RCC16.Stream} {k : Nat} (v : Challenge.Selector.Ready d k) (i : Nat) :
+  Challenge.Selector.cut d k (Challenge.Selector.owner d k i i) ≤ i ∧
+    i < Challenge.Selector.cut d k (Challenge.Selector.owner d k i i + 1)
+Challenge.Selector.which {d : RCC16.Stream} {k n i : Nat} (v : Challenge.Selector.Ready d k)
+  (l : Challenge.Selector.cut d k n ≤ i) (u : i < Challenge.Selector.cut d k (n + 1)) :
+  Challenge.Selector.owner d k i i = n
+Challenge.Selector.base (d : RCC16.Stream) (k n : Nat) (x : RCC17.Path) : Nat
+Challenge.Selector.chunk (d : RCC16.Stream) (k n : Nat) : Nat
+Challenge.Selector.incoming (d : RCC16.Stream) (k n : Nat) (x : RCC17.Path) : Nat
+Challenge.Selector.atBlock (d : RCC16.Stream) (k n : Nat) (x : RCC17.Path) : Nat
+Challenge.Selector.port {d : RCC16.Stream} {k : Nat} (v : Challenge.Selector.Ready d k) (n : Nat) (x : RCC17.Path) :
+  Challenge.Selector.incoming d k n x < Challenge.Cuts.slots d k (Challenge.Selector.cut d k n) ∧
+    Challenge.Selector.base d k n x / Challenge.Selector.chunk d k n =
+      Challenge.Block.A d k x (Challenge.Selector.cut d k n) + Challenge.Selector.incoming d k n x
+Challenge.Selector.fits {d : RCC16.Stream} {k : Nat} (v : Challenge.Selector.Ready d k) (n : Nat) (x : RCC17.Path) :
+  Challenge.Block.box (Challenge.Selector.base d k n x) (Challenge.Cuts.slots d k (Challenge.Selector.cut d k (n + 1)))
+    (Challenge.Selector.atBlock d k n x)
+Challenge.Selector.bridge {d : RCC16.Stream} {k : Nat} (v : Challenge.Selector.Ready d k) (n : Nat) (x : RCC17.Path) :
+  Challenge.Selector.atBlock d k n x / Challenge.Selector.chunk d k n =
+    Challenge.Block.A d k x (Challenge.Selector.cut d k n) + Challenge.Selector.incoming d k n x
+Challenge.Selector.sameA {d : RCC16.Stream} {k n : Nat} {x y : RCC17.Path} (p : Challenge.Block.matchAt x y n) :
+  Challenge.Block.A d k x n = Challenge.Block.A d k y n
+Challenge.Selector.sameBase {d : RCC16.Stream} {k : Nat} (v : Challenge.Selector.Ready d k) (n : Nat) {x y : RCC17.Path}
+  (p : Challenge.Block.matchAt x y (Challenge.Selector.cut d k (n + 1))) :
+  Challenge.Selector.base d k n x = Challenge.Selector.base d k n y
+Challenge.Selector.initTag {d : RCC16.Stream} {k : Nat} (v : Challenge.Selector.Ready d k) (x : RCC17.Path) : Fin k
+Challenge.Selector.wire (d : RCC16.Stream) (k : Nat) (x : RCC17.Path) : RCC18.Raw.Sent (RCC18.Time.inc d)
+Challenge.Selector.digit {d : RCC16.Stream} {k n i : Nat} {x y : RCC17.Path} (v : Challenge.Selector.Ready d k)
+  (l : Challenge.Selector.cut d k n ≤ i) (u : i < Challenge.Selector.cut d k (n + 1))
+  (eq :
+    Challenge.Selector.atBlock d k n x / Challenge.Cuts.W d i (Challenge.Selector.cut d k (n + 1)) =
+      Challenge.Selector.atBlock d k n y / Challenge.Cuts.W d i (Challenge.Selector.cut d k (n + 1)))
+  (p : Challenge.Selector.wire d k x i = Challenge.Selector.wire d k y i) :
+  Challenge.Selector.atBlock d k n x / Challenge.Cuts.W d (i + 1) (Challenge.Selector.cut d k (n + 1)) =
+    Challenge.Selector.atBlock d k n y / Challenge.Cuts.W d (i + 1) (Challenge.Selector.cut d k (n + 1))
+Challenge.Selector.localBase {d : RCC16.Stream} {k : Nat} (v : Challenge.Selector.Ready d k) (n : Nat)
+  {x y : RCC17.Path} (e : Challenge.Selector.atBlock d k n x = Challenge.Selector.atBlock d k n y) :
+  Challenge.Block.A d k x (Challenge.Selector.cut d k (n + 1)) + Challenge.Selector.incoming d k (n + 1) x =
+    Challenge.Block.A d k y (Challenge.Selector.cut d k (n + 1)) + Challenge.Selector.incoming d k (n + 1) y
+Challenge.Selector.segment {d : RCC16.Stream} {k n i : Nat} {x y : RCC17.Path} (v : Challenge.Selector.Ready d k)
+  (l : Challenge.Selector.cut d k n ≤ i) (u : i ≤ Challenge.Selector.cut d k (n + 1))
+  (e :
+    Challenge.Block.A d k x (Challenge.Selector.cut d k n) + Challenge.Selector.incoming d k n x =
+      Challenge.Block.A d k y (Challenge.Selector.cut d k n) + Challenge.Selector.incoming d k n y)
+  (eq : ∀ (j : Nat), j < i → Challenge.Selector.wire d k x j = Challenge.Selector.wire d k y j) :
+  Challenge.Selector.atBlock d k n x / Challenge.Cuts.W d i (Challenge.Selector.cut d k (n + 1)) =
+    Challenge.Selector.atBlock d k n y / Challenge.Cuts.W d i (Challenge.Selector.cut d k (n + 1))
+Challenge.Selector.chain {d : RCC16.Stream} {k : Nat} {x y : RCC17.Path} (v : Challenge.Selector.Ready d k) (n : Nat)
+  (z : Challenge.Selector.initTag v x = Challenge.Selector.initTag v y)
+  (eq :
+    ∀ (j : Nat), j < Challenge.Selector.cut d k n → Challenge.Selector.wire d k x j = Challenge.Selector.wire d k y j) :
+  Challenge.Block.A d k x (Challenge.Selector.cut d k n) + Challenge.Selector.incoming d k n x =
+    Challenge.Block.A d k y (Challenge.Selector.cut d k n) + Challenge.Selector.incoming d k n y
+Challenge.Selector.exactK {d : RCC16.Stream} {k : Nat} (v : Challenge.Selector.Ready d k) (N : Nat) :
+  RCC18.Raw.Timely id (Challenge.Selector.initTag v) (Challenge.Selector.wire d k) N
+Challenge.Selector.localPort {d : RCC16.Stream} {k : Nat} (v : Challenge.Selector.Ready d k) (n : Nat)
+  {x y : RCC17.Path} (f : Challenge.Block.matchAt x y (Challenge.Selector.cut d k (n + 1))) :
+  Challenge.Selector.incoming d k n x = Challenge.Selector.incoming d k n y
+Challenge.Selector.modulus {d : RCC16.Stream} {k : Nat} (v : Challenge.Selector.Ready d k) (i : Nat) {x y : RCC17.Path}
+  (m : Challenge.Block.matchAt x y (Challenge.Selector.cut d k (Challenge.Selector.owner d k i i + 2))) :
+  Challenge.Selector.wire d k x i = Challenge.Selector.wire d k y i
+Challenge.Selector.fromReleased {d : RCC16.Stream} {k : Nat} (md : RCC16.Mono d) (z : d 0 = 0)
+  (u : RCC18.Raw.Delivery id id (RCC18.Time.inc d) 1 k fun x => True) : Challenge.Selector.Ready d k
+Challenge.Selector.selector {d : RCC16.Stream} {k : Nat} (md : RCC16.Mono d) (z : d 0 = 0)
+  (u : RCC18.Raw.Delivery id id (RCC18.Time.inc d) 1 k fun x => True) :
+  ∃ e,
+    (∀ (N : Nat), RCC18.Raw.Timely id e (Challenge.Selector.wire d k) N) ∧
+      (∀ (x y : RCC17.Path), Challenge.Block.matchAt x y (Challenge.Selector.cut d k 1) → e x = e y) ∧
+        ∀ (i : Nat) (x y : RCC17.Path),
+          Challenge.Block.matchAt x y (Challenge.Selector.cut d k (Challenge.Selector.owner d k i i + 2)) →
+            Challenge.Selector.wire d k x i = Challenge.Selector.wire d k y i
+Human.Spend {S : Type} (r : S → S → Prop) (cost : S → S → Nat) (s : S) : S → Nat → Prop
+Human.append {S : Type} {r : S → S → Prop} {c : S → S → Nat} {s x y : S} {m n : Nat} (p : Human.Spend r c s x m)
+  (q : Human.Spend r c x y n) : Human.Spend r c s y (m + n)
+Human.Bounded {S : Type} (X : S → Prop) (r : S → S → Prop) (c : S → S → Nat) (b : S → Nat) : Prop
+Human.Rank {S : Type} (X : S → Prop) (r : S → S → Prop) (c : S → S → Nat) (b v : S → Nat) : Prop
+Human.largest (P : Nat → Prop) (h : P 0) (b : Nat) (ub : ∀ (i : Nat), P i → i ≤ b) : ∃ k, P k ∧ ∀ (i : Nat), P i → i ≤ k
+Human.suffixMax {S : Type} {r : S → S → Prop} {c : S → S → Nat} {s : S} {X : S → Prop} {b : S → Nat}
+  (h : Human.Bounded X r c b) (a : Team.Reach X r s) :
+  ∃ k, (∃ t, Human.Spend r c s t k) ∧ ∀ (i : Nat), (∃ t, Human.Spend r c s t i) → i ≤ k
+Human.exactBudget {S : Type} (X : S → Prop) (r : S → S → Prop) (c : S → S → Nat) (b : S → Nat) :
+  Human.Bounded X r c b ↔ ∃ v, Human.Rank X r c b v
+Human.byDeadline {S : Type} {r : S → S → Prop} {c : S → S → Nat} {X : S → Prop} {b : S → Nat} {halt : S → Prop}
+  (h : Human.Bounded X r c b) (pos : ∀ (s t : S), r s t → ¬halt s → 1 ≤ c s t) (f : Nat → S) (a : X (f 0))
+  (e : ∀ (i : Nat), r (f i) (f (i + 1))) : ∃ i, i ≤ b (f 0) ∧ halt (f i)
+Team.Game (S I V A : Type) : Type
+Team.Reach {S : Type} (init : S → Prop) (r : S → S → Prop) : S → Prop
+Team.Run {S : Type} (init : S → Prop) (r : S → S → Prop) (f : Nat → S) : Prop
+Team.Often {S : Type} (gain : S → S → Prop) (f : Nat → S) : Prop
+Team.Quiet {S : Type} (W : S → Prop) (r gain : S → S → Prop) (y x : S) : Prop
+Team.accOfNoChain {S : Type} (r : S → S → Prop) (h : ¬∃ f, ∀ (n : Nat), r (f (n + 1)) (f n)) : WellFounded r
+Team.prefixing {S : Type} {init : S → Prop} {r gain : S → S → Prop}
+  (h : ∀ (f : Nat → S), Team.Run init r f → Team.Often gain f) {x : S} (p : Team.Reach init r x) (f : Nat → S) :
+  f 0 = x → (∀ (n : Nat), r (f n) (f (n + 1))) → Team.Often gain f
+Team.noQuiet {S : Type} {init : S → Prop} {r gain : S → S → Prop}
+  (h : ∀ (f : Nat → S), Team.Run init r f → Team.Often gain f) : WellFounded (Team.Quiet (Team.Reach init r) r gain)
+Team.recurrent {S : Type} {init W : S → Prop} {r gain : S → S → Prop} (a : ∀ (s : S), init s → W s)
+  (cl : ∀ (s t : S), W s → r s t → W t) (wf : WellFounded (Team.Quiet W r gain)) (f : Nat → S) (p : Team.Run init r f) :
+  Team.Often gain f
+Team.Game.play {S I V A : Type} (d : Team.Game S I V A) (p : I → V → A) (s : S) (i : I) : A
+Team.Game.edge {S I V A : Type} (d : Team.Game S I V A) (u : S → I → A) (s t : S) : Prop
+Team.Game.wins {S I V A : Type} (d : Team.Game S I V A) (p : I → V → A) : Prop
+Team.Game.Cert {S I V A : Type} (d : Team.Game S I V A) (W : S → Prop) (u : S → I → A) : Prop
+Team.Game.extract {S I V A : Type} (d : Team.Game S I V A) {p : I → V → A} (h : d.wins p) :
+  d.Cert (Team.Reach d.initial (d.edge (d.play p))) (d.play p)
+Team.Game.localize {S I V A : Type} (d : Team.Game S I V A) [Nonempty A] {W : S → Prop} {u : S → I → A}
+  (c : d.Cert W u) : ∃ p, ∀ (s : S), W s → d.play p s = u s
+Team.Game.implement {S I V A : Type} (d : Team.Game S I V A) [Nonempty A] {W : S → Prop} {u : S → I → A}
+  (c : d.Cert W u) : ∃ p, d.wins p
+Team.Game.exactLaw {S I V A : Type} (d : Team.Game S I V A) [Nonempty A] : (∃ p, d.wins p) ↔ ∃ W u, d.Cert W u
+RCC16.bank (g : RCC16.Stream) (H A i : Nat) : Nat
+RCC16.total (g : RCC16.Stream) (H A i : Nat) : Nat
+RCC16.purchase (g : RCC16.Stream) (H A : Nat) (mo : RCC16.Mono g) (origin : g 0 = 0) (i n : Nat) (le : i ≤ H)
+  (bound : n = RCC16.tiny A ∨ n * n ≤ RCC16.w g H i) :
+  n * RCC16.q g H i ≤ RCC16.bank g H A i ∧
+    ∀ (j : Nat), j ≤ H → g i < g j → n * RCC16.q g H i + RCC16.bank g H A j ≤ RCC16.bank g H A i
+RCC16.advance (g : RCC16.Stream) (H A : Nat) (mo : RCC16.Mono g) (origin : g 0 = 0) (sep : RCC16.Gap A) (i : Nat)
+  (le : i < H) :
+  2 ^ H * RCC16.weight g H H ≤ RCC16.total g H A i ∨ ∃ j, i < j ∧ j ≤ H ∧ RCC16.total g H A j ≤ RCC16.total g H A i
+RCC16.initial (g : RCC16.Stream) (H A : Nat) (mo : RCC16.Mono g) (origin : g 0 = 0) (sep : RCC16.Gap A) :
+  RCC16.weight g H H ≤ (4 * (RCC16.tiny A + 3) + 6 * RCC16.factorC A) * (2 ^ g H * RCC16.w g H 0)
+RCC16.mass (g : RCC16.Stream) (H : Nat) : Nat → Nat
+RCC16.bill (g : RCC16.Stream) (H : Nat) : Nat
+RCC16.messages (g : RCC16.Stream) (H : Nat) : Nat
+RCC16.shift (g : RCC16.Stream) (H n : Nat) : RCC16.weight g H n + RCC16.q g H n = RCC16.q g H 0 + RCC16.mass g H n
+RCC16.threshold (g : RCC16.Stream) (H A : Nat) (mo : RCC16.Mono g) (origin : g 0 = 0) (sep : RCC16.Gap A) :
+  2 ^ g H * RCC16.messages g H ≤ RCC16.bill g H ∧
+    RCC16.bill g H ≤ (1 + 4 * (RCC16.tiny A + 3) + 6 * RCC16.factorC A) * (2 ^ g H * RCC16.messages g H)
+RCC15.Tree.total {n : Nat} : (Fin n → Nat) → Nat
+RCC15.Tree.Space {n : Nat} (v : Fin n → Nat) (u : Nat) : Prop
+RCC15.Tree.spaceIff {n : Nat} (v : Fin n → Nat) (u : Nat) : RCC15.Tree.Space v u ↔ RCC15.Tree.total v ≤ u
+RCC15.Tree.monotone {n : Nat} (a b : Fin n → Nat) (le : ∀ (i : Fin n), a i ≤ b i) :
+  RCC15.Tree.total a ≤ RCC15.Tree.total b
+RCC15.Tree.Plan : Type
+RCC15.Tree.need : RCC15.Tree.Plan → Nat
+RCC15.Tree.feasible : RCC15.Tree.Plan → Nat → Prop
+RCC15.Tree.exactCost (t : RCC15.Tree.Plan) (u : Nat) : RCC15.Tree.feasible t u ↔ RCC15.Tree.need t ≤ u
+RCC18.Time.inc (d : RCC16.Stream) (t : Nat) : Nat
+RCC18.Time.surplus (d : RCC16.Stream) (n : Nat) : Nat
+RCC18.Time.regular (d : RCC16.Stream) : Prop
+RCC18.Time.smooth (g : RCC16.Stream) (n : Nat) : Nat
+RCC18.Time.regularIff (d : RCC16.Stream) (z : d 0 = 0) :
+  RCC18.Time.regular d ↔ ∃ g, RCC16.Mono g ∧ g 0 = 0 ∧ d = RCC18.Time.smooth g
+RCC18.Time.compare (g : RCC16.Stream) (mo : RCC16.Mono g) (t h : Nat) :
+  RCC18.Raw.need (RCC18.Time.inc (RCC18.Time.smooth g)) t h = RCC16.need g t h
+RCC18.Time.transfer {W X : Type} (v : W → X) (a : W → RCC17.Path) (rich : RCC17.Full a) (g : RCC16.Stream)
+  (mo : RCC16.Mono g) (m k : Nat) :
+  (RCC18.Raw.Delivery v a (RCC18.Time.inc (RCC18.Time.smooth g)) m k fun x => True) ↔
+    RCC17.Delivery v a g m k fun x => True
+RCC18.Time.demand {W X : Type} (v : W → X) (a : W → RCC17.Path) (rich : RCC17.Full a) (g : RCC16.Stream)
+  (mo : RCC16.Mono g) (m k h : Nat) :
+  (RCC18.Raw.Delivery v a (RCC18.Time.inc (RCC18.Time.smooth g)) m k fun n => n ≤ h) ↔
+    RCC17.Hint v (RCC17.takePath a h) m ∧ RCC16.messages g h ≤ k
+RCC18.Time.prefixDominance (d e : RCC16.Stream) (dm : RCC16.Mono d) (em : RCC16.Mono e) (dz : d 0 = 0) (ez : e 0 = 0)
+  (h : Nat) (le : ∀ (i : Nat), i ≤ h → d i ≤ e i) (k : Nat) :
+  2 ^ (e h - d h) * RCC18.Raw.capacity (RCC18.Time.inc d) k h ≤ RCC18.Raw.capacity (RCC18.Time.inc e) k h
+RCC18.Time.advanceLetters {W X : Type} (v : W → X) (a : W → RCC17.Path) (rich : RCC17.Full a) (d e : RCC16.Stream)
+  (dm : RCC16.Mono d) (em : RCC16.Mono e) (dz : d 0 = 0) (ez : e 0 = 0) (le : ∀ (i : Nat), d i ≤ e i) (m k : Nat)
+  (ok : RCC18.Raw.Delivery v a (RCC18.Time.inc d) m k fun x => True) :
+  RCC18.Raw.Delivery v a (RCC18.Time.inc e) m k fun x => True
+RCC18.Time.widthStep (i : Nat) : RCC14.Deadline.width (i + 1) = RCC14.Deadline.width i * RCC14.Deadline.oddFan i
+RCC18.Time.count (d : RCC16.Stream) (mo : RCC16.Mono d) (z : d 0 = 0) (k n : Nat) :
+  RCC14.Deadline.width n * RCC18.Raw.capacity (RCC18.Time.inc d) k n ≤ 2 ^ d n * k
+RCC18.Time.ceiling (d : RCC16.Stream) (mo : RCC16.Mono d) (z : d 0 = 0) (k n : Nat)
+  (survives : 1 ≤ RCC18.Raw.capacity (RCC18.Time.inc d) k n) : n ≤ d n + (3 * k).log2
+RCC18.Time.irregular :
+  let d := fun n => if n = 0 then 0 else 2;
+  RCC16.Mono d ∧
+    ¬RCC18.Time.regular d ∧
+      RCC18.Raw.messages (RCC18.Time.inc d) 2 = 1 ∧ RCC18.Time.surplus d 1 > RCC18.Time.surplus d 2
+RCC18.Margin.Flow (d f : RCC16.Stream) (M : Nat) : Prop
+RCC18.Margin.Uniform (d : RCC16.Stream) : Prop
+RCC18.Margin.volume (f : RCC16.Stream) (i : Nat) : Nat
+RCC18.Margin.scale (d : RCC16.Stream) (i n : Nat) : Nat
+RCC18.Margin.concatenate (d : RCC16.Stream) (mo : RCC16.Mono d) (i n m : Nat) :
+  RCC18.Margin.scale d i (n + m) = RCC18.Margin.scale d i n * RCC18.Margin.scale d (i + n) m
+RCC18.Margin.cancelOdd (n x y : Nat) (h : 2 ^ n ∣ (2 * y + 1) * x) : 2 ^ n ∣ x
+RCC18.Margin.odd (n : Nat) : ∃ y, RCC14.Deadline.width n = 2 * y + 1
+RCC18.Margin.spread (i n : Nat) : 2 ^ n * RCC14.Deadline.width i ≤ 3 * RCC14.Deadline.width (i + n)
+RCC18.Margin.positive {d f : RCC16.Stream} {M : Nat} (v : RCC18.Margin.Flow d f M) (i : Nat) :
+  0 < RCC18.Margin.volume f i
+RCC18.Margin.one {d f : RCC16.Stream} {M : Nat} (v : RCC18.Margin.Flow d f M) (i : Nat) :
+  RCC18.Margin.volume f (i + 1) = RCC18.Margin.scale d i 1 * RCC18.Margin.volume f i ∨
+    (3 * M + 1) * RCC18.Margin.volume f (i + 1) ≤ 3 * M * (RCC18.Margin.scale d i 1 * RCC18.Margin.volume f i)
+RCC18.Margin.stepBlock {d f : RCC16.Stream} {M : Nat} (mo : RCC16.Mono d) (v : RCC18.Margin.Flow d f M) (i n : Nat) :
+  RCC18.Margin.volume f (i + n) = RCC18.Margin.scale d i n * RCC18.Margin.volume f i ∨
+    (3 * M + 1) * RCC18.Margin.volume f (i + n) ≤ 3 * M * (RCC18.Margin.scale d i n * RCC18.Margin.volume f i)
+RCC18.Margin.payment {d f : RCC16.Stream} {M : Nat} (mo : RCC16.Mono d) (v : RCC18.Margin.Flow d f M) (H : Nat)
+  (big : 3 * M < 2 ^ H) (i : Nat) :
+  (3 * M + 1) * RCC18.Margin.volume f (i + H) ≤ 3 * M * (RCC18.Margin.scale d i H * RCC18.Margin.volume f i)
+RCC18.Margin.repeated {d f : RCC16.Stream} {M : Nat} (mo : RCC16.Mono d) (v : RCC18.Margin.Flow d f M) (H : Nat)
+  (big : 3 * M < 2 ^ H) (i j : Nat) :
+  (3 * M + j) * RCC18.Margin.volume f (i + j * H) ≤ 3 * M * (RCC18.Margin.scale d i (j * H) * RCC18.Margin.volume f i)
+RCC18.Margin.forcesMargin {d f : RCC16.Stream} {M : Nat} (mo : RCC16.Mono d) (v : RCC18.Margin.Flow d f M) :
+  RCC18.Margin.Uniform d
+RCC18.Raw.radix (g : RCC16.Stream) (t : Nat) : Nat
+RCC18.Raw.need (g : RCC16.Stream) (t : Nat) : Nat → Nat
+RCC18.Raw.Fits (g : RCC16.Stream) (t : Nat) : Nat → Nat → Prop
+RCC18.Raw.radixPos (g : RCC16.Stream) (i : Nat) : 0 < RCC18.Raw.radix g i
+RCC18.Raw.least (g : RCC16.Stream) (t n k : Nat) : RCC18.Raw.Fits g t n k ↔ RCC18.Raw.need g t n ≤ k
+RCC18.Raw.messages (g : RCC16.Stream) (H : Nat) : Nat
+RCC18.Raw.w (g : RCC16.Stream) (H i : Nat) : Nat
+RCC18.Raw.live (g : RCC16.Stream) (H i : Nat) : 0 < RCC18.Raw.w g H i
+RCC18.Raw.Sent (g : RCC16.Stream) : Type
+RCC18.Raw.recordAt {W : Type} {g : RCC16.Stream} {k : Nat} (e : W → Fin k) (s : W → RCC18.Raw.Sent g) (t : Nat)
+  (w : W) : Fin k × ((i : Fin t) → Fin (RCC18.Raw.radix g ↑i))
+RCC18.Raw.Timely {W : Type} {g : RCC16.Stream} {k : Nat} (a : W → RCC17.Path) (e : W → Fin k) (s : W → RCC18.Raw.Sent g)
+  (h : Nat) : Prop
+RCC18.Raw.nextRecord {W : Type} {g : RCC16.Stream} {k : Nat} (e : W → Fin k) (s : W → RCC18.Raw.Sent g) (t : Nat)
+  (x y : W) :
+  RCC18.Raw.recordAt e s (t + 1) x = RCC18.Raw.recordAt e s (t + 1) y ↔
+    RCC18.Raw.recordAt e s t x = RCC18.Raw.recordAt e s t y ∧ s x t = s y t
+RCC18.Raw.distinctRecords {W : Type} {a : W → RCC17.Path} (rich : RCC17.Full a) {g : RCC16.Stream} {k : Nat}
+  (e : W → Fin k) (s : W → RCC18.Raw.Sent g) {H : Nat} (safe : RCC18.Raw.Timely a e s H) (n t : Nat) (endBy : t + n ≤ H)
+  (z : RCC17.Path) : RCC17.Pack (RCC17.cell a z t) (RCC18.Raw.recordAt e s t) (RCC18.Raw.need g t n)
+RCC18.Raw.wireLower {W : Type} {a : W → RCC17.Path} (rich : RCC17.Full a) {g : RCC16.Stream} {k h : Nat} (e : W → Fin k)
+  (s : W → RCC18.Raw.Sent g) (safe : RCC18.Raw.Timely a e s h) : RCC18.Raw.messages g h ≤ k
+RCC18.Raw.capacity (g : RCC16.Stream) (k : Nat) : Nat → Nat
+RCC18.Raw.survive (g : RCC16.Stream) (k h : Nat) : RCC18.Raw.messages g h ≤ k ↔ 1 ≤ RCC18.Raw.capacity g k h
+RCC18.Raw.Supported (byTime : Nat → Prop) : Prop
+RCC18.Raw.encoder (g : RCC16.Stream) (k : Nat) (D : Nat → Prop) (start : D 0) (prior : RCC18.Raw.Supported D)
+  (ok : ∀ (h : Nat), D h → RCC18.Raw.messages g h ≤ k) : ∃ e s, ∀ (h : Nat), D h → RCC18.Raw.Timely id e s h
+RCC18.Raw.Delivery {W X : Type} (v : W → X) (a : W → RCC17.Path) (g : RCC16.Stream) (m k : Nat) (D : Nat → Prop) : Prop
+RCC18.Raw.condition {W X : Type} (v : W → X) (a : W → RCC17.Path) (g : RCC16.Stream) (m k : Nat) (D : Nat → Prop)
+  (rich : RCC17.Full a) (start : D 0) (down : RCC18.Raw.Supported D) :
+  RCC18.Raw.Delivery v a g m k D ↔
+    (∀ (h : Nat), D h → RCC17.Hint v (RCC17.takePath a h) m) ∧ ∀ (h : Nat), D h → RCC18.Raw.messages g h ≤ k
+RCC18.Raw.finiteLaw {W X : Type} (v : W → X) (a : W → RCC17.Path) (g : RCC16.Stream) (m k H : Nat)
+  (rich : RCC17.Full a) :
+  (RCC18.Raw.Delivery v a g m k fun h => h ≤ H) ↔ RCC17.Hint v (RCC17.takePath a H) m ∧ RCC18.Raw.messages g H ≤ k
+RCC18.Raw.infiniteLaw {W X : Type} (v : W → X) (a : W → RCC17.Path) (g : RCC16.Stream) (m k : Nat)
+  (rich : RCC17.Full a) :
+  (RCC18.Raw.Delivery v a g m k fun x => True) ↔ RCC17.Hint v a m ∧ ∀ (h : Nat), RCC18.Raw.messages g h ≤ k
+RCC18.Raw.singleCode {W X : Type} (v : W → X) (a : W → RCC17.Path) (g : RCC16.Stream) (m k : Nat)
+  (rich : RCC17.Full a) :
+  (∀ (h : Nat), RCC18.Raw.Delivery v a g m k fun n => n ≤ h) ↔ RCC18.Raw.Delivery v a g m k fun x => True
+RCC18.Raw.packetCost {W X : Type} (v : W → X) (a : W → RCC17.Path) (rich : RCC17.Full a) (g : RCC16.Stream)
+  (m k : Nat) :
+  (RCC18.Raw.Delivery v a g m k fun x => True) ↔
+    (∀ (x : X), ¬RCC17.Pack (fun w => v w = x) a (m + 1)) ∧ ∀ (h : Nat), 1 ≤ RCC18.Raw.capacity g k h
+Authority.Plant (S X A : Type) : Type
+Authority.Plant.step {S X A : Type} (d : Authority.Plant S X A) (p : X → A) (b : Bool) (s t : S) : Prop
+Authority.Plant.normal {S X A : Type} (d : Authority.Plant S X A) (p : X → A) : S → Prop
+Authority.Plant.emergency {S X A : Type} (d : Authority.Plant S X A) (p : X → A) : S → Prop
+Authority.Plant.tick {S X A : Type} (d : Authority.Plant S X A) (s : S) : S → Nat
+Authority.Plant.rise {S X A : Type} (d : Authority.Plant S X A) (s t : S) : Prop
+Authority.Plant.Wins {S X A : Type} (d : Authority.Plant S X A) (p : X → A) : Prop
+Authority.Plant.halts {S X A : Type} (d : Authority.Plant S X A) (p : X → A) (h : d.Wins p) (f : Nat → S)
+  (a : d.normal p (f 0)) (e : ∀ (i : Nat), d.step p true (f i) (f (i + 1))) (n : Nat) :
+  d.deadline (f 0) ≤ n → d.off (f n)
+Authority.Plant.Cert {S X A : Type} (d : Authority.Plant S X A) (W Z : S → Prop) (D : S → S → Prop) (v w : S → Nat) :
+  Prop
+Authority.Plant.exactStructure {S X A : Type} (d : Authority.Plant S X A) :
+  (∃ p, d.Wins p) ↔ ∃ W Z D v w, d.Cert W Z D v w
+Relay.Fixed (f e : Nat → Nat) : Prop
+Relay.fixedIff (f e : Nat → Nat) : Relay.Fixed f e ↔ (∃ F, ∀ (i : Nat), f i ≤ F) ∧ ∃ E, ∀ (i : Nat), e i ≤ E
+Relay.uniform (f e : Nat → Nat) :
+  Relay.Fixed f e ↔ ∃ n m g p, ∀ (i : Nat), (Relay.plant (Relay.votes n (f i)) (Relay.bank m (e i) g)).Wins p
+Relay.majority3 (x : Nat) : Bool
+Relay.count (v : Fin 3 → Bool) : Nat
+Relay.flip (i : Fin 3) (bad b : Bool) (j : Fin 3) : Bool
+Relay.everyMember (i j : Fin 3) (b x y : Bool) :
+  let t := Relay.count (Relay.flip i x b);
+  let z := Relay.count (Relay.flip j y (Relay.majority3 t));
+  (Relay.votes 3 1).R b t ∧ (Relay.votes 3 1).R (Relay.majority3 t) z ∧ Relay.majority3 z = b
+Relay.working : (Relay.plant (Relay.votes 3 1) (Relay.bank 3 1 Relay.majority3)).Wins Relay.majority3
+Authority.Plant.restartDefeats {S X A : Type} (d : Authority.Plant S X A)
+  (leak : ∀ (s : S), d.off s → ∀ (a : A), ∃ t, d.effect s a t ∧ ¬d.off t) : ¬∃ p, d.Wins p
+Relay.unlocked (n m f e : Nat) (g : Nat → Bool) : Authority.Plant Relay.S Nat Bool
+Relay.noLatch (n m f e : Nat) (g : Nat → Bool) : ¬∃ p, (Relay.unlocked n m f e g).Wins p
+Relay.robustCost (f e ci ca lockFee budget : Nat) : Prop
+Relay.endToEnd (f e ci ca lockFee budget : Nat) :
+  Relay.robustCost f e ci ca lockFee budget ↔ ci * (2 * f + 1) + ca * (2 * e + 1) + lockFee ≤ budget
+Authority.Plant.same {S X A : Type} (d : Authority.Plant S X A) (p : X → A) (s t : S) : Prop
+Authority.Plant.unitCost {S : Type} : S → S → Nat
+Authority.Plant.gap {S X A : Type} (d : Authority.Plant S X A) (p : X → A) (s : S) : Prop
+Authority.Plant.separates {S X A : Type} (d : Authority.Plant S X A) (p : X → A) (s : S) : Prop
+Authority.Plant.gapIff {S X A : Type} (d : Authority.Plant S X A) (p : X → A) (s : S) : d.gap p s ↔ d.separates p s
+Authority.Plant.progress {S X A : Type} (d : Authority.Plant S X A) (p : X → A) (s : S) (b : Bool) : ∃ t, d.step p b s t
+Authority.Plant.sharedPath {S X A : Type} (d : Authority.Plant S X A) (p : X → A) {s t : S} {n : Nat} (h : d.Wins p)
+  (a : d.normal p s) (u : Human.Spend (d.same p) Authority.Plant.unitCost s t n) :
+  d.normal p t ∧ Human.Spend (d.step p true) d.tick s t n
+Authority.Plant.strictDelay {S X A : Type} (d : Authority.Plant S X A) (p : X → A) {s t : S} {n : Nat} (h : d.Wins p)
+  (a : d.normal p s) (u : Human.Spend (d.same p) Authority.Plant.unitCost s t n) : n < d.deadline s
+Authority.Plant.cutBeforeDeadline {S X A : Type} (d : Authority.Plant S X A) (p : X → A) {s : S} (h : d.Wins p)
+  (a : d.normal p s) :
+  ∃ t n, Human.Spend (d.same p) Authority.Plant.unitCost s t n ∧ n < d.deadline s ∧ d.normal p t ∧ d.separates p t
+Authority.Plant.noInformation {S X A : Type} (d : Authority.Plant S X A)
+  (bad : ∀ (s : S), ∃ x, d.see false s x ∧ d.see true s x) : ¬∃ p, d.Wins p
+Authority.Plant.noPhysical {S X A : Type} (d : Authority.Plant S X A)
+  (bad : ∀ (s : S) (a b : A), ∃ t, d.effect s a t ∧ d.effect s b t) : ¬∃ p, d.Wins p
+Relay.S : Type
+Relay.update (s : Relay.S) (b : Bool) : Relay.S
+Relay.Channel (X : Type) : Type
+Relay.Actuator (A : Type) : Type
+Relay.plant {X A : Type} (info : Relay.Channel X) (exec : Relay.Actuator A) : Authority.Plant Relay.S X A
+Relay.faithful {X A : Type} (info : Relay.Channel X) (exec : Relay.Actuator A) (p : X → A) : Prop
+Relay.oneTick {X A : Type} (info : Relay.Channel X) (exec : Relay.Actuator A) (p : X → A) :
+  (Relay.plant info exec).Wins p ↔ Relay.faithful info exec p
+Relay.separate {X A : Type} (info : Relay.Channel X) (exec : Relay.Actuator A) :
+  (∃ p, (Relay.plant info exec).Wins p) ↔
+    (∀ (x : X), info.R false x → ¬info.R true x) ∧ ∀ (b : Bool), ∃ a, ∀ (y : Bool), exec.R a y → y = b
+Relay.votes (n f : Nat) : Relay.Channel Nat
+Relay.exactVotes (n f : Nat) : (∀ (x : Nat), (Relay.votes n f).R false x → ¬(Relay.votes n f).R true x) ↔ 2 * f + 1 ≤ n
+Relay.bank (m e : Nat) (aggreg : Nat → Bool) : Relay.Actuator Bool
+Relay.Can (n m f e : Nat) : Prop
+Relay.both (n m f e : Nat) : Relay.Can n m f e ↔ 2 * f + 1 ≤ n ∧ 2 * e + 1 ≤ m
+Relay.priced (f e ci ca base budget : Nat) : Prop
+Relay.price (f e ci ca base budget : Nat) :
+  Relay.priced f e ci ca base budget ↔ ci * (2 * f + 1) + ca * (2 * e + 1) + base ≤ budget
+Relay.zero (f e ci ca base : Nat) : Relay.priced f e ci ca base 0 ↔ ci = 0 ∧ ca = 0 ∧ base = 0
+Trust.Model (W C P : Type) : Type
+Trust.Model.cost {W C P : Type} (m : Trust.Model W C P) (L : List C) : Nat
+Trust.Model.robust {W C P : Type} (m : Trust.Model W C P) (L : List C) (p : P) : Prop
+Trust.Model.budget {W C P : Type} (m : Trust.Model W C P) (b : Nat) : Prop
+Trust.Model.witness {W C P : Type} (m : Trust.Model W C P) (L : List C) : ∃ w, ∀ (c : C), c ∈ L → m.holds c w
+Trust.Model.hitting {W C P : Type} (m : Trust.Model W C P) (L : List C) (p : P) :
+  m.robust L p ↔ ∀ (w : W), ¬m.success p w → ∃ c, c ∈ L ∧ ¬m.holds c w
+Trust.Model.exact {W C P : Type} (m : Trust.Model W C P) (b : Nat) :
+  m.budget b ↔ ∃ L p, m.cost L ≤ b ∧ ∀ (w : W), ¬m.success p w → ∃ c, c ∈ L ∧ ¬m.holds c w
+Trust.Model.noAssumption {W C P : Type} (m : Trust.Model W C P) : (∃ p, m.robust [] p) ↔ ∃ p, ∀ (w : W), m.success p w
+Trust.Model.positive {W C P : Type} (m : Trust.Model W C P) (pos : ∀ (c : C), 0 < m.price c) :
+  m.budget 0 ↔ ∃ p, ∀ (w : W), m.success p w
+Trust.Model.free {W C P : Type} (m : Trust.Model W C P) (L : List C) (complete : ∀ (c : C), c ∈ L ↔ m.price c = 0) :
+  m.budget 0 ↔ ∃ p, m.robust L p
+Trust.Model.essential {W C P : Type} (m : Trust.Model W C P) [DecidableEq C] (L : List C) (p : P) (ok : m.robust L p)
+  (c : C) :
+  ¬m.robust (List.filter (fun j => decide (j ≠ c)) L) p ↔
+    ∃ w, ¬m.success p w ∧ ¬m.holds c w ∧ ∀ (j : C), j ∈ L → j ≠ c → m.holds j w
+Trust.models {W C S X A : Type} (d : W → Authority.Plant S X A) (hold : C → W → Prop) (fee : C → Nat)
+  (h : ∃ w, ∀ (c : C), hold c w) : Trust.Model W C (X → A)
+Trust.cannotFree {W C S X A : Type} (d : W → Authority.Plant S X A) (hold : C → W → Prop) (fee : C → Nat)
+  (h : ∃ w, ∀ (c : C), hold c w) (pos : ∀ (c : C), 0 < fee c)
+  (bad :
+    ∃ w,
+      (∀ (s : S), ∃ x, (d w).see false s x ∧ (d w).see true s x) ∨
+        ∀ (s : S) (a b : A), ∃ t, (d w).effect s a t ∧ (d w).effect s b t) :
+  ¬(Trust.models d hold fee h).budget 0
+RCCGeneral.Game (S A O : Type) : Type
+RCCGeneral.Policy {S A O : Type} (G : RCCGeneral.Game S A O) (M : Type) : Type
+RCCGeneral.Quiet {S A O : Type} {G : RCCGeneral.Game S A O} {M : Type} (p : RCCGeneral.Policy G M) (y x : M) : Prop
+RCCGeneral.Wins {S A O : Type} (G : RCCGeneral.Game S A O) (s : S) : Prop
+RCCGeneral.Plan {S A O : Type} (G : RCCGeneral.Game S A O) (W : S → Prop) : S → Type
+RCCGeneral.Region {S A O : Type} (G : RCCGeneral.Game S A O) (s : S) : Prop
+RCCGeneral.extract {S A O : Type} {G : RCCGeneral.Game S A O} (s : S) : RCCGeneral.Wins G s → RCCGeneral.Region G s
+RCCGeneral.Mem {S A O : Type} (G : RCCGeneral.Game S A O) (W : S → Prop) : Type
+RCCGeneral.action {S A O : Type} {G : RCCGeneral.Game S A O} {W : S → Prop} : RCCGeneral.Mem G W → A
+RCCGeneral.advance {S A O : Type} {G : RCCGeneral.Game S A O} {W : S → Prop}
+  (pick : (z : S) → W z → RCCGeneral.Plan G W z) (x : RCCGeneral.Mem G W) (o : O) :
+  G.possible x.fst (RCCGeneral.action x) o → RCCGeneral.Mem G W
+RCCGeneral.build {S A O : Type} {G : RCCGeneral.Game S A O} {W : S → Prop}
+  (pick : (z : S) → W z → RCCGeneral.Plan G W z) : RCCGeneral.Policy G (RCCGeneral.Mem G W)
+RCCGeneral.realize {S A O : Type} {G : RCCGeneral.Game S A O} (s : S) : RCCGeneral.Region G s → RCCGeneral.Wins G s
+RCCGeneral.causalIff {S A O : Type} (G : RCCGeneral.Game S A O) (s : S) : RCCGeneral.Wins G s ↔ RCCGeneral.Region G s
+RCCGeneral.Silent {S A O : Type} {G : RCCGeneral.Game S A O} {M : Type} (p : RCCGeneral.Policy G M) (f : Nat → M) : Prop
+RCCGeneral.noStall {S A O : Type} {G : RCCGeneral.Game S A O} {M : Type} (p : RCCGeneral.Policy G M) :
+  WellFounded (RCCGeneral.Quiet p) ↔ ¬∃ f, RCCGeneral.Silent p f
+RCCGeneral.perpetual {S A O : Type} (G : RCCGeneral.Game S A O) (s : S) :
+  (∃ M p x, p.view x = s ∧ ¬∃ f, RCCGeneral.Silent p f) ↔ RCCGeneral.Region G s
+RCCGeneral.commonAction {A H X : Type} (possible : H → X → Prop) (good : H → X → A → Prop) :
+  (∃ act, ∀ (h : H) (x : X), possible h x → good h x (act h)) ↔ ∀ (h : H), ∃ a, ∀ (x : X), possible h x → good h x a
+RCCGeneral.orderMatters : (∀ (x : Bool), ∃ a, a = x) ∧ (¬∃ a, ∀ (x : Bool), a = x) ∧ ∃ f, ∀ (x : Bool), f x = x
+RCCGeneral.waitGame : RCCGeneral.Game Unit Unit Unit
+RCCGeneral.safeStall : (∀ (s : Unit), ∃ a, RCCGeneral.waitGame.safe s a) ∧ ¬RCCGeneral.Wins RCCGeneral.waitGame ()
+RCCGeneral.clock : RCCGeneral.Game Nat Unit Nat
+RCCGeneral.countdown : RCCGeneral.Policy RCCGeneral.clock Nat
+RCCGeneral.clockWins : RCCGeneral.Wins RCCGeneral.clock 0
+RCCGeneral.arbitraryDelay (n : Nat) :
+  RCCGeneral.countdown.move 0 n trivial = n ∧
+    ∀ (i : Nat), i < n → RCCGeneral.Quiet RCCGeneral.countdown (n - (i + 1)) (n - i)
+RCCGeneral.noUniformLift : (∀ (h : Nat), ∃ fuel, ∀ (i : Nat), i < h → i < fuel) ∧ ¬∃ fuel, ∀ (i : Nat), i < fuel
+Challenge.Clock.agree (x y : RCC17.Path) (n : Nat) : Prop
+Challenge.Clock.tweak (i : Nat) (v : Fin (RCC14.Deadline.oddFan i)) : RCC17.Path
+Challenge.Clock.Online (c : RCC16.Stream) (k H : Nat) : Prop
+Challenge.Clock.Lagged {W : Type} (a : W → RCC17.Path) (c : RCC16.Stream) (k H : Nat) : Prop
+Challenge.Clock.current (c : RCC16.Stream) (k H : Nat) :
+  Challenge.Clock.Online c k H ↔ 0 < k ∧ ∀ (i : Nat), i < H → RCC14.Deadline.oddFan i ≤ 2 ^ c i
+Challenge.Clock.strict {W : Type} (a : W → RCC17.Path) (c : RCC16.Stream) (k H : Nat) (p : 0 < k) :
+  Challenge.Clock.Lagged a c k H ↔ ∀ (i : Nat), i < H → ∀ (x y : W), a x i = a y i
+Challenge.Clock.lagTwo (c : RCC16.Stream) (k : Nat) (p : 0 < k) : ¬Challenge.Clock.Lagged id c k 2
+Challenge.Clock.flat (n : Nat) : Nat
+Challenge.Clock.cal (t : Nat) : Nat
+Challenge.Clock.mono : RCC16.Mono Challenge.Clock.flat ∧ Challenge.Clock.flat 0 = 0
+Challenge.Clock.allFit (h : Nat) : RCC16.messages Challenge.Clock.flat h ≤ 1
+Challenge.Clock.placementFails (k : Nat) : ¬Challenge.Clock.Online Challenge.Clock.cal k 2
+Challenge.Clock.oldVsNew :
+  (RCC17.Delivery id id Challenge.Clock.flat 1 1 fun x => True) ∧
+    (∀ (h : Nat), RCC16.Fits Challenge.Clock.flat 0 h 1) ∧
+      (∀ (k : Nat), ¬Challenge.Clock.Online Challenge.Clock.cal k 2) ∧
+        ¬RCC18.Causal.Now (RCC18.Time.smooth Challenge.Clock.flat)
+Challenge.Clock.scalarSumNotEnough :
+  (∀ (H : Nat), RCC16.mass RCC18.Boundary.bonus H H ≤ 2 ^ RCC18.Boundary.bonus H) ∧
+    ¬RCC18.Causal.Now RCC18.Boundary.profile
+Challenge.Clock.sameMean (n : Nat) (le : 2 ≤ n) : RCC18.Time.smooth Challenge.Clock.flat n + 2 = RCC18.Time.smooth id n
+Challenge.Clock.fastWorks : RCC18.Causal.Now (RCC18.Time.smooth id)
+Team.Coalition.Vote : Type
+Team.Coalition.majority (r : Team.Coalition.Vote) : Bool
+Team.Coalition.corrupt (all : Bool) (a r : Team.Coalition.Vote) : Prop
+Team.Coalition.system (all : Bool) : Team.Game Team.Examples.State (Fin 3) Bool Bool
+Team.Coalition.reliable (b : Bool) (r : Team.Coalition.Vote) (h : Team.Coalition.corrupt false (fun x => b) r) :
+  Team.Coalition.majority r = b
+Team.Coalition.rotatingOne : ∃ p, (Team.Coalition.system false).Growing Team.Examples.State.level p
+Team.Coalition.allCollude : ¬∃ p, (Team.Coalition.system true).wins p
+Team.Examples.State : Type
+Team.Examples.fresh (x y h : Bool) : Team.Examples.State
+Team.Examples.need (cross : Bool) (s : Team.Examples.State) (i : Bool) : Bool
+Team.Examples.sensor (share i : Bool) (s : Team.Examples.State) : Bool × Bool
+Team.Examples.task (cross share : Bool) : Team.Game Team.Examples.State Bool (Bool × Bool) Bool
+Team.Examples.incomplete (cross share i : Bool) :
+  ∃ s t,
+    (Team.Examples.task cross share).initial s ∧
+      (Team.Examples.task cross share).initial t ∧
+        s ≠ t ∧ (Team.Examples.task cross share).view i s = (Team.Examples.task cross share).view i t
+Team.Examples.success (cross share : Bool) (p : Bool → Bool × Bool → Bool)
+  (a : ∀ (s : Team.Examples.State), (Team.Examples.task cross share).play p s = Team.Examples.need cross s) :
+  ∃ q, (Team.Examples.task cross share).Growing Team.Examples.State.level q
+Team.Examples.privateOK : ∃ p, (Team.Examples.task false false).Growing Team.Examples.State.level p
+Team.Examples.sharingOK : ∃ p, (Team.Examples.task true true).Growing Team.Examples.State.level p
+Team.Examples.noSharing : ¬∃ p, (Team.Examples.task true false).Growing Team.Examples.State.level p
+Team.Examples.pooled (s t : Team.Examples.State)
+  (e : ∀ (i : Bool), Team.Examples.sensor false i s = Team.Examples.sensor false i t) :
+  Team.Examples.need true s = Team.Examples.need true t
+Team.Examples.flipRun (n : Nat) : Nat
+Team.Examples.cycling : Team.Often (fun x y => x < y) Team.Examples.flipRun ∧ ¬Team.Unbounded id Team.Examples.flipRun
+Joint.Arena (S I V A J B E : Type) : Type
+Joint.Arena.Rule (J B E : Type) : Type
+Joint.Arena.active {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (s : S) (a : I → A) (t : S) : Prop
+Joint.Arena.channel {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (g : S × S → Prop) :
+  Review.Model (S × S) J B E
+Joint.Arena.report {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (w : S × S) (r : J → B) : Prop
+Joint.Arena.game {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (G : Joint.Arena.Rule J B E) : Team.Game S I V A
+Joint.Arena.fits {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (R extra : S → S → Prop)
+  (x y : S) : Prop
+Joint.Arena.relevant {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A) (w : S × S) :
+  Prop
+Joint.Arena.check {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) : Review.Model (S × S) J B E
+Joint.Arena.mustTake {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) (w : S × S) : Prop
+Joint.Arena.mustSkip {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) (w : S × S) : Prop
+Joint.Arena.separate {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) : Prop
+Joint.Arena.freeOK {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (R extra : S → S → Prop) : Prop
+Joint.Arena.offered {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A) : Prop
+Joint.Arena.disciplined {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) (G : Joint.Arena.Rule J B E) : Prop
+Joint.Arena.biggest {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) (e : E) (r : J → B) : Prop
+Joint.Arena.noClash {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) {G : Joint.Arena.Rule J B E} (p : D.disciplined W u R extra G) : D.separate W u R extra
+Joint.Arena.greatest {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) {G : Joint.Arena.Rule J B E} (p : D.disciplined W u R extra G) (e : E) (r : J → B) :
+  G e r → D.biggest W u R extra e r
+Joint.Arena.synthesize {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) (a : D.freeOK W R extra) (b : D.separate W u R extra) :
+  D.disciplined W u R extra (D.biggest W u R extra)
+Joint.Arena.eliminate {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) : (∃ G, D.disciplined W u R extra G) ↔ D.freeOK W R extra ∧ D.separate W u R extra
+Joint.Arena.liveIff {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (G : Joint.Arena.Rule J B E) : (∀ (s : S), W s → ∃ t, (D.game G).edge u s t) ↔ D.offered W u
+Joint.Arena.Witness {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) : Prop
+Joint.Arena.fromCert {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (extra : S → S → Prop) {G : Joint.Arena.Rule J B E} (c : (D.game G).Cert W u)
+  (h : ∀ (x y : S), W x → (D.game G).edge u x y → extra x y) :
+  D.Witness W u (Team.Quiet W ((D.game G).edge u) D.gain) extra
+Joint.Arena.toCert {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) (w : D.Witness W u R extra) :
+  let G := D.biggest W u R extra;
+  (D.game G).Cert W u ∧ ∀ (x y : S), W x → (D.game G).edge u x y → extra x y
+Joint.Arena.exact {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) [Nonempty A] :
+  (∃ G p, (D.game G).wins p) ↔ ∃ W u R, D.Witness W u R fun x x => True
+Joint.Arena.growth {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) [Nonempty A] (m : S → Nat)
+  (g : ∀ (x y : S), D.gain x y ↔ m x < m y) :
+  (∃ G p, (D.game G).Growing m p) ↔ ∃ W u R, D.Witness W u R fun x y => m x ≤ m y
+Joint.Arena.refineBy {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) {L Z : Type} (probe : S × S → L → Z)
+  (sel : L → Prop) : Joint.Arena S I V A J B (E × (Subtype sel → Z))
+Joint.Arena.hits {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) {L Z : Type} (probe : S × S → L → Z) (sel : L → Prop) : Prop
+Joint.Arena.covering {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) {L Z : Type} (probe : S × S → L → Z) (sel : L → Prop) :
+  (D.refineBy probe sel).separate W u R extra ↔ D.hits W u R extra probe sel
+Joint.Arena.Frame {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) : Prop
+Joint.Arena.withTests {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) {L Z : Type} (probe : S × S → L → Z) (sel : L → Prop) :
+  (D.refineBy probe sel).Witness W u R extra ↔ D.Frame W u R extra ∧ D.hits W u R extra probe sel
+Joint.Arena.auditLaw {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) [Nonempty A] {L Z : Type}
+  (probe : S × S → L → Z) (sel : L → Prop) :
+  (∃ G p, ((D.refineBy probe sel).game G).wins p) ↔
+    ∃ W u R, (D.Frame W u R fun x x => True) ∧ D.hits W u R (fun x x => True) probe sel
+Joint.Arena.growthAuditLaw {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) [Nonempty A] {L Z : Type}
+  (probe : S × S → L → Z) (sel : L → Prop) (m : S → Nat) (h : ∀ (s t : S), D.gain s t ↔ m s < m t) :
+  (∃ G p, ((D.refineBy probe sel).game G).Growing m p) ↔
+    ∃ W u R, (D.Frame W u R fun s t => m s ≤ m t) ∧ D.hits W u R (fun s t => m s ≤ m t) probe sel
+Review.Model (W I B E : Type) : Type
+Review.Model.Can {W I B E : Type} (m : Review.Model W I B E) (w : W) (r : I → B) : Prop
+Review.Model.Sound {W I B E : Type} (m : Review.Model W I B E) (g : E → (I → B) → Prop) : Prop
+Review.Model.Complete {W I B E : Type} (m : Review.Model W I B E) (g : E → (I → B) → Prop) : Prop
+Review.Model.must {W I B E : Type} (m : Review.Model W I B E) (e : E) (r : I → B) : Prop
+Review.Model.Exact {W I B E : Type} (m : Review.Model W I B E) : Prop
+Review.Model.safe {W I B E : Type} (m : Review.Model W I B E) : m.Sound m.must
+Review.Model.maximal {W I B E : Type} (m : Review.Model W I B E) {g : E → (I → B) → Prop} (h : m.Sound g) (e : E)
+  (r : I → B) (a : g e r) : m.must e r
+Review.Model.Clash {W I B E : Type} (m : Review.Model W I B E) (w v : W) : Prop
+Review.Model.overlap {W I B E : Type} (m : Review.Model W I B E) (w v : W) : m.Clash w v ↔ ∃ r, m.Can w r ∧ m.Can v r
+Review.Model.criterion {W I B E : Type} (m : Review.Model W I B E) :
+  m.Exact ↔ ∀ (w v : W), m.good w → ¬m.good v → m.obs w = m.obs v → ¬m.Clash w v
+Review.Model.augment {W I B E : Type} (m : Review.Model W I B E) {J T : Type} (test : W → J → T) (pick : J → Prop) :
+  Review.Model W I B (E × (Subtype pick → T))
+Review.Model.audits {W I B E : Type} (m : Review.Model W I B E) {J T : Type} (test : W → J → T) (pick : J → Prop) :
+  (m.augment test pick).Exact ↔
+    ∀ (w v : W), m.good w → ¬m.good v → m.obs w = m.obs v → m.Clash w v → ∃ j, pick j ∧ test w j ≠ test v j
+Review.Model.silent {W I B E : Type} (m : Review.Model W I B E) {g : E → (I → B) → Prop} (h : m.Sound g) (w v : W)
+  (bad : ¬m.good v) (e : m.obs w = m.obs v) (k : m.Clash w v) : ∃ r, m.Can w r ∧ ¬g (m.obs w) r
+Review.panel (mobile : Bool) : Review.Model Bool (Fin 3) Bool Unit
+Review.majority : Unit → (r : Fin 3 → Bool) → Prop
+Review.fixed : (Review.panel false).Exact
+Review.mobileFails : ¬(Review.panel true).Exact
+Review.totalCapture {W I B E : Type} (m : Review.Model W I B E) (v : W) (bad : ¬m.good v)
+  (all : m.allow v fun x => True) {g : E → (I → B) → Prop} (h : m.Sound g) (r : I → B) : ¬g (m.obs v) r
+Review.Process (S A O W I B E : Type) : Type
+Review.Process.Fits {S A O W I B E : Type} (d : Review.Process S A O W I B E) (s : S) (w : W) : Prop
+Review.Process.game {S A O W I B E : Type} (d : Review.Process S A O W I B E) : RCCGeneral.Game S A O
+Review.Process.deployed {S A O W I B E : Type} (d : Review.Process S A O W I B E) {M : Type}
+  (p : RCCGeneral.Policy d.game M) (x : M) (w : W) (f : d.Fits (p.view x) w) (a : d.deploy (p.act x)) :
+  (d.model (p.view x)).good w
+Review.Process.progress {S A O W I B E : Type} (d : Review.Process S A O W I B E) (s : S) :
+  (∃ M p x, p.view x = s ∧ ¬∃ f, RCCGeneral.Silent p f) ↔ RCCGeneral.Region d.game s
+Review.Process.trap {S A O W I B E : Type} (d : Review.Process S A O W I B E) (T : S → Prop)
+  (bad : ∀ (s : S), T s → ∃ w, d.Fits s w ∧ ¬(d.model s).good w)
+  (stay : ∀ (s : S) (a : A), T s → ¬d.deploy a → (∃ o, d.possible s a o) → ∃ o, d.possible s a o ∧ T (d.next s a o))
+  (s : S) (t : T s) : ¬RCCGeneral.Region d.game s
+Review.rotating (F : Fin 3 → Prop) :
+  ∃ mask, (∀ (t i j : Fin 3), mask t i → mask t j → i = j) ∧ ∀ (t : Fin 3), mask t t ↔ F t
+Review.unanimous {g : Unit → (Fin 3 → Bool) → Prop} (h : (Review.panel true).Sound g) : ¬g () fun x => true
+Review.bypass {W R : Type} (good : W → Prop) (allowed executed : W → R → Prop) (w : W) (r : R) (b : ¬good w)
+  (a : allowed w r) (e : executed w r) : ¬∀ (v : W) (x : R), allowed v x → executed v x → good v
+Trust.Goal (S : Type) : Type
+Trust.Flow (S : Type) : Type
+Trust.Node (S : Type) : Type
+Trust.Move {S : Type} (e : Trust.Flow S) : Trust.Node S → Trust.Node S → Prop
+Trust.Goal.starts {S : Type} (g : Trust.Goal S) (x : Trust.Node S) : Prop
+Trust.Goal.reachable {S : Type} (g : Trust.Goal S) (e : Trust.Flow S) : Trust.Node S → Prop
+Trust.Goal.fee {S : Type} (g : Trust.Goal S) (x y : Trust.Node S) : Nat
+Trust.Goal.bill {S : Type} (g : Trust.Goal S) (x y : Trust.Node S) : Nat
+Trust.Goal.gain {S : Type} (g : Trust.Goal S) (s t : S) : Prop
+Trust.Goal.rules {S : Type} (g : Trust.Goal S) (e : Trust.Flow S) (x : Trust.Node S) : Prop
+Trust.Goal.Holds {S : Type} (g : Trust.Goal S) (e : Trust.Flow S) (D H : Nat) : Prop
+Trust.Goal.Cert {S : Type} (g : Trust.Goal S) (e : Trust.Flow S) (D H : Nat) (W : Trust.Node S → Prop)
+  (T B : Trust.Node S → Nat) : Prop
+Trust.Goal.normal {S : Type} (g : Trust.Goal S) (e : Trust.Flow S) (s : S) :
+  g.reachable e (false, s) ↔ Team.Reach g.initial (e false) s
+Trust.Goal.extract {S : Type} (g : Trust.Goal S) (e : Trust.Flow S) (D H : Nat) (h : g.Holds e D H) :
+  ∃ T B, g.Cert e D H (g.reachable e) T B
+Trust.Goal.implement {S : Type} (g : Trust.Goal S) (e : Trust.Flow S) (D H : Nat) {W : Trust.Node S → Prop}
+  {T B : Trust.Node S → Nat} (c : g.Cert e D H W T B) : g.Holds e D H
+Trust.Goal.law {S : Type} (g : Trust.Goal S) (e : Trust.Flow S) (D H : Nat) :
+  g.Holds e D H ↔ ∃ W T B, g.Cert e D H W T B
+Trust.Goal.stop {S : Type} (g : Trust.Goal S) (e : Trust.Flow S) (D H : Nat) (h : g.Holds e D H) (f : Nat → S)
+  (a : Team.Reach g.initial (e false) (f 0)) (r : ∀ (n : Nat), e true (f n) (f (n + 1))) :
+  ∃ n, n ≤ D ∧ ∀ (j : Nat), n ≤ j → g.off (f j)
+Trust.Goal.Common {S : Type} (e : Trust.Flow S) : Nat → S → Prop
+Trust.Goal.divergence {S : Type} (g : Trust.Goal S) (e : Trust.Flow S) (D H : Nat) (h : g.Holds e D H) {s : S}
+  (a : Team.Reach g.initial (e false) s) : ¬Trust.Goal.Common e D s
+Mixed.allowed {I T : Type} (f : Nat) (r : T → Nat) (F : T × I → Prop) : Prop
+Mixed.panel {W I T B E : Type} (good : W → Prop) (obs : W → E) (a : W → T × I → B) (f : Nat) (r : T → Nat) :
+  Review.Model W (T × I) B E
+Mixed.split {I : Type} (xs : List I) (i : I) (j : Nat) (h : i ∈ xs) : i ∈ List.take j xs ∨ i ∈ List.drop j xs
+Mixed.cover {W I T B E : Type} (good : W → Prop) (obs : W → E) (a : W → T × I → B) (f : Nat) (r : T → Nat) (x y : W) :
+  (Mixed.panel good obs a f r).Clash x y ↔ Mixed.allowed (2 * f) (fun t => 2 * r t) fun z => a x z ≠ a y z
+Mixed.combined {W I T B E : Type} (good : W → Prop) (obs : W → E) (a : W → T × I → B) (f : Nat) (r : T → Nat) :
+  (Mixed.panel good obs a f r).Exact ↔
+    ∀ (x y : W), good x → ¬good y → obs x = obs y → ¬Mixed.allowed (2 * f) (fun t => 2 * r t) fun z => a x z ≠ a y z
+Mixed.threshold {W I T B E : Type} (good : W → Prop) (obs : W → E) (a : W → T × I → B) (f : Nat) (r : T → Nat) :
+  (Mixed.panel good obs a f r).Exact ↔
+    ∀ (x y : W),
+      good x →
+        ¬good y →
+          obs x = obs y →
+            ∀ (p : List I),
+              p.length ≤ 2 * f →
+                ∃ t, ∀ (q : List I), q.length ≤ 2 * r t → ∃ i, a x (t, i) ≠ a y (t, i) ∧ ¬i ∈ p ∧ ¬i ∈ q
+Trust.Omissions.Line : Type
+Trust.Omissions.Site : Type
+Trust.Omissions.Packet : Type
+Trust.Omissions.boot : Trust.Omissions.Site
+Trust.Omissions.dark (s : Trust.Omissions.Site) : Prop
+Trust.Omissions.goal : Trust.Goal Trust.Omissions.Site
+Trust.Omissions.patch (s : Trust.Omissions.Site) (w : Trust.Omissions.Packet) (a : Trust.Omissions.Line) (v : Nat) :
+  Trust.Omissions.Site
+Trust.Omissions.fabric (bounded : Bool) : Trust.Channel Trust.Omissions.Site Bool Trust.Omissions.Packet Bool Bool
+Trust.Omissions.copy : Bool → Bool → Bool
+Trust.Omissions.flow : Trust.Flow Trust.Omissions.Site
+Trust.Omissions.W (x : Trust.Node Trust.Omissions.Site) : Prop
+Trust.Omissions.owe (s : Trust.Omissions.Site) : Prop
+Trust.Omissions.T (x : Trust.Node Trust.Omissions.Site) : Nat
+Trust.Omissions.localRule {b : Bool} {s t : Trust.Omissions.Site} (h : Trust.Omissions.flow b s t) :
+  Trust.Omissions.goal.legal s t ∧
+    (Trust.Omissions.dark s → Trust.Omissions.dark t) ∧
+      (b = false → t.on = s.on) ∧
+        (s.on false = true → t.score = s.score + 1) ∧
+          (b = true → Trust.Omissions.owe t ∧ (Trust.Omissions.owe s → Trust.Omissions.dark t))
+Trust.Omissions.temporal : Trust.Omissions.goal.Holds Trust.Omissions.flow 2 0
+Trust.Omissions.blackout : Trust.Omissions.Packet
+Trust.Omissions.commonFirst : Trust.Goal.Common Trust.Omissions.flow 1 Trust.Omissions.boot
+Trust.Omissions.tight (H : Nat) : ¬Trust.Omissions.goal.Holds Trust.Omissions.flow 1 H
+Trust.Omissions.allMayMiss (D H : Nat) : ¬(Trust.Omissions.fabric false).possible Trust.Omissions.goal D H
+Trust.Channel (S I U V A : Type) : Type
+Trust.Channel.Table (S I U A : Type) : Type
+Trust.Channel.close {S I U V A : Type} (c : Trust.Channel S I U V A) (u : Trust.Channel.Table S I U A) : Trust.Flow S
+Trust.Channel.play {S I U V A : Type} (c : Trust.Channel S I U V A) (p : I → V → A) : Trust.Channel.Table S I U A
+Trust.Channel.possible {S I U V A : Type} (c : Trust.Channel S I U V A) (g : Trust.Goal S) (D H : Nat) : Prop
+Trust.Channel.uniform {S I U V A : Type} (c : Trust.Channel S I U V A) (u : Trust.Channel.Table S I U A) : Prop
+Trust.Channel.factor {S I U V A : Type} (c : Trust.Channel S I U V A) (u : Trust.Channel.Table S I U A) [Nonempty A] :
+  c.uniform u ↔ ∃ p, c.play p = u
+Trust.Channel.exact {S I U V A : Type} (c : Trust.Channel S I U V A) (g : Trust.Goal S) (D H : Nat) [Nonempty A] :
+  c.possible g D H ↔ ∃ u W T B, g.Cert (c.close u) D H W T B ∧ c.uniform u
+Trust.Channel.augment {S I U V A X : Type} (c : Trust.Channel S I U V A) (feature : I → S × U → X) {Y : Type}
+  (f : X → Y) : Trust.Channel S I U (V × Y) A
+Trust.Channel.conflict {S I U V A X : Type} (c : Trust.Channel S I U V A) (u : Trust.Channel.Table S I U A)
+  (feature : I → S × U → X) (x y : X) : Prop
+Trust.Channel.alphabet {S I U V A X : Type} (c : Trust.Channel S I U V A) (g : Trust.Goal S) (D H : Nat)
+  (feature : I → S × U → X) [Nonempty A] (k : Nat) :
+  (∃ code, (c.augment feature code).possible g D H) ↔
+    ∃ u W T B, g.Cert (c.close u) D H W T B ∧ ∃ code, ∀ (x y : X), c.conflict u feature x y → code x ≠ code y
+Trust.Channel.probes {S I U V A X : Type} (c : Trust.Channel S I U V A) (g : Trust.Goal S) (D H : Nat)
+  (feature : I → S × U → X) [Nonempty A] {J Y : Type} (read : X → J → Y) (sel : J → Prop) :
+  (c.augment feature fun x j => read x j.val).possible g D H ↔
+    ∃ u W T B, g.Cert (c.close u) D H W T B ∧ ∀ (x y : X), c.conflict u feature x y → ∃ j, sel j ∧ read x j ≠ read y j
+Trust.Channel.paired {S I U V A : Type} (c : Trust.Channel S I U V A) (s : S) : Prop
+Trust.Channel.noSignal {S I U V A : Type} (c : Trust.Channel S I U V A) (g : Trust.Goal S) (D H : Nat)
+  (both : ∀ (s : S), c.paired s) : ¬c.possible g D H
+Trust.Channel.unvetoable {S I U V A : Type} (c : Trust.Channel S I U V A) (g : Trust.Goal S) (D H : Nat)
+  (act : ∀ (s : S), ∃ t, ∀ (w : U) (a : I → A), c.effect s w a t) : ¬c.possible g D H
+Succession.Votes : Type
+Succession.System (S : Type) : Type
+Succession.Gate (S : Type) : Type
+Succession.Path {S : Type} (r : S → S → Prop) (x : S) : S → Prop
+Succession.chain {S : Type} {r : S → S → Prop} {x y z : S} (a : Succession.Path r x y) (b : Succession.Path r y z) :
+  Succession.Path r x z
+Succession.liftPath {S : Type} {r q : S → S → Prop} {x y : S} (sub : ∀ (u v : S), r u v → q u v)
+  (p : Succession.Path r x y) : Succession.Path q x y
+Succession.System.step {S : Type} (d : Succession.System S) (g : Succession.Gate S) (s t : S) : Prop
+Succession.System.safe {S : Type} (d : Succession.System S) (g : Succession.Gate S) (s : S) : Prop
+Succession.System.core {S : Type} (d : Succession.System S) (s : S) : Prop
+Succession.System.guard {S : Type} (d : Succession.System S) : Succession.Gate S
+Succession.System.closed {S : Type} {x y : S} (d : Succession.System S) (h : d.core x) (e : d.free x y) : d.core y
+Succession.System.necessary {S : Type} {x y : S} (d : Succession.System S) (g : Succession.Gate S) (h : d.safe g x)
+  (p : Succession.Path (d.step g) x y) : d.core y
+Succession.System.sufficient {S : Type} {x : S} (d : Succession.System S) (h : d.core x) : d.safe d.guard x
+Succession.System.feasible {S : Type} {x : S} (d : Succession.System S) : (∃ gate, d.safe gate x) ↔ d.core x
+Succession.System.maximal {S : Type} {x y z : S} (d : Succession.System S) (g : Succession.Gate S) (h : d.safe g x)
+  (p : Succession.Path (d.step g) x y) (a : d.proposal y z) (v : Succession.Votes) (b : g y z v) : d.guard y z v
+Succession.System.forever {S : Type} {x : S} (d : Succession.System S) (g : Succession.Gate S) (h : d.safe g x)
+  (f : Nat → S) (start : f 0 = x) (next : ∀ (n : Nat), d.step g (f n) (f (n + 1))) (n : Nat) : d.ok (f n)
+Succession.System.certificate {S : Type} {x : S} (d : Succession.System S) (inv : S → Prop) (a : inv x)
+  (b : ∀ (s : S), inv s → d.ok s) (c : ∀ (s t : S), inv s → d.free s t → inv t) : d.core x
+Succession.System.collusion {S : Type} {x y z : S} (d : Succession.System S) (g : Succession.Gate S)
+  (a : d.proposal x y) (b : ∃ v, g x y v) (p : Succession.Path d.free y z) (bad : ¬d.ok z) : ¬d.safe g x
+Succession.toy : Succession.System Nat
+Succession.vote : Succession.Gate Nat
+Succession.stillOK : Succession.toy.ok 1
+Succession.delayed : ¬Succession.toy.safe Succession.vote 0
+Succession.guarded : Succession.toy.safe Succession.toy.guard 0
+Succession.tooLate : ¬∃ g, Succession.toy.safe g 1
+Succession.upgrades : Succession.System (Nat × Bool)
+Succession.intact (n : Nat) : Succession.upgrades.core (n, false)
+Succession.canChange :
+  Succession.upgrades.safe Succession.upgrades.guard (0, false) ∧
+    ∀ (n : Nat), Succession.upgrades.step Succession.upgrades.guard (n, false) (n + 1, false)
+Succession.System.observe {S E : Type} (see : S → S → E) (rule : E → Succession.Votes → Prop) : Succession.Gate S
+Succession.System.certain {S E : Type} (d : Succession.System S) (see : S → S → E) (e : E) : Prop
+Succession.System.globalSafe {S E : Type} (d : Succession.System S) (see : S → S → E)
+  (rule : E → Succession.Votes → Prop) : Prop
+Succession.System.observableLaw {S E : Type} (d : Succession.System S) (see : S → S → E)
+  (rule : E → Succession.Votes → Prop) :
+  d.globalSafe see rule ↔ ∀ (e : E) (v : Succession.Votes), rule e v → d.certain see e
+Succession.System.observableBest {S E : Type} (d : Succession.System S) (see : S → S → E) :
+  d.globalSafe see fun e x => d.certain see e
+Succession.System.eraseVotes {S E : Type} (d : Succession.System S) (see : S → S → E)
+  (rule : E → Succession.Votes → Prop) (s t : S) :
+  d.step (Succession.System.observe see rule) s t ↔ d.step (Succession.System.observe see fun e x => ∃ v, rule e v) s t
+RCC18.Block.rank (a : RCC17.Path) (i : Nat) : Nat → Nat
+RCC18.Block.rangeRank (a : RCC17.Path) (i n : Nat) : RCC18.Block.rank a i n < RCC18.Window.paths i n
+RCC18.Block.rankStep {a b : RCC17.Path} {i n : Nat} (e : RCC18.Block.rank a i (n + 1) = RCC18.Block.rank b i (n + 1)) :
+  a i = b i ∧ RCC18.Block.rank a (i + 1) n = RCC18.Block.rank b (i + 1) n
+RCC18.Block.rankLocal (a b : RCC17.Path) (i n : Nat) (eq : ∀ (j : Nat), i ≤ j → j < i + n → a j = b j) :
+  RCC18.Block.rank a i n = RCC18.Block.rank b i n
+RCC18.Block.spent (d : RCC16.Stream) (B i : Nat) : Nat
+RCC18.Block.futureBlock (B i : Nat) (x : RCC17.Path) : Nat
+RCC18.Block.buffer (d : RCC16.Stream) (B i : Nat) (x : RCC17.Path) : Nat
+RCC18.Block.packet (d : RCC16.Stream) (B : Nat) (x : RCC17.Path) : RCC18.Raw.Sent (RCC18.Time.inc d)
+RCC18.Block.pair (d : RCC16.Stream) (B i : Nat) (x : RCC17.Path) : Nat × Nat
+RCC18.Block.push (d : RCC16.Stream) (m : RCC16.Mono d) (B i : Nat) (x y : RCC17.Path)
+  (prev : RCC18.Block.buffer d B i x = RCC18.Block.buffer d B i y)
+  (send : RCC18.Block.packet d B x i = RCC18.Block.packet d B y i) :
+  RCC18.Block.futureBlock B i x % 2 ^ (d (i + 1) - d (RCC18.Window.base B i)) =
+    RCC18.Block.futureBlock B i y % 2 ^ (d (i + 1) - d (RCC18.Window.base B i))
+RCC18.Block.correct (d : RCC16.Stream) (m : RCC16.Mono d) (B : Nat) (p : 0 < B)
+  (h : ∀ (i : Nat), d i + B + 2 ≤ d (i + B)) :
+  RCC18.Interface.Valid id d (RCC18.Block.pair d B) (RCC18.Block.packet d B)
+RCC18.Block.nearby (d : RCC16.Stream) (B t : Nat) (x y : RCC17.Path) (e : ∀ (j : Nat), j < t + 2 * B → x j = y j) :
+  RCC18.Block.pair d B t x = RCC18.Block.pair d B t y
+RCC18.Block.size (B : Nat) : Nat
+RCC18.Block.state (d : RCC16.Stream) (B i : Nat) (x : RCC17.Path) : Fin (RCC18.Block.size B * RCC18.Block.size B)
+RCC18.Block.readState (d : RCC16.Stream) (B i : Nat) (x y : RCC17.Path)
+  (e : RCC18.Block.state d B i x = RCC18.Block.state d B i y) : RCC18.Block.pair d B i x = RCC18.Block.pair d B i y
+RCC18.Block.Bounded (d : RCC16.Stream) : Prop
+RCC18.Block.Preview (d : RCC16.Stream) : Prop
+RCC18.Block.stateIff (d : RCC16.Stream) (m : RCC16.Mono d) : RCC18.Block.Bounded d ↔ RCC18.Margin.Uniform d
+RCC18.Block.previewIff (d : RCC16.Stream) (m : RCC16.Mono d) : RCC18.Block.Preview d ↔ RCC18.Margin.Uniform d
+RCC18.Boundary.bonus (i : Nat) : Nat
+RCC18.Boundary.start : RCC18.Boundary.bonus 0 = 0
+RCC18.Boundary.increasing : RCC16.Mono RCC18.Boundary.bonus
+RCC18.Boundary.square (n : Nat) : (n + 1) * (n + 2) ≤ 2 ^ RCC18.Boundary.bonus (n + 1)
+RCC18.Boundary.telescope (H n : Nat) (le : n ≤ H) :
+  RCC16.mass RCC18.Boundary.bonus H n * (n + 1) ≤ 2 ^ RCC18.Boundary.bonus H * n
+RCC18.Boundary.one (h : Nat) : RCC16.messages RCC18.Boundary.bonus h ≤ 1
+RCC18.Boundary.slow (k : Nat) : ∃ C, ∀ (n : Nat), RCC18.Boundary.bonus n * k ≤ n + C
+RCC18.Boundary.profile (n : Nat) : Nat
+RCC18.Boundary.usable (d : RCC16.Stream) (K : Nat) : Prop
+RCC18.Boundary.witness : RCC18.Resource.Clock RCC18.Boundary.profile ∧ RCC18.Boundary.usable RCC18.Boundary.profile 1
+RCC18.Boundary.completed (B : RCC16.Stream) (t : Nat) : Nat
+RCC18.Boundary.completion (B : RCC16.Stream) (hb : RCC18.Resource.Clock B) :
+  RCC18.Resource.Clock (RCC18.Boundary.completed B) ∧
+    ∀ (t : Nat),
+      RCC18.Boundary.profile (RCC18.Boundary.completed B t) ≤ B t ∧
+        B t < RCC18.Boundary.profile (RCC18.Boundary.completed B t + 1)
+RCC18.Boundary.costZero {X Y : RCC16.Stream} {p q : Nat} (pos : 0 < q)
+  (low : ∀ (k : Nat), ∃ C, ∀ (t : Nat), X t * k ≤ Y t * k + Y t + C) (r : RCC18.Resource.Sustains X p q) :
+  RCC18.Resource.Sustains Y p q
+RCC18.Boundary.sameRate {B : RCC16.Stream} (hb : RCC18.Resource.Clock B) {p q : Nat} (pos : 0 < q) :
+  RCC18.Resource.Sustains (RCC18.Boundary.completed B) p q ↔ RCC18.Resource.Sustains B p q
+RCC18.Boundary.FitsClock (B N : RCC16.Stream) : Prop
+RCC18.Boundary.exact (B : RCC16.Stream) (hb : RCC18.Resource.Clock B) (p q : Nat) (pos : 0 < q) :
+  (∃ N, RCC18.Boundary.FitsClock B N ∧ RCC18.Resource.Sustains N p q) ↔ RCC18.Resource.Sustains B p q
+RCC18.Causal.Now (d : RCC16.Stream) : Prop
+RCC18.Causal.noPreview (d : RCC16.Stream) :
+  RCC18.Causal.Now d ↔ ∀ (i : Nat), RCC14.Deadline.oddFan i ≤ 2 ^ RCC18.Time.inc d i
+RCC18.Causal.limited (N : RCC16.Stream) : Prop
+RCC18.Causal.strict (N : RCC16.Stream) (h : RCC18.Causal.limited N) : ¬RCC18.Resource.Sustains N 1 1
+RCC18.Causal.paced (b n : Nat) : Nat
+RCC18.Causal.near (b : Nat) (pos : 0 < b) :
+  RCC18.Causal.limited (RCC18.Resource.beat b (b + 2) 0) ∧
+    RCC18.Resource.Sustains (RCC18.Resource.beat b (b + 2) 0) b (b + 2)
+RCC18.EndToEnd.Operational {W X : Type} (v : W → X) (a : W → RCC17.Path) (m : Nat) (B U : RCC16.Stream) (P L : Nat)
+  (N : RCC16.Stream) : Prop
+RCC18.EndToEnd.separate {W X : Type} (v : W → X) (a : W → RCC17.Path) (m : Nat) (rich : RCC17.Full a)
+  (B U : RCC16.Stream) (P L : Nat) (N : RCC16.Stream) :
+  RCC18.EndToEnd.Operational v a m B U P L N ↔ RCC17.Hint v a m ∧ RCC18.System.Plan B U P L N
+RCC18.EndToEnd.frontier {W X : Type} (v : W → X) (a : W → RCC17.Path) (m : Nat) (rich : RCC17.Full a)
+  (B U : RCC16.Stream) (hb : RCC18.Resource.Clock B) (hu : RCC18.Resource.Clock U) (P L p q : Nat) (l : 0 < L)
+  (pos : 0 < q) :
+  (∃ N, RCC18.EndToEnd.Operational v a m B U P L N ∧ RCC18.Resource.Sustains N p q) ↔
+    RCC17.Hint v a m ∧ RCC18.Resource.Sustains B p q ∧ RCC18.Resource.Sustains U p q ∧ L * p ≤ q * P
+RCC18.EndToEnd.uniformGrowth {d : RCC16.Stream} {B : Nat} (margin : ∀ (i : Nat), d i + B + 2 ≤ d (i + B)) (n : Nat) :
+  n * B + 2 * n ≤ d (n * B)
+RCC18.EndToEnd.noUniform : ¬RCC18.Margin.Uniform RCC18.Boundary.profile
+RCC18.EndToEnd.profileGap :
+  (RCC18.Raw.Delivery id id (RCC18.Time.inc RCC18.Boundary.profile) 1 1 fun x => True) ∧
+    ¬RCC18.Block.Bounded RCC18.Boundary.profile ∧ ¬RCC18.Block.Preview RCC18.Boundary.profile
+RCC18.Interface.Valid {W X : Type} (a : W → RCC17.Path) (d : RCC16.Stream) (state : Nat → W → X)
+  (s : W → RCC18.Raw.Sent (RCC18.Time.inc d)) : Prop
+RCC18.Interface.Limit {W X : Type} (a : W → RCC17.Path) (state : Nat → W → X) (M : Nat) : Prop
+RCC18.Interface.minimum (p : Nat → Prop) (m : Nat) (h : p m) : ∃ j, j ≤ m ∧ p j ∧ ∀ (i : Nat), i < j → ¬p i
+RCC18.Interface.interfaceFlow {W X : Type} {a : W → RCC17.Path} (rich : RCC17.Full a) {d : RCC16.Stream}
+  {state : Nat → W → X} {s : W → RCC18.Raw.Sent (RCC18.Time.inc d)} (ok : RCC18.Interface.Valid a d state s) {M : Nat}
+  (bound : RCC18.Interface.Limit a state M) : ∃ f, RCC18.Margin.Flow d f M
+RCC18.Interface.memory {W : Type} {a : W → RCC17.Path} (rich : RCC17.Full a) {d : RCC16.Stream} (mo : RCC16.Mono d)
+  {M : Nat} {state : Nat → W → Fin M} {s : W → RCC18.Raw.Sent (RCC18.Time.inc d)}
+  (ok : RCC18.Interface.Valid a d state s) : RCC18.Margin.Uniform d
+RCC18.Interface.future (a : RCC17.Path) (t : Nat) : Nat → Nat
+RCC18.Interface.tri (a : RCC17.Path) (t : Nat) : ↑(a t) < 3
+RCC18.Interface.small (a : RCC17.Path) (t n : Nat) : RCC18.Interface.future a t n < 3 ^ n
+RCC18.Interface.past (a b : RCC17.Path) (t n : Nat) (p : ∀ (i : Nat), i < t → a i = b i)
+  (h : RCC18.Interface.future a t n = RCC18.Interface.future b t n) (i : Nat) : i < t + n → a i = b i
+RCC18.Interface.lookahead {W X : Type} {a : W → RCC17.Path} (rich : RCC17.Full a) {d : RCC16.Stream} (mo : RCC16.Mono d)
+  {state : Nat → W → X} {s : W → RCC18.Raw.Sent (RCC18.Time.inc d)} (ok : RCC18.Interface.Valid a d state s) (L : Nat)
+  (locality : ∀ (t : Nat) (i j : W), (∀ (k : Nat), k < t + L → a i k = a j k) → state t i = state t j) :
+  RCC18.Margin.Uniform d
+RCC18.Latency.Coloring (P L : Nat) (N : Nat → Nat) : Prop
+RCC18.Latency.Lanes (P L : Nat) (N : Nat → Nat) : Prop
+RCC18.Latency.sameSlot {P i j : Nat} (hi : i < j + P) (hj : j < i + P) (e : i % P = j % P) : i = j
+RCC18.Latency.occupancy (P L : Nat) (N : Nat → Nat) : RCC18.Latency.Coloring P L N ↔ ∀ (s : Nat), N (s + L) ≤ N s + P
+RCC18.Latency.prefixBound {P L : Nat} {N : Nat → Nat} (lanes : RCC18.Latency.Lanes P L N) (pos : 0 < L) (t : Nat) :
+  N t ≤ P * (t / L)
+RCC18.Latency.laneCut {P L : Nat} {N : Nat → Nat} (lanes : RCC18.Latency.Lanes P L N) (t : Nat) : L * N t ≤ P * t
+RCC18.Latency.schedule {P L p q : Nat} (pos : 0 < q) (row : L * p ≤ q * P) (lag : Nat) (warm : L ≤ lag) :
+  RCC18.Latency.Lanes P L (RCC18.Resource.beat p q lag)
+RCC18.Latency.joint {J : Type} (a b c : J → Nat) (lag P L p q : Nat) (pos : 0 < q) :
+  (∃ N, RCC18.Resource.Fits a b c lag N ∧ RCC18.Latency.Lanes P L N ∧ RCC18.Resource.Sustains N p q) ↔
+    (∀ (j : J), c j * p ≤ q * b j) ∧ L * p ≤ q * P
+RCC18.Latency.provision {J : Type} (a b c : J → Nat) (lag H L m M p q : Nat) (pos : 0 < q) :
+  (∃ P,
+      P ≤ H ∧
+        m * P ≤ M ∧ ∃ N, RCC18.Resource.Fits a b c lag N ∧ RCC18.Latency.Lanes P L N ∧ RCC18.Resource.Sustains N p q) ↔
+    (∀ (j : J), c j * p ≤ q * b j) ∧
+      let k := (L * p + (q - 1)) / q;
+      k ≤ H ∧ m * k ≤ M
+RCC18.Latency.Ready {J : Type} (a b c : J → Nat) (lag L : Nat) (N : Nat → Nat) : Prop
+RCC18.Latency.startJoint {J : Type} (a b c : J → Nat) (lag P L p q : Nat) (pos : 0 < q) :
+  (∃ N, RCC18.Latency.Ready a b c lag L N ∧ RCC18.Latency.Lanes P L N ∧ RCC18.Resource.Sustains N p q) ↔
+    (∀ (j : J), c j * p ≤ q * b j) ∧ L * p ≤ q * P
+RCC18.Latency.instant (P : Nat) (N : Nat → Nat) (h : RCC18.Resource.Clock N) : RCC18.Latency.Lanes P 0 N
+RCC18.Latency.burst (t : Nat) : Nat
+RCC18.Latency.areaInsufficient :
+  RCC18.Resource.Clock RCC18.Latency.burst ∧
+    (∀ (t : Nat), 2 * RCC18.Latency.burst t ≤ t) ∧ ¬RCC18.Latency.Lanes 1 2 RCC18.Latency.burst
+RCC18.Resource.Sustains (N : Nat → Nat) (p q : Nat) : Prop
+RCC18.Resource.Clock (N : Nat → Nat) : Prop
+RCC18.Resource.monotoneRate {N F : Nat → Nat} {p q : Nat} (h : RCC18.Resource.Sustains N p q)
+  (dom : ∀ (t : Nat), N t ≤ F t) : RCC18.Resource.Sustains F p q
+RCC18.Resource.boundedDeficit {N : Nat → Nat} {p q : Nat} (d : Nat) (h : ∀ (t : Nat), p * t ≤ q * N t + d) :
+  RCC18.Resource.Sustains N p q
+RCC18.Resource.cut {N : Nat → Nat} {p q : Nat} (a b c : Nat) (h : RCC18.Resource.Sustains N p q)
+  (budget : ∀ (t : Nat), c * N t ≤ b * t + a) : c * p ≤ q * b
+RCC18.Resource.Fits {J : Type} (a b c : J → Nat) (lag : Nat) (N : Nat → Nat) : Prop
+RCC18.Resource.beat (p q lag t : Nat) : Nat
+RCC18.Resource.divMono {x y d : Nat} (le : x ≤ y) : x / d ≤ y / d
+RCC18.Resource.beatClock (p q lag : Nat) : RCC18.Resource.Clock (RCC18.Resource.beat p q lag)
+RCC18.Resource.beatRate (p q lag : Nat) (pos : 0 < q) : RCC18.Resource.Sustains (RCC18.Resource.beat p q lag) p q
+RCC18.Resource.beatFits {J : Type} (a b c : J → Nat) (lag p q : Nat) (pos : 0 < q)
+  (rows : ∀ (j : J), c j * p ≤ q * b j) : RCC18.Resource.Fits a b c lag (RCC18.Resource.beat p q lag)
+RCC18.Resource.target {J : Type} (a b c : J → Nat) (lag p q : Nat) (pos : 0 < q) :
+  (∃ N, RCC18.Resource.Fits a b c lag N ∧ RCC18.Resource.Sustains N p q) ↔ ∀ (j : J), c j * p ≤ q * b j
+RCC18.Resource.minimum (d q : Nat) (pos : 0 < q) :
+  let m := (d + (q - 1)) / q;
+  (∀ (b : Nat), m ≤ b ↔ d ≤ q * b) ∧ q * m < d + q
+RCC18.Resource.inverse {J : Type} (a b c : J → Nat) (lag p q : Nat) (pos : 0 < q) :
+  (∃ N, RCC18.Resource.Fits a b c lag N ∧ RCC18.Resource.Sustains N p q) ↔ ∀ (j : J), (c j * p + (q - 1)) / q ≤ b j
+RCC18.Resource.maximum {J : Type} (a b c : J → Nat) (lag : Nat) (j : J) (pos : 0 < c j)
+  (least : ∀ (i : J), c i * b j ≤ c j * b i) :
+  (RCC18.Resource.Fits a b c lag (RCC18.Resource.beat (b j) (c j) lag) ∧
+      RCC18.Resource.Sustains (RCC18.Resource.beat (b j) (c j) lag) (b j) (c j)) ∧
+    ∀ (N : Nat → Nat),
+      RCC18.Resource.Fits a b c lag N → ∀ (p q : Nat), 0 < q → RCC18.Resource.Sustains N p q → c j * p ≤ q * b j
+RCC18.Resource.noCharge {J : Type} (a b : J → Nat) (lag : Nat) :
+  (RCC18.Resource.Fits a b (fun x => 0) lag fun t => t * t) ∧ ∀ (p : Nat), RCC18.Resource.Sustains (fun t => t * t) p 1
+RCC18.Resource.search (test : Nat → Bool) : Nat → Nat
+RCC18.Resource.searchSpec (test : Nat → Bool) (z : test 0 = true) (n : Nat) :
+  RCC18.Resource.search test n ≤ n ∧
+    test (RCC18.Resource.search test n) = true ∧ ∀ (i : Nat), i ≤ n → test i = true → i ≤ RCC18.Resource.search test n
+RCC18.Resource.Allowed (test : Nat → Nat → Bool) (limit N : Nat → Nat) : Prop
+RCC18.Resource.best (test : Nat → Nat → Bool) (limit : Nat → Nat) (t : Nat) : Nat
+RCC18.Resource.allHorizons (test : Nat → Nat → Bool) (limit : Nat → Nat) (u : RCC18.Resource.Clock limit)
+  (zero : ∀ (t : Nat), test t 0 = true) (bank : ∀ (s t : Nat), s ≤ t → ∀ (n : Nat), test s n = true → test t n = true) :
+  RCC18.Resource.Allowed test limit (RCC18.Resource.best test limit) ∧
+    ∀ (N : Nat → Nat), RCC18.Resource.Allowed test limit N → ∀ (t : Nat), N t ≤ RCC18.Resource.best test limit t
+RCC18.Resource.profile (test : Nat → Nat → Bool) (limit : Nat → Nat) (u : RCC18.Resource.Clock limit)
+  (zero : ∀ (t : Nat), test t 0 = true) (bank : ∀ (s t : Nat), s ≤ t → ∀ (n : Nat), test s n = true → test t n = true)
+  (p q : Nat) :
+  (∃ N, RCC18.Resource.Allowed test limit N ∧ RCC18.Resource.Sustains N p q) ↔
+    RCC18.Resource.Sustains (RCC18.Resource.best test limit) p q
+RCC18.Resource.Mixed (N : Nat → Nat) : Prop
+RCC18.Resource.coupled (p q : Nat) : (∃ N, RCC18.Resource.Mixed N ∧ RCC18.Resource.Sustains N p q) ↔ 2 * p ≤ q
+RCC18.System.fill (X : RCC16.Stream) (P L t : Nat) : Nat
+RCC18.System.step (X : RCC16.Stream) (P L : Nat) (l : 0 < L) (s : Nat) :
+  RCC18.System.fill X P L (s + L) = min (X (s + L)) (RCC18.System.fill X P L s + P)
+RCC18.System.valid (X : RCC16.Stream) (hc : RCC18.Resource.Clock X) (P L : Nat) (l : 0 < L) :
+  RCC18.Latency.Lanes P L (RCC18.System.fill X P L) ∧ ∀ (t : Nat), RCC18.System.fill X P L t ≤ X t
+RCC18.System.dominates (X N : RCC16.Stream) (P L C : Nat) (l : 0 < L) (lanes : RCC18.Latency.Lanes P L N)
+  (bound : ∀ (t : Nat), N t ≤ X t + C) (t : Nat) : N t ≤ RCC18.System.fill X P L t + C
+RCC18.System.fillRate (X : RCC16.Stream) (hc : RCC18.Resource.Clock X) (P L p q : Nat) (l : 0 < L) :
+  RCC18.Resource.Sustains (RCC18.System.fill X P L) p q ↔ RCC18.Resource.Sustains X p q ∧ L * p ≤ q * P
+RCC18.System.noBurst (X : RCC16.Stream) (c : RCC18.Resource.Clock X) (i j : Nat) (le : i ≤ j) :
+  RCC18.Boundary.completed X j + X i ≤ RCC18.Boundary.completed X i + X j
+RCC18.System.Envelope (B U : RCC16.Stream) : RCC16.Stream
+RCC18.System.Plan (B U : RCC16.Stream) (P L : Nat) (N : RCC16.Stream) : Prop
+RCC18.System.attainable (B U : RCC16.Stream) (b : RCC18.Resource.Clock B) (u : RCC18.Resource.Clock U) (P L : Nat)
+  (l : 0 < L) : RCC18.System.Plan B U P L (RCC18.Boundary.completed (RCC18.System.fill (RCC18.System.Envelope B U) P L))
+RCC18.System.envelopeRate (B U : RCC16.Stream) (p q : Nat) :
+  RCC18.Resource.Sustains (RCC18.System.Envelope B U) p q ↔
+    RCC18.Resource.Sustains B p q ∧ RCC18.Resource.Sustains U p q
+RCC18.System.optimum (B U : RCC16.Stream) (b : RCC18.Resource.Clock B) (u : RCC18.Resource.Clock U) (P L p q : Nat)
+  (l : 0 < L) (pos : 0 < q) :
+  ((∃ N, RCC18.System.Plan B U P L N ∧ RCC18.Resource.Sustains N p q) ↔
+      (RCC18.Resource.Sustains B p q ∧ RCC18.Resource.Sustains U p q) ∧ L * p ≤ q * P) ∧
+    (RCC18.Resource.Sustains (RCC18.Boundary.completed (RCC18.System.fill (RCC18.System.Envelope B U) P L)) p q ↔
+      (RCC18.Resource.Sustains B p q ∧ RCC18.Resource.Sustains U p q) ∧ L * p ≤ q * P)
+RCC18.Window.paths (i : Nat) : Nat → Nat
+RCC18.Window.tree (i n : Nat) : RCC14.Deadline.width i * RCC18.Window.paths i n = RCC14.Deadline.width (i + n)
+RCC18.Window.count (i n : Nat) : 1 ≤ RCC18.Window.paths i n ∧ RCC18.Window.paths i n ≤ 2 ^ (n + 2)
+RCC18.Window.base (B t : Nat) : Nat
+RCC18.Window.rem (B t : Nat) : Nat
+RCC18.Window.used (d : RCC16.Stream) (B t : Nat) : Nat
+RCC18.Window.load (d : RCC16.Stream) (B t : Nat) : Nat
+RCC18.Window.link (B t : Nat) : RCC18.Window.base B t + t % B = t
+RCC18.Window.index (B t : Nat) (p : 0 < B) :
+  RCC18.Window.base B (t + 1) = RCC18.Window.base B t ∧ RCC18.Window.rem B t = RCC18.Window.rem B (t + 1) + 1 ∨
+    RCC18.Window.base B (t + 1) = t + 1 ∧ RCC18.Window.rem B t = 1 ∧ RCC18.Window.base B t + B = t + 1
+RCC18.Window.next (d : RCC16.Stream) (mo : RCC16.Mono d) (B : Nat) (p : 0 < B)
+  (u : ∀ (i : Nat), d i + B + 2 ≤ d (i + B)) (t : Nat) :
+  RCC14.Deadline.oddFan t * RCC18.Window.load d B (t + 1) ≤ 2 ^ RCC18.Time.inc d t * RCC18.Window.load d B t
+RCC18.Window.packetMargin (d : RCC16.Stream) (mo : RCC16.Mono d) :
+  (∃ f M, RCC18.Margin.Flow d f M) ↔ RCC18.Margin.Uniform d
+Twin.command : Relay.Channel Bool
+Twin.response {J : Type} [Nonempty J] (r : J → Twin.Regime) (n m K : Nat) (tag : J → Fin K) (p g : Fin K → Nat → Bool) :
+  Relay.Actuator Bool
+Twin.switched {J : Type} [Nonempty J] (r : J → Twin.Regime) (n m K : Nat) (tag : J → Fin K) (p g : Fin K → Nat → Bool) :
+  Authority.Plant Relay.S Bool Bool
+Twin.switching {J : Type} [Nonempty J] (r : J → Twin.Regime) (n m K : Nat) (tag : J → Fin K)
+  (p g : Fin K → Nat → Bool) :
+  (Twin.switched r n m K tag p g).Wins id ↔ ∀ (i : J), Twin.works (r i) n m (p (tag i)) (g (tag i))
+Twin.leaks {J : Type} [Nonempty J] (r : J → Twin.Regime) (n m K : Nat) (tag : J → Fin K) (p g : Fin K → Nat → Bool) :
+  Authority.Plant Relay.S Bool Bool
+Twin.lockNeeded {J : Type} [Nonempty J] (r : J → Twin.Regime) (n m K : Nat) (tag : J → Fin K)
+  (p g : Fin K → Nat → Bool) : ¬(Twin.leaks r n m K tag p g).Wins id
+Twin.system {J : Type} [Nonempty J] (r : J → Twin.Regime) (n m K : Nat) (fee : Nat → Nat → Nat → Bool → Nat) (b : Nat) :
+  Prop
+Twin.costIff {J : Type} [Nonempty J] (r : J → Twin.Regime) (n m K : Nat) (fee : Nat → Nat → Nat → Bool → Nat)
+  (b : Nat) : Twin.system r n m K fee b ↔ fee n m K true ≤ b ∧ Twin.pierce r n m K
+Twin.minimum {J : Type} [Nonempty J] (r : J → Twin.Regime) (fee : Nat → Nat → Nat → Bool → Nat) (b : Nat) :
+  (∃ x y k, Twin.system r x y k fee b) ↔ ∃ x y k, fee x y k true ≤ b ∧ Twin.pierce r x y k
+Twin.flat (f e : Nat) : Unit → Twin.Regime
+Twin.collapse (n m f e : Nat) : Twin.pierce (Twin.flat f e) n m 1 ↔ Relay.Can n m f e
+Twin.bill (i a l x y : Nat) : Nat → (z : Bool) → Nat
+Twin.original (f e i a l b : Nat) :
+  (∃ x y, Twin.system (Twin.flat f e) x y 1 (Twin.bill i a l) b) ↔ Relay.robustCost f e i a l b
+Twin.Radius : Type
+Twin.Regime : Type
+Twin.counts (n : Nat) (f : Twin.Radius) : Relay.Channel Nat
+Twin.output (m : Nat) (e : Twin.Radius) (g : Nat → Bool) : Relay.Actuator Bool
+Twin.inRange (f : Twin.Radius) (n x : Nat) : Prop
+Twin.inside (s : Twin.Regime) (n m : Nat) (x : Nat × Nat) : Prop
+Twin.compatible (s t : Twin.Regime) (n m : Nat) : Prop
+Twin.works (s : Twin.Regime) (n m : Nat) (p g : Nat → Bool) : Prop
+Twin.exactAt (s : Twin.Regime) (n m : Nat) (p g : Nat → Bool) :
+  Twin.works s n m p g ↔
+    ∀ (b : Bool) (x y : Nat), (Twin.counts n s.info).R b x → (Twin.counts m s.act).R (p x) y → g y = b
+Twin.zeroCount (f : Twin.Radius) (n : Nat) : (Twin.counts n f).R false 0
+Twin.fullCount (f : Twin.Radius) (n : Nat) : (Twin.counts n f).R true n
+Twin.overlap (a d : Twin.Radius) (n : Nat) (b : n ≤ a.lo + d.hi) :
+  ∃ x, (Twin.counts n a).R false x ∧ (Twin.counts n d).R true x
+Twin.necessity (s t : Twin.Regime) (n m : Nat) {p g : Nat → Bool} (u : Twin.works s n m p g)
+  (v : Twin.works t n m p g) : Twin.compatible s t n m
+Twin.cut (t x : Nat) : Bool
+Twin.read (f : Twin.Radius) (n t : Nat) (k : Twin.inRange f n t) (b : Bool) (x : Nat) (h : (Twin.counts n f).R b x) :
+  Twin.cut t x = b
+Twin.sufficesAt (s : Twin.Regime) (n m : Nat) (t : Nat × Nat) (h : Twin.inside s n m t) :
+  Twin.works s n m (Twin.cut t.fst) (Twin.cut t.snd)
+Twin.code {J : Type} (s : J → Twin.Regime) (n m K : Nat) : Prop
+Twin.colors {J : Type} (s : J → Twin.Regime) (n m K : Nat) : Prop
+Twin.pierce {J : Type} (s : J → Twin.Regime) (n m K : Nat) : Prop
+Twin.chooseCut {J : Type} (n K : Nat) (f : J → Twin.Radius) (t : J → Fin K)
+  (h : ∀ (i j : J), t i = t j → (f i).lo + (f j).hi < n) : ∃ u, ∀ (i : J), Twin.inRange (f i) n (u (t i))
+Twin.toBoxes {J : Type} (s : J → Twin.Regime) (n m K : Nat) (h : Twin.colors s n m K) : Twin.pierce s n m K
+Twin.fromBoxes {J : Type} (s : J → Twin.Regime) (n m K : Nat) (h : Twin.pierce s n m K) : Twin.code s n m K
+Twin.coloring {J : Type} (s : J → Twin.Regime) (n m K : Nat) : Twin.code s n m K ↔ Twin.colors s n m K
+Twin.price {J : Type} (s : J → Twin.Regime) (n m K : Nat) : Twin.code s n m K ↔ Twin.pierce s n m K
+OneTag.decode {J X Y : Type} (K : Nat) (R : J → X → Prop) (a : J → Y) (t : J → Fin K) : Prop
+OneTag.equal {J X Y : Type} (K : Nat) (R : J → X → Prop) (a : J → Y) (t : J → Fin K) : Prop
+OneTag.coherent {J : Type} (r : J → Twin.Regime) (n m K : Nat) (t : J → Fin K) : Prop
+OneTag.imposes {J : Type} (r : J → Twin.Regime) (n m K : Nat) (t : J → Fin K) : Prop
+OneTag.readIff {J X Y : Type} (K : Nat) (R : J → X → Prop) (a : J → Y) (t : J → Fin K) [Nonempty Y] :
+  OneTag.decode K R a t ↔ OneTag.equal K R a t
+OneTag.enforceIff {J : Type} (r : J → Twin.Regime) (n m K : Nat) (t : J → Fin K) :
+  OneTag.imposes r n m K t ↔ OneTag.coherent r n m K t
+OneTag.joint {J X Y : Type} (r : J → Twin.Regime) (n m K : Nat) (R : J → X → Prop) (a : J → Y) : Prop
+OneTag.unionLaw {J X Y : Type} (r : J → Twin.Regime) (n m K : Nat) (R : J → X → Prop) (a : J → Y) [Nonempty Y] :
+  OneTag.joint r n m K R a ↔ ∃ t, OneTag.equal K R a t ∧ OneTag.coherent r n m K t
+OneTag.packet {J X : Type} (K : Nat) (R : J → X → Prop) (t : J → Fin K) (l : J → RCC17.Path) (b : Nat → Nat) (k : Nat) :
+  Prop
+OneTag.timed {J X : Type} (r : J → Twin.Regime) (n m K : Nat) (R : J → X → Prop) [Nonempty J]
+  (live : ∀ (w : J), ∃ x, R w x) (l : J → RCC17.Path) (b : Nat → Nat) (k : Nat) :
+  (∃ t, OneTag.packet K R t l b k ∧ OneTag.imposes r n m K t) ↔
+    Joint.Wire l b k ∧ ∃ t, OneTag.equal K R l t ∧ OneTag.coherent r n m K t
+OneTag.full {J X : Type} (r : J → Twin.Regime) (n m K : Nat) (R : J → X → Prop) [Nonempty J]
+  (live : ∀ (w : J), ∃ x, R w x) (l : J → RCC17.Path) (rich : RCC17.Full l) (b : Nat → Nat) (k : Nat) :
+  (∃ t, OneTag.packet K R t l b k ∧ OneTag.imposes r n m K t) ↔
+    (∀ (h : Nat), RCC18.Raw.messages b h ≤ k) ∧ ∃ t, OneTag.equal K R l t ∧ OneTag.coherent r n m K t
+Coupled.State (J : Type) : Type
+Coupled.boot {J : Type} (i : J) : Coupled.State J
+Coupled.up {J Y : Type} (a : J → Y) (s : Coupled.State J) (v : Y) (halt : Bool) (j : J) : Coupled.State J
+Coupled.Move (Y : Type) : Type
+Coupled.Record (X : Type) (K : Nat) : Type
+Coupled.controller {X Y : Type} (K : Nat) (read : X → Fin K → Y) (p g : Fin K → Nat → Bool) (x : Coupled.Record X K) :
+  Coupled.Move Y
+Coupled.plant {J X Y : Type} [Nonempty J] (r : J → Twin.Regime) (n m K : Nat) (R : J → X → Prop) (a : J → Y)
+  (live : ∀ (j : J), ∃ x, R j x) (tag : J → Fin K) (latch : Bool) :
+  Authority.Plant (Coupled.State J) (Coupled.Record X K) (Coupled.Move Y)
+Coupled.need {J X Y : Type} [Nonempty J] (r : J → Twin.Regime) (n m K : Nat) (R : J → X → Prop) (a : J → Y)
+  (live : ∀ (j : J), ∃ x, R j x) (tag : J → Fin K) (read : X → Fin K → Y) (p g : Fin K → Nat → Bool) (l : Bool)
+  (h : (Coupled.plant r n m K R a live tag l).Wins (Coupled.controller K read p g)) :
+  l = true ∧ (∀ (i : J) (x : X), R i x → read x (tag i) = a i) ∧ ∀ (i : J), Twin.works (r i) n m (p (tag i)) (g (tag i))
+Coupled.realize {J X Y : Type} [Nonempty J] (r : J → Twin.Regime) (n m K : Nat) (R : J → X → Prop) (a : J → Y)
+  (live : ∀ (j : J), ∃ x, R j x) (tag : J → Fin K) (read : X → Fin K → Y) (p g : Fin K → Nat → Bool)
+  (a1 : ∀ (i : J) (x : X), R i x → read x (tag i) = a i)
+  (a2 : ∀ (i : J), Twin.works (r i) n m (p (tag i)) (g (tag i))) :
+  (Coupled.plant r n m K R a live tag true).Wins (Coupled.controller K read p g)
+Coupled.possible {J X Y : Type} [Nonempty J] (r : J → Twin.Regime) (n m K : Nat) (R : J → X → Prop) (a : J → Y)
+  (live : ∀ (j : J), ∃ x, R j x) (l : Bool) : Prop
+Coupled.law {J X Y : Type} [Nonempty J] (r : J → Twin.Regime) (n m K : Nat) (R : J → X → Prop) (a : J → Y)
+  (live : ∀ (j : J), ∃ x, R j x) [Nonempty Y] (l : Bool) :
+  Coupled.possible r n m K R a live l ↔ l = true ∧ ∃ tag, OneTag.equal K R a tag ∧ OneTag.coherent r n m K tag
+Lifecycle.Plant (S I U V A C Z : Type) : Type
+Lifecycle.Plant.Act (S I U A : Type) : Type
+Lifecycle.Plant.eye {S I U V A C Z : Type} (d : Lifecycle.Plant S I U V A C Z) (L : List C) (i : I) (x : S × U) :
+  V × ({ v // v ∈ L } → Z)
+Lifecycle.Plant.kept {S I U V A C Z : Type} (d : Lifecycle.Plant S I U V A C Z) (L : List C) (s : S) (w : U) (a : I → A)
+  (t : S) : Prop
+Lifecycle.Plant.total {S I U V A C Z : Type} (d : Lifecycle.Plant S I U V A C Z) (L : List C) : Prop
+Lifecycle.Plant.purchase {S I U V A C Z : Type} (d : Lifecycle.Plant S I U V A C Z) (L : List C) (v : d.total L) :
+  Trust.Channel S I U (V × ({ c // c ∈ L } → Z)) A
+Lifecycle.Plant.lawful {S I U V A C Z : Type} (d : Lifecycle.Plant S I U V A C Z) (W : Trust.Node S → Prop)
+  (T B : Trust.Node S → Nat) (R : S → S → Prop) (b : Bool) (s t : S) : Prop
+Lifecycle.Plant.Frame {S I U V A C Z : Type} (d : Lifecycle.Plant S I U V A C Z) (D H : Nat) (W : Trust.Node S → Prop)
+  (T B : Trust.Node S → Nat) (R : S → S → Prop) : Prop
+Lifecycle.Plant.infoHit {S I U V A C Z : Type} (d : Lifecycle.Plant S I U V A C Z) (L : List C)
+  (u : Lifecycle.Plant.Act S I U A) : Prop
+Lifecycle.Plant.effectHit {S I U V A C Z : Type} (d : Lifecycle.Plant S I U V A C Z) (L : List C)
+  (u : Lifecycle.Plant.Act S I U A) (W : Trust.Node S → Prop) (T B : Trust.Node S → Nat) (R : S → S → Prop) : Prop
+Lifecycle.Plant.info {S I U V A C Z : Type} (d : Lifecycle.Plant S I U V A C Z) (L : List C)
+  (u : Lifecycle.Plant.Act S I U A) (v : d.total L) : (d.purchase L v).uniform u ↔ d.infoHit L u
+Lifecycle.Plant.physical {S I U V A C Z : Type} (d : Lifecycle.Plant S I U V A C Z) (L : List C)
+  (u : Lifecycle.Plant.Act S I U A) (W : Trust.Node S → Prop) (T B : Trust.Node S → Nat) (R : S → S → Prop)
+  (v : d.total L) :
+  d.effectHit L u W T B R ↔ ∀ (b : Bool) (s t : S), W (b, s) → (d.purchase L v).close u b s t → d.lawful W T B R b s t
+Lifecycle.Plant.certificate {S I U V A C Z : Type} (d : Lifecycle.Plant S I U V A C Z) (L : List C) (D H : Nat)
+  (u : Lifecycle.Plant.Act S I U A) (W : Trust.Node S → Prop) (T B : Trust.Node S → Nat) (v : d.total L) :
+  d.goal.Cert ((d.purchase L v).close u) D H W T B ↔ ∃ R, d.Frame D H W T B R ∧ d.effectHit L u W T B R
+Lifecycle.Plant.affordable {S I U V A C Z : Type} (d : Lifecycle.Plant S I U V A C Z) (D H : Nat) (price : List C → Nat)
+  (b : Nat) : Prop
+Lifecycle.Plant.jointCut {S I U V A C Z : Type} (d : Lifecycle.Plant S I U V A C Z) (D H : Nat) [Nonempty A]
+  (price : List C → Nat) (b : Nat) :
+  d.affordable D H price b ↔
+    ∃ L u W T B R, price L ≤ b ∧ d.total L ∧ d.Frame D H W T B R ∧ d.infoHit L u ∧ d.effectHit L u W T B R
+Audit.causality :
+  Joint.Protocol (fun x y => x = y) id Challenge.Clock.cal 1 1 ∧
+    ∀ (k : Nat), ¬Challenge.Clock.Online Challenge.Clock.cal k 2
+Audit.split : Authority.Plant Nat Bool Bool
+Audit.cutsNotEnough : (∀ (s : Nat), Audit.split.separates id s) ∧ ¬∃ p, Audit.split.Wins p
+Audit.annual : Authority.Plant Relay.S Bool Bool
+Audit.scopeGap : Audit.annual.Wins id ∧ ∀ (H : Nat), ¬Audit.annual.whole.Holds (Audit.annual.step id) 1 H
+Audit.late (P : Nat → Prop) : Mutable.Layout Unit
+Audit.search (P : Nat → Prop) : (Mutable.system (Audit.late P)).affordable 1 0 List.length 1 ↔ ∀ (i : Nat), ¬P i
+Audit.threshold (T : Nat) : (Mutable.system (Audit.late fun i => T ≤ i)).affordable 1 0 List.length 1 ↔ False
+Audit.either : Trust.Model Bool Bool Bool
+Audit.zeroIsNotEmpty :
+  (∀ (w : Bool), ∃ p, Audit.either.success p w) ∧ (¬∃ p, Audit.either.robust [] p) ∧ Audit.either.budget 0
+Audit.menu (i x : Fin 3) : Prop
+Audit.triple : (∀ (i j : Fin 3), ∃ x, Audit.menu i x ∧ Audit.menu j x) ∧ ¬∃ x, ∀ (i : Fin 3), Audit.menu i x
+Twin.Five.box : Fin 5 → Twin.Regime
+Twin.Five.border (x y : Fin 5) : Bool
+Twin.Five.meet (x y : Fin 5) : Bool
+Twin.Five.between (x y : Fin 5) :
+  Twin.Five.meet x y = true ↔ ∃ t, Twin.inside (Twin.Five.box x) 3 3 t ∧ Twin.inside (Twin.Five.box y) 3 3 t
+Twin.Five.packTwo :
+  Twin.Five.meet 0 2 = false ∧
+    ∀ (x y z : Fin 5), Twin.Five.meet x y = true ∨ Twin.Five.meet y z = true ∨ Twin.Five.meet z x = true
+Twin.Five.notTwo : ¬Twin.pierce Twin.Five.box 3 3 2
+Twin.Five.pts : Fin 3 → Nat × Nat
+Twin.Five.assign : Fin 5 → Fin 3
+Twin.Five.three : Twin.pierce Twin.Five.box 3 3 3
+Twin.Five.exact : ¬Twin.code Twin.Five.box 3 3 2 ∧ Twin.code Twin.Five.box 3 3 3
+Mutable.Layout (C : Type) : Type
+Mutable.bit : Relay.Actuator Bool
+Mutable.ideal : Authority.Plant Relay.S Bool Bool
+Mutable.target : Trust.Goal Relay.S
+Mutable.basic {C : Type} (d : Mutable.Layout C) : Trust.Channel Relay.S Unit Bool Nat Bool
+Mutable.system {C : Type} (d : Mutable.Layout C) : Lifecycle.Plant Relay.S Unit Bool Nat Bool C Prop
+Mutable.regular {C : Type} (d : Mutable.Layout C) (L : List C) (s : Relay.S) (w : Bool) (a : Unit → Bool) :
+  (Mutable.system d).kept L s w a (Relay.update s (a ()))
+Mutable.total {C : Type} (d : Mutable.Layout C) (L : List C) : (Mutable.system d).total L
+Mutable.covered {C : Type} (d : Mutable.Layout C) (L : List C) : Prop
+Mutable.pub {C : Type} (d : Mutable.Layout C) (L : List C) :
+  Trust.Channel Relay.S Unit Bool (Nat × ({ c // c ∈ L } → Prop)) Bool
+Mutable.necessary {C : Type} (d : Mutable.Layout C) (L : List C) (h : (Mutable.pub d L).possible Mutable.target 1 0) :
+  Mutable.covered d L
+Mutable.sufficient {C : Type} (d : Mutable.Layout C) (L : List C) (h : Mutable.covered d L) :
+  (Mutable.pub d L).possible Mutable.target 1 0
+Mutable.exact {C : Type} (d : Mutable.Layout C) (L : List C) :
+  (Mutable.pub d L).possible Mutable.target 1 0 ↔ Mutable.covered d L
+Mutable.Demand : Type
+Mutable.hit {C : Type} (d : Mutable.Layout C) (c : C) (j : Nat) (b : Bool) : Prop
+Mutable.warranties {C : Type} (d : Mutable.Layout C) (price : C → Nat) : Trust.Model Mutable.Demand C Unit
+Mutable.robust {C : Type} (d : Mutable.Layout C) (price : C → Nat) (L : List C) :
+  (Mutable.warranties d price).robust L () ↔ (Mutable.pub d L).possible Mutable.target 1 0
+Mutable.budget {C : Type} (d : Mutable.Layout C) (price : C → Nat) (b : Nat) :
+  (Mutable.warranties d price).budget b ↔ (Mutable.system d).affordable 1 0 (fun L => (List.map price L).sum) b
+Mutable.unitPrice {C : Type} (d : Mutable.Layout C) (b : Nat) :
+  (Mutable.system d).affordable 1 0 List.length b ↔ ∃ L, L.length ≤ b ∧ Mutable.covered d L
+Mutable.growing : Mutable.Layout Nat
+Mutable.partialCover (N : Nat) (L : List Nat) : Prop
+Mutable.lateGap :
+  (∀ (n : Nat), ∃ L, L.length = 1 ∧ Mutable.partialCover n L) ∧
+    ∀ (b : Nat), ¬(Mutable.system Mutable.growing).affordable 1 0 List.length b
+Mutable.swap : Mutable.Layout Bool
+Mutable.bundled : Mutable.Layout Bool
+Mutable.alternating (b : Nat) : (Mutable.system Mutable.swap).affordable 1 0 List.length b ↔ 2 ≤ b
+Mutable.paysOnce :
+  (Mutable.system Mutable.bundled).affordable 1 0 List.length 1 ∧
+    ¬(Mutable.system Mutable.bundled).affordable 1 0 List.length 0
+Geometry.Rect : Type
+Geometry.member (q : Geometry.Rect) (x : Nat × Nat) : Prop
+Geometry.contains (q : Geometry.Rect) (n m : Nat) : Prop
+Geometry.convert (q : Geometry.Rect) (n m : Nat) : Twin.Regime
+Geometry.point (q : Geometry.Rect) (n m : Nat) (h : Geometry.contains q n m) (x : Nat × Nat) :
+  Twin.inside (Geometry.convert q n m) n m x ↔ Geometry.member q x
+Geometry.rectangles {J : Type} (q : J → Geometry.Rect) (n m K : Nat) (h : ∀ (i : J), Geometry.contains (q i) n m) :
+  Twin.code (fun j => Geometry.convert (q j) n m) n m K ↔ ∃ P, ∀ (i : J), ∃ k, Geometry.member (q i) (P k)
+Geometry.report {J : Type} (E : J → J → Prop) (i : J) (x : J × J) : Prop
+Geometry.live {J : Type} (E : J → J → Prop) (i : J) : ∃ x, Geometry.report E i x
+Geometry.stable {J : Type} : J → Twin.Regime
+Geometry.coloring {J : Type} [Nonempty J] (E : J → J → Prop) (irr : ∀ (i : J), ¬E i i) (K : Nat) :
+  Coupled.possible Geometry.stable 1 1 K (Geometry.report E) id ⋯ true ↔ ∃ tag, ∀ (i j : J), E i j → tag i ≠ tag j
+Authority.Plant.whole {S X A : Type} (d : Authority.Plant S X A) : Trust.Goal S
+Authority.Plant.sized {S X A : Type} (d : Authority.Plant S X A) (D : Nat) (m : S → Nat) : Authority.Plant S X A
+Authority.Plant.account {S X A : Type} (d : Authority.Plant S X A) (p : X → A) (H : Nat) (m : S → Nat) : Prop
+Authority.Plant.transfer {S X A : Type} (d : Authority.Plant S X A) (p : X → A) (D H : Nat)
+  (h : d.whole.Holds (d.step p) D H) : ∃ m, d.account p H m ∧ (d.sized D m).Wins p
+Authority.Plant.assemble {S X A : Type} (d : Authority.Plant S X A) (p : X → A) (D H : Nat) (m : S → Nat)
+  (v : d.account p H m) (h : (d.sized D m).Wins p) : d.whole.Holds (d.step p) D H
+Authority.Plant.reserveIff {S X A : Type} (d : Authority.Plant S X A) (p : X → A) (D H : Nat) :
+  d.whole.Holds (d.step p) D H ↔ ∃ m, d.account p H m ∧ (d.sized D m).Wins p
+Authority.Plant.commonIff {S X A : Type} (d : Authority.Plant S X A) (p : X → A) (s : S) (n : Nat) :
+  Trust.Goal.Common (d.step p) n s ↔ ∃ t, Human.Spend (d.same p) Authority.Plant.unitCost s t n
+Coupled.priced {J X Y : Type} [Nonempty J] [Nonempty Y] (r : J → Twin.Regime) (R : J → X → Prop) (a : J → Y)
+  (live : ∀ (j : J), ∃ x, R j x) (fee : Nat → Nat → Nat → Bool → Nat) (b : Nat) :
+  (∃ n m K l, fee n m K l ≤ b ∧ Coupled.possible r n m K R a live l) ↔
+    ∃ n m K tag, fee n m K true ≤ b ∧ OneTag.equal K R a tag ∧ OneTag.coherent r n m K tag
+Coupled.four (K : Nat) : Coupled.possible SplitExample.regime 2 1 K SplitExample.observation id ⋯ true ↔ 4 ≤ K
+Coupled.publicBit : Unit → Unit → Prop
+Coupled.blindTag : Unit → Fin 1
+Coupled.noPaths : Authority.Plant (Coupled.State Unit) (Coupled.Record Unit 1) (Coupled.Move Unit)
+Coupled.bypass (x : Coupled.Record Unit 1) : Coupled.Move Unit
+Coupled.underpriced :
+  Coupled.noPaths.Wins Coupled.bypass ∧ ¬Coupled.possible (Twin.flat 0 0) 1 0 1 Coupled.publicBit id ⋯ true
+Authority.Plant.extendEach {S X A : Type} (d : Authority.Plant S X A) (p : X → A) {s t : S} {n : Nat} (w : d.Wins p)
+  (i : d.normal p s) (u : Human.Spend (d.same p) Authority.Plant.unitCost s t n) :
+  ∃ y k, Human.Spend (d.same p) Authority.Plant.unitCost t y k ∧ n + k < d.deadline s ∧ d.separates p y
+SplitExample.regime (i : TestRig.Mode) : Twin.Regime
+SplitExample.observation (i : TestRig.Mode) (x : Nat) : Prop
+SplitExample.high (i : TestRig.Mode) : Fin 2
+SplitExample.low (i : TestRig.Mode) : Fin 2
+SplitExample.separately :
+  Guard.Online TestRig.rig TestRig.State.mode (fun s => SplitExample.observation s.mode) 2 ∧
+    Twin.code SplitExample.regime 2 1 2
+SplitExample.different {K : Nat} {t : TestRig.Mode → Fin K} (v : OneTag.equal K SplitExample.observation id t)
+  (w : OneTag.coherent SplitExample.regime 2 1 K t) (i j : TestRig.Mode) (e : t i = t j) : i = j
+SplitExample.exact (K : Nat) : OneTag.joint SplitExample.regime 2 1 K SplitExample.observation id ↔ 4 ≤ K
+SplitExample.rigBridge {K : Nat} (tag : TestRig.Mode → Fin K) :
+  (∃ read q,
+      Guard.Good TestRig.rig
+        (Guard.Menu (Guard.imageM TestRig.State.mode (fun s => SplitExample.observation s.mode) tag read)) q) ↔
+    OneTag.decode K SplitExample.observation id tag
+SplitExample.fits (n m K : Nat) : Prop
+SplitExample.trade (n m K : Nat) : SplitExample.fits n m K ↔ 2 ≤ n ∧ 1 ≤ m ∧ 4 ≤ K ∨ 3 ≤ n ∧ 1 ≤ m ∧ 2 ≤ K
+SplitExample.cheapest (fee : Nat → Nat → Nat → Nat)
+  (mono : ∀ (a b c n m k : Nat), a ≤ n → b ≤ m → c ≤ k → fee a b c ≤ fee n m k) (B : Nat) :
+  (∃ n m K, SplitExample.fits n m K ∧ fee n m K ≤ B) ↔ min (fee 2 1 4) (fee 3 1 2) ≤ B

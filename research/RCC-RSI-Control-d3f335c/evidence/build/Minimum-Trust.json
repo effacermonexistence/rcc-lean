@@ -1,0 +1,953 @@
+{
+ "Authority.Plant": {
+  "file": "original/Minimum-Trust/Authority.lean",
+  "line": 5,
+  "kind": "structure",
+  "group": "Minimum-Trust/new",
+  "sha256": "720a4152c638d6d1a1222437297f148f6de1fcccdeb2e99e42ad09777093a77f",
+  "axioms": []
+ },
+ "Authority.Plant.step": {
+  "file": "original/Minimum-Trust/Authority.lean",
+  "line": 20,
+  "kind": "def",
+  "group": "Minimum-Trust/new",
+  "sha256": "720a4152c638d6d1a1222437297f148f6de1fcccdeb2e99e42ad09777093a77f",
+  "axioms": []
+ },
+ "Authority.Plant.normal": {
+  "file": "original/Minimum-Trust/Authority.lean",
+  "line": 21,
+  "kind": "def",
+  "group": "Minimum-Trust/new",
+  "sha256": "720a4152c638d6d1a1222437297f148f6de1fcccdeb2e99e42ad09777093a77f",
+  "axioms": []
+ },
+ "Authority.Plant.emergency": {
+  "file": "original/Minimum-Trust/Authority.lean",
+  "line": 22,
+  "kind": "def",
+  "group": "Minimum-Trust/new",
+  "sha256": "720a4152c638d6d1a1222437297f148f6de1fcccdeb2e99e42ad09777093a77f",
+  "axioms": []
+ },
+ "Authority.Plant.tick": {
+  "file": "original/Minimum-Trust/Authority.lean",
+  "line": 24,
+  "kind": "def",
+  "group": "Minimum-Trust/new",
+  "sha256": "720a4152c638d6d1a1222437297f148f6de1fcccdeb2e99e42ad09777093a77f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Authority.Plant.rise": {
+  "file": "original/Minimum-Trust/Authority.lean",
+  "line": 25,
+  "kind": "def",
+  "group": "Minimum-Trust/new",
+  "sha256": "720a4152c638d6d1a1222437297f148f6de1fcccdeb2e99e42ad09777093a77f",
+  "axioms": []
+ },
+ "Authority.Plant.Wins": {
+  "file": "original/Minimum-Trust/Authority.lean",
+  "line": 26,
+  "kind": "structure",
+  "group": "Minimum-Trust/new",
+  "sha256": "720a4152c638d6d1a1222437297f148f6de1fcccdeb2e99e42ad09777093a77f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Authority.Plant.halts": {
+  "file": "original/Minimum-Trust/Authority.lean",
+  "line": 35,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "720a4152c638d6d1a1222437297f148f6de1fcccdeb2e99e42ad09777093a77f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Authority.Plant.Cert": {
+  "file": "original/Minimum-Trust/Authority.lean",
+  "line": 51,
+  "kind": "structure",
+  "group": "Minimum-Trust/new",
+  "sha256": "720a4152c638d6d1a1222437297f148f6de1fcccdeb2e99e42ad09777093a77f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Authority.Plant.exactStructure": {
+  "file": "original/Minimum-Trust/Authority.lean",
+  "line": 64,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "720a4152c638d6d1a1222437297f148f6de1fcccdeb2e99e42ad09777093a77f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Relay.Fixed": {
+  "file": "original/Minimum-Trust/Boundary.lean",
+  "line": 3,
+  "kind": "def",
+  "group": "Minimum-Trust/new",
+  "sha256": "742d7b6af96db6e6d66b1b3656526b93b97bd73cf03dba323b57803dff4e390d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Relay.fixedIff": {
+  "file": "original/Minimum-Trust/Boundary.lean",
+  "line": 4,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "742d7b6af96db6e6d66b1b3656526b93b97bd73cf03dba323b57803dff4e390d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Relay.uniform": {
+  "file": "original/Minimum-Trust/Boundary.lean",
+  "line": 13,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "742d7b6af96db6e6d66b1b3656526b93b97bd73cf03dba323b57803dff4e390d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Relay.majority3": {
+  "file": "original/Minimum-Trust/Boundary.lean",
+  "line": 30,
+  "kind": "def",
+  "group": "Minimum-Trust/new",
+  "sha256": "742d7b6af96db6e6d66b1b3656526b93b97bd73cf03dba323b57803dff4e390d",
+  "axioms": []
+ },
+ "Relay.count": {
+  "file": "original/Minimum-Trust/Boundary.lean",
+  "line": 31,
+  "kind": "def",
+  "group": "Minimum-Trust/new",
+  "sha256": "742d7b6af96db6e6d66b1b3656526b93b97bd73cf03dba323b57803dff4e390d",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Relay.flip": {
+  "file": "original/Minimum-Trust/Boundary.lean",
+  "line": 32,
+  "kind": "def",
+  "group": "Minimum-Trust/new",
+  "sha256": "742d7b6af96db6e6d66b1b3656526b93b97bd73cf03dba323b57803dff4e390d",
+  "axioms": []
+ },
+ "Relay.everyMember": {
+  "file": "original/Minimum-Trust/Boundary.lean",
+  "line": 33,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "742d7b6af96db6e6d66b1b3656526b93b97bd73cf03dba323b57803dff4e390d",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Relay.working": {
+  "file": "original/Minimum-Trust/Boundary.lean",
+  "line": 41,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "742d7b6af96db6e6d66b1b3656526b93b97bd73cf03dba323b57803dff4e390d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Authority.Plant.restartDefeats": {
+  "file": "original/Minimum-Trust/Boundary.lean",
+  "line": 51,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "742d7b6af96db6e6d66b1b3656526b93b97bd73cf03dba323b57803dff4e390d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Relay.unlocked": {
+  "file": "original/Minimum-Trust/Boundary.lean",
+  "line": 71,
+  "kind": "def",
+  "group": "Minimum-Trust/new",
+  "sha256": "742d7b6af96db6e6d66b1b3656526b93b97bd73cf03dba323b57803dff4e390d",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Relay.noLatch": {
+  "file": "original/Minimum-Trust/Boundary.lean",
+  "line": 78,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "742d7b6af96db6e6d66b1b3656526b93b97bd73cf03dba323b57803dff4e390d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Relay.robustCost": {
+  "file": "original/Minimum-Trust/Boundary.lean",
+  "line": 85,
+  "kind": "def",
+  "group": "Minimum-Trust/new",
+  "sha256": "742d7b6af96db6e6d66b1b3656526b93b97bd73cf03dba323b57803dff4e390d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Relay.endToEnd": {
+  "file": "original/Minimum-Trust/Boundary.lean",
+  "line": 91,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "742d7b6af96db6e6d66b1b3656526b93b97bd73cf03dba323b57803dff4e390d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Authority.Plant.same": {
+  "file": "original/Minimum-Trust/Cuts.lean",
+  "line": 5,
+  "kind": "def",
+  "group": "Minimum-Trust/new",
+  "sha256": "019c531c4a3bad97891dc7b1c60203e54fc951444305f7618a40d2a6d9fbc8fc",
+  "axioms": []
+ },
+ "Authority.Plant.unitCost": {
+  "file": "original/Minimum-Trust/Cuts.lean",
+  "line": 6,
+  "kind": "def",
+  "group": "Minimum-Trust/new",
+  "sha256": "019c531c4a3bad97891dc7b1c60203e54fc951444305f7618a40d2a6d9fbc8fc",
+  "axioms": []
+ },
+ "Authority.Plant.gap": {
+  "file": "original/Minimum-Trust/Cuts.lean",
+  "line": 7,
+  "kind": "def",
+  "group": "Minimum-Trust/new",
+  "sha256": "019c531c4a3bad97891dc7b1c60203e54fc951444305f7618a40d2a6d9fbc8fc",
+  "axioms": []
+ },
+ "Authority.Plant.separates": {
+  "file": "original/Minimum-Trust/Cuts.lean",
+  "line": 8,
+  "kind": "def",
+  "group": "Minimum-Trust/new",
+  "sha256": "019c531c4a3bad97891dc7b1c60203e54fc951444305f7618a40d2a6d9fbc8fc",
+  "axioms": []
+ },
+ "Authority.Plant.gapIff": {
+  "file": "original/Minimum-Trust/Cuts.lean",
+  "line": 13,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "019c531c4a3bad97891dc7b1c60203e54fc951444305f7618a40d2a6d9fbc8fc",
+  "axioms": []
+ },
+ "Authority.Plant.progress": {
+  "file": "original/Minimum-Trust/Cuts.lean",
+  "line": 24,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "019c531c4a3bad97891dc7b1c60203e54fc951444305f7618a40d2a6d9fbc8fc",
+  "axioms": []
+ },
+ "Authority.Plant.sharedPath": {
+  "file": "original/Minimum-Trust/Cuts.lean",
+  "line": 28,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "019c531c4a3bad97891dc7b1c60203e54fc951444305f7618a40d2a6d9fbc8fc",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Authority.Plant.strictDelay": {
+  "file": "original/Minimum-Trust/Cuts.lean",
+  "line": 38,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "019c531c4a3bad97891dc7b1c60203e54fc951444305f7618a40d2a6d9fbc8fc",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Authority.Plant.cutBeforeDeadline": {
+  "file": "original/Minimum-Trust/Cuts.lean",
+  "line": 45,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "019c531c4a3bad97891dc7b1c60203e54fc951444305f7618a40d2a6d9fbc8fc",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Authority.Plant.noInformation": {
+  "file": "original/Minimum-Trust/Cuts.lean",
+  "line": 56,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "019c531c4a3bad97891dc7b1c60203e54fc951444305f7618a40d2a6d9fbc8fc",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Authority.Plant.noPhysical": {
+  "file": "original/Minimum-Trust/Cuts.lean",
+  "line": 63,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "019c531c4a3bad97891dc7b1c60203e54fc951444305f7618a40d2a6d9fbc8fc",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Unbounded": {
+  "file": "original/Minimum-Trust/Growth.lean",
+  "line": 4,
+  "kind": "def",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "5b6bb7e02a0f078dfb0a2b428530b7d6bc405bcfd66d0b073f9743cdfd908e59",
+  "axioms": []
+ },
+ "Team.growth": {
+  "file": "original/Minimum-Trust/Growth.lean",
+  "line": 6,
+  "kind": "theorem",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "5b6bb7e02a0f078dfb0a2b428530b7d6bc405bcfd66d0b073f9743cdfd908e59",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Game.Growing": {
+  "file": "original/Minimum-Trust/Growth.lean",
+  "line": 39,
+  "kind": "def",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "5b6bb7e02a0f078dfb0a2b428530b7d6bc405bcfd66d0b073f9743cdfd908e59",
+  "axioms": []
+ },
+ "Team.Game.along": {
+  "file": "original/Minimum-Trust/Growth.lean",
+  "line": 45,
+  "kind": "theorem",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "5b6bb7e02a0f078dfb0a2b428530b7d6bc405bcfd66d0b073f9743cdfd908e59",
+  "axioms": []
+ },
+ "Team.Game.growthLaw": {
+  "file": "original/Minimum-Trust/Growth.lean",
+  "line": 51,
+  "kind": "theorem",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "5b6bb7e02a0f078dfb0a2b428530b7d6bc405bcfd66d0b073f9743cdfd908e59",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Game.stall": {
+  "file": "original/Minimum-Trust/Growth.lean",
+  "line": 89,
+  "kind": "theorem",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "5b6bb7e02a0f078dfb0a2b428530b7d6bc405bcfd66d0b073f9743cdfd908e59",
+  "axioms": []
+ },
+ "Relay.S": {
+  "file": "original/Minimum-Trust/Relay.lean",
+  "line": 4,
+  "kind": "abbrev",
+  "group": "Minimum-Trust/new",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": []
+ },
+ "Relay.update": {
+  "file": "original/Minimum-Trust/Relay.lean",
+  "line": 5,
+  "kind": "def",
+  "group": "Minimum-Trust/new",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": []
+ },
+ "Relay.Channel": {
+  "file": "original/Minimum-Trust/Relay.lean",
+  "line": 7,
+  "kind": "structure",
+  "group": "Minimum-Trust/new",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": []
+ },
+ "Relay.Actuator": {
+  "file": "original/Minimum-Trust/Relay.lean",
+  "line": 11,
+  "kind": "structure",
+  "group": "Minimum-Trust/new",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": []
+ },
+ "Relay.plant": {
+  "file": "original/Minimum-Trust/Relay.lean",
+  "line": 16,
+  "kind": "def",
+  "group": "Minimum-Trust/new",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": []
+ },
+ "Relay.faithful": {
+  "file": "original/Minimum-Trust/Relay.lean",
+  "line": 31,
+  "kind": "def",
+  "group": "Minimum-Trust/new",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": []
+ },
+ "Relay.oneTick": {
+  "file": "original/Minimum-Trust/Relay.lean",
+  "line": 33,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Relay.separate": {
+  "file": "original/Minimum-Trust/Relay.lean",
+  "line": 85,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Relay.votes": {
+  "file": "original/Minimum-Trust/Relay.lean",
+  "line": 111,
+  "kind": "def",
+  "group": "Minimum-Trust/new",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Relay.exactVotes": {
+  "file": "original/Minimum-Trust/Relay.lean",
+  "line": 118,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Relay.bank": {
+  "file": "original/Minimum-Trust/Relay.lean",
+  "line": 128,
+  "kind": "def",
+  "group": "Minimum-Trust/new",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Relay.Can": {
+  "file": "original/Minimum-Trust/Relay.lean",
+  "line": 135,
+  "kind": "def",
+  "group": "Minimum-Trust/new",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Relay.both": {
+  "file": "original/Minimum-Trust/Relay.lean",
+  "line": 137,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Relay.priced": {
+  "file": "original/Minimum-Trust/Relay.lean",
+  "line": 158,
+  "kind": "def",
+  "group": "Minimum-Trust/new",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Relay.price": {
+  "file": "original/Minimum-Trust/Relay.lean",
+  "line": 160,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Relay.zero": {
+  "file": "original/Minimum-Trust/Relay.lean",
+  "line": 170,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Human.Spend": {
+  "file": "original/Minimum-Trust/Stop.lean",
+  "line": 6,
+  "kind": "inductive",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be",
+  "axioms": []
+ },
+ "Human.append": {
+  "file": "original/Minimum-Trust/Stop.lean",
+  "line": 11,
+  "kind": "theorem",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be",
+  "axioms": []
+ },
+ "Human.Bounded": {
+  "file": "original/Minimum-Trust/Stop.lean",
+  "line": 16,
+  "kind": "def",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be",
+  "axioms": []
+ },
+ "Human.Rank": {
+  "file": "original/Minimum-Trust/Stop.lean",
+  "line": 19,
+  "kind": "def",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be",
+  "axioms": []
+ },
+ "Human.largest": {
+  "file": "original/Minimum-Trust/Stop.lean",
+  "line": 24,
+  "kind": "theorem",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Human.suffixMax": {
+  "file": "original/Minimum-Trust/Stop.lean",
+  "line": 37,
+  "kind": "theorem",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Human.exactBudget": {
+  "file": "original/Minimum-Trust/Stop.lean",
+  "line": 51,
+  "kind": "theorem",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Human.byDeadline": {
+  "file": "original/Minimum-Trust/Stop.lean",
+  "line": 80,
+  "kind": "theorem",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Game": {
+  "file": "original/Minimum-Trust/Team.lean",
+  "line": 4,
+  "kind": "structure",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": []
+ },
+ "Team.Reach": {
+  "file": "original/Minimum-Trust/Team.lean",
+  "line": 11,
+  "kind": "inductive",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": []
+ },
+ "Team.Run": {
+  "file": "original/Minimum-Trust/Team.lean",
+  "line": 16,
+  "kind": "def",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": []
+ },
+ "Team.Often": {
+  "file": "original/Minimum-Trust/Team.lean",
+  "line": 18,
+  "kind": "def",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": []
+ },
+ "Team.Quiet": {
+  "file": "original/Minimum-Trust/Team.lean",
+  "line": 20,
+  "kind": "def",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": []
+ },
+ "Team.accOfNoChain": {
+  "file": "original/Minimum-Trust/Team.lean",
+  "line": 23,
+  "kind": "theorem",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.prefixing": {
+  "file": "original/Minimum-Trust/Team.lean",
+  "line": 41,
+  "kind": "theorem",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.noQuiet": {
+  "file": "original/Minimum-Trust/Team.lean",
+  "line": 59,
+  "kind": "theorem",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.recurrent": {
+  "file": "original/Minimum-Trust/Team.lean",
+  "line": 67,
+  "kind": "theorem",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Game.play": {
+  "file": "original/Minimum-Trust/Team.lean",
+  "line": 90,
+  "kind": "def",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": []
+ },
+ "Team.Game.edge": {
+  "file": "original/Minimum-Trust/Team.lean",
+  "line": 91,
+  "kind": "def",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": []
+ },
+ "Team.Game.wins": {
+  "file": "original/Minimum-Trust/Team.lean",
+  "line": 92,
+  "kind": "def",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": []
+ },
+ "Team.Game.Cert": {
+  "file": "original/Minimum-Trust/Team.lean",
+  "line": 98,
+  "kind": "structure",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": []
+ },
+ "Team.Game.extract": {
+  "file": "original/Minimum-Trust/Team.lean",
+  "line": 106,
+  "kind": "theorem",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Game.localize": {
+  "file": "original/Minimum-Trust/Team.lean",
+  "line": 112,
+  "kind": "theorem",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Game.implement": {
+  "file": "original/Minimum-Trust/Team.lean",
+  "line": 124,
+  "kind": "theorem",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Game.exactLaw": {
+  "file": "original/Minimum-Trust/Team.lean",
+  "line": 147,
+  "kind": "theorem",
+  "group": "Minimum-Trust/inherited",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Trust.Model": {
+  "file": "original/Minimum-Trust/Trust.lean",
+  "line": 6,
+  "kind": "structure",
+  "group": "Minimum-Trust/new",
+  "sha256": "b2fe2c92dd2fce1bd728c8e636279b6df4907a20d7d8e37ef72458953ef0285d",
+  "axioms": []
+ },
+ "Trust.Model.cost": {
+  "file": "original/Minimum-Trust/Trust.lean",
+  "line": 13,
+  "kind": "def",
+  "group": "Minimum-Trust/new",
+  "sha256": "b2fe2c92dd2fce1bd728c8e636279b6df4907a20d7d8e37ef72458953ef0285d",
+  "axioms": []
+ },
+ "Trust.Model.robust": {
+  "file": "original/Minimum-Trust/Trust.lean",
+  "line": 14,
+  "kind": "def",
+  "group": "Minimum-Trust/new",
+  "sha256": "b2fe2c92dd2fce1bd728c8e636279b6df4907a20d7d8e37ef72458953ef0285d",
+  "axioms": []
+ },
+ "Trust.Model.budget": {
+  "file": "original/Minimum-Trust/Trust.lean",
+  "line": 15,
+  "kind": "def",
+  "group": "Minimum-Trust/new",
+  "sha256": "b2fe2c92dd2fce1bd728c8e636279b6df4907a20d7d8e37ef72458953ef0285d",
+  "axioms": []
+ },
+ "Trust.Model.witness": {
+  "file": "original/Minimum-Trust/Trust.lean",
+  "line": 17,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "b2fe2c92dd2fce1bd728c8e636279b6df4907a20d7d8e37ef72458953ef0285d",
+  "axioms": []
+ },
+ "Trust.Model.hitting": {
+  "file": "original/Minimum-Trust/Trust.lean",
+  "line": 21,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "b2fe2c92dd2fce1bd728c8e636279b6df4907a20d7d8e37ef72458953ef0285d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Trust.Model.exact": {
+  "file": "original/Minimum-Trust/Trust.lean",
+  "line": 35,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "b2fe2c92dd2fce1bd728c8e636279b6df4907a20d7d8e37ef72458953ef0285d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Trust.Model.noAssumption": {
+  "file": "original/Minimum-Trust/Trust.lean",
+  "line": 39,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "b2fe2c92dd2fce1bd728c8e636279b6df4907a20d7d8e37ef72458953ef0285d",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Trust.Model.positive": {
+  "file": "original/Minimum-Trust/Trust.lean",
+  "line": 41,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "b2fe2c92dd2fce1bd728c8e636279b6df4907a20d7d8e37ef72458953ef0285d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Trust.Model.free": {
+  "file": "original/Minimum-Trust/Trust.lean",
+  "line": 51,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "b2fe2c92dd2fce1bd728c8e636279b6df4907a20d7d8e37ef72458953ef0285d",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Trust.Model.essential": {
+  "file": "original/Minimum-Trust/Trust.lean",
+  "line": 64,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "b2fe2c92dd2fce1bd728c8e636279b6df4907a20d7d8e37ef72458953ef0285d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Trust.models": {
+  "file": "original/Minimum-Trust/Trust.lean",
+  "line": 86,
+  "kind": "def",
+  "group": "Minimum-Trust/new",
+  "sha256": "b2fe2c92dd2fce1bd728c8e636279b6df4907a20d7d8e37ef72458953ef0285d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Trust.cannotFree": {
+  "file": "original/Minimum-Trust/Trust.lean",
+  "line": 89,
+  "kind": "theorem",
+  "group": "Minimum-Trust/new",
+  "sha256": "b2fe2c92dd2fce1bd728c8e636279b6df4907a20d7d8e37ef72458953ef0285d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ }
+}

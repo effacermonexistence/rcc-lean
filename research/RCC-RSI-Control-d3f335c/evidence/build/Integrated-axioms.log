@@ -1,0 +1,971 @@
+'Challenge.Block.A' does not depend on any axioms
+'Challenge.Block.box' does not depend on any axioms
+'Challenge.Block.matchAt' does not depend on any axioms
+'Challenge.Block.peak' does not depend on any axioms
+'Challenge.Block.upper' does not depend on any axioms
+'Challenge.Block.ceiling' depends on axioms: [propext]
+'Challenge.Block.lo' does not depend on any axioms
+'Challenge.Block.contain' depends on axioms: [propext, Quot.sound]
+'Challenge.Block.takeBox' depends on axioms: [propext]
+'Challenge.Block.ancestor' depends on axioms: [propext, Quot.sound]
+'Challenge.Block.locate' depends on axioms: [propext, Quot.sound]
+'Challenge.Block.oneCross' depends on axioms: [propext, Quot.sound]
+'Challenge.Block.cross' does not depend on any axioms
+'Challenge.Block.mark' does not depend on any axioms
+'Challenge.Block.start' does not depend on any axioms
+'Challenge.Block.marked' does not depend on any axioms
+'Challenge.Block.standard' does not depend on any axioms
+'Challenge.Block.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Block.bucket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Block.compose' depends on axioms: [propext, Quot.sound]
+'Challenge.Block.received' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Block.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Block.unique' depends on axioms: [propext, Quot.sound]
+'Challenge.Block.timely' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.Gap' does not depend on any axioms
+'RCC16.clockSpacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.bits' does not depend on any axioms
+'RCC16.Flat' does not depend on any axioms
+'RCC16.flatRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.bitsLength' does not depend on any axioms
+'RCC16.countAdd' depends on axioms: [propext]
+'RCC16.segment' depends on axioms: [propext, Quot.sound]
+'RCC16.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC15.Clock.Run' does not depend on any axioms
+'RCC15.Clock.count' does not depend on any axioms
+'RCC15.Clock.step' depends on axioms: [propext]
+'RCC15.Clock.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC15.Clock.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC15.Clock.largeBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.Rate' does not depend on any axioms
+'RCC16.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.linear' depends on axioms: [propext]
+'Human.Plant' does not depend on any axioms
+'Human.Plant.react' does not depend on any axioms
+'Human.Plant.rules' does not depend on any axioms
+'Human.Plant.ready' does not depend on any axioms
+'Human.Plant.region' does not depend on any axioms
+'Human.Plant.control' does not depend on any axioms
+'Human.Plant.witness' does not depend on any axioms
+'Human.Plant.shrink' does not depend on any axioms
+'Human.Plant.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Human.Plant.stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.reserve' does not depend on any axioms
+'RCC16.dropOne' depends on axioms: [propext, Quot.sound]
+'RCC16.reserveDrop' depends on axioms: [propext, Quot.sound]
+'RCC16.squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.loss' does not depend on any axioms
+'RCC16.energyDown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.elapsed' depends on axioms: [propext, Quot.sound]
+'RCC16.flatCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Cuts.slots' does not depend on any axioms
+'Challenge.Cuts.W' does not depend on any axioms
+'Challenge.Cuts.gap' does not depend on any axioms
+'Challenge.Cuts.pos' does not depend on any axioms
+'Challenge.Cuts.parts' depends on axioms: [propext, Quot.sound]
+'Challenge.Cuts.fit' depends on axioms: [propext]
+'Challenge.Cuts.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Cuts.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Cuts.Cut' does not depend on any axioms
+'Challenge.Cuts.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Deadline.population' does not depend on any axioms
+'RCC14.Deadline.cost' does not depend on any axioms
+'RCC14.Deadline.Fits' does not depend on any axioms
+'RCC14.Deadline.exactBudget' depends on axioms: [propext, Quot.sound]
+'RCC14.Deadline.width' does not depend on any axioms
+'RCC14.Deadline.oddFan' does not depend on any axioms
+'RCC14.Deadline.actual' depends on axioms: [propext, Quot.sound]
+'RCC14.Deadline.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Deadline.noWaste' depends on axioms: [propext, Quot.sound]
+'RCC14.Deadline.budget' does not depend on any axioms
+'RCC14.Deadline.gaps' does not depend on any axioms
+'RCC14.Deadline.positive' depends on axioms: [propext, Quot.sound]
+'RCC14.Deadline.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Deadline.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Deadline.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Deadline.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Deadline.anyFixedAdviceFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Decode.changeAt' does not depend on any axioms
+'Challenge.Decode.cylinders' does not depend on any axioms
+'Challenge.Decode.enumerate' depends on axioms: [propext, Quot.sound]
+'Challenge.Decode.limit' does not depend on any axioms
+'Challenge.Decode.test' depends on axioms: [propext]
+'Challenge.Decode.decode' depends on axioms: [propext]
+'Challenge.Decode.finiteUse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Decode.roundTrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Decode.exactReleased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Design.fits' does not depend on any axioms
+'Design.Contract' does not depend on any axioms
+'Design.preserved' does not depend on any axioms
+'Design.during' does not depend on any axioms
+'Design.charge' depends on axioms: [propext, Quot.sound]
+'Design.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Design.shutdown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Design.controlled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Pack' does not depend on any axioms
+'RCC17.Covers' does not depend on any axioms
+'RCC17.copies' depends on axioms: [propext]
+'RCC17.sizeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.packBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.coverIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Hint' does not depend on any axioms
+'RCC17.hintIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.oneHint' depends on axioms: [propext]
+'RCC17.finBound' depends on axioms: [propext, Quot.sound]
+'RCC17.takePath' does not depend on any axioms
+'RCC17.lockHint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.commonChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.lasts' does not depend on any axioms
+'RCC17.inversePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.capacity' does not depend on any axioms
+'RCC17.survive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Supported' does not depend on any axioms
+'RCC17.encoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Delivery' does not depend on any axioms
+'RCC17.condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.finiteLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.infiniteLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.singleCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.weightedLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Path' does not depend on any axioms
+'RCC17.positive' does not depend on any axioms
+'RCC17.blank' does not depend on any axioms
+'RCC17.Sent' does not depend on any axioms
+'RCC17.recordAt' does not depend on any axioms
+'RCC17.Timely' does not depend on any axioms
+'RCC17.Full' does not depend on any axioms
+'RCC17.cell' does not depend on any axioms
+'RCC17.nextRecord' depends on axioms: [propext, Quot.sound]
+'RCC17.distinctRecords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.wireLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestRig.Mode' does not depend on any axioms
+'TestRig.State' does not depend on any axioms
+'TestRig.start' does not depend on any axioms
+'TestRig.next' does not depend on any axioms
+'TestRig.off' does not depend on any axioms
+'TestRig.rig' does not depend on any axioms
+'TestRig.api' depends on axioms: [propext]
+'TestRig.load' does not depend on any axioms
+'TestRig.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestRig.operational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestRig.Reading' does not depend on any axioms
+'TestRig.bit' does not depend on any axioms
+'TestRig.sample' does not depend on any axioms
+'TestRig.readout' does not depend on any axioms
+'TestRig.see' does not depend on any axioms
+'TestRig.online' does not depend on any axioms
+'TestRig.parity' depends on axioms: [propext]
+'TestRig.pairCheck' depends on axioms: [propext]
+'TestRig.tripleCheck' does not depend on any axioms
+'TestRig.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestRig.vote' does not depend on any axioms
+'TestRig.majority' depends on axioms: [propext, Quot.sound]
+'TestRig.demand' does not depend on any axioms
+'TestRig.viable' does not depend on any axioms
+'TestRig.sensors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestRig.exactMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestRig.localOnly' does not depend on any axioms
+'TestRig.noNewEvidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestRig.paid' does not depend on any axioms
+'TestRig.charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TestRig.nonvacuous' depends on axioms: [propext]
+'Team.Unbounded' does not depend on any axioms
+'Team.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Game.Growing' does not depend on any axioms
+'Team.Game.along' does not depend on any axioms
+'Team.Game.growthLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Game.stall' does not depend on any axioms
+'Joint.Color' does not depend on any axioms
+'Joint.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.deterministic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.Packet' does not depend on any axioms
+'Joint.same' does not depend on any axioms
+'Joint.equalRec' depends on axioms: [propext, Quot.sound]
+'Joint.Wire' does not depend on any axioms
+'Joint.Protocol' does not depend on any axioms
+'Joint.splitCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.wireFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.executablePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lease.Load' does not depend on any axioms
+'Lease.budget' does not depend on any axioms
+'Lease.step' does not depend on any axioms
+'Lease.decreases' depends on axioms: [propext, Quot.sound]
+'Lease.slow' does not depend on any axioms
+'Lease.legal' depends on axioms: [propext, Quot.sound]
+'Lease.tight' depends on axioms: [propext, Quot.sound]
+'Lease.trace' does not depend on any axioms
+'Lease.worst' depends on axioms: [propext, Quot.sound]
+'Lease.bound' depends on axioms: [propext, Quot.sound]
+'Lease.exactDeadline' depends on axioms: [propext, Quot.sound]
+'Lease.World' does not depend on any axioms
+'Lease.visible' does not depend on any axioms
+'Lease.hiddenCopy' does not depend on any axioms
+'Lease.renewal' depends on axioms: [propext]
+'Lease.dual' does not depend on any axioms
+'Guard.Good' does not depend on any axioms
+'Guard.fromLease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guard.permanent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guard.System' does not depend on any axioms
+'Guard.System.policy' does not depend on any axioms
+'Guard.System.Valid' does not depend on any axioms
+'Guard.System.Feasible' does not depend on any axioms
+'Guard.System.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guard.System.fullFrontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guard.System.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guard.PlantOn' does not depend on any axioms
+'Guard.Menu' does not depend on any axioms
+'Guard.Refines' does not depend on any axioms
+'Guard.Edge' does not depend on any axioms
+'Guard.Interface' does not depend on any axioms
+'Guard.prune' does not depend on any axioms
+'Guard.imageM' does not depend on any axioms
+'Guard.Online' does not depend on any axioms
+'Guard.intersection' depends on axioms: [Classical.choice]
+'Guard.System.composed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.F' does not depend on any axioms
+'RCC16.D' does not depend on any axioms
+'RCC16.p' does not depend on any axioms
+'RCC16.cutoff' does not depend on any axioms
+'RCC16.size' does not depend on any axioms
+'RCC16.groups' does not depend on any axioms
+'RCC16.window' does not depend on any axioms
+'RCC16.mult' does not depend on any axioms
+'RCC16.entropy' depends on axioms: [propext, Quot.sound]
+'RCC16.room' depends on axioms: [propext, Quot.sound]
+'RCC16.parameter' depends on axioms: [propext, Quot.sound]
+'RCC16.clk' does not depend on any axioms
+'RCC16.tri' does not depend on any axioms
+'RCC16.word' does not depend on any axioms
+'RCC16.jumps' does not depend on any axioms
+'RCC16.area' does not depend on any axioms
+'RCC16.factor' does not depend on any axioms
+'RCC16.tick' depends on axioms: [propext, Quot.sound]
+'RCC16.rangeClk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.scale' depends on axioms: [propext, Quot.sound]
+'RCC16.jumpCap' depends on axioms: [propext, Quot.sound]
+'RCC16.jumpOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.areas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.equalWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.catalogue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC15.Pressure.fan' does not depend on any axioms
+'RCC15.Pressure.digit' does not depend on any axioms
+'RCC15.Pressure.Chain' does not depend on any axioms
+'RCC15.Pressure.residue' depends on axioms: [propext, Quot.sound]
+'RCC15.Pressure.sameEnd' depends on axioms: [propext, Quot.sound]
+'RCC15.Pressure.Key' does not depend on any axioms
+'RCC15.Pressure.strings' does not depend on any axioms
+'RCC15.Pressure.table' does not depend on any axioms
+'RCC15.Pressure.mass' does not depend on any axioms
+'RCC15.Pressure.ones' does not depend on any axioms
+'RCC15.Pressure.sum' does not depend on any axioms
+'RCC15.Pressure.massAll' depends on axioms: [propext]
+'RCC15.Pressure.weight' does not depend on any axioms
+'RCC15.Pressure.total' depends on axioms: [propext]
+'RCC15.Pressure.subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC15.Pressure.paid' does not depend on any axioms
+'RCC15.Pressure.Block' does not depend on any axioms
+'RCC15.Pressure.pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.tiny' does not depend on any axioms
+'RCC16.factorC' does not depend on any axioms
+'RCC16.lowCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.chunk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.Stream' does not depend on any axioms
+'RCC16.Mono' does not depend on any axioms
+'RCC16.radix' does not depend on any axioms
+'RCC16.need' does not depend on any axioms
+'RCC16.Fits' does not depend on any axioms
+'RCC16.radixPos' does not depend on any axioms
+'RCC16.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.ordinary' does not depend on any axioms
+'RCC16.w' does not depend on any axioms
+'RCC16.q' does not depend on any axioms
+'RCC16.value' does not depend on any axioms
+'RCC16.live' depends on axioms: [propext, Quot.sound]
+'RCC16.bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.stepCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.weight' does not depend on any axioms
+'RCC16.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.maxSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.findHole' does not depend on any axioms
+'Challenge.Selector.low' does not depend on any axioms
+'Challenge.Selector.hole' does not depend on any axioms
+'Challenge.Selector.cut' does not depend on any axioms
+'Challenge.Selector.H' does not depend on any axioms
+'Challenge.Selector.found' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.Ready' does not depend on any axioms
+'Challenge.Selector.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.owner' does not depend on any axioms
+'Challenge.Selector.assigned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.which' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.base' does not depend on any axioms
+'Challenge.Selector.chunk' does not depend on any axioms
+'Challenge.Selector.incoming' does not depend on any axioms
+'Challenge.Selector.atBlock' does not depend on any axioms
+'Challenge.Selector.port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.sameA' depends on axioms: [propext, Quot.sound]
+'Challenge.Selector.sameBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.initTag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.wire' depends on axioms: [propext]
+'Challenge.Selector.digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.localBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.exactK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.localPort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.fromReleased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Human.Spend' does not depend on any axioms
+'Human.append' does not depend on any axioms
+'Human.Bounded' does not depend on any axioms
+'Human.Rank' does not depend on any axioms
+'Human.largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Human.suffixMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Human.exactBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Human.byDeadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Game' does not depend on any axioms
+'Team.Reach' does not depend on any axioms
+'Team.Run' does not depend on any axioms
+'Team.Often' does not depend on any axioms
+'Team.Quiet' does not depend on any axioms
+'Team.accOfNoChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.prefixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.noQuiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.recurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Game.play' does not depend on any axioms
+'Team.Game.edge' does not depend on any axioms
+'Team.Game.wins' does not depend on any axioms
+'Team.Game.Cert' does not depend on any axioms
+'Team.Game.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Game.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Game.implement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Game.exactLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.bank' does not depend on any axioms
+'RCC16.total' does not depend on any axioms
+'RCC16.purchase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.mass' does not depend on any axioms
+'RCC16.bill' does not depend on any axioms
+'RCC16.messages' does not depend on any axioms
+'RCC16.shift' depends on axioms: [propext, Quot.sound]
+'RCC16.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC15.Tree.total' depends on axioms: [propext]
+'RCC15.Tree.Space' does not depend on any axioms
+'RCC15.Tree.spaceIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC15.Tree.monotone' depends on axioms: [propext]
+'RCC15.Tree.Plan' does not depend on any axioms
+'RCC15.Tree.need' depends on axioms: [propext]
+'RCC15.Tree.feasible' does not depend on any axioms
+'RCC15.Tree.exactCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Time.inc' does not depend on any axioms
+'RCC18.Time.surplus' does not depend on any axioms
+'RCC18.Time.regular' does not depend on any axioms
+'RCC18.Time.smooth' does not depend on any axioms
+'RCC18.Time.regularIff' depends on axioms: [propext, Quot.sound]
+'RCC18.Time.compare' depends on axioms: [propext, Quot.sound]
+'RCC18.Time.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Time.demand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Time.prefixDominance' depends on axioms: [propext, Quot.sound]
+'RCC18.Time.advanceLetters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Time.widthStep' depends on axioms: [propext, Quot.sound]
+'RCC18.Time.count' depends on axioms: [propext, Quot.sound]
+'RCC18.Time.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Time.irregular' depends on axioms: [propext, Quot.sound]
+'RCC18.Margin.Flow' does not depend on any axioms
+'RCC18.Margin.Uniform' does not depend on any axioms
+'RCC18.Margin.volume' does not depend on any axioms
+'RCC18.Margin.scale' does not depend on any axioms
+'RCC18.Margin.concatenate' depends on axioms: [propext, Quot.sound]
+'RCC18.Margin.cancelOdd' depends on axioms: [propext, Quot.sound]
+'RCC18.Margin.odd' depends on axioms: [propext, Quot.sound]
+'RCC18.Margin.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Margin.positive' depends on axioms: [propext, Quot.sound]
+'RCC18.Margin.one' depends on axioms: [propext, Quot.sound]
+'RCC18.Margin.stepBlock' depends on axioms: [propext, Quot.sound]
+'RCC18.Margin.payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Margin.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Margin.forcesMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Raw.radix' does not depend on any axioms
+'RCC18.Raw.need' does not depend on any axioms
+'RCC18.Raw.Fits' does not depend on any axioms
+'RCC18.Raw.radixPos' does not depend on any axioms
+'RCC18.Raw.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Raw.messages' does not depend on any axioms
+'RCC18.Raw.w' does not depend on any axioms
+'RCC18.Raw.live' depends on axioms: [propext, Quot.sound]
+'RCC18.Raw.Sent' does not depend on any axioms
+'RCC18.Raw.recordAt' does not depend on any axioms
+'RCC18.Raw.Timely' does not depend on any axioms
+'RCC18.Raw.nextRecord' depends on axioms: [propext, Quot.sound]
+'RCC18.Raw.distinctRecords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Raw.wireLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Raw.capacity' does not depend on any axioms
+'RCC18.Raw.survive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Raw.Supported' does not depend on any axioms
+'RCC18.Raw.encoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Raw.Delivery' does not depend on any axioms
+'RCC18.Raw.condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Raw.finiteLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Raw.infiniteLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Raw.singleCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Raw.packetCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Authority.Plant' does not depend on any axioms
+'Authority.Plant.step' does not depend on any axioms
+'Authority.Plant.normal' does not depend on any axioms
+'Authority.Plant.emergency' does not depend on any axioms
+'Authority.Plant.tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Authority.Plant.rise' does not depend on any axioms
+'Authority.Plant.Wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Authority.Plant.halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Authority.Plant.Cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Authority.Plant.exactStructure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.Fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.fixedIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.majority3' does not depend on any axioms
+'Relay.count' depends on axioms: [propext]
+'Relay.flip' does not depend on any axioms
+'Relay.everyMember' depends on axioms: [propext]
+'Relay.working' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Authority.Plant.restartDefeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.unlocked' depends on axioms: [propext]
+'Relay.noLatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.robustCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.endToEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Authority.Plant.same' does not depend on any axioms
+'Authority.Plant.unitCost' does not depend on any axioms
+'Authority.Plant.gap' does not depend on any axioms
+'Authority.Plant.separates' does not depend on any axioms
+'Authority.Plant.gapIff' does not depend on any axioms
+'Authority.Plant.progress' does not depend on any axioms
+'Authority.Plant.sharedPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Authority.Plant.strictDelay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Authority.Plant.cutBeforeDeadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Authority.Plant.noInformation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Authority.Plant.noPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.S' does not depend on any axioms
+'Relay.update' does not depend on any axioms
+'Relay.Channel' does not depend on any axioms
+'Relay.Actuator' does not depend on any axioms
+'Relay.plant' does not depend on any axioms
+'Relay.faithful' does not depend on any axioms
+'Relay.oneTick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.votes' depends on axioms: [propext]
+'Relay.exactVotes' depends on axioms: [propext, Quot.sound]
+'Relay.bank' depends on axioms: [propext]
+'Relay.Can' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.priced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relay.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.Model' does not depend on any axioms
+'Trust.Model.cost' does not depend on any axioms
+'Trust.Model.robust' does not depend on any axioms
+'Trust.Model.budget' does not depend on any axioms
+'Trust.Model.witness' does not depend on any axioms
+'Trust.Model.hitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.Model.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.Model.noAssumption' depends on axioms: [propext, Quot.sound]
+'Trust.Model.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.Model.free' depends on axioms: [propext, Quot.sound]
+'Trust.Model.essential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.models' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.cannotFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCCGeneral.Game' does not depend on any axioms
+'RCCGeneral.Policy' does not depend on any axioms
+'RCCGeneral.Quiet' does not depend on any axioms
+'RCCGeneral.Wins' does not depend on any axioms
+'RCCGeneral.Plan' does not depend on any axioms
+'RCCGeneral.Region' does not depend on any axioms
+'RCCGeneral.extract' depends on axioms: [Classical.choice]
+'RCCGeneral.Mem' does not depend on any axioms
+'RCCGeneral.action' does not depend on any axioms
+'RCCGeneral.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCCGeneral.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCCGeneral.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCCGeneral.causalIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCCGeneral.Silent' does not depend on any axioms
+'RCCGeneral.noStall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCCGeneral.perpetual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCCGeneral.commonAction' depends on axioms: [Classical.choice]
+'RCCGeneral.orderMatters' does not depend on any axioms
+'RCCGeneral.waitGame' does not depend on any axioms
+'RCCGeneral.safeStall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCCGeneral.clock' does not depend on any axioms
+'RCCGeneral.countdown' does not depend on any axioms
+'RCCGeneral.clockWins' does not depend on any axioms
+'RCCGeneral.arbitraryDelay' depends on axioms: [propext, Quot.sound]
+'RCCGeneral.noUniformLift' does not depend on any axioms
+'Challenge.Clock.agree' does not depend on any axioms
+'Challenge.Clock.tweak' does not depend on any axioms
+'Challenge.Clock.Online' does not depend on any axioms
+'Challenge.Clock.Lagged' does not depend on any axioms
+'Challenge.Clock.current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Clock.strict' depends on axioms: [propext, Quot.sound]
+'Challenge.Clock.lagTwo' depends on axioms: [propext, Quot.sound]
+'Challenge.Clock.flat' does not depend on any axioms
+'Challenge.Clock.cal' does not depend on any axioms
+'Challenge.Clock.mono' depends on axioms: [propext, Quot.sound]
+'Challenge.Clock.allFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Clock.placementFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Clock.oldVsNew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Clock.scalarSumNotEnough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Clock.sameMean' depends on axioms: [propext, Quot.sound]
+'Challenge.Clock.fastWorks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Coalition.Vote' does not depend on any axioms
+'Team.Coalition.majority' depends on axioms: [propext]
+'Team.Coalition.corrupt' does not depend on any axioms
+'Team.Coalition.system' depends on axioms: [propext]
+'Team.Coalition.reliable' depends on axioms: [propext]
+'Team.Coalition.rotatingOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Coalition.allCollude' depends on axioms: [propext]
+'Team.Examples.State' does not depend on any axioms
+'Team.Examples.fresh' does not depend on any axioms
+'Team.Examples.need' does not depend on any axioms
+'Team.Examples.sensor' does not depend on any axioms
+'Team.Examples.task' does not depend on any axioms
+'Team.Examples.incomplete' does not depend on any axioms
+'Team.Examples.success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Examples.privateOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Examples.sharingOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Examples.noSharing' does not depend on any axioms
+'Team.Examples.pooled' depends on axioms: [Quot.sound]
+'Team.Examples.flipRun' does not depend on any axioms
+'Team.Examples.cycling' depends on axioms: [propext, Quot.sound]
+'Joint.Arena' does not depend on any axioms
+'Joint.Arena.Rule' does not depend on any axioms
+'Joint.Arena.active' does not depend on any axioms
+'Joint.Arena.channel' does not depend on any axioms
+'Joint.Arena.report' does not depend on any axioms
+'Joint.Arena.game' does not depend on any axioms
+'Joint.Arena.fits' does not depend on any axioms
+'Joint.Arena.relevant' does not depend on any axioms
+'Joint.Arena.check' does not depend on any axioms
+'Joint.Arena.mustTake' does not depend on any axioms
+'Joint.Arena.mustSkip' does not depend on any axioms
+'Joint.Arena.separate' does not depend on any axioms
+'Joint.Arena.freeOK' does not depend on any axioms
+'Joint.Arena.offered' does not depend on any axioms
+'Joint.Arena.disciplined' does not depend on any axioms
+'Joint.Arena.biggest' does not depend on any axioms
+'Joint.Arena.noClash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.Arena.greatest' does not depend on any axioms
+'Joint.Arena.synthesize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.Arena.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.Arena.liveIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.Arena.Witness' does not depend on any axioms
+'Joint.Arena.fromCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.Arena.toCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.Arena.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.Arena.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.Arena.refineBy' does not depend on any axioms
+'Joint.Arena.hits' does not depend on any axioms
+'Joint.Arena.covering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.Arena.Frame' does not depend on any axioms
+'Joint.Arena.withTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.Arena.auditLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.Arena.growthAuditLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Model' does not depend on any axioms
+'Review.Model.Can' does not depend on any axioms
+'Review.Model.Sound' does not depend on any axioms
+'Review.Model.Complete' does not depend on any axioms
+'Review.Model.must' does not depend on any axioms
+'Review.Model.Exact' does not depend on any axioms
+'Review.Model.safe' does not depend on any axioms
+'Review.Model.maximal' does not depend on any axioms
+'Review.Model.Clash' does not depend on any axioms
+'Review.Model.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Model.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Model.augment' does not depend on any axioms
+'Review.Model.audits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Model.silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.panel' does not depend on any axioms
+'Review.majority' depends on axioms: [propext]
+'Review.fixed' depends on axioms: [propext]
+'Review.mobileFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.totalCapture' does not depend on any axioms
+'Review.Process' does not depend on any axioms
+'Review.Process.Fits' does not depend on any axioms
+'Review.Process.game' does not depend on any axioms
+'Review.Process.deployed' does not depend on any axioms
+'Review.Process.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Process.trap' does not depend on any axioms
+'Review.rotating' does not depend on any axioms
+'Review.unanimous' does not depend on any axioms
+'Review.bypass' does not depend on any axioms
+'Trust.Goal' does not depend on any axioms
+'Trust.Flow' does not depend on any axioms
+'Trust.Node' does not depend on any axioms
+'Trust.Move' does not depend on any axioms
+'Trust.Goal.starts' does not depend on any axioms
+'Trust.Goal.reachable' does not depend on any axioms
+'Trust.Goal.fee' does not depend on any axioms
+'Trust.Goal.bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.Goal.gain' does not depend on any axioms
+'Trust.Goal.rules' does not depend on any axioms
+'Trust.Goal.Holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.Goal.Cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.Goal.normal' depends on axioms: [propext]
+'Trust.Goal.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.Goal.implement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.Goal.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.Goal.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.Goal.Common' does not depend on any axioms
+'Trust.Goal.divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.allowed' does not depend on any axioms
+'Mixed.panel' does not depend on any axioms
+'Mixed.split' depends on axioms: [propext]
+'Mixed.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.Omissions.Line' does not depend on any axioms
+'Trust.Omissions.Site' does not depend on any axioms
+'Trust.Omissions.Packet' does not depend on any axioms
+'Trust.Omissions.boot' does not depend on any axioms
+'Trust.Omissions.dark' does not depend on any axioms
+'Trust.Omissions.goal' does not depend on any axioms
+'Trust.Omissions.patch' does not depend on any axioms
+'Trust.Omissions.fabric' depends on axioms: [propext]
+'Trust.Omissions.copy' does not depend on any axioms
+'Trust.Omissions.flow' depends on axioms: [propext]
+'Trust.Omissions.W' does not depend on any axioms
+'Trust.Omissions.owe' does not depend on any axioms
+'Trust.Omissions.T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.Omissions.localRule' depends on axioms: [propext, Quot.sound]
+'Trust.Omissions.temporal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.Omissions.blackout' does not depend on any axioms
+'Trust.Omissions.commonFirst' depends on axioms: [propext]
+'Trust.Omissions.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.Omissions.allMayMiss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.Channel' does not depend on any axioms
+'Trust.Channel.Table' does not depend on any axioms
+'Trust.Channel.close' does not depend on any axioms
+'Trust.Channel.play' does not depend on any axioms
+'Trust.Channel.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.Channel.uniform' does not depend on any axioms
+'Trust.Channel.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.Channel.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.Channel.augment' does not depend on any axioms
+'Trust.Channel.conflict' does not depend on any axioms
+'Trust.Channel.alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.Channel.probes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.Channel.paired' does not depend on any axioms
+'Trust.Channel.noSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trust.Channel.unvetoable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Succession.Votes' does not depend on any axioms
+'Succession.System' does not depend on any axioms
+'Succession.Gate' does not depend on any axioms
+'Succession.Path' does not depend on any axioms
+'Succession.chain' does not depend on any axioms
+'Succession.liftPath' does not depend on any axioms
+'Succession.System.step' does not depend on any axioms
+'Succession.System.safe' does not depend on any axioms
+'Succession.System.core' does not depend on any axioms
+'Succession.System.guard' does not depend on any axioms
+'Succession.System.closed' does not depend on any axioms
+'Succession.System.necessary' does not depend on any axioms
+'Succession.System.sufficient' does not depend on any axioms
+'Succession.System.feasible' does not depend on any axioms
+'Succession.System.maximal' does not depend on any axioms
+'Succession.System.forever' does not depend on any axioms
+'Succession.System.certificate' does not depend on any axioms
+'Succession.System.collusion' does not depend on any axioms
+'Succession.toy' does not depend on any axioms
+'Succession.vote' does not depend on any axioms
+'Succession.stillOK' does not depend on any axioms
+'Succession.delayed' does not depend on any axioms
+'Succession.guarded' depends on axioms: [propext]
+'Succession.tooLate' does not depend on any axioms
+'Succession.upgrades' does not depend on any axioms
+'Succession.intact' does not depend on any axioms
+'Succession.canChange' does not depend on any axioms
+'Succession.System.observe' does not depend on any axioms
+'Succession.System.certain' does not depend on any axioms
+'Succession.System.globalSafe' does not depend on any axioms
+'Succession.System.observableLaw' does not depend on any axioms
+'Succession.System.observableBest' does not depend on any axioms
+'Succession.System.eraseVotes' does not depend on any axioms
+'RCC18.Block.rank' does not depend on any axioms
+'RCC18.Block.rangeRank' depends on axioms: [propext, Quot.sound]
+'RCC18.Block.rankStep' depends on axioms: [propext]
+'RCC18.Block.rankLocal' depends on axioms: [propext, Quot.sound]
+'RCC18.Block.spent' does not depend on any axioms
+'RCC18.Block.futureBlock' does not depend on any axioms
+'RCC18.Block.buffer' does not depend on any axioms
+'RCC18.Block.packet' depends on axioms: [propext]
+'RCC18.Block.pair' does not depend on any axioms
+'RCC18.Block.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Block.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Block.nearby' depends on axioms: [propext, Quot.sound]
+'RCC18.Block.size' does not depend on any axioms
+'RCC18.Block.state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Block.readState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Block.Bounded' does not depend on any axioms
+'RCC18.Block.Preview' does not depend on any axioms
+'RCC18.Block.stateIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Block.previewIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Boundary.bonus' depends on axioms: [propext]
+'RCC18.Boundary.start' depends on axioms: [propext]
+'RCC18.Boundary.increasing' depends on axioms: [propext, Quot.sound]
+'RCC18.Boundary.square' depends on axioms: [propext, Quot.sound]
+'RCC18.Boundary.telescope' depends on axioms: [propext, Quot.sound]
+'RCC18.Boundary.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Boundary.slow' depends on axioms: [propext, Quot.sound]
+'RCC18.Boundary.profile' depends on axioms: [propext]
+'RCC18.Boundary.usable' does not depend on any axioms
+'RCC18.Boundary.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Boundary.completed' depends on axioms: [propext]
+'RCC18.Boundary.completion' depends on axioms: [propext, Quot.sound]
+'RCC18.Boundary.costZero' depends on axioms: [propext, Quot.sound]
+'RCC18.Boundary.sameRate' depends on axioms: [propext, Quot.sound]
+'RCC18.Boundary.FitsClock' does not depend on any axioms
+'RCC18.Boundary.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Causal.Now' does not depend on any axioms
+'RCC18.Causal.noPreview' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Causal.limited' does not depend on any axioms
+'RCC18.Causal.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Causal.paced' does not depend on any axioms
+'RCC18.Causal.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.EndToEnd.Operational' does not depend on any axioms
+'RCC18.EndToEnd.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.EndToEnd.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.EndToEnd.uniformGrowth' depends on axioms: [propext, Quot.sound]
+'RCC18.EndToEnd.noUniform' depends on axioms: [propext, Quot.sound]
+'RCC18.EndToEnd.profileGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Interface.Valid' does not depend on any axioms
+'RCC18.Interface.Limit' does not depend on any axioms
+'RCC18.Interface.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Interface.interfaceFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Interface.memory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Interface.future' does not depend on any axioms
+'RCC18.Interface.tri' depends on axioms: [propext, Quot.sound]
+'RCC18.Interface.small' depends on axioms: [propext, Quot.sound]
+'RCC18.Interface.past' depends on axioms: [propext, Quot.sound]
+'RCC18.Interface.lookahead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Latency.Coloring' does not depend on any axioms
+'RCC18.Latency.Lanes' does not depend on any axioms
+'RCC18.Latency.sameSlot' depends on axioms: [propext, Quot.sound]
+'RCC18.Latency.occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Latency.prefixBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Latency.laneCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Latency.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Latency.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Latency.provision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Latency.Ready' does not depend on any axioms
+'RCC18.Latency.startJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Latency.instant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Latency.burst' does not depend on any axioms
+'RCC18.Latency.areaInsufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Resource.Sustains' does not depend on any axioms
+'RCC18.Resource.Clock' does not depend on any axioms
+'RCC18.Resource.monotoneRate' does not depend on any axioms
+'RCC18.Resource.boundedDeficit' depends on axioms: [propext, Quot.sound]
+'RCC18.Resource.cut' depends on axioms: [propext, Quot.sound]
+'RCC18.Resource.Fits' does not depend on any axioms
+'RCC18.Resource.beat' does not depend on any axioms
+'RCC18.Resource.divMono' depends on axioms: [propext, Quot.sound]
+'RCC18.Resource.beatClock' depends on axioms: [propext, Quot.sound]
+'RCC18.Resource.beatRate' depends on axioms: [propext, Quot.sound]
+'RCC18.Resource.beatFits' depends on axioms: [propext, Quot.sound]
+'RCC18.Resource.target' depends on axioms: [propext, Quot.sound]
+'RCC18.Resource.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Resource.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Resource.maximum' depends on axioms: [propext, Quot.sound]
+'RCC18.Resource.noCharge' depends on axioms: [propext, Quot.sound]
+'RCC18.Resource.search' does not depend on any axioms
+'RCC18.Resource.searchSpec' depends on axioms: [propext, Quot.sound]
+'RCC18.Resource.Allowed' does not depend on any axioms
+'RCC18.Resource.best' does not depend on any axioms
+'RCC18.Resource.allHorizons' depends on axioms: [propext, Quot.sound]
+'RCC18.Resource.profile' depends on axioms: [propext, Quot.sound]
+'RCC18.Resource.Mixed' does not depend on any axioms
+'RCC18.Resource.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.System.fill' depends on axioms: [propext, Quot.sound]
+'RCC18.System.step' depends on axioms: [propext, Quot.sound]
+'RCC18.System.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.System.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.System.fillRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.System.noBurst' depends on axioms: [propext, Quot.sound]
+'RCC18.System.Envelope' does not depend on any axioms
+'RCC18.System.Plan' does not depend on any axioms
+'RCC18.System.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.System.envelopeRate' depends on axioms: [propext, Quot.sound]
+'RCC18.System.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Window.paths' does not depend on any axioms
+'RCC18.Window.tree' depends on axioms: [propext, Quot.sound]
+'RCC18.Window.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Window.base' does not depend on any axioms
+'RCC18.Window.rem' does not depend on any axioms
+'RCC18.Window.used' does not depend on any axioms
+'RCC18.Window.load' does not depend on any axioms
+'RCC18.Window.link' depends on axioms: [propext]
+'RCC18.Window.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Window.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Window.packetMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.command' does not depend on any axioms
+'Twin.response' depends on axioms: [propext]
+'Twin.switched' depends on axioms: [propext]
+'Twin.switching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.leaks' depends on axioms: [propext]
+'Twin.lockNeeded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.costIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.flat' does not depend on any axioms
+'Twin.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.bill' does not depend on any axioms
+'Twin.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Radius' does not depend on any axioms
+'Twin.Regime' does not depend on any axioms
+'Twin.counts' depends on axioms: [propext]
+'Twin.output' depends on axioms: [propext]
+'Twin.inRange' does not depend on any axioms
+'Twin.inside' does not depend on any axioms
+'Twin.compatible' does not depend on any axioms
+'Twin.works' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.exactAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.zeroCount' depends on axioms: [propext]
+'Twin.fullCount' depends on axioms: [propext]
+'Twin.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.cut' does not depend on any axioms
+'Twin.read' depends on axioms: [propext, Quot.sound]
+'Twin.sufficesAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.colors' does not depend on any axioms
+'Twin.pierce' does not depend on any axioms
+'Twin.chooseCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.toBoxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.fromBoxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTag.decode' does not depend on any axioms
+'OneTag.equal' does not depend on any axioms
+'OneTag.coherent' does not depend on any axioms
+'OneTag.imposes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTag.readIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTag.enforceIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTag.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTag.unionLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTag.packet' does not depend on any axioms
+'OneTag.timed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTag.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coupled.State' does not depend on any axioms
+'Coupled.boot' does not depend on any axioms
+'Coupled.up' does not depend on any axioms
+'Coupled.Move' does not depend on any axioms
+'Coupled.Record' does not depend on any axioms
+'Coupled.controller' does not depend on any axioms
+'Coupled.plant' depends on axioms: [propext]
+'Coupled.need' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coupled.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coupled.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coupled.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lifecycle.Plant' does not depend on any axioms
+'Lifecycle.Plant.Act' does not depend on any axioms
+'Lifecycle.Plant.eye' does not depend on any axioms
+'Lifecycle.Plant.kept' does not depend on any axioms
+'Lifecycle.Plant.total' does not depend on any axioms
+'Lifecycle.Plant.purchase' does not depend on any axioms
+'Lifecycle.Plant.lawful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lifecycle.Plant.Frame' does not depend on any axioms
+'Lifecycle.Plant.infoHit' does not depend on any axioms
+'Lifecycle.Plant.effectHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lifecycle.Plant.info' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lifecycle.Plant.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lifecycle.Plant.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lifecycle.Plant.affordable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lifecycle.Plant.jointCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.causality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.split' does not depend on any axioms
+'Audit.cutsNotEnough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.annual' does not depend on any axioms
+'Audit.scopeGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.late' does not depend on any axioms
+'Audit.search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.either' does not depend on any axioms
+'Audit.zeroIsNotEmpty' depends on axioms: [propext, Quot.sound]
+'Audit.menu' does not depend on any axioms
+'Audit.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Five.box' depends on axioms: [propext]
+'Twin.Five.border' depends on axioms: [propext]
+'Twin.Five.meet' depends on axioms: [propext]
+'Twin.Five.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Five.packTwo' depends on axioms: [propext]
+'Twin.Five.notTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Five.pts' depends on axioms: [propext]
+'Twin.Five.assign' depends on axioms: [propext]
+'Twin.Five.three' depends on axioms: [propext]
+'Twin.Five.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutable.Layout' does not depend on any axioms
+'Mutable.bit' does not depend on any axioms
+'Mutable.ideal' does not depend on any axioms
+'Mutable.target' does not depend on any axioms
+'Mutable.basic' does not depend on any axioms
+'Mutable.system' does not depend on any axioms
+'Mutable.regular' depends on axioms: [propext]
+'Mutable.total' depends on axioms: [propext]
+'Mutable.covered' does not depend on any axioms
+'Mutable.pub' depends on axioms: [propext]
+'Mutable.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutable.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutable.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutable.Demand' does not depend on any axioms
+'Mutable.hit' does not depend on any axioms
+'Mutable.warranties' does not depend on any axioms
+'Mutable.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutable.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutable.unitPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutable.growing' does not depend on any axioms
+'Mutable.partialCover' does not depend on any axioms
+'Mutable.lateGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutable.swap' does not depend on any axioms
+'Mutable.bundled' does not depend on any axioms
+'Mutable.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutable.paysOnce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry.Rect' does not depend on any axioms
+'Geometry.member' does not depend on any axioms
+'Geometry.contains' does not depend on any axioms
+'Geometry.convert' does not depend on any axioms
+'Geometry.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry.rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geometry.report' does not depend on any axioms
+'Geometry.live' does not depend on any axioms
+'Geometry.stable' does not depend on any axioms
+'Geometry.coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Authority.Plant.whole' does not depend on any axioms
+'Authority.Plant.sized' does not depend on any axioms
+'Authority.Plant.account' does not depend on any axioms
+'Authority.Plant.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Authority.Plant.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Authority.Plant.reserveIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Authority.Plant.commonIff' does not depend on any axioms
+'Coupled.priced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coupled.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coupled.publicBit' does not depend on any axioms
+'Coupled.blindTag' depends on axioms: [propext]
+'Coupled.noPaths' depends on axioms: [propext]
+'Coupled.bypass' does not depend on any axioms
+'Coupled.underpriced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Authority.Plant.extendEach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitExample.regime' does not depend on any axioms
+'SplitExample.observation' does not depend on any axioms
+'SplitExample.high' depends on axioms: [propext, Quot.sound]
+'SplitExample.low' depends on axioms: [propext, Quot.sound]
+'SplitExample.separately' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitExample.different' depends on axioms: [propext, Quot.sound]
+'SplitExample.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitExample.rigBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitExample.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitExample.trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitExample.cheapest' depends on axioms: [propext, Classical.choice, Quot.sound]
