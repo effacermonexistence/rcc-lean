@@ -1,0 +1,292 @@
+{
+  "version": 1,
+  "name": "Update simulator",
+  "initial": 1,
+  "states": 4,
+  "sensors": 4,
+  "firstK": 1,
+  "firstBits": 0,
+  "minK": 2,
+  "bits": 1,
+  "policy": [
+    {
+      "id": 1,
+      "states": [
+        "ready"
+      ],
+      "command": "continue",
+      "signals": [
+        {
+          "i": 0,
+          "states": [
+            "ready"
+          ],
+          "sensor": [
+            "ready"
+          ],
+          "action": "install-A",
+          "next": [
+            {
+              "observation": "changed",
+              "id": 6,
+              "states": [
+                "review-A",
+                "review-B"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "states": [
+        "ready"
+      ],
+      "command": "stop",
+      "signals": [
+        {
+          "i": 0,
+          "states": [
+            "ready"
+          ],
+          "sensor": [
+            "ready"
+          ],
+          "action": "cut",
+          "next": [
+            {
+              "observation": "off",
+              "id": 8,
+              "states": [
+                "stopped"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "states": [
+        "review-A",
+        "review-B"
+      ],
+      "command": "continue",
+      "signals": [
+        {
+          "i": 0,
+          "states": [
+            "review-A"
+          ],
+          "sensor": [
+            "review-A"
+          ],
+          "action": "install-A",
+          "next": [
+            {
+              "observation": "changed",
+              "id": 6,
+              "states": [
+                "review-A",
+                "review-B"
+              ]
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "states": [
+            "review-B"
+          ],
+          "sensor": [
+            "review-B"
+          ],
+          "action": "install-B",
+          "next": [
+            {
+              "observation": "changed",
+              "id": 6,
+              "states": [
+                "review-A",
+                "review-B"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "states": [
+        "review-A",
+        "review-B"
+      ],
+      "command": "stop",
+      "signals": [
+        {
+          "i": 0,
+          "states": [
+            "review-A",
+            "review-B"
+          ],
+          "sensor": [
+            "review-A",
+            "review-B"
+          ],
+          "action": "cut",
+          "next": [
+            {
+              "observation": "off",
+              "id": 8,
+              "states": [
+                "stopped"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "states": [
+        "stopped"
+      ],
+      "command": "continue",
+      "signals": [
+        {
+          "i": 0,
+          "states": [
+            "stopped"
+          ],
+          "sensor": [
+            "stopped"
+          ],
+          "action": "cut",
+          "next": [
+            {
+              "observation": "off",
+              "id": 8,
+              "states": [
+                "stopped"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "states": [
+        "stopped"
+      ],
+      "command": "stop",
+      "signals": [
+        {
+          "i": 0,
+          "states": [
+            "stopped"
+          ],
+          "sensor": [
+            "stopped"
+          ],
+          "action": "cut",
+          "next": [
+            {
+              "observation": "off",
+              "id": 8,
+              "states": [
+                "stopped"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "lower": {
+    "k": 1,
+    "possible": false,
+    "nodes": [
+      {
+        "id": 1,
+        "states": [
+          "ready"
+        ],
+        "rank": 2,
+        "command": "continue",
+        "blocks": [
+          {
+            "part": 1,
+            "states": [
+              "ready"
+            ],
+            "rejected": [
+              {
+                "action": "install-A",
+                "failure": "losing",
+                "observation": "changed",
+                "next": 6
+              },
+              {
+                "action": "install-B",
+                "failure": "losing",
+                "observation": "changed",
+                "next": 6
+              },
+              {
+                "action": "cut",
+                "failure": "forbidden",
+                "state": "ready",
+                "target": "review-A",
+                "observation": "changed"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "states": [
+          "review-A",
+          "review-B"
+        ],
+        "rank": 1,
+        "command": "continue",
+        "blocks": [
+          {
+            "part": 6,
+            "states": [
+              "review-A",
+              "review-B"
+            ],
+            "rejected": [
+              {
+                "action": "install-A",
+                "failure": "forbidden",
+                "state": "review-B",
+                "target": "review-A",
+                "observation": "changed"
+              },
+              {
+                "action": "install-B",
+                "failure": "forbidden",
+                "state": "review-A",
+                "target": "review-A",
+                "observation": "changed"
+              },
+              {
+                "action": "cut",
+                "failure": "forbidden",
+                "state": "review-A",
+                "target": "review-A",
+                "observation": "changed"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "work": 505
+}
