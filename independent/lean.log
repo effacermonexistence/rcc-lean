@@ -1,0 +1,14 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4  Gap.lean
+c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0  Info.lean
+647d511df6a4bbedeb68a1a48941e66713c7103c6f3ab90a00f6b486eec39652  StaticReduction.lean
+240d44dd5aaae374b77305ee9f3823a2165b768c1a0c8e8deb04bc9fbddc2e29  StopReduction.lean
+'StaticReduction.liveIffCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticReduction.liveIffCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticReduction.liveStaticPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticReduction.liveIffShared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticReduction.zeroDynamic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StopReduction.reachLift' depends on axioms: [propext]
+'StopReduction.counted' depends on axioms: [propext, Quot.sound]
+'StopReduction.winsJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StopReduction.liveJoint' depends on axioms: [propext, Classical.choice, Quot.sound]

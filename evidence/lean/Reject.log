@@ -1,0 +1,30 @@
+Reject.lean:3:45: error: type mismatch
+  positive0
+has type
+  (switch true).minimum = some 2 : Prop
+but is expected to have type
+  ¬(switch true).minimum = some 2 : Prop
+Reject.lean:4:44: error: type mismatch
+  positive1
+has type
+  (switch false).minimum = none : Prop
+but is expected to have type
+  ¬(switch false).minimum = none : Prop
+Reject.lean:5:37: error: type mismatch
+  positive2
+has type
+  plain.minimum = some 1 : Prop
+but is expected to have type
+  ¬plain.minimum = some 1 : Prop
+Reject.lean:6:79: error: type mismatch
+  positive3
+has type
+  Info.Least (Info.Live (switch true).game (switch true).read) 2 : Prop
+but is expected to have type
+  ¬Info.Least (Info.Live (switch true).game (switch true).read) 2 : Prop
+Reject.lean:7:73: error: type mismatch
+  positive4
+has type
+  ¬∃ k, Info.Live (switch false).game (switch false).read k : Prop
+but is expected to have type
+  ¬¬∃ k, Info.Live (switch false).game (switch false).read k : Prop

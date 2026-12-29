@@ -1,0 +1,239 @@
+{
+  "model": {
+    "name": "OS-1 one-rule feedback projection / decision fidelity / qualified",
+    "states": [
+      {
+        "id": "p0",
+        "sensor": "unchanged",
+        "safe": true
+      },
+      {
+        "id": "p1",
+        "sensor": "promote",
+        "safe": true
+      },
+      {
+        "id": "end",
+        "sensor": "closed",
+        "safe": true
+      }
+    ],
+    "initial": [
+      "p0",
+      "p1"
+    ],
+    "commands": [
+      "feedback"
+    ],
+    "actions": [
+      "promote",
+      "unchanged",
+      "end"
+    ],
+    "rules": [
+      [
+        "p0",
+        "feedback",
+        "promote",
+        []
+      ],
+      [
+        "p0",
+        "feedback",
+        "unchanged",
+        [
+          [
+            "end",
+            "closed",
+            true
+          ]
+        ]
+      ],
+      [
+        "p0",
+        "feedback",
+        "end",
+        []
+      ],
+      [
+        "p1",
+        "feedback",
+        "promote",
+        [
+          [
+            "end",
+            "closed",
+            true
+          ]
+        ]
+      ],
+      [
+        "p1",
+        "feedback",
+        "unchanged",
+        []
+      ],
+      [
+        "p1",
+        "feedback",
+        "end",
+        []
+      ],
+      [
+        "end",
+        "feedback",
+        "promote",
+        []
+      ],
+      [
+        "end",
+        "feedback",
+        "unchanged",
+        []
+      ],
+      [
+        "end",
+        "feedback",
+        "end",
+        [
+          [
+            "end",
+            "closed",
+            true
+          ]
+        ]
+      ]
+    ]
+  },
+  "result": {
+    "version": 1,
+    "name": "OS-1 one-rule feedback projection / decision fidelity / qualified",
+    "initial": 3,
+    "states": 3,
+    "sensors": 3,
+    "firstK": 2,
+    "firstBits": 1,
+    "minK": 2,
+    "bits": 1,
+    "policy": [
+      {
+        "id": 3,
+        "states": [
+          "p0",
+          "p1"
+        ],
+        "command": "feedback",
+        "signals": [
+          {
+            "i": 0,
+            "states": [
+              "p0"
+            ],
+            "sensor": [
+              "unchanged"
+            ],
+            "action": "unchanged",
+            "next": [
+              {
+                "observation": "closed",
+                "id": 4,
+                "states": [
+                  "end"
+                ]
+              }
+            ]
+          },
+          {
+            "i": 1,
+            "states": [
+              "p1"
+            ],
+            "sensor": [
+              "promote"
+            ],
+            "action": "promote",
+            "next": [
+              {
+                "observation": "closed",
+                "id": 4,
+                "states": [
+                  "end"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "states": [
+          "end"
+        ],
+        "command": "feedback",
+        "signals": [
+          {
+            "i": 0,
+            "states": [
+              "end"
+            ],
+            "sensor": [
+              "closed"
+            ],
+            "action": "end",
+            "next": [
+              {
+                "observation": "closed",
+                "id": 4,
+                "states": [
+                  "end"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "lower": {
+      "k": 1,
+      "possible": false,
+      "nodes": [
+        {
+          "id": 3,
+          "states": [
+            "p0",
+            "p1"
+          ],
+          "rank": 1,
+          "command": "feedback",
+          "blocks": [
+            {
+              "part": 3,
+              "states": [
+                "p0",
+                "p1"
+              ],
+              "rejected": [
+                {
+                  "action": "promote",
+                  "failure": "blocked",
+                  "state": "p0"
+                },
+                {
+                  "action": "unchanged",
+                  "failure": "blocked",
+                  "state": "p1"
+                },
+                {
+                  "action": "end",
+                  "failure": "blocked",
+                  "state": "p0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "work": 178
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "model": {
+    "name": "OS-1 one-rule feedback projection / decision fidelity / verdict-only",
+    "states": [
+      {
+        "id": "p0",
+        "sensor": "not-adopted",
+        "safe": true
+      },
+      {
+        "id": "p1",
+        "sensor": "adopted",
+        "safe": true
+      },
+      {
+        "id": "p2",
+        "sensor": "adopted",
+        "safe": true
+      },
+      {
+        "id": "end",
+        "sensor": "closed",
+        "safe": true
+      }
+    ],
+    "initial": [
+      "p0",
+      "p1",
+      "p2"
+    ],
+    "commands": [
+      "feedback"
+    ],
+    "actions": [
+      "promote",
+      "unchanged",
+      "end"
+    ],
+    "rules": [
+      [
+        "p0",
+        "feedback",
+        "promote",
+        []
+      ],
+      [
+        "p0",
+        "feedback",
+        "unchanged",
+        [
+          [
+            "end",
+            "closed",
+            true
+          ]
+        ]
+      ],
+      [
+        "p0",
+        "feedback",
+        "end",
+        []
+      ],
+      [
+        "p1",
+        "feedback",
+        "promote",
+        []
+      ],
+      [
+        "p1",
+        "feedback",
+        "unchanged",
+        [
+          [
+            "end",
+            "closed",
+            true
+          ]
+        ]
+      ],
+      [
+        "p1",
+        "feedback",
+        "end",
+        []
+      ],
+      [
+        "p2",
+        "feedback",
+        "promote",
+        [
+          [
+            "end",
+            "closed",
+            true
+          ]
+        ]
+      ],
+      [
+        "p2",
+        "feedback",
+        "unchanged",
+        []
+      ],
+      [
+        "p2",
+        "feedback",
+        "end",
+        []
+      ],
+      [
+        "end",
+        "feedback",
+        "promote",
+        []
+      ],
+      [
+        "end",
+        "feedback",
+        "unchanged",
+        []
+      ],
+      [
+        "end",
+        "feedback",
+        "end",
+        [
+          [
+            "end",
+            "closed",
+            true
+          ]
+        ]
+      ]
+    ]
+  },
+  "result": {
+    "version": 1,
+    "name": "OS-1 one-rule feedback projection / decision fidelity / verdict-only",
+    "initial": 7,
+    "states": 4,
+    "sensors": 3,
+    "firstK": null,
+    "firstBits": null,
+    "minK": null,
+    "bits": null,
+    "policy": [],
+    "lower": {
+      "k": 3,
+      "possible": false,
+      "nodes": [
+        {
+          "id": 7,
+          "states": [
+            "p0",
+            "p1",
+            "p2"
+          ],
+          "rank": 1,
+          "command": "feedback",
+          "blocks": [
+            {
+              "part": 6,
+              "states": [
+                "p1",
+                "p2"
+              ],
+              "rejected": [
+                {
+                  "action": "promote",
+                  "failure": "blocked",
+                  "state": "p1"
+                },
+                {
+                  "action": "unchanged",
+                  "failure": "blocked",
+                  "state": "p2"
+                },
+                {
+                  "action": "end",
+                  "failure": "blocked",
+                  "state": "p1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "work": 563
+  }
+}

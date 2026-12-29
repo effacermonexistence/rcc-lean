@@ -1,0 +1,208 @@
+DriftGuard.emptyMass {I : Type} (is : List I) (A : DriftGuard.Mask I) : DriftGuard.mass A DriftGuard.nilV is = 0
+DriftGuard.included {I : Type} (is : List I) (A : DriftGuard.Mask I) (x : DriftGuard.Vec I) {B : DriftGuard.Mask I}
+  (l : DriftGuard.sub A B) : DriftGuard.mass A x is ≤ DriftGuard.mass B x is
+DriftGuard.total {I : Type} (is : List I) (A : DriftGuard.Mask I) (x : DriftGuard.Vec I) :
+  DriftGuard.mass A x is ≤ DriftGuard.mass DriftGuard.all x is
+DriftGuard.add {I : Type} (is : List I) (A : DriftGuard.Mask I) (x y : DriftGuard.Vec I) :
+  DriftGuard.mass A (fun i => x i + y i) is = DriftGuard.mass A x is + DriftGuard.mass A y is
+DriftGuard.Pulse.activeSub {I : Type} (A : DriftGuard.Mask I) (x : DriftGuard.Vec I) {is : List I}
+  (e : DriftGuard.Pulse is) : DriftGuard.sub (e.active A x) A
+DriftGuard.Pulse.peakEq {I : Type} (A : DriftGuard.Mask I) (x : DriftGuard.Vec I) {is : List I}
+  (e : DriftGuard.Pulse is) :
+  DriftGuard.mass A (e.peak x) is = DriftGuard.mass (e.route.back A) x is + DriftGuard.mass A e.fresh is
+DriftGuard.Pulse.lower {I : Type} (A : DriftGuard.Mask I) (x : DriftGuard.Vec I) {is : List I} (e : DriftGuard.Pulse is)
+  {B : DriftGuard.Mask I} (s : DriftGuard.sub B A) :
+  DriftGuard.mass (e.route.back B) x is + DriftGuard.mass B e.fresh is ≤
+    DriftGuard.mass A (e.after x) is + DriftGuard.mass B e.repair is
+DriftGuard.Pulse.attain {I : Type} (A : DriftGuard.Mask I) (x : DriftGuard.Vec I) {is : List I}
+  (e : DriftGuard.Pulse is) :
+  DriftGuard.mass (e.route.back (e.active A x)) x is + DriftGuard.mass (e.active A x) e.fresh is =
+    DriftGuard.mass A (e.after x) is + DriftGuard.mass (e.active A x) e.repair is
+DriftGuard.Pulse.exactTest {I : Type} (A : DriftGuard.Mask I) (x : DriftGuard.Vec I) {is : List I}
+  (e : DriftGuard.Pulse is) (k : Nat) :
+  DriftGuard.mass A (e.after x) is ≤ k ↔
+    ∀ (B : DriftGuard.Mask I),
+      DriftGuard.sub B A →
+        DriftGuard.mass (e.route.back B) x is + DriftGuard.mass B e.fresh is ≤ k + DriftGuard.mass B e.repair is
+DriftGuard.maximum (P : Nat → Prop) (h : ∃ k, P k) (m : Nat) (b : ∀ (k : Nat), P k → k ≤ m) :
+  ∃ k, P k ∧ ∀ (j : Nat), P j → j ≤ k
+DriftGuard.Game.dominates {I S O U E : Type} {is : List I} (G : DriftGuard.Game is S O U E) (p : O → U) {W : S → Prop}
+  {H : DriftGuard.Game.Profile S I} (k : G.Cert p W H) {s : S} {x : DriftGuard.Vec I} (a : G.Path p s x) :
+  W s ∧ ∀ (A : DriftGuard.Mask I), DriftGuard.mass A x is ≤ H s A
+DriftGuard.Game.sound {I S O U E : Type} {is : List I} (G : DriftGuard.Game is S O U E) (p : O → U) {W : S → Prop}
+  {H : DriftGuard.Game.Profile S I} (k : G.Cert p W H) : G.Safe p
+DriftGuard.Game.extract {I S O U E : Type} {is : List I} (G : DriftGuard.Game is S O U E) (p : O → U) (ok : G.Safe p) :
+  ∃ W H, G.Cert p W H ∧ G.Tight p W H
+DriftGuard.Game.least {I S O U E : Type} {is : List I} (G : DriftGuard.Game is S O U E) (p : O → U) {W : S → Prop}
+  {H : DriftGuard.Game.Profile S I} {W' : S → Prop} {H' : DriftGuard.Game.Profile S I} (m : G.Tight p W H)
+  (k : G.Cert p W' H') {s : S} (v : W s) : W' s ∧ ∀ (A : DriftGuard.Mask I), H s A ≤ H' s A
+DriftGuard.Game.fixed {I S O U E : Type} {is : List I} (G : DriftGuard.Game is S O U E) (p : O → U) :
+  G.Safe p ↔ ∃ W H, G.Cert p W H
+DriftGuard.Game.design {I S O U E : Type} {is : List I} (G : DriftGuard.Game is S O U E) : (∃ p, G.Safe p) ↔ G.Uniform
+DriftGuard.Continuation.step {I : Type} (is : List I) {P Q : DriftGuard.Continuation.Worlds I}
+  (a : DriftGuard.Continuation.dominates is P Q) (n : ∃ x, Q x) (e : DriftGuard.Pulse is) :
+  DriftGuard.Continuation.dominates is (DriftGuard.Continuation.shift is P e) (DriftGuard.Continuation.shift is Q e)
+DriftGuard.Continuation.forward {I : Type} (is : List I) {P Q : DriftGuard.Continuation.Worlds I}
+  (a : DriftGuard.Continuation.dominates is P Q) (n : ∃ x, Q x) : DriftGuard.Continuation.tests is P Q
+DriftGuard.Continuation.project {I : Type} (is : List I) (A : DriftGuard.Mask I) (x : DriftGuard.Vec I) (k : Nat)
+  (h : DriftGuard.mass DriftGuard.all x is ≤ k) :
+  DriftGuard.mass DriftGuard.all ((DriftGuard.Continuation.isolate is A k).after x) is = DriftGuard.mass A x is
+DriftGuard.Continuation.backward {I : Type} (is : List I) {P Q : DriftGuard.Continuation.Worlds I}
+  (a : DriftGuard.Continuation.tests is P Q) (u : DriftGuard.Continuation.bounded is P)
+  (v : DriftGuard.Continuation.bounded is Q) : DriftGuard.Continuation.dominates is P Q
+DriftGuard.Continuation.equivalence {I : Type} (is : List I) {P Q : DriftGuard.Continuation.Worlds I}
+  (u : DriftGuard.Continuation.bounded is P) (v : DriftGuard.Continuation.bounded is Q) (n : ∃ x, Q x) :
+  DriftGuard.Continuation.dominates is P Q ↔ DriftGuard.Continuation.tests is P Q
+DriftGuard.Floor.size {I : Type} (is : List I) (A : DriftGuard.Mask I) : DriftGuard.Floor.card is A ≤ is.length
+DriftGuard.Floor.strictValue {i j n : Nat} (a : i < j) (b : j ≤ n) :
+  DriftGuard.Floor.value n i < DriftGuard.Floor.value n j
+DriftGuard.Floor.intersection {I : Type} (is : List I) (A B : DriftGuard.Mask I) :
+  DriftGuard.mass B (DriftGuard.Floor.point is A) is =
+    (DriftGuard.Floor.card is fun i => A i && B i) * (2 * is.length + 1 - DriftGuard.Floor.card is A)
+DriftGuard.Floor.diag {I : Type} (is : List I) (A : DriftGuard.Mask I) :
+  DriftGuard.mass A (DriftGuard.Floor.point is A) is = DriftGuard.Floor.score is A
+DriftGuard.Floor.totalBound {I : Type} (is : List I) (A : DriftGuard.Mask I) :
+  DriftGuard.mass DriftGuard.all (DriftGuard.Floor.point is A) is ≤ is.length * (is.length + 1)
+DriftGuard.Floor.agrees {I : Type} (is : List I) {A B : DriftGuard.Mask I} (s : DriftGuard.sub A B)
+  (z : DriftGuard.Floor.card is A = DriftGuard.Floor.card is B) (i : I) : i ∈ is → A i = B i
+DriftGuard.Floor.strictCross {I : Type} (is : List I) (cover : ∀ (i : I), i ∈ is) (A B : DriftGuard.Mask I)
+  (p : 0 < DriftGuard.Floor.card is B) (ne : A ≠ B) :
+  DriftGuard.mass B (DriftGuard.Floor.point is A) is < DriftGuard.Floor.score is B
+DriftGuard.Floor.boundedLanguage {I : Type} (is : List I) (f : DriftGuard.Floor.Bit is → Prop) :
+  DriftGuard.Continuation.permits is (DriftGuard.Floor.language is f) DriftGuard.all (is.length * (is.length + 1))
+DriftGuard.Floor.recoverBit {I : Type} (is : List I) (cover : ∀ (i : I), i ∈ is) (f : DriftGuard.Floor.Bit is → Prop)
+  (B : DriftGuard.Floor.Bit is) :
+  DriftGuard.Continuation.permits is (DriftGuard.Floor.language is f) B.val (DriftGuard.Floor.score is B.val - 1) ↔ ¬f B
+DriftGuard.Floor.futureBit {I : Type} (is : List I) (cover : ∀ (i : I), i ∈ is) (f : DriftGuard.Floor.Bit is → Prop)
+  (B : DriftGuard.Floor.Bit is) :
+  DriftGuard.Continuation.permits is
+      (DriftGuard.Continuation.follow is (DriftGuard.Floor.language is f)
+        [DriftGuard.Continuation.isolate is B.val (is.length * (is.length + 1))])
+      DriftGuard.all (DriftGuard.Floor.score is B.val - 1) ↔
+    ¬f B
+DriftGuard.Floor.injective {I : Type} (is : List I) (cover : ∀ (i : I), i ∈ is) {M : Type}
+  (encode : DriftGuard.Continuation.Worlds I → M)
+  (exact : ∀ (P Q : DriftGuard.Continuation.Worlds I), encode P = encode Q → DriftGuard.Continuation.tests is P Q)
+  (f g : DriftGuard.Floor.Bit is → Prop)
+  (e : encode (DriftGuard.Floor.language is f) = encode (DriftGuard.Floor.language is g)) : f = g
+DriftGuard.Floor.listed {n : Nat} (i : Fin n) : i ∈ DriftGuard.Floor.sites n
+DriftGuard.Floor.number {i j n : Nat} (x : i < 2 ^ n) (y : j < 2 ^ n)
+  (a : ∀ (t : Nat), t < n → i.testBit t = j.testBit t) : i = j
+DriftGuard.Floor.positiveAt {I : Type} {A : DriftGuard.Mask I} {i : I} {xs : List I} (h : i ∈ xs) (a : A i = true) :
+  0 < DriftGuard.Floor.card xs A
+DriftGuard.Floor.selectEq {n : Nat} (i j : Fin (2 ^ n - 1))
+  (e : DriftGuard.Floor.select i = DriftGuard.Floor.select j) : i = j
+DriftGuard.Floor.setAtEq {n : Nat} (x y : Fin (2 ^ (2 ^ n - 1)))
+  (e : DriftGuard.Floor.setAt x = DriftGuard.Floor.setAt y) : x = y
+DriftGuard.Floor.finiteCode {m n : Nat} (f : Fin m → Fin n) (u : ∀ (i j : Fin m), f i = f j → i = j) : m ≤ n
+DriftGuard.Floor.memory (n b : Nat) (encode : DriftGuard.Continuation.Worlds (Fin n) → Fin (2 ^ b))
+  (exact :
+    ∀ (P Q : DriftGuard.Continuation.Worlds (Fin n)),
+      DriftGuard.Floor.small n P →
+        DriftGuard.Floor.small n Q →
+          encode P = encode Q → DriftGuard.Continuation.tests (DriftGuard.Floor.sites n) P Q) :
+  2 ^ n - 1 ≤ b
+DriftGuard.sensor (n f : Nat) : Endo.Sensors.reads (Endo.Example.countVotes n f) DriftGuard.decode ↔ 2 * f + 1 ≤ n
+DriftGuard.threshold (n m f e : Nat) : DriftGuard.faithful n m f e ↔ 2 * f + 1 ≤ n ∧ 2 * e + 1 ≤ m
+DriftGuard.passing {I : Type} {is : List I} (b : DriftGuard.Banks I) (x : DriftGuard.Vec I) :
+  DriftGuard.passes is b x ↔ ∀ (A : DriftGuard.Mask I), DriftGuard.budget b A (DriftGuard.mass A x is)
+DriftGuard.smallBank {I : Type} (b : DriftGuard.Banks I) (A : DriftGuard.Mask I) (m n : Nat) (l : m ≤ n)
+  (k : DriftGuard.budget b A n) : DriftGuard.budget b A m
+DriftGuard.Design.nested {I V O U E : Type} {is : List I} (D : DriftGuard.Design is V O U E) :
+  Endo.Sensors.Nested D.ports.plant D.ports.data
+DriftGuard.Design.readyIff {I V O U E : Type} {is : List I} (D : DriftGuard.Design is V O U E) (s : Nat × V)
+  (x : DriftGuard.Vec I) :
+  Mutable.ready D.expanded D.ports D.spec s.fst (s, x) ↔
+    ∀ (A : DriftGuard.Mask I), D.steady s A (DriftGuard.mass A x is)
+DriftGuard.Design.paths {I V O U E : Type} {is : List I} (D : DriftGuard.Design is V O U E) (p : O → U) (s : Nat × V)
+  (x : DriftGuard.Vec I) : D.game.Path p s x ↔ Mutable.Visit D.expanded (D.installedLaw p) s.fst (s, x)
+DriftGuard.Design.clock {I V O U E : Type} {is : List I} (D : DriftGuard.Design is V O U E) (p : O → U) {g : Nat}
+  {y : (Nat × V) × DriftGuard.Vec I} (a : Mutable.Visit D.expanded (D.installedLaw p) g y) : y.fst.fst = g
+DriftGuard.Design.law {I V O U E : Type} {is : List I} (D : DriftGuard.Design is V O U E) (p : O → U) [Nonempty E] :
+  D.authority p ↔ D.game.Safe p
+DriftGuard.Design.main {I V O U E : Type} {is : List I} (D : DriftGuard.Design is V O U E) [Nonempty E] :
+  (∃ q, D.authority q) ↔ D.game.Uniform
+DriftGuard.Design.sharp {I V O U E : Type} {is : List I} (D : DriftGuard.Design is V O U E) (p : O → U) [Nonempty E]
+  (h : D.authority p) :
+  ∃ W H,
+    D.game.Cert p W H ∧
+      D.game.Tight p W H ∧
+        ∀ (W' : Nat × V → Prop) (H' : DriftGuard.Game.Profile (Nat × V) I),
+          D.game.Cert p W' H' → ∀ (s : Nat × V), W s → ∀ (A : DriftGuard.Mask I), H s A ≤ H' s A
+DriftGuard.Alternating.sum (x : DriftGuard.Vec Bool) :
+  DriftGuard.mass DriftGuard.all x DriftGuard.Alternating.lanes = DriftGuard.Alternating.size x
+DriftGuard.Alternating.Param.reviewAt (p : DriftGuard.Alternating.Param) (g y : Nat) :
+  p.design.review (g, g) y ↔ 4 * (g + 1) ≤ p.deadline g ∧ p.cost * (3 * (g + 1)) ≤ p.life ∧ 6 * g + 2 * y ≤ p.slope * g
+DriftGuard.Alternating.Param.quota (p : DriftGuard.Alternating.Param) (g : Nat) (x : DriftGuard.Vec Bool) :
+  (∀ (A : DriftGuard.Mask Bool), p.design.game.floor (g, g) A (DriftGuard.mass A x DriftGuard.Alternating.lanes)) ↔
+    2 * DriftGuard.Alternating.size x + 1 ≤ p.steady ∧ p.design.review (g, g) (DriftGuard.Alternating.size x)
+DriftGuard.Alternating.Param.cap (p : DriftGuard.Alternating.Param) (s : Nat × Nat) (a e : Bool)
+  (x : DriftGuard.Vec Bool) :
+  (∀ (A : DriftGuard.Mask Bool), p.design.game.during s a e A (DriftGuard.mass A x DriftGuard.Alternating.lanes)) ↔
+    2 * DriftGuard.Alternating.size x + 1 ≤ p.bridge
+DriftGuard.Alternating.Param.atPeak (p : DriftGuard.Alternating.Param) (g : Nat) (a e : Bool)
+  (x : DriftGuard.Vec Bool) :
+  DriftGuard.Alternating.size ((p.pulse g a e).peak x) =
+    DriftGuard.Alternating.size x + p.transient + if g % 2 = 0 then p.amount a else 0
+DriftGuard.Alternating.Param.service (p : DriftGuard.Alternating.Param) (g : Nat) (a e : Bool) (x : DriftGuard.Vec Bool)
+  (i : Bool) : (p.pulse g a e).after x i = if g % 2 = 0 then x i + if i = e then p.amount a else 0 else x i - p.repair
+DriftGuard.Alternating.Param.visit (p : DriftGuard.Alternating.Param) (a : Bool) (n : Nat) :
+  p.design.game.Path (fun x => a) (n, n) (p.line a n)
+DriftGuard.Alternating.Param.cycles (p : DriftGuard.Alternating.Param) (a : Bool) (n : Nat) :
+  p.line a (2 * n) false = n * (p.amount a - p.repair)
+DriftGuard.Alternating.Param.needed (p : DriftGuard.Alternating.Param) (a : Bool) (h : p.design.game.Safe fun x => a) :
+  p.targets a
+DriftGuard.Alternating.Param.bounded (p : DriftGuard.Alternating.Param) (a : Bool) (h : p.amount a ≤ p.repair)
+  {s : Nat × Nat} {x : DriftGuard.Vec Bool} (k : p.design.game.Path (fun x => a) s x) :
+  s.snd = s.fst ∧ DriftGuard.Alternating.size x ≤ if s.fst % 2 = 0 then 0 else p.amount a
+DriftGuard.Alternating.Param.enough (p : DriftGuard.Alternating.Param) (a : Bool) (h : p.targets a) :
+  p.design.game.Safe fun x => a
+DriftGuard.Alternating.Param.ruleIff (p : DriftGuard.Alternating.Param) (a : Bool) :
+  (p.design.authority fun x => a) ↔ p.targets a
+DriftGuard.Alternating.Param.optimum (p : DriftGuard.Alternating.Param) :
+  (∃ q, p.design.authority q) ↔
+    p.a ≤ p.repair ∧
+      2 * p.a + 1 ≤ p.steady ∧
+        2 * (p.a + p.transient) + 1 ≤ p.bridge ∧
+          6 + 2 * p.a ≤ p.slope ∧ p.cost = 0 ∧ ∀ (g : Nat), 4 * (g + 1) ≤ p.deadline g
+DriftGuard.Alternating.sustainable : DriftGuard.Alternating.sample.design.authority fun x => false
+DriftGuard.Alternating.aggressive : ¬DriftGuard.Alternating.sample.design.authority fun x => true
+DriftGuard.Alternating.repairGap :
+  ¬∃ q,
+      (let __src := DriftGuard.Alternating.sample;
+            { a := __src.a, transient := __src.transient, repair := 1, steady := __src.steady, bridge := __src.bridge,
+              slope := __src.slope, cost := __src.cost, life := __src.life,
+              deadline := __src.deadline }).design.authority
+        q
+DriftGuard.Alternating.bridgeGap :
+  ¬∃ q,
+      (let __src := DriftGuard.Alternating.sample;
+            { a := __src.a, transient := __src.transient, repair := __src.repair, steady := __src.steady, bridge := 6,
+              slope := __src.slope, cost := __src.cost, life := __src.life,
+              deadline := __src.deadline }).design.authority
+        q
+DriftGuard.Alternating.slopeGap :
+  ¬∃ q,
+      (let __src := DriftGuard.Alternating.sample;
+            { a := __src.a, transient := __src.transient, repair := __src.repair, steady := __src.steady,
+              bridge := __src.bridge, slope := 9, cost := __src.cost, life := __src.life,
+              deadline := __src.deadline }).design.authority
+        q
+DriftGuard.Refute.rectangle :
+  (∀ (i : Bool) (k : Nat),
+      (∀ (x : DriftGuard.Vec Bool), DriftGuard.Refute.apart x → x i ≤ k) ↔
+        ∀ (x : DriftGuard.Vec Bool), DriftGuard.Refute.together x → x i ≤ k) ∧
+    DriftGuard.Continuation.permits DriftGuard.Alternating.lanes DriftGuard.Refute.apart DriftGuard.all 2 ∧
+      ¬DriftGuard.Continuation.permits DriftGuard.Alternating.lanes DriftGuard.Refute.together DriftGuard.all 2
+DriftGuard.Refute.copies :
+  DriftGuard.Continuation.dominates DriftGuard.Alternating.lanes DriftGuard.Refute.thick DriftGuard.Refute.thin ∧
+    DriftGuard.Continuation.dominates DriftGuard.Alternating.lanes DriftGuard.Refute.thin DriftGuard.Refute.thick ∧
+      (∀ (x : DriftGuard.Vec Bool), DriftGuard.Refute.thin x → DriftGuard.Refute.amplified x ≤ 5) ∧
+        ¬∀ (x : DriftGuard.Vec Bool), DriftGuard.Refute.thick x → DriftGuard.Refute.amplified x ≤ 5
+DriftGuard.Refute.surge {I V O U E : Type} {is : List I} [Nonempty E] (D : DriftGuard.Design is V O U E)
+  (openBurst :
+    ∀ (a : U),
+      ∃ e,
+        (D.transition D.game.start a e).sense ≤
+          2 * DriftGuard.mass DriftGuard.all (D.burst D.game.start a e).fresh is) :
+  ¬∃ p, D.authority p

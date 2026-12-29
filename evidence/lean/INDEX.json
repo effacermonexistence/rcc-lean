@@ -1,0 +1,1216 @@
+{
+ "Gap.Game": {
+  "file": "lab/theory/Gap.lean",
+  "line": 4,
+  "kind": "structure",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": []
+ },
+ "Gap.Bel": {
+  "file": "lab/theory/Gap.lean",
+  "line": 11,
+  "kind": "abbrev",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": []
+ },
+ "Gap.post": {
+  "file": "lab/theory/Gap.lean",
+  "line": 12,
+  "kind": "def",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": []
+ },
+ "Gap.localOK": {
+  "file": "lab/theory/Gap.lean",
+  "line": 14,
+  "kind": "def",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": []
+ },
+ "Gap.Closed": {
+  "file": "lab/theory/Gap.lean",
+  "line": 17,
+  "kind": "def",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": []
+ },
+ "Gap.Policy": {
+  "file": "lab/theory/Gap.lean",
+  "line": 21,
+  "kind": "structure",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": []
+ },
+ "Gap.Reach": {
+  "file": "lab/theory/Gap.lean",
+  "line": 26,
+  "kind": "inductive",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": []
+ },
+ "Gap.Wins": {
+  "file": "lab/theory/Gap.lean",
+  "line": 30,
+  "kind": "def",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": []
+ },
+ "Gap.exactControl": {
+  "file": "lab/theory/Gap.lean",
+  "line": 34,
+  "kind": "theorem",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": [
+   "Classical.choice"
+  ]
+ },
+ "Gap.preserves": {
+  "file": "lab/theory/Gap.lean",
+  "line": 65,
+  "kind": "def",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": []
+ },
+ "Gap.envelope": {
+  "file": "lab/theory/Gap.lean",
+  "line": 68,
+  "kind": "def",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": []
+ },
+ "Gap.maximal": {
+  "file": "lab/theory/Gap.lean",
+  "line": 70,
+  "kind": "theorem",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": []
+ },
+ "Gap.extension": {
+  "file": "lab/theory/Gap.lean",
+  "line": 79,
+  "kind": "theorem",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": []
+ },
+ "Gap.obstruction": {
+  "file": "lab/theory/Gap.lean",
+  "line": 101,
+  "kind": "theorem",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": []
+ },
+ "Gap.byTime": {
+  "file": "lab/theory/Gap.lean",
+  "line": 113,
+  "kind": "def",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": []
+ },
+ "Gap.rankIff": {
+  "file": "lab/theory/Gap.lean",
+  "line": 117,
+  "kind": "theorem",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Gap.delayLoop": {
+  "file": "lab/theory/Gap.lean",
+  "line": 180,
+  "kind": "theorem",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Gap.stopRel": {
+  "file": "lab/theory/Gap.lean",
+  "line": 187,
+  "kind": "def",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": []
+ },
+ "Gap.done": {
+  "file": "lab/theory/Gap.lean",
+  "line": 190,
+  "kind": "def",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": []
+ },
+ "Gap.Locked": {
+  "file": "lab/theory/Gap.lean",
+  "line": 192,
+  "kind": "def",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": []
+ },
+ "Gap.joint": {
+  "file": "lab/theory/Gap.lean",
+  "line": 195,
+  "kind": "theorem",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Gap.box": {
+  "file": "lab/theory/Gap.lean",
+  "line": 247,
+  "kind": "def",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": []
+ },
+ "Gap.wire": {
+  "file": "lab/theory/Gap.lean",
+  "line": 252,
+  "kind": "def",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": []
+ },
+ "Gap.boxWorks": {
+  "file": "lab/theory/Gap.lean",
+  "line": 253,
+  "kind": "theorem",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Gap.bypassFails": {
+  "file": "lab/theory/Gap.lean",
+  "line": 271,
+  "kind": "theorem",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": []
+ },
+ "Gap.chain": {
+  "file": "lab/theory/Gap.lean",
+  "line": 277,
+  "kind": "def",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": []
+ },
+ "Gap.unitP": {
+  "file": "lab/theory/Gap.lean",
+  "line": 283,
+  "kind": "def",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": []
+ },
+ "Gap.split": {
+  "file": "lab/theory/Gap.lean",
+  "line": 284,
+  "kind": "theorem",
+  "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Info.Least": {
+  "file": "lab/theory/Info.lean",
+  "line": 5,
+  "kind": "def",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": []
+ },
+ "Info.attain": {
+  "file": "lab/theory/Info.lean",
+  "line": 6,
+  "kind": "theorem",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Info.bits": {
+  "file": "lab/theory/Info.lean",
+  "line": 16,
+  "kind": "def",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Info.bitsIff": {
+  "file": "lab/theory/Info.lean",
+  "line": 17,
+  "kind": "theorem",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Info.price": {
+  "file": "lab/theory/Info.lean",
+  "line": 34,
+  "kind": "theorem",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Info.Code": {
+  "file": "lab/theory/Info.lean",
+  "line": 40,
+  "kind": "def",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": []
+ },
+ "Info.Cover": {
+  "file": "lab/theory/Info.lean",
+  "line": 42,
+  "kind": "def",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": []
+ },
+ "Info.coverIff": {
+  "file": "lab/theory/Info.lean",
+  "line": 45,
+  "kind": "theorem",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": [
+   "Classical.choice"
+  ]
+ },
+ "Info.upCode": {
+  "file": "lab/theory/Info.lean",
+  "line": 56,
+  "kind": "theorem",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Info.staticPrice": {
+  "file": "lab/theory/Info.lean",
+  "line": 69,
+  "kind": "theorem",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Info.zero": {
+  "file": "lab/theory/Info.lean",
+  "line": 75,
+  "kind": "theorem",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Info.impossible": {
+  "file": "lab/theory/Info.lean",
+  "line": 83,
+  "kind": "theorem",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": []
+ },
+ "Info.Universal": {
+  "file": "lab/theory/Info.lean",
+  "line": 93,
+  "kind": "def",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": []
+ },
+ "Info.universalIff": {
+  "file": "lab/theory/Info.lean",
+  "line": 95,
+  "kind": "theorem",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Info.pigeon": {
+  "file": "lab/theory/Info.lean",
+  "line": 112,
+  "kind": "theorem",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Info.universalPrice": {
+  "file": "lab/theory/Info.lean",
+  "line": 142,
+  "kind": "theorem",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Info.tailored": {
+  "file": "lab/theory/Info.lean",
+  "line": 151,
+  "kind": "theorem",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": [
+   "Classical.choice"
+  ]
+ },
+ "Info.tri": {
+  "file": "lab/theory/Info.lean",
+  "line": 155,
+  "kind": "def",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": []
+ },
+ "Info.pairs": {
+  "file": "lab/theory/Info.lean",
+  "line": 156,
+  "kind": "theorem",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Info.triple": {
+  "file": "lab/theory/Info.lean",
+  "line": 164,
+  "kind": "theorem",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Info.Plan": {
+  "file": "lab/theory/Info.lean",
+  "line": 181,
+  "kind": "abbrev",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": []
+ },
+ "Info.link": {
+  "file": "lab/theory/Info.lean",
+  "line": 182,
+  "kind": "def",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": []
+ },
+ "Info.Live": {
+  "file": "lab/theory/Info.lean",
+  "line": 188,
+  "kind": "def",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": []
+ },
+ "Info.part": {
+  "file": "lab/theory/Info.lean",
+  "line": 189,
+  "kind": "def",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": []
+ },
+ "Info.feasible": {
+  "file": "lab/theory/Info.lean",
+  "line": 191,
+  "kind": "def",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": []
+ },
+ "Info.invariant": {
+  "file": "lab/theory/Info.lean",
+  "line": 196,
+  "kind": "def",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": []
+ },
+ "Info.postEq": {
+  "file": "lab/theory/Info.lean",
+  "line": 199,
+  "kind": "theorem",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Info.dynamic": {
+  "file": "lab/theory/Info.lean",
+  "line": 209,
+  "kind": "theorem",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Info.upLive": {
+  "file": "lab/theory/Info.lean",
+  "line": 247,
+  "kind": "theorem",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Info.dynamicPrice": {
+  "file": "lab/theory/Info.lean",
+  "line": 256,
+  "kind": "theorem",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Info.fresh": {
+  "file": "lab/theory/Info.lean",
+  "line": 261,
+  "kind": "def",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": []
+ },
+ "Info.firstFree": {
+  "file": "lab/theory/Info.lean",
+  "line": 267,
+  "kind": "theorem",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Info.need": {
+  "file": "lab/theory/Info.lean",
+  "line": 271,
+  "kind": "theorem",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Info.foreverOneBit": {
+  "file": "lab/theory/Info.lean",
+  "line": 291,
+  "kind": "theorem",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Info.blindImpossible": {
+  "file": "lab/theory/Info.lean",
+  "line": 309,
+  "kind": "theorem",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Info.Shared": {
+  "file": "lab/theory/Info.lean",
+  "line": 318,
+  "kind": "def",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": []
+ },
+ "Info.sharedIff": {
+  "file": "lab/theory/Info.lean",
+  "line": 320,
+  "kind": "theorem",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": [
+   "Classical.choice"
+  ]
+ },
+ "Info.familyPrice": {
+  "file": "lab/theory/Info.lean",
+  "line": 333,
+  "kind": "theorem",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Info.limitedUniversal": {
+  "file": "lab/theory/Info.lean",
+  "line": 347,
+  "kind": "theorem",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Info.noFiniteUniversal": {
+  "file": "lab/theory/Info.lean",
+  "line": 356,
+  "kind": "theorem",
+  "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.Stage": {
+  "file": "proof/Eliminate.lean",
+  "line": 5,
+  "kind": "def",
+  "sha256": "78952950b14f3a4ee906abd18b79dfbd400eba07615888444837a71569c7eb5e",
+  "axioms": []
+ },
+ "Audit.desc": {
+  "file": "proof/Eliminate.lean",
+  "line": 9,
+  "kind": "theorem",
+  "sha256": "78952950b14f3a4ee906abd18b79dfbd400eba07615888444837a71569c7eb5e",
+  "axioms": []
+ },
+ "Audit.safe": {
+  "file": "proof/Eliminate.lean",
+  "line": 10,
+  "kind": "theorem",
+  "sha256": "78952950b14f3a4ee906abd18b79dfbd400eba07615888444837a71569c7eb5e",
+  "axioms": []
+ },
+ "Audit.restrict": {
+  "file": "proof/Eliminate.lean",
+  "line": 18,
+  "kind": "theorem",
+  "sha256": "78952950b14f3a4ee906abd18b79dfbd400eba07615888444837a71569c7eb5e",
+  "axioms": []
+ },
+ "Audit.neverLost": {
+  "file": "proof/Eliminate.lean",
+  "line": 34,
+  "kind": "theorem",
+  "sha256": "78952950b14f3a4ee906abd18b79dfbd400eba07615888444837a71569c7eb5e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.stable": {
+  "file": "proof/Eliminate.lean",
+  "line": 46,
+  "kind": "def",
+  "sha256": "78952950b14f3a4ee906abd18b79dfbd400eba07615888444837a71569c7eb5e",
+  "axioms": []
+ },
+ "Audit.fixedWitness": {
+  "file": "proof/Eliminate.lean",
+  "line": 47,
+  "kind": "theorem",
+  "sha256": "78952950b14f3a4ee906abd18b79dfbd400eba07615888444837a71569c7eb5e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.stabilize": {
+  "file": "proof/Eliminate.lean",
+  "line": 53,
+  "kind": "theorem",
+  "sha256": "78952950b14f3a4ee906abd18b79dfbd400eba07615888444837a71569c7eb5e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.liveIff": {
+  "file": "proof/Eliminate.lean",
+  "line": 81,
+  "kind": "theorem",
+  "sha256": "78952950b14f3a4ee906abd18b79dfbd400eba07615888444837a71569c7eb5e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.Enum": {
+  "file": "proof/Finite.lean",
+  "line": 4,
+  "kind": "structure",
+  "sha256": "eda6454a606b5aff06efffcbcc114a4bbadb58331c247055146c6882902b43c1",
+  "axioms": []
+ },
+ "Audit.Enum.every": {
+  "file": "proof/Finite.lean",
+  "line": 10,
+  "kind": "theorem",
+  "sha256": "eda6454a606b5aff06efffcbcc114a4bbadb58331c247055146c6882902b43c1",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.Enum.someVal": {
+  "file": "proof/Finite.lean",
+  "line": 12,
+  "kind": "theorem",
+  "sha256": "eda6454a606b5aff06efffcbcc114a4bbadb58331c247055146c6882902b43c1",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.tables": {
+  "file": "proof/Finite.lean",
+  "line": 16,
+  "kind": "def",
+  "sha256": "eda6454a606b5aff06efffcbcc114a4bbadb58331c247055146c6882902b43c1",
+  "axioms": []
+ },
+ "Audit.tabulate": {
+  "file": "proof/Finite.lean",
+  "line": 21,
+  "kind": "theorem",
+  "sha256": "eda6454a606b5aff06efffcbcc114a4bbadb58331c247055146c6882902b43c1",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.holds": {
+  "file": "proof/Finite.lean",
+  "line": 34,
+  "kind": "def",
+  "sha256": "eda6454a606b5aff06efffcbcc114a4bbadb58331c247055146c6882902b43c1",
+  "axioms": []
+ },
+ "Audit.beliefs": {
+  "file": "proof/Finite.lean",
+  "line": 35,
+  "kind": "def",
+  "sha256": "eda6454a606b5aff06efffcbcc114a4bbadb58331c247055146c6882902b43c1",
+  "axioms": []
+ },
+ "Audit.everything": {
+  "file": "proof/Finite.lean",
+  "line": 38,
+  "kind": "theorem",
+  "sha256": "eda6454a606b5aff06efffcbcc114a4bbadb58331c247055146c6882902b43c1",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.Table": {
+  "file": "proof/Finite.lean",
+  "line": 47,
+  "kind": "structure",
+  "sha256": "eda6454a606b5aff06efffcbcc114a4bbadb58331c247055146c6882902b43c1",
+  "axioms": []
+ },
+ "Audit.Table.game": {
+  "file": "proof/Finite.lean",
+  "line": 62,
+  "kind": "def",
+  "sha256": "eda6454a606b5aff06efffcbcc114a4bbadb58331c247055146c6882902b43c1",
+  "axioms": []
+ },
+ "Audit.Table.enabled": {
+  "file": "proof/Finite.lean",
+  "line": 65,
+  "kind": "def",
+  "sha256": "eda6454a606b5aff06efffcbcc114a4bbadb58331c247055146c6882902b43c1",
+  "axioms": []
+ },
+ "Audit.Table.next": {
+  "file": "proof/Finite.lean",
+  "line": 69,
+  "kind": "def",
+  "sha256": "eda6454a606b5aff06efffcbcc114a4bbadb58331c247055146c6882902b43c1",
+  "axioms": []
+ },
+ "Audit.Table.nextEq": {
+  "file": "proof/Finite.lean",
+  "line": 72,
+  "kind": "theorem",
+  "sha256": "eda6454a606b5aff06efffcbcc114a4bbadb58331c247055146c6882902b43c1",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.Table.implies": {
+  "file": "proof/Finite.lean",
+  "line": 75,
+  "kind": "theorem",
+  "sha256": "eda6454a606b5aff06efffcbcc114a4bbadb58331c247055146c6882902b43c1",
+  "axioms": []
+ },
+ "Audit.Table.enabledEq": {
+  "file": "proof/Finite.lean",
+  "line": 77,
+  "kind": "theorem",
+  "sha256": "eda6454a606b5aff06efffcbcc114a4bbadb58331c247055146c6882902b43c1",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.Table.block": {
+  "file": "proof/Finite.lean",
+  "line": 80,
+  "kind": "def",
+  "sha256": "eda6454a606b5aff06efffcbcc114a4bbadb58331c247055146c6882902b43c1",
+  "axioms": []
+ },
+ "Audit.Table.blockEq": {
+  "file": "proof/Finite.lean",
+  "line": 82,
+  "kind": "theorem",
+  "sha256": "eda6454a606b5aff06efffcbcc114a4bbadb58331c247055146c6882902b43c1",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.Table.vacant": {
+  "file": "proof/Algorithm.lean",
+  "line": 5,
+  "kind": "theorem",
+  "sha256": "879339d17362f7a79f0e92e186a8ea321487a74ab97cf9ac08397315a4d83c82",
+  "axioms": []
+ },
+ "Audit.Table.allowed": {
+  "file": "proof/Algorithm.lean",
+  "line": 14,
+  "kind": "def",
+  "sha256": "879339d17362f7a79f0e92e186a8ea321487a74ab97cf9ac08397315a4d83c82",
+  "axioms": []
+ },
+ "Audit.Table.reflect": {
+  "file": "proof/Algorithm.lean",
+  "line": 21,
+  "kind": "theorem",
+  "sha256": "879339d17362f7a79f0e92e186a8ea321487a74ab97cf9ac08397315a4d83c82",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.Table.search": {
+  "file": "proof/Algorithm.lean",
+  "line": 31,
+  "kind": "def",
+  "sha256": "879339d17362f7a79f0e92e186a8ea321487a74ab97cf9ac08397315a4d83c82",
+  "axioms": []
+ },
+ "Audit.Table.searchIff": {
+  "file": "proof/Algorithm.lean",
+  "line": 34,
+  "kind": "theorem",
+  "sha256": "879339d17362f7a79f0e92e186a8ea321487a74ab97cf9ac08397315a4d83c82",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.Table.survives": {
+  "file": "proof/Algorithm.lean",
+  "line": 68,
+  "kind": "def",
+  "sha256": "879339d17362f7a79f0e92e186a8ea321487a74ab97cf9ac08397315a4d83c82",
+  "axioms": []
+ },
+ "Audit.Table.rounds": {
+  "file": "proof/Algorithm.lean",
+  "line": 72,
+  "kind": "theorem",
+  "sha256": "879339d17362f7a79f0e92e186a8ea321487a74ab97cf9ac08397315a4d83c82",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.Table.solve": {
+  "file": "proof/Algorithm.lean",
+  "line": 81,
+  "kind": "def",
+  "sha256": "879339d17362f7a79f0e92e186a8ea321487a74ab97cf9ac08397315a4d83c82",
+  "axioms": []
+ },
+ "Audit.Table.correct": {
+  "file": "proof/Algorithm.lean",
+  "line": 83,
+  "kind": "theorem",
+  "sha256": "879339d17362f7a79f0e92e186a8ea321487a74ab97cf9ac08397315a4d83c82",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.compress": {
+  "file": "proof/Minimum.lean",
+  "line": 7,
+  "kind": "theorem",
+  "sha256": "35b088e7c5624b5db280ba7584313181cacbdd6fb7705d9b85a2b7b15ca31ebf",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.Table.ceiling": {
+  "file": "proof/Minimum.lean",
+  "line": 23,
+  "kind": "theorem",
+  "sha256": "35b088e7c5624b5db280ba7584313181cacbdd6fb7705d9b85a2b7b15ca31ebf",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.Table.minimum": {
+  "file": "proof/Minimum.lean",
+  "line": 58,
+  "kind": "def",
+  "sha256": "35b088e7c5624b5db280ba7584313181cacbdd6fb7705d9b85a2b7b15ca31ebf",
+  "axioms": []
+ },
+ "Audit.Table.leastFrom": {
+  "file": "proof/Minimum.lean",
+  "line": 60,
+  "kind": "theorem",
+  "sha256": "35b088e7c5624b5db280ba7584313181cacbdd6fb7705d9b85a2b7b15ca31ebf",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.Table.positive": {
+  "file": "proof/Minimum.lean",
+  "line": 79,
+  "kind": "theorem",
+  "sha256": "35b088e7c5624b5db280ba7584313181cacbdd6fb7705d9b85a2b7b15ca31ebf",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.Table.optimal": {
+  "file": "proof/Minimum.lean",
+  "line": 84,
+  "kind": "theorem",
+  "sha256": "35b088e7c5624b5db280ba7584313181cacbdd6fb7705d9b85a2b7b15ca31ebf",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.Table.noneIff": {
+  "file": "proof/Minimum.lean",
+  "line": 89,
+  "kind": "theorem",
+  "sha256": "35b088e7c5624b5db280ba7584313181cacbdd6fb7705d9b85a2b7b15ca31ebf",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.Table.bitPrice": {
+  "file": "proof/Minimum.lean",
+  "line": 101,
+  "kind": "theorem",
+  "sha256": "35b088e7c5624b5db280ba7584313181cacbdd6fb7705d9b85a2b7b15ca31ebf",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.good": {
+  "file": "proof/Partition.lean",
+  "line": 6,
+  "kind": "def",
+  "sha256": "673d84d29a22fd16d54aa699187002fcc0cffbe93a321813d9216aa250d30f67",
+  "axioms": []
+ },
+ "Audit.slice": {
+  "file": "proof/Partition.lean",
+  "line": 8,
+  "kind": "def",
+  "sha256": "673d84d29a22fd16d54aa699187002fcc0cffbe93a321813d9216aa250d30f67",
+  "axioms": []
+ },
+ "Audit.rest": {
+  "file": "proof/Partition.lean",
+  "line": 9,
+  "kind": "def",
+  "sha256": "673d84d29a22fd16d54aa699187002fcc0cffbe93a321813d9216aa250d30f67",
+  "axioms": []
+ },
+ "Audit.pivot": {
+  "file": "proof/Partition.lean",
+  "line": 14,
+  "kind": "theorem",
+  "sha256": "673d84d29a22fd16d54aa699187002fcc0cffbe93a321813d9216aa250d30f67",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.certificate": {
+  "file": "proof/Partition.lean",
+  "line": 59,
+  "kind": "theorem",
+  "sha256": "673d84d29a22fd16d54aa699187002fcc0cffbe93a321813d9216aa250d30f67",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.Run.bools": {
+  "file": "proof/Execute.lean",
+  "line": 3,
+  "kind": "def",
+  "sha256": "a01c37354795c679c6d6afd038a99bdf1a616617e06d2bba1d5891bc90071bf1",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Audit.Run.one": {
+  "file": "proof/Execute.lean",
+  "line": 4,
+  "kind": "def",
+  "sha256": "a01c37354795c679c6d6afd038a99bdf1a616617e06d2bba1d5891bc90071bf1",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.Run.switch": {
+  "file": "proof/Execute.lean",
+  "line": 5,
+  "kind": "def",
+  "sha256": "a01c37354795c679c6d6afd038a99bdf1a616617e06d2bba1d5891bc90071bf1",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.Run.plain": {
+  "file": "proof/Execute.lean",
+  "line": 17,
+  "kind": "def",
+  "sha256": "a01c37354795c679c6d6afd038a99bdf1a616617e06d2bba1d5891bc90071bf1",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.Run.visible": {
+  "file": "proof/Execute.lean",
+  "line": 19,
+  "kind": "theorem",
+  "sha256": "a01c37354795c679c6d6afd038a99bdf1a616617e06d2bba1d5891bc90071bf1",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.Run.blind": {
+  "file": "proof/Execute.lean",
+  "line": 20,
+  "kind": "theorem",
+  "sha256": "a01c37354795c679c6d6afd038a99bdf1a616617e06d2bba1d5891bc90071bf1",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.Run.free": {
+  "file": "proof/Execute.lean",
+  "line": 21,
+  "kind": "theorem",
+  "sha256": "a01c37354795c679c6d6afd038a99bdf1a616617e06d2bba1d5891bc90071bf1",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.Run.optimum": {
+  "file": "proof/Execute.lean",
+  "line": 22,
+  "kind": "theorem",
+  "sha256": "a01c37354795c679c6d6afd038a99bdf1a616617e06d2bba1d5891bc90071bf1",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Audit.Run.impossible": {
+  "file": "proof/Execute.lean",
+  "line": 25,
+  "kind": "theorem",
+  "sha256": "a01c37354795c679c6d6afd038a99bdf1a616617e06d2bba1d5891bc90071bf1",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "StaticReduction.menuGame": {
+  "file": "independent/StaticReduction.lean",
+  "line": 10,
+  "kind": "def",
+  "sha256": "647d511df6a4bbedeb68a1a48941e66713c7103c6f3ab90a00f6b486eec39652",
+  "axioms": []
+ },
+ "StaticReduction.liveIffCode": {
+  "file": "independent/StaticReduction.lean",
+  "line": 16,
+  "kind": "theorem",
+  "sha256": "647d511df6a4bbedeb68a1a48941e66713c7103c6f3ab90a00f6b486eec39652",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "StaticReduction.liveIffCover": {
+  "file": "independent/StaticReduction.lean",
+  "line": 46,
+  "kind": "theorem",
+  "sha256": "647d511df6a4bbedeb68a1a48941e66713c7103c6f3ab90a00f6b486eec39652",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "StaticReduction.liveStaticPrice": {
+  "file": "independent/StaticReduction.lean",
+  "line": 50,
+  "kind": "theorem",
+  "sha256": "647d511df6a4bbedeb68a1a48941e66713c7103c6f3ab90a00f6b486eec39652",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "StaticReduction.liveIffShared": {
+  "file": "independent/StaticReduction.lean",
+  "line": 57,
+  "kind": "theorem",
+  "sha256": "647d511df6a4bbedeb68a1a48941e66713c7103c6f3ab90a00f6b486eec39652",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "StaticReduction.zeroDynamic": {
+  "file": "independent/StaticReduction.lean",
+  "line": 69,
+  "kind": "theorem",
+  "sha256": "647d511df6a4bbedeb68a1a48941e66713c7103c6f3ab90a00f6b486eec39652",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "StopReduction.tick": {
+  "file": "independent/StopReduction.lean",
+  "line": 12,
+  "kind": "def",
+  "sha256": "240d44dd5aaae374b77305ee9f3823a2165b768c1a0c8e8deb04bc9fbddc2e29",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "StopReduction.monitor": {
+  "file": "independent/StopReduction.lean",
+  "line": 15,
+  "kind": "def",
+  "sha256": "240d44dd5aaae374b77305ee9f3823a2165b768c1a0c8e8deb04bc9fbddc2e29",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "StopReduction.reachLift": {
+  "file": "independent/StopReduction.lean",
+  "line": 23,
+  "kind": "theorem",
+  "sha256": "240d44dd5aaae374b77305ee9f3823a2165b768c1a0c8e8deb04bc9fbddc2e29",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "StopReduction.counted": {
+  "file": "independent/StopReduction.lean",
+  "line": 31,
+  "kind": "theorem",
+  "sha256": "240d44dd5aaae374b77305ee9f3823a2165b768c1a0c8e8deb04bc9fbddc2e29",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "StopReduction.winsJoint": {
+  "file": "independent/StopReduction.lean",
+  "line": 47,
+  "kind": "theorem",
+  "sha256": "240d44dd5aaae374b77305ee9f3823a2165b768c1a0c8e8deb04bc9fbddc2e29",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "StopReduction.liveJoint": {
+  "file": "independent/StopReduction.lean",
+  "line": 120,
+  "kind": "theorem",
+  "sha256": "240d44dd5aaae374b77305ee9f3823a2165b768c1a0c8e8deb04bc9fbddc2e29",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ }
+}

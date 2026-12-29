@@ -1,0 +1,232 @@
+{
+  "engine_sha256": "9b99c240e63e28591027868f60172e9f2ae78e226022cb8c375eb3c8ee1ac091",
+  "seed": 13323217,
+  "quick": false,
+  "examples": {
+    "counts": {
+      "compared": 6,
+      "budgets": 17,
+      "policies": 4,
+      "certificates": 5,
+      "cert_nodes": 9
+    },
+    "minK": {
+      "2": 2,
+      "impossible": 2,
+      "1": 1,
+      "3": 1
+    },
+    "details": [
+      {
+        "name": "자기수정 후 재검증",
+        "firstK": 1,
+        "firstBits": 0,
+        "minK": 2,
+        "bits": 1,
+        "unreferenced": [],
+        "first_loss": {
+          "1": 2,
+          "2": null,
+          "3": null,
+          "4": null
+        }
+      },
+      {
+        "name": "버전 관측 누락",
+        "firstK": 1,
+        "firstBits": 0,
+        "minK": null,
+        "bits": null,
+        "unreferenced": [],
+        "first_loss": {
+          "1": 2,
+          "2": 2,
+          "3": 2
+        }
+      },
+      {
+        "name": "공통 조치가 있는 경우",
+        "firstK": 1,
+        "firstBits": 0,
+        "minK": 1,
+        "bits": 0,
+        "unreferenced": [],
+        "first_loss": {
+          "1": null
+        }
+      },
+      {
+        "name": "세 상태의 충돌",
+        "firstK": 2,
+        "firstBits": 1,
+        "minK": 2,
+        "bits": 1,
+        "unreferenced": [],
+        "first_loss": {
+          "1": 1,
+          "2": null,
+          "3": null
+        }
+      },
+      {
+        "name": "세 가지 전용 조치",
+        "firstK": 3,
+        "firstBits": 2,
+        "minK": 3,
+        "bits": 2,
+        "unreferenced": [],
+        "first_loss": {
+          "1": 1,
+          "2": 1,
+          "3": null
+        }
+      },
+      {
+        "name": "정지 기한 초과",
+        "firstK": 1,
+        "firstBits": 0,
+        "minK": null,
+        "bits": null,
+        "unreferenced": [],
+        "first_loss": {
+          "1": 2,
+          "2": 2,
+          "3": 2
+        }
+      }
+    ]
+  },
+  "2states-1cmd-1act-2obs": {
+    "counts": {
+      "compared": 157464,
+      "budgets": 236196,
+      "certificates": 154350,
+      "cert_nodes": 161406,
+      "policies": 3114
+    },
+    "minK": {
+      "impossible": 154350,
+      "1": 3114
+    }
+  },
+  "2states-1cmd-2act-1obs": {
+    "counts": {
+      "compared": 157464,
+      "budgets": 236196,
+      "certificates": 139806,
+      "cert_nodes": 155286,
+      "policies": 18882
+    },
+    "minK": {
+      "impossible": 138582,
+      "1": 17658,
+      "2": 1224
+    }
+  },
+  "2states-2cmd-1act-1obs": {
+    "counts": {
+      "compared": 157464,
+      "budgets": 236196,
+      "certificates": 156366,
+      "cert_nodes": 165150,
+      "policies": 1098
+    },
+    "minK": {
+      "impossible": 156366,
+      "1": 1098
+    }
+  },
+  "3states-1cmd-2act-1obs-partial": {
+    "counts": {
+      "compared": 143360,
+      "budgets": 286720,
+      "policies": 121734,
+      "certificates": 27470,
+      "cert_nodes": 33437
+    },
+    "minK": {
+      "1": 115890,
+      "impossible": 21626,
+      "2": 5844
+    }
+  },
+  "4to10states": {
+    "counts": {
+      "compared": 7000,
+      "budgets": 20764,
+      "certificates": 5252,
+      "cert_nodes": 7414,
+      "policies": 4388,
+      "relabel_pairs": 3500,
+      "certificates_with_unreferenced_nodes": 4,
+      "unreferenced_nodes": 4
+    },
+    "minK": {
+      "impossible": 2612,
+      "2": 1832,
+      "1": 1748,
+      "4": 256,
+      "5": 70,
+      "3": 482
+    },
+    "residual_nodes": [
+      {
+        "name": "random-888",
+        "reordered": true,
+        "orphan_ids": [
+          49
+        ]
+      },
+      {
+        "name": "random-1111",
+        "reordered": false,
+        "orphan_ids": [
+          257
+        ]
+      },
+      {
+        "name": "random-1552",
+        "reordered": true,
+        "orphan_ids": [
+          136
+        ]
+      },
+      {
+        "name": "random-2011",
+        "reordered": false,
+        "orphan_ids": [
+          12
+        ]
+      }
+    ]
+  },
+  "invalid_models": [
+    {
+      "error": "규칙 누락 [\"대기\",\"계속\",\"갱신 A\"] · 불가능한 행동도 []로 명시하세요."
+    },
+    {
+      "error": "중복 규칙 [\"대기\",\"계속\",\"갱신 A\"]"
+    }
+  ],
+  "work_cap": {
+    "js": {
+      "error": "계산 한도 초과 · 판정 보류. 상태나 행동을 줄여 주세요."
+    },
+    "reference": {
+      "firstK": 10,
+      "firstBits": 4,
+      "minK": 10,
+      "bits": 4
+    }
+  },
+  "total": {
+    "compared": 622758,
+    "budgets": 1016089,
+    "policies": 149220,
+    "certificates": 483249,
+    "cert_nodes": 522702,
+    "relabel_pairs": 3500,
+    "certificates_with_unreferenced_nodes": 4,
+    "unreferenced_nodes": 4
+  }
+}

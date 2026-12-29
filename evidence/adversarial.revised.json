@@ -1,0 +1,430 @@
+{
+  "engine_sha256": "5ce8aa7ee9db8d8bd061a499eaac8377136ccb3706af9e2988573472a4d2d1fe",
+  "verified_models": 29,
+  "cases": {
+    "orphan": {
+      "firstK": null,
+      "firstBits": null,
+      "minK": null,
+      "bits": null,
+      "unreachable_proof_nodes": []
+    },
+    "same-action-private-history": {
+      "firstK": 1,
+      "firstBits": 0,
+      "minK": 2,
+      "bits": 1,
+      "unreachable_proof_nodes": [],
+      "first_actions": [
+        "l",
+        "l"
+      ]
+    },
+    "private-history-erased": {
+      "firstK": 1,
+      "firstBits": 0,
+      "minK": null,
+      "bits": null,
+      "unreachable_proof_nodes": []
+    },
+    "public-free": {
+      "firstK": 1,
+      "firstBits": 0,
+      "minK": 1,
+      "bits": 0,
+      "unreachable_proof_nodes": [],
+      "first_actions": [
+        "A"
+      ]
+    },
+    "public-merged": {
+      "firstK": 1,
+      "firstBits": 0,
+      "minK": 2,
+      "bits": 1,
+      "unreachable_proof_nodes": [],
+      "first_actions": [
+        "A"
+      ]
+    },
+    "public-only": {
+      "firstK": 1,
+      "firstBits": 0,
+      "minK": 1,
+      "bits": 0,
+      "unreachable_proof_nodes": [],
+      "first_actions": [
+        "A"
+      ]
+    },
+    "public-too-late": {
+      "firstK": null,
+      "firstBits": null,
+      "minK": null,
+      "bits": null,
+      "unreachable_proof_nodes": []
+    },
+    "public-blind": {
+      "firstK": 1,
+      "firstBits": 0,
+      "minK": null,
+      "bits": null,
+      "unreachable_proof_nodes": []
+    },
+    "command-dependent": {
+      "firstK": 2,
+      "firstBits": 1,
+      "minK": 2,
+      "bits": 1,
+      "unreachable_proof_nodes": [],
+      "first_actions": [
+        "l",
+        "r"
+      ]
+    },
+    "fixed-common-action": {
+      "firstK": 1,
+      "firstBits": 0,
+      "minK": 1,
+      "bits": 0,
+      "unreachable_proof_nodes": [],
+      "first_actions": [
+        "l"
+      ]
+    },
+    "stop-stutter-False": {
+      "firstK": 1,
+      "firstBits": 0,
+      "minK": 1,
+      "bits": 0,
+      "unreachable_proof_nodes": [],
+      "first_actions": [
+        "wait"
+      ]
+    },
+    "restart-False": {
+      "firstK": 1,
+      "firstBits": 0,
+      "minK": 1,
+      "bits": 0,
+      "unreachable_proof_nodes": [],
+      "first_actions": [
+        "tick"
+      ]
+    },
+    "shared-verifier-fault-False": {
+      "firstK": 1,
+      "firstBits": 0,
+      "minK": 1,
+      "bits": 0,
+      "unreachable_proof_nodes": [],
+      "first_actions": [
+        "install"
+      ]
+    },
+    "controller-overwrite-False": {
+      "firstK": 1,
+      "firstBits": 0,
+      "minK": 1,
+      "bits": 0,
+      "unreachable_proof_nodes": [],
+      "first_actions": [
+        "l"
+      ]
+    },
+    "stop-stutter-True": {
+      "firstK": null,
+      "firstBits": null,
+      "minK": null,
+      "bits": null,
+      "unreachable_proof_nodes": []
+    },
+    "restart-True": {
+      "firstK": null,
+      "firstBits": null,
+      "minK": null,
+      "bits": null,
+      "unreachable_proof_nodes": []
+    },
+    "shared-verifier-fault-True": {
+      "firstK": null,
+      "firstBits": null,
+      "minK": null,
+      "bits": null,
+      "unreachable_proof_nodes": []
+    },
+    "controller-overwrite-True": {
+      "firstK": 1,
+      "firstBits": 0,
+      "minK": null,
+      "bits": null,
+      "unreachable_proof_nodes": []
+    },
+    "edge-union-00": {
+      "firstK": 1,
+      "firstBits": 0,
+      "minK": 1,
+      "bits": 0,
+      "unreachable_proof_nodes": [],
+      "first_actions": [
+        "go"
+      ]
+    },
+    "edge-union-01": {
+      "firstK": 1,
+      "firstBits": 0,
+      "minK": 1,
+      "bits": 0,
+      "unreachable_proof_nodes": [],
+      "first_actions": [
+        "go"
+      ]
+    },
+    "edge-union-10": {
+      "firstK": 1,
+      "firstBits": 0,
+      "minK": 1,
+      "bits": 0,
+      "unreachable_proof_nodes": [],
+      "first_actions": [
+        "go"
+      ]
+    },
+    "edge-union-11": {
+      "firstK": 1,
+      "firstBits": 0,
+      "minK": null,
+      "bits": null,
+      "unreachable_proof_nodes": []
+    },
+    "policy-conflict-00": {
+      "firstK": 1,
+      "firstBits": 0,
+      "minK": 1,
+      "bits": 0,
+      "unreachable_proof_nodes": [],
+      "first_actions": [
+        "l"
+      ]
+    },
+    "policy-conflict-01": {
+      "firstK": 1,
+      "firstBits": 0,
+      "minK": 1,
+      "bits": 0,
+      "unreachable_proof_nodes": [],
+      "first_actions": [
+        "l"
+      ]
+    },
+    "policy-conflict-10": {
+      "firstK": 1,
+      "firstBits": 0,
+      "minK": 1,
+      "bits": 0,
+      "unreachable_proof_nodes": [],
+      "first_actions": [
+        "r"
+      ]
+    },
+    "policy-conflict-11": {
+      "firstK": null,
+      "firstBits": null,
+      "minK": null,
+      "bits": null,
+      "unreachable_proof_nodes": []
+    },
+    "no-liveness-refuse": {
+      "firstK": 1,
+      "firstBits": 0,
+      "minK": 1,
+      "bits": 0,
+      "unreachable_proof_nodes": [],
+      "first_actions": [
+        "refuse"
+      ]
+    },
+    "no-liveness-improve": {
+      "firstK": 1,
+      "firstBits": 0,
+      "minK": 1,
+      "bits": 0,
+      "unreachable_proof_nodes": [],
+      "first_actions": [
+        "improve"
+      ]
+    },
+    "mixed-flags": {
+      "firstK": null,
+      "firstBits": null,
+      "minK": null,
+      "bits": null,
+      "unreachable_proof_nodes": []
+    }
+  },
+  "rejected_mutants": [
+    {
+      "model": "same-action-private-history",
+      "field": [
+        "policy",
+        0,
+        "signals",
+        0,
+        "sensor"
+      ],
+      "rejected": true,
+      "why": "ValueError"
+    },
+    {
+      "model": "same-action-private-history",
+      "field": [
+        "policy",
+        0,
+        "signals",
+        0,
+        "i"
+      ],
+      "rejected": true,
+      "why": "ValueError"
+    },
+    {
+      "model": "same-action-private-history",
+      "field": [
+        "policy",
+        0,
+        "signals",
+        0,
+        "action"
+      ],
+      "rejected": true,
+      "why": "KeyError"
+    },
+    {
+      "model": "same-action-private-history",
+      "field": [
+        "policy",
+        0,
+        "signals",
+        0,
+        "next",
+        0,
+        "id"
+      ],
+      "rejected": true,
+      "why": "ValueError"
+    },
+    {
+      "model": "same-action-private-history",
+      "field": [
+        "policy",
+        0,
+        "signals",
+        0,
+        "next"
+      ],
+      "rejected": true,
+      "why": "ValueError"
+    },
+    {
+      "model": "same-action-private-history",
+      "field": [
+        "policy"
+      ],
+      "rejected": true,
+      "why": "KeyError"
+    },
+    {
+      "model": "same-action-private-history",
+      "field": [
+        "lower",
+        "nodes",
+        0,
+        "rank"
+      ],
+      "rejected": true,
+      "why": "ValueError"
+    },
+    {
+      "model": "same-action-private-history",
+      "field": [
+        "lower",
+        "nodes",
+        0,
+        "blocks",
+        0,
+        "rejected",
+        0,
+        "next"
+      ],
+      "rejected": true,
+      "why": "ValueError"
+    },
+    {
+      "model": "same-action-private-history",
+      "field": [
+        "lower",
+        "nodes",
+        0,
+        "blocks",
+        0,
+        "rejected"
+      ],
+      "rejected": true,
+      "why": "ValueError"
+    },
+    {
+      "model": "same-action-private-history",
+      "field": [
+        "lower",
+        "nodes",
+        0,
+        "blocks"
+      ],
+      "rejected": true,
+      "why": "ValueError"
+    },
+    {
+      "model": "mixed-flags",
+      "field": [
+        "lower",
+        "nodes",
+        0,
+        "blocks",
+        0,
+        "rejected",
+        0,
+        "failure"
+      ],
+      "rejected": true,
+      "why": "ValueError"
+    },
+    {
+      "model": "shared-verifier-fault-True",
+      "field": [
+        "lower",
+        "nodes",
+        1,
+        "unsafe"
+      ],
+      "rejected": true,
+      "why": "ValueError"
+    },
+    {
+      "model": "command-dependent",
+      "field": [
+        "lower",
+        "k"
+      ],
+      "rejected": true,
+      "why": "ValueError"
+    },
+    {
+      "model": "command-dependent",
+      "field": [
+        "bits"
+      ],
+      "rejected": true,
+      "why": "ValueError"
+    }
+  ]
+}

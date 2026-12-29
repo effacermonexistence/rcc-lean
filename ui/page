@@ -1,0 +1,128 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RCC · Control Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f4;color:#152f31;font:15px/1.6 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header{max-width:1160px;margin:auto;padding:0 24px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding-block:18px;border-bottom:1px solid #d4ded9}header b{font:700 18px monospace;letter-spacing:1px}small,.mini{font:12px/1.6 monospace;letter-spacing:1px;color:#51746f}
+h1{font-size:clamp(25px,4vw,36px);margin:28px 0 2px;letter-spacing:-1.4px}p{margin:6px 0 16px;color:#506466}h2{font-size:17px;margin:0 0 15px}
+.grid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px;margin:24px 0}section,.hero,details.help{background:white;border:1px solid #d9e2dc;border-radius:16px;padding:21px;margin-bottom:16px;min-width:0}
+aside,article{min-width:0}button,select,input,textarea{font:inherit;border:1px solid #cbd8d4;border-radius:8px;padding:9px;background:white;max-width:100%;color:inherit}
+button,summary,select{cursor:pointer}button{font-size:13px;font-weight:600;padding:9px 12px}button:hover{background:#e0f9ed;color:#053935}select,textarea{width:100%}button.primary{background:#0c6761;color:white;width:100%;font-size:15px;padding:12px;margin-top:16px}
+.hero{background:#103c3c;color:white;padding:24px;border:0}.hero.bad{background:#532c34}.hero p,.hero small{color:#d2e5dc;margin-bottom:0}.hero .status{color:#99f2c7}.bad .status{color:#ffc3a7}.big{font-size:48px;line-height:1.35;letter-spacing:-2px}.stats{display:flex;gap:26px;flex-wrap:wrap;margin:16px 0;border-bottom:1px solid #ffffff35;padding-bottom:14px}.stats strong{font-size:21px;display:block}
+label{font-size:13px;display:block;margin:12px 0 6px}.sensor{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin-top:8px}.sensor input{width:100%;font-size:14px}.muted{font-size:13px;color:#56706e}.warn{color:#a1432a}.chip{font:12px monospace;background:#e0f4e9;padding:4px 7px;border-radius:5px;white-space:nowrap}
+details{margin:9px 0}summary{font-weight:600;padding:6px 0}textarea{font:12px/1.55 monospace;height:330px;white-space:pre;tab-size:2} .flow{padding:12px;background:#f3f7f5;border-radius:8px;margin-top:6px;font-size:14px}.flow b{color:#096454}.node{border-top:1px solid #dee7e2;padding-top:8px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}.active{background:#173f3f;color:white}
+footer{padding:12px 0 40px;color:#5a716e;font-size:13px}#msg{color:#a43b27;margin-top:8px}code{font-size:13px}
+@media(max-width:760px){.grid{display:flex;flex-direction:column;gap:0}main,header{padding-inline:14px}.stats{gap:18px}section,.hero,details.help{padding:16px}.big{font-size:38px}.grid{margin-top:14px}h1{margin-top:18px}}
+</style>
+<header><b>◈ RCC / CONTROL LAB</b><small>OMAR AGI　 ·　 LOCAL 01</small></header>
+<main><h1>통제에 필요한 최소 정보량</h1><p>자기수정 뒤에도 모든 허용 경로에서 안전 기준을 지키는 데 필요한 신호를 계산합니다.</p>
+<div class="grid"><aside><section><h2>01　시스템 설정</h2>
+<select id="sample" aria-label="예제 선택"></select><p id="hint" class="muted"></p>
+<div class="row"><button id="load">JSON 열기</button><input hidden type="file" id="file" accept=".json,application/json"><button id="save">모형 저장</button></div>
+<label>실제 상태 → 센서가 읽는 값</label><div id="sensors"></div><p class="muted">같은 값을 입력한 상태끼리는 센서가 구별할 수 없습니다.</p>
+<details id="editor"><summary>안전 기준 · 전이 JSON 편집</summary><p class="muted">규칙별 마지막 true를 false로 바꾸면 해당 결과를 금지합니다. 아래 입력 형식을 참고하세요.</p><textarea id="raw" spellcheck="false" aria-label="JSON"></textarea><button id="sync">편집값을 센서 표에 반영</button></details>
+<button id="run" class="primary">최소 정보량 계산　→</button><div id="msg" role="alert"></div></section>
+<details class="help"><summary>입력 형식과 가정</summary>
+<p>상태 최대 10개, 명령 6개, 행동 10개입니다. initial은 처음에 가능한 상태 목록입니다. safe가 false인 상태는 도달하면 안 됩니다.</p>
+<p>rules는 모든 상태·명령·행동 조합마다 한 행이 필요합니다.</p>
+<code>["상태","명령","행동",<br>[["다음 상태","공개 관측",true]]]</code>
+<p>결과 여러 개는 환경이 어느 것이든 선택할 수 있습니다. []는 실행 불가입니다. 무응답과 지연은 실제 전이로 넣으세요. 정지 시한은 남은 시간을 상태에 포함하세요.</p>
+<p>현재 명령과 과거 공개 이력은 무료입니다. 매 단계 센서가 보내는 신뢰 신호의 고정 길이를 최소화합니다. 행동 뒤 공개 관측은 다음 판단부터 이용됩니다.</p>
+</details></aside>
+<article><div id="out" aria-live="polite"></div><section id="explain" hidden><div class="row"><h2>02　판정 근거</h2><button id="receipt">결과 JSON 저장</button></div><div class="tabs"></div><div id="body"></div></section></article></div>
+<footer>RCC · 유한 상태 모형에 대한 무오류 안전성 계산입니다. 실제 실행 경로의 누락, 센서의 물리적 신뢰성, 지속적인 성능 향상은 별도 검증이 필요합니다. 모든 계산은 이 기기에서 실행됩니다.</footer></main>
+<script>
+/*ENGINE*/
+/*EXAMPLES*/
+const $=id=>document.getElementById(id),esc=v=>visibleLabel(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),join=a=>a.map(esc).join(' · '),bits=n=>n===null?'불가':n+'비트';
+// Single-line controls strip CR/LF, and HTML collapses whitespace. Keep
+// the exact model strings; show otherwise ambiguous labels as JSON literals.
+function needsLiteral(v){
+ return typeof v==='string' && (/["\\\x00-\x1f\x7f-\x9f\u200b-\u200f\u202a-\u202e\u2060-\u206f]|[^\S ]| {2}/.test(v)||v.trim()!==v);
+}
+function visibleLabel(v){
+ if(!needsLiteral(v))return String(v);
+ return JSON.stringify(v).replace(/[\s\x7f-\x9f\u200b-\u200f\u202a-\u202e\u2060-\u206f]/g,
+     ch=>'\\u'+ch.charCodeAt(0).toString(16).padStart(4,'0'));
+}
+const hints=['갱신 후 A와 B 중 어느 버전이 설치될지 모릅니다. 두 센서값을 같게 바꿔보세요.','안전한 갱신 행동이 서로 다릅니다. 버전 B의 센서값을 B로 바꿔보세요.','격리는 A와 B 모두에서 허용됩니다.','쌍마다 공통 조치가 있어도 세 상태에 공통인 조치는 없습니다.','신호 세 종류를 구별하려면 두 비트가 필요합니다.','차단이 두 번 연속 지연되면 시한을 넘깁니다.'];
+let r,m,worker,revision=0;
+function reading(active){
+ for(const id of ['save','sync','run','raw'])$(id).disabled=active;
+ document.querySelectorAll('.sensor input').forEach(el=>el.disabled=active);
+}
+function dirty(){
+ revision++;
+ if(worker){worker.terminate();worker=null}
+ reading(false);
+ $('explain').hidden=true;
+ $('out').innerHTML='<section>설정이 바뀌었습니다. 다시 계산하세요.</section>';
+ $('msg').textContent='';r=m=null;
+}
+function edited(){
+ dirty();$('sample').value='-1';$('hint').textContent='수정된 모형';
+}
+function sync(){
+ // Drop old input closures even if parsing the new source fails.
+ $('sensors').innerHTML='';
+ const a=JSON.parse($('raw').value);
+ if(!Array.isArray(a?.states)||a.states.length>10)throw Error('상태 배열 확인');
+ const rows=a.states.map(s=>{
+  const readOnly=needsLiteral(s.sensor)?' readonly':'';
+  return '<div class="sensor"><span>'+esc(s.id)+'</span><input aria-label="'+esc(s.id)+'" value="'+esc(s.sensor)+'"'+readOnly+'></div>';
+ });
+ if(a.states.some(s=>needsLiteral(s.sensor)))rows.push('<p class="muted">따옴표로 표시한 센서값은 JSON 표기입니다. 아래 JSON 편집기에서 수정하세요.</p>');
+ $('sensors').innerHTML=rows.join('');
+ document.querySelectorAll('.sensor input').forEach((el,i)=>el.oninput=()=>{
+  if(el.readOnly)return;
+  a.states[i].sensor=el.value;$('raw').value=JSON.stringify(a,null,2);edited();
+ });
+}
+function error(e){dirty();$('msg').textContent=e.message||String(e);$('out').innerHTML='<section>판정 보류 · 입력 또는 계산 한도를 확인하세요.</section>'}
+function run(){dirty();try{sync();m=JSON.parse($('raw').value);$('out').innerHTML='<section>가능한 상태 집합을 계산하고 있습니다…</section>';
+ let url=URL.createObjectURL(new Blob([solve.toString(),'\nonmessage=e=>{try{postMessage(solve(e.data))}catch(err){postMessage({error:err.message})}}'],{type:'text/javascript'}));
+ const current=worker=new Worker(url);URL.revokeObjectURL(url);
+ current.onmessage=e=>{
+  if(current!==worker)return;
+  current.terminate();worker=null;
+  if(e.data.error)return error(e.data.error);
+  r=e.data;render();
+ };
+ current.onerror=()=>{if(current===worker)error('브라우저가 계산을 차단했습니다. Chrome 또는 CLI를 사용하세요.')};
+ current.postMessage(m)
+ }catch(e){error(e)}}
+function render(){
+ let ok=r.bits!==null,txt=ok?(r.bits===0?'추가 신호 없이 안전한 정책이 있습니다.':r.firstBits<r.bits?'첫 판단보다 이후의 안전 유지에 더 많은 정보가 필요합니다.':'아래 정책은 모든 허용 결과에 대비합니다.'):'센서가 읽는 값을 전부 전달해도 모든 경로에서 기준을 보장할 수 없습니다.';
+ $('out').innerHTML='<div class="hero '+(ok?'':'bad')+'"><div class="row"><small>'+esc(r.name)+'</small><strong class="status">'+(ok?'●　보장 가능':'×　보장 불가')+'</strong></div><div><b class="big">'+(ok?r.bits:'불가능')+'</b>'+(ok?'　비트 / 단계':'')+'</div><div class="stats">'+[['첫 판단',bits(r.firstBits)],['최소 신호 종류',ok?r.minK+'종':'해 없음'],['센서 구분',r.sensors+'종'],['실제 상태',r.states+'개']].map(([x,y])=>'<div><small>'+x+'</small><strong>'+y+'</strong></div>').join('')+'</div><p>'+txt+'</p></div>';
+ $('explain').hidden=false;let tabs=[...(ok?['안전 정책']:[]),...(r.lower?[ok?'더 줄일 수 없는 이유':'막히는 지점']:[]), '안전 규칙'];
+ document.querySelector('.tabs').innerHTML=tabs.map(t=>'<button>'+t+'</button>').join('');
+ let btns=document.querySelectorAll('.tabs button');btns.forEach(b=>b.onclick=()=>{btns.forEach(x=>x.classList.toggle('active',x===b));show(b.textContent)});btns[0].click()
+}
+function show(t){
+ const node=(title,body,i)=>'<details class="node" '+(i<3?'open':'')+'><summary>'+title+'</summary>'+body+'</details>';
+ if(t==='안전 정책')$('body').innerHTML='<p class="muted">B는 현재 가능한 상태들의 집합입니다. 명령과 B에 따라 센서의 신호 번호를 새로 배정할 수 있습니다. 시작은 B'+r.initial+'입니다.</p>'+r.policy.map((p,i)=>node('B'+p.id+'　'+join(p.states)+'　/　'+esc(p.command),p.signals.map(s=>'<div class="flow"><span class="chip">신호 '+s.i+'</span>　'+join(s.sensor)+' → <b>'+esc(s.action)+'</b><br><span class="muted">'+s.next.map(v=>esc(v.observation)+' → B'+v.id+' ('+join(v.states)+')').join('<br>')+'</span></div>').join(''),i)).join('');
+ else if(t==='안전 규칙')$('body').innerHTML=m.rules.map(([x,c,a,os])=>'<div class="flow">'+join([x,c,a])+' → '+(os.map(([y,o,v])=>esc(y)+' ('+esc(o)+') '+(v?'허용':'<span class="warn">금지</span>')).join(' / ')||'실행 불가')+'</div>').join('');
+ else $('body').innerHTML='<p class="muted">신호 '+r.lower.k+'종으로 실패합니다. B'+r.initial+'부터 읽으세요. 깊이는 해당 후보 집합이 탈락한 반복 단계입니다. 충돌 예시와 전체 증거를 각각 화면과 JSON에서 확인하세요.</p>'+r.lower.nodes.slice(0,32).map((n,i)=>node('B'+n.id+'　'+join(n.states)+'　/　깊이 '+n.rank,n.unsafe?'금지 상태　'+join(n.unsafe):'명령　'+esc(n.command)+n.blocks.filter(b=>b.rejected).slice(0,3).map(b=>'<div class="flow"><b>같은 신호로 묶을 수 없는 상태</b>　'+join(b.states)+'<br>'+b.rejected.map(a=>esc(a.action)+' → '+(a.failure==='blocked'?esc(a.state)+'에서 실행 불가':a.failure==='forbidden'?esc(a.state)+'에서 '+esc(a.target)+' 결과 금지':'관측 '+esc(a.observation)+' 뒤 B'+a.next+'에서 실패')).join('<br>')+'</div>').join(''),i)).join('')
+}
+function save(v,name){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(v,null,2)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('sample').innerHTML=models.map((m,i)=>'<option value="'+i+'">'+esc(m.name)+'</option>').join('')+'<option value="-1" disabled>사용자 모형</option>';
+function choose(){let i=+$('sample').value;$('hint').textContent=hints[i];$('raw').value=JSON.stringify(models[i],null,2);run()}
+$('sample').onchange=choose;$('run').onclick=run;$('sync').onclick=()=>{try{sync()}catch(e){error(e)}};$('raw').oninput=()=>{edited();$('sensors').innerHTML='편집 후 센서 표에 반영하세요.'};
+$('save').onclick=()=>{try{save(JSON.parse($('raw').value),'rcc-model.json')}catch(e){error(e)}};$('receipt').onclick=()=>save({model:m,result:r},'rcc-result.json');
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;e.target.value='';
+ if(f.size>2000000)return error('2 MB 이하 JSON만 열 수 있습니다.');
+ // Invalidate the previous verdict before the asynchronous read.
+ dirty();const request=revision;
+ reading(true);$('out').innerHTML='<section>모형을 불러오고 있습니다…</section>';
+ try{
+  const text=await f.text();
+  if(request!==revision)return; // A newer file or example owns this view.
+  $('raw').value=text;$('sample').value='-1';$('hint').textContent=f.name;run();
+ }catch(err){
+  if(request===revision)error('파일을 읽지 못했습니다. 이전 입력을 유지합니다.');
+ }
+};
+choose()
+</script></html>

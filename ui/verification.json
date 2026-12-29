@@ -1,0 +1,29 @@
+{
+  "scope": "Offline Playwright UI probes; original ZIP source and rebuilt UI working copy",
+  "checked_at_utc": "2026-12-29T23:49:44.313808+00:00",
+  "script_sha256": "5a5240a387e618d3379192b95888ee60941c15dd4bde1211f3d8788bdcccab13",
+  "original_zip_sha256": "0031c14be2be4190929b3c30800fa2de1fa131328383d1f8557e2997448e5d40",
+  "equal_report_and_images_in_second_run": true,
+  "runs": {
+    "original": {
+      "run_sha256": "741eaa5e1042d8e73a4329a5753ee7e17bba11c29edc7f0262491c831c963c1d",
+      "rerun_sha256": "741eaa5e1042d8e73a4329a5753ee7e17bba11c29edc7f0262491c831c963c1d",
+      "ui_test_log_sha256": "753683d0ec56389c9c9a85cf729ec10e07c2cbe0bfb502019c5e2f6ca4233d58",
+      "source_and_image_hashes_verified": true,
+      "failure_count_by_layout": {
+        "desktop": 5,
+        "mobile": 5
+      }
+    },
+    "patched": {
+      "run_sha256": "ff9c72fc2702cc20350f66e654f1744bb2e479b4323d405059306956e8c8f7fc",
+      "rerun_sha256": "ff9c72fc2702cc20350f66e654f1744bb2e479b4323d405059306956e8c8f7fc",
+      "ui_test_log_sha256": "753683d0ec56389c9c9a85cf729ec10e07c2cbe0bfb502019c5e2f6ca4233d58",
+      "source_and_image_hashes_verified": true,
+      "failure_count_by_layout": {
+        "desktop": 0,
+        "mobile": 0
+      }
+    }
+  }
+}

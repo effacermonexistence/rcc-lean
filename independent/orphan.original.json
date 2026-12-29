@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "name": "orphan",
+  "initial": 7,
+  "states": 4,
+  "sensors": 3,
+  "firstK": null,
+  "firstBits": null,
+  "minK": null,
+  "bits": null,
+  "policy": [],
+  "lower": {
+    "k": 3,
+    "possible": false,
+    "nodes": [
+      {
+        "id": 7,
+        "states": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rank": 1,
+        "command": "c",
+        "blocks": [
+          {
+            "part": 4,
+            "states": [
+              "C"
+            ],
+            "rejected": [
+              {
+                "action": "l",
+                "failure": "blocked",
+                "state": "C"
+              },
+              {
+                "action": "r",
+                "failure": "blocked",
+                "state": "C"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "states": [
+          "B",
+          "D"
+        ],
+        "rank": 0,
+        "command": null,
+        "unsafe": [
+          "D"
+        ]
+      }
+    ]
+  },
+  "work": 206
+}

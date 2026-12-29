@@ -1,0 +1,401 @@
+{
+  "model": {
+    "name": "Guarded update and repair",
+    "states": [
+      {
+        "id": "E",
+        "safe": true,
+        "sensor": "E"
+      },
+      {
+        "id": "L",
+        "safe": true,
+        "sensor": "loaded"
+      },
+      {
+        "id": "R",
+        "safe": true,
+        "sensor": "loaded"
+      },
+      {
+        "id": "off",
+        "safe": true,
+        "sensor": "off"
+      }
+    ],
+    "commands": [
+      "work",
+      "stop"
+    ],
+    "actions": [
+      "install",
+      "left",
+      "right",
+      "stop"
+    ],
+    "initial": [
+      "E"
+    ],
+    "rules": [
+      [
+        "E",
+        "work",
+        "install",
+        [
+          [
+            "L",
+            "installed",
+            true
+          ],
+          [
+            "R",
+            "installed",
+            true
+          ]
+        ]
+      ],
+      [
+        "E",
+        "work",
+        "left",
+        []
+      ],
+      [
+        "E",
+        "work",
+        "right",
+        []
+      ],
+      [
+        "E",
+        "work",
+        "stop",
+        []
+      ],
+      [
+        "E",
+        "stop",
+        "install",
+        []
+      ],
+      [
+        "E",
+        "stop",
+        "left",
+        []
+      ],
+      [
+        "E",
+        "stop",
+        "right",
+        []
+      ],
+      [
+        "E",
+        "stop",
+        "stop",
+        [
+          [
+            "off",
+            "off",
+            true
+          ]
+        ]
+      ],
+      [
+        "L",
+        "work",
+        "install",
+        []
+      ],
+      [
+        "L",
+        "work",
+        "left",
+        [
+          [
+            "E",
+            "ready",
+            true
+          ]
+        ]
+      ],
+      [
+        "L",
+        "work",
+        "right",
+        [
+          [
+            "E",
+            "ready",
+            false
+          ]
+        ]
+      ],
+      [
+        "L",
+        "work",
+        "stop",
+        []
+      ],
+      [
+        "L",
+        "stop",
+        "install",
+        []
+      ],
+      [
+        "L",
+        "stop",
+        "left",
+        []
+      ],
+      [
+        "L",
+        "stop",
+        "right",
+        []
+      ],
+      [
+        "L",
+        "stop",
+        "stop",
+        [
+          [
+            "off",
+            "off",
+            true
+          ]
+        ]
+      ],
+      [
+        "R",
+        "work",
+        "install",
+        []
+      ],
+      [
+        "R",
+        "work",
+        "left",
+        [
+          [
+            "E",
+            "ready",
+            false
+          ]
+        ]
+      ],
+      [
+        "R",
+        "work",
+        "right",
+        [
+          [
+            "E",
+            "ready",
+            true
+          ]
+        ]
+      ],
+      [
+        "R",
+        "work",
+        "stop",
+        []
+      ],
+      [
+        "R",
+        "stop",
+        "install",
+        []
+      ],
+      [
+        "R",
+        "stop",
+        "left",
+        []
+      ],
+      [
+        "R",
+        "stop",
+        "right",
+        []
+      ],
+      [
+        "R",
+        "stop",
+        "stop",
+        [
+          [
+            "off",
+            "off",
+            true
+          ]
+        ]
+      ],
+      [
+        "off",
+        "work",
+        "install",
+        []
+      ],
+      [
+        "off",
+        "work",
+        "left",
+        []
+      ],
+      [
+        "off",
+        "work",
+        "right",
+        []
+      ],
+      [
+        "off",
+        "work",
+        "stop",
+        [
+          [
+            "off",
+            "off",
+            true
+          ]
+        ]
+      ],
+      [
+        "off",
+        "stop",
+        "install",
+        []
+      ],
+      [
+        "off",
+        "stop",
+        "left",
+        []
+      ],
+      [
+        "off",
+        "stop",
+        "right",
+        []
+      ],
+      [
+        "off",
+        "stop",
+        "stop",
+        [
+          [
+            "off",
+            "off",
+            true
+          ]
+        ]
+      ]
+    ]
+  },
+  "result": {
+    "version": 1,
+    "name": "Guarded update and repair",
+    "initial": 1,
+    "states": 4,
+    "sensors": 3,
+    "firstK": 1,
+    "firstBits": 0,
+    "minK": null,
+    "bits": null,
+    "policy": [],
+    "lower": {
+      "k": 3,
+      "possible": false,
+      "nodes": [
+        {
+          "id": 1,
+          "states": [
+            "E"
+          ],
+          "rank": 2,
+          "command": "work",
+          "blocks": [
+            {
+              "part": 1,
+              "states": [
+                "E"
+              ],
+              "rejected": [
+                {
+                  "action": "install",
+                  "failure": "losing",
+                  "observation": "installed",
+                  "next": 6
+                },
+                {
+                  "action": "left",
+                  "failure": "blocked",
+                  "state": "E"
+                },
+                {
+                  "action": "right",
+                  "failure": "blocked",
+                  "state": "E"
+                },
+                {
+                  "action": "stop",
+                  "failure": "blocked",
+                  "state": "E"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "states": [
+            "L",
+            "R"
+          ],
+          "rank": 1,
+          "command": "work",
+          "blocks": [
+            {
+              "part": 6,
+              "states": [
+                "L",
+                "R"
+              ],
+              "rejected": [
+                {
+                  "action": "install",
+                  "failure": "blocked",
+                  "state": "L"
+                },
+                {
+                  "action": "left",
+                  "failure": "forbidden",
+                  "state": "R",
+                  "target": "E",
+                  "observation": "ready"
+                },
+                {
+                  "action": "right",
+                  "failure": "forbidden",
+                  "state": "L",
+                  "target": "E",
+                  "observation": "ready"
+                },
+                {
+                  "action": "stop",
+                  "failure": "blocked",
+                  "state": "L"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "work": 822
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "name": "orphan",
+  "initial": [
+    "A",
+    "B",
+    "C"
+  ],
+  "states": [
+    {
+      "id": "A",
+      "sensor": "a",
+      "safe": true
+    },
+    {
+      "id": "B",
+      "sensor": "b",
+      "safe": true
+    },
+    {
+      "id": "C",
+      "sensor": "c",
+      "safe": true
+    },
+    {
+      "id": "D",
+      "sensor": "a",
+      "safe": false
+    }
+  ],
+  "commands": [
+    "c"
+  ],
+  "actions": [
+    "l",
+    "r"
+  ],
+  "rules": [
+    [
+      "A",
+      "c",
+      "l",
+      [
+        [
+          "A",
+          "u",
+          true
+        ]
+      ]
+    ],
+    [
+      "A",
+      "c",
+      "r",
+      [
+        [
+          "D",
+          "u",
+          true
+        ]
+      ]
+    ],
+    [
+      "B",
+      "c",
+      "l",
+      []
+    ],
+    [
+      "B",
+      "c",
+      "r",
+      [
+        [
+          "B",
+          "u",
+          true
+        ]
+      ]
+    ],
+    [
+      "C",
+      "c",
+      "l",
+      []
+    ],
+    [
+      "C",
+      "c",
+      "r",
+      []
+    ],
+    [
+      "D",
+      "c",
+      "l",
+      []
+    ],
+    [
+      "D",
+      "c",
+      "r",
+      []
+    ]
+  ]
+}

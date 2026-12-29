@@ -1,0 +1,90 @@
+Reject.lean:3:57: error: type mismatch
+  k0
+has type
+  sample.design.authority fun x => false : Prop
+but is expected to have type
+  ¬sample.design.authority fun x => false : Prop
+Reject.lean:4:57: error: type mismatch
+  k1
+has type
+  ¬sample.design.authority fun x => true : Prop
+but is expected to have type
+  ¬¬sample.design.authority fun x => true : Prop
+Reject.lean:5:74: error: type mismatch
+  k2
+has type
+  ¬∃ q,
+      (let __src := sample;
+            { a := __src.a, transient := __src.transient, repair := 1, steady := __src.steady, bridge := __src.bridge,
+              slope := __src.slope, cost := __src.cost, life := __src.life,
+              deadline := __src.deadline }).design.authority
+        q : Prop
+but is expected to have type
+  ¬¬∃ q,
+        (let __src := sample;
+              { a := __src.a, transient := __src.transient, repair := 1, steady := __src.steady, bridge := __src.bridge,
+                slope := __src.slope, cost := __src.cost, life := __src.life,
+                deadline := __src.deadline }).design.authority
+          q : Prop
+Reject.lean:6:74: error: type mismatch
+  k3
+has type
+  ¬∃ q,
+      (let __src := sample;
+            { a := __src.a, transient := __src.transient, repair := __src.repair, steady := __src.steady, bridge := 6,
+              slope := __src.slope, cost := __src.cost, life := __src.life,
+              deadline := __src.deadline }).design.authority
+        q : Prop
+but is expected to have type
+  ¬¬∃ q,
+        (let __src := sample;
+              { a := __src.a, transient := __src.transient, repair := __src.repair, steady := __src.steady, bridge := 6,
+                slope := __src.slope, cost := __src.cost, life := __src.life,
+                deadline := __src.deadline }).design.authority
+          q : Prop
+Reject.lean:7:73: error: type mismatch
+  k4
+has type
+  ¬∃ q,
+      (let __src := sample;
+            { a := __src.a, transient := __src.transient, repair := __src.repair, steady := __src.steady,
+              bridge := __src.bridge, slope := 9, cost := __src.cost, life := __src.life,
+              deadline := __src.deadline }).design.authority
+        q : Prop
+but is expected to have type
+  ¬¬∃ q,
+        (let __src := sample;
+              { a := __src.a, transient := __src.transient, repair := __src.repair, steady := __src.steady,
+                bridge := __src.bridge, slope := 9, cost := __src.cost, life := __src.life,
+                deadline := __src.deadline }).design.authority
+          q : Prop
+Reject.lean:8:46: error: type mismatch
+  k5
+has type
+  ∃ q, sample.design.authority q : Prop
+but is expected to have type
+  ¬∃ q, sample.design.authority q : Prop
+Reject.lean:9:42: error: type mismatch
+  k6
+has type
+  permits lanes apart all 2 : Prop
+but is expected to have type
+  ¬permits lanes apart all 2 : Prop
+Reject.lean:10:46: error: type mismatch
+  k7
+has type
+  ¬permits lanes together all 2 : Prop
+but is expected to have type
+  ¬¬permits lanes together all 2 : Prop
+Reject.lean:11:43: error: type mismatch
+  k8
+has type
+  dominates lanes thick thin : Prop
+but is expected to have type
+  ¬dominates lanes thick thin : Prop
+Reject.lean:12:47: error: type mismatch
+  k9
+has type
+  ¬∀ (x : Vec Bool), thick x → amplified x ≤ 5 : Prop
+but is expected to have type
+  ¬¬∀ (x : Vec Bool), thick x → amplified x ≤ 5 : Prop

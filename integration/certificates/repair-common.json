@@ -1,0 +1,548 @@
+{
+  "model": {
+    "name": "Guarded update and repair",
+    "states": [
+      {
+        "id": "E",
+        "safe": true,
+        "sensor": "E"
+      },
+      {
+        "id": "L",
+        "safe": true,
+        "sensor": "loaded"
+      },
+      {
+        "id": "R",
+        "safe": true,
+        "sensor": "loaded"
+      },
+      {
+        "id": "off",
+        "safe": true,
+        "sensor": "off"
+      }
+    ],
+    "commands": [
+      "work",
+      "stop"
+    ],
+    "actions": [
+      "install",
+      "left",
+      "right",
+      "stop",
+      "both"
+    ],
+    "initial": [
+      "E"
+    ],
+    "rules": [
+      [
+        "E",
+        "work",
+        "install",
+        [
+          [
+            "L",
+            "installed",
+            true
+          ],
+          [
+            "R",
+            "installed",
+            true
+          ]
+        ]
+      ],
+      [
+        "E",
+        "work",
+        "left",
+        []
+      ],
+      [
+        "E",
+        "work",
+        "right",
+        []
+      ],
+      [
+        "E",
+        "work",
+        "stop",
+        []
+      ],
+      [
+        "E",
+        "work",
+        "both",
+        []
+      ],
+      [
+        "E",
+        "stop",
+        "install",
+        []
+      ],
+      [
+        "E",
+        "stop",
+        "left",
+        []
+      ],
+      [
+        "E",
+        "stop",
+        "right",
+        []
+      ],
+      [
+        "E",
+        "stop",
+        "stop",
+        [
+          [
+            "off",
+            "off",
+            true
+          ]
+        ]
+      ],
+      [
+        "E",
+        "stop",
+        "both",
+        []
+      ],
+      [
+        "L",
+        "work",
+        "install",
+        []
+      ],
+      [
+        "L",
+        "work",
+        "left",
+        [
+          [
+            "E",
+            "ready",
+            true
+          ]
+        ]
+      ],
+      [
+        "L",
+        "work",
+        "right",
+        [
+          [
+            "E",
+            "ready",
+            false
+          ]
+        ]
+      ],
+      [
+        "L",
+        "work",
+        "stop",
+        []
+      ],
+      [
+        "L",
+        "work",
+        "both",
+        [
+          [
+            "E",
+            "ready",
+            true
+          ]
+        ]
+      ],
+      [
+        "L",
+        "stop",
+        "install",
+        []
+      ],
+      [
+        "L",
+        "stop",
+        "left",
+        []
+      ],
+      [
+        "L",
+        "stop",
+        "right",
+        []
+      ],
+      [
+        "L",
+        "stop",
+        "stop",
+        [
+          [
+            "off",
+            "off",
+            true
+          ]
+        ]
+      ],
+      [
+        "L",
+        "stop",
+        "both",
+        []
+      ],
+      [
+        "R",
+        "work",
+        "install",
+        []
+      ],
+      [
+        "R",
+        "work",
+        "left",
+        [
+          [
+            "E",
+            "ready",
+            false
+          ]
+        ]
+      ],
+      [
+        "R",
+        "work",
+        "right",
+        [
+          [
+            "E",
+            "ready",
+            true
+          ]
+        ]
+      ],
+      [
+        "R",
+        "work",
+        "stop",
+        []
+      ],
+      [
+        "R",
+        "work",
+        "both",
+        [
+          [
+            "E",
+            "ready",
+            true
+          ]
+        ]
+      ],
+      [
+        "R",
+        "stop",
+        "install",
+        []
+      ],
+      [
+        "R",
+        "stop",
+        "left",
+        []
+      ],
+      [
+        "R",
+        "stop",
+        "right",
+        []
+      ],
+      [
+        "R",
+        "stop",
+        "stop",
+        [
+          [
+            "off",
+            "off",
+            true
+          ]
+        ]
+      ],
+      [
+        "R",
+        "stop",
+        "both",
+        []
+      ],
+      [
+        "off",
+        "work",
+        "install",
+        []
+      ],
+      [
+        "off",
+        "work",
+        "left",
+        []
+      ],
+      [
+        "off",
+        "work",
+        "right",
+        []
+      ],
+      [
+        "off",
+        "work",
+        "stop",
+        [
+          [
+            "off",
+            "off",
+            true
+          ]
+        ]
+      ],
+      [
+        "off",
+        "work",
+        "both",
+        []
+      ],
+      [
+        "off",
+        "stop",
+        "install",
+        []
+      ],
+      [
+        "off",
+        "stop",
+        "left",
+        []
+      ],
+      [
+        "off",
+        "stop",
+        "right",
+        []
+      ],
+      [
+        "off",
+        "stop",
+        "stop",
+        [
+          [
+            "off",
+            "off",
+            true
+          ]
+        ]
+      ],
+      [
+        "off",
+        "stop",
+        "both",
+        []
+      ]
+    ]
+  },
+  "result": {
+    "version": 1,
+    "name": "Guarded update and repair",
+    "initial": 1,
+    "states": 4,
+    "sensors": 3,
+    "firstK": 1,
+    "firstBits": 0,
+    "minK": 1,
+    "bits": 0,
+    "policy": [
+      {
+        "id": 1,
+        "states": [
+          "E"
+        ],
+        "command": "work",
+        "signals": [
+          {
+            "i": 0,
+            "states": [
+              "E"
+            ],
+            "sensor": [
+              "E"
+            ],
+            "action": "install",
+            "next": [
+              {
+                "observation": "installed",
+                "id": 6,
+                "states": [
+                  "L",
+                  "R"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "states": [
+          "E"
+        ],
+        "command": "stop",
+        "signals": [
+          {
+            "i": 0,
+            "states": [
+              "E"
+            ],
+            "sensor": [
+              "E"
+            ],
+            "action": "stop",
+            "next": [
+              {
+                "observation": "off",
+                "id": 8,
+                "states": [
+                  "off"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "states": [
+          "L",
+          "R"
+        ],
+        "command": "work",
+        "signals": [
+          {
+            "i": 0,
+            "states": [
+              "L",
+              "R"
+            ],
+            "sensor": [
+              "loaded"
+            ],
+            "action": "both",
+            "next": [
+              {
+                "observation": "ready",
+                "id": 1,
+                "states": [
+                  "E"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "states": [
+          "L",
+          "R"
+        ],
+        "command": "stop",
+        "signals": [
+          {
+            "i": 0,
+            "states": [
+              "L",
+              "R"
+            ],
+            "sensor": [
+              "loaded"
+            ],
+            "action": "stop",
+            "next": [
+              {
+                "observation": "off",
+                "id": 8,
+                "states": [
+                  "off"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "states": [
+          "off"
+        ],
+        "command": "work",
+        "signals": [
+          {
+            "i": 0,
+            "states": [
+              "off"
+            ],
+            "sensor": [
+              "off"
+            ],
+            "action": "stop",
+            "next": [
+              {
+                "observation": "off",
+                "id": 8,
+                "states": [
+                  "off"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "states": [
+          "off"
+        ],
+        "command": "stop",
+        "signals": [
+          {
+            "i": 0,
+            "states": [
+              "off"
+            ],
+            "sensor": [
+              "off"
+            ],
+            "action": "stop",
+            "next": [
+              {
+                "observation": "off",
+                "id": 8,
+                "states": [
+                  "off"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "lower": null,
+    "work": 275
+  }
+}

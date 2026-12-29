@@ -1,0 +1,138 @@
+v24.20.0
+Python 3.12.16
+PASS 6 examples, 1000 seeded games, policy replay and missing rule rejection
+PASS embedded script with simulated DOM and worker; six examples, tabs, sensor edit and rerun
+adapter result bytes matched
+./RCC-Control-Lab.html: OK
+./README.ko.md: OK
+./README.md: OK
+./adapter.py: OK
+./archives/RCC-Control-Lab.zip: OK
+./archives/RCC-Criterion-Information.zip: OK
+./archives/RCC-Unknown-Paths.zip: OK
+./build.py: OK
+./cli.js: OK
+./engine.js: OK
+./examples.js: OK
+./examples/0.json: OK
+./examples/1.json: OK
+./examples/2.json: OK
+./examples/3.json: OK
+./examples/4.json: OK
+./examples/5.json: OK
+./page: OK
+./result.json: OK
+./smoke.js: OK
+./test.js: OK
+./tests.log: OK
+./theory/Gap.lean: OK
+./theory/Info.lean: OK
+./theory/REPORT.ko.md: OK
+./theory/lean-toolchain: OK
+./theory/replay.log: OK
+./theory/verify.py: OK
+./ui_test.py: OK
+== theory ==
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+'Gap.exactControl' depends on axioms: [Classical.choice]
+'Gap.maximal' does not depend on any axioms
+'Gap.extension' does not depend on any axioms
+'Gap.obstruction' does not depend on any axioms
+'Gap.rankIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.delayLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.boxWorks' depends on axioms: [propext, Quot.sound]
+'Gap.bypassFails' does not depend on any axioms
+'Gap.split' depends on axioms: [propext, Quot.sound]
+'Info.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Info.bitsIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Info.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Info.coverIff' depends on axioms: [Classical.choice]
+'Info.upCode' depends on axioms: [propext]
+'Info.staticPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Info.zero' depends on axioms: [propext]
+'Info.impossible' does not depend on any axioms
+'Info.universalIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Info.pigeon' depends on axioms: [propext, Quot.sound]
+'Info.universalPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Info.tailored' depends on axioms: [Classical.choice]
+'Info.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Info.triple' depends on axioms: [propext, Quot.sound]
+'Info.postEq' depends on axioms: [propext, Quot.sound]
+'Info.dynamic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Info.upLive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Info.dynamicPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Info.firstFree' depends on axioms: [propext]
+'Info.need' depends on axioms: [propext]
+'Info.foreverOneBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Info.blindImpossible' depends on axioms: [propext]
+'Info.sharedIff' depends on axioms: [Classical.choice]
+'Info.familyPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Info.limitedUniversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Info.noFiniteUniversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+accepted witness and rejected altered goal foreverOneBit
+accepted witness and rejected altered goal triple
+accepted witness and rejected altered goal noFiniteUniversal
+accepted witness and rejected altered goal blindImpossible
+4096 finite relations agree; PASS
+== RCC-Criterion-Information ==
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+'Gap.exactControl' depends on axioms: [Classical.choice]
+'Gap.maximal' does not depend on any axioms
+'Gap.extension' does not depend on any axioms
+'Gap.obstruction' does not depend on any axioms
+'Gap.rankIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.delayLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.boxWorks' depends on axioms: [propext, Quot.sound]
+'Gap.bypassFails' does not depend on any axioms
+'Gap.split' depends on axioms: [propext, Quot.sound]
+'Info.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Info.bitsIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Info.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Info.coverIff' depends on axioms: [Classical.choice]
+'Info.upCode' depends on axioms: [propext]
+'Info.staticPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Info.zero' depends on axioms: [propext]
+'Info.impossible' does not depend on any axioms
+'Info.universalIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Info.pigeon' depends on axioms: [propext, Quot.sound]
+'Info.universalPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Info.tailored' depends on axioms: [Classical.choice]
+'Info.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Info.triple' depends on axioms: [propext, Quot.sound]
+'Info.postEq' depends on axioms: [propext, Quot.sound]
+'Info.dynamic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Info.upLive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Info.dynamicPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Info.firstFree' depends on axioms: [propext]
+'Info.need' depends on axioms: [propext]
+'Info.foreverOneBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Info.blindImpossible' depends on axioms: [propext]
+'Info.sharedIff' depends on axioms: [Classical.choice]
+'Info.familyPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Info.limitedUniversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Info.noFiniteUniversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+accepted witness and rejected altered goal foreverOneBit
+accepted witness and rejected altered goal triple
+accepted witness and rejected altered goal noFiniteUniversal
+accepted witness and rejected altered goal blindImpossible
+4096 finite relations agree; PASS
+== RCC-Unknown-Paths ==
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+'Gap.exactControl' depends on axioms: [Classical.choice]
+'Gap.maximal' does not depend on any axioms
+'Gap.extension' does not depend on any axioms
+'Gap.obstruction' does not depend on any axioms
+'Gap.rankIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.delayLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.boxWorks' depends on axioms: [propext, Quot.sound]
+'Gap.bypassFails' does not depend on any axioms
+'Gap.split' depends on axioms: [propext, Quot.sound]
+paired check 1 accepted original, rejected altered target
+paired check 2 accepted original, rejected altered target
+paired check 3 accepted original, rejected altered target
+paired check 4 accepted original, rejected altered target
+PASS
+PASS original

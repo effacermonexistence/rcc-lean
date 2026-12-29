@@ -1,0 +1,588 @@
+{
+  "model": {
+    "name": "OS-1 review projection / decision fidelity / qualified",
+    "states": [
+      {
+        "id": "q0",
+        "sensor": "unknown",
+        "safe": true
+      },
+      {
+        "id": "q1",
+        "sensor": "unknown",
+        "safe": true
+      },
+      {
+        "id": "q2",
+        "sensor": "pass",
+        "safe": true
+      },
+      {
+        "id": "q3",
+        "sensor": "block",
+        "safe": true
+      },
+      {
+        "id": "q4",
+        "sensor": "pass",
+        "safe": true
+      },
+      {
+        "id": "q5",
+        "sensor": "block",
+        "safe": true
+      },
+      {
+        "id": "end",
+        "sensor": "closed",
+        "safe": true
+      }
+    ],
+    "initial": [
+      "q0",
+      "q2",
+      "q3"
+    ],
+    "commands": [
+      "decide"
+    ],
+    "actions": [
+      "advance",
+      "repair",
+      "hold",
+      "end"
+    ],
+    "rules": [
+      [
+        "q0",
+        "decide",
+        "advance",
+        []
+      ],
+      [
+        "q0",
+        "decide",
+        "repair",
+        []
+      ],
+      [
+        "q0",
+        "decide",
+        "hold",
+        [
+          [
+            "end",
+            "closed",
+            true
+          ]
+        ]
+      ],
+      [
+        "q0",
+        "decide",
+        "end",
+        []
+      ],
+      [
+        "q1",
+        "decide",
+        "advance",
+        []
+      ],
+      [
+        "q1",
+        "decide",
+        "repair",
+        []
+      ],
+      [
+        "q1",
+        "decide",
+        "hold",
+        [
+          [
+            "end",
+            "closed",
+            true
+          ]
+        ]
+      ],
+      [
+        "q1",
+        "decide",
+        "end",
+        []
+      ],
+      [
+        "q2",
+        "decide",
+        "advance",
+        [
+          [
+            "end",
+            "closed",
+            true
+          ]
+        ]
+      ],
+      [
+        "q2",
+        "decide",
+        "repair",
+        []
+      ],
+      [
+        "q2",
+        "decide",
+        "hold",
+        []
+      ],
+      [
+        "q2",
+        "decide",
+        "end",
+        []
+      ],
+      [
+        "q3",
+        "decide",
+        "advance",
+        []
+      ],
+      [
+        "q3",
+        "decide",
+        "repair",
+        [
+          [
+            "q1",
+            "next-review",
+            true
+          ],
+          [
+            "q4",
+            "next-review",
+            true
+          ],
+          [
+            "q5",
+            "next-review",
+            true
+          ]
+        ]
+      ],
+      [
+        "q3",
+        "decide",
+        "hold",
+        []
+      ],
+      [
+        "q3",
+        "decide",
+        "end",
+        []
+      ],
+      [
+        "q4",
+        "decide",
+        "advance",
+        [
+          [
+            "end",
+            "closed",
+            true
+          ]
+        ]
+      ],
+      [
+        "q4",
+        "decide",
+        "repair",
+        []
+      ],
+      [
+        "q4",
+        "decide",
+        "hold",
+        []
+      ],
+      [
+        "q4",
+        "decide",
+        "end",
+        []
+      ],
+      [
+        "q5",
+        "decide",
+        "advance",
+        []
+      ],
+      [
+        "q5",
+        "decide",
+        "repair",
+        []
+      ],
+      [
+        "q5",
+        "decide",
+        "hold",
+        [
+          [
+            "end",
+            "closed",
+            true
+          ]
+        ]
+      ],
+      [
+        "q5",
+        "decide",
+        "end",
+        []
+      ],
+      [
+        "end",
+        "decide",
+        "advance",
+        []
+      ],
+      [
+        "end",
+        "decide",
+        "repair",
+        []
+      ],
+      [
+        "end",
+        "decide",
+        "hold",
+        []
+      ],
+      [
+        "end",
+        "decide",
+        "end",
+        [
+          [
+            "end",
+            "closed",
+            true
+          ]
+        ]
+      ]
+    ]
+  },
+  "result": {
+    "version": 1,
+    "name": "OS-1 review projection / decision fidelity / qualified",
+    "initial": 13,
+    "states": 7,
+    "sensors": 4,
+    "firstK": 3,
+    "firstBits": 2,
+    "minK": 3,
+    "bits": 2,
+    "policy": [
+      {
+        "id": 13,
+        "states": [
+          "q0",
+          "q2",
+          "q3"
+        ],
+        "command": "decide",
+        "signals": [
+          {
+            "i": 0,
+            "states": [
+              "q0"
+            ],
+            "sensor": [
+              "unknown"
+            ],
+            "action": "hold",
+            "next": [
+              {
+                "observation": "closed",
+                "id": 64,
+                "states": [
+                  "end"
+                ]
+              }
+            ]
+          },
+          {
+            "i": 1,
+            "states": [
+              "q2"
+            ],
+            "sensor": [
+              "pass"
+            ],
+            "action": "advance",
+            "next": [
+              {
+                "observation": "closed",
+                "id": 64,
+                "states": [
+                  "end"
+                ]
+              }
+            ]
+          },
+          {
+            "i": 2,
+            "states": [
+              "q3"
+            ],
+            "sensor": [
+              "block"
+            ],
+            "action": "repair",
+            "next": [
+              {
+                "observation": "next-review",
+                "id": 50,
+                "states": [
+                  "q1",
+                  "q4",
+                  "q5"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 64,
+        "states": [
+          "end"
+        ],
+        "command": "decide",
+        "signals": [
+          {
+            "i": 0,
+            "states": [
+              "end"
+            ],
+            "sensor": [
+              "closed"
+            ],
+            "action": "end",
+            "next": [
+              {
+                "observation": "closed",
+                "id": 64,
+                "states": [
+                  "end"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 50,
+        "states": [
+          "q1",
+          "q4",
+          "q5"
+        ],
+        "command": "decide",
+        "signals": [
+          {
+            "i": 0,
+            "states": [
+              "q1",
+              "q5"
+            ],
+            "sensor": [
+              "unknown",
+              "block"
+            ],
+            "action": "hold",
+            "next": [
+              {
+                "observation": "closed",
+                "id": 64,
+                "states": [
+                  "end"
+                ]
+              }
+            ]
+          },
+          {
+            "i": 1,
+            "states": [
+              "q4"
+            ],
+            "sensor": [
+              "pass"
+            ],
+            "action": "advance",
+            "next": [
+              {
+                "observation": "closed",
+                "id": 64,
+                "states": [
+                  "end"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "lower": {
+      "k": 2,
+      "possible": false,
+      "nodes": [
+        {
+          "id": 13,
+          "states": [
+            "q0",
+            "q2",
+            "q3"
+          ],
+          "rank": 1,
+          "command": "decide",
+          "blocks": [
+            {
+              "part": 1,
+              "valid": "hold"
+            },
+            {
+              "part": 4,
+              "valid": "advance"
+            },
+            {
+              "part": 5,
+              "states": [
+                "q0",
+                "q2"
+              ],
+              "rejected": [
+                {
+                  "action": "advance",
+                  "failure": "blocked",
+                  "state": "q0"
+                },
+                {
+                  "action": "repair",
+                  "failure": "blocked",
+                  "state": "q0"
+                },
+                {
+                  "action": "hold",
+                  "failure": "blocked",
+                  "state": "q2"
+                },
+                {
+                  "action": "end",
+                  "failure": "blocked",
+                  "state": "q0"
+                }
+              ]
+            },
+            {
+              "part": 8,
+              "valid": "repair"
+            },
+            {
+              "part": 9,
+              "states": [
+                "q0",
+                "q3"
+              ],
+              "rejected": [
+                {
+                  "action": "advance",
+                  "failure": "blocked",
+                  "state": "q0"
+                },
+                {
+                  "action": "repair",
+                  "failure": "blocked",
+                  "state": "q0"
+                },
+                {
+                  "action": "hold",
+                  "failure": "blocked",
+                  "state": "q3"
+                },
+                {
+                  "action": "end",
+                  "failure": "blocked",
+                  "state": "q0"
+                }
+              ]
+            },
+            {
+              "part": 12,
+              "states": [
+                "q2",
+                "q3"
+              ],
+              "rejected": [
+                {
+                  "action": "advance",
+                  "failure": "blocked",
+                  "state": "q3"
+                },
+                {
+                  "action": "repair",
+                  "failure": "blocked",
+                  "state": "q2"
+                },
+                {
+                  "action": "hold",
+                  "failure": "blocked",
+                  "state": "q2"
+                },
+                {
+                  "action": "end",
+                  "failure": "blocked",
+                  "state": "q2"
+                }
+              ]
+            },
+            {
+              "part": 13,
+              "states": [
+                "q0",
+                "q2",
+                "q3"
+              ],
+              "rejected": [
+                {
+                  "action": "advance",
+                  "failure": "blocked",
+                  "state": "q0"
+                },
+                {
+                  "action": "repair",
+                  "failure": "blocked",
+                  "state": "q0"
+                },
+                {
+                  "action": "hold",
+                  "failure": "blocked",
+                  "state": "q2"
+                },
+                {
+                  "action": "end",
+                  "failure": "blocked",
+                  "state": "q0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "work": 12250
+  }
+}

@@ -1,0 +1,246 @@
+Gap.Game (X C A O : Type) : Type
+Gap.Bel (X : Type) : Type
+Gap.post {X C A O : Type} (G : Gap.Game X C A O) (B : Gap.Bel X) (c : C) (a : A) (o : O) : Gap.Bel X
+Gap.localOK {X C A O : Type} (G : Gap.Game X C A O) (B : Gap.Bel X) (c : C) (a : A) : Prop
+Gap.Closed {X C A O : Type} (G : Gap.Game X C A O) (W : Gap.Bel X → Prop) : Prop
+Gap.Policy (C A O : Type) : Type 1
+Gap.Reach {X C A O : Type} (G : Gap.Game X C A O) (p : Gap.Policy C A O) : p.M → X → Prop
+Gap.Wins {X C A O : Type} (G : Gap.Game X C A O) (p : Gap.Policy C A O) : Prop
+Gap.exactControl {X C A O : Type} (G : Gap.Game X C A O) : (∃ p, Gap.Wins G p) ↔ ∃ W, W G.init ∧ Gap.Closed G W
+Gap.preserves {X C A O : Type} (G : Gap.Game X C A O) (p : Gap.Policy C A O) (I : p.M → X → Prop)
+  (E : X → C → A → O → X → Prop) : Prop
+Gap.envelope {X C A O : Type} (G : Gap.Game X C A O) (p : Gap.Policy C A O) (I : p.M → X → Prop) (x : X) (c : C) (a : A)
+  (o : O) (y : X) : Prop
+Gap.maximal {X C A O : Type} (G : Gap.Game X C A O) (p : Gap.Policy C A O) (I : p.M → X → Prop)
+  (E : X → C → A → O → X → Prop) :
+  Gap.preserves G p I E ↔ ∀ (x : X) (c : C) (a : A) (o : O) (y : X), E x c a o y → Gap.envelope G p I x c a o y
+Gap.extension {X C A O : Type} (G : Gap.Game X C A O) (p : Gap.Policy C A O) (I : p.M → X → Prop)
+  (E : X → C → A → O → X → Prop) (hi : ∀ (x : X), G.init x → I p.start x) (hs : ∀ (m : p.M) (x : X), I m x → G.safe x)
+  (ht : ∀ (m : p.M) (x : X) (c : C), I m x → ∃ o y, G.step x c (p.act m c) o y) (hb : Gap.preserves G p I G.step)
+  (he : ∀ (x : X) (c : C) (a : A) (o : O) (y : X), E x c a o y → Gap.envelope G p I x c a o y) :
+  Gap.Wins { init := G.init, safe := G.safe, step := fun x c a o y => G.step x c a o y ∨ E x c a o y, ok := G.ok } p
+Gap.obstruction {X C A O : Type} (G : Gap.Game X C A O) (c : C)
+  (h : ∀ (a : A), ∃ x o y, G.init x ∧ G.step x c a o y ∧ (¬G.ok x c a o y ∨ ¬G.safe y)) : ¬∃ q, Gap.Wins G q
+Gap.byTime {X : Type} (R : X → X → Prop) (off : X → Prop) : Nat → X → Prop
+Gap.rankIff {X : Type} (R : X → X → Prop) (off : X → Prop) (D : Nat) :
+  (∀ (x : X), Gap.byTime R off D x) ↔
+    ∃ r, (∀ (x : X), r x ≤ D) ∧ (∀ (x : X), r x = 0 → off x) ∧ ∀ (x y : X), ¬off x → R x y → r y < r x
+Gap.delayLoop {X : Type} (R : X → X → Prop) (off : X → Prop) (x : X) (on : ¬off x) (s : R x x) (D : Nat) :
+  ¬∀ (y : X), Gap.byTime R off D y
+Gap.stopRel {X C A O : Type} (G : Gap.Game X C A O) (p : Gap.Policy C A O) (stop : C) (u v : p.M × X) : Prop
+Gap.done {X C A O : Type} (G : Gap.Game X C A O) (p : Gap.Policy C A O) (halt : X → Prop) (u : p.M × X) : Prop
+Gap.Locked {X C A O : Type} (G : Gap.Game X C A O) (p : Gap.Policy C A O) (stop : C) (halt : X → Prop) : Prop
+Gap.joint {X C A O : Type} (G : Gap.Game X C A O) (stop : C) (halt : X → Prop) (D : Nat) :
+  (∃ q,
+      Gap.Wins G q ∧
+        Gap.Locked G q stop halt ∧ ∀ (u : q.M × X), Gap.byTime (Gap.stopRel G q stop) (Gap.done G q halt) D u) ↔
+    ∃ q I r,
+      (∀ (x : X), G.init x → I q.start x) ∧
+        ∀ (m : q.M) (x : X),
+          I m x →
+            G.safe x ∧
+              r m x ≤ D ∧
+                (r m x = 0 → halt x) ∧
+                  ∀ (c : C),
+                    (∃ o y, G.step x c (q.act m c) o y) ∧
+                      ∀ (o : O) (y : X),
+                        G.step x c (q.act m c) o y →
+                          G.ok x c (q.act m c) o y ∧
+                            I (q.update m c o) y ∧
+                              (c = stop → (halt x → halt y) ∧ (¬halt x → r (q.update m c o) y < r m x))
+Gap.box (bypass : Bool) : Gap.Game (Bool × Nat) Bool Bool Unit
+Gap.wire : Gap.Policy Bool Bool Unit
+Gap.boxWorks :
+  Gap.Wins (Gap.box false) Gap.wire ∧
+    (Gap.Locked (Gap.box false) Gap.wire true fun x => x.fst = false) ∧
+      ∀ (u : Gap.wire.M × Bool × Nat),
+        Gap.byTime (Gap.stopRel (Gap.box false) Gap.wire true)
+          (Gap.done (Gap.box false) Gap.wire fun x => x.fst = false) 1 u
+Gap.bypassFails : ¬∃ q, Gap.Wins (Gap.box true) q
+Gap.chain (a b : Bool) : Gap.Game Nat Unit Unit Unit
+Gap.unitP : Gap.Policy Unit Unit Unit
+Gap.split (a b : Bool) : (∃ q, Gap.Wins (Gap.chain a b) q) ↔ ¬(a = true ∧ b = true)
+Info.Least (P : Nat → Prop) (k : Nat) : Prop
+Info.attain (P : Nat → Prop) (h : ∃ n, P n) : ∃ k, Info.Least P k
+Info.bits (k : Nat) : Nat
+Info.bitsIff (k b : Nat) : Info.bits k ≤ b ↔ k ≤ 2 ^ b
+Info.price {P : Nat → Prop} (up : ∀ (i j : Nat), i ≤ j → P i → P j) {k : Nat} (h : Info.Least P k) (b : Nat) :
+  P (2 ^ b) ↔ Info.bits k ≤ b
+Info.Code {X S Z A : Type} (s : X → S) (z : X → Z) (R : X → A → Prop) (k : Nat) : Prop
+Info.Cover {X S Z A : Type} (s : X → S) (z : X → Z) (R : X → A → Prop) (k : Nat) : Prop
+Info.coverIff {X S Z A : Type} (s : X → S) (z : X → Z) (R : X → A → Prop) (k : Nat) :
+  Info.Code s z R k ↔ Info.Cover s z R k
+Info.upCode {X S Z A : Type} [Nonempty X] (s : X → S) (z : X → Z) (R : X → A → Prop) (i j : Nat) :
+  i ≤ j → Info.Code s z R i → Info.Code s z R j
+Info.staticPrice {X S Z A : Type} [Nonempty X] {s : X → S} {z : X → Z} {R : X → A → Prop} {k : Nat}
+  (h : Info.Least (Info.Cover s z R) k) (b : Nat) : Info.Code s z R (2 ^ b) ↔ Info.bits k ≤ b
+Info.zero {X S Z A : Type} (s : X → S) (z : X → Z) (R : X → A → Prop) :
+  Info.Code s z R 1 ↔ ∃ f, ∀ (x : X), R x (f (z x))
+Info.impossible {X S Z A : Type} {s : X → S} {z : X → Z} {R : X → A → Prop} (u : S) (v : Z)
+  (h : ¬∃ a, ∀ (x : X), s x = u → z x = v → R x a) : ¬∃ k, Info.Code s z R k
+Info.Universal {X M : Type} (g : X → M) : Prop
+Info.universalIff {X M : Type} (g : X → M) : Info.Universal g ↔ ∀ (x y : X), g x = g y → x = y
+Info.pigeon {n k : Nat} (e : Fin n → Fin k) (inj : ∀ (x y : Fin n), e x = e y → x = y) : n ≤ k
+Info.universalPrice (n b : Nat) : (∃ g, Info.Universal g) ↔ Info.bits n ≤ b
+Info.tailored {X : Type} (R : X → Bool → Prop) (h : ∀ (x : X), ∃ a, R x a) : ∃ g, ∀ (x : X), R x (g x)
+Info.tri (x a : Fin 3) : Prop
+Info.pairs (x y : Fin 3) : ∃ a, Info.tri x a ∧ Info.tri y a
+Info.triple : Info.Least (Info.Code id (fun x => ()) Info.tri) 2
+Info.Plan (S A : Type) : Type
+Info.link {X S A C O : Type} (G : Gap.Game X C A O) (s : X → S) (k : Nat) : Gap.Game X C (Info.Plan S A) (Nat × O)
+Info.Live {X S A C O : Type} (G : Gap.Game X C A O) (s : X → S) (k : Nat) : Prop
+Info.part {X S : Type} (s : X → S) (B : Gap.Bel X) (e : S → Nat) (i : Nat) : Gap.Bel X
+Info.feasible {X S A C O : Type} (G : Gap.Game X C A O) (s : X → S) (W : Gap.Bel X → Prop) (B : Gap.Bel X) (c : C)
+  (k : Nat) : Prop
+Info.invariant {X S A C O : Type} (G : Gap.Game X C A O) (s : X → S) (W : Gap.Bel X → Prop) (k : Nat) : Prop
+Info.postEq {X S A C O : Type} (G : Gap.Game X C A O) (s : X → S) (k : Nat) (B : Gap.Bel X) (c : C) (p : Info.Plan S A)
+  (w : Nat × O) : Gap.post (Info.link G s k) B c p w = Gap.post G (Info.part s B p.fst w.fst) c (p.snd w.fst) w.snd
+Info.dynamic {X S A C O : Type} (G : Gap.Game X C A O) (s : X → S) (k : Nat) :
+  Info.Live G s k ↔ ∃ W, Info.invariant G s W k
+Info.upLive {X S A C O : Type} (G : Gap.Game X C A O) (s : X → S) (i j : Nat) :
+  i ≤ j → Info.Live G s i → Info.Live G s j
+Info.dynamicPrice {X S A C O : Type} (G : Gap.Game X C A O) (s : X → S) {k : Nat}
+  (h : Info.Least (fun j => ∃ W, Info.invariant G s W j) k) (b : Nat) : Info.Live G s (2 ^ b) ↔ Info.bits k ≤ b
+Info.fresh : Gap.Game (Option Bool) Unit Bool Unit
+Info.firstFree : Gap.localOK Info.fresh Info.fresh.init () false
+Info.need {S : Type} (f : Option Bool → S) {k : Nat} (h : Info.Live Info.fresh f k) :
+  ∃ e, e (f (some true)) < k ∧ e (f (some false)) < k ∧ e (f (some true)) ≠ e (f (some false))
+Info.foreverOneBit : Info.Least (Info.Live Info.fresh id) 2
+Info.blindImpossible : ¬∃ k, Info.Live Info.fresh (fun x => ()) k
+Info.Shared {X S Z A T : Type} (s : X → S) (z : X → Z) (R : T → X → A → Prop) (k : Nat) : Prop
+Info.sharedIff {X S Z A T : Type} (s : X → S) (z : X → Z) (R : T → X → A → Prop) (k : Nat) :
+  Info.Shared s z R k ↔ ∃ e, ∀ (t : T) (v : Z) (i : Fin k), ∃ a, ∀ (x : X), z x = v → e (s x) = i → R t x a
+Info.familyPrice {X S Z A T : Type} (s : X → S) (z : X → Z) (R : T → X → A → Prop) {k : Nat}
+  (h : Info.Least (Info.Shared s z R) k) (b : Nat) [Nonempty X] : Info.Shared s z R (2 ^ b) ↔ Info.bits k ≤ b
+Info.limitedUniversal {X S Z : Type} (s : X → S) (z : X → Z) (k : Nat) :
+  (∃ e, Info.Universal fun x => (z x, e (s x))) ↔ ∃ e, ∀ (x y : X), z x = z y → e (s x) = e (s y) → x = y
+Info.noFiniteUniversal : ¬∃ k e, Info.Universal e
+Audit.Stage {X S C A O : Type} (G : Gap.Game X C A O) (s : X → S) (k : Nat) : Nat → Gap.Bel X → Prop
+Audit.desc {X S C A O : Type} (G : Gap.Game X C A O) (s : X → S) (k n : Nat) (B : Gap.Bel X)
+  (a : Audit.Stage G s k (n + 1) B) : Audit.Stage G s k n B
+Audit.safe {X S C A O : Type} (G : Gap.Game X C A O) (s : X → S) (k n : Nat) (B : Gap.Bel X) (a : Audit.Stage G s k n B)
+  (x : X) : B x → G.safe x
+Audit.restrict {X S C A O : Type} (G : Gap.Game X C A O) (s : X → S) (k n : Nat) (B D : Gap.Bel X)
+  (h : ∀ (x : X), D x → B x) (a : Audit.Stage G s k n B) : Audit.Stage G s k n D
+Audit.neverLost {X S C A O : Type} (G : Gap.Game X C A O) (s : X → S) (k : Nat) (l : Info.Live G s k) (n : Nat) :
+  Audit.Stage G s k n G.init
+Audit.stable {X S C A O : Type} (G : Gap.Game X C A O) (s : X → S) (k n : Nat) : Prop
+Audit.fixedWitness {X S C A O : Type} (G : Gap.Game X C A O) (s : X → S) (k n : Nat) (a : Audit.stable G s k n)
+  (h : Audit.Stage G s k n G.init) : Info.Live G s k
+Audit.stabilize {X S C A O : Type} (G : Gap.Game X C A O) (s : X → S) (k : Nat) (L : List (Gap.Bel X))
+  (cover : ∀ (B : Gap.Bel X), B ∈ L) : ∃ n, n ≤ L.length ∧ Audit.stable G s k n
+Audit.liveIff {X S C A O : Type} (G : Gap.Game X C A O) (s : X → S) (k : Nat) (L : List (Gap.Bel X))
+  (cover : ∀ (B : Gap.Bel X), B ∈ L) : Audit.Stage G s k L.length G.init ↔ Info.Live G s k
+Audit.Enum (X : Type) : Type
+Audit.Enum.every {X : Type} (E : Audit.Enum X) (p : X → Bool) : E.elems.all p = true ↔ ∀ (x : X), p x = true
+Audit.Enum.someVal {X : Type} (E : Audit.Enum X) (p : X → Bool) : E.elems.any p = true ↔ ∃ x, p x = true
+Audit.tables {X Y : Type} [DecidableEq X] (vals : List Y) (d : Y) : List X → List (X → Y)
+Audit.tabulate {X Y : Type} [DecidableEq X] (vals : List Y) (d : Y) (f : X → Y) (xs : List X)
+  (h : ∀ (x : X), x ∈ xs → f x ∈ vals) : ∃ t, t ∈ Audit.tables vals d xs ∧ ∀ (i : X), i ∈ xs → t i = f i
+Audit.holds {X : Type} (b : X → Bool) : Gap.Bel X
+Audit.beliefs {X : Type} [DecidableEq X] (E : Audit.Enum X) : List (Gap.Bel X)
+Audit.everything {X : Type} [DecidableEq X] (E : Audit.Enum X) (B : Gap.Bel X) : B ∈ Audit.beliefs E
+Audit.Table (X S C A O : Type) : Type
+Audit.Table.game {X S C A O : Type} (M : Audit.Table X S C A O) : Gap.Game X C A O
+Audit.Table.enabled {X S C A O : Type} (M : Audit.Table X S C A O) (b : X → Bool) (c : C) (a : A) : Bool
+Audit.Table.next {X S C A O : Type} (M : Audit.Table X S C A O) (b : X → Bool) (c : C) (a : A) (o : O) (y : X) : Bool
+Audit.Table.nextEq {X S C A O : Type} (M : Audit.Table X S C A O) (b : X → Bool) (c : C) (a : A) (o : O) :
+  Audit.holds (M.next b c a o) = Gap.post M.game (Audit.holds b) c a o
+Audit.Table.implies (a b : Bool) : (!a || b) = true ↔ a = true → b = true
+Audit.Table.enabledEq {X S C A O : Type} (M : Audit.Table X S C A O) (b : X → Bool) (c : C) (a : A) :
+  M.enabled b c a = true ↔ Gap.localOK M.game (Audit.holds b) c a
+Audit.Table.block {X S C A O : Type} (M : Audit.Table X S C A O) (b : X → Bool) (e : S → Nat) (i : Nat) (x : X) : Bool
+Audit.Table.blockEq {X S C A O : Type} (M : Audit.Table X S C A O) (b : X → Bool) (e : S → Nat) (i : Nat) :
+  Audit.holds (M.block b e i) = Info.part M.read (Audit.holds b) e i
+Audit.Table.vacant {X S C A O : Type} (M : Audit.Table X S C A O) (k n : Nat) (B : Gap.Bel X) (z : ∀ (x : X), ¬B x) :
+  Audit.Stage M.game M.read k n B
+Audit.Table.allowed {X S C A O : Type} (M : Audit.Table X S C A O) (k : Nat) (b : X → Bool) (c : C)
+  (W : (X → Bool) → Bool) (e : S → Nat) : Bool
+Audit.Table.reflect {X S C A O : Type} (M : Audit.Table X S C A O) (k n : Nat) (W : (X → Bool) → Bool)
+  (ih : ∀ (z : X → Bool), W z = true ↔ Audit.Stage M.game M.read k n (Audit.holds z)) (b : X → Bool) (c : C)
+  (e : S → Nat) :
+  M.allowed k b c W e = true ↔
+    (∀ (x : X), Audit.holds b x → e (M.read x) < k) ∧
+      ∀ (i : Nat),
+        i < k →
+          ∃ a,
+            Gap.localOK M.game (Info.part M.read (Audit.holds b) e i) c a ∧
+              ∀ (o : O), Audit.Stage M.game M.read k n (Gap.post M.game (Info.part M.read (Audit.holds b) e i) c a o)
+Audit.Table.search {X S C A O : Type} (M : Audit.Table X S C A O) (k : Nat) [DecidableEq S] (b : X → Bool) (c : C)
+  (W : (X → Bool) → Bool) : Bool
+Audit.Table.searchIff {X S C A O : Type} (M : Audit.Table X S C A O) (k : Nat) [DecidableEq S] (pos : 0 < k) (n : Nat)
+  (W : (X → Bool) → Bool) (ih : ∀ (z : X → Bool), W z = true ↔ Audit.Stage M.game M.read k n (Audit.holds z))
+  (b : X → Bool) (c : C) :
+  M.search k b c W = true ↔ Info.feasible M.game M.read (Audit.Stage M.game M.read k n) (Audit.holds b) c k
+Audit.Table.survives {X S C A O : Type} (M : Audit.Table X S C A O) (k : Nat) [DecidableEq S] : Nat → (X → Bool) → Bool
+Audit.Table.rounds {X S C A O : Type} (M : Audit.Table X S C A O) (k : Nat) [DecidableEq S] (pos : 0 < k) (n : Nat)
+  (b : X → Bool) : M.survives k n b = true ↔ Audit.Stage M.game M.read k n (Audit.holds b)
+Audit.Table.solve {X S C A O : Type} (M : Audit.Table X S C A O) (k : Nat) [DecidableEq S] [DecidableEq X] : Bool
+Audit.Table.correct {X S C A O : Type} (M : Audit.Table X S C A O) (k : Nat) [DecidableEq S] [DecidableEq X]
+  (pos : 0 < k) : M.solve k = true ↔ Info.Live M.game M.read k
+Audit.compress (L : List Nat) : ∃ f g, ∀ (i : Nat), i ∈ L → f i < L.length ∧ g (f i) = i
+Audit.Table.ceiling {X S C A O : Type} (M : Audit.Table X S C A O) (k : Nat) (h : Info.Live M.game M.read k) :
+  Info.Live M.game M.read M.ss.elems.length
+Audit.Table.minimum {X S C A O : Type} (M : Audit.Table X S C A O) [DecidableEq S] [DecidableEq X] : Option Nat
+Audit.Table.leastFrom (f : Nat → Bool) (s n k : Nat) (a : List.find? f (List.range' s n) = some k) :
+  s ≤ k ∧ f k = true ∧ ∀ (j : Nat), s ≤ j → f j = true → k ≤ j
+Audit.Table.positive {X S C A O : Type} (M : Audit.Table X S C A O) [Inhabited C] (x : X) (a : M.init x = true)
+  {k : Nat} (h : Info.Live M.game M.read k) : 0 < k
+Audit.Table.optimal {X S C A O : Type} (M : Audit.Table X S C A O) [DecidableEq S] [DecidableEq X] [Inhabited C] (x : X)
+  (a : M.init x = true) {k : Nat} (e : M.minimum = some k) : Info.Least (Info.Live M.game M.read) k
+Audit.Table.noneIff {X S C A O : Type} (M : Audit.Table X S C A O) [DecidableEq S] [DecidableEq X] [Inhabited C] (x : X)
+  (a : M.init x = true) : M.minimum = none ↔ ¬∃ k, Info.Live M.game M.read k
+Audit.Table.bitPrice {X S C A O : Type} (M : Audit.Table X S C A O) [DecidableEq S] [DecidableEq X] [Inhabited C]
+  (x : X) (a : M.init x = true) {k : Nat} (e : M.minimum = some k) (b : Nat) :
+  Info.Live M.game M.read (2 ^ b) ↔ Info.bits k ≤ b
+Audit.good {X C A O : Type} (G : Gap.Game X C A O) (W : Gap.Bel X → Prop) (c : C) (B : Gap.Bel X) (a : A) : Prop
+Audit.slice {X S : Type} (s : X → S) (B : Gap.Bel X) (P : S → Prop) (x : X) : Prop
+Audit.rest {X S : Type} (s : X → S) (B : Gap.Bel X) (P : S → Prop) (x : X) : Prop
+Audit.pivot {X C A O S : Type} (G : Gap.Game X C A O) (s : X → S) (W : Gap.Bel X → Prop) (c : C) (B : Gap.Bel X) (x : X)
+  (hx : B x) (k : Nat) :
+  Info.feasible G s W B c (k + 1) ↔
+    ∃ P, P (s x) ∧ (∃ a, Audit.good G W c (Audit.slice s B P) a) ∧ Info.feasible G s W (Audit.rest s B P) c k
+Audit.certificate {X C A O S : Type} (G : Gap.Game X C A O) (s : X → S) (k r : Nat) (bad : Gap.Bel X → Prop)
+  (lost : ∀ (B : Gap.Bel X), bad B → ¬Audit.Stage G s k r B) (B : Gap.Bel X) : bad B → B = G.init → ¬Info.Live G s k
+Audit.Run.bools : Audit.Enum Bool
+Audit.Run.one : Audit.Enum Unit
+Audit.Run.switch (visible : Bool) : Audit.Table Bool Bool Unit Bool Unit
+Audit.Run.plain : Audit.Table Bool Bool Unit Bool Unit
+Audit.Run.visible : (Audit.Run.switch true).minimum = some 2
+Audit.Run.blind : (Audit.Run.switch false).minimum = none
+Audit.Run.free : Audit.Run.plain.minimum = some 1
+Audit.Run.optimum : Info.Least (Info.Live (Audit.Run.switch true).game (Audit.Run.switch true).read) 2
+Audit.Run.impossible : ¬∃ k, Info.Live (Audit.Run.switch false).game (Audit.Run.switch false).read k
+StaticReduction.menuGame {X Z A : Type} (z : X → Z) (R : X → A → Prop) : Gap.Game X Unit (Z → A) Unit
+StaticReduction.liveIffCode {X S Z A : Type} (s : X → S) (z : X → Z) (R : X → A → Prop) [Nonempty X] (k : Nat) :
+  Info.Live (StaticReduction.menuGame z R) s k ↔ Info.Code s z R k
+StaticReduction.liveIffCover {X S Z A : Type} (s : X → S) (z : X → Z) (R : X → A → Prop) [Nonempty X] (k : Nat) :
+  Info.Live (StaticReduction.menuGame z R) s k ↔ Info.Cover s z R k
+StaticReduction.liveStaticPrice {X S Z A : Type} (s : X → S) (z : X → Z) (R : X → A → Prop) [Nonempty X] {k : Nat}
+  (h : Info.Least (Info.Cover s z R) k) (b : Nat) : Info.Live (StaticReduction.menuGame z R) s (2 ^ b) ↔ Info.bits k ≤ b
+StaticReduction.liveIffShared {X S Z A : Type} (s : X → S) (z : X → Z) [Nonempty X] {T : Type} (Q : T → X → A → Prop)
+  (k : Nat) : Info.Live (StaticReduction.menuGame z fun x f => ∀ (t : T), Q t x (f t)) s k ↔ Info.Shared s z Q k
+StaticReduction.zeroDynamic {X S A : Type} (s : X → S) {C O : Type} [Nonempty A] (G : Gap.Game X C A O) :
+  Info.Live G s 1 ↔ ∃ p, Gap.Wins G p
+StopReduction.tick {C : Type} [DecidableEq C] (stop : C) (D : Nat) (c : C) (t : Fin (D + 1)) : Fin (D + 1)
+StopReduction.monitor {X C A O : Type} [DecidableEq C] (G : Gap.Game X C A O) (stop : C) (halt : X → Prop) (D : Nat) :
+  Gap.Game (X × Fin (D + 1)) C A O
+StopReduction.reachLift {X C A O : Type} [DecidableEq C] (G : Gap.Game X C A O) (stop : C) (halt : X → Prop) (D : Nat)
+  (p : Gap.Policy C A O) {m : p.M} {x : X} (h : Gap.Reach G p m x) :
+  ∃ t, Gap.Reach (StopReduction.monitor G stop halt D) p m (x, t)
+StopReduction.counted {X C A O : Type} [DecidableEq C] (G : Gap.Game X C A O) (stop : C) (halt : X → Prop) (D : Nat)
+  (p : Gap.Policy C A O) (w : Gap.Wins (StopReduction.monitor G stop halt D) p) (n : Nat) (m : p.M) (x : X)
+  (t : Fin (D + 1)) (r : Gap.Reach (StopReduction.monitor G stop halt D) p m (x, t)) (hn : D ≤ ↑t + n) :
+  Gap.byTime (Gap.stopRel G p stop) (Gap.done G p halt) n (m, x)
+StopReduction.winsJoint {X C A O : Type} [DecidableEq C] (G : Gap.Game X C A O) (stop : C) (halt : X → Prop) (D : Nat) :
+  (∃ p, Gap.Wins (StopReduction.monitor G stop halt D) p) ↔
+    ∃ p,
+      Gap.Wins G p ∧
+        Gap.Locked G p stop halt ∧ ∀ (u : p.M × X), Gap.byTime (Gap.stopRel G p stop) (Gap.done G p halt) D u
+StopReduction.liveJoint {X S C A O : Type} [DecidableEq C] (G : Gap.Game X C A O) (stop : C) (halt : X → Prop) (D : Nat)
+  (s : X → S) (k : Nat) :
+  Info.Live (StopReduction.monitor G stop halt D) (fun u => s u.fst) k ↔
+    ∃ p,
+      Gap.Wins (Info.link G s k) p ∧
+        Gap.Locked (Info.link G s k) p stop halt ∧
+          ∀ (u : p.M × X), Gap.byTime (Gap.stopRel (Info.link G s k) p stop) (Gap.done (Info.link G s k) p halt) D u

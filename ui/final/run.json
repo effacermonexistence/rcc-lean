@@ -1,0 +1,333 @@
+{
+  "mode": "regression",
+  "script_sha256": "5a5240a387e618d3379192b95888ee60941c15dd4bde1211f3d8788bdcccab13",
+  "sources_sha256": {
+    "page": "dc71e3c84341ec8dc4483aa4465258d8cc07faed1a1ff52709c6875c4df5f381",
+    "examples.js": "3f26c125e5b7527721724c71bfb440e56891e2a870d3901ef9cfefe11c683dc9",
+    "engine.js": "5ce8aa7ee9db8d8bd061a499eaac8377136ccb3706af9e2988573472a4d2d1fe",
+    "RCC-Control-Lab.html": "74546bce1eab8adffdffce4f1ade96bd2aed6b5c1d388cbe35f299521691c5b4",
+    "ui_test.py": "9c29f889795f7900a8f987ede43adbaa90cbf10a5c1827daa4aada3536234cc6",
+    "examples/0.json": "16f2a32ef4dc49ab16e69476a894e126cf1b8b89eb100d43f026ddb2e3df5801",
+    "examples/1.json": "7d5d16881bfd2179fd8175b5a992e591bfbdd620b246f8eea325aa87b5551658",
+    "examples/2.json": "f1bd022de218f7df3d5294e91a8567517cbe450731186366d1fe11015f98a897",
+    "examples/3.json": "2ab721433244ef815543e48b25874926ffed6ba45df0819f16a8fc13585a9e82",
+    "examples/4.json": "b7651a89782023dfb888586ccbe5a207be5d362bedd0bcb0ade06c4de6b758a0",
+    "examples/5.json": "7c9f150d91eec19df3a2331684b6c7c5d281e128dd03d2cb588187ccfd1db6dc"
+  },
+  "python": "3.12.14",
+  "playwright": "1.60.0",
+  "chromium": "148.0.7778.96",
+  "runs": [
+    {
+      "device": "desktop",
+      "viewport": [
+        1240,
+        830
+      ],
+      "mobile_emulation": false,
+      "examples": [
+        {
+          "index": 0,
+          "firstK": 1,
+          "minK": 2,
+          "bits": 1,
+          "policy_rows": 6,
+          "lower_ranks": [
+            2,
+            1
+          ],
+          "tabs": [
+            "안전 정책",
+            "더 줄일 수 없는 이유",
+            "안전 규칙"
+          ]
+        },
+        {
+          "index": 1,
+          "firstK": 1,
+          "minK": null,
+          "bits": null,
+          "policy_rows": 0,
+          "lower_ranks": [
+            2,
+            1
+          ],
+          "tabs": [
+            "막히는 지점",
+            "안전 규칙"
+          ]
+        },
+        {
+          "index": 2,
+          "firstK": 1,
+          "minK": 1,
+          "bits": 0,
+          "policy_rows": 1,
+          "lower_ranks": [],
+          "tabs": [
+            "안전 정책",
+            "안전 규칙"
+          ]
+        },
+        {
+          "index": 3,
+          "firstK": 2,
+          "minK": 2,
+          "bits": 1,
+          "policy_rows": 3,
+          "lower_ranks": [
+            1
+          ],
+          "tabs": [
+            "안전 정책",
+            "더 줄일 수 없는 이유",
+            "안전 규칙"
+          ]
+        },
+        {
+          "index": 4,
+          "firstK": 3,
+          "minK": 3,
+          "bits": 2,
+          "policy_rows": 4,
+          "lower_ranks": [
+            1
+          ],
+          "tabs": [
+            "안전 정책",
+            "더 줄일 수 없는 이유",
+            "안전 규칙"
+          ]
+        },
+        {
+          "index": 5,
+          "firstK": 1,
+          "minK": null,
+          "bits": null,
+          "policy_rows": 0,
+          "lower_ranks": [
+            2,
+            1,
+            0
+          ],
+          "tabs": [
+            "막히는 지점",
+            "안전 규칙"
+          ]
+        }
+      ],
+      "probes": {
+        "model_roundtrip_and_receipt": {
+          "pass": true,
+          "sensor_edit_bits": [
+            1,
+            null,
+            1
+          ]
+        },
+        "missing-rule": {
+          "pass": true,
+          "message": "규칙 누락 [\"정지\",\"정지\",\"차단\"] · 불가능한 행동도 []로 명시하세요."
+        },
+        "size": {
+          "pass": true,
+          "message": "2 MB 이하 JSON만 열 수 있습니다."
+        },
+        "work_limit": {
+          "pass": true,
+          "message": "계산 한도 초과 · 판정 보류. 상태나 행동을 줄여 주세요."
+        },
+        "malformed_stale_editor": {
+          "pass": true,
+          "stale_inputs": 0,
+          "hint": "invalid.json",
+          "resurrected": null
+        },
+        "ambiguous_sensor_view": {
+          "pass": true,
+          "sensor_input_values": [
+            "x",
+            "\"x\\n\""
+          ],
+          "policy_text": "B3　A · B　/　c\n신호 0　x → a\no → B1 (A)\n신호 1　\"x\\n\" → b\no → B2 (B)"
+        },
+        "pending_stale_receipt": {
+          "pass": true,
+          "visible_while_pending": false
+        },
+        "late_file_overwrite": {
+          "pass": true,
+          "latest_selection": "버전 관측 누락",
+          "shown_model": "버전 관측 누락"
+        },
+        "read_failure_stale_result": {
+          "pass": true,
+          "error": "파일을 읽지 못했습니다. 이전 입력을 유지합니다.",
+          "visible_receipt": false
+        }
+      },
+      "failed": [],
+      "images": {
+        "desktop-example-0.png": "1250e47be5e6611c1b6ec07a563ada3b8d38567aabc8911228d3c4bf4e3a6a59",
+        "desktop-sensor.png": "c0557b57d94da9befeac78198564cea61337593f95da2bf5aed450ca4d2ac8c6"
+      },
+      "uncaught_page_errors": [],
+      "external_requests": []
+    },
+    {
+      "device": "mobile",
+      "viewport": [
+        390,
+        844
+      ],
+      "mobile_emulation": true,
+      "examples": [
+        {
+          "index": 0,
+          "firstK": 1,
+          "minK": 2,
+          "bits": 1,
+          "policy_rows": 6,
+          "lower_ranks": [
+            2,
+            1
+          ],
+          "tabs": [
+            "안전 정책",
+            "더 줄일 수 없는 이유",
+            "안전 규칙"
+          ]
+        },
+        {
+          "index": 1,
+          "firstK": 1,
+          "minK": null,
+          "bits": null,
+          "policy_rows": 0,
+          "lower_ranks": [
+            2,
+            1
+          ],
+          "tabs": [
+            "막히는 지점",
+            "안전 규칙"
+          ]
+        },
+        {
+          "index": 2,
+          "firstK": 1,
+          "minK": 1,
+          "bits": 0,
+          "policy_rows": 1,
+          "lower_ranks": [],
+          "tabs": [
+            "안전 정책",
+            "안전 규칙"
+          ]
+        },
+        {
+          "index": 3,
+          "firstK": 2,
+          "minK": 2,
+          "bits": 1,
+          "policy_rows": 3,
+          "lower_ranks": [
+            1
+          ],
+          "tabs": [
+            "안전 정책",
+            "더 줄일 수 없는 이유",
+            "안전 규칙"
+          ]
+        },
+        {
+          "index": 4,
+          "firstK": 3,
+          "minK": 3,
+          "bits": 2,
+          "policy_rows": 4,
+          "lower_ranks": [
+            1
+          ],
+          "tabs": [
+            "안전 정책",
+            "더 줄일 수 없는 이유",
+            "안전 규칙"
+          ]
+        },
+        {
+          "index": 5,
+          "firstK": 1,
+          "minK": null,
+          "bits": null,
+          "policy_rows": 0,
+          "lower_ranks": [
+            2,
+            1,
+            0
+          ],
+          "tabs": [
+            "막히는 지점",
+            "안전 규칙"
+          ]
+        }
+      ],
+      "probes": {
+        "model_roundtrip_and_receipt": {
+          "pass": true,
+          "sensor_edit_bits": [
+            1,
+            null,
+            1
+          ]
+        },
+        "missing-rule": {
+          "pass": true,
+          "message": "규칙 누락 [\"정지\",\"정지\",\"차단\"] · 불가능한 행동도 []로 명시하세요."
+        },
+        "size": {
+          "pass": true,
+          "message": "2 MB 이하 JSON만 열 수 있습니다."
+        },
+        "work_limit": {
+          "pass": true,
+          "message": "계산 한도 초과 · 판정 보류. 상태나 행동을 줄여 주세요."
+        },
+        "malformed_stale_editor": {
+          "pass": true,
+          "stale_inputs": 0,
+          "hint": "invalid.json",
+          "resurrected": null
+        },
+        "ambiguous_sensor_view": {
+          "pass": true,
+          "sensor_input_values": [
+            "x",
+            "\"x\\n\""
+          ],
+          "policy_text": "B3　A · B　/　c\n신호 0　x → a\no → B1 (A)\n신호 1　\"x\\n\" → b\no → B2 (B)"
+        },
+        "pending_stale_receipt": {
+          "pass": true,
+          "visible_while_pending": false
+        },
+        "late_file_overwrite": {
+          "pass": true,
+          "latest_selection": "버전 관측 누락",
+          "shown_model": "버전 관측 누락"
+        },
+        "read_failure_stale_result": {
+          "pass": true,
+          "error": "파일을 읽지 못했습니다. 이전 입력을 유지합니다.",
+          "visible_receipt": false
+        }
+      },
+      "failed": [],
+      "images": {
+        "mobile-example-5.png": "b069a6cf76aad66cd58d16566c37aeec9ee3951a6999a83bd353b79fa9960192"
+      },
+      "uncaught_page_errors": [],
+      "external_requests": []
+    }
+  ]
+}
