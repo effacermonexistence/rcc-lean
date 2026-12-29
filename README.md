@@ -6,7 +6,15 @@
 
 > If two situations look identical through every channel available at decision time but require different answers, no rule using that information alone can guarantee the right answer in both.
 
-**Ben Bae** (OmarAGI) · **Lua** (AI collaborator) · [Technical report v1.3.1 · PDF](paper/rcc.pdf) · [Theory](RCC.md) · [Verify](REPRODUCE.md)
+**Ben Bae** (OmarAGI) · **Lua** (AI collaborator) · [Technical report v1.4.0 · PDF](paper/rcc.pdf) · [Theory](RCC.md) · [Verify](REPRODUCE.md)
+
+## v1.4.0 · Can an intelligence improve faster than it can verify?
+
+Yes, under specific conditions. A one-step change can require checking every protected task. There is a second limit even when transmission looks sufficient: 27 possible verdict histories fit in five bits, but the fourth deadline may already require 18 distinct prefixes where only 16 exist. The exact slot proof gives a finite lower bound. There is no universal slowdown theorem.
+
+[RSI · PDF](paper/rsi.pdf) · [한국어 해설](REPORT.ko.md) · [Theorems 2 & 5](reductions/README.md) · [V(m,d,k)](verification-complexity/README.md) · [Partition costs](partition-separation/README.md) · [RSI model](self-modification/README.md) · [Prior art](prior-art/README.md) · [Falsification](counterexamples/README.md)
+
+**What survived the audit?** The retention theorem reduces to Boolean consistency. With one existing hazard the verification problem is a known coding problem. Two deadline results remain [candidates for review](prior-art/ORIGINALITY.md), not established firsts. The bounds for 1,000 raw values, one hazard and binary tests narrow from 13–70 to **19–30**.
 
 ## Why “Recursive Collapse Constraint”?
 
@@ -101,18 +109,20 @@ A specific task can remain solvable if hidden distinctions do not matter. With m
 
 ## Lean verification
 
-**Lean 4.19.0 · 50 modules · 369 distinct public theorem declarations**, including supporting lemmas and countermodels. The count is not a measure of novelty.
+**Lean 4.19.0 · 62 modules · 443 distinct public theorem declarations**, including supporting lemmas and countermodels. The count is not a measure of novelty.
 
-The 331 declarations from v1.3.0 remain intact. This correction adds 38 declarations and 12 paired controls. The 85 audit entries are cases and controls, not 85 refutations.
+**v1.4.0:** 369 + 74 = 443 · [N0–N5](prior-art/ORIGINALITY.md) · [JSON](prior-art/classification.json)
 
-[All declarations](scope/INDEX.md) · [Axiom reports](scope/evidence/axioms.json) · [Build log](scope/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [Download v1.3.1](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.3.1)
+**v1.3.1:** The 331 declarations from v1.3.0 remain intact. This correction adds 38 declarations and 12 paired controls. The 85 audit entries are cases and controls, not 85 refutations.
+
+[All declarations](verification/INDEX.md) · [Axiom reports](verification/evidence/axioms.json) · [Build log](verification/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [Download v1.4.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.4.0)
 
 ## Reproduce or challenge a result
 
 With Git, Python 3.9+ and Lean 4.19.0 installed, check the frozen research release:
 
 ```sh
-git clone --branch v1.3.1 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
+git clone --branch v1.4.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
 cd rcc-lean
 python3 verify.py
 ```

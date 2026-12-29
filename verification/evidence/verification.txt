@@ -1,0 +1,1505 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Original archive and source manifests: OK
+Audit 54 | study 40 | identical overlap 17 | distinct 77
+Checking audit/original/RCCBoundary.lean 87612bab69e4f561ab9dbf20eb68d7dd28c81b948e4b9fc8edc4ccff7a3d8f89
+Checking audit/original/RCCDynamics.lean 292e80474d3bc14b6943f1ae4bf7433a1d1bea274bfe8dc13013eb8a99257be0
+Checking audit/original/RCCScope.lean 4125ae56f2fd219592636753f2dd9b2e243ed2b5f53c68212670a498f3963700
+Checking audit/RCCPremises.lean ac6fde3b425273bced2c97c277d5d3dce68c008c34d59bef4b0b7597e17a919b
+Checking audit/RCCRecurrence.lean 8ef94b26f28e63828418dca0cd75f594d1b7f1553fb0ae95d9cedc774693b1bf
+Checking audit/RCCAdoption.lean 41944a972008a94b3f52416975380f2216045b4a124442c846bf254aa9e87417
+Checking audit/RCCChannels.lean f9c43531b09b038d96515eae9bf00a0388f6198bf866cf4eaf974be8a1449f56
+Checking audit/RCCReduction.lean 1d04a2f6b84fb461ccf7a80b23c1931be2ff86c474251fd6d0301952d9642e12
+Checking audit/RCCFutureEvidence.lean e6e9e3f5628385202173005cc885bbd88fd9f5f694e7bd5283ac7dbb7963666e
+Checking audit/RCCGraph.lean 2c970aac32ecab4b23463797b31afe5c55242ffc5316ee3ee19c1180c5d7a673
+Checking audit/RCCExample.lean a88f7b5be51c1d9476b8d18dc292f11f5b0703b956ce99bc11f4c7f4008059af
+Checking study/RCCAlphabet.lean 73124777b3fbd5b1f1f9894e2a1469cc752eed2c8be61c142bbb28046133f208
+Checking study/RCCSeparation.lean cca01dd17745c383224ce47581b972f27ceb6e92b704fdcca12b9628caa353ce
+Checking study/RCCBattery.lean 3310d3bf8780f834bbf2bc04ced290d75b171062ed58db1239dc53d656936243
+Checking study/RCCRounds.lean 5b61b9a46a3c36f2bcff278f582326ad3905363ba880f7a104b4d9b6d806c835
+Checking study/RCCActive.lean bfd0a6643d14341a7407918269f772bb833864e9867815569f97ade032fc5a2d
+'RCC.noUniformGuarantee' does not depend on any axioms
+'RCC.someTaskCannotBeGuaranteed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.exactCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.partialAccessCanStillBeExact' does not depend on any axioms
+'RCC.hiddenTargetCannotBeGuaranteed' does not depend on any axioms
+'RCC.Temporal.possiblePersistentFailure' does not depend on any axioms
+'RCC.Temporal.possiblePersistentSuccess' does not depend on any axioms
+'RCC.Temporal.recurrenceBoundary' does not depend on any axioms
+'RCC.familyCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.separatingFamilyBarrier' does not depend on any axioms
+'RCC.restrictedFamilyExact' does not depend on any axioms
+'RCC.soundGateMustHold' does not depend on any axioms
+'RCC.Audit.hidden_noDecoder' does not depend on any axioms
+'RCC.Audit.unrestrictedBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Audit.forcedConflict' does not depend on any axioms
+'RCC.Audit.holdIsSound' does not depend on any axioms
+'RCC.Audit.fourDoNotForceFailure' does not depend on any axioms
+'RCC.Audit.atMostOneMistake' depends on axioms: [propext]
+'RCC.Audit.perpetualAmbiguityWithoutRecurrence' depends on axioms: [propext]
+'RCC.Horizon.finitePrefixesAgree' does not depend on any axioms
+'RCC.Horizon.floorTransfer' does not depend on any axioms
+'RCC.Horizon.recurrenceDoesNotTransfer' does not depend on any axioms
+'RCC.Horizon.noUniformHorizon' does not depend on any axioms
+'RCC.Horizon.forcedFallback' does not depend on any axioms
+'RCC.Horizon.finiteRegressionsCanStarve' does not depend on any axioms
+'RCC.REVAS.safe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.fixed_iff' does not depend on any axioms
+'RCC.REVAS.collision_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.repairable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.jointMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.fullRepair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.postprocess_bound' does not depend on any axioms
+'RCC.REVAS.sameViewRecursion' does not depend on any axioms
+'RCC.REVAS.anchor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.compression_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.gatePreservation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.allPolicies_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.safetyAsKnowledge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.repairAsLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.sameGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.reverseEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.asPrediction' does not depend on any axioms
+'RCC.Reduction.fullRepairIsFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.covered_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.pairCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.oneBitCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.binaryTestsSuffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.unrestrictedLimit' does not depend on any axioms
+'RCC.Future.loopFree' does not depend on any axioms
+'RCC.Future.asColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Example.noEvidencePasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Example.fullEvidencePasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Example.readerExact' does not depend on any axioms
+'RCC.Example.oneBitFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Alphabet.supportCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Alphabet.achievable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Alphabet.unavoidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Alphabet.minimumAlphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Separation.staticMatch' does not depend on any axioms
+'RCC.Separation.leftAlways' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Separation.rightNoSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Separation.rightFullSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Separation.bitSeparates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.isolatingTrial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.universal_iff_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.indexLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.roundsHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.roundsSuffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.injectionSize' depends on axioms: [propext, Quot.sound]
+'RCC.Battery.roundsNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.optimalRounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Active.allPassive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Active.capacityNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Active.capacitySufficient' depends on axioms: [propext]
+'RCC.Active.exactCapacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Active.activeGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint Lean check: 77 distinct public declarations; 27 without axioms
+Negative control: rejected Works 2 1 1 at the false inequality
+v1 ledger: 198 source-level entries; 229 locations; 19 files
+Checked RCCOntology.lean c6b9ec34c8ff9fab9e0245e309472b54341c069caa365ac09c3603aa245186ae imports Init
+Checked RCCStructuralFailure.lean edf024185338a0cbd3b1287a647f160ec237b88fbc9b4d3cf46d44e7654e97c8 imports RCCOntology,RCCBoundary
+Checked RCCConditions.lean 62da03b9da6822614235e2f8dea64e0f26381e3debf94e9bbfcca915e5dd5a54 imports RCCStructuralFailure,RCCPremises
+Checked RCCWitnesses.lean e853cd973fa63e9a7ea1eba975a3a9cb0166c8cbedb4f5217590da6998c9ef38 imports RCCConditions
+Checked RCCInevitability.lean 8080bcabd553f4a9dbedfda3ac15a930dbf0bf3ea5462d923ed2008788cdc225 imports Init
+Checked RCCRecurrenceBridge.lean 8323be79778f55dc9363feb854cb57c2206ff57ab6c8011d92f70c50f6259856 imports RCCWitnesses,RCCInevitability,RCCRecurrence
+Checked RCCFalsification.lean 342670a28ec9ab6aab61585635d8bfd8af788c803596b72cbcbf0fdb9d500f51 imports RCCRecurrenceBridge
+Checked RCCQuantifierBridge.lean 619874137346e11ed9c28f781f36d926e7d79020292e993a723dfb418d0357b0 imports RCCFalsification
+Checked RCCAlignment.lean 54a0d357ae0b26f16fa23736bd68e82d6a02f4b6e952f0af0304036f72b5542a imports RCCQuantifierBridge
+'RCC.Fidelity.inclusion' does not depend on any axioms
+'RCC.Fidelity.errorNotCorrect' does not depend on any axioms
+'RCC.Fidelity.binaryBridge' depends on axioms: [propext]
+'RCC.Fidelity.decisiveEvidence' does not depend on any axioms
+'RCC.Fidelity.pairError' does not depend on any axioms
+'RCC.Fidelity.pairCollapse' depends on axioms: [propext]
+'RCC.Fidelity.protocolNonImmunity' depends on axioms: [propext]
+'RCC.Fidelity.richDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.decoderPolicy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.exactBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.seedwise' depends on axioms: [propext]
+'RCC.Fidelity.independentCoins' does not depend on any axioms
+'RCC.Fidelity.accessChain' does not depend on any axioms
+'RCC.Fidelity.strictAccess' does not depend on any axioms
+'RCC.Fidelity.hiddenNeedNotDrive' does not depend on any axioms
+'RCC.Fidelity.commonTruth' does not depend on any axioms
+'RCC.Fidelity.frameSeparation' does not depend on any axioms
+'RCC.Fidelity.decodingAtEachTimeNotStability' depends on axioms: [propext]
+'RCC.Fidelity.pressureCanHold' does not depend on any axioms
+'RCC.Fidelity.acquisitionMatters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.cleanConstant' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.driftCorrect' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.ordinaryError' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.lockedRuleFailsOnOne' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.fabricatedButRight' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.successfulRepair' does not depend on any axioms
+'RCC.Fidelity.abstention' does not depend on any axioms
+'RCC.Fidelity.boundedImmune' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.signalExamples' depends on axioms: [propext]
+'RCC.Level.nonImmunity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Level.lateWorst' does not depend on any axioms
+'RCC.Level.recurrentLate' does not depend on any axioms
+'RCC.Level.universalSampled' does not depend on any axioms
+'RCC.Level.sampledRecurrent' depends on axioms: [propext]
+'RCC.Level.fullSupport' does not depend on any axioms
+'RCC.Level.eachSome' does not depend on any axioms
+'RCC.Level.someWorst' does not depend on any axioms
+'RCC.Level.withCoverage' does not depend on any axioms
+'RCC.Level.oneShot' does not depend on any axioms
+'RCC.Level.movingPulse' does not depend on any axioms
+'RCC.Level.stochasticGaps' depends on axioms: [propext]
+'RCC.Level.tagGaps' does not depend on any axioms
+'RCC.Level.eachNotTogether' does not depend on any axioms
+'RCC.Level.quantifierOrder' does not depend on any axioms
+'RCC.Paths.pastLen' depends on axioms: [propext]
+'RCC.Paths.atFork' depends on axioms: [propext]
+'RCC.Paths.eventNeedsError' does not depend on any axioms
+'RCC.Paths.stepFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.pathAdmitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.recurrentConflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.finiteForks' depends on axioms: [propext, Quot.sound]
+'RCC.Paths.lateNotRecurrent' depends on axioms: [propext, Quot.sound]
+'RCC.Paths.closureMissing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.realizedGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.stableNoTag' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.collapseNotCoverage' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.observationallyIdentical' does not depend on any axioms
+'RCC.Fidelity.causalVersionFails' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.responsivePair' depends on axioms: [propext]
+'RCC.Fidelity.soundCertificateBlocked' depends on axioms: [propext]
+'RCC.Fidelity.questionDependent' does not depend on any axioms
+'RCC.Paths.branchingCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.sampledButExceptional' does not depend on any axioms
+'RCC.Paths.stateCannotBeFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.singleRoundBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.singleNoLate' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.oldProxyStillInsufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.recordedGap' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.truthWithoutCertificate' depends on axioms: [propext]
+'RCC.Fidelity.setValuedBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.validityBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.pairwiseNotEnough' depends on axioms: [propext, Classical.choice, Quot.sound]
+Imported project environment: public theorem coverage, dependency closure and axiom allowlist OK
+Control universal-no-error witness accepted; negated type rejected
+Control force-universal-recurrence witness accepted; negated type rejected
+Control forbid-correct-drift witness accepted; negated type rejected
+Control force-causality witness accepted; negated type rejected
+Fidelity PASS: 72 public theorems; 77 historical theorems preserved
+Checked FourOnly 90046920091916251285be87eef3a2c9bdee4c71107ce8c6a8d04b5d4ac79d9c 11 public declarations
+Checked ChangingViews 2bc8f6d04f50c3c588c113e056399807de98720672f1490fe147b65c6a392785 9 public declarations
+Checked MenuCriterion 40559102fc1e70dd03502692298d99d8c1fa164d2f460d82fb1894a018a11076 4 public declarations
+Checked Observer b1b60172f4ea52791d9ceaaac75c8ce5379999b67d258014c6ebcfe42af98cfd 10 public declarations
+Checked FourBridge 4c7055832ac448762cb495dc9450febbd7abbc255eae2fce4a09f89531e08dd2 10 public declarations
+Checked BinaryWork 7e42a20f84e5c3fca6ddb12e71911020fa9addc3533034cf5c322acd3597836b 4 public declarations
+Checked Calibration 3d5ae006b09ec87a7c60d75665183212a2433443bf804bf6c6ecef3b7a4012d2 17 public declarations
+Checked Robust 6120f752d035e937aec98fa949211628d2f38f070d61c6d1c332d2ad83c9df56 8 public declarations
+Checked Results f81d09ce818f334e5ac4f363dbc5027fd52907c19db08e500f00d61ef4faf3ed 10 public declarations
+Checked Compression 6e18f6ca893177f1566aea03f8cd6190be9d41cedde54510e6f4b9db4c74c709 12 public declarations
+Checked Locality bf4165b500c3046959f315e018dbaecdc5e28f064db903b40e3f0c20f371a404 9 public declarations
+Checked Feedback 3e85c4fc78d355c644073efdaf87893a2450e436ec7dd1f173863bf42058d2d8 15 public declarations
+Checked Horizon 09d040a621aec250397160981dff915736bf70f74b6a90acd695624d86a35844 9 public declarations
+Checked CapacityTest d718ed4f66d6ec9d5cafce62f2ba81754c8cbd190b36f2679a96aa4a5660f1e4 6 public declarations
+Checked History 4f04eebd92a7617d0babfe0298f238c6e628e9fa1a64bc0a2eff2111d0d79ba7 5 public declarations
+Checked CausalCone 513572782d5596c7c1759c3b072c2c57dcabfbfe272df8ae61ab11d95edd95ca 8 public declarations
+Checked PhysicalBoundary 119ee6559dee50de380b04ea7812de2aff32e7616e293ee10ccff3f310cd469c 9 public declarations
+Checked LineWorld 581ab49d44091b903b3ddff7ab65cc044df54013f12e76ac95c9a765e152b63e 9 public declarations
+Checked IncomingWave f84dde10559a7c2dda2c48b2e4643569325943aa6eaf2369d56cad1461cc5071 5 public declarations
+Checked SideInformation e579300beb9344c571d5bde6766328007df3771009315c7fd716856361d8c7ac 5 public declarations
+Checked Neighbor 05520c782d8d60763c6ec8b76b1f092a10ec08c72520ec01b065366b9ee892fa 7 public declarations
+'RCC.REVAS.safe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.fixed_iff' does not depend on any axioms
+'RCC.REVAS.collision_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.repairable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.jointMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.fullRepair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.postprocess_bound' does not depend on any axioms
+'RCC.REVAS.sameViewRecursion' does not depend on any axioms
+'RCC.REVAS.anchor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.compression_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.gatePreservation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.allPolicies_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Example.noEvidencePasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Example.fullEvidencePasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Example.readerExact' does not depend on any axioms
+'RCC.Example.oneBitFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.covered_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.pairCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.oneBitCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.binaryTestsSuffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.unrestrictedLimit' does not depend on any axioms
+'RCC.Future.loopFree' does not depend on any axioms
+'RCC.Future.asColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Audit.hidden_noDecoder' does not depend on any axioms
+'RCC.Audit.unrestrictedBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Audit.forcedConflict' does not depend on any axioms
+'RCC.Audit.holdIsSound' does not depend on any axioms
+'RCC.Audit.fourDoNotForceFailure' does not depend on any axioms
+'RCC.Audit.atMostOneMistake' depends on axioms: [propext]
+'RCC.Audit.perpetualAmbiguityWithoutRecurrence' depends on axioms: [propext]
+'RCC.Horizon.finitePrefixesAgree' does not depend on any axioms
+'RCC.Horizon.floorTransfer' does not depend on any axioms
+'RCC.Horizon.recurrenceDoesNotTransfer' does not depend on any axioms
+'RCC.Horizon.noUniformHorizon' does not depend on any axioms
+'RCC.Horizon.forcedFallback' does not depend on any axioms
+'RCC.Horizon.finiteRegressionsCanStarve' does not depend on any axioms
+'RCC.Reduction.safetyAsKnowledge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.repairAsLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.sameGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.reverseEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.asPrediction' does not depend on any axioms
+'RCC.Reduction.fullRepairIsFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.noUniformGuarantee' does not depend on any axioms
+'RCC.someTaskCannotBeGuaranteed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.exactCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.partialAccessCanStillBeExact' does not depend on any axioms
+'RCC.hiddenTargetCannotBeGuaranteed' does not depend on any axioms
+'RCC.Temporal.possiblePersistentFailure' does not depend on any axioms
+'RCC.Temporal.possiblePersistentSuccess' does not depend on any axioms
+'RCC.Temporal.recurrenceBoundary' does not depend on any axioms
+'RCC.familyCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.separatingFamilyBarrier' does not depend on any axioms
+'RCC.restrictedFamilyExact' does not depend on any axioms
+'RCC.soundGateMustHold' does not depend on any axioms
+'RCC.Active.allPassive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Active.capacityNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Active.capacitySufficient' depends on axioms: [propext]
+'RCC.Active.exactCapacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Active.activeGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Alphabet.supportCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Alphabet.achievable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Alphabet.unavoidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Alphabet.minimumAlphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.isolatingTrial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.universal_iff_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.indexLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.roundsHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.roundsSuffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.injectionSize' depends on axioms: [propext, Quot.sound]
+'RCC.Battery.roundsNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.optimalRounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Separation.staticMatch' does not depend on any axioms
+'RCC.Separation.leftAlways' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Separation.rightNoSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Separation.rightFullSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Separation.bitSeparates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.inclusion' does not depend on any axioms
+'RCC.Fidelity.errorNotCorrect' does not depend on any axioms
+'RCC.Fidelity.binaryBridge' depends on axioms: [propext]
+'RCC.Fidelity.decisiveEvidence' does not depend on any axioms
+'RCC.Fidelity.pairError' does not depend on any axioms
+'RCC.Fidelity.pairCollapse' depends on axioms: [propext]
+'RCC.Fidelity.protocolNonImmunity' depends on axioms: [propext]
+'RCC.Fidelity.richDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.decoderPolicy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.exactBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.seedwise' depends on axioms: [propext]
+'RCC.Fidelity.independentCoins' does not depend on any axioms
+'RCC.Fidelity.accessChain' does not depend on any axioms
+'RCC.Fidelity.strictAccess' does not depend on any axioms
+'RCC.Fidelity.hiddenNeedNotDrive' does not depend on any axioms
+'RCC.Fidelity.commonTruth' does not depend on any axioms
+'RCC.Fidelity.frameSeparation' does not depend on any axioms
+'RCC.Fidelity.decodingAtEachTimeNotStability' depends on axioms: [propext]
+'RCC.Fidelity.pressureCanHold' does not depend on any axioms
+'RCC.Fidelity.acquisitionMatters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.cleanConstant' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.driftCorrect' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.ordinaryError' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.lockedRuleFailsOnOne' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.fabricatedButRight' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.successfulRepair' does not depend on any axioms
+'RCC.Fidelity.abstention' does not depend on any axioms
+'RCC.Fidelity.boundedImmune' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.signalExamples' depends on axioms: [propext]
+'RCC.Level.nonImmunity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Level.lateWorst' does not depend on any axioms
+'RCC.Level.recurrentLate' does not depend on any axioms
+'RCC.Level.universalSampled' does not depend on any axioms
+'RCC.Level.sampledRecurrent' depends on axioms: [propext]
+'RCC.Level.fullSupport' does not depend on any axioms
+'RCC.Level.eachSome' does not depend on any axioms
+'RCC.Level.someWorst' does not depend on any axioms
+'RCC.Level.withCoverage' does not depend on any axioms
+'RCC.Level.oneShot' does not depend on any axioms
+'RCC.Level.movingPulse' does not depend on any axioms
+'RCC.Level.stochasticGaps' depends on axioms: [propext]
+'RCC.Level.tagGaps' does not depend on any axioms
+'RCC.Level.eachNotTogether' does not depend on any axioms
+'RCC.Level.quantifierOrder' does not depend on any axioms
+'RCC.Paths.pastLen' depends on axioms: [propext]
+'RCC.Paths.atFork' depends on axioms: [propext]
+'RCC.Paths.eventNeedsError' does not depend on any axioms
+'RCC.Paths.stepFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.pathAdmitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.recurrentConflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.finiteForks' depends on axioms: [propext, Quot.sound]
+'RCC.Paths.lateNotRecurrent' depends on axioms: [propext, Quot.sound]
+'RCC.Paths.closureMissing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.realizedGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.stableNoTag' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.collapseNotCoverage' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.observationallyIdentical' does not depend on any axioms
+'RCC.Fidelity.causalVersionFails' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.responsivePair' depends on axioms: [propext]
+'RCC.Fidelity.soundCertificateBlocked' depends on axioms: [propext]
+'RCC.Fidelity.questionDependent' does not depend on any axioms
+'RCC.Paths.branchingCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.sampledButExceptional' does not depend on any axioms
+'RCC.Paths.stateCannotBeFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.singleRoundBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.singleNoLate' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.oldProxyStillInsufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.recordedGap' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.truthWithoutCertificate' depends on axioms: [propext]
+'RCC.Fidelity.setValuedBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.validityBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.pairwiseNotEnough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.directFeatureBarrier' does not depend on any axioms
+'RCC.FourCheck.fourOnlyDirect' does not depend on any axioms
+'RCC.FourCheck.fixedFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.failureOnOneQuestion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.globalIffInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.noPerfectPolicy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.arbitraryFamilyFails' does not depend on any axioms
+'RCC.FourCheck.everyFeature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.noRecoveryNoPerfection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.commonBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.fixedFourCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.Menu.twoAgree' depends on axioms: [propext]
+'RCC.FourCheck.Menu.preserve' depends on axioms: [propext]
+'RCC.FourCheck.Menu.hiddenPair' depends on axioms: [propext]
+'RCC.FourCheck.Menu.opacityAtEveryTime' depends on axioms: [propext]
+'RCC.FourCheck.Menu.fourForEveryQuestion' depends on axioms: [propext]
+'RCC.FourCheck.Menu.rightForEveryQuestion' depends on axioms: [propext]
+'RCC.FourCheck.Menu.orderSeparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.Menu.pooledViewSeparates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.Menu.reportStateBarrier' does not depend on any axioms
+'RCC.FourCheck.menuCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.notInterchangeable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.pooledBlindness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.pooledRecoveryNotEnough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.poolCriterion' depends on axioms: [Quot.sound]
+'RCC.Observer.hiddenIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.universalIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.obstructionIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.commonQuestion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.feasibleBridge' does not depend on any axioms
+'RCC.Observer.unrestrictedIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.taskSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.recodeBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.enlargeClass' depends on axioms: [Classical.choice]
+'RCC.Observer.Bridges.oldA3Iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Bridges.oldA3Either' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Bridges.oneHiddenEnough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Bridges.oldFourSuffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Bridges.infeasibleFeature' does not depend on any axioms
+'RCC.Observer.Bridges.omittedState' does not depend on any axioms
+'RCC.Observer.Bridges.independentFacets' does not depend on any axioms
+'RCC.Observer.Bridges.holdOrWrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Bridges.collisionToOldCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Bridges.computationAloneNotOldCollapse' does not depend on any axioms
+'RCC.Observer.Work.fanInBound' depends on axioms: [propext, Quot.sound]
+'RCC.Observer.Work.depends' depends on axioms: [propext]
+'RCC.Observer.Work.essential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Work.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.parityOff' depends on axioms: [propext]
+'RCC.Observer.Calibration.paritySingle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.paritySeen' depends on axioms: [propext]
+'RCC.Observer.Calibration.xorCancel' does not depend on any axioms
+'RCC.Observer.Calibration.missingPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.decode' depends on axioms: [propext]
+'RCC.Observer.Calibration.separateIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.invertible' depends on axioms: [propext, Quot.sound]
+'RCC.Observer.Calibration.adjustCost' depends on axioms: [propext]
+'RCC.Observer.Calibration.adjustValue' depends on axioms: [propext]
+'RCC.Observer.Calibration.adjustLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.exactThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.pureWork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.noComputeRepair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.changeWithoutBlindness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.modeSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Robustness.liftExact' does not depend on any axioms
+'RCC.Observer.Robustness.generalIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Robustness.robustFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Robustness.robustIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Robustness.noCommonMode' does not depend on any axioms
+'RCC.Observer.Robustness.instabilityOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Robustness.compensationWorks' does not depend on any axioms
+'RCC.Observer.Robustness.staticStable' does not depend on any axioms
+'RCC.Observer.Results.robustHidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.fourToRobust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.fullInputThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.nextBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.pairwiseZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.notConversely' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.freeDownstreamOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.infoOnly' does not depend on any axioms
+'RCC.Observer.Results.workOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.jointThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Compression.fourToOne' does not depend on any axioms
+'RCC.Observer.Compression.oneIffImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Compression.oneIffForcedMiss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Compression.observerChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Compression.allEmbedded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Compression.oneBlocksRobust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Compression.reverseFails' does not depend on any axioms
+'RCC.Observer.Compression.cannotRecoverA4' does not depend on any axioms
+'RCC.Observer.Compression.losslessOnForced' does not depend on any axioms
+'RCC.Observer.Compression.reduceFour' does not depend on any axioms
+'RCC.Observer.Compression.singleAxiomIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Compression.anySufficientImpliesOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.boundaryIff' depends on axioms: [Quot.sound]
+'RCC.Embedding.outsideSuffices' depends on axioms: [Quot.sound]
+'RCC.Embedding.productFree' does not depend on any axioms
+'RCC.Embedding.productBoundary' depends on axioms: [Quot.sound]
+'RCC.Embedding.twoSources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.preciseTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.graphCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.classTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.allLocalExtensions' depends on axioms: [Quot.sound]
+'RCC.Embedding.Feedback.enters' does not depend on any axioms
+'RCC.Embedding.Feedback.closed' does not depend on any axioms
+'RCC.Embedding.Feedback.allReach' does not depend on any axioms
+'RCC.Embedding.Feedback.exactImage' does not depend on any axioms
+'RCC.Embedding.Feedback.back' does not depend on any axioms
+'RCC.Embedding.Feedback.readsSelf' does not depend on any axioms
+'RCC.Embedding.Feedback.noResidual' does not depend on any axioms
+'RCC.Embedding.Feedback.singleBlind' does not depend on any axioms
+'RCC.Embedding.Feedback.answers' does not depend on any axioms
+'RCC.Embedding.Feedback.forecastLimit' does not depend on any axioms
+'RCC.Embedding.Feedback.loopCounterexample' depends on axioms: [Quot.sound]
+'RCC.Embedding.Feedback.anyClassContainingAgent' depends on axioms: [Quot.sound]
+'RCC.Embedding.Feedback.notAllFour' depends on axioms: [Quot.sound]
+'RCC.Embedding.Feedback.beforeBlind' does not depend on any axioms
+'RCC.Embedding.Feedback.cutMatters' does not depend on any axioms
+'RCC.Embedding.Horizon.nextPair' depends on axioms: [propext]
+'RCC.Embedding.Horizon.causalBoundary' depends on axioms: [propext]
+'RCC.Embedding.Horizon.noNextPrediction' depends on axioms: [propext]
+'RCC.Embedding.Horizon.adaptiveBoundary' depends on axioms: [propext]
+'RCC.Embedding.Horizon.openFutureBoundary' depends on axioms: [propext]
+'RCC.Embedding.Horizon.honestHistory' depends on axioms: [Quot.sound]
+'RCC.Embedding.Horizon.allTimesNotOneTime' depends on axioms: [propext, Quot.sound]
+'RCC.Embedding.Horizon.askBit' does not depend on any axioms
+'RCC.Embedding.Horizon.quietNotDecidable' depends on axioms: [propext]
+'RCC.Embedding.Size.capacityGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.Size.fromRegister' depends on axioms: [Quot.sound]
+'RCC.Embedding.Size.sizeBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.Size.sizeConsequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.Size.exactThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.Size.equalSizeNotEnough' does not depend on any axioms
+'RCC.Embedding.History.recorded' does not depend on any axioms
+'RCC.Embedding.History.stepInput' does not depend on any axioms
+'RCC.Embedding.History.pathExact' depends on axioms: [Quot.sound]
+'RCC.Embedding.History.lastOnlyMisses' depends on axioms: [propext]
+'RCC.Embedding.History.sameMachine' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.syncCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.failureIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.propagates' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.coneIff' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.coneSyncIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.preserves' does not depend on any axioms
+'RCC.Sync.remoteWitness' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.recoverIfDetermined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Physical.allFieldsVariable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Physical.exactRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Physical.currentCollision' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Physical.stateLabels' does not depend on any axioms
+'RCC.Sync.Physical.sameSelfDifferentOutside' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Physical.derivedBoundary' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Physical.noUniversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Physical.sideBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Physical.sideThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Line.triangle' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Line.leftInverse' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Line.reversible' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Line.localEvent' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Line.everyDeadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Line.everyCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Line.correlationRescue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Line.erasureRescue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Line.fullSideRescue' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Wave.historiesAgree' depends on axioms: [Quot.sound]
+'RCC.Sync.Wave.incomingPair' depends on axioms: [Quot.sound]
+'RCC.Sync.Wave.pulseObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Wave.echoExample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Wave.constantRescue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Side.distinct' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Side.unseen' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Side.exactSideLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Side.noFiniteSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Side.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Neighbor.xorDiff' depends on axioms: [propext]
+'RCC.Sync.Neighbor.front' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Neighbor.twinAtEveryWorld' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Neighbor.forcedPair' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Neighbor.noInstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Neighbor.delayedDecoder' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Neighbor.oneTick' depends on axioms: [propext, Classical.choice, Quot.sound]
+v1.3.0 joint import: 46 modules, 331 distinct public theorems (149 + 182); 95 without axioms; 1240 source/proof closure entries; 0 forbidden dependencies.
+Control one-suffices : witness accepted, opposite type rejected
+Control one-not-four : witness accepted, opposite type rejected
+Control one-universal : witness accepted, opposite type rejected
+Control old-visible-domain : witness accepted, opposite type rejected
+Control old-menu : witness accepted, opposite type rejected
+Control hidden-bit : witness accepted, opposite type rejected
+Control below-threshold : witness accepted, opposite type rejected
+Control at-threshold : witness accepted, opposite type rejected
+Control unstable : witness accepted, opposite type rejected
+Control compensated : witness accepted, opposite type rejected
+Control all-three : witness accepted, opposite type rejected
+Control missing-common-mode : witness accepted, opposite type rejected
+Control variable-report : witness accepted, opposite type rejected
+Control loop-axiom : witness accepted, opposite type rejected
+Control product-axiom : witness accepted, opposite type rejected
+Control synchronized : witness accepted, opposite type rejected
+Control same-wires-initial : witness accepted, opposite type rejected
+Control causal-axiom : witness accepted, opposite type rejected
+Control capacity-axiom : witness accepted, opposite type rejected
+Control same-machine-end : witness accepted, opposite type rejected
+Control same-machine-full : witness accepted, opposite type rejected
+Control causal-boundary : witness accepted, opposite type rejected
+Control arbitrary-deadline : witness accepted, opposite type rejected
+Control neighbor-now : witness accepted, opposite type rejected
+Control neighbor-then : witness accepted, opposite type rejected
+Control neighbor-next : witness accepted, opposite type rejected
+Control finite-side : witness accepted, opposite type rejected
+Control unlimited-side : witness accepted, opposite type rejected
+Control no-erasure-assumption : witness accepted, opposite type rejected
+Control correlated-support : witness accepted, opposite type rejected
+Control unbounded-past : witness accepted, opposite type rejected
+Control constant-profile : witness accepted, opposite type rejected
+Control question-routed : witness accepted, opposite type rejected
+Enumerating questions.py
+World count at one clock: 12
+All Boolean truth tables at that clock: 4096
+Tables exactly answerable with each fixed sensor: [1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024, 1024]
+Tables assigned by the query-specific router: [1024, 512, 512, 512, 256, 256, 512, 256, 256]
+Selected-sensor correct decisions: 49152 / 49152
+Enumerating observer.py
+Pooled view sweep: 256 maps; 232 with a residual distinction; iff mismatches 0
+Four/one: 131072 combinations; 22096 Four; 37296 forced cases with residual but not Four; mismatches 0
+Mode sweep: 19584 lifted, 8704 with mode 0 always legal, 1284 robust; mismatches 0
+Only one condition failed [information, computation, stability]: [448, 3336, 732]
+Expected disagreements applying the mode-0 test outside its domain: 304
+n=0, full mask: distinct computable tables at B=0..1: [4, 4]
+n=1, full mask: distinct computable tables at B=0..2: [6, 16, 16]
+n=2, full mask: distinct computable tables at B=0..3: [8, 38, 152, 232]
+n=3, full mask: distinct computable tables at B=0..4: [10, 70, 526, 3000, 13624]
+Joint threshold sweep (n, mask, budget, flip): 128; mismatches 0
+Enumerating embedding.py
+Raw worlds 8 -> joint readings 4. Synchronized worlds 4 -> joint readings 4.
+  (a,z,e) = (0, 0, 0) view = (0, 0) next d=0,1: (0, 0, 0) (0, 1, 1)
+  (a,z,e) = (0, 1, 1) view = (0, 1) next d=0,1: (1, 0, 1) (1, 1, 0)
+  (a,z,e) = (1, 0, 1) view = (1, 0) next d=0,1: (1, 1, 0) (1, 0, 1)
+  (a,z,e) = (1, 1, 0) view = (1, 1) next d=0,1: (0, 1, 1) (0, 0, 0)
+Full question table: 64 decisions, mismatches 0
+Histories n=0..10: 8188 paths. At n=10: 4096 traces, 4 endpoints.
+Support x local encoding: 240 cases, 128 collisions, 204 fully read, 48 with product support; mismatches 0
+Size threshold, n=1..6, k=1..5: 26214 maps; mismatches 0
+Enumerating sync.py
+ring 1 states 4 cutoff 0 max worlds per cone [1, 1]
+ring 2 states 16 cutoff 1 max worlds per cone [4, 1, 1]
+ring 3 states 64 cutoff 1 max worlds per cone [16, 1, 1]
+ring 4 states 256 cutoff 2 max worlds per cone [64, 4, 1, 1]
+ring 5 states 1024 cutoff 2 max worlds per cone [256, 16, 1, 1]
+ring 6 states 4096 cutoff 3 max worlds per cone [1024, 64, 4, 1, 1]
+ring 7 states 16384 cutoff 3 max worlds per cone [4096, 256, 16, 1, 1]
+Rings: distinct seeds 21844 size/deadline tests 26 seed/deadline cases 107768 twin tests 59712 one-tick retrospective decodings 85924 mismatches 0
+Extra-label functions: 26214 mismatches 0
+Controls: correlated support decodes; erased difference no longer in present.
+Scope concordance: 369 locations; 85 case/control rows; A1-A4, event, claim and source fields present.
+Text checks verify references and coverage, not the proposed semantic interpretation.
+Checked RCCPersistence 447713d94905629df1b37123e7e8113bd0f4993e89f1a09a817f847079eda548 16 public declarations
+Checked RCCRunSize 2cd48a9e4633e193f0f27f05c389739952aea3bf37dd95b9aca46aa7382648a5 9 public declarations
+Checked RCCNullRecurrence f25d9cbc4db9c54aef253f48d7913a410850c9013107f0d8c800c97891277dc8 8 public declarations
+Checked RCCCounts 8df9de4b55ad5708418b50f5c83805ac0912261873b5fe0b588814ffe1195606 5 public declarations
+'RCC.Active.activeGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Active.allPassive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Active.capacityNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Active.capacitySufficient' depends on axioms: [propext]
+'RCC.Active.exactCapacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Alphabet.achievable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Alphabet.minimumAlphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Alphabet.supportCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Alphabet.unavoidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Audit.atMostOneMistake' depends on axioms: [propext]
+'RCC.Audit.forcedConflict' does not depend on any axioms
+'RCC.Audit.fourDoNotForceFailure' does not depend on any axioms
+'RCC.Audit.hidden_noDecoder' does not depend on any axioms
+'RCC.Audit.holdIsSound' does not depend on any axioms
+'RCC.Audit.perpetualAmbiguityWithoutRecurrence' depends on axioms: [propext]
+'RCC.Audit.unrestrictedBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.indexLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.injectionSize' depends on axioms: [propext, Quot.sound]
+'RCC.Battery.isolatingTrial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.optimalRounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.roundsHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.roundsNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.roundsSuffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.universal_iff_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.Feedback.allReach' does not depend on any axioms
+'RCC.Embedding.Feedback.answers' does not depend on any axioms
+'RCC.Embedding.Feedback.anyClassContainingAgent' depends on axioms: [Quot.sound]
+'RCC.Embedding.Feedback.back' does not depend on any axioms
+'RCC.Embedding.Feedback.beforeBlind' does not depend on any axioms
+'RCC.Embedding.Feedback.closed' does not depend on any axioms
+'RCC.Embedding.Feedback.cutMatters' does not depend on any axioms
+'RCC.Embedding.Feedback.enters' does not depend on any axioms
+'RCC.Embedding.Feedback.exactImage' does not depend on any axioms
+'RCC.Embedding.Feedback.forecastLimit' does not depend on any axioms
+'RCC.Embedding.Feedback.loopCounterexample' depends on axioms: [Quot.sound]
+'RCC.Embedding.Feedback.noResidual' does not depend on any axioms
+'RCC.Embedding.Feedback.notAllFour' depends on axioms: [Quot.sound]
+'RCC.Embedding.Feedback.readsSelf' does not depend on any axioms
+'RCC.Embedding.Feedback.singleBlind' does not depend on any axioms
+'RCC.Embedding.History.lastOnlyMisses' depends on axioms: [propext]
+'RCC.Embedding.History.pathExact' depends on axioms: [Quot.sound]
+'RCC.Embedding.History.recorded' does not depend on any axioms
+'RCC.Embedding.History.sameMachine' depends on axioms: [propext, Quot.sound]
+'RCC.Embedding.History.stepInput' does not depend on any axioms
+'RCC.Embedding.Horizon.adaptiveBoundary' depends on axioms: [propext]
+'RCC.Embedding.Horizon.allTimesNotOneTime' depends on axioms: [propext, Quot.sound]
+'RCC.Embedding.Horizon.askBit' does not depend on any axioms
+'RCC.Embedding.Horizon.causalBoundary' depends on axioms: [propext]
+'RCC.Embedding.Horizon.honestHistory' depends on axioms: [Quot.sound]
+'RCC.Embedding.Horizon.nextPair' depends on axioms: [propext]
+'RCC.Embedding.Horizon.noNextPrediction' depends on axioms: [propext]
+'RCC.Embedding.Horizon.openFutureBoundary' depends on axioms: [propext]
+'RCC.Embedding.Horizon.quietNotDecidable' depends on axioms: [propext]
+'RCC.Embedding.Size.capacityGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.Size.equalSizeNotEnough' does not depend on any axioms
+'RCC.Embedding.Size.exactThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.Size.fromRegister' depends on axioms: [Quot.sound]
+'RCC.Embedding.Size.sizeBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.Size.sizeConsequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.allLocalExtensions' depends on axioms: [Quot.sound]
+'RCC.Embedding.boundaryIff' depends on axioms: [Quot.sound]
+'RCC.Embedding.classTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.graphCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.outsideSuffices' depends on axioms: [Quot.sound]
+'RCC.Embedding.preciseTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.productBoundary' depends on axioms: [Quot.sound]
+'RCC.Embedding.productFree' does not depend on any axioms
+'RCC.Embedding.twoSources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Example.fullEvidencePasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Example.noEvidencePasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Example.oneBitFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Example.readerExact' does not depend on any axioms
+'RCC.Fidelity.abstention' does not depend on any axioms
+'RCC.Fidelity.accessChain' does not depend on any axioms
+'RCC.Fidelity.acquisitionMatters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.binaryBridge' depends on axioms: [propext]
+'RCC.Fidelity.boundedImmune' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.causalVersionFails' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.cleanConstant' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.collapseNotCoverage' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.commonTruth' does not depend on any axioms
+'RCC.Fidelity.decisiveEvidence' does not depend on any axioms
+'RCC.Fidelity.decoderPolicy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.decodingAtEachTimeNotStability' depends on axioms: [propext]
+'RCC.Fidelity.driftCorrect' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.errorNotCorrect' does not depend on any axioms
+'RCC.Fidelity.exactBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.fabricatedButRight' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.frameSeparation' does not depend on any axioms
+'RCC.Fidelity.hiddenNeedNotDrive' does not depend on any axioms
+'RCC.Fidelity.inclusion' does not depend on any axioms
+'RCC.Fidelity.independentCoins' does not depend on any axioms
+'RCC.Fidelity.lockedRuleFailsOnOne' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.observationallyIdentical' does not depend on any axioms
+'RCC.Fidelity.oldProxyStillInsufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.ordinaryError' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.pairCollapse' depends on axioms: [propext]
+'RCC.Fidelity.pairError' does not depend on any axioms
+'RCC.Fidelity.pairwiseNotEnough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.pressureCanHold' does not depend on any axioms
+'RCC.Fidelity.protocolNonImmunity' depends on axioms: [propext]
+'RCC.Fidelity.questionDependent' does not depend on any axioms
+'RCC.Fidelity.recordedGap' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.responsivePair' depends on axioms: [propext]
+'RCC.Fidelity.richDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.seedwise' depends on axioms: [propext]
+'RCC.Fidelity.setValuedBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.signalExamples' depends on axioms: [propext]
+'RCC.Fidelity.soundCertificateBlocked' depends on axioms: [propext]
+'RCC.Fidelity.stableNoTag' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.strictAccess' does not depend on any axioms
+'RCC.Fidelity.successfulRepair' does not depend on any axioms
+'RCC.Fidelity.truthWithoutCertificate' depends on axioms: [propext]
+'RCC.Fidelity.validityBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.Menu.fourForEveryQuestion' depends on axioms: [propext]
+'RCC.FourCheck.Menu.hiddenPair' depends on axioms: [propext]
+'RCC.FourCheck.Menu.opacityAtEveryTime' depends on axioms: [propext]
+'RCC.FourCheck.Menu.orderSeparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.Menu.pooledViewSeparates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.Menu.preserve' depends on axioms: [propext]
+'RCC.FourCheck.Menu.reportStateBarrier' does not depend on any axioms
+'RCC.FourCheck.Menu.rightForEveryQuestion' depends on axioms: [propext]
+'RCC.FourCheck.Menu.twoAgree' depends on axioms: [propext]
+'RCC.FourCheck.arbitraryFamilyFails' does not depend on any axioms
+'RCC.FourCheck.commonBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.directFeatureBarrier' does not depend on any axioms
+'RCC.FourCheck.everyFeature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.failureOnOneQuestion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.fixedFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.fixedFourCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.fourOnlyDirect' does not depend on any axioms
+'RCC.FourCheck.globalIffInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.menuCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.noPerfectPolicy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.noRecoveryNoPerfection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.notInterchangeable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.pooledBlindness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.pooledRecoveryNotEnough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.asColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.binaryTestsSuffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.covered_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.loopFree' does not depend on any axioms
+'RCC.Future.oneBitCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.pairCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.unrestrictedLimit' does not depend on any axioms
+'RCC.Horizon.finitePrefixesAgree' does not depend on any axioms
+'RCC.Horizon.finiteRegressionsCanStarve' does not depend on any axioms
+'RCC.Horizon.floorTransfer' does not depend on any axioms
+'RCC.Horizon.forcedFallback' does not depend on any axioms
+'RCC.Horizon.noUniformHorizon' does not depend on any axioms
+'RCC.Horizon.recurrenceDoesNotTransfer' does not depend on any axioms
+'RCC.Level.eachNotTogether' does not depend on any axioms
+'RCC.Level.eachSome' does not depend on any axioms
+'RCC.Level.fullSupport' does not depend on any axioms
+'RCC.Level.lateWorst' does not depend on any axioms
+'RCC.Level.movingPulse' does not depend on any axioms
+'RCC.Level.nonImmunity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Level.oneShot' does not depend on any axioms
+'RCC.Level.quantifierOrder' does not depend on any axioms
+'RCC.Level.recurrentLate' does not depend on any axioms
+'RCC.Level.sampledRecurrent' depends on axioms: [propext]
+'RCC.Level.someWorst' does not depend on any axioms
+'RCC.Level.stochasticGaps' depends on axioms: [propext]
+'RCC.Level.tagGaps' does not depend on any axioms
+'RCC.Level.universalSampled' does not depend on any axioms
+'RCC.Level.withCoverage' does not depend on any axioms
+'RCC.Observer.Bridges.collisionToOldCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Bridges.computationAloneNotOldCollapse' does not depend on any axioms
+'RCC.Observer.Bridges.holdOrWrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Bridges.independentFacets' does not depend on any axioms
+'RCC.Observer.Bridges.infeasibleFeature' does not depend on any axioms
+'RCC.Observer.Bridges.oldA3Either' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Bridges.oldA3Iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Bridges.oldFourSuffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Bridges.omittedState' does not depend on any axioms
+'RCC.Observer.Bridges.oneHiddenEnough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.adjustCost' depends on axioms: [propext]
+'RCC.Observer.Calibration.adjustLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.adjustValue' depends on axioms: [propext]
+'RCC.Observer.Calibration.changeWithoutBlindness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.decode' depends on axioms: [propext]
+'RCC.Observer.Calibration.exactThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.invertible' depends on axioms: [propext, Quot.sound]
+'RCC.Observer.Calibration.missingPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.modeSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.noComputeRepair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.parityOff' depends on axioms: [propext]
+'RCC.Observer.Calibration.paritySeen' depends on axioms: [propext]
+'RCC.Observer.Calibration.paritySingle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.pureWork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.separateIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.xorCancel' does not depend on any axioms
+'RCC.Observer.Compression.allEmbedded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Compression.anySufficientImpliesOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Compression.cannotRecoverA4' does not depend on any axioms
+'RCC.Observer.Compression.fourToOne' does not depend on any axioms
+'RCC.Observer.Compression.losslessOnForced' does not depend on any axioms
+'RCC.Observer.Compression.observerChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Compression.oneBlocksRobust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Compression.oneIffForcedMiss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Compression.oneIffImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Compression.reduceFour' does not depend on any axioms
+'RCC.Observer.Compression.reverseFails' does not depend on any axioms
+'RCC.Observer.Compression.singleAxiomIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.fourToRobust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.freeDownstreamOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.fullInputThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.infoOnly' does not depend on any axioms
+'RCC.Observer.Results.jointThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.nextBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.notConversely' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.pairwiseZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.robustHidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.workOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Robustness.compensationWorks' does not depend on any axioms
+'RCC.Observer.Robustness.generalIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Robustness.instabilityOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Robustness.liftExact' does not depend on any axioms
+'RCC.Observer.Robustness.noCommonMode' does not depend on any axioms
+'RCC.Observer.Robustness.robustFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Robustness.robustIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Robustness.staticStable' does not depend on any axioms
+'RCC.Observer.Work.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Work.depends' depends on axioms: [propext]
+'RCC.Observer.Work.essential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Work.fanInBound' depends on axioms: [propext, Quot.sound]
+'RCC.Observer.commonQuestion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.enlargeClass' depends on axioms: [Classical.choice]
+'RCC.Observer.feasibleBridge' does not depend on any axioms
+'RCC.Observer.hiddenIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.obstructionIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.poolCriterion' depends on axioms: [Quot.sound]
+'RCC.Observer.recodeBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.taskSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.universalIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.unrestrictedIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.atFork' depends on axioms: [propext]
+'RCC.Paths.branchingCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.closureMissing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.eventNeedsError' does not depend on any axioms
+'RCC.Paths.finiteForks' depends on axioms: [propext, Quot.sound]
+'RCC.Paths.lateNotRecurrent' depends on axioms: [propext, Quot.sound]
+'RCC.Paths.pastLen' depends on axioms: [propext]
+'RCC.Paths.pathAdmitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.realizedGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.recurrentConflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.sampledButExceptional' does not depend on any axioms
+'RCC.Paths.singleNoLate' depends on axioms: [propext, Quot.sound]
+'RCC.Paths.singleRoundBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.stateCannotBeFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.stepFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.allPolicies_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.anchor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.collision_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.compression_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.fixed_iff' does not depend on any axioms
+'RCC.REVAS.fullRepair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.gatePreservation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.jointMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.postprocess_bound' does not depend on any axioms
+'RCC.REVAS.repairable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.safe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.sameViewRecursion' does not depend on any axioms
+'RCC.Reduction.asPrediction' does not depend on any axioms
+'RCC.Reduction.fullRepairIsFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.repairAsLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.reverseEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.safetyAsKnowledge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.sameGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Separation.bitSeparates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Separation.leftAlways' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Separation.rightFullSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Separation.rightNoSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Separation.staticMatch' does not depend on any axioms
+'RCC.Sync.Line.correlationRescue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Line.erasureRescue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Line.everyCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Line.everyDeadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Line.fullSideRescue' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Line.leftInverse' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Line.localEvent' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Line.reversible' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Line.triangle' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Neighbor.delayedDecoder' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Neighbor.forcedPair' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Neighbor.front' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Neighbor.noInstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Neighbor.oneTick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Neighbor.twinAtEveryWorld' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Neighbor.xorDiff' depends on axioms: [propext]
+'RCC.Sync.Physical.allFieldsVariable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Physical.currentCollision' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Physical.derivedBoundary' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Physical.exactRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Physical.noUniversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Physical.sameSelfDifferentOutside' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Physical.sideBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Physical.sideThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Physical.stateLabels' does not depend on any axioms
+'RCC.Sync.Side.distinct' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Side.exactSideLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Side.noFiniteSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Side.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Side.unseen' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Wave.constantRescue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Wave.echoExample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Wave.historiesAgree' depends on axioms: [Quot.sound]
+'RCC.Sync.Wave.incomingPair' depends on axioms: [Quot.sound]
+'RCC.Sync.Wave.pulseObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.coneIff' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.coneSyncIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.failureIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.preserves' does not depend on any axioms
+'RCC.Sync.propagates' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.recoverIfDetermined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.remoteWitness' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.syncCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Temporal.possiblePersistentFailure' does not depend on any axioms
+'RCC.Temporal.possiblePersistentSuccess' does not depend on any axioms
+'RCC.Temporal.recurrenceBoundary' does not depend on any axioms
+'RCC.exactCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.familyCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.hiddenTargetCannotBeGuaranteed' does not depend on any axioms
+'RCC.noUniformGuarantee' does not depend on any axioms
+'RCC.partialAccessCanStillBeExact' does not depend on any axioms
+'RCC.restrictedFamilyExact' does not depend on any axioms
+'RCC.separatingFamilyBarrier' does not depend on any axioms
+'RCC.someTaskCannotBeGuaranteed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.soundGateMustHold' does not depend on any axioms
+'RCC.Persistence.finiteIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Persistence.eventAt' depends on axioms: [propext]
+'RCC.Persistence.oneLoses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Persistence.conflictIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Persistence.perfectIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Persistence.nonImmunityIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Persistence.lateIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Persistence.possibilityAtPrefix' depends on axioms: [propext]
+'RCC.Persistence.persistentLate' depends on axioms: [propext]
+'RCC.Persistence.eventuallyForks' depends on axioms: [propext, Quot.sound]
+'RCC.Persistence.allForks' depends on axioms: [propext, Quot.sound]
+'RCC.Persistence.maskLaw' depends on axioms: [propext, Quot.sound]
+'RCC.Persistence.exactFiniteOrInfinite' depends on axioms: [propext, Quot.sound]
+'RCC.Persistence.persistentYetFinite' depends on axioms: [propext, Quot.sound]
+'RCC.Persistence.pathCanBeMatched' depends on axioms: [propext]
+'RCC.Persistence.notEveryPath' depends on axioms: [propext]
+'RCC.RunSize.serialInj' depends on axioms: [propext, Quot.sound]
+'RCC.RunSize.pastEntry' depends on axioms: [propext, Quot.sound]
+'RCC.RunSize.uniqueTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.RunSize.finiteCodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.RunSize.finiteAllListed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.RunSize.leastIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.RunSize.separateEarlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.RunSize.listedPredictable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.RunSize.recurrenceIffUnlisted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.NullRecurrence.singletonSufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.NullRecurrence.singletonNecessary' depends on axioms: [propext]
+'RCC.NullRecurrence.perRuleIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.NullRecurrence.noShared' depends on axioms: [propext]
+'RCC.NullRecurrence.perRuleImpliesWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.NullRecurrence.witnessNotLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.NullRecurrence.silentLosses' depends on axioms: [propext, Quot.sound]
+'RCC.NullRecurrence.coveredRecurrence' does not depend on any axioms
+'RCC.Counts.blockCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Counts.everyCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Counts.onePulse' depends on axioms: [propext, Quot.sound]
+'RCC.Counts.initialFork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Counts.tailDistinction' depends on axioms: [propext, Classical.choice, Quot.sound]
+v1.3.1 joint import: 50 modules, 369 distinct public theorems (331 + 38); 96 without axioms; 1348 source/proof closure entries; 0 forbidden dependencies.
+Control same-support-zero : witness accepted, opposite type rejected
+Control same-support-infinite : witness accepted, opposite type rejected
+Control late-not-recurrent : witness accepted, opposite type rejected
+Control persistent : witness accepted, opposite type rejected
+Control initial-only : witness accepted, opposite type rejected
+Control pulse : witness accepted, opposite type rejected
+Control all-runs : witness accepted, opposite type rejected
+Control cardinality : witness accepted, opposite type rejected
+Control law-scope : witness accepted, opposite type rejected
+Control not-shared : witness accepted, opposite type rejected
+Control point-mass : witness accepted, opposite type rejected
+Control count-3 : witness accepted, opposite type rejected
+Checked Cells b1d8326ea300374cd801d5dbde2862581f67a1d8189a40a5a199c43b663a9397 7 public declarations
+Checked Reduction 6e6a6bac091cd25f5e0359c428643797df51a081ad60c0d05941365aab26c938 8 public declarations
+Checked Antichains dd0bd6768126c18f9bbd7fe0f9f74db5c2fc79f2115cf1af1ef6bd6595ee1321 6 public declarations
+Checked Binary 03be38c16d50f938f8c744aee5baf277fe504a61d785131e826c657fbc4a3a11 6 public declarations
+Checked Families 0b7cd81803fd45f08c570abe5a0607eeba73b70ad451199f72b56a15f5042412 5 public declarations
+Checked Trials 8de5d3a4aacf8f8ddd843bb6b7cbca26b1bbf93a794a618be72d7d1e16cd099d 4 public declarations
+Checked Certification a11be483ff7262c869a7f5b33022e4c5a8a5185a696cff05c12fdccd33f5db16 10 public declarations
+Checked QueryCost 50435b5186c4a34c660c573fe52a39f1d0773e190240a1aeeb4a430cc6ceca3a 4 public declarations
+Checked Service 5b428d0a9b4ea667b2557d2dc3146e2fa725a3f8031209634abedbf78d926297 6 public declarations
+Checked Deadline 745905cdf5a0b2159fe1221eea18a102f08174cec74b4df5da231d391f719afe 10 public declarations
+Checked Slots e1f5e47bf6e72817848a4cdabe703061b578cbcec8f91d634bc9c125571e73b5 3 public declarations
+Checked Band cd899f9cac3d840b048f38f548e43e7989ffef64e0b1a1703beb4588354da690 5 public declarations
+'RCC.Active.activeGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Active.allPassive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Active.capacityNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Active.capacitySufficient' depends on axioms: [propext]
+'RCC.Active.exactCapacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Alphabet.achievable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Alphabet.minimumAlphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Alphabet.supportCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Alphabet.unavoidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Audit.atMostOneMistake' depends on axioms: [propext]
+'RCC.Audit.forcedConflict' does not depend on any axioms
+'RCC.Audit.fourDoNotForceFailure' does not depend on any axioms
+'RCC.Audit.hidden_noDecoder' does not depend on any axioms
+'RCC.Audit.holdIsSound' does not depend on any axioms
+'RCC.Audit.perpetualAmbiguityWithoutRecurrence' depends on axioms: [propext]
+'RCC.Audit.unrestrictedBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.indexLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.injectionSize' depends on axioms: [propext, Quot.sound]
+'RCC.Battery.isolatingTrial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.optimalRounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.roundsHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.roundsNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.roundsSuffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.universal_iff_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Counts.blockCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Counts.everyCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Counts.initialFork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Counts.onePulse' depends on axioms: [propext, Quot.sound]
+'RCC.Counts.tailDistinction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.Feedback.allReach' does not depend on any axioms
+'RCC.Embedding.Feedback.answers' does not depend on any axioms
+'RCC.Embedding.Feedback.anyClassContainingAgent' depends on axioms: [Quot.sound]
+'RCC.Embedding.Feedback.back' does not depend on any axioms
+'RCC.Embedding.Feedback.beforeBlind' does not depend on any axioms
+'RCC.Embedding.Feedback.closed' does not depend on any axioms
+'RCC.Embedding.Feedback.cutMatters' does not depend on any axioms
+'RCC.Embedding.Feedback.enters' does not depend on any axioms
+'RCC.Embedding.Feedback.exactImage' does not depend on any axioms
+'RCC.Embedding.Feedback.forecastLimit' does not depend on any axioms
+'RCC.Embedding.Feedback.loopCounterexample' depends on axioms: [Quot.sound]
+'RCC.Embedding.Feedback.noResidual' does not depend on any axioms
+'RCC.Embedding.Feedback.notAllFour' depends on axioms: [Quot.sound]
+'RCC.Embedding.Feedback.readsSelf' does not depend on any axioms
+'RCC.Embedding.Feedback.singleBlind' does not depend on any axioms
+'RCC.Embedding.History.lastOnlyMisses' depends on axioms: [propext]
+'RCC.Embedding.History.pathExact' depends on axioms: [Quot.sound]
+'RCC.Embedding.History.recorded' does not depend on any axioms
+'RCC.Embedding.History.sameMachine' depends on axioms: [propext, Quot.sound]
+'RCC.Embedding.History.stepInput' does not depend on any axioms
+'RCC.Embedding.Horizon.adaptiveBoundary' depends on axioms: [propext]
+'RCC.Embedding.Horizon.allTimesNotOneTime' depends on axioms: [propext, Quot.sound]
+'RCC.Embedding.Horizon.askBit' does not depend on any axioms
+'RCC.Embedding.Horizon.causalBoundary' depends on axioms: [propext]
+'RCC.Embedding.Horizon.honestHistory' depends on axioms: [Quot.sound]
+'RCC.Embedding.Horizon.nextPair' depends on axioms: [propext]
+'RCC.Embedding.Horizon.noNextPrediction' depends on axioms: [propext]
+'RCC.Embedding.Horizon.openFutureBoundary' depends on axioms: [propext]
+'RCC.Embedding.Horizon.quietNotDecidable' depends on axioms: [propext]
+'RCC.Embedding.Size.capacityGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.Size.equalSizeNotEnough' does not depend on any axioms
+'RCC.Embedding.Size.exactThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.Size.fromRegister' depends on axioms: [Quot.sound]
+'RCC.Embedding.Size.sizeBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.Size.sizeConsequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.allLocalExtensions' depends on axioms: [Quot.sound]
+'RCC.Embedding.boundaryIff' depends on axioms: [Quot.sound]
+'RCC.Embedding.classTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.graphCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.outsideSuffices' depends on axioms: [Quot.sound]
+'RCC.Embedding.preciseTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.productBoundary' depends on axioms: [Quot.sound]
+'RCC.Embedding.productFree' does not depend on any axioms
+'RCC.Embedding.twoSources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Example.fullEvidencePasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Example.noEvidencePasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Example.oneBitFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Example.readerExact' does not depend on any axioms
+'RCC.Fidelity.abstention' does not depend on any axioms
+'RCC.Fidelity.accessChain' does not depend on any axioms
+'RCC.Fidelity.acquisitionMatters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.binaryBridge' depends on axioms: [propext]
+'RCC.Fidelity.boundedImmune' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.causalVersionFails' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.cleanConstant' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.collapseNotCoverage' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.commonTruth' does not depend on any axioms
+'RCC.Fidelity.decisiveEvidence' does not depend on any axioms
+'RCC.Fidelity.decoderPolicy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.decodingAtEachTimeNotStability' depends on axioms: [propext]
+'RCC.Fidelity.driftCorrect' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.errorNotCorrect' does not depend on any axioms
+'RCC.Fidelity.exactBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.fabricatedButRight' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.frameSeparation' does not depend on any axioms
+'RCC.Fidelity.hiddenNeedNotDrive' does not depend on any axioms
+'RCC.Fidelity.inclusion' does not depend on any axioms
+'RCC.Fidelity.independentCoins' does not depend on any axioms
+'RCC.Fidelity.lockedRuleFailsOnOne' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.observationallyIdentical' does not depend on any axioms
+'RCC.Fidelity.oldProxyStillInsufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.ordinaryError' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.pairCollapse' depends on axioms: [propext]
+'RCC.Fidelity.pairError' does not depend on any axioms
+'RCC.Fidelity.pairwiseNotEnough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.pressureCanHold' does not depend on any axioms
+'RCC.Fidelity.protocolNonImmunity' depends on axioms: [propext]
+'RCC.Fidelity.questionDependent' does not depend on any axioms
+'RCC.Fidelity.recordedGap' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.responsivePair' depends on axioms: [propext]
+'RCC.Fidelity.richDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.seedwise' depends on axioms: [propext]
+'RCC.Fidelity.setValuedBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.signalExamples' depends on axioms: [propext]
+'RCC.Fidelity.soundCertificateBlocked' depends on axioms: [propext]
+'RCC.Fidelity.stableNoTag' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.strictAccess' does not depend on any axioms
+'RCC.Fidelity.successfulRepair' does not depend on any axioms
+'RCC.Fidelity.truthWithoutCertificate' depends on axioms: [propext]
+'RCC.Fidelity.validityBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.Menu.fourForEveryQuestion' depends on axioms: [propext]
+'RCC.FourCheck.Menu.hiddenPair' depends on axioms: [propext]
+'RCC.FourCheck.Menu.opacityAtEveryTime' depends on axioms: [propext]
+'RCC.FourCheck.Menu.orderSeparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.Menu.pooledViewSeparates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.Menu.preserve' depends on axioms: [propext]
+'RCC.FourCheck.Menu.reportStateBarrier' does not depend on any axioms
+'RCC.FourCheck.Menu.rightForEveryQuestion' depends on axioms: [propext]
+'RCC.FourCheck.Menu.twoAgree' depends on axioms: [propext]
+'RCC.FourCheck.arbitraryFamilyFails' does not depend on any axioms
+'RCC.FourCheck.commonBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.directFeatureBarrier' does not depend on any axioms
+'RCC.FourCheck.everyFeature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.failureOnOneQuestion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.fixedFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.fixedFourCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.fourOnlyDirect' does not depend on any axioms
+'RCC.FourCheck.globalIffInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.menuCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.noPerfectPolicy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.noRecoveryNoPerfection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.notInterchangeable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.pooledBlindness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.pooledRecoveryNotEnough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.asColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.binaryTestsSuffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.covered_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.loopFree' does not depend on any axioms
+'RCC.Future.oneBitCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.pairCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.unrestrictedLimit' does not depend on any axioms
+'RCC.Horizon.finitePrefixesAgree' does not depend on any axioms
+'RCC.Horizon.finiteRegressionsCanStarve' does not depend on any axioms
+'RCC.Horizon.floorTransfer' does not depend on any axioms
+'RCC.Horizon.forcedFallback' does not depend on any axioms
+'RCC.Horizon.noUniformHorizon' does not depend on any axioms
+'RCC.Horizon.recurrenceDoesNotTransfer' does not depend on any axioms
+'RCC.Level.eachNotTogether' does not depend on any axioms
+'RCC.Level.eachSome' does not depend on any axioms
+'RCC.Level.fullSupport' does not depend on any axioms
+'RCC.Level.lateWorst' does not depend on any axioms
+'RCC.Level.movingPulse' does not depend on any axioms
+'RCC.Level.nonImmunity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Level.oneShot' does not depend on any axioms
+'RCC.Level.quantifierOrder' does not depend on any axioms
+'RCC.Level.recurrentLate' does not depend on any axioms
+'RCC.Level.sampledRecurrent' depends on axioms: [propext]
+'RCC.Level.someWorst' does not depend on any axioms
+'RCC.Level.stochasticGaps' depends on axioms: [propext]
+'RCC.Level.tagGaps' does not depend on any axioms
+'RCC.Level.universalSampled' does not depend on any axioms
+'RCC.Level.withCoverage' does not depend on any axioms
+'RCC.NullRecurrence.coveredRecurrence' does not depend on any axioms
+'RCC.NullRecurrence.noShared' depends on axioms: [propext]
+'RCC.NullRecurrence.perRuleIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.NullRecurrence.perRuleImpliesWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.NullRecurrence.silentLosses' depends on axioms: [propext, Quot.sound]
+'RCC.NullRecurrence.singletonNecessary' depends on axioms: [propext]
+'RCC.NullRecurrence.singletonSufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.NullRecurrence.witnessNotLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Bridges.collisionToOldCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Bridges.computationAloneNotOldCollapse' does not depend on any axioms
+'RCC.Observer.Bridges.holdOrWrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Bridges.independentFacets' does not depend on any axioms
+'RCC.Observer.Bridges.infeasibleFeature' does not depend on any axioms
+'RCC.Observer.Bridges.oldA3Either' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Bridges.oldA3Iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Bridges.oldFourSuffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Bridges.omittedState' does not depend on any axioms
+'RCC.Observer.Bridges.oneHiddenEnough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.adjustCost' depends on axioms: [propext]
+'RCC.Observer.Calibration.adjustLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.adjustValue' depends on axioms: [propext]
+'RCC.Observer.Calibration.changeWithoutBlindness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.decode' depends on axioms: [propext]
+'RCC.Observer.Calibration.exactThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.invertible' depends on axioms: [propext, Quot.sound]
+'RCC.Observer.Calibration.missingPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.modeSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.noComputeRepair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.parityOff' depends on axioms: [propext]
+'RCC.Observer.Calibration.paritySeen' depends on axioms: [propext]
+'RCC.Observer.Calibration.paritySingle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.pureWork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.separateIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.xorCancel' does not depend on any axioms
+'RCC.Observer.Compression.allEmbedded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Compression.anySufficientImpliesOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Compression.cannotRecoverA4' does not depend on any axioms
+'RCC.Observer.Compression.fourToOne' does not depend on any axioms
+'RCC.Observer.Compression.losslessOnForced' does not depend on any axioms
+'RCC.Observer.Compression.observerChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Compression.oneBlocksRobust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Compression.oneIffForcedMiss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Compression.oneIffImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Compression.reduceFour' does not depend on any axioms
+'RCC.Observer.Compression.reverseFails' does not depend on any axioms
+'RCC.Observer.Compression.singleAxiomIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.fourToRobust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.freeDownstreamOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.fullInputThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.infoOnly' does not depend on any axioms
+'RCC.Observer.Results.jointThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.nextBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.notConversely' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.pairwiseZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.robustHidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.workOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Robustness.compensationWorks' does not depend on any axioms
+'RCC.Observer.Robustness.generalIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Robustness.instabilityOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Robustness.liftExact' does not depend on any axioms
+'RCC.Observer.Robustness.noCommonMode' does not depend on any axioms
+'RCC.Observer.Robustness.robustFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Robustness.robustIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Robustness.staticStable' does not depend on any axioms
+'RCC.Observer.Work.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Work.depends' depends on axioms: [propext]
+'RCC.Observer.Work.essential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Work.fanInBound' depends on axioms: [propext, Quot.sound]
+'RCC.Observer.commonQuestion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.enlargeClass' depends on axioms: [Classical.choice]
+'RCC.Observer.feasibleBridge' does not depend on any axioms
+'RCC.Observer.hiddenIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.obstructionIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.poolCriterion' depends on axioms: [Quot.sound]
+'RCC.Observer.recodeBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.taskSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.universalIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.unrestrictedIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.atFork' depends on axioms: [propext]
+'RCC.Paths.branchingCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.closureMissing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.eventNeedsError' does not depend on any axioms
+'RCC.Paths.finiteForks' depends on axioms: [propext, Quot.sound]
+'RCC.Paths.lateNotRecurrent' depends on axioms: [propext, Quot.sound]
+'RCC.Paths.pastLen' depends on axioms: [propext]
+'RCC.Paths.pathAdmitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.realizedGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.recurrentConflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.sampledButExceptional' does not depend on any axioms
+'RCC.Paths.singleNoLate' depends on axioms: [propext, Quot.sound]
+'RCC.Paths.singleRoundBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.stateCannotBeFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.stepFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Persistence.allForks' depends on axioms: [propext, Quot.sound]
+'RCC.Persistence.conflictIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Persistence.eventAt' depends on axioms: [propext]
+'RCC.Persistence.eventuallyForks' depends on axioms: [propext, Quot.sound]
+'RCC.Persistence.exactFiniteOrInfinite' depends on axioms: [propext, Quot.sound]
+'RCC.Persistence.finiteIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Persistence.lateIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Persistence.maskLaw' depends on axioms: [propext, Quot.sound]
+'RCC.Persistence.nonImmunityIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Persistence.notEveryPath' depends on axioms: [propext]
+'RCC.Persistence.oneLoses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Persistence.pathCanBeMatched' depends on axioms: [propext]
+'RCC.Persistence.perfectIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Persistence.persistentLate' depends on axioms: [propext]
+'RCC.Persistence.persistentYetFinite' depends on axioms: [propext, Quot.sound]
+'RCC.Persistence.possibilityAtPrefix' depends on axioms: [propext]
+'RCC.REVAS.allPolicies_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.anchor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.collision_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.compression_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.fixed_iff' does not depend on any axioms
+'RCC.REVAS.fullRepair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.gatePreservation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.jointMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.postprocess_bound' does not depend on any axioms
+'RCC.REVAS.repairable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.safe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.sameViewRecursion' does not depend on any axioms
+'RCC.Reduction.asPrediction' does not depend on any axioms
+'RCC.Reduction.fullRepairIsFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.repairAsLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.reverseEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.safetyAsKnowledge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.sameGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.RunSize.finiteAllListed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.RunSize.finiteCodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.RunSize.leastIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.RunSize.listedPredictable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.RunSize.pastEntry' depends on axioms: [propext, Quot.sound]
+'RCC.RunSize.recurrenceIffUnlisted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.RunSize.separateEarlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.RunSize.serialInj' depends on axioms: [propext, Quot.sound]
+'RCC.RunSize.uniqueTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Separation.bitSeparates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Separation.leftAlways' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Separation.rightFullSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Separation.rightNoSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Separation.staticMatch' does not depend on any axioms
+'RCC.Sync.Line.correlationRescue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Line.erasureRescue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Line.everyCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Line.everyDeadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Line.fullSideRescue' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Line.leftInverse' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Line.localEvent' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Line.reversible' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Line.triangle' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Neighbor.delayedDecoder' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Neighbor.forcedPair' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Neighbor.front' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Neighbor.noInstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Neighbor.oneTick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Neighbor.twinAtEveryWorld' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Neighbor.xorDiff' depends on axioms: [propext]
+'RCC.Sync.Physical.allFieldsVariable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Physical.currentCollision' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Physical.derivedBoundary' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Physical.exactRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Physical.noUniversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Physical.sameSelfDifferentOutside' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Physical.sideBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Physical.sideThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Physical.stateLabels' does not depend on any axioms
+'RCC.Sync.Side.distinct' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Side.exactSideLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Side.noFiniteSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Side.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Side.unseen' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Wave.constantRescue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Wave.echoExample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Wave.historiesAgree' depends on axioms: [Quot.sound]
+'RCC.Sync.Wave.incomingPair' depends on axioms: [Quot.sound]
+'RCC.Sync.Wave.pulseObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.coneIff' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.coneSyncIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.failureIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.preserves' does not depend on any axioms
+'RCC.Sync.propagates' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.recoverIfDetermined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.remoteWitness' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.syncCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Temporal.possiblePersistentFailure' does not depend on any axioms
+'RCC.Temporal.possiblePersistentSuccess' does not depend on any axioms
+'RCC.Temporal.recurrenceBoundary' does not depend on any axioms
+'RCC.exactCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.familyCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.hiddenTargetCannotBeGuaranteed' does not depend on any axioms
+'RCC.noUniformGuarantee' does not depend on any axioms
+'RCC.partialAccessCanStillBeExact' does not depend on any axioms
+'RCC.restrictedFamilyExact' does not depend on any axioms
+'RCC.separatingFamilyBarrier' does not depend on any axioms
+'RCC.someTaskCannotBeGuaranteed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.soundGateMustHold' does not depend on any axioms
+'RCC14.Band.bandCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Band.divisible' depends on axioms: [propext, Classical.choice]
+'RCC14.Band.eventuallyExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Band.potential' depends on axioms: [propext, Quot.sound]
+'RCC14.Band.prodPos' does not depend on any axioms
+'RCC14.Binary.formula' depends on axioms: [propext, Quot.sound]
+'RCC14.Binary.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Binary.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Binary.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Binary.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Binary.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Cert.ambiguousHold' does not depend on any axioms
+'RCC14.Cert.binaryMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Cert.ceiling' depends on axioms: [propext, Quot.sound]
+'RCC14.Cert.circular' does not depend on any axioms
+'RCC14.Cert.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Cert.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Cert.infiniteProgress' depends on axioms: [propext]
+'RCC14.Cert.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Cert.trustedChain' does not depend on any axioms
+'RCC14.Cert.zeroError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Deadline.actual' depends on axioms: [propext, Quot.sound]
+'RCC14.Deadline.anyFixedAdviceFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Deadline.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Deadline.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Deadline.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Deadline.exactBudget' depends on axioms: [propext, Quot.sound]
+'RCC14.Deadline.noWaste' depends on axioms: [propext, Quot.sound]
+'RCC14.Deadline.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Deadline.positive' depends on axioms: [propext, Quot.sound]
+'RCC14.Deadline.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Families.agreement' depends on axioms: [propext]
+'RCC14.Families.allPass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Families.convert' does not depend on any axioms
+'RCC14.Families.partitionCost' depends on axioms: [Classical.choice]
+'RCC14.Families.quotient' does not depend on any axioms
+'RCC14.Query.enough' depends on axioms: [propext, Quot.sound]
+'RCC14.Query.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Query.optimal' depends on axioms: [propext, Quot.sound]
+'RCC14.Query.unread' depends on axioms: [propext]
+'RCC14.Service.growing' depends on axioms: [propext, Quot.sound]
+'RCC14.Service.notAlways' depends on axioms: [propext]
+'RCC14.Service.overload' depends on axioms: [propext, Quot.sound]
+'RCC14.Service.stable' depends on axioms: [propext, Quot.sound]
+'RCC14.Service.threshold' does not depend on any axioms
+'RCC14.Service.window' depends on axioms: [propext, Quot.sound]
+'RCC14.Slots.dInj' depends on axioms: [propext, Quot.sound]
+'RCC14.Slots.fixedBudgetImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Slots.optimal' depends on axioms: [propext, Quot.sound]
+'RCC14.Sperner.anchored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Sperner.chainCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Sperner.numerical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Sperner.pascal' depends on axioms: [propext]
+'RCC14.Sperner.sperner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Sperner.step' depends on axioms: [propext, Quot.sound]
+'RCC14.Trials.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Trials.existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Trials.independent' depends on axioms: [propext]
+'RCC14.Trials.size' depends on axioms: [propext, Quot.sound]
+'RCC14.augmented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.booleanClause' does not depend on any axioms
+'RCC14.cellInterval' does not depend on any axioms
+'RCC14.changingSupports' does not depend on any axioms
+'RCC14.consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.enlarge' does not depend on any axioms
+'RCC14.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.nonemptyTests' does not depend on any axioms
+'RCC14.oldSupport' depends on axioms: [propext, Quot.sound]
+'RCC14.originalFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.zeroHazard' does not depend on any axioms
+Reduction audit: no old mathematical theorem (delivery equation allowed) in either proof closure. No theorem cycle.
+v1.4.0 joint import: 62 modules, 443 distinct public theorems (369 + 74); 109 without axioms; 1766 source/proof closure entries; 0 forbidden dependencies.
+Control odd-budget : witness accepted, opposite type rejected
+Control single-prefix : witness accepted, opposite type rejected
+Control fixed-advice : witness accepted, opposite type rejected
+Control certificate-clash : witness accepted, opposite type rejected
+Control linear-rate : witness accepted, opposite type rejected
+Control reverse-rate : witness accepted, opposite type rejected
+Control backlog : witness accepted, opposite type rejected
+Control pair-cost : witness accepted, opposite type rejected
+Control constant-insufficient : witness accepted, opposite type rejected
+Control singleton-needed : witness accepted, opposite type rejected
+Control zero-hazard : witness accepted, opposite type rejected
+Control central-layer : witness accepted, opposite type rejected
+Replaying audit/check_small.py
+none before [0] after [0]
+full before [0, 1] after [0, 1]
+one bit: raw == 1 before [0, 1] after [0]
+Four labelled worlds. Configurations: 72900
+Criterion / all readouts / pair tests disagreements: 0
+Configurations passing both endpoints but failing an intermediate readout: 792
+Replaying study/enumerate_cases.py
+Raw readout     Original  Left  Right   [world 0 = easy, 1 = hard]
+none            [0] [0] [0]
+full            [0, 1] [0, 1] [0, 1]
+r == 1          [0, 1] [0, 1] [0]
+Exact alphabet vs exhaustive gates and encoders: 18225 trials; 72900 trial-encoder cases; 0 differences
+Isolating trials vs every partition, m=1..6: 5230 cases; 0 differences
+m = 1 all partitions = 1 min unrestricted = 1 min binary = 1
+m = 2 all partitions = 2 min unrestricted = 2 min binary = 2
+m = 3 all partitions = 5 min unrestricted = 3 min binary = 3
+m = 4 all partitions = 15 min unrestricted = 4 min binary = 7
+m = 5 all partitions = 52 min unrestricted = 5 min binary = 15
+m = 6 all partitions = 203 min unrestricted = 6 min binary = 21
+Explicit round construction checked for m=1..100; 0 missing or duplicate target blocks
+n = 1 optimal worst-case probes by k = 1..n: [1]
+n = 2 optimal worst-case probes by k = 1..n: [2, 1]
+n = 3 optimal worst-case probes by k = 1..n: [3, 2, 1]
+n = 4 optimal worst-case probes by k = 1..n: [4, 2, 2, 1]
+n = 5 optimal worst-case probes by k = 1..n: [5, 3, 2, 2, 1]
+n = 6 optimal worst-case probes by k = 1..n: [6, 3, 2, 2, 2, 1]
+n = 7 optimal worst-case probes by k = 1..n: [7, 4, 3, 2, 2, 2, 1]
+Passive partition/encoding comparisons (n<=5): 11423 mismatches: 0
+Active minimax optima (n<=7): 28 mismatches: 0
+{"encoder": "left", "checked": 5, "criterion": true, "losses": []}
+{"encoder": "right", "checked": 5, "criterion": false, "losses": [[[0, 1, 0], ["hard"]]]}
+Offline pilot replay: supplied correct per 16 at k=8,4,2,1: [16, 16, 16, 16]
+Offline pilot replay: search correct per 16 at k=8,4,2,1: [8, 8, 8, 8]
+Offline pilot replay: required correct per 16 at k=8,4,2,1: [16, 12, 10, 10]
+Small exact searches: 82 realizations: 4234 1000 words / 500500 cell intersections: OK
+Split bound: [1, 2, 2, 4, 5, 9, 12, 19, 26, 41, 56, 87, 118, 180, 242, 367, 492, 745, 998] deadline (depth, slots, bits): [[4, 1, 0], [5, 2, 1], [8, 3, 2], [16, 4, 2], [64, 12, 4], [256, 41, 6], [1024, 151, 8], [4096, 593, 10]]
+PASS: v1.4.0 | 443 declarations, independent reductions, verification complexity, self-modification, all controls, enumerations and offline pilot replay

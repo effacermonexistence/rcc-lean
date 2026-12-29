@@ -1,4 +1,4 @@
-# Reuse and attribution · v1.3.1
+# Reuse and attribution · v1.4.0
 
 **Ben Bae · Lua (AI collaborator) · Omar AGI**
 
@@ -16,7 +16,7 @@ The split follows the material, including inside archived copies. The paper and 
 
 **Paper and explanations.** Preserve attribution and notices, link the source and license, and indicate changes. Suggested credit:
 
-> Ben Bae · Lua (AI collaborator) · Omar AGI. *Safe Correction under Information Compression*, v1.3.1. [Source](https://github.com/effacermonexistence/rcc-lean/tree/v1.3.1) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: [describe any modifications].
+> Ben Bae · Lua (AI collaborator) · Omar AGI. *Safe Correction under Information Compression*, v1.4.0. [Source](https://github.com/effacermonexistence/rcc-lean/tree/v1.4.0) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: [describe any modifications].
 
 This is an example, not an additional license restriction. No endorsement is implied. For academic citations see [CITATION.cff](CITATION.cff) and [references.bib](references.bib).
 

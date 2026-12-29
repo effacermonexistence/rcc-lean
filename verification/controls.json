@@ -1,0 +1,14 @@
+{
+ "odd-budget": ["Deadline.cost Deadline.oddFan 0 5 = 2","by decide"],
+ "single-prefix": ["Deadline.cost Deadline.oddFan 0 1 = 1","by decide"],
+ "fixed-advice": ["∃ h, (∀ t, Deadline.population Deadline.oddFan t ≤ 2^t) ∧ ¬ Slots.Slots Deadline.oddFan 0 h 4","Slots.fixedBudgetImpossible 4"],
+ "certificate-clash":["¬ Cert.Exact (fun _ : Bool => ()) id","(Cert.binaryMin (fun _ : Bool => ()) id false true rfl (by decide)).1"],
+ "linear-rate":["Service.Outruns (fun n => n+1) (fun _ => 1)","Service.growing"],
+ "reverse-rate":["¬ Service.Outruns (fun _ => 1) (fun n => n+1)","Service.notAlways"],
+ "backlog":["Service.queue (fun _ => 3) (fun _ => 2) 4 = 4","by decide"],
+ "pair-cost":["Binary.tri 5 = 15","by decide"],
+ "constant-insufficient":["¬ Hit (fun _ : Bool => ()) false false (fun x => x = true)","fun h => h.2 true rfl rfl"],
+ "singleton-needed":["Hit id false false (fun x => x = true)","⟨rfl,fun _ h => fun e => Bool.noConfusion (h.symm.trans e)⟩"],
+ "zero-hazard":["Sep (fun B : Bool → Prop => ∀ z, ¬ B z) (fun _ : Unit => fun _ => ())","zeroHazard Bool"],
+ "central-layer":["Sperner.binom 4 2 = 6","by decide"]
+}

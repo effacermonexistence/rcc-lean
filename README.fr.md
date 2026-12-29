@@ -6,7 +6,13 @@
 
 > Si, au moment de décider, aucun des canaux disponibles ne permet de distinguer deux situations qui exigent des réponses différentes, aucune règle fondée sur ces seules informations ne peut garantir une réponse juste dans les deux cas.
 
-**Ben Bae** (OmarAGI) · **Lua** (IA collaboratrice) · [Rapport technique v1.3.1 · PDF en anglais](paper/rcc.pdf) · [Théorie](RCC.fr.md) · [Vérification](REPRODUCE.md)
+**Ben Bae** (OmarAGI) · **Lua** (IA collaboratrice) · [Rapport technique v1.4.0 · PDF en anglais](paper/rcc.pdf) · [Théorie](RCC.fr.md) · [Vérification](REPRODUCE.md)
+
+## v1.4.0 · Peut-on progresser plus vite que l’on ne vérifie ?
+
+Oui, sous certaines hypothèses. Une seule modification peut exiger de contrôler chaque tâche protégée. Même si cinq bits suffisent pour coder les 27 historiques finaux, il faut parfois 18 préfixes distincts à la quatrième échéance, alors que quatre bits n’en donnent que 16. Ce résultat n’impose aucun ralentissement universel.
+
+[RSI · PDF](paper/rsi.pdf) · [한국어 해설](REPORT.ko.md) · [Theorems 2 & 5](reductions/README.md) · [V(m,d,k)](verification-complexity/README.md) · [Partition costs](partition-separation/README.md) · [RSI model](self-modification/README.md) · [Prior art](prior-art/README.md) · [Falsification](counterexamples/README.md)
 
 ## Pourquoi « Recursive Collapse Constraint » ?
 
@@ -101,18 +107,20 @@ Une tâche précise peut rester parfaitement soluble si les différences cachée
 
 ## Vérification dans Lean
 
-**Lean 4.19.0 · 50 modules · 369 déclarations publiques de théorèmes distinctes**, y compris les lemmes et contre-exemples. Ce nombre ne mesure pas la nouveauté.
+**Lean 4.19.0 · 62 modules · 443 déclarations publiques de théorèmes distinctes**, y compris les lemmes et contre-exemples. Ce nombre ne mesure pas la nouveauté.
 
-Les 331 déclarations de la v1.3.0 sont conservées. Cette correction ajoute 38 déclarations et 12 paires de contrôles. Les 85 entrées du registre comprennent aussi des cas témoins.
+**v1.4.0:** 369 + 74 = 443 · [N0–N5](prior-art/ORIGINALITY.md) · [JSON](prior-art/classification.json)
 
-[Index complet](scope/INDEX.md) · [Dépendances axiomatiques](scope/evidence/axioms.json) · [Journal de compilation](scope/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [Télécharger la v1.3.1](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.3.1)
+**v1.3.1:** Les 331 déclarations de la v1.3.0 sont conservées. Cette correction ajoute 38 déclarations et 12 paires de contrôles. Les 85 entrées du registre comprennent aussi des cas témoins.
+
+[Index complet](verification/INDEX.md) · [Dépendances axiomatiques](verification/evidence/axioms.json) · [Journal de compilation](verification/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [Télécharger la v1.4.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.4.0)
 
 ## Reproduire ou contester un résultat
 
 Avec Git, Python 3.9 ou une version ultérieure et Lean 4.19.0, vérifiez la version figée de l’étude :
 
 ```sh
-git clone --branch v1.3.1 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
+git clone --branch v1.4.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
 cd rcc-lean
 python3 verify.py
 ```

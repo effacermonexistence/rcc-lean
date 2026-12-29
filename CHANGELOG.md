@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.4.0) — 2026-12-29
+
+- Rebuild the two historical baselines. Check both independent reductions against original definitions, the numerical Sperner bound, binary saturation, and arbitrary support families.
+- Derive intermediate alphabet costs by hand. Narrow the 1,000-word example to 19–30, with explicit construction and independent checks.
+- Add the RSI paper, formal verdict and work criteria, variable-radix path criterion, finite deadline obstruction and reproducible examples. No universal slowdown or priority claim.
+- Preserve all 369 earlier declarations. Jointly compile 62 modules including 74 additional public theorems and lemmas. Add 12 matched rejection controls, a dependency audit, a type inventory and a Korean report.
+
 ## [1.3.1](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.3.1) — 2026-12-29
 
 **Semantic Scope and Quantifier Correction**

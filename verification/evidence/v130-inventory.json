@@ -1,0 +1,1416 @@
+{
+ ".gitattributes": {
+  "bytes": 45,
+  "sha256": "948520fc6f50eb5556e4e222a7350c2bfbe4e4fba98b7cfde0ebadc38c960e7a",
+  "lines": 3
+ },
+ ".github/ISSUE_TEMPLATE/research-challenge.md": {
+  "bytes": 793,
+  "sha256": "74af2b3d7058e0acc3a3820f9193ef9d5bd6073db59e68969d3461d84990ad77",
+  "lines": 19
+ },
+ ".github/workflows/verify.yml": {
+  "bytes": 1108,
+  "sha256": "fad74868e92dc3d8f83924200d4c0b317591fda4c79935a1bb035c822573fc32",
+  "lines": 34
+ },
+ ".gitignore": {
+  "bytes": 85,
+  "sha256": "0a00d87a3e74ec9012f01cdfd22dd8515596d7c34a5b65be46c2c7300dbed544",
+  "lines": 10
+ },
+ "CHANGELOG.md": {
+  "bytes": 3307,
+  "sha256": "bd956454c56de2218b1f445ea9318f055ccec4422a5e078293032bcfc503f6dd",
+  "lines": 33
+ },
+ "CITATION.cff": {
+  "bytes": 1416,
+  "sha256": "023c3d67c62866e30f8bb651ab6c5d1d95bad714a4062d407f47aca100a998f0",
+  "lines": 36
+ },
+ "FALSIFY.md": {
+  "bytes": 8218,
+  "sha256": "f0b4cbd0812e5eac70f444b09b2352c9101cea1e60823657d32f385e9ef53bb4",
+  "lines": 72
+ },
+ "LICENSE": {
+  "bytes": 1103,
+  "sha256": "87dad48866ba873c7f260f9bc85c99c16f89460345a8e51e844ba2c2508c62bd",
+  "lines": 18
+ },
+ "LICENSES/CC-BY-4.0.txt": {
+  "bytes": 17023,
+  "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+  "lines": 156
+ },
+ "RCC.md": {
+  "bytes": 6596,
+  "sha256": "cf547e2687e426b81fb3e8873bfda791be9be540f0c0a454d9432a2a0f7f2851",
+  "lines": 58
+ },
+ "README.ko.md": {
+  "bytes": 7521,
+  "sha256": "290fe769d78b2d7ccad2eb0bf625493461ede04e1111fc027fd1ea8109a49926",
+  "lines": 67
+ },
+ "README.md": {
+  "bytes": 12122,
+  "sha256": "cda7fa5b80b2d4571ba4cc48a3d242999117d1cbbb44c7952964784552c05048",
+  "lines": 129
+ },
+ "REPRODUCE.md": {
+  "bytes": 9584,
+  "sha256": "a92e40af5eebaaf0f2dfec2ebd4e3b43508b3cdfef339e7713632cadd7029e9c",
+  "lines": 122
+ },
+ "REUSE.md": {
+  "bytes": 2770,
+  "sha256": "3636407792e5223612aa5a488b18e12ef79f2ad89d5d8f78d04f2b0a8196a72a",
+  "lines": 29
+ },
+ "SEMANTIC_FIDELITY_AUDIT.ko.md": {
+  "bytes": 8082,
+  "sha256": "ad1ffbda006c816d9ae79c69c51701507ac3a2a556ac94d659928b4e544640e9",
+  "lines": 61
+ },
+ "SEMANTIC_FIDELITY_AUDIT.md": {
+  "bytes": 13157,
+  "sha256": "e9cbcc515d0c7ee3b2e6201d2ec09b0141b7c49f15316a05aa7247d81c7266e0",
+  "lines": 72
+ },
+ "SHA256SUMS.txt": {
+  "bytes": 14016,
+  "sha256": "267174845f1d3b012588396c4e47a363e99e17f5786327cc77beda1306b923ed",
+  "lines": 151
+ },
+ "THEOREMS.md": {
+  "bytes": 6218,
+  "sha256": "3997a4614bccccb1345bbaef688caace33ff37de141a5c23550957adeaaa7ce8",
+  "lines": 142
+ },
+ "audit/AUDIT.ko.md": {
+  "bytes": 8565,
+  "sha256": "464f0dc10637c52b8c239663fbd5dd31dfc6a7ddd59841e2f0a80a7cd6905d79",
+  "lines": 66
+ },
+ "audit/PRIOR-WORK.md": {
+  "bytes": 8711,
+  "sha256": "c927dc5caa4cb7faaa156fdb31257eab1e25f1b1221334b0629c9b8529ac1917",
+  "lines": 59
+ },
+ "audit/RCCAdoption.lean": {
+  "bytes": 5327,
+  "sha256": "41944a972008a94b3f52416975380f2216045b4a124442c846bf254aa9e87417",
+  "lines": 140,
+  "imports": [],
+  "theorems": [
+   "safe_iff",
+   "fixed_iff",
+   "collision_blocks",
+   "repairable_iff",
+   "jointMaximum",
+   "fullRepair_iff"
+  ]
+ },
+ "audit/RCCChannels.lean": {
+  "bytes": 5028,
+  "sha256": "f9c43531b09b038d96515eae9bf00a0388f6198bf866cf4eaf974be8a1449f56",
+  "lines": 106,
+  "imports": [
+   "RCCAdoption"
+  ],
+  "theorems": [
+   "postprocess_bound",
+   "sameViewRecursion",
+   "anchor_iff",
+   "compression_iff",
+   "gatePreservation_iff",
+   "allPolicies_iff"
+  ]
+ },
+ "audit/RCCExample.lean": {
+  "bytes": 3894,
+  "sha256": "a88f7b5be51c1d9476b8d18dc292f11f5b0703b956ce99bc11f4c7f4008059af",
+  "lines": 113,
+  "imports": [
+   "RCCFutureEvidence"
+  ],
+  "theorems": [
+   "noEvidencePasses",
+   "fullEvidencePasses",
+   "readerExact",
+   "oneBitFails"
+  ]
+ },
+ "audit/RCCFutureEvidence.lean": {
+  "bytes": 5659,
+  "sha256": "e6e9e3f5628385202173005cc885bbd88fd9f5f694e7bd5283ac7dbb7963666e",
+  "lines": 117,
+  "imports": [
+   "RCCChannels"
+  ],
+  "theorems": [
+   "covered_suffices",
+   "pairCriterion",
+   "oneBitCriterion",
+   "binaryTestsSuffice",
+   "unrestrictedLimit"
+  ]
+ },
+ "audit/RCCGraph.lean": {
+  "bytes": 2153,
+  "sha256": "2c970aac32ecab4b23463797b31afe5c55242ffc5316ee3ee19c1180c5d7a673",
+  "lines": 52,
+  "imports": [
+   "RCCFutureEvidence"
+  ],
+  "theorems": [
+   "loopFree",
+   "asColoring"
+  ]
+ },
+ "audit/RCCPremises.lean": {
+  "bytes": 6549,
+  "sha256": "ac6fde3b425273bced2c97c277d5d3dce68c008c34d59bef4b0b7597e17a919b",
+  "lines": 160,
+  "imports": [
+   "RCCScope",
+   "RCCDynamics"
+  ],
+  "theorems": [
+   "hidden_noDecoder",
+   "unrestrictedBarrier",
+   "forcedConflict",
+   "holdIsSound",
+   "fourDoNotForceFailure",
+   "atMostOneMistake",
+   "perpetualAmbiguityWithoutRecurrence"
+  ]
+ },
+ "audit/RCCRecurrence.lean": {
+  "bytes": 4913,
+  "sha256": "8ef94b26f28e63828418dca0cd75f594d1b7f1553fb0ae95d9cedc774693b1bf",
+  "lines": 119,
+  "imports": [
+   "RCCDynamics"
+  ],
+  "theorems": [
+   "finitePrefixesAgree",
+   "floorTransfer",
+   "recurrenceDoesNotTransfer",
+   "noUniformHorizon",
+   "forcedFallback",
+   "finiteRegressionsCanStarve"
+  ]
+ },
+ "audit/RCCReduction.lean": {
+  "bytes": 5124,
+  "sha256": "1d04a2f6b84fb461ccf7a80b23c1931be2ff86c474251fd6d0301952d9642e12",
+  "lines": 125,
+  "imports": [
+   "RCCBoundary",
+   "RCCChannels"
+  ],
+  "theorems": [
+   "safetyAsKnowledge",
+   "repairAsLower",
+   "sameGate",
+   "reverseEncoding",
+   "asPrediction",
+   "fullRepairIsFactorization"
+  ]
+ },
+ "audit/README.md": {
+  "bytes": 8504,
+  "sha256": "d6863aba8f5b56118d14cc274e49c3ab965b29a4ffa180739e54a393ff676dbe",
+  "lines": 99
+ },
+ "audit/SHA256SUMS.txt": {
+  "bytes": 2043,
+  "sha256": "bb57a88c82cc195462e5f5323e3975272facb8b3de5b134dbaef9eea91f3fb42",
+  "lines": 24
+ },
+ "audit/check_small.py": {
+  "bytes": 3643,
+  "sha256": "1b4e1feefee33f0d674c5faa33dd1b145488d48362f50bbf72a821ed41c65693",
+  "lines": 96
+ },
+ "audit/evidence/verification.txt": {
+  "bytes": 5946,
+  "sha256": "058b4fd010c1346e81382533934cd1c5a9247e74f1082d851cda1b2e44dc9c41",
+  "lines": 100
+ },
+ "audit/lean-toolchain": {
+  "bytes": 25,
+  "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+  "lines": 1
+ },
+ "audit/original/RCC-Lean-4.19.0.zip": {
+  "bytes": 10585,
+  "sha256": "7a67ccfc2a4f4220a491be71cff777c9d4ad0eb469bfce48db69bb4d813793a2",
+  "archive": {
+   "RCC-Lean/RCCBoundary.lean": {
+    "bytes": 5275,
+    "sha256": "87612bab69e4f561ab9dbf20eb68d7dd28c81b948e4b9fc8edc4ccff7a3d8f89",
+    "lines": 120,
+    "imports": [],
+    "theorems": [
+     "noUniformGuarantee",
+     "someTaskCannotBeGuaranteed",
+     "exactCriterion",
+     "partialAccessCanStillBeExact",
+     "hiddenTargetCannotBeGuaranteed"
+    ]
+   },
+   "RCC-Lean/RCCScope.lean": {
+    "bytes": 3694,
+    "sha256": "4125ae56f2fd219592636753f2dd9b2e243ed2b5f53c68212670a498f3963700",
+    "lines": 77,
+    "imports": [
+     "RCCBoundary"
+    ],
+    "theorems": [
+     "familyCriterion",
+     "separatingFamilyBarrier",
+     "restrictedFamilyExact",
+     "soundGateMustHold"
+    ]
+   },
+   "RCC-Lean/RCCDynamics.lean": {
+    "bytes": 3112,
+    "sha256": "292e80474d3bc14b6943f1ae4bf7433a1d1bea274bfe8dc13013eb8a99257be0",
+    "lines": 82,
+    "imports": [],
+    "theorems": [
+     "possiblePersistentFailure",
+     "possiblePersistentSuccess",
+     "recurrenceBoundary"
+    ]
+   },
+   "RCC-Lean/README.md": {
+    "bytes": 5349,
+    "sha256": "5be4da3d832d23d5c57e732a83cac1c9e72169ceea3092a22011c3e7b7201476",
+    "lines": 78
+   },
+   "RCC-Lean/lean-toolchain": {
+    "bytes": 25,
+    "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "lines": 1
+   },
+   "RCC-Lean/verify.py": {
+    "bytes": 3183,
+    "sha256": "8f1bacb90c5b86d7463887137267efd91ce268e78ac5db162a28eccd3154ed29",
+    "lines": 74
+   },
+   "RCC-Lean/verification.txt": {
+    "bytes": 1358,
+    "sha256": "95e2bc29c8e181b611e5f93ef91885256b91276fb26db69ccaf915a08bbf8f8b",
+    "lines": 25
+   },
+   "RCC-Lean/SHA256SUMS.txt": {
+    "bytes": 562,
+    "sha256": "b374bc065ade6a240a42f8f98b28f6cd0d3743978ffa2afd7c3d5738e1883465",
+    "lines": 7
+   }
+  }
+ },
+ "audit/original/RCCBoundary.lean": {
+  "bytes": 5275,
+  "sha256": "87612bab69e4f561ab9dbf20eb68d7dd28c81b948e4b9fc8edc4ccff7a3d8f89",
+  "lines": 120,
+  "imports": [],
+  "theorems": [
+   "noUniformGuarantee",
+   "someTaskCannotBeGuaranteed",
+   "exactCriterion",
+   "partialAccessCanStillBeExact",
+   "hiddenTargetCannotBeGuaranteed"
+  ]
+ },
+ "audit/original/RCCDynamics.lean": {
+  "bytes": 3112,
+  "sha256": "292e80474d3bc14b6943f1ae4bf7433a1d1bea274bfe8dc13013eb8a99257be0",
+  "lines": 82,
+  "imports": [],
+  "theorems": [
+   "possiblePersistentFailure",
+   "possiblePersistentSuccess",
+   "recurrenceBoundary"
+  ]
+ },
+ "audit/original/RCCScope.lean": {
+  "bytes": 3694,
+  "sha256": "4125ae56f2fd219592636753f2dd9b2e243ed2b5f53c68212670a498f3963700",
+  "lines": 77,
+  "imports": [
+   "RCCBoundary"
+  ],
+  "theorems": [
+   "familyCriterion",
+   "separatingFamilyBarrier",
+   "restrictedFamilyExact",
+   "soundGateMustHold"
+  ]
+ },
+ "audit/original/README.md": {
+  "bytes": 5349,
+  "sha256": "5be4da3d832d23d5c57e732a83cac1c9e72169ceea3092a22011c3e7b7201476",
+  "lines": 78
+ },
+ "audit/original/SHA256SUMS.txt": {
+  "bytes": 562,
+  "sha256": "b374bc065ade6a240a42f8f98b28f6cd0d3743978ffa2afd7c3d5738e1883465",
+  "lines": 7
+ },
+ "audit/original/lean-toolchain": {
+  "bytes": 25,
+  "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+  "lines": 1
+ },
+ "audit/original/verification.txt": {
+  "bytes": 1358,
+  "sha256": "95e2bc29c8e181b611e5f93ef91885256b91276fb26db69ccaf915a08bbf8f8b",
+  "lines": 25
+ },
+ "audit/original/verify.py": {
+  "bytes": 3183,
+  "sha256": "8f1bacb90c5b86d7463887137267efd91ce268e78ac5db162a28eccd3154ed29",
+  "lines": 74
+ },
+ "audit/verify.py": {
+  "bytes": 4684,
+  "sha256": "0b3318b11f984709e66e3b03fd0a1d525434da112eb48a31d89841df7ccb313e",
+  "lines": 107
+ },
+ "boundary/INDEX.md": {
+  "bytes": 26039,
+  "sha256": "adc8e3a483017f6e730bf1c036e42785b323f16652c0fc4a5b1257f543a759aa",
+  "lines": 484
+ },
+ "boundary/README.ko.md": {
+  "bytes": 13332,
+  "sha256": "af16be20205a6811304f579878ce638ffde03e7cea225284eec2a5039d148952",
+  "lines": 123
+ },
+ "boundary/README.md": {
+  "bytes": 6714,
+  "sha256": "3eca6814b69874ca5070d1e2fdf16c7f6898b5b6563fa42245691d5e225a00fc",
+  "lines": 49
+ },
+ "boundary/SOURCES.json": {
+  "bytes": 6224,
+  "sha256": "c1380bf11b4e9feffba48d1805942b165fa57e58b2a495f90bf80ff77fd305b6",
+  "lines": 156
+ },
+ "boundary/check.py": {
+  "bytes": 7989,
+  "sha256": "34868f5524306011ca525808e8e30d752156f60cf1b735b28853bb64386b63ad",
+  "lines": 155
+ },
+ "boundary/checks/embedding.py": {
+  "bytes": 3911,
+  "sha256": "e70c331bca3ee49b07aecaade9509dd17089235a7e3a767f326d4efa2bea9051",
+  "lines": 94
+ },
+ "boundary/checks/observer.py": {
+  "bytes": 6266,
+  "sha256": "83f0464c87deb70b61d102360a7646246903b9ec2c0f5effb494d87480856f0c",
+  "lines": 129
+ },
+ "boundary/checks/questions.py": {
+  "bytes": 2255,
+  "sha256": "dfcb5f683a7adcbdb88ff9be7b22f2c03cea1c6ce92f8ac2cf021a68df518677",
+  "lines": 59
+ },
+ "boundary/checks/sync.py": {
+  "bytes": 4133,
+  "sha256": "38ee717e92509a2327b98fed8f88085987d86e6eebed9caab44a9f9342ee48af",
+  "lines": 108
+ },
+ "boundary/controls.json": {
+  "bytes": 4364,
+  "sha256": "a95c69988add44a699884f76fdb0134bbc9c3363936b3424faab711d68dcf9d6",
+  "lines": 134
+ },
+ "boundary/evidence/axioms.json": {
+  "bytes": 24022,
+  "sha256": "bb5e1ea5e4999185faa8abf3d77ce536b0f592f5fd447c459abd941810a8a15c",
+  "lines": 1142
+ },
+ "boundary/evidence/controls.json": {
+  "bytes": 9342,
+  "sha256": "a2eb63b8bc84eea1f4fde59a50e7b80c99340a1d2a50b87336340218027d045e",
+  "lines": 35
+ },
+ "boundary/evidence/kernel.json": {
+  "bytes": 630488,
+  "sha256": "1a6d29587ed0e853647e16b45328ccf07c61d1a79025027f2855743f65c6b66b",
+  "lines": 24138
+ },
+ "boundary/evidence/verification.txt": {
+  "bytes": 48869,
+  "sha256": "4315b7fe83180ba4e9bc0ec1f48173909494b78c69fb81fe98074c4fbd94f486",
+  "lines": 646
+ },
+ "boundary/inspect.txt": {
+  "bytes": 1192,
+  "sha256": "ba4248de753e008bf618d860490a04af6c603dbaba16e40a4157acfc48123e79",
+  "lines": 27
+ },
+ "boundary/lean/BinaryWork.lean": {
+  "bytes": 3241,
+  "sha256": "7e42a20f84e5c3fca6ddb12e71911020fa9addc3533034cf5c322acd3597836b",
+  "lines": 100,
+  "imports": [
+   "FourBridge"
+  ],
+  "theorems": [
+   "fanInBound",
+   "depends",
+   "essential",
+   "covers"
+  ]
+ },
+ "boundary/lean/Calibration.lean": {
+  "bytes": 8720,
+  "sha256": "3d5ae006b09ec87a7c60d75665183212a2433443bf804bf6c6ecef3b7a4012d2",
+  "lines": 215,
+  "imports": [
+   "BinaryWork"
+  ],
+  "theorems": [
+   "parityOff",
+   "paritySingle",
+   "paritySeen",
+   "xorCancel",
+   "missingPair",
+   "decode",
+   "separateIff",
+   "invertible",
+   "adjustCost",
+   "adjustValue",
+   "adjustLower",
+   "exactThreshold",
+   "sharp",
+   "pureWork",
+   "noComputeRepair",
+   "changeWithoutBlindness",
+   "modeSplit"
+  ]
+ },
+ "boundary/lean/CapacityTest.lean": {
+  "bytes": 3027,
+  "sha256": "d718ed4f66d6ec9d5cafce62f2ba81754c8cbd190b36f2679a96aa4a5660f1e4",
+  "lines": 77,
+  "imports": [
+   "Horizon",
+   "RCCRounds"
+  ],
+  "theorems": [
+   "capacityGap",
+   "fromRegister",
+   "sizeBoundary",
+   "sizeConsequence",
+   "exactThreshold",
+   "equalSizeNotEnough"
+  ]
+ },
+ "boundary/lean/CausalCone.lean": {
+  "bytes": 5794,
+  "sha256": "513572782d5596c7c1759c3b072c2c57dcabfbfe272df8ae61ab11d95edd95ca",
+  "lines": 146,
+  "imports": [
+   "History"
+  ],
+  "theorems": [
+   "syncCriterion",
+   "failureIff",
+   "propagates",
+   "coneIff",
+   "coneSyncIff",
+   "preserves",
+   "remoteWitness",
+   "recoverIfDetermined"
+  ]
+ },
+ "boundary/lean/ChangingViews.lean": {
+  "bytes": 6076,
+  "sha256": "2bc8f6d04f50c3c588c113e056399807de98720672f1490fe147b65c6a392785",
+  "lines": 159,
+  "imports": [
+   "FourOnly"
+  ],
+  "theorems": [
+   "twoAgree",
+   "preserve",
+   "hiddenPair",
+   "opacityAtEveryTime",
+   "fourForEveryQuestion",
+   "rightForEveryQuestion",
+   "orderSeparation",
+   "pooledViewSeparates",
+   "reportStateBarrier"
+  ]
+ },
+ "boundary/lean/Compression.lean": {
+  "bytes": 9210,
+  "sha256": "6e18f6ca893177f1566aea03f8cd6190be9d41cedde54510e6f4b9db4c74c709",
+  "lines": 202,
+  "imports": [
+   "Results"
+  ],
+  "theorems": [
+   "fourToOne",
+   "oneIffImpossible",
+   "oneIffForcedMiss",
+   "observerChain",
+   "allEmbedded",
+   "oneBlocksRobust",
+   "reverseFails",
+   "cannotRecoverA4",
+   "losslessOnForced",
+   "reduceFour",
+   "singleAxiomIff",
+   "anySufficientImpliesOne"
+  ]
+ },
+ "boundary/lean/Feedback.lean": {
+  "bytes": 7434,
+  "sha256": "3e85c4fc78d355c644073efdaf87893a2450e436ec7dd1f173863bf42058d2d8",
+  "lines": 187,
+  "imports": [
+   "Locality"
+  ],
+  "theorems": [
+   "enters",
+   "closed",
+   "allReach",
+   "exactImage",
+   "back",
+   "readsSelf",
+   "noResidual",
+   "singleBlind",
+   "answers",
+   "forecastLimit",
+   "loopCounterexample",
+   "anyClassContainingAgent",
+   "notAllFour",
+   "beforeBlind",
+   "cutMatters"
+  ]
+ },
+ "boundary/lean/FourBridge.lean": {
+  "bytes": 6086,
+  "sha256": "4c7055832ac448762cb495dc9450febbd7abbc255eae2fce4a09f89531e08dd2",
+  "lines": 133,
+  "imports": [
+   "Observer"
+  ],
+  "theorems": [
+   "oldA3Iff",
+   "oldA3Either",
+   "oneHiddenEnough",
+   "oldFourSuffices",
+   "infeasibleFeature",
+   "omittedState",
+   "independentFacets",
+   "holdOrWrong",
+   "collisionToOldCollapse",
+   "computationAloneNotOldCollapse"
+  ]
+ },
+ "boundary/lean/FourOnly.lean": {
+  "bytes": 7820,
+  "sha256": "90046920091916251285be87eef3a2c9bdee4c71107ce8c6a8d04b5d4ac79d9c",
+  "lines": 166,
+  "imports": [
+   "RCCPremises",
+   "RCCStructuralFailure"
+  ],
+  "theorems": [
+   "directFeatureBarrier",
+   "fourOnlyDirect",
+   "fixedFour",
+   "failureOnOneQuestion",
+   "globalIffInjective",
+   "noPerfectPolicy",
+   "arbitraryFamilyFails",
+   "everyFeature",
+   "noRecoveryNoPerfection",
+   "commonBoundary",
+   "fixedFourCollapse"
+  ]
+ },
+ "boundary/lean/History.lean": {
+  "bytes": 2590,
+  "sha256": "4f04eebd92a7617d0babfe0298f238c6e628e9fa1a64bc0a2eff2111d0d79ba7",
+  "lines": 64,
+  "imports": [
+   "CapacityTest"
+  ],
+  "theorems": [
+   "recorded",
+   "stepInput",
+   "pathExact",
+   "lastOnlyMisses",
+   "sameMachine"
+  ]
+ },
+ "boundary/lean/Horizon.lean": {
+  "bytes": 5172,
+  "sha256": "09d040a621aec250397160981dff915736bf70f74b6a90acd695624d86a35844",
+  "lines": 121,
+  "imports": [
+   "Feedback"
+  ],
+  "theorems": [
+   "nextPair",
+   "causalBoundary",
+   "noNextPrediction",
+   "adaptiveBoundary",
+   "openFutureBoundary",
+   "honestHistory",
+   "allTimesNotOneTime",
+   "askBit",
+   "quietNotDecidable"
+  ]
+ },
+ "boundary/lean/IncomingWave.lean": {
+  "bytes": 5477,
+  "sha256": "f84dde10559a7c2dda2c48b2e4643569325943aa6eaf2369d56cad1461cc5071",
+  "lines": 112,
+  "imports": [
+   "LineWorld"
+  ],
+  "theorems": [
+   "historiesAgree",
+   "incomingPair",
+   "pulseObstruction",
+   "echoExample",
+   "constantRescue"
+  ]
+ },
+ "boundary/lean/LineWorld.lean": {
+  "bytes": 5722,
+  "sha256": "581ab49d44091b903b3ddff7ab65cc044df54013f12e76ac95c9a765e152b63e",
+  "lines": 160,
+  "imports": [
+   "PhysicalBoundary"
+  ],
+  "theorems": [
+   "triangle",
+   "leftInverse",
+   "reversible",
+   "localEvent",
+   "everyDeadline",
+   "everyCone",
+   "correlationRescue",
+   "erasureRescue",
+   "fullSideRescue"
+  ]
+ },
+ "boundary/lean/Locality.lean": {
+  "bytes": 5752,
+  "sha256": "bf4165b500c3046959f315e018dbaecdc5e28f064db903b40e3f0c20f371a404",
+  "lines": 133,
+  "imports": [
+   "Compression"
+  ],
+  "theorems": [
+   "boundaryIff",
+   "outsideSuffices",
+   "productFree",
+   "productBoundary",
+   "twoSources",
+   "preciseTest",
+   "graphCriterion",
+   "classTest",
+   "allLocalExtensions"
+  ]
+ },
+ "boundary/lean/MenuCriterion.lean": {
+  "bytes": 3815,
+  "sha256": "40559102fc1e70dd03502692298d99d8c1fa164d2f460d82fb1894a018a11076",
+  "lines": 90,
+  "imports": [
+   "ChangingViews"
+  ],
+  "theorems": [
+   "menuCriterion",
+   "notInterchangeable",
+   "pooledBlindness",
+   "pooledRecoveryNotEnough"
+  ]
+ },
+ "boundary/lean/Neighbor.lean": {
+  "bytes": 4425,
+  "sha256": "05520c782d8d60763c6ec8b76b1f092a10ec08c72520ec01b065366b9ee892fa",
+  "lines": 101,
+  "imports": [
+   "SideInformation"
+  ],
+  "theorems": [
+   "xorDiff",
+   "front",
+   "twinAtEveryWorld",
+   "forcedPair",
+   "noInstant",
+   "delayedDecoder",
+   "oneTick"
+  ]
+ },
+ "boundary/lean/Observer.lean": {
+  "bytes": 7867,
+  "sha256": "b1b60172f4ea52791d9ceaaac75c8ce5379999b67d258014c6ebcfe42af98cfd",
+  "lines": 183,
+  "imports": [
+   "MenuCriterion",
+   "RCCConditions"
+  ],
+  "theorems": [
+   "poolCriterion",
+   "hiddenIff",
+   "universalIff",
+   "obstructionIff",
+   "commonQuestion",
+   "feasibleBridge",
+   "unrestrictedIff",
+   "taskSplit",
+   "recodeBarrier",
+   "enlargeClass"
+  ]
+ },
+ "boundary/lean/PhysicalBoundary.lean": {
+  "bytes": 6461,
+  "sha256": "119ee6559dee50de380b04ea7812de2aff32e7616e293ee10ccff3f310cd469c",
+  "lines": 145,
+  "imports": [
+   "CausalCone"
+  ],
+  "theorems": [
+   "allFieldsVariable",
+   "exactRadius",
+   "currentCollision",
+   "stateLabels",
+   "sameSelfDifferentOutside",
+   "derivedBoundary",
+   "noUniversal",
+   "sideBound",
+   "sideThreshold"
+  ]
+ },
+ "boundary/lean/Results.lean": {
+  "bytes": 6913,
+  "sha256": "f81d09ce818f334e5ac4f363dbc5027fd52907c19db08e500f00d61ef4faf3ed",
+  "lines": 153,
+  "imports": [
+   "Robust"
+  ],
+  "theorems": [
+   "robustHidden",
+   "fourToRobust",
+   "fullInputThreshold",
+   "nextBudget",
+   "pairwiseZero",
+   "notConversely",
+   "freeDownstreamOnly",
+   "infoOnly",
+   "workOnly",
+   "jointThreshold"
+  ]
+ },
+ "boundary/lean/Robust.lean": {
+  "bytes": 6891,
+  "sha256": "6120f752d035e937aec98fa949211628d2f38f070d61c6d1c332d2ad83c9df56",
+  "lines": 157,
+  "imports": [
+   "Calibration"
+  ],
+  "theorems": [
+   "liftExact",
+   "generalIff",
+   "robustFailure",
+   "robustIff",
+   "noCommonMode",
+   "instabilityOnly",
+   "compensationWorks",
+   "staticStable"
+  ]
+ },
+ "boundary/lean/SideInformation.lean": {
+  "bytes": 3107,
+  "sha256": "e579300beb9344c571d5bde6766328007df3771009315c7fd716856361d8c7ac",
+  "lines": 72,
+  "imports": [
+   "IncomingWave"
+  ],
+  "theorems": [
+   "distinct",
+   "unseen",
+   "exactSideLimit",
+   "noFiniteSide",
+   "simultaneous"
+  ]
+ },
+ "boundary/paper-map.json": {
+  "bytes": 2080,
+  "sha256": "19344944a272f837feb584098a45d2e57e436b8b395531f2d032321ea76a6c01",
+  "lines": 60
+ },
+ "boundary/theorems.json": {
+  "bytes": 28560,
+  "sha256": "a372d8cdd0d5f510cb413fdf29f199dd8f7925be0f650c28c290cfc7e8112f3e",
+  "lines": 1326
+ },
+ "evidence/README.md": {
+  "bytes": 3516,
+  "sha256": "54f110588bb24311526771ffdd712ffb5c1f4e3d1914b05b54bc64f09d7ccd8d",
+  "lines": 35
+ },
+ "evidence/joint-verification.txt": {
+  "bytes": 9960,
+  "sha256": "0eb9905701469dad4fefda6928d85844082ca2aa08f4b833da37f7d006fa3dc8",
+  "lines": 134
+ },
+ "examples/challenge.py": {
+  "bytes": 2721,
+  "sha256": "45a1f8415dee23af66e906df5af1c05c7d4479a4f0f1c4daa6d1ff377aa97a76",
+  "lines": 62
+ },
+ "examples/five.json": {
+  "bytes": 232,
+  "sha256": "47dbe064be8f05d487923bbab2c8d9b6e8b5cbf23377d7774952be1afa9cccf0",
+  "lines": 10
+ },
+ "experiments/route-memory/README.md": {
+  "bytes": 6880,
+  "sha256": "73fcdd4cb5c9434d4f476dc13f2f78a12cb6e7c09c21c52794d66c5235c73a09",
+  "lines": 74
+ },
+ "experiments/route-memory/frozen/calls.jsonl": {
+  "bytes": 66313,
+  "sha256": "69f02a6df5dc0cfa6e973fb0f0dc85f2ee8ac74e78587b9a218ccbe792324424",
+  "lines": 62
+ },
+ "experiments/route-memory/frozen/decisions.jsonl": {
+  "bytes": 20448,
+  "sha256": "7f968cf159fb8b02473da7659d9fa817110fa82637d8fc75635f90aea0a22594",
+  "lines": 128
+ },
+ "experiments/route-memory/frozen/freeze.json": {
+  "bytes": 404,
+  "sha256": "30a83876431baecb99244f84a6355f1f6219684ca8ebc745b12550c10a328a4e",
+  "lines": 1
+ },
+ "experiments/route-memory/frozen/lock.json": {
+  "bytes": 303,
+  "sha256": "d9914cdfe63666069fe139bb01416dcf5fed51bc013932c5374bde27ac8d4d49",
+  "lines": 1
+ },
+ "experiments/route-memory/frozen/summary.json": {
+  "bytes": 1860,
+  "sha256": "9a8c533204f3090f255be6dbbd27d55e735fa3158f991800761ac56dde2493d1",
+  "lines": 1
+ },
+ "experiments/route-memory/probe.py": {
+  "bytes": 5666,
+  "sha256": "4259d01409eafe71d724fce2d76c349af5e5ad673983865f601f7f8cc52da457",
+  "lines": 121
+ },
+ "experiments/route-memory/protocol.json": {
+  "bytes": 1279,
+  "sha256": "5701a774a533e2ae3ff6b77942ca40abe5ea9cb37fe4c5530e71b520e3822718",
+  "lines": 15
+ },
+ "experiments/route-memory/required/calls.jsonl": {
+  "bytes": 64980,
+  "sha256": "16a41ad293b269e5d77935fb13c9af3ad975a6069d57f3366f00afef4980a600",
+  "lines": 61
+ },
+ "experiments/route-memory/required/decisions.jsonl": {
+  "bytes": 19612,
+  "sha256": "cffcb8ca6438c8d71321a51d653866863107c2d65fda67c50847d80e7127b0c6",
+  "lines": 64
+ },
+ "experiments/route-memory/required/freeze.json": {
+  "bytes": 702,
+  "sha256": "c05995ac3bde544e15ee01526f4e3b269df93843b9759f25db2f7de0cc438ef8",
+  "lines": 1
+ },
+ "experiments/route-memory/required/lock.json": {
+  "bytes": 303,
+  "sha256": "51c3d40397dbaf839ba9aee72cf1b9eff9a2a00b80bc89c5f79f952b9f1ac1b0",
+  "lines": 1
+ },
+ "experiments/route-memory/required/summary.json": {
+  "bytes": 956,
+  "sha256": "7f2e16d4541f689e624bdb4587bc530e6f67e54f843fa69527ae89aa6325ae53",
+  "lines": 1
+ },
+ "experiments/route-memory/results.csv": {
+  "bytes": 765,
+  "sha256": "d99df69377c024ceb3b5365e46dd9eee0f8c656675f3b4d20d075d106015228f",
+  "lines": 13
+ },
+ "experiments/route-memory/run.py": {
+  "bytes": 9043,
+  "sha256": "3a193bad7342e2e456ebefa223c5690d23777963ce25f2edee5f676d73b2d692",
+  "lines": 195
+ },
+ "fidelity/COUNTERMODELS.md": {
+  "bytes": 9444,
+  "sha256": "4b11ad901763de78ac2574a10332573e2ed292f8381a3619ae82fa47ed76c7ed",
+  "lines": 64
+ },
+ "fidelity/DEPENDENCIES.md": {
+  "bytes": 5747,
+  "sha256": "ca56a1fb57e8b8ae8d3098b9e9aef2e51ad03dac23006b602e22c6eba290e662",
+  "lines": 44
+ },
+ "fidelity/INDEX.md": {
+  "bytes": 11755,
+  "sha256": "9d6bd29a8c905d0fe331b657dea2f976ac5bbbe520c336d2a421be34503e9f80",
+  "lines": 182
+ },
+ "fidelity/LEDGER.md": {
+  "bytes": 51441,
+  "sha256": "26f7cab98b01b90c60ae0ea3d80ce472df29403f796eb3f1e798cb108c097290",
+  "lines": 234
+ },
+ "fidelity/ONTOLOGY.md": {
+  "bytes": 10708,
+  "sha256": "abe07cdc7648b6a76a09c2316124c00aa8d49ea6f96e14d87aec03e938fecc18",
+  "lines": 56
+ },
+ "fidelity/QUANTIFIERS.md": {
+  "bytes": 9293,
+  "sha256": "cf7cb748171e491688c183c324ca9915f7bfbeaf51e323766c37c970c1008679",
+  "lines": 57
+ },
+ "fidelity/RUN.md": {
+  "bytes": 2306,
+  "sha256": "769c8208969db8d515f4bbc7c6ca7cdcc2b7359d8c76d9e0dead0ce77f974450",
+  "lines": 29
+ },
+ "fidelity/baseline/v1.0.0-SHA256SUMS.txt": {
+  "bytes": 5185,
+  "sha256": "b93dcef6074893f16d34926176211ec1237d5b1c01da281c1c15aa8697455512",
+  "lines": 59
+ },
+ "fidelity/baseline/v1.0.0-joint.txt": {
+  "bytes": 9713,
+  "sha256": "7d36b8ea7e06e7ac37640352cd9d8d8578e076539862afdc5558b24828335fcc",
+  "lines": 131
+ },
+ "fidelity/baseline/v1.1.0-joint.txt": {
+  "bytes": 9960,
+  "sha256": "0eb9905701469dad4fefda6928d85844082ca2aa08f4b833da37f7d006fa3dc8",
+  "lines": 134
+ },
+ "fidelity/check.py": {
+  "bytes": 11518,
+  "sha256": "8a35d5b23ece9722cfaaab81b6bb56404534490eafb2801550ed03c41b8177ab",
+  "lines": 181
+ },
+ "fidelity/evidence/classification.json": {
+  "bytes": 23834,
+  "sha256": "2969e47acff4c3889c2f7a290bfe581dfb16c45db6b82b4c681a789c589035ee",
+  "lines": 914
+ },
+ "fidelity/evidence/declarations.json": {
+  "bytes": 32330,
+  "sha256": "1374304b91e53d4f39b357f171b4143e766d3e6be7865758fb9979fc08a1e991",
+  "lines": 914
+ },
+ "fidelity/evidence/imports.json": {
+  "bytes": 1164,
+  "sha256": "fd1ede0e8ffbf7ebe8bbd794bed40b9c4f5487ffdaf0beb0ba24c6654e50e997",
+  "lines": 73
+ },
+ "fidelity/evidence/kernel.json": {
+  "bytes": 384533,
+  "sha256": "1ce299a54f7d6d36f9cb19b99949a61bac0e47937f67478c0ecd2a31b238e9a1",
+  "lines": 14964
+ },
+ "fidelity/evidence/negative-controls.json": {
+  "bytes": 2422,
+  "sha256": "74507ed3d8bff72638ce25f80dfaa80ca9e6d4a54112ab0b8c894d191e8cd8df",
+  "lines": 38
+ },
+ "fidelity/evidence/source.json": {
+  "bytes": 2018,
+  "sha256": "8de7fecd6b43abd7aa0dc88a8f5b58c6fee84521b91b477b6caf7884724d7d94",
+  "lines": 51
+ },
+ "fidelity/evidence/v1.0.0-replay.txt": {
+  "bytes": 9713,
+  "sha256": "7d36b8ea7e06e7ac37640352cd9d8d8578e076539862afdc5558b24828335fcc",
+  "lines": 131
+ },
+ "fidelity/evidence/verification.txt": {
+  "bytes": 16435,
+  "sha256": "1374911c05d2cf7fd18fba47477c41d83b9fcda07acfbb90f275c3ef6b083f95",
+  "lines": 222
+ },
+ "fidelity/inspect.txt": {
+  "bytes": 1191,
+  "sha256": "2f0f001ef0dd199db9369b759a121b4b3652ee2341e2d9b1658ddf38a3741d9c",
+  "lines": 26
+ },
+ "fidelity/lean/RCCAlignment.lean": {
+  "bytes": 4703,
+  "sha256": "54a0d357ae0b26f16fa23736bd68e82d6a02f4b6e952f0af0304036f72b5542a",
+  "lines": 112,
+  "imports": [
+   "RCCQuantifierBridge"
+  ],
+  "theorems": [
+   "oldProxyStillInsufficient",
+   "recordedGap",
+   "truthWithoutCertificate",
+   "setValuedBoundary",
+   "validityBoundary",
+   "pairwiseNotEnough"
+  ]
+ },
+ "fidelity/lean/RCCConditions.lean": {
+  "bytes": 5697,
+  "sha256": "62da03b9da6822614235e2f8dea64e0f26381e3debf94e9bbfcca915e5dd5a54",
+  "lines": 135,
+  "imports": [
+   "RCCStructuralFailure",
+   "RCCPremises"
+  ],
+  "theorems": [
+   "accessChain",
+   "strictAccess",
+   "hiddenNeedNotDrive",
+   "commonTruth",
+   "frameSeparation",
+   "decodingAtEachTimeNotStability",
+   "pressureCanHold",
+   "acquisitionMatters"
+  ]
+ },
+ "fidelity/lean/RCCFalsification.lean": {
+  "bytes": 4442,
+  "sha256": "342670a28ec9ab6aab61585635d8bfd8af788c803596b72cbcbf0fdb9d500f51",
+  "lines": 95,
+  "imports": [
+   "RCCRecurrenceBridge"
+  ],
+  "theorems": [
+   "stableNoTag",
+   "collapseNotCoverage",
+   "observationallyIdentical",
+   "causalVersionFails",
+   "responsivePair",
+   "soundCertificateBlocked",
+   "questionDependent"
+  ]
+ },
+ "fidelity/lean/RCCInevitability.lean": {
+  "bytes": 5799,
+  "sha256": "8080bcabd553f4a9dbedfda3ac15a930dbf0bf3ea5462d923ed2008788cdc225",
+  "lines": 152,
+  "imports": [],
+  "theorems": [
+   "nonImmunity",
+   "lateWorst",
+   "recurrentLate",
+   "universalSampled",
+   "sampledRecurrent",
+   "fullSupport",
+   "eachSome",
+   "someWorst",
+   "withCoverage",
+   "oneShot",
+   "movingPulse",
+   "stochasticGaps",
+   "tagGaps",
+   "eachNotTogether",
+   "quantifierOrder"
+  ]
+ },
+ "fidelity/lean/RCCOntology.lean": {
+  "bytes": 5385,
+  "sha256": "c6b9ec34c8ff9fab9e0245e309472b54341c069caa365ac09c3603aa245186ae",
+  "lines": 123,
+  "imports": [],
+  "theorems": [
+   "inclusion",
+   "errorNotCorrect",
+   "binaryBridge",
+   "decisiveEvidence"
+  ]
+ },
+ "fidelity/lean/RCCQuantifierBridge.lean": {
+  "bytes": 2884,
+  "sha256": "619874137346e11ed9c28f781f36d926e7d79020292e993a723dfb418d0357b0",
+  "lines": 70,
+  "imports": [
+   "RCCFalsification"
+  ],
+  "theorems": [
+   "branchingCore",
+   "sampledButExceptional",
+   "stateCannotBeFixed",
+   "singleRoundBoundary",
+   "singleNoLate"
+  ]
+ },
+ "fidelity/lean/RCCRecurrenceBridge.lean": {
+  "bytes": 6899,
+  "sha256": "8323be79778f55dc9363feb854cb57c2206ff57ab6c8011d92f70c50f6259856",
+  "lines": 178,
+  "imports": [
+   "RCCWitnesses",
+   "RCCInevitability",
+   "RCCRecurrence"
+  ],
+  "theorems": [
+   "pastLen",
+   "atFork",
+   "eventNeedsError",
+   "stepFeasible",
+   "pathAdmitted",
+   "recurrentConflict",
+   "finiteForks",
+   "lateNotRecurrent",
+   "closureMissing",
+   "realizedGap"
+  ]
+ },
+ "fidelity/lean/RCCStructuralFailure.lean": {
+  "bytes": 4911,
+  "sha256": "edf024185338a0cbd3b1287a647f160ec237b88fbc9b4d3cf46d44e7654e97c8",
+  "lines": 109,
+  "imports": [
+   "RCCOntology",
+   "RCCBoundary"
+  ],
+  "theorems": [
+   "pairError",
+   "pairCollapse",
+   "protocolNonImmunity",
+   "richDomain",
+   "decoderPolicy",
+   "exactBoundary",
+   "seedwise",
+   "independentCoins"
+  ]
+ },
+ "fidelity/lean/RCCWitnesses.lean": {
+  "bytes": 5270,
+  "sha256": "e853cd973fa63e9a7ea1eba975a3a9cb0166c8cbedb4f5217590da6998c9ef38",
+  "lines": 111,
+  "imports": [
+   "RCCConditions"
+  ],
+  "theorems": [
+   "cleanConstant",
+   "driftCorrect",
+   "ordinaryError",
+   "lockedRuleFailsOnOne",
+   "fabricatedButRight",
+   "successfulRepair",
+   "abstention",
+   "boundedImmune",
+   "signalExamples"
+  ]
+ },
+ "fidelity/ledger.json": {
+  "bytes": 511498,
+  "sha256": "21ffa7c232127fae1337d0082badaa96e86543e2d273e0736ad716b711f13afc",
+  "lines": 9720
+ },
+ "fidelity/paper-map.json": {
+  "bytes": 2000,
+  "sha256": "af5a2510d0823628dfd6f167a82fa33e441a47075c254bf39974eeeb0b93a9c6",
+  "lines": 11
+ },
+ "lean-toolchain": {
+  "bytes": 25,
+  "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+  "lines": 1
+ },
+ "paper/rcc.pdf": {
+  "bytes": 156233,
+  "sha256": "42c05c7d328d172cf41bf6ca84f8e4f1691b0bd709cec9ff619483a4611c4b3f",
+  "pages": 22
+ },
+ "paper/rcc.tex": {
+  "bytes": 58567,
+  "sha256": "0c2798ea50fcbc69149b9a923e5030878752c3e77640561ec51d7c9b292f07ab",
+  "lines": 663
+ },
+ "references.bib": {
+  "bytes": 859,
+  "sha256": "3939f120261df1af7c7ea434e64143a66d69b844153c7a17e524d32f03c602a5",
+  "lines": 20
+ },
+ "study/COMPARISON.md": {
+  "bytes": 6743,
+  "sha256": "26764951f29982c777918568c4e5141fa201f3decdc01d9ec460f4bf9610a990",
+  "lines": 30
+ },
+ "study/FINDINGS.ko.md": {
+  "bytes": 7638,
+  "sha256": "80c656c618b1b5e4362852d6340a181a3add0028d0c3f801d475aa57c1754619",
+  "lines": 75
+ },
+ "study/RCCActive.lean": {
+  "bytes": 7109,
+  "sha256": "bfd0a6643d14341a7407918269f772bb833864e9867815569f97ade032fc5a2d",
+  "lines": 192,
+  "imports": [
+   "RCCRounds"
+  ],
+  "theorems": [
+   "allPassive",
+   "capacityNecessary",
+   "capacitySufficient",
+   "exactCapacity",
+   "activeGap"
+  ]
+ },
+ "study/RCCAdoption.lean": {
+  "bytes": 5327,
+  "sha256": "41944a972008a94b3f52416975380f2216045b4a124442c846bf254aa9e87417",
+  "lines": 140,
+  "imports": [],
+  "theorems": [
+   "safe_iff",
+   "fixed_iff",
+   "collision_blocks",
+   "repairable_iff",
+   "jointMaximum",
+   "fullRepair_iff"
+  ]
+ },
+ "study/RCCAlphabet.lean": {
+  "bytes": 6187,
+  "sha256": "73124777b3fbd5b1f1f9894e2a1469cc752eed2c8be61c142bbb28046133f208",
+  "lines": 157,
+  "imports": [
+   "RCCFutureEvidence"
+  ],
+  "theorems": [
+   "supportCriterion",
+   "achievable",
+   "unavoidable",
+   "minimumAlphabet"
+  ]
+ },
+ "study/RCCBattery.lean": {
+  "bytes": 6408,
+  "sha256": "3310d3bf8780f834bbf2bc04ced290d75b171062ed58db1239dc53d656936243",
+  "lines": 175,
+  "imports": [
+   "RCCFutureEvidence"
+  ],
+  "theorems": [
+   "sufficient",
+   "isolatingTrial",
+   "universal_iff_hits",
+   "indexLowerBound"
+  ]
+ },
+ "study/RCCChannels.lean": {
+  "bytes": 5028,
+  "sha256": "f9c43531b09b038d96515eae9bf00a0388f6198bf866cf4eaf974be8a1449f56",
+  "lines": 106,
+  "imports": [
+   "RCCAdoption"
+  ],
+  "theorems": [
+   "postprocess_bound",
+   "sameViewRecursion",
+   "anchor_iff",
+   "compression_iff",
+   "gatePreservation_iff",
+   "allPolicies_iff"
+  ]
+ },
+ "study/RCCFutureEvidence.lean": {
+  "bytes": 5659,
+  "sha256": "e6e9e3f5628385202173005cc885bbd88fd9f5f694e7bd5283ac7dbb7963666e",
+  "lines": 117,
+  "imports": [
+   "RCCChannels"
+  ],
+  "theorems": [
+   "covered_suffices",
+   "pairCriterion",
+   "oneBitCriterion",
+   "binaryTestsSuffice",
+   "unrestrictedLimit"
+  ]
+ },
+ "study/RCCRounds.lean": {
+  "bytes": 3387,
+  "sha256": "5b61b9a46a3c36f2bcff278f582326ad3905363ba880f7a104b4d9b6d806c835",
+  "lines": 89,
+  "imports": [
+   "RCCBattery"
+  ],
+  "theorems": [
+   "roundsHit",
+   "roundsSuffice",
+   "injectionSize",
+   "roundsNecessary",
+   "optimalRounds"
+  ]
+ },
+ "study/RCCSeparation.lean": {
+  "bytes": 3800,
+  "sha256": "cca01dd17745c383224ce47581b972f27ceb6e92b704fdcca12b9628caa353ce",
+  "lines": 112,
+  "imports": [
+   "RCCFutureEvidence"
+  ],
+  "theorems": [
+   "staticMatch",
+   "leftAlways",
+   "rightNoSignal",
+   "rightFullSignal",
+   "bitSeparates"
+  ]
+ },
+ "study/README.md": {
+  "bytes": 7926,
+  "sha256": "9213c7d1c397ffe69bc4eb2cb891a067367e95a0760e5947e877f872381ce64e",
+  "lines": 73
+ },
+ "study/SHA256SUMS.txt": {
+  "bytes": 1229,
+  "sha256": "6629f35037f55b6894574764a222c734f640658b9081aec446fd7ec6f3fcbda2",
+  "lines": 15
+ },
+ "study/enumerate_cases.py": {
+  "bytes": 7152,
+  "sha256": "bd9c504b2cee8ff77a013a9f6eab66bd1489d6849499574eff0e90dec059e4d4",
+  "lines": 171
+ },
+ "study/lean-toolchain": {
+  "bytes": 25,
+  "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+  "lines": 1
+ },
+ "study/verification.txt": {
+  "bytes": 5570,
+  "sha256": "b732ef64212df120e8878532c755e7b6a625a20ffdfc54abf69b8925de5006ba",
+  "lines": 82
+ },
+ "study/verify.py": {
+  "bytes": 3008,
+  "sha256": "e96aeef03d6c84ad9dad20dc53d624cafc34edcc42997207383e636c0b17d2d3",
+  "lines": 58
+ },
+ "verify.py": {
+  "bytes": 9241,
+  "sha256": "fec0d76cbdb89808e9857b33d8b78517ee6f0ec6207402af9134302009ea1041",
+  "lines": 171
+ }
+}

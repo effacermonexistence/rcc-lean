@@ -1,0 +1,1774 @@
+{
+ "RCC.Active.activeGap": [
+  "study/RCCActive.lean",
+  179
+ ],
+ "RCC.Active.allPassive": [
+  "study/RCCActive.lean",
+  29
+ ],
+ "RCC.Active.capacityNecessary": [
+  "study/RCCActive.lean",
+  76
+ ],
+ "RCC.Active.capacitySufficient": [
+  "study/RCCActive.lean",
+  150
+ ],
+ "RCC.Active.exactCapacity": [
+  "study/RCCActive.lean",
+  174
+ ],
+ "RCC.Alphabet.achievable": [
+  "study/RCCAlphabet.lean",
+  77
+ ],
+ "RCC.Alphabet.minimumAlphabet": [
+  "study/RCCAlphabet.lean",
+  141
+ ],
+ "RCC.Alphabet.supportCriterion": [
+  "study/RCCAlphabet.lean",
+  32
+ ],
+ "RCC.Alphabet.unavoidable": [
+  "study/RCCAlphabet.lean",
+  133
+ ],
+ "RCC.Audit.atMostOneMistake": [
+  "audit/RCCPremises.lean",
+  113
+ ],
+ "RCC.Audit.forcedConflict": [
+  "audit/RCCPremises.lean",
+  55
+ ],
+ "RCC.Audit.fourDoNotForceFailure": [
+  "audit/RCCPremises.lean",
+  78
+ ],
+ "RCC.Audit.hidden_noDecoder": [
+  "audit/RCCPremises.lean",
+  35
+ ],
+ "RCC.Audit.holdIsSound": [
+  "audit/RCCPremises.lean",
+  65
+ ],
+ "RCC.Audit.perpetualAmbiguityWithoutRecurrence": [
+  "audit/RCCPremises.lean",
+  133
+ ],
+ "RCC.Audit.unrestrictedBarrier": [
+  "audit/RCCPremises.lean",
+  44
+ ],
+ "RCC.Battery.indexLowerBound": [
+  "study/RCCBattery.lean",
+  153
+ ],
+ "RCC.Battery.injectionSize": [
+  "study/RCCRounds.lean",
+  33
+ ],
+ "RCC.Battery.isolatingTrial": [
+  "study/RCCBattery.lean",
+  86
+ ],
+ "RCC.Battery.optimalRounds": [
+  "study/RCCRounds.lean",
+  78
+ ],
+ "RCC.Battery.roundsHit": [
+  "study/RCCRounds.lean",
+  17
+ ],
+ "RCC.Battery.roundsNecessary": [
+  "study/RCCRounds.lean",
+  67
+ ],
+ "RCC.Battery.roundsSuffice": [
+  "study/RCCRounds.lean",
+  30
+ ],
+ "RCC.Battery.sufficient": [
+  "study/RCCBattery.lean",
+  25
+ ],
+ "RCC.Battery.universal_iff_hits": [
+  "study/RCCBattery.lean",
+  135
+ ],
+ "RCC.Counts.blockCount": [
+  "scope/lean/RCCCounts.lean",
+  13
+ ],
+ "RCC.Counts.everyCount": [
+  "scope/lean/RCCCounts.lean",
+  22
+ ],
+ "RCC.Counts.initialFork": [
+  "scope/lean/RCCCounts.lean",
+  54
+ ],
+ "RCC.Counts.onePulse": [
+  "scope/lean/RCCCounts.lean",
+  32
+ ],
+ "RCC.Counts.tailDistinction": [
+  "scope/lean/RCCCounts.lean",
+  66
+ ],
+ "RCC.Embedding.Feedback.allReach": [
+  "boundary/lean/Feedback.lean",
+  57
+ ],
+ "RCC.Embedding.Feedback.answers": [
+  "boundary/lean/Feedback.lean",
+  103
+ ],
+ "RCC.Embedding.Feedback.anyClassContainingAgent": [
+  "boundary/lean/Feedback.lean",
+  143
+ ],
+ "RCC.Embedding.Feedback.back": [
+  "boundary/lean/Feedback.lean",
+  84
+ ],
+ "RCC.Embedding.Feedback.beforeBlind": [
+  "boundary/lean/Feedback.lean",
+  163
+ ],
+ "RCC.Embedding.Feedback.closed": [
+  "boundary/lean/Feedback.lean",
+  52
+ ],
+ "RCC.Embedding.Feedback.cutMatters": [
+  "boundary/lean/Feedback.lean",
+  166
+ ],
+ "RCC.Embedding.Feedback.enters": [
+  "boundary/lean/Feedback.lean",
+  49
+ ],
+ "RCC.Embedding.Feedback.exactImage": [
+  "boundary/lean/Feedback.lean",
+  62
+ ],
+ "RCC.Embedding.Feedback.forecastLimit": [
+  "boundary/lean/Feedback.lean",
+  131
+ ],
+ "RCC.Embedding.Feedback.loopCounterexample": [
+  "boundary/lean/Feedback.lean",
+  139
+ ],
+ "RCC.Embedding.Feedback.noResidual": [
+  "boundary/lean/Feedback.lean",
+  92
+ ],
+ "RCC.Embedding.Feedback.notAllFour": [
+  "boundary/lean/Feedback.lean",
+  147
+ ],
+ "RCC.Embedding.Feedback.readsSelf": [
+  "boundary/lean/Feedback.lean",
+  88
+ ],
+ "RCC.Embedding.Feedback.singleBlind": [
+  "boundary/lean/Feedback.lean",
+  98
+ ],
+ "RCC.Embedding.History.lastOnlyMisses": [
+  "boundary/lean/History.lean",
+  42
+ ],
+ "RCC.Embedding.History.pathExact": [
+  "boundary/lean/History.lean",
+  29
+ ],
+ "RCC.Embedding.History.recorded": [
+  "boundary/lean/History.lean",
+  20
+ ],
+ "RCC.Embedding.History.sameMachine": [
+  "boundary/lean/History.lean",
+  52
+ ],
+ "RCC.Embedding.History.stepInput": [
+  "boundary/lean/History.lean",
+  25
+ ],
+ "RCC.Embedding.Horizon.adaptiveBoundary": [
+  "boundary/lean/Horizon.lean",
+  53
+ ],
+ "RCC.Embedding.Horizon.allTimesNotOneTime": [
+  "boundary/lean/Horizon.lean",
+  81
+ ],
+ "RCC.Embedding.Horizon.askBit": [
+  "boundary/lean/Horizon.lean",
+  90
+ ],
+ "RCC.Embedding.Horizon.causalBoundary": [
+  "boundary/lean/Horizon.lean",
+  31
+ ],
+ "RCC.Embedding.Horizon.honestHistory": [
+  "boundary/lean/Horizon.lean",
+  76
+ ],
+ "RCC.Embedding.Horizon.nextPair": [
+  "boundary/lean/Horizon.lean",
+  24
+ ],
+ "RCC.Embedding.Horizon.noNextPrediction": [
+  "boundary/lean/Horizon.lean",
+  38
+ ],
+ "RCC.Embedding.Horizon.openFutureBoundary": [
+  "boundary/lean/Horizon.lean",
+  67
+ ],
+ "RCC.Embedding.Horizon.quietNotDecidable": [
+  "boundary/lean/Horizon.lean",
+  99
+ ],
+ "RCC.Embedding.Size.capacityGap": [
+  "boundary/lean/CapacityTest.lean",
+  16
+ ],
+ "RCC.Embedding.Size.equalSizeNotEnough": [
+  "boundary/lean/CapacityTest.lean",
+  64
+ ],
+ "RCC.Embedding.Size.exactThreshold": [
+  "boundary/lean/CapacityTest.lean",
+  49
+ ],
+ "RCC.Embedding.Size.fromRegister": [
+  "boundary/lean/CapacityTest.lean",
+  31
+ ],
+ "RCC.Embedding.Size.sizeBoundary": [
+  "boundary/lean/CapacityTest.lean",
+  39
+ ],
+ "RCC.Embedding.Size.sizeConsequence": [
+  "boundary/lean/CapacityTest.lean",
+  44
+ ],
+ "RCC.Embedding.allLocalExtensions": [
+  "boundary/lean/Locality.lean",
+  115
+ ],
+ "RCC.Embedding.boundaryIff": [
+  "boundary/lean/Locality.lean",
+  40
+ ],
+ "RCC.Embedding.classTest": [
+  "boundary/lean/Locality.lean",
+  102
+ ],
+ "RCC.Embedding.graphCriterion": [
+  "boundary/lean/Locality.lean",
+  89
+ ],
+ "RCC.Embedding.outsideSuffices": [
+  "boundary/lean/Locality.lean",
+  50
+ ],
+ "RCC.Embedding.preciseTest": [
+  "boundary/lean/Locality.lean",
+  77
+ ],
+ "RCC.Embedding.productBoundary": [
+  "boundary/lean/Locality.lean",
+  61
+ ],
+ "RCC.Embedding.productFree": [
+  "boundary/lean/Locality.lean",
+  55
+ ],
+ "RCC.Embedding.twoSources": [
+  "boundary/lean/Locality.lean",
+  66
+ ],
+ "RCC.Example.fullEvidencePasses": [
+  "audit/RCCExample.lean",
+  83
+ ],
+ "RCC.Example.noEvidencePasses": [
+  "audit/RCCExample.lean",
+  67
+ ],
+ "RCC.Example.oneBitFails": [
+  "audit/RCCExample.lean",
+  98
+ ],
+ "RCC.Example.readerExact": [
+  "audit/RCCExample.lean",
+  95
+ ],
+ "RCC.Fidelity.abstention": [
+  "fidelity/lean/RCCWitnesses.lean",
+  73
+ ],
+ "RCC.Fidelity.accessChain": [
+  "fidelity/lean/RCCConditions.lean",
+  15
+ ],
+ "RCC.Fidelity.acquisitionMatters": [
+  "fidelity/lean/RCCConditions.lean",
+  117
+ ],
+ "RCC.Fidelity.binaryBridge": [
+  "fidelity/lean/RCCOntology.lean",
+  95
+ ],
+ "RCC.Fidelity.boundedImmune": [
+  "fidelity/lean/RCCWitnesses.lean",
+  87
+ ],
+ "RCC.Fidelity.causalVersionFails": [
+  "fidelity/lean/RCCFalsification.lean",
+  44
+ ],
+ "RCC.Fidelity.cleanConstant": [
+  "fidelity/lean/RCCWitnesses.lean",
+  18
+ ],
+ "RCC.Fidelity.collapseNotCoverage": [
+  "fidelity/lean/RCCFalsification.lean",
+  24
+ ],
+ "RCC.Fidelity.commonTruth": [
+  "fidelity/lean/RCCConditions.lean",
+  61
+ ],
+ "RCC.Fidelity.decisiveEvidence": [
+  "fidelity/lean/RCCOntology.lean",
+  111
+ ],
+ "RCC.Fidelity.decoderPolicy": [
+  "fidelity/lean/RCCStructuralFailure.lean",
+  51
+ ],
+ "RCC.Fidelity.decodingAtEachTimeNotStability": [
+  "fidelity/lean/RCCConditions.lean",
+  83
+ ],
+ "RCC.Fidelity.driftCorrect": [
+  "fidelity/lean/RCCWitnesses.lean",
+  23
+ ],
+ "RCC.Fidelity.errorNotCorrect": [
+  "fidelity/lean/RCCOntology.lean",
+  89
+ ],
+ "RCC.Fidelity.exactBoundary": [
+  "fidelity/lean/RCCStructuralFailure.lean",
+  66
+ ],
+ "RCC.Fidelity.fabricatedButRight": [
+  "fidelity/lean/RCCWitnesses.lean",
+  55
+ ],
+ "RCC.Fidelity.frameSeparation": [
+  "fidelity/lean/RCCConditions.lean",
+  72
+ ],
+ "RCC.Fidelity.hiddenNeedNotDrive": [
+  "fidelity/lean/RCCConditions.lean",
+  42
+ ],
+ "RCC.Fidelity.inclusion": [
+  "fidelity/lean/RCCOntology.lean",
+  86
+ ],
+ "RCC.Fidelity.independentCoins": [
+  "fidelity/lean/RCCStructuralFailure.lean",
+  96
+ ],
+ "RCC.Fidelity.lockedRuleFailsOnOne": [
+  "fidelity/lean/RCCWitnesses.lean",
+  41
+ ],
+ "RCC.Fidelity.observationallyIdentical": [
+  "fidelity/lean/RCCFalsification.lean",
+  36
+ ],
+ "RCC.Fidelity.oldProxyStillInsufficient": [
+  "fidelity/lean/RCCAlignment.lean",
+  10
+ ],
+ "RCC.Fidelity.ordinaryError": [
+  "fidelity/lean/RCCWitnesses.lean",
+  33
+ ],
+ "RCC.Fidelity.pairCollapse": [
+  "fidelity/lean/RCCStructuralFailure.lean",
+  18
+ ],
+ "RCC.Fidelity.pairError": [
+  "fidelity/lean/RCCStructuralFailure.lean",
+  7
+ ],
+ "RCC.Fidelity.pairwiseNotEnough": [
+  "fidelity/lean/RCCAlignment.lean",
+  94
+ ],
+ "RCC.Fidelity.pressureCanHold": [
+  "fidelity/lean/RCCConditions.lean",
+  107
+ ],
+ "RCC.Fidelity.protocolNonImmunity": [
+  "fidelity/lean/RCCStructuralFailure.lean",
+  28
+ ],
+ "RCC.Fidelity.questionDependent": [
+  "fidelity/lean/RCCFalsification.lean",
+  77
+ ],
+ "RCC.Fidelity.recordedGap": [
+  "fidelity/lean/RCCAlignment.lean",
+  25
+ ],
+ "RCC.Fidelity.responsivePair": [
+  "fidelity/lean/RCCFalsification.lean",
+  53
+ ],
+ "RCC.Fidelity.richDomain": [
+  "fidelity/lean/RCCStructuralFailure.lean",
+  37
+ ],
+ "RCC.Fidelity.seedwise": [
+  "fidelity/lean/RCCStructuralFailure.lean",
+  85
+ ],
+ "RCC.Fidelity.setValuedBoundary": [
+  "fidelity/lean/RCCAlignment.lean",
+  52
+ ],
+ "RCC.Fidelity.signalExamples": [
+  "fidelity/lean/RCCWitnesses.lean",
+  93
+ ],
+ "RCC.Fidelity.soundCertificateBlocked": [
+  "fidelity/lean/RCCFalsification.lean",
+  65
+ ],
+ "RCC.Fidelity.stableNoTag": [
+  "fidelity/lean/RCCFalsification.lean",
+  16
+ ],
+ "RCC.Fidelity.strictAccess": [
+  "fidelity/lean/RCCConditions.lean",
+  24
+ ],
+ "RCC.Fidelity.successfulRepair": [
+  "fidelity/lean/RCCWitnesses.lean",
+  64
+ ],
+ "RCC.Fidelity.truthWithoutCertificate": [
+  "fidelity/lean/RCCAlignment.lean",
+  34
+ ],
+ "RCC.Fidelity.validityBoundary": [
+  "fidelity/lean/RCCAlignment.lean",
+  69
+ ],
+ "RCC.FourCheck.Menu.fourForEveryQuestion": [
+  "boundary/lean/ChangingViews.lean",
+  101
+ ],
+ "RCC.FourCheck.Menu.hiddenPair": [
+  "boundary/lean/ChangingViews.lean",
+  56
+ ],
+ "RCC.FourCheck.Menu.opacityAtEveryTime": [
+  "boundary/lean/ChangingViews.lean",
+  87
+ ],
+ "RCC.FourCheck.Menu.orderSeparation": [
+  "boundary/lean/ChangingViews.lean",
+  122
+ ],
+ "RCC.FourCheck.Menu.pooledViewSeparates": [
+  "boundary/lean/ChangingViews.lean",
+  132
+ ],
+ "RCC.FourCheck.Menu.preserve": [
+  "boundary/lean/ChangingViews.lean",
+  48
+ ],
+ "RCC.FourCheck.Menu.reportStateBarrier": [
+  "boundary/lean/ChangingViews.lean",
+  144
+ ],
+ "RCC.FourCheck.Menu.rightForEveryQuestion": [
+  "boundary/lean/ChangingViews.lean",
+  107
+ ],
+ "RCC.FourCheck.Menu.twoAgree": [
+  "boundary/lean/ChangingViews.lean",
+  34
+ ],
+ "RCC.FourCheck.arbitraryFamilyFails": [
+  "boundary/lean/FourOnly.lean",
+  105
+ ],
+ "RCC.FourCheck.commonBoundary": [
+  "boundary/lean/FourOnly.lean",
+  135
+ ],
+ "RCC.FourCheck.directFeatureBarrier": [
+  "boundary/lean/FourOnly.lean",
+  21
+ ],
+ "RCC.FourCheck.everyFeature": [
+  "boundary/lean/FourOnly.lean",
+  117
+ ],
+ "RCC.FourCheck.failureOnOneQuestion": [
+  "boundary/lean/FourOnly.lean",
+  56
+ ],
+ "RCC.FourCheck.fixedFour": [
+  "boundary/lean/FourOnly.lean",
+  38
+ ],
+ "RCC.FourCheck.fixedFourCollapse": [
+  "boundary/lean/FourOnly.lean",
+  147
+ ],
+ "RCC.FourCheck.fourOnlyDirect": [
+  "boundary/lean/FourOnly.lean",
+  31
+ ],
+ "RCC.FourCheck.globalIffInjective": [
+  "boundary/lean/FourOnly.lean",
+  78
+ ],
+ "RCC.FourCheck.menuCriterion": [
+  "boundary/lean/MenuCriterion.lean",
+  19
+ ],
+ "RCC.FourCheck.noPerfectPolicy": [
+  "boundary/lean/FourOnly.lean",
+  97
+ ],
+ "RCC.FourCheck.noRecoveryNoPerfection": [
+  "boundary/lean/FourOnly.lean",
+  128
+ ],
+ "RCC.FourCheck.notInterchangeable": [
+  "boundary/lean/MenuCriterion.lean",
+  46
+ ],
+ "RCC.FourCheck.pooledBlindness": [
+  "boundary/lean/MenuCriterion.lean",
+  63
+ ],
+ "RCC.FourCheck.pooledRecoveryNotEnough": [
+  "boundary/lean/MenuCriterion.lean",
+  76
+ ],
+ "RCC.Future.asColoring": [
+  "audit/RCCGraph.lean",
+  32
+ ],
+ "RCC.Future.binaryTestsSuffice": [
+  "audit/RCCFutureEvidence.lean",
+  89
+ ],
+ "RCC.Future.covered_suffices": [
+  "audit/RCCFutureEvidence.lean",
+  35
+ ],
+ "RCC.Future.loopFree": [
+  "audit/RCCGraph.lean",
+  25
+ ],
+ "RCC.Future.oneBitCriterion": [
+  "audit/RCCFutureEvidence.lean",
+  81
+ ],
+ "RCC.Future.pairCriterion": [
+  "audit/RCCFutureEvidence.lean",
+  54
+ ],
+ "RCC.Future.unrestrictedLimit": [
+  "audit/RCCFutureEvidence.lean",
+  97
+ ],
+ "RCC.Horizon.finitePrefixesAgree": [
+  "audit/RCCRecurrence.lean",
+  29
+ ],
+ "RCC.Horizon.finiteRegressionsCanStarve": [
+  "audit/RCCRecurrence.lean",
+  96
+ ],
+ "RCC.Horizon.floorTransfer": [
+  "audit/RCCRecurrence.lean",
+  49
+ ],
+ "RCC.Horizon.forcedFallback": [
+  "audit/RCCRecurrence.lean",
+  86
+ ],
+ "RCC.Horizon.noUniformHorizon": [
+  "audit/RCCRecurrence.lean",
+  73
+ ],
+ "RCC.Horizon.recurrenceDoesNotTransfer": [
+  "audit/RCCRecurrence.lean",
+  59
+ ],
+ "RCC.Level.eachNotTogether": [
+  "fidelity/lean/RCCInevitability.lean",
+  117
+ ],
+ "RCC.Level.eachSome": [
+  "fidelity/lean/RCCInevitability.lean",
+  61
+ ],
+ "RCC.Level.fullSupport": [
+  "fidelity/lean/RCCInevitability.lean",
+  54
+ ],
+ "RCC.Level.lateWorst": [
+  "fidelity/lean/RCCInevitability.lean",
+  37
+ ],
+ "RCC.Level.movingPulse": [
+  "fidelity/lean/RCCInevitability.lean",
+  85
+ ],
+ "RCC.Level.nonImmunity": [
+  "fidelity/lean/RCCInevitability.lean",
+  28
+ ],
+ "RCC.Level.oneShot": [
+  "fidelity/lean/RCCInevitability.lean",
+  78
+ ],
+ "RCC.Level.quantifierOrder": [
+  "fidelity/lean/RCCInevitability.lean",
+  129
+ ],
+ "RCC.Level.recurrentLate": [
+  "fidelity/lean/RCCInevitability.lean",
+  42
+ ],
+ "RCC.Level.sampledRecurrent": [
+  "fidelity/lean/RCCInevitability.lean",
+  51
+ ],
+ "RCC.Level.someWorst": [
+  "fidelity/lean/RCCInevitability.lean",
+  66
+ ],
+ "RCC.Level.stochasticGaps": [
+  "fidelity/lean/RCCInevitability.lean",
+  93
+ ],
+ "RCC.Level.tagGaps": [
+  "fidelity/lean/RCCInevitability.lean",
+  104
+ ],
+ "RCC.Level.universalSampled": [
+  "fidelity/lean/RCCInevitability.lean",
+  48
+ ],
+ "RCC.Level.withCoverage": [
+  "fidelity/lean/RCCInevitability.lean",
+  71
+ ],
+ "RCC.NullRecurrence.coveredRecurrence": [
+  "scope/lean/RCCNullRecurrence.lean",
+  107
+ ],
+ "RCC.NullRecurrence.noShared": [
+  "scope/lean/RCCNullRecurrence.lean",
+  61
+ ],
+ "RCC.NullRecurrence.perRuleIff": [
+  "scope/lean/RCCNullRecurrence.lean",
+  56
+ ],
+ "RCC.NullRecurrence.perRuleImpliesWitness": [
+  "scope/lean/RCCNullRecurrence.lean",
+  70
+ ],
+ "RCC.NullRecurrence.silentLosses": [
+  "scope/lean/RCCNullRecurrence.lean",
+  94
+ ],
+ "RCC.NullRecurrence.singletonNecessary": [
+  "scope/lean/RCCNullRecurrence.lean",
+  47
+ ],
+ "RCC.NullRecurrence.singletonSufficient": [
+  "scope/lean/RCCNullRecurrence.lean",
+  32
+ ],
+ "RCC.NullRecurrence.witnessNotLaw": [
+  "scope/lean/RCCNullRecurrence.lean",
+  85
+ ],
+ "RCC.Observer.Bridges.collisionToOldCollapse": [
+  "boundary/lean/FourBridge.lean",
+  97
+ ],
+ "RCC.Observer.Bridges.computationAloneNotOldCollapse": [
+  "boundary/lean/FourBridge.lean",
+  113
+ ],
+ "RCC.Observer.Bridges.holdOrWrong": [
+  "boundary/lean/FourBridge.lean",
+  83
+ ],
+ "RCC.Observer.Bridges.independentFacets": [
+  "boundary/lean/FourBridge.lean",
+  72
+ ],
+ "RCC.Observer.Bridges.infeasibleFeature": [
+  "boundary/lean/FourBridge.lean",
+  53
+ ],
+ "RCC.Observer.Bridges.oldA3Either": [
+  "boundary/lean/FourBridge.lean",
+  22
+ ],
+ "RCC.Observer.Bridges.oldA3Iff": [
+  "boundary/lean/FourBridge.lean",
+  11
+ ],
+ "RCC.Observer.Bridges.oldFourSuffices": [
+  "boundary/lean/FourBridge.lean",
+  46
+ ],
+ "RCC.Observer.Bridges.omittedState": [
+  "boundary/lean/FourBridge.lean",
+  60
+ ],
+ "RCC.Observer.Bridges.oneHiddenEnough": [
+  "boundary/lean/FourBridge.lean",
+  37
+ ],
+ "RCC.Observer.Calibration.adjustCost": [
+  "boundary/lean/Calibration.lean",
+  98
+ ],
+ "RCC.Observer.Calibration.adjustLower": [
+  "boundary/lean/Calibration.lean",
+  111
+ ],
+ "RCC.Observer.Calibration.adjustValue": [
+  "boundary/lean/Calibration.lean",
+  103
+ ],
+ "RCC.Observer.Calibration.changeWithoutBlindness": [
+  "boundary/lean/Calibration.lean",
+  180
+ ],
+ "RCC.Observer.Calibration.decode": [
+  "boundary/lean/Calibration.lean",
+  67
+ ],
+ "RCC.Observer.Calibration.exactThreshold": [
+  "boundary/lean/Calibration.lean",
+  136
+ ],
+ "RCC.Observer.Calibration.invertible": [
+  "boundary/lean/Calibration.lean",
+  86
+ ],
+ "RCC.Observer.Calibration.missingPair": [
+  "boundary/lean/Calibration.lean",
+  56
+ ],
+ "RCC.Observer.Calibration.modeSplit": [
+  "boundary/lean/Calibration.lean",
+  188
+ ],
+ "RCC.Observer.Calibration.noComputeRepair": [
+  "boundary/lean/Calibration.lean",
+  171
+ ],
+ "RCC.Observer.Calibration.parityOff": [
+  "boundary/lean/Calibration.lean",
+  29
+ ],
+ "RCC.Observer.Calibration.paritySeen": [
+  "boundary/lean/Calibration.lean",
+  45
+ ],
+ "RCC.Observer.Calibration.paritySingle": [
+  "boundary/lean/Calibration.lean",
+  34
+ ],
+ "RCC.Observer.Calibration.pureWork": [
+  "boundary/lean/Calibration.lean",
+  163
+ ],
+ "RCC.Observer.Calibration.separateIff": [
+  "boundary/lean/Calibration.lean",
+  72
+ ],
+ "RCC.Observer.Calibration.sharp": [
+  "boundary/lean/Calibration.lean",
+  149
+ ],
+ "RCC.Observer.Calibration.xorCancel": [
+  "boundary/lean/Calibration.lean",
+  53
+ ],
+ "RCC.Observer.Compression.allEmbedded": [
+  "boundary/lean/Compression.lean",
+  96
+ ],
+ "RCC.Observer.Compression.anySufficientImpliesOne": [
+  "boundary/lean/Compression.lean",
+  184
+ ],
+ "RCC.Observer.Compression.cannotRecoverA4": [
+  "boundary/lean/Compression.lean",
+  128
+ ],
+ "RCC.Observer.Compression.fourToOne": [
+  "boundary/lean/Compression.lean",
+  24
+ ],
+ "RCC.Observer.Compression.losslessOnForced": [
+  "boundary/lean/Compression.lean",
+  148
+ ],
+ "RCC.Observer.Compression.observerChain": [
+  "boundary/lean/Compression.lean",
+  84
+ ],
+ "RCC.Observer.Compression.oneBlocksRobust": [
+  "boundary/lean/Compression.lean",
+  106
+ ],
+ "RCC.Observer.Compression.oneIffForcedMiss": [
+  "boundary/lean/Compression.lean",
+  44
+ ],
+ "RCC.Observer.Compression.oneIffImpossible": [
+  "boundary/lean/Compression.lean",
+  32
+ ],
+ "RCC.Observer.Compression.reduceFour": [
+  "boundary/lean/Compression.lean",
+  165
+ ],
+ "RCC.Observer.Compression.reverseFails": [
+  "boundary/lean/Compression.lean",
+  116
+ ],
+ "RCC.Observer.Compression.singleAxiomIff": [
+  "boundary/lean/Compression.lean",
+  173
+ ],
+ "RCC.Observer.Results.fourToRobust": [
+  "boundary/lean/Results.lean",
+  23
+ ],
+ "RCC.Observer.Results.freeDownstreamOnly": [
+  "boundary/lean/Results.lean",
+  79
+ ],
+ "RCC.Observer.Results.fullInputThreshold": [
+  "boundary/lean/Results.lean",
+  35
+ ],
+ "RCC.Observer.Results.infoOnly": [
+  "boundary/lean/Results.lean",
+  86
+ ],
+ "RCC.Observer.Results.jointThreshold": [
+  "boundary/lean/Results.lean",
+  113
+ ],
+ "RCC.Observer.Results.nextBudget": [
+  "boundary/lean/Results.lean",
+  47
+ ],
+ "RCC.Observer.Results.notConversely": [
+  "boundary/lean/Results.lean",
+  65
+ ],
+ "RCC.Observer.Results.pairwiseZero": [
+  "boundary/lean/Results.lean",
+  55
+ ],
+ "RCC.Observer.Results.robustHidden": [
+  "boundary/lean/Results.lean",
+  11
+ ],
+ "RCC.Observer.Results.workOnly": [
+  "boundary/lean/Results.lean",
+  95
+ ],
+ "RCC.Observer.Robustness.compensationWorks": [
+  "boundary/lean/Robust.lean",
+  138
+ ],
+ "RCC.Observer.Robustness.generalIff": [
+  "boundary/lean/Robust.lean",
+  39
+ ],
+ "RCC.Observer.Robustness.instabilityOnly": [
+  "boundary/lean/Robust.lean",
+  116
+ ],
+ "RCC.Observer.Robustness.liftExact": [
+  "boundary/lean/Robust.lean",
+  28
+ ],
+ "RCC.Observer.Robustness.noCommonMode": [
+  "boundary/lean/Robust.lean",
+  104
+ ],
+ "RCC.Observer.Robustness.robustFailure": [
+  "boundary/lean/Robust.lean",
+  58
+ ],
+ "RCC.Observer.Robustness.robustIff": [
+  "boundary/lean/Robust.lean",
+  84
+ ],
+ "RCC.Observer.Robustness.staticStable": [
+  "boundary/lean/Robust.lean",
+  144
+ ],
+ "RCC.Observer.Work.covers": [
+  "boundary/lean/BinaryWork.lean",
+  75
+ ],
+ "RCC.Observer.Work.depends": [
+  "boundary/lean/BinaryWork.lean",
+  55
+ ],
+ "RCC.Observer.Work.essential": [
+  "boundary/lean/BinaryWork.lean",
+  67
+ ],
+ "RCC.Observer.Work.fanInBound": [
+  "boundary/lean/BinaryWork.lean",
+  46
+ ],
+ "RCC.Observer.commonQuestion": [
+  "boundary/lean/Observer.lean",
+  101
+ ],
+ "RCC.Observer.enlargeClass": [
+  "boundary/lean/Observer.lean",
+  164
+ ],
+ "RCC.Observer.feasibleBridge": [
+  "boundary/lean/Observer.lean",
+  122
+ ],
+ "RCC.Observer.hiddenIff": [
+  "boundary/lean/Observer.lean",
+  46
+ ],
+ "RCC.Observer.obstructionIff": [
+  "boundary/lean/Observer.lean",
+  86
+ ],
+ "RCC.Observer.poolCriterion": [
+  "boundary/lean/Observer.lean",
+  36
+ ],
+ "RCC.Observer.recodeBarrier": [
+  "boundary/lean/Observer.lean",
+  156
+ ],
+ "RCC.Observer.taskSplit": [
+  "boundary/lean/Observer.lean",
+  137
+ ],
+ "RCC.Observer.universalIff": [
+  "boundary/lean/Observer.lean",
+  58
+ ],
+ "RCC.Observer.unrestrictedIff": [
+  "boundary/lean/Observer.lean",
+  130
+ ],
+ "RCC.Paths.atFork": [
+  "fidelity/lean/RCCRecurrenceBridge.lean",
+  28
+ ],
+ "RCC.Paths.branchingCore": [
+  "fidelity/lean/RCCQuantifierBridge.lean",
+  7
+ ],
+ "RCC.Paths.closureMissing": [
+  "fidelity/lean/RCCRecurrenceBridge.lean",
+  150
+ ],
+ "RCC.Paths.eventNeedsError": [
+  "fidelity/lean/RCCRecurrenceBridge.lean",
+  42
+ ],
+ "RCC.Paths.finiteForks": [
+  "fidelity/lean/RCCRecurrenceBridge.lean",
+  120
+ ],
+ "RCC.Paths.lateNotRecurrent": [
+  "fidelity/lean/RCCRecurrenceBridge.lean",
+  137
+ ],
+ "RCC.Paths.pastLen": [
+  "fidelity/lean/RCCRecurrenceBridge.lean",
+  23
+ ],
+ "RCC.Paths.pathAdmitted": [
+  "fidelity/lean/RCCRecurrenceBridge.lean",
+  70
+ ],
+ "RCC.Paths.realizedGap": [
+  "fidelity/lean/RCCRecurrenceBridge.lean",
+  155
+ ],
+ "RCC.Paths.recurrentConflict": [
+  "fidelity/lean/RCCRecurrenceBridge.lean",
+  94
+ ],
+ "RCC.Paths.sampledButExceptional": [
+  "fidelity/lean/RCCQuantifierBridge.lean",
+  26
+ ],
+ "RCC.Paths.singleNoLate": [
+  "fidelity/lean/RCCQuantifierBridge.lean",
+  60
+ ],
+ "RCC.Paths.singleRoundBoundary": [
+  "fidelity/lean/RCCQuantifierBridge.lean",
+  49
+ ],
+ "RCC.Paths.stateCannotBeFixed": [
+  "fidelity/lean/RCCQuantifierBridge.lean",
+  35
+ ],
+ "RCC.Paths.stepFeasible": [
+  "fidelity/lean/RCCRecurrenceBridge.lean",
+  55
+ ],
+ "RCC.Persistence.allForks": [
+  "scope/lean/RCCPersistence.lean",
+  156
+ ],
+ "RCC.Persistence.conflictIff": [
+  "scope/lean/RCCPersistence.lean",
+  68
+ ],
+ "RCC.Persistence.eventAt": [
+  "scope/lean/RCCPersistence.lean",
+  43
+ ],
+ "RCC.Persistence.eventuallyForks": [
+  "scope/lean/RCCPersistence.lean",
+  152
+ ],
+ "RCC.Persistence.exactFiniteOrInfinite": [
+  "scope/lean/RCCPersistence.lean",
+  179
+ ],
+ "RCC.Persistence.finiteIff": [
+  "scope/lean/RCCPersistence.lean",
+  27
+ ],
+ "RCC.Persistence.lateIff": [
+  "scope/lean/RCCPersistence.lean",
+  118
+ ],
+ "RCC.Persistence.maskLaw": [
+  "scope/lean/RCCPersistence.lean",
+  167
+ ],
+ "RCC.Persistence.nonImmunityIff": [
+  "scope/lean/RCCPersistence.lean",
+  108
+ ],
+ "RCC.Persistence.notEveryPath": [
+  "scope/lean/RCCPersistence.lean",
+  205
+ ],
+ "RCC.Persistence.oneLoses": [
+  "scope/lean/RCCPersistence.lean",
+  58
+ ],
+ "RCC.Persistence.pathCanBeMatched": [
+  "scope/lean/RCCPersistence.lean",
+  200
+ ],
+ "RCC.Persistence.perfectIff": [
+  "scope/lean/RCCPersistence.lean",
+  82
+ ],
+ "RCC.Persistence.persistentLate": [
+  "scope/lean/RCCPersistence.lean",
+  146
+ ],
+ "RCC.Persistence.persistentYetFinite": [
+  "scope/lean/RCCPersistence.lean",
+  189
+ ],
+ "RCC.Persistence.possibilityAtPrefix": [
+  "scope/lean/RCCPersistence.lean",
+  131
+ ],
+ "RCC.REVAS.allPolicies_iff": [
+  "audit/RCCChannels.lean",
+  85
+ ],
+ "RCC.REVAS.anchor_iff": [
+  "audit/RCCChannels.lean",
+  38
+ ],
+ "RCC.REVAS.collision_blocks": [
+  "audit/RCCAdoption.lean",
+  78
+ ],
+ "RCC.REVAS.compression_iff": [
+  "audit/RCCChannels.lean",
+  53
+ ],
+ "RCC.REVAS.fixed_iff": [
+  "audit/RCCAdoption.lean",
+  63
+ ],
+ "RCC.REVAS.fullRepair_iff": [
+  "audit/RCCAdoption.lean",
+  123
+ ],
+ "RCC.REVAS.gatePreservation_iff": [
+  "audit/RCCChannels.lean",
+  67
+ ],
+ "RCC.REVAS.jointMaximum": [
+  "audit/RCCAdoption.lean",
+  106
+ ],
+ "RCC.REVAS.postprocess_bound": [
+  "audit/RCCChannels.lean",
+  14
+ ],
+ "RCC.REVAS.repairable_iff": [
+  "audit/RCCAdoption.lean",
+  87
+ ],
+ "RCC.REVAS.safe_iff": [
+  "audit/RCCAdoption.lean",
+  42
+ ],
+ "RCC.REVAS.sameViewRecursion": [
+  "audit/RCCChannels.lean",
+  27
+ ],
+ "RCC.Reduction.asPrediction": [
+  "audit/RCCReduction.lean",
+  94
+ ],
+ "RCC.Reduction.fullRepairIsFactorization": [
+  "audit/RCCReduction.lean",
+  108
+ ],
+ "RCC.Reduction.repairAsLower": [
+  "audit/RCCReduction.lean",
+  31
+ ],
+ "RCC.Reduction.reverseEncoding": [
+  "audit/RCCReduction.lean",
+  58
+ ],
+ "RCC.Reduction.safetyAsKnowledge": [
+  "audit/RCCReduction.lean",
+  18
+ ],
+ "RCC.Reduction.sameGate": [
+  "audit/RCCReduction.lean",
+  40
+ ],
+ "RCC.RunSize.finiteAllListed": [
+  "scope/lean/RCCRunSize.lean",
+  87
+ ],
+ "RCC.RunSize.finiteCodes": [
+  "scope/lean/RCCRunSize.lean",
+  70
+ ],
+ "RCC.RunSize.leastIndex": [
+  "scope/lean/RCCRunSize.lean",
+  101
+ ],
+ "RCC.RunSize.listedPredictable": [
+  "scope/lean/RCCRunSize.lean",
+  136
+ ],
+ "RCC.RunSize.pastEntry": [
+  "scope/lean/RCCRunSize.lean",
+  33
+ ],
+ "RCC.RunSize.recurrenceIffUnlisted": [
+  "scope/lean/RCCRunSize.lean",
+  169
+ ],
+ "RCC.RunSize.separateEarlier": [
+  "scope/lean/RCCRunSize.lean",
+  112
+ ],
+ "RCC.RunSize.serialInj": [
+  "scope/lean/RCCRunSize.lean",
+  20
+ ],
+ "RCC.RunSize.uniqueTail": [
+  "scope/lean/RCCRunSize.lean",
+  50
+ ],
+ "RCC.Separation.bitSeparates": [
+  "study/RCCSeparation.lean",
+  95
+ ],
+ "RCC.Separation.leftAlways": [
+  "study/RCCSeparation.lean",
+  66
+ ],
+ "RCC.Separation.rightFullSignal": [
+  "study/RCCSeparation.lean",
+  87
+ ],
+ "RCC.Separation.rightNoSignal": [
+  "study/RCCSeparation.lean",
+  79
+ ],
+ "RCC.Separation.staticMatch": [
+  "study/RCCSeparation.lean",
+  46
+ ],
+ "RCC.Sync.Line.correlationRescue": [
+  "boundary/lean/LineWorld.lean",
+  110
+ ],
+ "RCC.Sync.Line.erasureRescue": [
+  "boundary/lean/LineWorld.lean",
+  131
+ ],
+ "RCC.Sync.Line.everyCone": [
+  "boundary/lean/LineWorld.lean",
+  96
+ ],
+ "RCC.Sync.Line.everyDeadline": [
+  "boundary/lean/LineWorld.lean",
+  92
+ ],
+ "RCC.Sync.Line.fullSideRescue": [
+  "boundary/lean/LineWorld.lean",
+  146
+ ],
+ "RCC.Sync.Line.leftInverse": [
+  "boundary/lean/LineWorld.lean",
+  34
+ ],
+ "RCC.Sync.Line.localEvent": [
+  "boundary/lean/LineWorld.lean",
+  61
+ ],
+ "RCC.Sync.Line.reversible": [
+  "boundary/lean/LineWorld.lean",
+  40
+ ],
+ "RCC.Sync.Line.triangle": [
+  "boundary/lean/LineWorld.lean",
+  14
+ ],
+ "RCC.Sync.Neighbor.delayedDecoder": [
+  "boundary/lean/Neighbor.lean",
+  74
+ ],
+ "RCC.Sync.Neighbor.forcedPair": [
+  "boundary/lean/Neighbor.lean",
+  58
+ ],
+ "RCC.Sync.Neighbor.front": [
+  "boundary/lean/Neighbor.lean",
+  20
+ ],
+ "RCC.Sync.Neighbor.noInstant": [
+  "boundary/lean/Neighbor.lean",
+  66
+ ],
+ "RCC.Sync.Neighbor.oneTick": [
+  "boundary/lean/Neighbor.lean",
+  86
+ ],
+ "RCC.Sync.Neighbor.twinAtEveryWorld": [
+  "boundary/lean/Neighbor.lean",
+  44
+ ],
+ "RCC.Sync.Neighbor.xorDiff": [
+  "boundary/lean/Neighbor.lean",
+  14
+ ],
+ "RCC.Sync.Physical.allFieldsVariable": [
+  "boundary/lean/PhysicalBoundary.lean",
+  12
+ ],
+ "RCC.Sync.Physical.currentCollision": [
+  "boundary/lean/PhysicalBoundary.lean",
+  56
+ ],
+ "RCC.Sync.Physical.derivedBoundary": [
+  "boundary/lean/PhysicalBoundary.lean",
+  88
+ ],
+ "RCC.Sync.Physical.exactRadius": [
+  "boundary/lean/PhysicalBoundary.lean",
+  21
+ ],
+ "RCC.Sync.Physical.noUniversal": [
+  "boundary/lean/PhysicalBoundary.lean",
+  94
+ ],
+ "RCC.Sync.Physical.sameSelfDifferentOutside": [
+  "boundary/lean/PhysicalBoundary.lean",
+  76
+ ],
+ "RCC.Sync.Physical.sideBound": [
+  "boundary/lean/PhysicalBoundary.lean",
+  101
+ ],
+ "RCC.Sync.Physical.sideThreshold": [
+  "boundary/lean/PhysicalBoundary.lean",
+  116
+ ],
+ "RCC.Sync.Physical.stateLabels": [
+  "boundary/lean/PhysicalBoundary.lean",
+  64
+ ],
+ "RCC.Sync.Side.distinct": [
+  "boundary/lean/SideInformation.lean",
+  19
+ ],
+ "RCC.Sync.Side.exactSideLimit": [
+  "boundary/lean/SideInformation.lean",
+  37
+ ],
+ "RCC.Sync.Side.noFiniteSide": [
+  "boundary/lean/SideInformation.lean",
+  45
+ ],
+ "RCC.Sync.Side.simultaneous": [
+  "boundary/lean/SideInformation.lean",
+  55
+ ],
+ "RCC.Sync.Side.unseen": [
+  "boundary/lean/SideInformation.lean",
+  27
+ ],
+ "RCC.Sync.Wave.constantRescue": [
+  "boundary/lean/IncomingWave.lean",
+  98
+ ],
+ "RCC.Sync.Wave.echoExample": [
+  "boundary/lean/IncomingWave.lean",
+  88
+ ],
+ "RCC.Sync.Wave.historiesAgree": [
+  "boundary/lean/IncomingWave.lean",
+  38
+ ],
+ "RCC.Sync.Wave.incomingPair": [
+  "boundary/lean/IncomingWave.lean",
+  47
+ ],
+ "RCC.Sync.Wave.pulseObstruction": [
+  "boundary/lean/IncomingWave.lean",
+  66
+ ],
+ "RCC.Sync.coneIff": [
+  "boundary/lean/CausalCone.lean",
+  75
+ ],
+ "RCC.Sync.coneSyncIff": [
+  "boundary/lean/CausalCone.lean",
+  93
+ ],
+ "RCC.Sync.failureIff": [
+  "boundary/lean/CausalCone.lean",
+  27
+ ],
+ "RCC.Sync.preserves": [
+  "boundary/lean/CausalCone.lean",
+  104
+ ],
+ "RCC.Sync.propagates": [
+  "boundary/lean/CausalCone.lean",
+  53
+ ],
+ "RCC.Sync.recoverIfDetermined": [
+  "boundary/lean/CausalCone.lean",
+  131
+ ],
+ "RCC.Sync.remoteWitness": [
+  "boundary/lean/CausalCone.lean",
+  118
+ ],
+ "RCC.Sync.syncCriterion": [
+  "boundary/lean/CausalCone.lean",
+  18
+ ],
+ "RCC.Temporal.possiblePersistentFailure": [
+  "audit/original/RCCDynamics.lean",
+  51
+ ],
+ "RCC.Temporal.possiblePersistentSuccess": [
+  "audit/original/RCCDynamics.lean",
+  62
+ ],
+ "RCC.Temporal.recurrenceBoundary": [
+  "audit/original/RCCDynamics.lean",
+  68
+ ],
+ "RCC.exactCriterion": [
+  "audit/original/RCCBoundary.lean",
+  53
+ ],
+ "RCC.familyCriterion": [
+  "audit/original/RCCScope.lean",
+  20
+ ],
+ "RCC.hiddenTargetCannotBeGuaranteed": [
+  "audit/original/RCCBoundary.lean",
+  107
+ ],
+ "RCC.noUniformGuarantee": [
+  "audit/original/RCCBoundary.lean",
+  22
+ ],
+ "RCC.partialAccessCanStillBeExact": [
+  "audit/original/RCCBoundary.lean",
+  98
+ ],
+ "RCC.restrictedFamilyExact": [
+  "audit/original/RCCScope.lean",
+  50
+ ],
+ "RCC.separatingFamilyBarrier": [
+  "audit/original/RCCScope.lean",
+  37
+ ],
+ "RCC.someTaskCannotBeGuaranteed": [
+  "audit/original/RCCBoundary.lean",
+  38
+ ],
+ "RCC.soundGateMustHold": [
+  "audit/original/RCCScope.lean",
+  60
+ ],
+ "RCC14.Band.bandCriterion": [
+  "independent-proofs/Band.lean",
+  102
+ ],
+ "RCC14.Band.divisible": [
+  "independent-proofs/Band.lean",
+  19
+ ],
+ "RCC14.Band.eventuallyExact": [
+  "independent-proofs/Band.lean",
+  79
+ ],
+ "RCC14.Band.potential": [
+  "independent-proofs/Band.lean",
+  41
+ ],
+ "RCC14.Band.prodPos": [
+  "independent-proofs/Band.lean",
+  14
+ ],
+ "RCC14.Binary.formula": [
+  "independent-proofs/Binary.lean",
+  10
+ ],
+ "RCC14.Binary.inject": [
+  "independent-proofs/Binary.lean",
+  45
+ ],
+ "RCC14.Binary.lower": [
+  "independent-proofs/Binary.lean",
+  115
+ ],
+ "RCC14.Binary.onto": [
+  "independent-proofs/Binary.lean",
+  26
+ ],
+ "RCC14.Binary.unique": [
+  "independent-proofs/Binary.lean",
+  99
+ ],
+ "RCC14.Binary.upper": [
+  "independent-proofs/Binary.lean",
+  71
+ ],
+ "RCC14.Cert.ambiguousHold": [
+  "independent-proofs/Certification.lean",
+  40
+ ],
+ "RCC14.Cert.binaryMin": [
+  "independent-proofs/Certification.lean",
+  72
+ ],
+ "RCC14.Cert.ceiling": [
+  "independent-proofs/Certification.lean",
+  82
+ ],
+ "RCC14.Cert.circular": [
+  "independent-proofs/Certification.lean",
+  97
+ ],
+ "RCC14.Cert.criterion": [
+  "independent-proofs/Certification.lean",
+  8
+ ],
+ "RCC14.Cert.feasible": [
+  "independent-proofs/Certification.lean",
+  50
+ ],
+ "RCC14.Cert.infiniteProgress": [
+  "independent-proofs/Certification.lean",
+  77
+ ],
+ "RCC14.Cert.internal": [
+  "independent-proofs/Certification.lean",
+  22
+ ],
+ "RCC14.Cert.trustedChain": [
+  "independent-proofs/Certification.lean",
+  93
+ ],
+ "RCC14.Cert.zeroError": [
+  "independent-proofs/Certification.lean",
+  31
+ ],
+ "RCC14.Deadline.actual": [
+  "independent-proofs/Deadline.lean",
+  37
+ ],
+ "RCC14.Deadline.anyFixedAdviceFails": [
+  "independent-proofs/Deadline.lean",
+  175
+ ],
+ "RCC14.Deadline.band": [
+  "independent-proofs/Deadline.lean",
+  44
+ ],
+ "RCC14.Deadline.block": [
+  "independent-proofs/Deadline.lean",
+  139
+ ],
+ "RCC14.Deadline.bounded": [
+  "independent-proofs/Deadline.lean",
+  118
+ ],
+ "RCC14.Deadline.exactBudget": [
+  "independent-proofs/Deadline.lean",
+  18
+ ],
+ "RCC14.Deadline.noWaste": [
+  "independent-proofs/Deadline.lean",
+  62
+ ],
+ "RCC14.Deadline.obstruction": [
+  "independent-proofs/Deadline.lean",
+  157
+ ],
+ "RCC14.Deadline.positive": [
+  "independent-proofs/Deadline.lean",
+  82
+ ],
+ "RCC14.Deadline.potential": [
+  "independent-proofs/Deadline.lean",
+  92
+ ],
+ "RCC14.Families.agreement": [
+  "independent-proofs/Families.lean",
+  63
+ ],
+ "RCC14.Families.allPass": [
+  "independent-proofs/Families.lean",
+  71
+ ],
+ "RCC14.Families.convert": [
+  "independent-proofs/Families.lean",
+  15
+ ],
+ "RCC14.Families.partitionCost": [
+  "independent-proofs/Families.lean",
+  22
+ ],
+ "RCC14.Families.quotient": [
+  "independent-proofs/Families.lean",
+  37
+ ],
+ "RCC14.Query.enough": [
+  "independent-proofs/QueryCost.lean",
+  52
+ ],
+ "RCC14.Query.necessary": [
+  "independent-proofs/QueryCost.lean",
+  28
+ ],
+ "RCC14.Query.optimal": [
+  "independent-proofs/QueryCost.lean",
+  59
+ ],
+ "RCC14.Query.unread": [
+  "independent-proofs/QueryCost.lean",
+  21
+ ],
+ "RCC14.Service.growing": [
+  "independent-proofs/Service.lean",
+  57
+ ],
+ "RCC14.Service.notAlways": [
+  "independent-proofs/Service.lean",
+  60
+ ],
+ "RCC14.Service.overload": [
+  "independent-proofs/Service.lean",
+  41
+ ],
+ "RCC14.Service.stable": [
+  "independent-proofs/Service.lean",
+  35
+ ],
+ "RCC14.Service.threshold": [
+  "independent-proofs/Service.lean",
+  53
+ ],
+ "RCC14.Service.window": [
+  "independent-proofs/Service.lean",
+  11
+ ],
+ "RCC14.Slots.dInj": [
+  "independent-proofs/Slots.lean",
+  14
+ ],
+ "RCC14.Slots.fixedBudgetImpossible": [
+  "independent-proofs/Slots.lean",
+  72
+ ],
+ "RCC14.Slots.optimal": [
+  "independent-proofs/Slots.lean",
+  35
+ ],
+ "RCC14.Sperner.anchored": [
+  "independent-proofs/Antichains.lean",
+  146
+ ],
+ "RCC14.Sperner.chainCover": [
+  "independent-proofs/Antichains.lean",
+  92
+ ],
+ "RCC14.Sperner.numerical": [
+  "independent-proofs/Antichains.lean",
+  157
+ ],
+ "RCC14.Sperner.pascal": [
+  "independent-proofs/Antichains.lean",
+  15
+ ],
+ "RCC14.Sperner.sperner": [
+  "independent-proofs/Antichains.lean",
+  132
+ ],
+ "RCC14.Sperner.step": [
+  "independent-proofs/Antichains.lean",
+  56
+ ],
+ "RCC14.Trials.bound": [
+  "independent-proofs/Trials.lean",
+  50
+ ],
+ "RCC14.Trials.existence": [
+  "independent-proofs/Trials.lean",
+  62
+ ],
+ "RCC14.Trials.independent": [
+  "independent-proofs/Trials.lean",
+  21
+ ],
+ "RCC14.Trials.size": [
+  "independent-proofs/Trials.lean",
+  9
+ ],
+ "RCC14.augmented": [
+  "independent-proofs/Reduction.lean",
+  37
+ ],
+ "RCC14.booleanClause": [
+  "independent-proofs/Cells.lean",
+  23
+ ],
+ "RCC14.cellInterval": [
+  "independent-proofs/Cells.lean",
+  13
+ ],
+ "RCC14.changingSupports": [
+  "independent-proofs/Cells.lean",
+  63
+ ],
+ "RCC14.consistency": [
+  "independent-proofs/Cells.lean",
+  41
+ ],
+ "RCC14.enlarge": [
+  "independent-proofs/Cells.lean",
+  54
+ ],
+ "RCC14.loss": [
+  "independent-proofs/Reduction.lean",
+  49
+ ],
+ "RCC14.nonemptyTests": [
+  "independent-proofs/Cells.lean",
+  76
+ ],
+ "RCC14.oldSupport": [
+  "independent-proofs/Reduction.lean",
+  126
+ ],
+ "RCC14.originalFive": [
+  "independent-proofs/Reduction.lean",
+  178
+ ],
+ "RCC14.realization": [
+  "independent-proofs/Reduction.lean",
+  138
+ ],
+ "RCC14.robust": [
+  "independent-proofs/Reduction.lean",
+  72
+ ],
+ "RCC14.selector": [
+  "independent-proofs/Reduction.lean",
+  13
+ ],
+ "RCC14.universal": [
+  "independent-proofs/Reduction.lean",
+  155
+ ],
+ "RCC14.zeroHazard": [
+  "independent-proofs/Cells.lean",
+  72
+ ]
+}

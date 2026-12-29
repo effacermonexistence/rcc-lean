@@ -1,5 +1,9 @@
 # How to challenge this research
 
+## Verification complexity and self-improvement · v1.4.0
+
+[Counterinstances, challenge protocol and controls](counterexamples/README.md) · [Prior results that would supersede the candidates](prior-art/ORIGINALITY.md)
+
 ## Semantic and quantifier challenges · v1.3.1
 
 Specify the event, observer, evidence available at commitment, comparison class, policy quantifier, run support, cutoff and any probability law. Cite the [specific witness](scope/COUNTERMODELS.md) or [theorem](scope/INDEX.md).

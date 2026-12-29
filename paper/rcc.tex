@@ -5,21 +5,21 @@
 \definecolor{accent}{HTML}{8A264A}
 \definecolor{ink}{HTML}{172431}
 \definecolor{muted}{HTML}{45576A}
-\hypersetup{pdftitle={Safe Correction under Information Compression},pdfauthor={Ben Bae (OmarAGI); Lua (AI collaborator)},pdfsubject={RCC (Recursive Collapse Constraint) and structural non-immunity, v1.3.1},linkcolor=accent,citecolor=accent,urlcolor=accent}
+\hypersetup{pdftitle={Safe Correction under Information Compression},pdfauthor={Ben Bae (OmarAGI); Lua (AI collaborator)},pdfsubject={RCC (Recursive Collapse Constraint) and structural non-immunity, v1.4.0},linkcolor=accent,citecolor=accent,urlcolor=accent}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5.7pt}
 \renewcommand{\arraystretch}{1.22}
 \setlength{\emergencystretch}{1.6em}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{accent}\textbf{RCC}\quad\color{muted}Safe correction under information compression}
-\fancyhead[R]{\small\sffamily\color{muted}Research note \enspace 1.3.1}
+\fancyhead[R]{\small\sffamily\color{muted}Research note \enspace 1.4.0}
 \fancyfoot[L]{\footnotesize\sffamily\color{muted}OmarAGI \enspace / \enspace Lean 4.19.0}
 \fancyfoot[R]{\footnotesize\sffamily\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \newcommand{\topic}[2]{\par{\small\sffamily\bfseries\color{accent}#1}\par\vspace{1pt}{\LARGE\bfseries #2\par}\vspace{4pt}}
 \newcommand{\lead}[1]{\par{\sffamily\bfseries\color{ink}#1}\quad}
 \newcommand{\id}[1]{\texttt{\small #1}}
-\newcommand{\src}[2]{\par{\footnotesize\sffamily\color{muted}Lean\quad\href{https://github.com/effacermonexistence/rcc-lean/blob/v1.3.1/#1.lean}{\texttt{#1.lean}}\quad #2}\par}
+\newcommand{\src}[2]{\par{\footnotesize\sffamily\color{muted}Lean\quad\href{https://github.com/effacermonexistence/rcc-lean/blob/v1.4.0/#1.lean}{\texttt{#1.lean}}\quad #2}\par}
 \newcommand{\yes}{\mathsf{true}}
 \newcommand{\no}{\mathsf{false}}
 \newcommand{\botv}{\bot}
@@ -29,17 +29,17 @@
 \begin{document}
 \color{ink}
 \thispagestyle{plain}
-{\sffamily\bfseries\color{accent}RCC \enspace / \enspace OMARAGI\hfill TECHNICAL REPORT \enspace 1.3.1}
+{\sffamily\bfseries\color{accent}RCC \enspace / \enspace OMARAGI\hfill TECHNICAL REPORT \enspace 1.4.0}
 \par\vspace{12pt}
 {\fontsize{27}{31}\selectfont\bfseries Safe Correction under\\Information Compression\par}
-{\large\color{muted}Evidence, causal observation, and recurrence\par}
+{\large\color{muted}Evidence, causal observation, and verification complexity\par}
 \vspace{5pt}
 {\large\bfseries Ben Bae}\enspace{\sffamily OmarAGI}\par
 {\small\sffamily With Lua (AI collaborator)\quad\textbar\quad 29 December 2026\quad\textbar\quad
-\href{https://github.com/effacermonexistence/rcc-lean/tree/v1.3.1}{Code, proofs and reproducibility materials}}
+\href{https://github.com/effacermonexistence/rcc-lean/tree/v1.4.0}{Code, proofs and reproducibility materials}}
 \par\noindent{\color{accent}\rule{\linewidth}{0.9pt}}
 \lead{Abstract}
-A controller can keep enough information to evaluate evidence while forgetting how to find it. We characterize the encodings that preserve every safe correction under future disclosures and determine the minimum alphabet and the size of a universal test family. We construct an equality-query problem in which all encodings preserve passive corrections but the cost of finding evidence grows by an unbounded factor. We then ask when the evidence needed for a decision can reach the observer at all. In a discrete causal medium we derive a residual distinction from locality, freedom of preparation and persistence. A reversible lattice separates exact reconstruction one tick later from identification at the decision itself. We separate the impossibility of permanent immunity from the frequency of realized failures. In a binary history model we characterize when every deterministic predictor has a recurrent structural-loss path, and when recurrence holds almost surely under a fixed law. These conditions are not claims of failure on every execution.
+A controller can keep enough information to evaluate evidence while forgetting how to find it. We characterize the encodings that preserve every safe correction under future disclosures and determine the minimum alphabet and the size of a universal test family. We construct an equality-query problem in which all encodings preserve passive corrections but the cost of finding evidence grows by an unbounded factor. We then ask when the evidence needed for a decision can reach the observer at all. In a discrete causal medium we derive a residual distinction from locality, freedom of preparation and persistence. A reversible lattice separates exact reconstruction one tick later from identification at the decision itself. We separate the impossibility of permanent immunity from the frequency of realized failures. In a binary history model we characterize when every deterministic predictor has a recurrent structural-loss path, and when recurrence holds almost surely under a fixed law. Sections 14B--D reduce the retention and test criteria to set separation and bound partition costs.
 
 \lead{A two-route example}
 A receipt exists at the indicated location or nowhere. A fixed report that distinguishes the receipt from absence permits a correction even if the location name was forgotten. But to retrieve the receipt using only single-location lookups, a controller that forgot the name may have to check both locations. Section 6 proves the exact bound for any number of routes.
@@ -292,7 +292,7 @@ Required: lost successes vs.\ \(k=8\) & 0 & 4 & 6 & 6\\
 Each arm had zero losses relative to the always-NO baseline. Yet removing route information lost six of the full-route model's successes at \(k=1\) in the follow-up. At \(k=4\) the theorem permits a perfect two-probe policy, but the model missed four cases. The bound describes what an optimal policy can achieve, not what this particular policy will do.
 
 \lead{Accounting and limits.}
-We reused byte-identical requests within a capture. Across 192 paired-condition decisions, 123 distinct local calls reported 16,352 input and 1,309 generated tokens. These are not 192 independent observations, evidence of token savings, or an estimate of deployed performance. The intervention changed the menu and prompt together. \href{https://github.com/effacermonexistence/rcc-lean/tree/v1.3.1/experiments/route-memory}{Prompts, actions, locks, usage and replay code} accompany the release.
+We reused byte-identical requests within a capture. Across 192 paired-condition decisions, 123 distinct local calls reported 16,352 input and 1,309 generated tokens. These are not 192 independent observations, evidence of token savings, or an estimate of deployed performance. The intervention changed the menu and prompt together. \href{https://github.com/effacermonexistence/rcc-lean/tree/v1.4.0/experiments/route-memory}{Prompts, actions, locks, usage and replay code} accompany the release.
 
 \newpage
 \topic{07B \quad SEMANTIC FIDELITY}{A structural event is not a wrong bit}
@@ -361,7 +361,7 @@ The seven proposed indicators have different arities. Drift compares objectives 
 \lead{Reclassifying earlier counterexamples.}
 The public-bit examples are permitted bounded successes, not refutations. The old Four example rules out a stronger assertion about an arbitrary restricted task family under simplified assumptions. A hidden feature need not drive the policy. The missing-decoder implication does not establish that global authority is redundant: a time-varying bijection can reconstruct the world at each instant while failing stability. Finally, a response requirement can be satisfied while withholding a commitment.
 
-These models illustrate why replacing an intended assumption by a convenient representation can simultaneously make one part of the argument too weak and another too strong. The \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.3.1/fidelity/ledger.json}{declaration ledger} records the original targets, preserved conditions, omissions and additional premises, including the separate research extensions.
+These models illustrate why replacing an intended assumption by a convenient representation can simultaneously make one part of the argument too weak and another too strong. The \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.4.0/fidelity/ledger.json}{declaration ledger} records the original targets, preserved conditions, omissions and additional premises, including the separate research extensions.
 
 \src{fidelity/lean/RCCConditions}{frameSeparation, pressureCanHold, acquisitionMatters}
 \src{fidelity/lean/RCCFalsification}{observationallyIdentical, causalVersionFails, responsivePair}
@@ -724,7 +724,7 @@ Additional label functions & 26,214 & 0\\
 \bottomrule
 \end{tabular}
 \end{center}
-These checks overlap and are not empirical error rates. The ring check uses one to seven sites; the delay test is a subset. Of the mode models, 8,704 admit the common reference mode. Misapplying its criterion outside that domain gives 304 disagreements, as recorded in the release. The joint import checks \(54+40-17=77\) early declarations, 72 fidelity declarations, 182 observer declarations and 38 new scope results: 369 in all, including lemmas and countermodels.
+These checks overlap and are not empirical error rates. The ring check uses one to seven sites; the delay test is a subset. Of the mode models, 8,704 admit the common reference mode. Misapplying its criterion outside that domain gives 304 disagreements, as recorded in the release. The scope-stage import checks \(54+40-17=77\) early declarations, 72 fidelity declarations, 182 observer declarations and 38 scope results: 369 before the 74 additional declarations in this version, including lemmas and countermodels.
 
 \lead{What would change the assessment?}
 A gain lost while condition \eqref{support} holds, a universal battery with fewer than \(m\) tests under the specified quantifiers, or a depth-\(q\) policy serving \(n>kq\) under the stated probe menu would contradict the respective statements. Report the smallest witness, view and code, permitted readouts or queries, and baseline and candidate outcomes. A paper proving the same result under equivalent definitions would alter the originality assessment even if the proofs remain correct.
@@ -758,7 +758,64 @@ Constant trace & A structural loss necessarily triggers a recorded tag. & These 
 \end{tabular}
 \end{center}
 
-The \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.3.1/scope/COUNTERMODELS.md}{countermodel register} audits individual witnesses and supporting controls against all four conditions. It preserves failures of stronger readings and of auxiliary claims rather than assigning them to the foundation. A stronger interpretation that \emph{is} refuted remains refuted. The record distinguishes proxy premises from original meanings and the operational event from general behavioral signatures.
+The \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.4.0/scope/COUNTERMODELS.md}{countermodel register} audits individual witnesses and supporting controls against all four conditions. It preserves failures of stronger readings and of auxiliary claims rather than assigning them to the foundation. A stronger interpretation that \emph{is} refuted remains refuted. The record distinguishes proxy premises from original meanings and the operational event from general behavioral signatures.
+
+\newpage
+\topic{14B \quad INDEPENDENT REDUCTIONS}{The exact price of a test}
+\lead{Notation}
+Take a finite raw set $R$ of size $m$, a family $H$ of admissible old hazard supports at gains, and tests with at most $k\ge1$ output classes. One test checks equality of entire repairable sets before and after compression. The battery is fixed before the trial. Write $V(R,H,k)$ for its minimum size to detect every detectable loss, infinity if impossible, zero if vacuous. Write $V(m,d,k)$ when $H$ consists of supports of size at most $d$. No restriction is imposed on the new support.
+
+\lead{Theorem 2, reduced}
+A controller can fix a gain iff no hazard has the same observation: necessity follows from the single shared decision and sufficiency by accepting just that fibre. Let $B$ and $M$ be the hazard values at the old and new views of a gain with raw value $a$. A deterministic disclosure puts $a$ in a cell $U$. Loss occurs iff $U$ misses $B$ and meets $M$. Equivalently, for some $b\in M$,
+\[
+                     \{a,b\}\subseteq U\subseteq R\setminus B.
+\]
+For a freely chosen cell this is the consistency of two positive and $|B|$ negative literals. Either positive may already be blocked. Otherwise an indicator witnesses loss. This is an elementary reduction, not a new satisfiability theorem.
+\src{independent-proofs/Reduction}{selector, loss, robust; no old conclusion used}
+
+\lead{Theorem 5, generalized}
+A family detects all such losses iff for each $B\in H$ and $a,b\notin B$, possibly equal, some test realizes a cell in this interval. Indeed a loss supplies this demand. Conversely put one gain $a$ and one hazard for each $z\in B$ at zero, put one hazard $b$ at one and merge. Its only gain is lost precisely by tests meeting this demand. The demand is feasible by the two-point indicator. Without the ability to realize these trials, the converse need not hold.
+\src{independent-proofs/Reduction}{oldSupport, realization, universal, originalFive}
+
+For unrestricted supports this forces every singleton and every pair as exact cells. As rows, these are precisely simultaneous lopsided families of types $(m,1,m-1)$ and $(m,2,m-2)$, for $m\ge2$. But a test is a partition, not one row. Counting every row separately would overstate the lower bound.
+\newpage
+\topic{14C \quad PARTITION COST}{When can demands share a test?}
+A batch fits a test iff contracting its required equalities leaves a $k$-colorable conflict graph. Put an edge between a positive endpoint and each forbidden point; loops exclude feasibility. Colors pull back to valid labels and labels descend to colors. Equivalently $V$ is the chromatic number of the hypergraph whose vertices are demands and whose edges are minimal infeasible batches. Assign each demand to a witnessing test; conversely realize each independent batch separately. A singleton obstruction means infinity.
+\src{independent-proofs/Families}{partitionCost and quotient: assignment and factorization}
+
+\lead{Exact dense costs (hand)}
+For $m,k\ge2$, put $T=m(m+1)/2$. If $d\ge m-1$ then
+\[
+ V=\begin{cases}
+ m & m<2k,\\
+ m-1+\ceil{m/(k-1)} & m=2k,\\
+ \ceil{T/(k-1)} & m>2k.
+ \end{cases}
+\]
+An anchor belongs to $m$ distinct required cells. Below $2k$ use the orbits of $x\mapsto i-x$ modulo $m$ for every $i$. At most two fixed points give at most $\lfloor m/2\rfloor+1$ cells. At equality every test containing a singleton has at most $k-1$ useful cells. At least $s=\ceil{m/(k-1)}$ such tests occur, so $qk\ge T+s$, yielding $m-1+s$ tests after rounding. Use $m-1$ perfect matchings and $s$ rounds of singleton groups with residual cells.
+
+Above $2k$ every partition needs a residual cell. Add a dummy vertex for singletons. Properly edge-color $K_{m+1}$ with $\ceil{T/(k-1)}\ge m+1$ colors. Standard round robin suffices: on even order rotate all but one vertex, pairing symmetric positions and the center with the fixed vertex; on odd order remove a vertex. Balance any two classes differing by two or more by swapping on an alternating path favoring the larger one. Squared sizes decrease. Each class now has at most $k-1$ edges. Delete the dummy endpoint and add a residual cell. \done
+
+For $d=m-2\ge1$, only pairs are forced and they suffice by extending singletons. Use $K_m$ instead. The cost is $m-1$ for even $m\le2k$, $m$ for odd $m<2k$, and $\ceil{\binom m2/(k-1)}$ above. Matching size and residual capacity give the lower bounds.
+\src{independent-proofs/Binary}{Boolean saturation from five symbols: triangular cost}
+\newpage
+\topic{14D \quad SPARSE SUPPORTS}{Coincidence patterns and sharper bounds}
+For a fixed anchor $a$, write $S_b$ for coordinates on which $b$ agrees with $a$. Every $b\ne a$ must have a coordinate in $S_b$ outside the union of the $S_z$ for $z$ in any disjoint support of size at most $d$. In particular if $d\ge1$ the $m-1$ sets are incomparable. Sperner gives
+\[
+ m-1\le\binom{q}{\lfloor q/2\rfloor}.
+\]
+We independently verify the numerical inequality by chain decomposition. One anchor is insufficient: $00,01,10$ at $00$ passes incomparability but the other two words never coincide. For $m\ge3,d=1$ the full problem is exactly wide-sense 2-frameproof coding: every coalition of size one or two has some unanimous symbol different from any specified outside word.
+\src{independent-proofs/Antichains}{chainCover, sperner, anchored, numerical}
+
+A random fair binary test hits a disjoint demand $(A,B)$ with probability $2^{1-|A|-|B|}\ge2^{-d-1}$. A union bound over at most $(m+\binom m2)\sum_{j=0}^{\min(d,m)}\binom mj$ demands gives the matching $O(\log m)$ order for fixed positive $d$. For $d=0$ one constant suffices on a nonempty domain. For $k=1$ a nonempty forbidden singleton and a different positive point are fatal.
+\src{independent-proofs/Trials}{finite product/union bound; specialization by hand}
+
+\lead{A thousand words}
+For $m=1000,d=1,k=2$ the preceding bounds give 13 to 70. A split into two projections yields a star forest: three edges in a path would put the middle word between the others. Each star's leaves in the other projection must themselves be frameproof. Maximizing the two leaf counts recursively bounds the number of words of length 18 by 998. For the other direction, puncture a binary cyclic code of length 31. An explicit dimension-ten basis and a separate check of all 500,500 singleton and pair intersections give
+\[
+                        19\le V(1000,1,2)\le30 .
+\]
+See the \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.4.0/verification-complexity/README.md}{proof and finite certificates} for the recursion, construction, growing regimes, and links to Fomin et al., Abdi--Bshouty, Zhao--Zhang and Chubenko--Kurz. These are not claimed record bounds. The separate \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.4.0/paper/rsi.pdf}{RSI paper} addresses the additional constraint of deadlines.
 
 \newpage
 \topic{15 \quad CONCLUSION}{Evidence, access and timing}
@@ -803,11 +860,11 @@ The links below give the mathematical context for the report. The accompanying s
 \end{thebibliography}
 }
 \lead{Materials.}
-\href{https://github.com/effacermonexistence/rcc-lean/tree/v1.3.1}{Versioned source} includes the proof inventory, source digests, the finite enumerators, a JSON challenge tool, and more detailed prior-work notes. RCC and REVAS label the source framework and its adoption rule; the report is self-contained.
+\href{https://github.com/effacermonexistence/rcc-lean/tree/v1.4.0}{Versioned source} includes the proof inventory, source digests, the finite enumerators, a JSON challenge tool, and more detailed prior-work notes. RCC and REVAS label the source framework and its adoption rule; the report is self-contained.
 
 \lead{Contribution and credit.}
 Ben Bae (OmarAGI) supplied the RCC concept, clarified the hierarchy of Collapse and directed the research. Lua (AI collaborator) assisted with formalization, Lean proofs, counterexamples, literature comparison, experiments and writing. Proof checking does not determine historical priority or replace independent peer review.
 
 {\small\textbf{Ben Bae \textperiodcentered{} Lua (AI collaborator) \textperiodcentered{} Omar AGI.}
-Report: \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Code: \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.3.1/LICENSE}{MIT}.}
+Report: \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Code: \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.4.0/LICENSE}{MIT}.}
 \end{document}

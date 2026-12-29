@@ -1,0 +1,32 @@
+# Independent reduction audit · RCC 1.4.0
+
+Ben Bae (OmarAGI) · Lua (AI collaborator) · Omar AGI
+
+[Lean](../independent-proofs/Reduction.lean) · [cell calculus](../independent-proofs/Cells.lean) · [scope](../scope/README.md) · [prior art](../prior-art/README.md)
+
+## Which baseline?
+
+The comparison is with [1.3.0](https://github.com/effacermonexistence/rcc-lean/tree/e73065152b866722a04a82b9d1cdc6839390a632), not with a moving main. The [inventory](../verification/evidence/v130-inventory.json) accounts for 152 tracked files including metadata, human and machine documentation, source, controls, logs, paper and nested archive. The baseline [kernel graph](../boundary/evidence/kernel.json) includes definitions, proof auxiliaries and compiler entries. The historical checker was run in a fresh directory; see [output](../verification/evidence/v130-replay.txt). Counts are by unique declaration, not physical copies. The [1.3.1](https://github.com/effacermonexistence/rcc-lean/tree/dca96285f5d868659b09e59c236f6713a5f863c8) parent [also passed](../verification/evidence/v131-replay.txt). Its quantifier correction and all earlier Lean modules remain. Dependency checks on the new proofs are transitive. An import gives access to definitions, not evidence of reliance on earlier conclusions.
+
+## Theorem 2: no residual satisfiability theorem
+
+Fix a population of states, trial (old answer, proposed answer, validity predicate), old view v, deterministic code c, common raw source r and a particular gain s. A gain changes an invalid answer to a valid one. A hazard does the reverse. No assumption on points where neither happens. The controller takes just the two available actions, with arbitrary deterministic functions of its input; there is no computability requirement. Correctness is pointwise, not in expectation.
+
+1. A gate fixing s must take the candidate throughout its observation fibre. Any hazard in that fibre contradicts safety. Conversely, accept just that fibre. Thus exactly the hazard-free gains are repairable. This is proved from the delivery definition in `selector`.
+2. Let x=v(s), a=r(s). B contains raw values of hazards at x. M contains raw values of hazards at any y with c(y)=c(x); B is a subset of M. Under any deterministic disclosure f, put U={z : f(z)=f(a)}. Repair before is equivalent to U missing B. Repair after is equivalent to U missing M. No repair can appear after coarsening. Thus **loss at s iff U misses B and meets M**. For the whole trial take an existential over gains. Removing the gain restriction is invalid.
+3. Choose b in U intersect M. The condition becomes {a,b} ⊆ U ⊆ R minus B. Conversely any such cell loses s. For an indicator assignment u these are precisely the two positive literals and the negative literals indexed by B, a finite conjunction for finite B. A bit assignment exists iff neither endpoint belongs to B, including a=b. Any such U is a cell of its own indicator. This is consistency of a partial assignment, not general SAT hardness. If f is fixed, U is fixed too.
+4. Negating loss for **all** binary disclosures gives, for every gain and every merged hazard b, **a belongs to B or b belongs to B**. This is exactly the original `Covered`, proved by `robust`. The same endpoint condition excludes loss for every alphabet by `loss`. For a gain with a outside B the condition reduces to M ⊆ B; for a in B it imposes nothing. Without arbitrary two-cell probes necessity need not hold.
+
+**Scope.** No finiteness, independence, randomness, or physical interpretation is needed. The application-specific step is identifying hazard-free corrections as the invariant. Neither the resulting set identity nor elementary Boolean consistency is new.
+
+## Theorem 5: both directions, including arbitrary admissible supports
+
+Take any family H of sets of raw values. Restrict **only** the old support at each gain to belong to H, not the enlarged support and not every hazard-only view. Tests are fixed before choosing the trial. A test answers whether the entire before/after repairable sets agree. Universal means passing all tests implies passing every deterministic disclosure, not that every loss must be found by the same test.
+
+* Sufficiency. A loss under some disclosure supplies s,a,b,B with both endpoints outside B. Any test having a cell containing a,b and avoiding B produces a loss on that same gain. A separating battery therefore detects the experiment.
+* Necessity. Given an admissible triple a,b,B, use one gain with raw a and one hazard for each member of B at observation zero. Add a single hazard of raw b at observation one. Map both views to a unit. Make the old answer false and candidate true; only the gain wants true. Directly, old support at the only gain equals B, and this trial loses iff the test makes a,b coincide away from B. Its indicator witness exists even if B is empty or a=b. If no battery row does so, this trial passes them all but fails that witness. See `oldSupport`, `realization` and `universal`. Necessity needs a trial class rich enough to realize these obstructions; a fixed known experiment need not require the universal battery.
+* Unrestricted H. Take B to be the complement of {a,b}. The intervening cell can only be {a,b}. Conversely those exact cells serve all smaller disjoint supports. This is `originalFive` against the historical `Universal` and `Hits` types. As an **unpacked set family** these are exactly both lopsided requirements (m,1,m−1) and (m,2,m−2) for m≥2. The first alone applies at m=1; neither at m=0. Individual cells and whole tests have different prices.
+
+## Assumptions that did not enter
+
+The four framework conditions explain a research motivation; neither reduction needs them. In the observation submodel a shared indistinguishable pair matters only if a required decision separates it. The [Q1–Q7 audit](../scope/README.md) keeps structural incompleteness, absence of a universally correct policy, persistent exposure, arbitrarily late losses, one recurrent trajectory, all trajectories and a specified almost-sure law separate. For example, for each deterministic predictor there can be a different bad input without a common bad input against all predictors. Being obliged to decide, admitting an adversarial continuation, and assigning it nonzero probability are separate assumptions. These distinctions also apply when the decision is to install a successor.

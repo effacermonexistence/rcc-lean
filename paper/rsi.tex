@@ -1,0 +1,173 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=0.97in,bottom=0.93in,left=1.05in,right=1.05in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{accent}{HTML}{8A264A}
+\definecolor{ink}{HTML}{172431}
+\definecolor{muted}{HTML}{45576A}
+\hypersetup{pdftitle={Verification Limits of Recursive Self-Improvement},pdfauthor={Ben Bae (OmarAGI); Lua (AI collaborator)},pdfsubject={Information requirements and certified intelligence, v1.4.0},linkcolor=accent,citecolor=accent,urlcolor=accent}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.7pt}
+\renewcommand{\arraystretch}{1.22}
+\setlength{\emergencystretch}{1.6em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{accent}\textbf{RCC}\quad\color{muted}Verification limits of recursive self-improvement}
+\fancyhead[R]{\small\sffamily\color{muted}Research note \enspace 1.4.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}OmarAGI \enspace / \enspace Lean 4.19.0}
+\fancyfoot[R]{\footnotesize\sffamily\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\topic}[2]{\par{\small\sffamily\bfseries\color{accent}#1}\par\vspace{1pt}{\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\lead}[1]{\par{\sffamily\bfseries\color{ink}#1}\quad}
+\newcommand{\id}[1]{\texttt{\small #1}}
+\newcommand{\src}[2]{\par{\footnotesize\sffamily\color{muted}Lean\quad\href{https://github.com/effacermonexistence/rcc-lean/blob/v1.4.0/#1.lean}{\texttt{#1.lean}}\quad #2}\par}
+\newcommand{\yes}{\mathsf{true}}
+\newcommand{\no}{\mathsf{false}}
+\newcommand{\botv}{\bot}
+\newcommand{\Rset}{\mathcal R}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\done}{\hfill\(\square\)}
+\begin{document}
+\color{ink}
+\thispagestyle{plain}
+{\small\sffamily\bfseries\color{accent}RCC \enspace / \enspace OMAR AGI\hfill RESEARCH NOTE \enspace 1.4.0}
+\par\vspace{16pt}
+{\fontsize{24}{28}\selectfont\bfseries Verification Limits of Recursive\\Self-Improvement\par}
+{\large\color{muted}Information Requirements, Growth Rates, and the\\Boundaries of Certified Intelligence\par}
+\vspace{8pt}
+{\large\bfseries Ben Bae}\enspace{\sffamily OmarAGI}\par
+{\small\sffamily With Lua (AI collaborator)\enspace / \enspace 29 December 2026\enspace / \enspace
+\href{https://github.com/effacermonexistence/rcc-lean/tree/v1.4.0}{Proofs and experiments}}
+\par\noindent{\color{accent}\rule{\linewidth}{0.9pt}}
+\lead{Abstract}
+An agent can propose a change faster than it can certify that change. Three different limits arise. Some facts are not observable. Some can be checked but require more work than is available. Others can be communicated within every separate cumulative bit budget, yet not in a single stream respecting all decision deadlines. We characterize the third obstruction by an integer allocation problem. Within a bounded population-to-channel ratio, with bounded channel alphabet, bounded initial information is possible exactly when the reduced ratios take only finitely many values. A binary stream and a schedule of one or three possible verdicts per round exhibit unbounded initial advice costs. We give finite bounds, distinguish earlier geometric results, and give counterexamples to a universal verification slowdown.
+
+\lead{One example}
+At depths zero through five the numbers of possible decision histories are
+\[
+1,\quad 1,\quad 3,\quad 3,\quad 9,\quad 27 .
+\]
+Every entry fits the binary budget $2^t$. But in the final round each of nine histories needs three extensions, so each needs at least two distinct four-bit prefixes. Eighteen prefixes do not fit in sixteen. Looking at the last deadline alone misses the obstruction. The minimum is two initial choices, or one extra bit. This is not a claim that a single yes/no decision needs more than one trusted answer bit.
+
+\lead{Reading the results}
+Sections 1--3 concern a single decision, work and throughput. Sections 4--6 treat irreversible deadlines. Section 7 separates correctness from trust. The symbols S1--S7 label results, not priority claims. Proof links distinguish Lean statements from hand arguments and finite computations. This is a mathematical model, not a measurement of an AI laboratory.
+\newpage
+\topic{01 \enspace / \enspace A single decision}{What must the verifier learn?}
+Write $S_n$ for a system that proposes a successor, not necessarily for an adopted release. Fix admissible worlds $W$, including hidden test outcomes and future contingencies relevant to a specified horizon. Let $C_n(w)$ belong to a preordered task space; for example use inclusion of solved tasks under fixed budgets. Improvement means $C_n\preceq C_{n+1}$ but not conversely. Preservation allows equivalence. Incomparable capabilities are not strict improvements. Require also a separate invariant $J_n(w)$ for safety. Let $a_n(w)$ be the required verdict: normally the bit for safe strict improvement, sometimes the identity of a required safe action.
+
+The internal view $I_n(w)$ includes all information actually available by the decision, including the proposed patch. $E_n(w)$ is a specified additional observation. Soundness means no false approval; completeness means every qualifying proposal is approved. Verified improvement is true improvement accepted by a sound check in this model. Universal means for all admitted worlds and proposals; relative guarantees restrict that domain. A system can always refuse without being complete.
+
+\lead{S1. Exact information}
+At a fixed stage write $I,a$ for the view and verdict. An exact decoder exists iff $a$ is constant on every fibre of $I$ (take a default off the image). If the provider observes the whole world, knows the view, and can send a trustworthy message without computational limits, the minimum worst-case fixed-length additional information on a nonempty finite domain is
+\[
+V(n)=\left\lceil\log_2\max_x |\{a(w):I(w)=x\}|\right\rceil .
+\]
+Distinct verdicts in a fibre require distinct messages. Number the verdicts separately in each fibre; the same numbers can be reused. For binary verdicts the answer is zero or one bit. An oracle giving the correct bit need not be affordable or credible.
+
+If the encoder sees only $E$, form a graph on evidence values. Join $E(w),E(w')$ for the same $I$ but different verdicts. A loop means impossibility; otherwise the minimum alphabet is the chromatic number. A usable encoder is a coloring by necessity; equal view and color force equal verdict by sufficiency. This is zero-error functional coding, not a new coding principle. A deterministic simulation, transcript, or agent team using only $I$ cannot split a mixed fibre. A fresh distinguishing signal can; statistical independence is neither necessary nor sufficient.
+\src{independent-proofs/Certification}{criterion, feasible, zeroError, internal, ambiguousHold}
+\newpage
+\topic{02 \enspace / \enspace Error and work}{One bit may take many inspections}
+\lead{S2. Average and bounded error (hand)}
+With finite worlds, known law and no extra message, the minimum error is $1-\sum_x\max_y P(I=x,a=y)$: choose each modal verdict. With a full-world trusted sender and $L$ labels replace the maximum by the mass of the $L$ largest entries at each $x$; no decoder can output more than $L$ different verdicts there and indices attain the bound. Thus the smallest $L$ achieving error $\epsilon$ is exact. Worst-case randomized error with $r$ possible verdicts in a fibre is at least $(1-L/r)_+$: fix all coins, one representative per verdict, then average. Uniformly sample a shared list of $\min(L,r)$ verdicts and transmit the index when present. On a miss send a default list index. This attains the bound with shared coins independent of the world. For $L=1$ and a binary clash the bound is $1/2$; a zero-false-approval requirement forces withholding on the mixed fibre.
+
+Under a common prior, with view at both ends and prefix-free codes within each fibre, expected length lies between $H(a\mid I)$ and $H(a\mid I)+1$ bits (strict upper bound): apply Kraft and Gibbs per fibre and use rounded negative log probabilities on the support. A singleton needs no bits. These are different cost models, not the cost of discovering or proving an answer.
+
+\lead{S3. Independent point checks}
+A proposed edit changes one flag and may affect $m$ protected tasks. Every vector in $\{0,1\}^m$ is possible. Inspection reveals one coordinate. Exact approval requires all ones. The all-good path must inspect every coordinate: if it skips $i$, flip just $i$ and the transcript remains unchanged. Scanning attains $m$. This is a decision-tree result; an aggregate proof changes the oracle. Under uniform independent bits, optimal expected cost is $\sum_{i=0}^{m-1}2^{-i}$ because an all-good prefix forces continuation and a first zero suffices. A two-sided error cap $\epsilon<1/2$ needs at least $(1-2\epsilon)m$ expected reads on all ones. Couple the all-good and single-bad runs with identical coins: the acceptance gap cannot exceed the probability of querying that coordinate. Equality holds by scanning with probability $1-2\epsilon$, otherwise guessing a fair bit. No computational hardness assumption is used.
+\src{independent-proofs/QueryCost}{unread, necessary, enough, optimal: deterministic part}
+\newpage
+\topic{03 \enspace / \enspace Time and work}{When does a backlog persist?}
+Define $T_i,K_i$ as elapsed time and elementary work to produce a proposal; $T_v,K_v$ as elapsed service time (excluding time waiting in queue) and work to certify or reject under a fixed access model, error contract and processor budget. State whether costs are realized, expected or optimal worst-case. For minimization use a fixed policy or a Pareto frontier: separate minima need not be simultaneously attainable. Infeasible verification has cost infinity. For each positive denominator, $R_T=T_v/T_i$ and $R_K=K_v/K_i$.
+
+\lead{S4. Independent schedules}
+For either ratio $v/i$, divergence to infinity is equivalent to eventually exceeding each integer multiple: $\forall r\,\exists N\,\forall n\ge N,\ v_n>r i_n$. For convergence to zero interchange the roles for positive costs. A permanent strict bottleneck requires only eventual $v_n>i_n$; the first such tail starts just after the last exception, or at zero. A single crossing does not suffice. With one synchronous processor, require $i_n$ serial construction steps and $m_n$ inspections from S3, and consider the all-good trace. Then both ratios equal $m_n/i_n$. A proposal can be a constant-size toggle enabling an independently prepared module. A mandatory construction chain can instead be long. Use $i_n=1,m_n=n+1$ for divergence, reverse for zero, $m_n=2i_n$ for constant, alternate $1,2$ for bounded oscillation, and alternate $n+1,1$ with denominator one for divergent peaks but no permanent crossing. Hidden irrelevant bits can persist throughout. With $p_n$ parallel reads, time is $\lceil m_n/p_n\rceil$ ticks by capacity and batching; work remains $m_n$. No ratio law follows from incomplete access alone.
+
+\lead{S5. Asynchronous service}
+Let $a_t$ be incoming verification work and $c_t$ usable capacity, arrivals first. For divisible, preemptible, work-conserving service with no precedence or setup loss,
+\[
+B_0=0,\quad B_{t+1}=(B_t+a_t-c_t)_+,\quad
+B_t=\max_{0\le s\le t}\sum_{j=s}^{t-1}(a_j-c_j).
+\]
+Induction: extend every old window and add the empty one. Uniform boundedness iff all interval excesses have a common finite upper bound. Excess at least one per tick after $N$ gives linear growth. Equal long-run averages are insufficient: take alternating overload and idle blocks of lengths $1,1,2,2,\ldots$, arrivals 2 then 0 against unit service. Peaks grow without bound.
+\src{independent-proofs/Service}{window, stable, overload, threshold: integer work}
+\newpage
+\topic{04 \enspace / \enspace Sequential evidence}{Counting prefixes is not enough}
+Consider a stream of required verdicts. At depth $t$ each history has $b_t\ge1$ possible next verdicts. Every continuation is admissible. The decoder must output each verdict irreversibly by that deadline, with no informative side channel. A trusted sender may know the entire sequence in advance. It sends one of $K$ initial messages and then one of $r_t\ge1$ symbols at each step. The decoder can remember everything. We charge capacity, not expected length. This covers choosing exactly one safe successor among several immediately proposed alternatives; it does not lower-bound a single binary verdict conveyed over one fresh bit per round.
+
+\lead{S6. Exact minimum}
+For horizon $h$, set $w_h=1$ and work backwards:
+\[
+w_t=\left\lceil b_t w_{t+1}/r_t\right\rceil,\qquad K_{\min}=w_0 .
+\]
+A slot is a distinct received prefix. At a node with $u$ slots there are $r_t u$ extensions. Different verdicts require disjoint extensions. Each child needs at least $w_{t+1}$ slots by induction. Conversely divide the extensions into groups of that size and recurse. Unused extensions need not be used. Encode by choosing a leaf slot and tracing it back; the decoder follows the groups. Uneven allocations cannot improve the bound. For irregular trees replace the product by the sum of the individual child requirements. This last generalization is by hand.
+\src{independent-proofs/Slots}{optimal: disjoint finite child slots, binary channel}
+\src{independent-proofs/Deadline}{exactBudget: homogeneous scalar recursion}
+
+\lead{Information timing}
+A causal sender who first learns the next verdict at that deadline cannot exploit preallocation for unknown continuations. For the unrestricted product tree with no lookahead, a fixed earlier history has one deterministic sent prefix; all $b_t$ children must fit the next $r_t$ options. Thus $b_t\le r_t$ at each step is necessary and sufficient. Random coins with exact success on all finite inputs do not improve a finite lower bound: fix coins good for all those inputs. At the other extreme, if all verdicts need only be recovered at the end, $K\prod r_t\ge\prod b_t$ suffices by enumeration. The intermediate stream model is deliberate.
+
+\lead{A simple remedy}
+If $r_t=2$ and $b_t\le3$, an extra bit on every three-way branch suffices even without lookahead. That does not show it is necessary for an anticipatory sender. For a fixed horizon the sharp initial cost is $\lceil\log_2 w_0\rceil$ bits, not $w_0$ bits.
+\newpage
+\topic{05 \enspace / \enspace Infinite schedules}{A divisibility criterion at capacity}
+Write $P_0=D_0=1$, $P_{t+1}=P_tb_t$, $D_{t+1}=D_tr_t$. An infinite slot plan assigns positive integers $u_t$ with
+\[
+ b_tu_{t+1}\le r_tu_t .
+\]
+A uniform finite bound on the initial slots of all finite horizons is equivalent to such a plan. Indeed $P_tu_t\le D_tu_0$ bounds each coordinate on the finite optimal allocations. Take a diagonal subsequence stabilizing every fixed prefix. Conversely restrict the plan. Choose the same slot allocations recursively for all depths. For each infinite verdict sequence, the finite compatible prefixes form a finitely branching tree with nodes at all depths; an infinite path exists. These compactness steps presume no computability requirement.
+
+\lead{S7. Band criterion}
+Suppose $D_{t+1}\le L P_t$ for a common positive integer $L$. Then a finite initial budget exists if and only if
+\[
+ \exists K\in\mathbb N_{>0}\quad \forall t,\qquad P_t\mid K D_t .
+\]
+Equivalently the reduced numerators of $P_t/D_t$ have a common multiple. In particular when the positive ratios are bounded above and below and channel radices are bounded, a finite budget exists iff the ratios take finitely many values: bounded numerators and a positive lower bound also bound the denominators.
+
+\lead{Proof}
+The potential $P_tu_t/D_t$ never increases. Every strict step costs at least $P_t/D_{t+1}\ge1/L$, so there are only finitely many. From some $T$ onward it is constant. Thus $K=P_Tu_T$ satisfies $K D_t=P_t u_t D_T$ on the tail and the required divisibility before $T$ by nested products. Conversely $u_t=K D_t/P_t$ is an exact integral schedule. The clearing multiplier need not be the minimum initial budget. For example two rounds with fanouts $1,3$, then identical binary growth, needs one initial slot even though clearing $3/4$ requires a multiple of three. \done
+\src{independent-proofs/Band}{potential, eventuallyExact, bandCriterion: path equivalence}
+
+\lead{Falsifier outside the band}
+With $b_t=2,r_t=3$ forever, $u_t=1$ works, yet $2^t$ cannot divide $K3^t$ for fixed $K$. Slack can pay for rounding forever. Without any band assumption the finite recurrence and uniform boundedness criterion still apply.
+\newpage
+\topic{06 \enspace / \enspace Finite lower bound}{Logarithmic extra bits despite spare prefixes}
+Set $r_t=2$. Take $b_t=3$ if $3P_t\le2^{t+1}$ and $1$ otherwise. Then
+$2^t/3\le P_t\le2^t$ by induction. In fact $P_t$ is the largest power of three at most $2^t$. The ratios are distinct, so S7 excludes **every fixed** initial budget, even with advance knowledge. Every standalone cumulative deadline fits.
+
+\lead{Finite obstruction}
+If $K$ slots work to depth $h$ and $2^\ell>3K$, then
+\[
+                   h < (6K+1)\ell .
+\]
+Use the minimal allocation. The potential argument gives $w_t\le3K$ and at most $6K$ strict steps. On $\ell$ consecutive exact steps the product of the branch factors is odd, so $2^\ell$ divides the positive terminal multiplicity of that block. This contradicts $w_t\le3K$. Consequently every disjoint block of length $\ell$ contains a strict step. \done
+\src{independent-proofs/Deadline}{band, noWaste, potential, block, obstruction}
+\src{independent-proofs/Slots}{fixedBudgetImpossible}
+
+Rounding costs at most $P_t/2^{t+1}\le1/2$ per step, so $w_0\le1+h/2$. Taking $\ell=\lfloor\log_2(3K)\rfloor+1$ gives $w_0=\Omega(h/\log h)$ at optimum. In bits this is $\log_2 h-O(\log\log h)$ to $\log_2 h+O(1)$, hence ratio to $\log_2 h$ tends to one. The sharper order of the slot count is not settled here.
+\begin{center}\small
+\begin{tabular}{@{}r|rrrrrrrr@{}}
+Horizon &4&5&8&16&64&256&1,024&4,096\\
+\midrule
+Initial slots &1&2&3&4&12&41&151&593\\
+Initial bits &0&1&2&2&4&6&8&10\\
+\end{tabular}
+\end{center}
+\lead{Prior reduction}
+The infinite impossibility in this example also follows from Balka and Keleti, \href{https://arxiv.org/pdf/2308.02639}{Theorem 7.7}. Model binary and ternary paths by Cantor sets with ratios $1/4$ and $1/9$, both of dimension $1/2$ with strong separation. By binary depth $t$ the stream outputs $\lfloor t\log_3 2\rfloor$ ternary digits. A bounded initial prefix therefore gives a Lipschitz surjection (extend unused cylinders by repeating a valid continuation). But $1/9$ is not a power of $1/4$. We claim no priority for that obstruction. Their qualitative stationary criterion does not itself state our finite $K,h$ estimate.
+\newpage
+\topic{07 \enspace / \enspace Trust and limitations}{Which improvements can be certified?}
+\lead{A finite trust anchor}
+For systems $S_n$ and verifiers $V_n$, suppose a fixed checker validates a base invariant and each proof that an accepted transition preserves it. Induction suffices for every finite prefix. Neither equality of source and binary nor the correctness of the specification is implied by this induction. Checking the checker can shift a trust assumption, not remove the need to justify it. With no base, even an infinite chain of valid implications permits all its propositions to be false. A sound checker may be incomplete. A separately authored checker with the same view cannot resolve an information clash.
+\src{independent-proofs/Certification}{trustedChain, circular, infiniteProgress, ceiling}
+
+\lead{Constructive and negative examples}
+An agent appending a certified solver for one previously unsolved independent task per generation gives a strict inclusion chain; on a domain where each extension is known correct no external evidence is needed. A bounded integer rank precludes infinitely many strict increases. A mixed fibre admitting both a safe and a damaging successor with the same report permits safe refusal, not sound and complete adoption. An authenticated distinguishing label restores the exact bit in that toy model. The point-inspection example permits perfect verification but may outrun service. A growing queue alone need not prevent infinitely many completions. An absolute deadline or a bounded queue with no throttling changes that conclusion.
+
+\lead{What this cannot establish}
+RCC (Recursive Collapse Constraint) motivates considering observers with internal opacity, external blindness, local frames and pressure to decide. None of these words specifies a task, query oracle, deadline, or service curve. We neither prove that every intelligence encounters a bottleneck nor show that a particular AI system can grow without bound. A guaranteed inability to decide across a pair does not imply infinitely many errors on any particular execution. Self-authored tests can uncover consequences of already available information; a new observation may be essential when consequences differ across identical inputs.
+
+\lead{Companion material}
+The \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.4.0/self-modification/README.md}{technical appendix} gives deployment tests, independence conditions and regime comparisons. The \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.4.0/prior-art/README.md}{literature matrix} compares coding, queueing, reflection and oversight. No proprietary system or laboratory was measured. Ben Bae supplied the concept and research direction. Lua assisted with mathematics, proofs, experiments, literature comparison and exposition. Lean checks formal claims, not credit, priority or empirical fidelity.
+
+{\small Ben Bae \textperiodcentered{} Lua (AI collaborator) \textperiodcentered{} Omar AGI. Report: CC BY 4.0. Code: MIT.}
+\end{document}

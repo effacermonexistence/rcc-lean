@@ -6,7 +6,13 @@
 
 > 判断の時点で利用できるすべての情報を合わせても二つの状況を区別できず、しかも正解が異なるなら、その情報だけを使って両方で正解を保証する規則は存在しません。
 
-**Ben Bae**（OmarAGI）· **Lua**（AI 共同作業者）· [技術報告 v1.3.1 · 英語版 PDF](paper/rcc.pdf) · [理論の解説](RCC.ja.md) · [検証方法](REPRODUCE.md)
+**Ben Bae**（OmarAGI）· **Lua**（AI 共同作業者）· [技術報告 v1.4.0 · 英語版 PDF](paper/rcc.pdf) · [理論の解説](RCC.ja.md) · [検証方法](REPRODUCE.md)
+
+## v1.4.0 · 改善は検証より速く進み得るか
+
+条件によっては可能です。一つの変更でも、保護対象すべての検査が必要になり得ます。最終的な判定履歴が27通りなら5ビットに収まりますが、第4段階の期限に18通りが必要なら4ビットでは足りません。すべての知能が必ず減速するという主張ではありません。
+
+[RSI · PDF](paper/rsi.pdf) · [한국어 해설](REPORT.ko.md) · [Theorems 2 & 5](reductions/README.md) · [V(m,d,k)](verification-complexity/README.md) · [Partition costs](partition-separation/README.md) · [RSI model](self-modification/README.md) · [Prior art](prior-art/README.md) · [Falsification](counterexamples/README.md)
 
 ## なぜ「再帰的崩壊制約」なのか
 
@@ -101,18 +107,20 @@ $$
 
 ## Lean による検証
 
-**Lean 4.19.0 · 50 モジュール · 重複を除いた公開定理宣言 369 件。** 補題や反例を含む宣言数であり、独自の発見の数ではありません。
+**Lean 4.19.0 · 62 モジュール · 重複を除いた公開定理宣言 443 件。** 補題や反例を含む宣言数であり、独自の発見の数ではありません。
 
-v1.3.0 の 331 件を維持し、38 件の宣言と 12 組の対照試験を追加しました。監査表の 85 項目には対照例も含まれ、すべてが反例という意味ではありません。
+**v1.4.0:** 369 + 74 = 443 · [N0–N5](prior-art/ORIGINALITY.md) · [JSON](prior-art/classification.json)
 
-[全宣言の索引](scope/INDEX.md) · [公理への依存](scope/evidence/axioms.json) · [ビルド記録](scope/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [v1.3.1 を入手](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.3.1)
+**v1.3.1:** v1.3.0 の 331 件を維持し、38 件の宣言と 12 組の対照試験を追加しました。監査表の 85 項目には対照例も含まれ、すべてが反例という意味ではありません。
+
+[全宣言の索引](verification/INDEX.md) · [公理への依存](verification/evidence/axioms.json) · [ビルド記録](verification/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [v1.4.0 を入手](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.4.0)
 
 ## 再現と反証
 
 Git、Python 3.9 以上、Lean 4.19.0 を用意し、固定した研究リリースを検証します。
 
 ```sh
-git clone --branch v1.3.1 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
+git clone --branch v1.4.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
 cd rcc-lean
 python3 verify.py
 ```

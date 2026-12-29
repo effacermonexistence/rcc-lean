@@ -6,7 +6,13 @@
 
 > 如果在做决定时，所有可用的信息渠道都无法区分两种情况，而两者要求不同的答案，那么仅凭这些信息，任何规则都无法保证两次都答对。
 
-**Ben Bae**（OmarAGI）· **Lua**（AI 协作者）· [技术报告 v1.3.1 · 英文 PDF](paper/rcc.pdf) · [理论详解](RCC.zh-CN.md) · [验证方法](REPRODUCE.md)
+**Ben Bae**（OmarAGI）· **Lua**（AI 协作者）· [技术报告 v1.4.0 · 英文 PDF](paper/rcc.pdf) · [理论详解](RCC.zh-CN.md) · [验证方法](REPRODUCE.md)
+
+## v1.4.0 · 改进能比验证更快吗？
+
+在特定条件下可以。一次修改可能需要逐一检查全部受保护的任务。即使五位能容纳最终的27种判定历史，第四个截止点也可能需要18种不同的前缀，而四位只能提供16种。这并不意味着所有智能系统都必然减速。
+
+[RSI · PDF](paper/rsi.pdf) · [한국어 해설](REPORT.ko.md) · [Theorems 2 & 5](reductions/README.md) · [V(m,d,k)](verification-complexity/README.md) · [Partition costs](partition-separation/README.md) · [RSI model](self-modification/README.md) · [Prior art](prior-art/README.md) · [Falsification](counterexamples/README.md)
 
 ## 为什么叫“递归坍缩约束”？
 
@@ -101,18 +107,20 @@ $$
 
 ## Lean 形式验证
 
-**Lean 4.19.0 · 50 个模块 · 369 条不重复的公开定理声明。** 总数包括辅助引理和反例，并不代表原创发现的数量。
+**Lean 4.19.0 · 62 个模块 · 443 条不重复的公开定理声明。** 总数包括辅助引理和反例，并不代表原创发现的数量。
 
-保留 v1.3.0 的 331 条声明，增加 38 条声明和 12 组对照。审查表包含 85 项案例与对照，并不代表 85 个反例。
+**v1.4.0:** 369 + 74 = 443 · [N0–N5](prior-art/ORIGINALITY.md) · [JSON](prior-art/classification.json)
 
-[完整索引](scope/INDEX.md) · [公理依赖](scope/evidence/axioms.json) · [构建记录](scope/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [下载 v1.3.1](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.3.1)
+**v1.3.1:** 保留 v1.3.0 的 331 条声明，增加 38 条声明和 12 组对照。审查表包含 85 项案例与对照，并不代表 85 个反例。
+
+[完整索引](verification/INDEX.md) · [公理依赖](verification/evidence/axioms.json) · [构建记录](verification/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [下载 v1.4.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.4.0)
 
 ## 复现与反驳
 
 安装 Git、Python 3.9 或更高版本及 Lean 4.19.0 后，运行以下命令验证固定版本：
 
 ```sh
-git clone --branch v1.3.1 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
+git clone --branch v1.4.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
 cd rcc-lean
 python3 verify.py
 ```

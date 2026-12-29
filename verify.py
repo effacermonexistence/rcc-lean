@@ -131,12 +131,17 @@ def run():
         joint=audit(d,lean,env,imports,ALLOWED,args.experiment)
         from scope.check import verify as verify_scope
         corrected=verify_scope(d,lean,env,joint,ALLOWED)
+        from verification.check import verify as latest
+        final=latest(d,lean,env,corrected,ALLOWED)
         if args.export_audit:
             args.export_audit.mkdir(parents=True,exist_ok=False)
             for key,value in [('kernel',graph),('imports',imports),('declarations',decls),('negative-controls',controls)]:
                 (args.export_audit/(key+'.json')).write_text(json.dumps(value,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
             for key,value in joint.items():
                 (args.export_audit/('release-'+key+'.json')).write_text(
+                    json.dumps(value,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
+            for key,value in final.items():
+                (args.export_audit/('final-'+key+'.json')).write_text(
                     json.dumps(value,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
             for key,value in corrected.items():
                 (args.export_audit/('scope-'+key+'.json')).write_text(
@@ -170,7 +175,9 @@ def run():
             require(all(r['probes']==(31 if arm=='required' else 0) for r in cells),
                     'pilot probes: '+arm)
             print('Offline pilot replay:',arm,'correct per 16 at k=8,4,2,1:',scores)
-    print('PASS: '+('scratch experiment only' if args.experiment else 'v1.3.1 | 369 declarations, semantic scope, all controls, enumerations and offline pilot replay'))
+    sys.stdout.flush()
+    subprocess.run([sys.executable,'-B',str(ROOT/'experiments/verify14.py')],cwd=ROOT,check=True)
+    print('PASS: '+('scratch experiment only' if args.experiment else 'v1.4.0 | 443 declarations, independent reductions, verification complexity, self-modification, all controls, enumerations and offline pilot replay'))
 
 if __name__=='__main__':
     run()

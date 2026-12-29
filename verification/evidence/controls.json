@@ -1,0 +1,14 @@
+{
+  "backlog": "FinalNo.lean:64:64: error: type mismatch\n  this\nhas type\n  Service.queue (fun x => 3) (fun x => 2) 4 = 4 : Prop\nbut is expected to have type\n  \u00acService.queue (fun x => 3) (fun x => 2) 4 = 4 : Prop\n",
+  "central-layer": "FinalNo.lean:64:40: error: type mismatch\n  this\nhas type\n  Sperner.binom 4 2 = 6 : Prop\nbut is expected to have type\n  \u00acSperner.binom 4 2 = 6 : Prop\n",
+  "certificate-clash": "FinalNo.lean:64:55: error: type mismatch\n  this\nhas type\n  \u00acCert.Exact (fun x => ()) id : Prop\nbut is expected to have type\n  \u00ac\u00acCert.Exact (fun x => ()) id : Prop\n",
+  "constant-insufficient": "FinalNo.lean:64:77: error: type mismatch\n  this\nhas type\n  \u00acHit (fun x => ()) false false fun x => x = true : Prop\nbut is expected to have type\n  \u00ac\u00acHit (fun x => ()) false false fun x => x = true : Prop\n",
+  "fixed-advice": "FinalNo.lean:64:112: error: type mismatch\n  this\nhas type\n  \u2203 h, (\u2200 (t : Nat), Deadline.population Deadline.oddFan t \u2264 2 ^ t) \u2227 \u00acSlots.Slots Deadline.oddFan 0 h 4 : Prop\nbut is expected to have type\n  \u00ac\u2203 h, (\u2200 (t : Nat), Deadline.population Deadline.oddFan t \u2264 2 ^ t) \u2227 \u00acSlots.Slots Deadline.oddFan 0 h 4 : Prop\n",
+  "linear-rate": "FinalNo.lean:64:62: error: type mismatch\n  this\nhas type\n  Service.Outruns (fun n => n + 1) fun x => 1 : Prop\nbut is expected to have type\n  \u00acService.Outruns (fun n => n + 1) fun x => 1 : Prop\n",
+  "odd-budget": "FinalNo.lean:64:56: error: type mismatch\n  this\nhas type\n  Deadline.cost Deadline.oddFan 0 5 = 2 : Prop\nbut is expected to have type\n  \u00acDeadline.cost Deadline.oddFan 0 5 = 2 : Prop\n",
+  "pair-cost": "FinalNo.lean:64:36: error: type mismatch\n  this\nhas type\n  Binary.tri 5 = 15 : Prop\nbut is expected to have type\n  \u00acBinary.tri 5 = 15 : Prop\n",
+  "reverse-rate": "FinalNo.lean:64:64: error: type mismatch\n  this\nhas type\n  \u00acService.Outruns (fun x => 1) fun n => n + 1 : Prop\nbut is expected to have type\n  \u00ac\u00acService.Outruns (fun x => 1) fun n => n + 1 : Prop\n",
+  "single-prefix": "FinalNo.lean:64:56: error: type mismatch\n  this\nhas type\n  Deadline.cost Deadline.oddFan 0 1 = 1 : Prop\nbut is expected to have type\n  \u00acDeadline.cost Deadline.oddFan 0 1 = 1 : Prop\n",
+  "singleton-needed": "FinalNo.lean:64:57: error: type mismatch\n  this\nhas type\n  Hit id false false fun x => x = true : Prop\nbut is expected to have type\n  \u00acHit id false false fun x => x = true : Prop\n",
+  "zero-hazard": "FinalNo.lean:64:88: error: type mismatch\n  this\nhas type\n  RCC14.Sep (fun B => \u2200 (z : Bool), \u00acB z) fun x x => () : Prop\nbut is expected to have type\n  \u00acRCC14.Sep (fun B => \u2200 (z : Bool), \u00acB z) fun x x => () : Prop\n"
+}
