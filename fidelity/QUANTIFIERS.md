@@ -1,5 +1,7 @@
 # Quantifiers, recurrence and evidence boundaries
 
+**v1.3.1:** [Q1–Q7 and the signature sentence](../scope/README.md). The historical I-labels below are different. In particular I7 is not Q7. The new binary-game criterion supplements the earlier sufficient condition.
+
 [Lean hierarchy](lean/RCCInevitability.lean) · [Sequential model](lean/RCCRecurrenceBridge.lean) · [Bridges](lean/RCCQuantifierBridge.lean) · [Conditions](ONTOLOGY.md)
 
 A policy p ranges over the declared admissible policy type. A run r ranges over the same nonempty admissible exogenous history class for each p; induced outputs may depend on p. For policy-dependent run sets use a common nonempty index with admissible realization maps. Never include inadmissible histories simply to make a quantifier change valid. Time is natural. F(p,r,n) is a chosen realized event, not vulnerability. Use **C** for the operational Collapse event. The generic lemmas do not claim that C is the only possible event.

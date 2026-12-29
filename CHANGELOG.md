@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.3.1](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.3.1) — 2026-12-29
+
+**Semantic Scope and Quantifier Correction**
+
+- Separate the original non-immunity claim from failure frequency and signature recurrence. Preserve the open-ended-operation sentence, the later author clarification and the live alternatives for its quantifiers.
+- Reassess the v1.3.0 witnesses against the four premises and the exact conclusion tested. Publish the seven-proposition reports, case register, source-indexed inventory and falsification tests. No direct foundational refutation was established in this corpus.
+- Keep the original 331 declarations and every earlier control. Add 38 declarations on the existing typed event, exact counts, countability, and null ideals. Run 12 more paired controls. The integrated verifier checks 369 public declarations in 50 modules.
+- Lead with the full RCC name, the payment example, four conditions and single information boundary. Provide English, Korean, Simplified Chinese, Japanese and French versions of the README, theory guide and causal overview. The full correction reports are in English and Korean.
+- Extend the English paper (§§13A–D, 14A), Korean report and README. No change to existing Lean files, benchmark captures, the operational event or prior releases.
+
+[Compare v1.3.0 to v1.3.1](https://github.com/effacermonexistence/rcc-lean/compare/v1.3.0...v1.3.1)
+
+
 ## [1.3.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.3.0) — 2026-12-28
 
 - Integrate 21 modules and 182 additional public declarations on joint observation, program classes, changing execution modes, embedded feedback, finite propagation and delayed reconstruction. Check all 331 together against Lean 4.19.0.

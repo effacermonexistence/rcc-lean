@@ -1,0 +1,14 @@
+{
+  "all-runs": "ScopeNo.lean:52:38: error: type mismatch\n  notEveryPath AllRuns (Exists.intro (fun x => false) trivial)\nhas type\n  ¬I5 (event AllRuns) : Prop\nbut is expected to have type\n  ¬¬I5 (event AllRuns) : Prop\n",
+  "cardinality": "ScopeNo.lean:52:55: error: type mismatch\n  recurrenceIffUnlisted\nhas type\n  ∀ (A : Runs), I4 (event A) ↔ ¬Listed A : Prop\nbut is expected to have type\n  ¬∀ (A : Runs), I4 (event A) ↔ ¬Listed A : Prop\n",
+  "count-3": "ScopeNo.lean:52:90: error: type mismatch\n  blockCount 3 9\nhas type\n  count (event AllRuns zero ⟨fun n => decide (n < 3), trivial⟩) 9 = min 9 3 : Prop\nbut is expected to have type\n  ¬count (event AllRuns zero ⟨fun n => decide (n < 3), trivial⟩) 9 = min 9 3 : Prop\n",
+  "initial-only": "ScopeNo.lean:52:42: error: type mismatch\n  initialFork.right\nhas type\n  ¬I3 (event initialOnly) : Prop\nbut is expected to have type\n  ¬¬I3 (event initialOnly) : Prop\n",
+  "late-not-recurrent": "ScopeNo.lean:52:45: error: type mismatch\n  persistentYetFinite.right.right.right\nhas type\n  ¬I4 (event EventuallyZero) : Prop\nbut is expected to have type\n  ¬¬I4 (event EventuallyZero) : Prop\n",
+  "law-scope": "ScopeNo.lean:52:73: error: type mismatch\n  perRuleIff\nhas type\n  ∀ (N : SmallSets (Run ?m.17)), PerRule N ↔ Singletons N : Prop\nbut is expected to have type\n  ¬∀ (N : SmallSets (Run AllRuns)), PerRule N ↔ Singletons N : Prop\n",
+  "not-shared": "ScopeNo.lean:52:59: error: type mismatch\n  noShared\nhas type\n  ∀ (N : SmallSets (Run ?m.16)), ¬Shared N : Prop\nbut is expected to have type\n  ¬∀ (N : SmallSets (Run AllRuns)), ¬Shared N : Prop\n",
+  "persistent": "ScopeNo.lean:52:43: error: type mismatch\n  persistentYetFinite.left\nhas type\n  Persistent EventuallyZero : Prop\nbut is expected to have type\n  ¬Persistent EventuallyZero : Prop\n",
+  "point-mass": "ScopeNo.lean:52:74: error: type mismatch\n  witnessNotLaw.right\nhas type\n  ¬PerRule (atPath ⟨fun x => false, trivial⟩) : Prop\nbut is expected to have type\n  ¬¬PerRule (atPath ⟨fun x => false, trivial⟩) : Prop\n",
+  "pulse": "ScopeNo.lean:52:48: error: type mismatch\n  onePulse.right\nhas type\n  ¬Persistent RCC.Audit.allowed : Prop\nbut is expected to have type\n  ¬¬Persistent RCC.Audit.allowed : Prop\n",
+  "same-support-infinite": "ScopeNo.lean:52:64: error: type mismatch\n  (exactFiniteOrInfinite 0).right.right\nhas type\n  ∃ s, ∀ (n : Nat), event AllRuns zero s n : Prop\nbut is expected to have type\n  ¬∃ s, ∀ (n : Nat), event AllRuns zero s n : Prop\n",
+  "same-support-zero": "ScopeNo.lean:52:72: error: type mismatch\n  (exactFiniteOrInfinite 0).right.left\nhas type\n  ∃ s, ∀ (n : Nat), event AllRuns zero s n ↔ n < 0 : Prop\nbut is expected to have type\n  ¬∃ s, ∀ (n : Nat), event AllRuns zero s n ↔ n < 0 : Prop\n"
+}

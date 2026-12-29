@@ -1,22 +1,14 @@
 # RCC (Recursive Collapse Constraint)
 
-**Ben Bae (OmarAGI) · Lua (AI collaborator)** · [Report](paper/rcc.pdf) · [한국어](README.ko.md)
+**English** · [한국어](RCC.ko.md) · [简体中文](RCC.zh-CN.md) · [日本語](RCC.ja.md) · [Français](RCC.fr.md)
 
-## Joint observation and causal limits · v1.3.0
+[Home](README.md) · [English paper](paper/rcc.pdf) · [Theory · Q1–Q7](scope/README.md)
 
-For an observer, combine all information actually available at the decision. One residual condition captures the conclusion under a fixed view and unrestricted Boolean decoders: some **same pair** of distinct situations agrees on every channel. The four operational predicates imply that condition; it does not recover each predicate. This is a reduction of the conclusion, not a claim that four meanings are identical. [Proof and reverse countermodel](boundary/lean/Compression.lean).
+## How can a guess become evidence?
 
-Embedding alone does not force this pair. In the [feedback example](boundary/lean/Feedback.lean), the joint readings determine every permitted post-update state. In the [causal derivation](boundary/lean/PhysicalBoundary.lean), a separately variable remote site cannot yet affect the observer, but the distinction still exists at the decision time. The observer and the exterior share the same evolution law. [Discussion and scope](boundary/README.md) · [한국어](boundary/README.ko.md).
+A support agent sees a payment request but no confirmation. It records “paid” and later cites its own note. The second decision depends on the first; no new observation has entered the loop. RCC calls attention to this recursive path from a tentative answer to an unsupported decision.
 
-## Semantic status in v1.2.0
-
-The author's clarification treats Collapse as the parent of information-constrained structural failures. A logged signature, a wrong answer, a vulnerable class and an identified cause are separate things. The original operationalization below is retained for comparison. See the [fidelity audit](SEMANTIC_FIDELITY_AUDIT.md), [event model](fidelity/ONTOLOGY.md) and [revised proof layer](fidelity/INDEX.md).
-
-## Why distinguish evidence from the route to it?
-
-An agent receives a long support record. It remembers that a customer may have paid and forgets which invoice to check. If the evaluator supplies the matching receipt, the agent can still answer correctly. If the agent must find the receipt, the missing invoice number can matter more than a paragraph of retained detail.
-
-The name **Recursive Collapse Constraint** denotes a limit faced by an observer whose answers can enter its next context. An unsupported output can be stored, retrieved and treated as evidence for a later decision. Repeating a claim does not create a new observation. A system may be able to interrupt that sequence by checking a source, declining a proposed change, or preserving an earlier answer. Whether and when it succeeds is a separate question.
+Now give the agent a receipt. Evaluating that receipt and knowing which invoice to look up are different abilities. An agent can retain one and lose the other. This distinction motivates the study of safe correction under information compression.
 
 ## The four conditions
 
@@ -31,6 +23,19 @@ A **view** includes all information actually available before a decision: a ques
 
 The restrictions are not four independent mathematical axioms. If even one feature is hidden in this sense, a decoder for the entire state is impossible. An observer can nevertheless answer every question in a restricted family if all answers depend only on what it sees. [Formal definitions and countermodel](audit/RCCPremises.lean)
 
+## One condition for a particular conclusion
+
+Pool the channels the observer can actually use together. Compare these two claims:
+
+- Each channel misses some distinction. The missing pair can change with the channel.
+- **One pair of different situations looks identical on every channel.** This is the proposed boundary condition.
+
+For example, a first sensor tells you the first bit of a pair, and a second sensor tells you the other bit. Each is incomplete. Together they identify the pair. If you may select only one sensor, neither alone can tell you whether the bits agree. [Proof about observation plans](boundary/lean/MenuCriterion.lean)
+
+With a fixed observation and unrestricted mathematical functions, a joint blind spot is equivalent to the impossibility of answering all Boolean questions correctly in all situations. If two states look identical, a question distinguishing them defeats every answerer somewhere. If all states are identifiable, a mathematical decoder can recover the state and evaluate the question. That does not guarantee an efficient program. The four formal conditions imply the blind spot, but the blind spot does not imply an obligation to answer. [Proof and converse counterexample](boundary/lean/Compression.lean)
+
+Simply being inside a system is insufficient. A [feedback device](boundary/lean/Feedback.lean) recovers every permissible state after synchronization. In the [causal model](boundary/lean/PhysicalBoundary.lean), a distant site can differ independently before its signal can reach the observer. If the difference persists, even the entire causal record agrees in two distinct present states. [Causal study](boundary/README.md)
+
 ## From the constraint to REVAS
 
 A system proposes replacing an existing answer. It must decide **before** seeing the grader's verdict. We call that replacement decision **REVAS**. Its strict version protects each baseline success. This is a design objective in addition to the observation model, not a logical consequence of partial information alone.
@@ -43,16 +48,18 @@ A system proposes replacing an existing answer. It must decide **before** seeing
 
 The proof uses the possible worlds to describe what is attainable. That is not an instruction for a running gate to read outcome labels. Nor does a correct adoption bound prove that a particular learned verifier meets it.
 
-## What the name does and does not imply
+## An error, a collapse and a cause are different findings
+
+A wrong answer can be a calculation slip even with complete information. A correct guess can rest on fabricated evidence. A conflict in the available information identifies vulnerability; attributing a particular error to that conflict requires more evidence. [Event definitions](fidelity/ONTOLOGY.md) · [Formal audit](SEMANTIC_FIDELITY_AUDIT.md) · [Proofs](fidelity/INDEX.md)
 
 The original framework describes seven proposed patterns: hallucination, uncertainty, local inconsistency, inference drift, symmetry fracture, self-repair attempts and recursive misinterpretation. They are **hypotheses about behavior**, not seven consequences proved here.
 
 A stream may allow a surprising next bit forever and still admit a policy that is wrong at most once. The [single-pulse example](audit/RCCPremises.lean) and [infinite-history comparison](audit/RCCRecurrence.lean) are intentionally retained. They rule out interpreting a continuing possibility as a general theorem of inevitable recurrence. We have not proved a universal rate of error or a guarantee of improved model accuracy.
 
-## Where this research fits
+[Foundations](audit/original/README.md) · [Audit](audit/README.md) · [Contribution study](study/README.md) · [Local pilot](experiments/route-memory/README.md) · [Event definitions](fidelity/ONTOLOGY.md) · [Countermodels](scope/COUNTERMODELS.md) · [Report on recurrence](scope/README.md)
 
-- [Foundations](audit/original/README.md): when an answer can be a function of a local view.
-- [Assumption audit](audit/README.md): which stronger interpretations fail, and which results reduce to established mathematics.
-- [Contribution study](study/README.md): future evidence, minimum representations, test families and active search.
-- [Local language-model pilot](experiments/route-memory/README.md): a small empirical check, scored separately from the proofs.
-- [Contributions and reuse](REUSE.md): human direction, AI assistance and attribution.
+**Ben Bae · Lua (AI collaborator) · Omar AGI**
+
+The research materials may be used commercially under the terms below.
+
+[Code: MIT](LICENSE) · [Report: CC BY 4.0](REUSE.md) · [Cite](CITATION.cff) · [BibTeX](references.bib)

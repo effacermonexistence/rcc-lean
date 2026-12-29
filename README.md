@@ -1,129 +1,171 @@
-# Safe Correction under Information Compression
+# RCC (Recursive Collapse Constraint)
 
-**Ben Bae** (OmarAGI) · **Lua** (AI collaborator)
+**English** · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Français](README.fr.md)
 
-Technical report 1.3.0 · Lean 4.19.0 · [MIT code](LICENSE) · [CC BY 4.0 paper](REUSE.md)
+**What can an observer know about a system it is part of?** RCC studies the limits of inference for an embedded observer, such as a person or an AI agent.
 
-[Read the paper (PDF)](paper/rcc.pdf) · [What is RCC?](RCC.md) · [Reproduce the proofs](REPRODUCE.md) · [Challenge a result](FALSIFY.md) · [Theorem index](THEOREMS.md) · [한국어](README.ko.md)
+> If two situations look identical through every channel available at decision time but require different answers, no rule using that information alone can guarantee the right answer in both.
 
-## Can an observer recover the present?
+**Ben Bae** (OmarAGI) · **Lua** (AI collaborator) · [Technical report v1.3.1 · PDF](paper/rcc.pdf) · [Theory](RCC.md) · [Verify](REPRODUCE.md)
 
-Even an observer given its entire causal past can miss **one bit next door**. In a reversible two-bit lattice, the neighbor’s bit at time T cannot always be recovered by T. At T+1, two local readings recover that exact earlier bit for T ≥ 1. The new present is still out of reach.
+## Why “Recursive Collapse Constraint”?
 
-[**Read the causal result**](boundary/README.md) · [One-tick Lean proof](boundary/lean/Neighbor.lean#L86) · [All 331 declarations](boundary/INDEX.md) · [Joint build log](boundary/evidence/verification.txt) · [Download v1.3.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.3.0)
+Imagine an agent that sees only “Payment submitted.” The payment may have cleared or failed. The agent writes “Paid” in its notes. Later, it cites its own note as proof that the payment cleared.
 
-| Question | Answer | Lean |
+- **Recursive:** one answer becomes an input to the next decision.
+- **Collapse:** the agent treats an unsupported conclusion as a verified fact. Even if the payment happened to clear, the reasoning still failed.
+- **Constraint:** rereading the same evidence cannot distinguish the two outcomes. A settlement record can.
+
+This is why RCC asks what evidence a decision rests on, not just whether the final answer happened to be right.
+
+## Four foundational conditions
+
+| Condition | What it means for the observer |
+|---|---|
+| **Internal opacity** | It cannot fully inspect how it arrived at its answer. |
+| **External blindness** | Its channels reveal only part of the surrounding system. |
+| **Local frames only** | It has no single complete, stable, authoritative view across all situations. |
+| **Forced prediction under uncertainty** | It faces pressure to decide even when the evidence is incomplete. |
+
+The [formal model](audit/RCCPremises.lean) uses narrower tests. For instance, pressure to respond does not always compel a yes or no. The forced-answer proofs explicitly exclude abstention.
+
+## The single boundary axiom
+
+Pool the observer’s memory, sensors, tools and other evidence available **by the deadline**. The proposed axiom says that for every observer in the class under study, **the same two distinct states** are still indistinguishable across all its channels. The pair can differ from one observer to another.
+
+$$
+\forall O \in \mathcal{E}\;\; \exists s,t\in S_O:\quad s\ne t\quad\land\quad
+\forall i\in I_O,\; V_{O,i}(s)=V_{O,i}(t).
+$$
+
+Here *O* is an observer, *I* its channel set, and *V* the reading of a channel in state *s* or *t*. If the pair exists, ask “Is the state *s*?” The two correct answers differ, but the observer sees the same input.
+
+For a fixed view, all yes/no questions and unrestricted mathematical rules, this condition is [necessary and sufficient](boundary/lean/Compression.lean#L173) for the absence of a universally exact rule. The [four formal conditions imply it](boundary/lean/Compression.lean#L165). The [reverse fails](boundary/lean/Compression.lean#L116): information alone cannot force an observer to commit. We compress the conclusion, not all four meanings.
+
+## v1.3.1 · Can failure remain possible without recurring?
+
+**Yes.** An observer can lack a guarantee of permanent immunity and still have a flawless run. The foundation concerns structural incompleteness and the limits of guarantees under the four conditions. Collapse is the umbrella for structural inference failures arising from information constraints.
+
+- **Q1** asks which states remain indistinguishable. **Q2** asks whether any rule can always be right. **Q3** asks whether the possibility of structural failure persists.
+- **Q4** allows a different run for each later failure. **Q5** asks for one run with infinitely many failures for a given rule. **Q6** requires infinite failures on every infinite run. That last claim is not the foundation.
+- **Q7** asks for probability one under a specified law. It does not rule out exceptional runs.
+
+Part 1C §3 says “over open-ended operation, collapse signatures recur”. This is a separate claim about manifestations. The source does not fix a unique run quantifier, detector, rate or probability law. The audit preserves the statement and tests candidate readings without silently choosing one.
+
+In the exact-history binary model, the same zero predictor on all streams can have zero, any finite number, or infinitely many structural losses. With all deterministic history rules, **every rule has a recurrent witness iff the admitted stream class is uncountable**. Under one fixed law with measurable singletons, **each rule loses recurrently almost surely iff no individual path has positive probability**. Lean checks a null-set formulation; the measure interpretation is separate.
+
+[Seven propositions and scope](scope/README.md) · [한국어](scope/README.ko.md) · [Counts](scope/lean/RCCCounts.lean) · [Deterministic criterion](scope/lean/RCCRunSize.lean) · [Null sets](scope/lean/RCCNullRecurrence.lean) · [85 cases and controls](scope/COUNTERMODELS.md)
+
+The reviewed cases do not establish a direct refutation of the clarified foundation. They do refute stronger readings. This distinction is not proof of the entire informal theory.
+
+## Mathematical results
+
+### Can an observer recover the present?
+
+In a reversible lattice, each site stores two bits. Ask for one bit at the neighboring site at time *T*. Even the observer’s entire causal past may not determine it. **One tick later**, two local readings recover that earlier bit exactly for *T* ≥ 1. The new value still cannot be guaranteed. [One-tick proof](boundary/lean/Neighbor.lean#L86) · [How it works](boundary/README.md)
+
+| Question | Result under the stated assumptions | Lean |
 |---|---|---|
-| What remains after pooling every usable channel? | In the unrestricted Boolean model, a shared indistinguishable pair is necessary and sufficient for the absence of a universally exact rule. | [§8](boundary/lean/Compression.lean#L173) |
-| Is enough information enough to compute? | Program expressivity and robustness across execution modes impose separate requirements. | [§9](boundary/lean/Robust.lean#L84) |
-| Does being embedded automatically imply blindness? | No. A synchronized feedback device can recover all admissible current states. | [§10](boundary/lean/Feedback.lean#L139) |
-| When does the RCC condition follow without assuming the four predicates? | Local updates, an independently variable site beyond the causal radius and persistence of the difference suffice when all readings are derived from the cone. | [§11](boundary/lean/PhysicalBoundary.lean#L88) |
-| Can any finite extra message repair full synchronization on the unrestricted line? | No. More remote alternatives can always be constructed than there are labels. | [§12](boundary/lean/SideInformation.lean#L45) |
+| Does embedding alone imply a blind spot? | No. A feedback device can distinguish all four synchronized current states. | [§10](boundary/lean/Feedback.lean#L139) |
+| When does a blind spot follow from dynamics? | A remote difference can arise outside the causal radius and survive to the present. Local updates cannot yet convey it to the observer. | [§11](boundary/lean/PhysicalBoundary.lean#L88) |
+| Can a finite extra message always recover the whole line? | No. There can be more remote alternatives than labels. | [§12](boundary/lean/SideInformation.lean#L45) |
+| Is enough information enough to compute? | Program expressivity and stability across execution modes are separate requirements. | [§9](boundary/lean/Robust.lean#L84) |
 
-These statements specify the observer, time, available information and state space. They do not assume every human or AI satisfies the physical hypotheses. The [scope controls](boundary/lean/LineWorld.lean#L110) retain the cases where synchronization succeeds.
+The [scope controls](boundary/lean/LineWorld.lean#L110) include cases where synchronization succeeds. Applying the physical result to a person or an AI requires checking the assumptions for that system.
 
-**Verification:** 46 modules, 331 distinct public Lean theorem declarations, including lemmas and countermodels. The 149 earlier declarations remain unchanged; 182 have been added. [Source and count reconciliation](boundary/README.md#source-identity-and-audit) · [Axiom reports](boundary/evidence/axioms.json).
+### When is a correction safe?
 
-## What the semantic audit verifies
+**REVAS** is the selection rule studied here. Its goal is to correct mistakes without losing any correct baseline answer. That goal is a design choice, not a consequence of the four conditions. If replacing the answer helps in one situation and harms in another that looks identical, a safe rule must wait for evidence that distinguishes them. [Adoption proof](audit/RCCAdoption.lean)
 
-[Semantic audit](SEMANTIC_FIDELITY_AUDIT.md) · [한국어 판정서](SEMANTIC_FIDELITY_AUDIT.ko.md) · [All original targets](fidelity/LEDGER.md) · [Revised proofs](fidelity/INDEX.md) · [Assumption graph](fidelity/DEPENDENCIES.md)
+An agent can forget **where to look** without losing its ability to evaluate a receipt placed in front of it. Suppose the receipt is at one designated location or absent. Each query checks a single location. In this family every compression preserves all corrections attainable with supplied evidence. Finding the evidence is different.
 
-**Collapse is the parent structural phenomenon; an incorrect answer is not its definition.** The original countermodels still compile, but none directly falsifies the entire author-clarified claim. A hidden feature need not change the right answer, and pressure to respond need not force a commitment.
+For *n* possible locations, at most *k* retained symbols and a budget of *q* queries (positive integers), an encoding and adaptive search can capture every improvement without regression exactly when:
 
-With forced decisions, a guarantee fails exactly when some terminal information class has no common valid response. A separate [closed branching core](fidelity/lean/RCCQuantifierBridge.lean) suffices to construct a recurring loss on one run per deterministic next-bit predictor. This is not a theorem of recurrence on every run or of seven inevitable signatures. The [counterexample register](fidelity/COUNTERMODELS.md) preserves the negative cases, including a constant policy that remains wrong even when shown new evidence.
+$$
+n \le kq.
+$$
 
-The v1.2.0 layer checks **77 historical plus 72 additional public theorem declarations**. These include auxiliaries and countermodels. [Reproduction contract](fidelity/RUN.md) · [Clean build log](fidelity/evidence/verification.txt) · [Precise quantifiers](fidelity/QUANTIFIERS.md)
-
-A system can forget **where to look** without losing any ability to evaluate evidence it is given. How expensive can that distinction be?
-
-**RCC (Recursive Collapse Constraint)** describes a limit of an observer that has only a local view and can reuse its own earlier decisions as evidence. An answer can reappear in memory without becoming better supported. A practical question follows: when is it safe to replace a baseline answer? **REVAS** is the selection rule studied here. It adds an explicit objective: never turn a baseline success into a failure. [Four conditions, limits and countermodels](RCC.md)
-
-## Evidence acquisition under compression
-
-Suppose a receipt is at a designated location or absent. A controller can inspect one location per query. We construct a family in which **every compression preserves every passively achievable safe correction**, yet forgetting the location can raise the optimal worst-case search cost from one query to *n*.
-
-For *n* routes, at most *k* retained symbols and depth budget *q*, there exists an encoding and an adaptive policy covering every improvement with no regression exactly when
-
-$$n \le kq.$$
-
-| Locations | Retained symbols | Minimum worst-case queries |
+| Locations | Retained symbols | Fewest queries in the worst case |
 |---:|---:|---:|
 | 100 | 100 | 1 |
 | 100 | 10 | 10 |
 | 100 | 1 | 100 |
 
-These are consequences of the [equality-query theorem](study/RCCActive.lean), not measurements of a deployed model. A single cheap “does a receipt exist anywhere?” query would change the problem and remove the gap.
+A single query that checks every location would change the task. This is an [equality-query bound](study/RCCActive.lean), not a measurement of model tokens.
 
-## Verify independently
+### What the proofs do and do not establish
 
-With Git, Python 3.9+ and Lean 4.19.0 available:
+A specific task can remain solvable if hidden distinctions do not matter. With mandatory decisions, a guarantee fails exactly when some group of indistinguishable situations has no common valid response. Persistent uncertainty does not alone imply [recurring errors](audit/RCCRecurrence.lean). A [closed branching core](fidelity/lean/RCCQuantifierBridge.lean) gives a sufficient condition for one recurrent run per deterministic predictor, not for every run or every proposed behavioral signature.
+
+**Local pilot, separate from the proofs.** On eight synthetic routes, Qwen3.5 9B scored 64/64 when given the lookup. With optional search it made no queries and scored 32/64. In an exploratory follow-up requiring search it scored **16, 12, 10 and 10 out of 16** as retained symbols fell from 8 to 4, 2 and 1. [Prompts, actions and usage](experiments/route-memory/README.md)
+
+## Lean verification
+
+**Lean 4.19.0 · 50 modules · 369 distinct public theorem declarations**, including supporting lemmas and countermodels. The count is not a measure of novelty.
+
+The 331 declarations from v1.3.0 remain intact. This correction adds 38 declarations and 12 paired controls. The 85 audit entries are cases and controls, not 85 refutations.
+
+[All declarations](scope/INDEX.md) · [Axiom reports](scope/evidence/axioms.json) · [Build log](scope/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [Download v1.3.1](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.3.1)
+
+## Reproduce or challenge a result
+
+With Git, Python 3.9+ and Lean 4.19.0 installed, check the frozen research release:
 
 ```sh
-git clone --branch v1.3.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
+git clone --branch v1.3.1 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
 cd rcc-lean
 python3 verify.py
 ```
 
-The checker compiles the proofs and replays the frozen pilot offline. No account, model weights, API key, external Python package or mathlib dependency is required. [Installation, direct compiler commands and expected output](REPRODUCE.md) · [Local verification record](boundary/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml)
+The checker compiles the proofs and replays recorded pilot decisions offline. No account, API key, model weights, Mathlib or external Python package is needed. It must reject the claim that one symbol and one query suffice for two locations. [Instructions and direct Lean commands](REPRODUCE.md)
 
-## Local language-model pilot
-
-[See the paired results, prompts, decision traces and usage](experiments/route-memory/README.md). Eight routes, four retention levels, a supplied lookup and two search protocols. Qwen3.5 9B scored 64/64 with the lookup supplied. When allowed to search, it made no queries and scored 32/64. In a separate exploratory follow-up requiring search, it scored **16, 12, 10 and 10 out of 16** as retained route symbols fell from 8 to 1. This checks a concrete policy; it is not part of the Lean proof.
-
-## A counterexample you can change
+**Try a counterexample without Lean:**
 
 ```sh
 python3 examples/challenge.py
 ```
 
-Two encodings match per-symbol gain and hazard counts. Both pass the no-evidence and full-evidence checks. A third disclosure, *“is the raw value 1?”*, separates them:
+Two encodings have the same gain and hazard counts per symbol. They agree with no evidence and with full evidence. Ask only “Is the raw value 1?” and they separate:
 
-| Repairs attainable with no regression | Original view | Left | Right |
+| Repairs without regression | Original view | Left | Right |
 |---|---|---|---|
-| No extra information | easy | easy | easy |
-| Full information | easy, hard | easy, hard | easy, hard |
+| No evidence | easy | easy | easy |
+| Full evidence | easy, hard | easy, hard | easy, hard |
 | One bit | easy, hard | easy, hard | **easy only** |
 
-The program tries all five evidence partitions and enumerates the gates. Change [the five worlds](examples/five.json) or provide another instance. [How to report a counterexample](FALSIFY.md)
+The program enumerates all five partitions and the selection rules. Edit a copy of [the five worlds](examples/five.json). To [challenge a claim](FALSIFY.md), give the theorem, assumptions, smallest witness and expected result.
 
-## Results and proof boundaries
+<details>
+<summary>Proof guide and evidence trail</summary>
 
-The model fixes the possible worlds, baseline answer, candidate answer and criterion. **Safe** means never losing an individual success of the baseline. **Repairable** means a safe selector exists; it need not be an efficient deployed algorithm. The original boundary conditions are operationalized in [the assumptions audit](audit/RCCPremises.lean).
+The first 12 declarations are part of the audit’s 54. The study shares 17 of its 40 with the audit, giving 77 distinct declarations. The semantic audit added 72, then the observer studies added 182.
 
-| Question | Finding | Formal source |
-|---|---|---|
-| Is incomplete access enough to force an error on a given task? | No. The missing distinction must matter to the answer. | [Premises](audit/RCCPremises.lean) |
-| Do indefinite ambiguity and arbitrarily long error histories force repeated errors on one admissible run? | No. Two classes can share every finite prefix and differ on recurrence. | [Horizon](audit/RCCRecurrence.lean) |
-| Which corrections can a safe gate make? | Exactly those gains whose observation class contains no hazard. | [Adoption](audit/RCCAdoption.lean) |
-| Can a compressed view survive all future disclosures of a fixed source? | Yes, exactly under a hazard-support inclusion condition. There is a matching minimum symbol count. | [Alphabet](study/RCCAlphabet.lean) |
-| How many whole-partition tests suffice for *m* raw values? | Exactly *m* in the worst case for a fixed universal battery with multi-valued outputs. | [Necessity](study/RCCBattery.lean) · [Construction](study/RCCRounds.lean) |
-| Does passive preservation protect active search cost? | No. The family above has an unbounded multiplicative gap as *n* grows. | [Active search](study/RCCActive.lean) |
+[Foundations](audit/original/) · [Assumptions](audit/) · [Study](study/) · [Fidelity](fidelity/INDEX.md) · [Causal results](boundary/README.md)
 
-## Contribution and provenance
+In the fixed-source model, preservation under every later disclosure is characterized by inclusion of the relevant hazard sets. For a source with *m* values, exactly *m* multi-valued tests are needed in the worst case.
 
-The contribution we put forward is the **combination of a one-sided correction objective, an exact disclosure-test criterion and the separation from active search cost**. Factorization, partial binary classification, graph coloring and decision trees are established tools. We give the reductions, rather than counting the use of those tools as novelty. [Prior work and equivalences](audit/PRIOR-WORK.md) · [Closest comparisons and open priority questions](study/COMPARISON.md)
+[Safe corrections](audit/RCCAdoption.lean) · [Minimum alphabet](study/RCCAlphabet.lean) · [Test lower bound](study/RCCBattery.lean) · [Matching construction](study/RCCRounds.lean) · [Search cost](study/RCCActive.lean)
 
-The formal claims are conditional. Neither the inevitability of seven behavioral signatures nor a particular token saving or accuracy increase in an LLM follows from them. A prior result with equivalent hypotheses and conclusions would change the novelty assessment.
+[Semantic audit](SEMANTIC_FIDELITY_AUDIT.md) · [Original claims](fidelity/LEDGER.md) · [Countermodels](fidelity/COUNTERMODELS.md) · [Quantifiers](fidelity/QUANTIFIERS.md) · [Assumption graph](fidelity/DEPENDENCIES.md)
 
-### Evidence trail
+[Historical log](evidence/joint-verification.txt) · [Reproduction contract](fidelity/RUN.md) · [Fidelity log](fidelity/evidence/verification.txt) · [Source accounting](boundary/README.md#source-identity-and-audit) · [33 paired controls](boundary/controls.json)
 
-1. [Original formalization](audit/original/) — 12 declarations, original archive, checksums and build record.
-2. [Assumptions and reductions](audit/) — 54 declarations **including** those 12, with countermodels.
-3. [Contribution study](study/) — 40 declarations, 17 shared with the audit, 23 additional.
-4. [v1.1.0 joint check](evidence/joint-verification.txt) — **77 distinct public declarations in 16 distinct modules**, including lemmas. Three shared modules are byte-identical. Finite enumeration is a separate check, not a count of discoveries.
-5. [Fidelity layer](fidelity/INDEX.md) — nine additional proof modules, explicit hypothesis tests and negative controls. [Historical release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.1.0).
-6. [Observer and causal boundary](boundary/README.md) — 21 additional proof modules, four finite enumerators, [33 paired controls](boundary/controls.json) and an integrated theorem map. [Previous release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.2.0).
+[Theorem guide](THEOREMS.md) · [LaTeX](paper/rcc.tex) · [Checksums](SHA256SUMS.txt) · [Changes](CHANGELOG.md)
 
-[LaTeX source](paper/rcc.tex) · [Release archives](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.3.0) · [Checksums](SHA256SUMS.txt)
+[v1.0.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.0.0) · [v1.1.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.1.0) · [v1.2.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.2.0)
 
-## Credit, citation and reuse
+[한국어 가정 검토](audit/AUDIT.ko.md) · [한국어 연구 결과](study/FINDINGS.ko.md) · [한국어 판정서](SEMANTIC_FIDELITY_AUDIT.ko.md)
 
-**Ben Bae · Lua (AI collaborator) · Omar AGI.** Ben Bae supplied the RCC concept and research direction. Lua assisted with formalization, proofs, counterexamples, experiments, writing and packaging. [Contribution roles and license scope](REUSE.md)
+[v1.3.1 · Q1–Q7](scope/README.md) · [v1.3.1 · 12 paired controls](scope/controls.json) · [v1.3.0](boundary/INDEX.md) · [v1.3.0 · Lean](boundary/evidence/verification.txt) · [v1.3.0 · axioms](boundary/evidence/axioms.json) · [v1.3.0 · GitHub](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.3.0)
 
-[Citation metadata](CITATION.cff) · [BibTeX for the paper and artifact](references.bib) · [Version history](CHANGELOG.md) · [Original v1.0.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.0.0)
+</details>
 
-This release includes all public verification inputs and the synthetic pilot prompts. Private product prompts, implementations and credentials are outside the package.
+**Contribution and credit.** The proposed contribution connects safe correction, exact tests for future disclosures, the cost of finding evidence and the limits of obtaining it in time. It uses established factorization, graph coloring, counting and decision-tree methods. [Prior work](audit/PRIOR-WORK.md) · [Comparisons and priority questions](study/COMPARISON.md)
 
-## Conclusion
+Ben Bae (OmarAGI) supplied the RCC concept and research direction. Lua assisted as an AI collaborator with formalization, proofs, counterexamples, experiments and writing. The public research materials include synthetic pilot prompts, not private product code or credentials.
 
-Evaluating evidence, locating it and obtaining it before a deadline are different requirements. In the model above, preserving every possible safe correction for each supplied readout still permits an arbitrarily large increase in the cost of locating that evidence. Even exact retrospective recovery need not identify the present. Test the question and the deadline that actually matter.
+**Ben Bae · Lua (AI collaborator) · Omar AGI**
+
+The research materials may be used commercially under the terms below.
+
+[Code: MIT](LICENSE) · [Report: CC BY 4.0](REUSE.md) · [Cite](CITATION.cff) · [BibTeX](references.bib)

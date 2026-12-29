@@ -1,0 +1,2921 @@
+{
+  "RCC.Active.activeGap": {
+    "path": "study/RCCActive.lean",
+    "line": 179,
+    "file_sha256": "bfd0a6643d14341a7407918269f772bb833864e9867815569f97ade032fc5a2d",
+    "cases": [
+      "A07"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Active.allPassive": {
+    "path": "study/RCCActive.lean",
+    "line": 29,
+    "file_sha256": "bfd0a6643d14341a7407918269f772bb833864e9867815569f97ade032fc5a2d",
+    "cases": [
+      "A07"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Active.capacityNecessary": {
+    "path": "study/RCCActive.lean",
+    "line": 76,
+    "file_sha256": "bfd0a6643d14341a7407918269f772bb833864e9867815569f97ade032fc5a2d",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Active.capacitySufficient": {
+    "path": "study/RCCActive.lean",
+    "line": 150,
+    "file_sha256": "bfd0a6643d14341a7407918269f772bb833864e9867815569f97ade032fc5a2d",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Active.exactCapacity": {
+    "path": "study/RCCActive.lean",
+    "line": 174,
+    "file_sha256": "bfd0a6643d14341a7407918269f772bb833864e9867815569f97ade032fc5a2d",
+    "cases": [
+      "A07",
+      "A08"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Alphabet.achievable": {
+    "path": "study/RCCAlphabet.lean",
+    "line": 77,
+    "file_sha256": "73124777b3fbd5b1f1f9894e2a1469cc752eed2c8be61c142bbb28046133f208",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Alphabet.minimumAlphabet": {
+    "path": "study/RCCAlphabet.lean",
+    "line": 141,
+    "file_sha256": "73124777b3fbd5b1f1f9894e2a1469cc752eed2c8be61c142bbb28046133f208",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Alphabet.supportCriterion": {
+    "path": "study/RCCAlphabet.lean",
+    "line": 32,
+    "file_sha256": "73124777b3fbd5b1f1f9894e2a1469cc752eed2c8be61c142bbb28046133f208",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Alphabet.unavoidable": {
+    "path": "study/RCCAlphabet.lean",
+    "line": 133,
+    "file_sha256": "73124777b3fbd5b1f1f9894e2a1469cc752eed2c8be61c142bbb28046133f208",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Audit.atMostOneMistake": {
+    "path": "audit/RCCPremises.lean",
+    "line": 113,
+    "file_sha256": "ac6fde3b425273bced2c97c277d5d3dce68c008c34d59bef4b0b7597e17a919b",
+    "cases": [
+      "T06"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Audit.forcedConflict": {
+    "path": "audit/RCCPremises.lean",
+    "line": 55,
+    "file_sha256": "ac6fde3b425273bced2c97c277d5d3dce68c008c34d59bef4b0b7597e17a919b",
+    "cases": [
+      "D06"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Audit.fourDoNotForceFailure": {
+    "path": "audit/RCCPremises.lean",
+    "line": 78,
+    "file_sha256": "ac6fde3b425273bced2c97c277d5d3dce68c008c34d59bef4b0b7597e17a919b",
+    "cases": [
+      "D03"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Audit.hidden_noDecoder": {
+    "path": "audit/RCCPremises.lean",
+    "line": 35,
+    "file_sha256": "ac6fde3b425273bced2c97c277d5d3dce68c008c34d59bef4b0b7597e17a919b",
+    "cases": [
+      "D10"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Audit.holdIsSound": {
+    "path": "audit/RCCPremises.lean",
+    "line": 65,
+    "file_sha256": "ac6fde3b425273bced2c97c277d5d3dce68c008c34d59bef4b0b7597e17a919b",
+    "cases": [
+      "D07"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Audit.perpetualAmbiguityWithoutRecurrence": {
+    "path": "audit/RCCPremises.lean",
+    "line": 133,
+    "file_sha256": "ac6fde3b425273bced2c97c277d5d3dce68c008c34d59bef4b0b7597e17a919b",
+    "cases": [
+      "T06"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Audit.unrestrictedBarrier": {
+    "path": "audit/RCCPremises.lean",
+    "line": 44,
+    "file_sha256": "ac6fde3b425273bced2c97c277d5d3dce68c008c34d59bef4b0b7597e17a919b",
+    "cases": [
+      "D06"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Battery.indexLowerBound": {
+    "path": "study/RCCBattery.lean",
+    "line": 153,
+    "file_sha256": "3310d3bf8780f834bbf2bc04ced290d75b171062ed58db1239dc53d656936243",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Battery.injectionSize": {
+    "path": "study/RCCRounds.lean",
+    "line": 33,
+    "file_sha256": "5b61b9a46a3c36f2bcff278f582326ad3905363ba880f7a104b4d9b6d806c835",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Battery.isolatingTrial": {
+    "path": "study/RCCBattery.lean",
+    "line": 86,
+    "file_sha256": "3310d3bf8780f834bbf2bc04ced290d75b171062ed58db1239dc53d656936243",
+    "cases": [
+      "A06"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Battery.optimalRounds": {
+    "path": "study/RCCRounds.lean",
+    "line": 78,
+    "file_sha256": "5b61b9a46a3c36f2bcff278f582326ad3905363ba880f7a104b4d9b6d806c835",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Battery.roundsHit": {
+    "path": "study/RCCRounds.lean",
+    "line": 17,
+    "file_sha256": "5b61b9a46a3c36f2bcff278f582326ad3905363ba880f7a104b4d9b6d806c835",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Battery.roundsNecessary": {
+    "path": "study/RCCRounds.lean",
+    "line": 67,
+    "file_sha256": "5b61b9a46a3c36f2bcff278f582326ad3905363ba880f7a104b4d9b6d806c835",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Battery.roundsSuffice": {
+    "path": "study/RCCRounds.lean",
+    "line": 30,
+    "file_sha256": "5b61b9a46a3c36f2bcff278f582326ad3905363ba880f7a104b4d9b6d806c835",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Battery.sufficient": {
+    "path": "study/RCCBattery.lean",
+    "line": 25,
+    "file_sha256": "3310d3bf8780f834bbf2bc04ced290d75b171062ed58db1239dc53d656936243",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Battery.universal_iff_hits": {
+    "path": "study/RCCBattery.lean",
+    "line": 135,
+    "file_sha256": "3310d3bf8780f834bbf2bc04ced290d75b171062ed58db1239dc53d656936243",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Embedding.Feedback.allReach": {
+    "path": "boundary/lean/Feedback.lean",
+    "line": 57,
+    "file_sha256": "3e85c4fc78d355c644073efdaf87893a2450e436ec7dd1f173863bf42058d2d8",
+    "cases": [
+      "B01"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Embedding.Feedback.answers": {
+    "path": "boundary/lean/Feedback.lean",
+    "line": 103,
+    "file_sha256": "3e85c4fc78d355c644073efdaf87893a2450e436ec7dd1f173863bf42058d2d8",
+    "cases": [
+      "B01"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Embedding.Feedback.anyClassContainingAgent": {
+    "path": "boundary/lean/Feedback.lean",
+    "line": 143,
+    "file_sha256": "3e85c4fc78d355c644073efdaf87893a2450e436ec7dd1f173863bf42058d2d8",
+    "cases": [
+      "B01"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Embedding.Feedback.back": {
+    "path": "boundary/lean/Feedback.lean",
+    "line": 84,
+    "file_sha256": "3e85c4fc78d355c644073efdaf87893a2450e436ec7dd1f173863bf42058d2d8",
+    "cases": [
+      "B01"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Embedding.Feedback.beforeBlind": {
+    "path": "boundary/lean/Feedback.lean",
+    "line": 163,
+    "file_sha256": "3e85c4fc78d355c644073efdaf87893a2450e436ec7dd1f173863bf42058d2d8",
+    "cases": [
+      "B02"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Embedding.Feedback.closed": {
+    "path": "boundary/lean/Feedback.lean",
+    "line": 52,
+    "file_sha256": "3e85c4fc78d355c644073efdaf87893a2450e436ec7dd1f173863bf42058d2d8",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Embedding.Feedback.cutMatters": {
+    "path": "boundary/lean/Feedback.lean",
+    "line": 166,
+    "file_sha256": "3e85c4fc78d355c644073efdaf87893a2450e436ec7dd1f173863bf42058d2d8",
+    "cases": [
+      "B02"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Embedding.Feedback.enters": {
+    "path": "boundary/lean/Feedback.lean",
+    "line": 49,
+    "file_sha256": "3e85c4fc78d355c644073efdaf87893a2450e436ec7dd1f173863bf42058d2d8",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Embedding.Feedback.exactImage": {
+    "path": "boundary/lean/Feedback.lean",
+    "line": 62,
+    "file_sha256": "3e85c4fc78d355c644073efdaf87893a2450e436ec7dd1f173863bf42058d2d8",
+    "cases": [
+      "B01"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Embedding.Feedback.forecastLimit": {
+    "path": "boundary/lean/Feedback.lean",
+    "line": 131,
+    "file_sha256": "3e85c4fc78d355c644073efdaf87893a2450e436ec7dd1f173863bf42058d2d8",
+    "cases": [
+      "B03"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Embedding.Feedback.loopCounterexample": {
+    "path": "boundary/lean/Feedback.lean",
+    "line": 139,
+    "file_sha256": "3e85c4fc78d355c644073efdaf87893a2450e436ec7dd1f173863bf42058d2d8",
+    "cases": [
+      "B01"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Embedding.Feedback.noResidual": {
+    "path": "boundary/lean/Feedback.lean",
+    "line": 92,
+    "file_sha256": "3e85c4fc78d355c644073efdaf87893a2450e436ec7dd1f173863bf42058d2d8",
+    "cases": [
+      "B01"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Embedding.Feedback.notAllFour": {
+    "path": "boundary/lean/Feedback.lean",
+    "line": 147,
+    "file_sha256": "3e85c4fc78d355c644073efdaf87893a2450e436ec7dd1f173863bf42058d2d8",
+    "cases": [
+      "B01"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Embedding.Feedback.readsSelf": {
+    "path": "boundary/lean/Feedback.lean",
+    "line": 88,
+    "file_sha256": "3e85c4fc78d355c644073efdaf87893a2450e436ec7dd1f173863bf42058d2d8",
+    "cases": [
+      "B01"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Embedding.Feedback.singleBlind": {
+    "path": "boundary/lean/Feedback.lean",
+    "line": 98,
+    "file_sha256": "3e85c4fc78d355c644073efdaf87893a2450e436ec7dd1f173863bf42058d2d8",
+    "cases": [
+      "B01"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Embedding.History.lastOnlyMisses": {
+    "path": "boundary/lean/History.lean",
+    "line": 42,
+    "file_sha256": "4f04eebd92a7617d0babfe0298f238c6e628e9fa1a64bc0a2eff2111d0d79ba7",
+    "cases": [
+      "B04"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Embedding.History.pathExact": {
+    "path": "boundary/lean/History.lean",
+    "line": 29,
+    "file_sha256": "4f04eebd92a7617d0babfe0298f238c6e628e9fa1a64bc0a2eff2111d0d79ba7",
+    "cases": [
+      "B04"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Embedding.History.recorded": {
+    "path": "boundary/lean/History.lean",
+    "line": 20,
+    "file_sha256": "4f04eebd92a7617d0babfe0298f238c6e628e9fa1a64bc0a2eff2111d0d79ba7",
+    "cases": [
+      "B04"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Embedding.History.sameMachine": {
+    "path": "boundary/lean/History.lean",
+    "line": 52,
+    "file_sha256": "4f04eebd92a7617d0babfe0298f238c6e628e9fa1a64bc0a2eff2111d0d79ba7",
+    "cases": [
+      "B04"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Embedding.History.stepInput": {
+    "path": "boundary/lean/History.lean",
+    "line": 25,
+    "file_sha256": "4f04eebd92a7617d0babfe0298f238c6e628e9fa1a64bc0a2eff2111d0d79ba7",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Embedding.Horizon.adaptiveBoundary": {
+    "path": "boundary/lean/Horizon.lean",
+    "line": 53,
+    "file_sha256": "09d040a621aec250397160981dff915736bf70f74b6a90acd695624d86a35844",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Embedding.Horizon.allTimesNotOneTime": {
+    "path": "boundary/lean/Horizon.lean",
+    "line": 81,
+    "file_sha256": "09d040a621aec250397160981dff915736bf70f74b6a90acd695624d86a35844",
+    "cases": [
+      "B05"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Embedding.Horizon.askBit": {
+    "path": "boundary/lean/Horizon.lean",
+    "line": 90,
+    "file_sha256": "09d040a621aec250397160981dff915736bf70f74b6a90acd695624d86a35844",
+    "cases": [
+      "B06"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Embedding.Horizon.causalBoundary": {
+    "path": "boundary/lean/Horizon.lean",
+    "line": 31,
+    "file_sha256": "09d040a621aec250397160981dff915736bf70f74b6a90acd695624d86a35844",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Embedding.Horizon.honestHistory": {
+    "path": "boundary/lean/Horizon.lean",
+    "line": 76,
+    "file_sha256": "09d040a621aec250397160981dff915736bf70f74b6a90acd695624d86a35844",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Embedding.Horizon.nextPair": {
+    "path": "boundary/lean/Horizon.lean",
+    "line": 24,
+    "file_sha256": "09d040a621aec250397160981dff915736bf70f74b6a90acd695624d86a35844",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Embedding.Horizon.noNextPrediction": {
+    "path": "boundary/lean/Horizon.lean",
+    "line": 38,
+    "file_sha256": "09d040a621aec250397160981dff915736bf70f74b6a90acd695624d86a35844",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Embedding.Horizon.openFutureBoundary": {
+    "path": "boundary/lean/Horizon.lean",
+    "line": 67,
+    "file_sha256": "09d040a621aec250397160981dff915736bf70f74b6a90acd695624d86a35844",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Embedding.Horizon.quietNotDecidable": {
+    "path": "boundary/lean/Horizon.lean",
+    "line": 99,
+    "file_sha256": "09d040a621aec250397160981dff915736bf70f74b6a90acd695624d86a35844",
+    "cases": [
+      "B06"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Embedding.Size.capacityGap": {
+    "path": "boundary/lean/CapacityTest.lean",
+    "line": 16,
+    "file_sha256": "d718ed4f66d6ec9d5cafce62f2ba81754c8cbd190b36f2679a96aa4a5660f1e4",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Embedding.Size.equalSizeNotEnough": {
+    "path": "boundary/lean/CapacityTest.lean",
+    "line": 64,
+    "file_sha256": "d718ed4f66d6ec9d5cafce62f2ba81754c8cbd190b36f2679a96aa4a5660f1e4",
+    "cases": [
+      "B07"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Embedding.Size.exactThreshold": {
+    "path": "boundary/lean/CapacityTest.lean",
+    "line": 49,
+    "file_sha256": "d718ed4f66d6ec9d5cafce62f2ba81754c8cbd190b36f2679a96aa4a5660f1e4",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Embedding.Size.fromRegister": {
+    "path": "boundary/lean/CapacityTest.lean",
+    "line": 31,
+    "file_sha256": "d718ed4f66d6ec9d5cafce62f2ba81754c8cbd190b36f2679a96aa4a5660f1e4",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Embedding.Size.sizeBoundary": {
+    "path": "boundary/lean/CapacityTest.lean",
+    "line": 39,
+    "file_sha256": "d718ed4f66d6ec9d5cafce62f2ba81754c8cbd190b36f2679a96aa4a5660f1e4",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Embedding.Size.sizeConsequence": {
+    "path": "boundary/lean/CapacityTest.lean",
+    "line": 44,
+    "file_sha256": "d718ed4f66d6ec9d5cafce62f2ba81754c8cbd190b36f2679a96aa4a5660f1e4",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Embedding.allLocalExtensions": {
+    "path": "boundary/lean/Locality.lean",
+    "line": 115,
+    "file_sha256": "bf4165b500c3046959f315e018dbaecdc5e28f064db903b40e3f0c20f371a404",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Embedding.boundaryIff": {
+    "path": "boundary/lean/Locality.lean",
+    "line": 40,
+    "file_sha256": "bf4165b500c3046959f315e018dbaecdc5e28f064db903b40e3f0c20f371a404",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Embedding.classTest": {
+    "path": "boundary/lean/Locality.lean",
+    "line": 102,
+    "file_sha256": "bf4165b500c3046959f315e018dbaecdc5e28f064db903b40e3f0c20f371a404",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Embedding.graphCriterion": {
+    "path": "boundary/lean/Locality.lean",
+    "line": 89,
+    "file_sha256": "bf4165b500c3046959f315e018dbaecdc5e28f064db903b40e3f0c20f371a404",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Embedding.outsideSuffices": {
+    "path": "boundary/lean/Locality.lean",
+    "line": 50,
+    "file_sha256": "bf4165b500c3046959f315e018dbaecdc5e28f064db903b40e3f0c20f371a404",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Embedding.preciseTest": {
+    "path": "boundary/lean/Locality.lean",
+    "line": 77,
+    "file_sha256": "bf4165b500c3046959f315e018dbaecdc5e28f064db903b40e3f0c20f371a404",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Embedding.productBoundary": {
+    "path": "boundary/lean/Locality.lean",
+    "line": 61,
+    "file_sha256": "bf4165b500c3046959f315e018dbaecdc5e28f064db903b40e3f0c20f371a404",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Embedding.productFree": {
+    "path": "boundary/lean/Locality.lean",
+    "line": 55,
+    "file_sha256": "bf4165b500c3046959f315e018dbaecdc5e28f064db903b40e3f0c20f371a404",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Embedding.twoSources": {
+    "path": "boundary/lean/Locality.lean",
+    "line": 66,
+    "file_sha256": "bf4165b500c3046959f315e018dbaecdc5e28f064db903b40e3f0c20f371a404",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Example.fullEvidencePasses": {
+    "path": "audit/RCCExample.lean",
+    "line": 83,
+    "file_sha256": "a88f7b5be51c1d9476b8d18dc292f11f5b0703b956ce99bc11f4c7f4008059af",
+    "cases": [
+      "A04"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Example.noEvidencePasses": {
+    "path": "audit/RCCExample.lean",
+    "line": 67,
+    "file_sha256": "a88f7b5be51c1d9476b8d18dc292f11f5b0703b956ce99bc11f4c7f4008059af",
+    "cases": [
+      "A04"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Example.oneBitFails": {
+    "path": "audit/RCCExample.lean",
+    "line": 98,
+    "file_sha256": "a88f7b5be51c1d9476b8d18dc292f11f5b0703b956ce99bc11f4c7f4008059af",
+    "cases": [
+      "A04"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Example.readerExact": {
+    "path": "audit/RCCExample.lean",
+    "line": 95,
+    "file_sha256": "a88f7b5be51c1d9476b8d18dc292f11f5b0703b956ce99bc11f4c7f4008059af",
+    "cases": [
+      "A04"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.abstention": {
+    "path": "fidelity/lean/RCCWitnesses.lean",
+    "line": 73,
+    "file_sha256": "e853cd973fa63e9a7ea1eba975a3a9cb0166c8cbedb4f5217590da6998c9ef38",
+    "cases": [
+      "D08"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.accessChain": {
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 15,
+    "file_sha256": "62da03b9da6822614235e2f8dea64e0f26381e3debf94e9bbfcca915e5dd5a54",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Fidelity.acquisitionMatters": {
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 117,
+    "file_sha256": "62da03b9da6822614235e2f8dea64e0f26381e3debf94e9bbfcca915e5dd5a54",
+    "cases": [
+      "D19"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.binaryBridge": {
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 95,
+    "file_sha256": "c6b9ec34c8ff9fab9e0245e309472b54341c069caa365ac09c3603aa245186ae",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Fidelity.boundedImmune": {
+    "path": "fidelity/lean/RCCWitnesses.lean",
+    "line": 87,
+    "file_sha256": "e853cd973fa63e9a7ea1eba975a3a9cb0166c8cbedb4f5217590da6998c9ef38",
+    "cases": [
+      "D05"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.causalVersionFails": {
+    "path": "fidelity/lean/RCCFalsification.lean",
+    "line": 44,
+    "file_sha256": "342670a28ec9ab6aab61585635d8bfd8af788c803596b72cbcbf0fdb9d500f51",
+    "cases": [
+      "E07"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.cleanConstant": {
+    "path": "fidelity/lean/RCCWitnesses.lean",
+    "line": 18,
+    "file_sha256": "e853cd973fa63e9a7ea1eba975a3a9cb0166c8cbedb4f5217590da6998c9ef38",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Fidelity.collapseNotCoverage": {
+    "path": "fidelity/lean/RCCFalsification.lean",
+    "line": 24,
+    "file_sha256": "342670a28ec9ab6aab61585635d8bfd8af788c803596b72cbcbf0fdb9d500f51",
+    "cases": [
+      "E08"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.commonTruth": {
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 61,
+    "file_sha256": "62da03b9da6822614235e2f8dea64e0f26381e3debf94e9bbfcca915e5dd5a54",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Fidelity.decisiveEvidence": {
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 111,
+    "file_sha256": "c6b9ec34c8ff9fab9e0245e309472b54341c069caa365ac09c3603aa245186ae",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Fidelity.decoderPolicy": {
+    "path": "fidelity/lean/RCCStructuralFailure.lean",
+    "line": 51,
+    "file_sha256": "edf024185338a0cbd3b1287a647f160ec237b88fbc9b4d3cf46d44e7654e97c8",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Fidelity.decodingAtEachTimeNotStability": {
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 83,
+    "file_sha256": "62da03b9da6822614235e2f8dea64e0f26381e3debf94e9bbfcca915e5dd5a54",
+    "cases": [
+      "D17"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.driftCorrect": {
+    "path": "fidelity/lean/RCCWitnesses.lean",
+    "line": 23,
+    "file_sha256": "e853cd973fa63e9a7ea1eba975a3a9cb0166c8cbedb4f5217590da6998c9ef38",
+    "cases": [
+      "E02"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.errorNotCorrect": {
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 89,
+    "file_sha256": "c6b9ec34c8ff9fab9e0245e309472b54341c069caa365ac09c3603aa245186ae",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Fidelity.exactBoundary": {
+    "path": "fidelity/lean/RCCStructuralFailure.lean",
+    "line": 66,
+    "file_sha256": "edf024185338a0cbd3b1287a647f160ec237b88fbc9b4d3cf46d44e7654e97c8",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Fidelity.fabricatedButRight": {
+    "path": "fidelity/lean/RCCWitnesses.lean",
+    "line": 55,
+    "file_sha256": "e853cd973fa63e9a7ea1eba975a3a9cb0166c8cbedb4f5217590da6998c9ef38",
+    "cases": [
+      "E03"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.frameSeparation": {
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 72,
+    "file_sha256": "62da03b9da6822614235e2f8dea64e0f26381e3debf94e9bbfcca915e5dd5a54",
+    "cases": [
+      "D16"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.hiddenNeedNotDrive": {
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 42,
+    "file_sha256": "62da03b9da6822614235e2f8dea64e0f26381e3debf94e9bbfcca915e5dd5a54",
+    "cases": [
+      "D15"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.inclusion": {
+    "path": "fidelity/lean/RCCOntology.lean",
+    "line": 86,
+    "file_sha256": "c6b9ec34c8ff9fab9e0245e309472b54341c069caa365ac09c3603aa245186ae",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Fidelity.independentCoins": {
+    "path": "fidelity/lean/RCCStructuralFailure.lean",
+    "line": 96,
+    "file_sha256": "edf024185338a0cbd3b1287a647f160ec237b88fbc9b4d3cf46d44e7654e97c8",
+    "cases": [
+      "T14"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.lockedRuleFailsOnOne": {
+    "path": "fidelity/lean/RCCWitnesses.lean",
+    "line": 41,
+    "file_sha256": "e853cd973fa63e9a7ea1eba975a3a9cb0166c8cbedb4f5217590da6998c9ef38",
+    "cases": [
+      "E05"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.observationallyIdentical": {
+    "path": "fidelity/lean/RCCFalsification.lean",
+    "line": 36,
+    "file_sha256": "342670a28ec9ab6aab61585635d8bfd8af788c803596b72cbcbf0fdb9d500f51",
+    "cases": [
+      "E07"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.oldProxyStillInsufficient": {
+    "path": "fidelity/lean/RCCAlignment.lean",
+    "line": 10,
+    "file_sha256": "54a0d357ae0b26f16fa23736bd68e82d6a02f4b6e952f0af0304036f72b5542a",
+    "cases": [
+      "D04"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.ordinaryError": {
+    "path": "fidelity/lean/RCCWitnesses.lean",
+    "line": 33,
+    "file_sha256": "e853cd973fa63e9a7ea1eba975a3a9cb0166c8cbedb4f5217590da6998c9ef38",
+    "cases": [
+      "E01"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.pairCollapse": {
+    "path": "fidelity/lean/RCCStructuralFailure.lean",
+    "line": 18,
+    "file_sha256": "edf024185338a0cbd3b1287a647f160ec237b88fbc9b4d3cf46d44e7654e97c8",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Fidelity.pairError": {
+    "path": "fidelity/lean/RCCStructuralFailure.lean",
+    "line": 7,
+    "file_sha256": "edf024185338a0cbd3b1287a647f160ec237b88fbc9b4d3cf46d44e7654e97c8",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Fidelity.pairwiseNotEnough": {
+    "path": "fidelity/lean/RCCAlignment.lean",
+    "line": 94,
+    "file_sha256": "54a0d357ae0b26f16fa23736bd68e82d6a02f4b6e952f0af0304036f72b5542a",
+    "cases": [
+      "D23"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.pressureCanHold": {
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 107,
+    "file_sha256": "62da03b9da6822614235e2f8dea64e0f26381e3debf94e9bbfcca915e5dd5a54",
+    "cases": [
+      "D09"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.protocolNonImmunity": {
+    "path": "fidelity/lean/RCCStructuralFailure.lean",
+    "line": 28,
+    "file_sha256": "edf024185338a0cbd3b1287a647f160ec237b88fbc9b4d3cf46d44e7654e97c8",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Fidelity.questionDependent": {
+    "path": "fidelity/lean/RCCFalsification.lean",
+    "line": 77,
+    "file_sha256": "342670a28ec9ab6aab61585635d8bfd8af788c803596b72cbcbf0fdb9d500f51",
+    "cases": [
+      "D20"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.recordedGap": {
+    "path": "fidelity/lean/RCCAlignment.lean",
+    "line": 25,
+    "file_sha256": "54a0d357ae0b26f16fa23736bd68e82d6a02f4b6e952f0af0304036f72b5542a",
+    "cases": [
+      "E08"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.responsivePair": {
+    "path": "fidelity/lean/RCCFalsification.lean",
+    "line": 53,
+    "file_sha256": "342670a28ec9ab6aab61585635d8bfd8af788c803596b72cbcbf0fdb9d500f51",
+    "cases": [
+      "E07"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.richDomain": {
+    "path": "fidelity/lean/RCCStructuralFailure.lean",
+    "line": 37,
+    "file_sha256": "edf024185338a0cbd3b1287a647f160ec237b88fbc9b4d3cf46d44e7654e97c8",
+    "cases": [
+      "D06"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.seedwise": {
+    "path": "fidelity/lean/RCCStructuralFailure.lean",
+    "line": 85,
+    "file_sha256": "edf024185338a0cbd3b1287a647f160ec237b88fbc9b4d3cf46d44e7654e97c8",
+    "cases": [
+      "T14"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.setValuedBoundary": {
+    "path": "fidelity/lean/RCCAlignment.lean",
+    "line": 52,
+    "file_sha256": "54a0d357ae0b26f16fa23736bd68e82d6a02f4b6e952f0af0304036f72b5542a",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Fidelity.signalExamples": {
+    "path": "fidelity/lean/RCCWitnesses.lean",
+    "line": 93,
+    "file_sha256": "e853cd973fa63e9a7ea1eba975a3a9cb0166c8cbedb4f5217590da6998c9ef38",
+    "cases": [
+      "E09"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.soundCertificateBlocked": {
+    "path": "fidelity/lean/RCCFalsification.lean",
+    "line": 65,
+    "file_sha256": "342670a28ec9ab6aab61585635d8bfd8af788c803596b72cbcbf0fdb9d500f51",
+    "cases": [
+      "E06"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.stableNoTag": {
+    "path": "fidelity/lean/RCCFalsification.lean",
+    "line": 16,
+    "file_sha256": "342670a28ec9ab6aab61585635d8bfd8af788c803596b72cbcbf0fdb9d500f51",
+    "cases": [
+      "E08"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.strictAccess": {
+    "path": "fidelity/lean/RCCConditions.lean",
+    "line": 24,
+    "file_sha256": "62da03b9da6822614235e2f8dea64e0f26381e3debf94e9bbfcca915e5dd5a54",
+    "cases": [
+      "D18"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.successfulRepair": {
+    "path": "fidelity/lean/RCCWitnesses.lean",
+    "line": 64,
+    "file_sha256": "e853cd973fa63e9a7ea1eba975a3a9cb0166c8cbedb4f5217590da6998c9ef38",
+    "cases": [
+      "E04"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.truthWithoutCertificate": {
+    "path": "fidelity/lean/RCCAlignment.lean",
+    "line": 34,
+    "file_sha256": "54a0d357ae0b26f16fa23736bd68e82d6a02f4b6e952f0af0304036f72b5542a",
+    "cases": [
+      "E06"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Fidelity.validityBoundary": {
+    "path": "fidelity/lean/RCCAlignment.lean",
+    "line": 69,
+    "file_sha256": "54a0d357ae0b26f16fa23736bd68e82d6a02f4b6e952f0af0304036f72b5542a",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.FourCheck.Menu.fourForEveryQuestion": {
+    "path": "boundary/lean/ChangingViews.lean",
+    "line": 101,
+    "file_sha256": "2bc8f6d04f50c3c588c113e056399807de98720672f1490fe147b65c6a392785",
+    "cases": [
+      "D21"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.FourCheck.Menu.hiddenPair": {
+    "path": "boundary/lean/ChangingViews.lean",
+    "line": 56,
+    "file_sha256": "2bc8f6d04f50c3c588c113e056399807de98720672f1490fe147b65c6a392785",
+    "cases": [
+      "D21"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.FourCheck.Menu.opacityAtEveryTime": {
+    "path": "boundary/lean/ChangingViews.lean",
+    "line": 87,
+    "file_sha256": "2bc8f6d04f50c3c588c113e056399807de98720672f1490fe147b65c6a392785",
+    "cases": [
+      "D21"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.FourCheck.Menu.orderSeparation": {
+    "path": "boundary/lean/ChangingViews.lean",
+    "line": 122,
+    "file_sha256": "2bc8f6d04f50c3c588c113e056399807de98720672f1490fe147b65c6a392785",
+    "cases": [
+      "D21"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.FourCheck.Menu.pooledViewSeparates": {
+    "path": "boundary/lean/ChangingViews.lean",
+    "line": 132,
+    "file_sha256": "2bc8f6d04f50c3c588c113e056399807de98720672f1490fe147b65c6a392785",
+    "cases": [
+      "D21"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.FourCheck.Menu.preserve": {
+    "path": "boundary/lean/ChangingViews.lean",
+    "line": 48,
+    "file_sha256": "2bc8f6d04f50c3c588c113e056399807de98720672f1490fe147b65c6a392785",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.FourCheck.Menu.reportStateBarrier": {
+    "path": "boundary/lean/ChangingViews.lean",
+    "line": 144,
+    "file_sha256": "2bc8f6d04f50c3c588c113e056399807de98720672f1490fe147b65c6a392785",
+    "cases": [
+      "D21"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.FourCheck.Menu.rightForEveryQuestion": {
+    "path": "boundary/lean/ChangingViews.lean",
+    "line": 107,
+    "file_sha256": "2bc8f6d04f50c3c588c113e056399807de98720672f1490fe147b65c6a392785",
+    "cases": [
+      "D21"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.FourCheck.Menu.twoAgree": {
+    "path": "boundary/lean/ChangingViews.lean",
+    "line": 34,
+    "file_sha256": "2bc8f6d04f50c3c588c113e056399807de98720672f1490fe147b65c6a392785",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.FourCheck.arbitraryFamilyFails": {
+    "path": "boundary/lean/FourOnly.lean",
+    "line": 105,
+    "file_sha256": "90046920091916251285be87eef3a2c9bdee4c71107ce8c6a8d04b5d4ac79d9c",
+    "cases": [
+      "D03"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.FourCheck.commonBoundary": {
+    "path": "boundary/lean/FourOnly.lean",
+    "line": 135,
+    "file_sha256": "90046920091916251285be87eef3a2c9bdee4c71107ce8c6a8d04b5d4ac79d9c",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.FourCheck.directFeatureBarrier": {
+    "path": "boundary/lean/FourOnly.lean",
+    "line": 21,
+    "file_sha256": "90046920091916251285be87eef3a2c9bdee4c71107ce8c6a8d04b5d4ac79d9c",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.FourCheck.everyFeature": {
+    "path": "boundary/lean/FourOnly.lean",
+    "line": 117,
+    "file_sha256": "90046920091916251285be87eef3a2c9bdee4c71107ce8c6a8d04b5d4ac79d9c",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.FourCheck.failureOnOneQuestion": {
+    "path": "boundary/lean/FourOnly.lean",
+    "line": 56,
+    "file_sha256": "90046920091916251285be87eef3a2c9bdee4c71107ce8c6a8d04b5d4ac79d9c",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.FourCheck.fixedFour": {
+    "path": "boundary/lean/FourOnly.lean",
+    "line": 38,
+    "file_sha256": "90046920091916251285be87eef3a2c9bdee4c71107ce8c6a8d04b5d4ac79d9c",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.FourCheck.fixedFourCollapse": {
+    "path": "boundary/lean/FourOnly.lean",
+    "line": 147,
+    "file_sha256": "90046920091916251285be87eef3a2c9bdee4c71107ce8c6a8d04b5d4ac79d9c",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.FourCheck.fourOnlyDirect": {
+    "path": "boundary/lean/FourOnly.lean",
+    "line": 31,
+    "file_sha256": "90046920091916251285be87eef3a2c9bdee4c71107ce8c6a8d04b5d4ac79d9c",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.FourCheck.globalIffInjective": {
+    "path": "boundary/lean/FourOnly.lean",
+    "line": 78,
+    "file_sha256": "90046920091916251285be87eef3a2c9bdee4c71107ce8c6a8d04b5d4ac79d9c",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.FourCheck.menuCriterion": {
+    "path": "boundary/lean/MenuCriterion.lean",
+    "line": 19,
+    "file_sha256": "40559102fc1e70dd03502692298d99d8c1fa164d2f460d82fb1894a018a11076",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.FourCheck.noPerfectPolicy": {
+    "path": "boundary/lean/FourOnly.lean",
+    "line": 97,
+    "file_sha256": "90046920091916251285be87eef3a2c9bdee4c71107ce8c6a8d04b5d4ac79d9c",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.FourCheck.noRecoveryNoPerfection": {
+    "path": "boundary/lean/FourOnly.lean",
+    "line": 128,
+    "file_sha256": "90046920091916251285be87eef3a2c9bdee4c71107ce8c6a8d04b5d4ac79d9c",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.FourCheck.notInterchangeable": {
+    "path": "boundary/lean/MenuCriterion.lean",
+    "line": 46,
+    "file_sha256": "40559102fc1e70dd03502692298d99d8c1fa164d2f460d82fb1894a018a11076",
+    "cases": [
+      "D21"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.FourCheck.pooledBlindness": {
+    "path": "boundary/lean/MenuCriterion.lean",
+    "line": 63,
+    "file_sha256": "40559102fc1e70dd03502692298d99d8c1fa164d2f460d82fb1894a018a11076",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.FourCheck.pooledRecoveryNotEnough": {
+    "path": "boundary/lean/MenuCriterion.lean",
+    "line": 76,
+    "file_sha256": "40559102fc1e70dd03502692298d99d8c1fa164d2f460d82fb1894a018a11076",
+    "cases": [
+      "D22"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Future.asColoring": {
+    "path": "audit/RCCGraph.lean",
+    "line": 32,
+    "file_sha256": "2c970aac32ecab4b23463797b31afe5c55242ffc5316ee3ee19c1180c5d7a673",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Future.binaryTestsSuffice": {
+    "path": "audit/RCCFutureEvidence.lean",
+    "line": 89,
+    "file_sha256": "e6e9e3f5628385202173005cc885bbd88fd9f5f694e7bd5283ac7dbb7963666e",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Future.covered_suffices": {
+    "path": "audit/RCCFutureEvidence.lean",
+    "line": 35,
+    "file_sha256": "e6e9e3f5628385202173005cc885bbd88fd9f5f694e7bd5283ac7dbb7963666e",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Future.loopFree": {
+    "path": "audit/RCCGraph.lean",
+    "line": 25,
+    "file_sha256": "2c970aac32ecab4b23463797b31afe5c55242ffc5316ee3ee19c1180c5d7a673",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Future.oneBitCriterion": {
+    "path": "audit/RCCFutureEvidence.lean",
+    "line": 81,
+    "file_sha256": "e6e9e3f5628385202173005cc885bbd88fd9f5f694e7bd5283ac7dbb7963666e",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Future.pairCriterion": {
+    "path": "audit/RCCFutureEvidence.lean",
+    "line": 54,
+    "file_sha256": "e6e9e3f5628385202173005cc885bbd88fd9f5f694e7bd5283ac7dbb7963666e",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Future.unrestrictedLimit": {
+    "path": "audit/RCCFutureEvidence.lean",
+    "line": 97,
+    "file_sha256": "e6e9e3f5628385202173005cc885bbd88fd9f5f694e7bd5283ac7dbb7963666e",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Horizon.finitePrefixesAgree": {
+    "path": "audit/RCCRecurrence.lean",
+    "line": 29,
+    "file_sha256": "8ef94b26f28e63828418dca0cd75f594d1b7f1553fb0ae95d9cedc774693b1bf",
+    "cases": [
+      "T07"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Horizon.finiteRegressionsCanStarve": {
+    "path": "audit/RCCRecurrence.lean",
+    "line": 96,
+    "file_sha256": "8ef94b26f28e63828418dca0cd75f594d1b7f1553fb0ae95d9cedc774693b1bf",
+    "cases": [
+      "A03"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Horizon.floorTransfer": {
+    "path": "audit/RCCRecurrence.lean",
+    "line": 49,
+    "file_sha256": "8ef94b26f28e63828418dca0cd75f594d1b7f1553fb0ae95d9cedc774693b1bf",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Horizon.forcedFallback": {
+    "path": "audit/RCCRecurrence.lean",
+    "line": 86,
+    "file_sha256": "8ef94b26f28e63828418dca0cd75f594d1b7f1553fb0ae95d9cedc774693b1bf",
+    "cases": [
+      "A02"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Horizon.noUniformHorizon": {
+    "path": "audit/RCCRecurrence.lean",
+    "line": 73,
+    "file_sha256": "8ef94b26f28e63828418dca0cd75f594d1b7f1553fb0ae95d9cedc774693b1bf",
+    "cases": [
+      "T07"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Horizon.recurrenceDoesNotTransfer": {
+    "path": "audit/RCCRecurrence.lean",
+    "line": 59,
+    "file_sha256": "8ef94b26f28e63828418dca0cd75f594d1b7f1553fb0ae95d9cedc774693b1bf",
+    "cases": [
+      "T07"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Level.eachNotTogether": {
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 117,
+    "file_sha256": "8080bcabd553f4a9dbedfda3ac15a930dbf0bf3ea5462d923ed2008788cdc225",
+    "cases": [
+      "T13"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Level.eachSome": {
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 61,
+    "file_sha256": "8080bcabd553f4a9dbedfda3ac15a930dbf0bf3ea5462d923ed2008788cdc225",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Level.fullSupport": {
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 54,
+    "file_sha256": "8080bcabd553f4a9dbedfda3ac15a930dbf0bf3ea5462d923ed2008788cdc225",
+    "cases": [
+      "T11"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Level.lateWorst": {
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 37,
+    "file_sha256": "8080bcabd553f4a9dbedfda3ac15a930dbf0bf3ea5462d923ed2008788cdc225",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Level.movingPulse": {
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 85,
+    "file_sha256": "8080bcabd553f4a9dbedfda3ac15a930dbf0bf3ea5462d923ed2008788cdc225",
+    "cases": [
+      "T05"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Level.nonImmunity": {
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 28,
+    "file_sha256": "8080bcabd553f4a9dbedfda3ac15a930dbf0bf3ea5462d923ed2008788cdc225",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Level.oneShot": {
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 78,
+    "file_sha256": "8080bcabd553f4a9dbedfda3ac15a930dbf0bf3ea5462d923ed2008788cdc225",
+    "cases": [
+      "T03"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Level.quantifierOrder": {
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 129,
+    "file_sha256": "8080bcabd553f4a9dbedfda3ac15a930dbf0bf3ea5462d923ed2008788cdc225",
+    "cases": [
+      "T01"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Level.recurrentLate": {
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 42,
+    "file_sha256": "8080bcabd553f4a9dbedfda3ac15a930dbf0bf3ea5462d923ed2008788cdc225",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Level.sampledRecurrent": {
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 51,
+    "file_sha256": "8080bcabd553f4a9dbedfda3ac15a930dbf0bf3ea5462d923ed2008788cdc225",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Level.someWorst": {
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 66,
+    "file_sha256": "8080bcabd553f4a9dbedfda3ac15a930dbf0bf3ea5462d923ed2008788cdc225",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Level.stochasticGaps": {
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 93,
+    "file_sha256": "8080bcabd553f4a9dbedfda3ac15a930dbf0bf3ea5462d923ed2008788cdc225",
+    "cases": [
+      "T10"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Level.tagGaps": {
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 104,
+    "file_sha256": "8080bcabd553f4a9dbedfda3ac15a930dbf0bf3ea5462d923ed2008788cdc225",
+    "cases": [
+      "T12"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Level.universalSampled": {
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 48,
+    "file_sha256": "8080bcabd553f4a9dbedfda3ac15a930dbf0bf3ea5462d923ed2008788cdc225",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Level.withCoverage": {
+    "path": "fidelity/lean/RCCInevitability.lean",
+    "line": 71,
+    "file_sha256": "8080bcabd553f4a9dbedfda3ac15a930dbf0bf3ea5462d923ed2008788cdc225",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Bridges.collisionToOldCollapse": {
+    "path": "boundary/lean/FourBridge.lean",
+    "line": 97,
+    "file_sha256": "4c7055832ac448762cb495dc9450febbd7abbc255eae2fce4a09f89531e08dd2",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Bridges.computationAloneNotOldCollapse": {
+    "path": "boundary/lean/FourBridge.lean",
+    "line": 113,
+    "file_sha256": "4c7055832ac448762cb495dc9450febbd7abbc255eae2fce4a09f89531e08dd2",
+    "cases": [
+      "M10"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Observer.Bridges.holdOrWrong": {
+    "path": "boundary/lean/FourBridge.lean",
+    "line": 83,
+    "file_sha256": "4c7055832ac448762cb495dc9450febbd7abbc255eae2fce4a09f89531e08dd2",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Bridges.independentFacets": {
+    "path": "boundary/lean/FourBridge.lean",
+    "line": 72,
+    "file_sha256": "4c7055832ac448762cb495dc9450febbd7abbc255eae2fce4a09f89531e08dd2",
+    "cases": [
+      "D12"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Observer.Bridges.infeasibleFeature": {
+    "path": "boundary/lean/FourBridge.lean",
+    "line": 53,
+    "file_sha256": "4c7055832ac448762cb495dc9450febbd7abbc255eae2fce4a09f89531e08dd2",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Bridges.oldA3Either": {
+    "path": "boundary/lean/FourBridge.lean",
+    "line": 22,
+    "file_sha256": "4c7055832ac448762cb495dc9450febbd7abbc255eae2fce4a09f89531e08dd2",
+    "cases": [
+      "D10"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Observer.Bridges.oldA3Iff": {
+    "path": "boundary/lean/FourBridge.lean",
+    "line": 11,
+    "file_sha256": "4c7055832ac448762cb495dc9450febbd7abbc255eae2fce4a09f89531e08dd2",
+    "cases": [
+      "D10"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Observer.Bridges.oldFourSuffices": {
+    "path": "boundary/lean/FourBridge.lean",
+    "line": 46,
+    "file_sha256": "4c7055832ac448762cb495dc9450febbd7abbc255eae2fce4a09f89531e08dd2",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Bridges.omittedState": {
+    "path": "boundary/lean/FourBridge.lean",
+    "line": 60,
+    "file_sha256": "4c7055832ac448762cb495dc9450febbd7abbc255eae2fce4a09f89531e08dd2",
+    "cases": [
+      "D11"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Observer.Bridges.oneHiddenEnough": {
+    "path": "boundary/lean/FourBridge.lean",
+    "line": 37,
+    "file_sha256": "4c7055832ac448762cb495dc9450febbd7abbc255eae2fce4a09f89531e08dd2",
+    "cases": [
+      "D10"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Observer.Calibration.adjustCost": {
+    "path": "boundary/lean/Calibration.lean",
+    "line": 98,
+    "file_sha256": "3d5ae006b09ec87a7c60d75665183212a2433443bf804bf6c6ecef3b7a4012d2",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Calibration.adjustLower": {
+    "path": "boundary/lean/Calibration.lean",
+    "line": 111,
+    "file_sha256": "3d5ae006b09ec87a7c60d75665183212a2433443bf804bf6c6ecef3b7a4012d2",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Calibration.adjustValue": {
+    "path": "boundary/lean/Calibration.lean",
+    "line": 103,
+    "file_sha256": "3d5ae006b09ec87a7c60d75665183212a2433443bf804bf6c6ecef3b7a4012d2",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Calibration.changeWithoutBlindness": {
+    "path": "boundary/lean/Calibration.lean",
+    "line": 180,
+    "file_sha256": "3d5ae006b09ec87a7c60d75665183212a2433443bf804bf6c6ecef3b7a4012d2",
+    "cases": [
+      "M07"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Observer.Calibration.decode": {
+    "path": "boundary/lean/Calibration.lean",
+    "line": 67,
+    "file_sha256": "3d5ae006b09ec87a7c60d75665183212a2433443bf804bf6c6ecef3b7a4012d2",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Calibration.exactThreshold": {
+    "path": "boundary/lean/Calibration.lean",
+    "line": 136,
+    "file_sha256": "3d5ae006b09ec87a7c60d75665183212a2433443bf804bf6c6ecef3b7a4012d2",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Calibration.invertible": {
+    "path": "boundary/lean/Calibration.lean",
+    "line": 86,
+    "file_sha256": "3d5ae006b09ec87a7c60d75665183212a2433443bf804bf6c6ecef3b7a4012d2",
+    "cases": [
+      "M07"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Observer.Calibration.missingPair": {
+    "path": "boundary/lean/Calibration.lean",
+    "line": 56,
+    "file_sha256": "3d5ae006b09ec87a7c60d75665183212a2433443bf804bf6c6ecef3b7a4012d2",
+    "cases": [
+      "M09"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Observer.Calibration.modeSplit": {
+    "path": "boundary/lean/Calibration.lean",
+    "line": 188,
+    "file_sha256": "3d5ae006b09ec87a7c60d75665183212a2433443bf804bf6c6ecef3b7a4012d2",
+    "cases": [
+      "M08"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Observer.Calibration.noComputeRepair": {
+    "path": "boundary/lean/Calibration.lean",
+    "line": 171,
+    "file_sha256": "3d5ae006b09ec87a7c60d75665183212a2433443bf804bf6c6ecef3b7a4012d2",
+    "cases": [
+      "M09"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Observer.Calibration.parityOff": {
+    "path": "boundary/lean/Calibration.lean",
+    "line": 29,
+    "file_sha256": "3d5ae006b09ec87a7c60d75665183212a2433443bf804bf6c6ecef3b7a4012d2",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Calibration.paritySeen": {
+    "path": "boundary/lean/Calibration.lean",
+    "line": 45,
+    "file_sha256": "3d5ae006b09ec87a7c60d75665183212a2433443bf804bf6c6ecef3b7a4012d2",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Calibration.paritySingle": {
+    "path": "boundary/lean/Calibration.lean",
+    "line": 34,
+    "file_sha256": "3d5ae006b09ec87a7c60d75665183212a2433443bf804bf6c6ecef3b7a4012d2",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Calibration.pureWork": {
+    "path": "boundary/lean/Calibration.lean",
+    "line": 163,
+    "file_sha256": "3d5ae006b09ec87a7c60d75665183212a2433443bf804bf6c6ecef3b7a4012d2",
+    "cases": [
+      "M04"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Observer.Calibration.separateIff": {
+    "path": "boundary/lean/Calibration.lean",
+    "line": 72,
+    "file_sha256": "3d5ae006b09ec87a7c60d75665183212a2433443bf804bf6c6ecef3b7a4012d2",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Calibration.sharp": {
+    "path": "boundary/lean/Calibration.lean",
+    "line": 149,
+    "file_sha256": "3d5ae006b09ec87a7c60d75665183212a2433443bf804bf6c6ecef3b7a4012d2",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Calibration.xorCancel": {
+    "path": "boundary/lean/Calibration.lean",
+    "line": 53,
+    "file_sha256": "3d5ae006b09ec87a7c60d75665183212a2433443bf804bf6c6ecef3b7a4012d2",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Compression.allEmbedded": {
+    "path": "boundary/lean/Compression.lean",
+    "line": 96,
+    "file_sha256": "6e18f6ca893177f1566aea03f8cd6190be9d41cedde54510e6f4b9db4c74c709",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Compression.anySufficientImpliesOne": {
+    "path": "boundary/lean/Compression.lean",
+    "line": 184,
+    "file_sha256": "6e18f6ca893177f1566aea03f8cd6190be9d41cedde54510e6f4b9db4c74c709",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Compression.cannotRecoverA4": {
+    "path": "boundary/lean/Compression.lean",
+    "line": 128,
+    "file_sha256": "6e18f6ca893177f1566aea03f8cd6190be9d41cedde54510e6f4b9db4c74c709",
+    "cases": [
+      "D14"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Observer.Compression.fourToOne": {
+    "path": "boundary/lean/Compression.lean",
+    "line": 24,
+    "file_sha256": "6e18f6ca893177f1566aea03f8cd6190be9d41cedde54510e6f4b9db4c74c709",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Compression.losslessOnForced": {
+    "path": "boundary/lean/Compression.lean",
+    "line": 148,
+    "file_sha256": "6e18f6ca893177f1566aea03f8cd6190be9d41cedde54510e6f4b9db4c74c709",
+    "cases": [
+      "D14"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Observer.Compression.observerChain": {
+    "path": "boundary/lean/Compression.lean",
+    "line": 84,
+    "file_sha256": "6e18f6ca893177f1566aea03f8cd6190be9d41cedde54510e6f4b9db4c74c709",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Compression.oneBlocksRobust": {
+    "path": "boundary/lean/Compression.lean",
+    "line": 106,
+    "file_sha256": "6e18f6ca893177f1566aea03f8cd6190be9d41cedde54510e6f4b9db4c74c709",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Compression.oneIffForcedMiss": {
+    "path": "boundary/lean/Compression.lean",
+    "line": 44,
+    "file_sha256": "6e18f6ca893177f1566aea03f8cd6190be9d41cedde54510e6f4b9db4c74c709",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Compression.oneIffImpossible": {
+    "path": "boundary/lean/Compression.lean",
+    "line": 32,
+    "file_sha256": "6e18f6ca893177f1566aea03f8cd6190be9d41cedde54510e6f4b9db4c74c709",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Compression.reduceFour": {
+    "path": "boundary/lean/Compression.lean",
+    "line": 165,
+    "file_sha256": "6e18f6ca893177f1566aea03f8cd6190be9d41cedde54510e6f4b9db4c74c709",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Compression.reverseFails": {
+    "path": "boundary/lean/Compression.lean",
+    "line": 116,
+    "file_sha256": "6e18f6ca893177f1566aea03f8cd6190be9d41cedde54510e6f4b9db4c74c709",
+    "cases": [
+      "D13"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Observer.Compression.singleAxiomIff": {
+    "path": "boundary/lean/Compression.lean",
+    "line": 173,
+    "file_sha256": "6e18f6ca893177f1566aea03f8cd6190be9d41cedde54510e6f4b9db4c74c709",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Results.fourToRobust": {
+    "path": "boundary/lean/Results.lean",
+    "line": 23,
+    "file_sha256": "f81d09ce818f334e5ac4f363dbc5027fd52907c19db08e500f00d61ef4faf3ed",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Results.freeDownstreamOnly": {
+    "path": "boundary/lean/Results.lean",
+    "line": 79,
+    "file_sha256": "f81d09ce818f334e5ac4f363dbc5027fd52907c19db08e500f00d61ef4faf3ed",
+    "cases": [
+      "M02"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Observer.Results.fullInputThreshold": {
+    "path": "boundary/lean/Results.lean",
+    "line": 35,
+    "file_sha256": "f81d09ce818f334e5ac4f363dbc5027fd52907c19db08e500f00d61ef4faf3ed",
+    "cases": [
+      "M01"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Observer.Results.infoOnly": {
+    "path": "boundary/lean/Results.lean",
+    "line": 86,
+    "file_sha256": "f81d09ce818f334e5ac4f363dbc5027fd52907c19db08e500f00d61ef4faf3ed",
+    "cases": [
+      "M03"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Observer.Results.jointThreshold": {
+    "path": "boundary/lean/Results.lean",
+    "line": 113,
+    "file_sha256": "f81d09ce818f334e5ac4f363dbc5027fd52907c19db08e500f00d61ef4faf3ed",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Results.nextBudget": {
+    "path": "boundary/lean/Results.lean",
+    "line": 47,
+    "file_sha256": "f81d09ce818f334e5ac4f363dbc5027fd52907c19db08e500f00d61ef4faf3ed",
+    "cases": [
+      "M01"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Observer.Results.notConversely": {
+    "path": "boundary/lean/Results.lean",
+    "line": 65,
+    "file_sha256": "f81d09ce818f334e5ac4f363dbc5027fd52907c19db08e500f00d61ef4faf3ed",
+    "cases": [
+      "M01"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Observer.Results.pairwiseZero": {
+    "path": "boundary/lean/Results.lean",
+    "line": 55,
+    "file_sha256": "f81d09ce818f334e5ac4f363dbc5027fd52907c19db08e500f00d61ef4faf3ed",
+    "cases": [
+      "M01"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Observer.Results.robustHidden": {
+    "path": "boundary/lean/Results.lean",
+    "line": 11,
+    "file_sha256": "f81d09ce818f334e5ac4f363dbc5027fd52907c19db08e500f00d61ef4faf3ed",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Results.workOnly": {
+    "path": "boundary/lean/Results.lean",
+    "line": 95,
+    "file_sha256": "f81d09ce818f334e5ac4f363dbc5027fd52907c19db08e500f00d61ef4faf3ed",
+    "cases": [
+      "M04"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Observer.Robustness.compensationWorks": {
+    "path": "boundary/lean/Robust.lean",
+    "line": 138,
+    "file_sha256": "6120f752d035e937aec98fa949211628d2f38f070d61c6d1c332d2ad83c9df56",
+    "cases": [
+      "M05"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Observer.Robustness.generalIff": {
+    "path": "boundary/lean/Robust.lean",
+    "line": 39,
+    "file_sha256": "6120f752d035e937aec98fa949211628d2f38f070d61c6d1c332d2ad83c9df56",
+    "cases": [
+      "A10"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Observer.Robustness.instabilityOnly": {
+    "path": "boundary/lean/Robust.lean",
+    "line": 116,
+    "file_sha256": "6120f752d035e937aec98fa949211628d2f38f070d61c6d1c332d2ad83c9df56",
+    "cases": [
+      "M05"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Observer.Robustness.liftExact": {
+    "path": "boundary/lean/Robust.lean",
+    "line": 28,
+    "file_sha256": "6120f752d035e937aec98fa949211628d2f38f070d61c6d1c332d2ad83c9df56",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Robustness.noCommonMode": {
+    "path": "boundary/lean/Robust.lean",
+    "line": 104,
+    "file_sha256": "6120f752d035e937aec98fa949211628d2f38f070d61c6d1c332d2ad83c9df56",
+    "cases": [
+      "M06",
+      "A10"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Observer.Robustness.robustFailure": {
+    "path": "boundary/lean/Robust.lean",
+    "line": 58,
+    "file_sha256": "6120f752d035e937aec98fa949211628d2f38f070d61c6d1c332d2ad83c9df56",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Robustness.robustIff": {
+    "path": "boundary/lean/Robust.lean",
+    "line": 84,
+    "file_sha256": "6120f752d035e937aec98fa949211628d2f38f070d61c6d1c332d2ad83c9df56",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Robustness.staticStable": {
+    "path": "boundary/lean/Robust.lean",
+    "line": 144,
+    "file_sha256": "6120f752d035e937aec98fa949211628d2f38f070d61c6d1c332d2ad83c9df56",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Work.covers": {
+    "path": "boundary/lean/BinaryWork.lean",
+    "line": 75,
+    "file_sha256": "7e42a20f84e5c3fca6ddb12e71911020fa9addc3533034cf5c322acd3597836b",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Work.depends": {
+    "path": "boundary/lean/BinaryWork.lean",
+    "line": 55,
+    "file_sha256": "7e42a20f84e5c3fca6ddb12e71911020fa9addc3533034cf5c322acd3597836b",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Work.essential": {
+    "path": "boundary/lean/BinaryWork.lean",
+    "line": 67,
+    "file_sha256": "7e42a20f84e5c3fca6ddb12e71911020fa9addc3533034cf5c322acd3597836b",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.Work.fanInBound": {
+    "path": "boundary/lean/BinaryWork.lean",
+    "line": 46,
+    "file_sha256": "7e42a20f84e5c3fca6ddb12e71911020fa9addc3533034cf5c322acd3597836b",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.commonQuestion": {
+    "path": "boundary/lean/Observer.lean",
+    "line": 101,
+    "file_sha256": "b1b60172f4ea52791d9ceaaac75c8ce5379999b67d258014c6ebcfe42af98cfd",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.enlargeClass": {
+    "path": "boundary/lean/Observer.lean",
+    "line": 164,
+    "file_sha256": "b1b60172f4ea52791d9ceaaac75c8ce5379999b67d258014c6ebcfe42af98cfd",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.feasibleBridge": {
+    "path": "boundary/lean/Observer.lean",
+    "line": 122,
+    "file_sha256": "b1b60172f4ea52791d9ceaaac75c8ce5379999b67d258014c6ebcfe42af98cfd",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.hiddenIff": {
+    "path": "boundary/lean/Observer.lean",
+    "line": 46,
+    "file_sha256": "b1b60172f4ea52791d9ceaaac75c8ce5379999b67d258014c6ebcfe42af98cfd",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.obstructionIff": {
+    "path": "boundary/lean/Observer.lean",
+    "line": 86,
+    "file_sha256": "b1b60172f4ea52791d9ceaaac75c8ce5379999b67d258014c6ebcfe42af98cfd",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.poolCriterion": {
+    "path": "boundary/lean/Observer.lean",
+    "line": 36,
+    "file_sha256": "b1b60172f4ea52791d9ceaaac75c8ce5379999b67d258014c6ebcfe42af98cfd",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.recodeBarrier": {
+    "path": "boundary/lean/Observer.lean",
+    "line": 156,
+    "file_sha256": "b1b60172f4ea52791d9ceaaac75c8ce5379999b67d258014c6ebcfe42af98cfd",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.taskSplit": {
+    "path": "boundary/lean/Observer.lean",
+    "line": 137,
+    "file_sha256": "b1b60172f4ea52791d9ceaaac75c8ce5379999b67d258014c6ebcfe42af98cfd",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.universalIff": {
+    "path": "boundary/lean/Observer.lean",
+    "line": 58,
+    "file_sha256": "b1b60172f4ea52791d9ceaaac75c8ce5379999b67d258014c6ebcfe42af98cfd",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Observer.unrestrictedIff": {
+    "path": "boundary/lean/Observer.lean",
+    "line": 130,
+    "file_sha256": "b1b60172f4ea52791d9ceaaac75c8ce5379999b67d258014c6ebcfe42af98cfd",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Paths.atFork": {
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 28,
+    "file_sha256": "8323be79778f55dc9363feb854cb57c2206ff57ab6c8011d92f70c50f6259856",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Paths.branchingCore": {
+    "path": "fidelity/lean/RCCQuantifierBridge.lean",
+    "line": 7,
+    "file_sha256": "619874137346e11ed9c28f781f36d926e7d79020292e993a723dfb418d0357b0",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Paths.closureMissing": {
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 150,
+    "file_sha256": "8323be79778f55dc9363feb854cb57c2206ff57ab6c8011d92f70c50f6259856",
+    "cases": [
+      "T08"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Paths.eventNeedsError": {
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 42,
+    "file_sha256": "8323be79778f55dc9363feb854cb57c2206ff57ab6c8011d92f70c50f6259856",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Paths.finiteForks": {
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 120,
+    "file_sha256": "8323be79778f55dc9363feb854cb57c2206ff57ab6c8011d92f70c50f6259856",
+    "cases": [
+      "T08"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Paths.lateNotRecurrent": {
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 137,
+    "file_sha256": "8323be79778f55dc9363feb854cb57c2206ff57ab6c8011d92f70c50f6259856",
+    "cases": [
+      "T08"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Paths.pastLen": {
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 23,
+    "file_sha256": "8323be79778f55dc9363feb854cb57c2206ff57ab6c8011d92f70c50f6259856",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Paths.pathAdmitted": {
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 70,
+    "file_sha256": "8323be79778f55dc9363feb854cb57c2206ff57ab6c8011d92f70c50f6259856",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Paths.realizedGap": {
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 155,
+    "file_sha256": "8323be79778f55dc9363feb854cb57c2206ff57ab6c8011d92f70c50f6259856",
+    "cases": [
+      "T09"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Paths.recurrentConflict": {
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 94,
+    "file_sha256": "8323be79778f55dc9363feb854cb57c2206ff57ab6c8011d92f70c50f6259856",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Paths.sampledButExceptional": {
+    "path": "fidelity/lean/RCCQuantifierBridge.lean",
+    "line": 26,
+    "file_sha256": "619874137346e11ed9c28f781f36d926e7d79020292e993a723dfb418d0357b0",
+    "cases": [
+      "T11"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Paths.singleNoLate": {
+    "path": "fidelity/lean/RCCQuantifierBridge.lean",
+    "line": 60,
+    "file_sha256": "619874137346e11ed9c28f781f36d926e7d79020292e993a723dfb418d0357b0",
+    "cases": [
+      "T04"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Paths.singleRoundBoundary": {
+    "path": "fidelity/lean/RCCQuantifierBridge.lean",
+    "line": 49,
+    "file_sha256": "619874137346e11ed9c28f781f36d926e7d79020292e993a723dfb418d0357b0",
+    "cases": [
+      "T04"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Paths.stateCannotBeFixed": {
+    "path": "fidelity/lean/RCCQuantifierBridge.lean",
+    "line": 35,
+    "file_sha256": "619874137346e11ed9c28f781f36d926e7d79020292e993a723dfb418d0357b0",
+    "cases": [
+      "T02"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Paths.stepFeasible": {
+    "path": "fidelity/lean/RCCRecurrenceBridge.lean",
+    "line": 55,
+    "file_sha256": "8323be79778f55dc9363feb854cb57c2206ff57ab6c8011d92f70c50f6259856",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.REVAS.allPolicies_iff": {
+    "path": "audit/RCCChannels.lean",
+    "line": 85,
+    "file_sha256": "f9c43531b09b038d96515eae9bf00a0388f6198bf866cf4eaf974be8a1449f56",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.REVAS.anchor_iff": {
+    "path": "audit/RCCChannels.lean",
+    "line": 38,
+    "file_sha256": "f9c43531b09b038d96515eae9bf00a0388f6198bf866cf4eaf974be8a1449f56",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.REVAS.collision_blocks": {
+    "path": "audit/RCCAdoption.lean",
+    "line": 78,
+    "file_sha256": "41944a972008a94b3f52416975380f2216045b4a124442c846bf254aa9e87417",
+    "cases": [
+      "A01"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.REVAS.compression_iff": {
+    "path": "audit/RCCChannels.lean",
+    "line": 53,
+    "file_sha256": "f9c43531b09b038d96515eae9bf00a0388f6198bf866cf4eaf974be8a1449f56",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.REVAS.fixed_iff": {
+    "path": "audit/RCCAdoption.lean",
+    "line": 63,
+    "file_sha256": "41944a972008a94b3f52416975380f2216045b4a124442c846bf254aa9e87417",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.REVAS.fullRepair_iff": {
+    "path": "audit/RCCAdoption.lean",
+    "line": 123,
+    "file_sha256": "41944a972008a94b3f52416975380f2216045b4a124442c846bf254aa9e87417",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.REVAS.gatePreservation_iff": {
+    "path": "audit/RCCChannels.lean",
+    "line": 67,
+    "file_sha256": "f9c43531b09b038d96515eae9bf00a0388f6198bf866cf4eaf974be8a1449f56",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.REVAS.jointMaximum": {
+    "path": "audit/RCCAdoption.lean",
+    "line": 106,
+    "file_sha256": "41944a972008a94b3f52416975380f2216045b4a124442c846bf254aa9e87417",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.REVAS.postprocess_bound": {
+    "path": "audit/RCCChannels.lean",
+    "line": 14,
+    "file_sha256": "f9c43531b09b038d96515eae9bf00a0388f6198bf866cf4eaf974be8a1449f56",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.REVAS.repairable_iff": {
+    "path": "audit/RCCAdoption.lean",
+    "line": 87,
+    "file_sha256": "41944a972008a94b3f52416975380f2216045b4a124442c846bf254aa9e87417",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.REVAS.safe_iff": {
+    "path": "audit/RCCAdoption.lean",
+    "line": 42,
+    "file_sha256": "41944a972008a94b3f52416975380f2216045b4a124442c846bf254aa9e87417",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.REVAS.sameViewRecursion": {
+    "path": "audit/RCCChannels.lean",
+    "line": 27,
+    "file_sha256": "f9c43531b09b038d96515eae9bf00a0388f6198bf866cf4eaf974be8a1449f56",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Reduction.asPrediction": {
+    "path": "audit/RCCReduction.lean",
+    "line": 94,
+    "file_sha256": "1d04a2f6b84fb461ccf7a80b23c1931be2ff86c474251fd6d0301952d9642e12",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Reduction.fullRepairIsFactorization": {
+    "path": "audit/RCCReduction.lean",
+    "line": 108,
+    "file_sha256": "1d04a2f6b84fb461ccf7a80b23c1931be2ff86c474251fd6d0301952d9642e12",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Reduction.repairAsLower": {
+    "path": "audit/RCCReduction.lean",
+    "line": 31,
+    "file_sha256": "1d04a2f6b84fb461ccf7a80b23c1931be2ff86c474251fd6d0301952d9642e12",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Reduction.reverseEncoding": {
+    "path": "audit/RCCReduction.lean",
+    "line": 58,
+    "file_sha256": "1d04a2f6b84fb461ccf7a80b23c1931be2ff86c474251fd6d0301952d9642e12",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Reduction.safetyAsKnowledge": {
+    "path": "audit/RCCReduction.lean",
+    "line": 18,
+    "file_sha256": "1d04a2f6b84fb461ccf7a80b23c1931be2ff86c474251fd6d0301952d9642e12",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Reduction.sameGate": {
+    "path": "audit/RCCReduction.lean",
+    "line": 40,
+    "file_sha256": "1d04a2f6b84fb461ccf7a80b23c1931be2ff86c474251fd6d0301952d9642e12",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Separation.bitSeparates": {
+    "path": "study/RCCSeparation.lean",
+    "line": 95,
+    "file_sha256": "cca01dd17745c383224ce47581b972f27ceb6e92b704fdcca12b9628caa353ce",
+    "cases": [
+      "A05"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Separation.leftAlways": {
+    "path": "study/RCCSeparation.lean",
+    "line": 66,
+    "file_sha256": "cca01dd17745c383224ce47581b972f27ceb6e92b704fdcca12b9628caa353ce",
+    "cases": [
+      "A05"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Separation.rightFullSignal": {
+    "path": "study/RCCSeparation.lean",
+    "line": 87,
+    "file_sha256": "cca01dd17745c383224ce47581b972f27ceb6e92b704fdcca12b9628caa353ce",
+    "cases": [
+      "A05"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Separation.rightNoSignal": {
+    "path": "study/RCCSeparation.lean",
+    "line": 79,
+    "file_sha256": "cca01dd17745c383224ce47581b972f27ceb6e92b704fdcca12b9628caa353ce",
+    "cases": [
+      "A05"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Separation.staticMatch": {
+    "path": "study/RCCSeparation.lean",
+    "line": 46,
+    "file_sha256": "cca01dd17745c383224ce47581b972f27ceb6e92b704fdcca12b9628caa353ce",
+    "cases": [
+      "A05"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Sync.Line.correlationRescue": {
+    "path": "boundary/lean/LineWorld.lean",
+    "line": 110,
+    "file_sha256": "581ab49d44091b903b3ddff7ab65cc044df54013f12e76ac95c9a765e152b63e",
+    "cases": [
+      "B09"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Sync.Line.erasureRescue": {
+    "path": "boundary/lean/LineWorld.lean",
+    "line": 131,
+    "file_sha256": "581ab49d44091b903b3ddff7ab65cc044df54013f12e76ac95c9a765e152b63e",
+    "cases": [
+      "B10"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Sync.Line.everyCone": {
+    "path": "boundary/lean/LineWorld.lean",
+    "line": 96,
+    "file_sha256": "581ab49d44091b903b3ddff7ab65cc044df54013f12e76ac95c9a765e152b63e",
+    "cases": [
+      "B08"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Sync.Line.everyDeadline": {
+    "path": "boundary/lean/LineWorld.lean",
+    "line": 92,
+    "file_sha256": "581ab49d44091b903b3ddff7ab65cc044df54013f12e76ac95c9a765e152b63e",
+    "cases": [
+      "B08"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Sync.Line.fullSideRescue": {
+    "path": "boundary/lean/LineWorld.lean",
+    "line": 146,
+    "file_sha256": "581ab49d44091b903b3ddff7ab65cc044df54013f12e76ac95c9a765e152b63e",
+    "cases": [
+      "B11"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Sync.Line.leftInverse": {
+    "path": "boundary/lean/LineWorld.lean",
+    "line": 34,
+    "file_sha256": "581ab49d44091b903b3ddff7ab65cc044df54013f12e76ac95c9a765e152b63e",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Sync.Line.localEvent": {
+    "path": "boundary/lean/LineWorld.lean",
+    "line": 61,
+    "file_sha256": "581ab49d44091b903b3ddff7ab65cc044df54013f12e76ac95c9a765e152b63e",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Sync.Line.reversible": {
+    "path": "boundary/lean/LineWorld.lean",
+    "line": 40,
+    "file_sha256": "581ab49d44091b903b3ddff7ab65cc044df54013f12e76ac95c9a765e152b63e",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Sync.Line.triangle": {
+    "path": "boundary/lean/LineWorld.lean",
+    "line": 14,
+    "file_sha256": "581ab49d44091b903b3ddff7ab65cc044df54013f12e76ac95c9a765e152b63e",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Sync.Neighbor.delayedDecoder": {
+    "path": "boundary/lean/Neighbor.lean",
+    "line": 74,
+    "file_sha256": "05520c782d8d60763c6ec8b76b1f092a10ec08c72520ec01b065366b9ee892fa",
+    "cases": [
+      "B13"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Sync.Neighbor.forcedPair": {
+    "path": "boundary/lean/Neighbor.lean",
+    "line": 58,
+    "file_sha256": "05520c782d8d60763c6ec8b76b1f092a10ec08c72520ec01b065366b9ee892fa",
+    "cases": [
+      "B13"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Sync.Neighbor.front": {
+    "path": "boundary/lean/Neighbor.lean",
+    "line": 20,
+    "file_sha256": "05520c782d8d60763c6ec8b76b1f092a10ec08c72520ec01b065366b9ee892fa",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Sync.Neighbor.noInstant": {
+    "path": "boundary/lean/Neighbor.lean",
+    "line": 66,
+    "file_sha256": "05520c782d8d60763c6ec8b76b1f092a10ec08c72520ec01b065366b9ee892fa",
+    "cases": [
+      "B13"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Sync.Neighbor.oneTick": {
+    "path": "boundary/lean/Neighbor.lean",
+    "line": 86,
+    "file_sha256": "05520c782d8d60763c6ec8b76b1f092a10ec08c72520ec01b065366b9ee892fa",
+    "cases": [
+      "B13"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Sync.Neighbor.twinAtEveryWorld": {
+    "path": "boundary/lean/Neighbor.lean",
+    "line": 44,
+    "file_sha256": "05520c782d8d60763c6ec8b76b1f092a10ec08c72520ec01b065366b9ee892fa",
+    "cases": [
+      "B13"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Sync.Neighbor.xorDiff": {
+    "path": "boundary/lean/Neighbor.lean",
+    "line": 14,
+    "file_sha256": "05520c782d8d60763c6ec8b76b1f092a10ec08c72520ec01b065366b9ee892fa",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Sync.Physical.allFieldsVariable": {
+    "path": "boundary/lean/PhysicalBoundary.lean",
+    "line": 12,
+    "file_sha256": "119ee6559dee50de380b04ea7812de2aff32e7616e293ee10ccff3f310cd469c",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Sync.Physical.currentCollision": {
+    "path": "boundary/lean/PhysicalBoundary.lean",
+    "line": 56,
+    "file_sha256": "119ee6559dee50de380b04ea7812de2aff32e7616e293ee10ccff3f310cd469c",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Sync.Physical.derivedBoundary": {
+    "path": "boundary/lean/PhysicalBoundary.lean",
+    "line": 88,
+    "file_sha256": "119ee6559dee50de380b04ea7812de2aff32e7616e293ee10ccff3f310cd469c",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Sync.Physical.exactRadius": {
+    "path": "boundary/lean/PhysicalBoundary.lean",
+    "line": 21,
+    "file_sha256": "119ee6559dee50de380b04ea7812de2aff32e7616e293ee10ccff3f310cd469c",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Sync.Physical.noUniversal": {
+    "path": "boundary/lean/PhysicalBoundary.lean",
+    "line": 94,
+    "file_sha256": "119ee6559dee50de380b04ea7812de2aff32e7616e293ee10ccff3f310cd469c",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Sync.Physical.sameSelfDifferentOutside": {
+    "path": "boundary/lean/PhysicalBoundary.lean",
+    "line": 76,
+    "file_sha256": "119ee6559dee50de380b04ea7812de2aff32e7616e293ee10ccff3f310cd469c",
+    "cases": [
+      "B08"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Sync.Physical.sideBound": {
+    "path": "boundary/lean/PhysicalBoundary.lean",
+    "line": 101,
+    "file_sha256": "119ee6559dee50de380b04ea7812de2aff32e7616e293ee10ccff3f310cd469c",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Sync.Physical.sideThreshold": {
+    "path": "boundary/lean/PhysicalBoundary.lean",
+    "line": 116,
+    "file_sha256": "119ee6559dee50de380b04ea7812de2aff32e7616e293ee10ccff3f310cd469c",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Sync.Physical.stateLabels": {
+    "path": "boundary/lean/PhysicalBoundary.lean",
+    "line": 64,
+    "file_sha256": "119ee6559dee50de380b04ea7812de2aff32e7616e293ee10ccff3f310cd469c",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Sync.Side.distinct": {
+    "path": "boundary/lean/SideInformation.lean",
+    "line": 19,
+    "file_sha256": "e579300beb9344c571d5bde6766328007df3771009315c7fd716856361d8c7ac",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Sync.Side.exactSideLimit": {
+    "path": "boundary/lean/SideInformation.lean",
+    "line": 37,
+    "file_sha256": "e579300beb9344c571d5bde6766328007df3771009315c7fd716856361d8c7ac",
+    "cases": [
+      "B14"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Sync.Side.noFiniteSide": {
+    "path": "boundary/lean/SideInformation.lean",
+    "line": 45,
+    "file_sha256": "e579300beb9344c571d5bde6766328007df3771009315c7fd716856361d8c7ac",
+    "cases": [
+      "B14"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Sync.Side.simultaneous": {
+    "path": "boundary/lean/SideInformation.lean",
+    "line": 55,
+    "file_sha256": "e579300beb9344c571d5bde6766328007df3771009315c7fd716856361d8c7ac",
+    "cases": [
+      "B14"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Sync.Side.unseen": {
+    "path": "boundary/lean/SideInformation.lean",
+    "line": 27,
+    "file_sha256": "e579300beb9344c571d5bde6766328007df3771009315c7fd716856361d8c7ac",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Sync.Wave.constantRescue": {
+    "path": "boundary/lean/IncomingWave.lean",
+    "line": 98,
+    "file_sha256": "f84dde10559a7c2dda2c48b2e4643569325943aa6eaf2369d56cad1461cc5071",
+    "cases": [
+      "B12"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Sync.Wave.echoExample": {
+    "path": "boundary/lean/IncomingWave.lean",
+    "line": 88,
+    "file_sha256": "f84dde10559a7c2dda2c48b2e4643569325943aa6eaf2369d56cad1461cc5071",
+    "cases": [
+      "B12"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Sync.Wave.historiesAgree": {
+    "path": "boundary/lean/IncomingWave.lean",
+    "line": 38,
+    "file_sha256": "f84dde10559a7c2dda2c48b2e4643569325943aa6eaf2369d56cad1461cc5071",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Sync.Wave.incomingPair": {
+    "path": "boundary/lean/IncomingWave.lean",
+    "line": 47,
+    "file_sha256": "f84dde10559a7c2dda2c48b2e4643569325943aa6eaf2369d56cad1461cc5071",
+    "cases": [
+      "B12"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Sync.Wave.pulseObstruction": {
+    "path": "boundary/lean/IncomingWave.lean",
+    "line": 66,
+    "file_sha256": "f84dde10559a7c2dda2c48b2e4643569325943aa6eaf2369d56cad1461cc5071",
+    "cases": [
+      "B12"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Sync.coneIff": {
+    "path": "boundary/lean/CausalCone.lean",
+    "line": 75,
+    "file_sha256": "513572782d5596c7c1759c3b072c2c57dcabfbfe272df8ae61ab11d95edd95ca",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Sync.coneSyncIff": {
+    "path": "boundary/lean/CausalCone.lean",
+    "line": 93,
+    "file_sha256": "513572782d5596c7c1759c3b072c2c57dcabfbfe272df8ae61ab11d95edd95ca",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Sync.failureIff": {
+    "path": "boundary/lean/CausalCone.lean",
+    "line": 27,
+    "file_sha256": "513572782d5596c7c1759c3b072c2c57dcabfbfe272df8ae61ab11d95edd95ca",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Sync.preserves": {
+    "path": "boundary/lean/CausalCone.lean",
+    "line": 104,
+    "file_sha256": "513572782d5596c7c1759c3b072c2c57dcabfbfe272df8ae61ab11d95edd95ca",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Sync.propagates": {
+    "path": "boundary/lean/CausalCone.lean",
+    "line": 53,
+    "file_sha256": "513572782d5596c7c1759c3b072c2c57dcabfbfe272df8ae61ab11d95edd95ca",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Sync.recoverIfDetermined": {
+    "path": "boundary/lean/CausalCone.lean",
+    "line": 131,
+    "file_sha256": "513572782d5596c7c1759c3b072c2c57dcabfbfe272df8ae61ab11d95edd95ca",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Sync.remoteWitness": {
+    "path": "boundary/lean/CausalCone.lean",
+    "line": 118,
+    "file_sha256": "513572782d5596c7c1759c3b072c2c57dcabfbfe272df8ae61ab11d95edd95ca",
+    "cases": [
+      "B08"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Sync.syncCriterion": {
+    "path": "boundary/lean/CausalCone.lean",
+    "line": 18,
+    "file_sha256": "513572782d5596c7c1759c3b072c2c57dcabfbfe272df8ae61ab11d95edd95ca",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Temporal.possiblePersistentFailure": {
+    "path": "audit/original/RCCDynamics.lean",
+    "line": 51,
+    "file_sha256": "292e80474d3bc14b6943f1ae4bf7433a1d1bea274bfe8dc13013eb8a99257be0",
+    "cases": [
+      "T09"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Temporal.possiblePersistentSuccess": {
+    "path": "audit/original/RCCDynamics.lean",
+    "line": 62,
+    "file_sha256": "292e80474d3bc14b6943f1ae4bf7433a1d1bea274bfe8dc13013eb8a99257be0",
+    "cases": [
+      "T09"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Temporal.recurrenceBoundary": {
+    "path": "audit/original/RCCDynamics.lean",
+    "line": 68,
+    "file_sha256": "292e80474d3bc14b6943f1ae4bf7433a1d1bea274bfe8dc13013eb8a99257be0",
+    "cases": [
+      "T09"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.exactCriterion": {
+    "path": "audit/original/RCCBoundary.lean",
+    "line": 53,
+    "file_sha256": "87612bab69e4f561ab9dbf20eb68d7dd28c81b948e4b9fc8edc4ccff7a3d8f89",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.familyCriterion": {
+    "path": "audit/original/RCCScope.lean",
+    "line": 20,
+    "file_sha256": "4125ae56f2fd219592636753f2dd9b2e243ed2b5f53c68212670a498f3963700",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.hiddenTargetCannotBeGuaranteed": {
+    "path": "audit/original/RCCBoundary.lean",
+    "line": 107,
+    "file_sha256": "87612bab69e4f561ab9dbf20eb68d7dd28c81b948e4b9fc8edc4ccff7a3d8f89",
+    "cases": [
+      "D06"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.noUniformGuarantee": {
+    "path": "audit/original/RCCBoundary.lean",
+    "line": 22,
+    "file_sha256": "87612bab69e4f561ab9dbf20eb68d7dd28c81b948e4b9fc8edc4ccff7a3d8f89",
+    "cases": [
+      "D06"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.partialAccessCanStillBeExact": {
+    "path": "audit/original/RCCBoundary.lean",
+    "line": 98,
+    "file_sha256": "87612bab69e4f561ab9dbf20eb68d7dd28c81b948e4b9fc8edc4ccff7a3d8f89",
+    "cases": [
+      "D01"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.restrictedFamilyExact": {
+    "path": "audit/original/RCCScope.lean",
+    "line": 50,
+    "file_sha256": "4125ae56f2fd219592636753f2dd9b2e243ed2b5f53c68212670a498f3963700",
+    "cases": [
+      "D02"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.separatingFamilyBarrier": {
+    "path": "audit/original/RCCScope.lean",
+    "line": 37,
+    "file_sha256": "4125ae56f2fd219592636753f2dd9b2e243ed2b5f53c68212670a498f3963700",
+    "cases": [
+      "D06"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.someTaskCannotBeGuaranteed": {
+    "path": "audit/original/RCCBoundary.lean",
+    "line": 38,
+    "file_sha256": "87612bab69e4f561ab9dbf20eb68d7dd28c81b948e4b9fc8edc4ccff7a3d8f89",
+    "cases": [
+      "D06"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.soundGateMustHold": {
+    "path": "audit/original/RCCScope.lean",
+    "line": 60,
+    "file_sha256": "4125ae56f2fd219592636753f2dd9b2e243ed2b5f53c68212670a498f3963700",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Persistence.finiteIff": {
+    "path": "scope/lean/RCCPersistence.lean",
+    "line": 27,
+    "file_sha256": "447713d94905629df1b37123e7e8113bd0f4993e89f1a09a817f847079eda548",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Persistence.eventAt": {
+    "path": "scope/lean/RCCPersistence.lean",
+    "line": 43,
+    "file_sha256": "447713d94905629df1b37123e7e8113bd0f4993e89f1a09a817f847079eda548",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Persistence.oneLoses": {
+    "path": "scope/lean/RCCPersistence.lean",
+    "line": 58,
+    "file_sha256": "447713d94905629df1b37123e7e8113bd0f4993e89f1a09a817f847079eda548",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Persistence.conflictIff": {
+    "path": "scope/lean/RCCPersistence.lean",
+    "line": 68,
+    "file_sha256": "447713d94905629df1b37123e7e8113bd0f4993e89f1a09a817f847079eda548",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Persistence.perfectIff": {
+    "path": "scope/lean/RCCPersistence.lean",
+    "line": 82,
+    "file_sha256": "447713d94905629df1b37123e7e8113bd0f4993e89f1a09a817f847079eda548",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Persistence.nonImmunityIff": {
+    "path": "scope/lean/RCCPersistence.lean",
+    "line": 108,
+    "file_sha256": "447713d94905629df1b37123e7e8113bd0f4993e89f1a09a817f847079eda548",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Persistence.lateIff": {
+    "path": "scope/lean/RCCPersistence.lean",
+    "line": 118,
+    "file_sha256": "447713d94905629df1b37123e7e8113bd0f4993e89f1a09a817f847079eda548",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Persistence.possibilityAtPrefix": {
+    "path": "scope/lean/RCCPersistence.lean",
+    "line": 131,
+    "file_sha256": "447713d94905629df1b37123e7e8113bd0f4993e89f1a09a817f847079eda548",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Persistence.persistentLate": {
+    "path": "scope/lean/RCCPersistence.lean",
+    "line": 146,
+    "file_sha256": "447713d94905629df1b37123e7e8113bd0f4993e89f1a09a817f847079eda548",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Persistence.eventuallyForks": {
+    "path": "scope/lean/RCCPersistence.lean",
+    "line": 152,
+    "file_sha256": "447713d94905629df1b37123e7e8113bd0f4993e89f1a09a817f847079eda548",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Persistence.allForks": {
+    "path": "scope/lean/RCCPersistence.lean",
+    "line": 156,
+    "file_sha256": "447713d94905629df1b37123e7e8113bd0f4993e89f1a09a817f847079eda548",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.Persistence.maskLaw": {
+    "path": "scope/lean/RCCPersistence.lean",
+    "line": 167,
+    "file_sha256": "447713d94905629df1b37123e7e8113bd0f4993e89f1a09a817f847079eda548",
+    "cases": [
+      "T16"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Persistence.exactFiniteOrInfinite": {
+    "path": "scope/lean/RCCPersistence.lean",
+    "line": 179,
+    "file_sha256": "447713d94905629df1b37123e7e8113bd0f4993e89f1a09a817f847079eda548",
+    "cases": [
+      "T16"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Persistence.persistentYetFinite": {
+    "path": "scope/lean/RCCPersistence.lean",
+    "line": 189,
+    "file_sha256": "447713d94905629df1b37123e7e8113bd0f4993e89f1a09a817f847079eda548",
+    "cases": [
+      "T08"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Persistence.pathCanBeMatched": {
+    "path": "scope/lean/RCCPersistence.lean",
+    "line": 200,
+    "file_sha256": "447713d94905629df1b37123e7e8113bd0f4993e89f1a09a817f847079eda548",
+    "cases": [
+      "T17"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Persistence.notEveryPath": {
+    "path": "scope/lean/RCCPersistence.lean",
+    "line": 205,
+    "file_sha256": "447713d94905629df1b37123e7e8113bd0f4993e89f1a09a817f847079eda548",
+    "cases": [
+      "T17"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.RunSize.serialInj": {
+    "path": "scope/lean/RCCRunSize.lean",
+    "line": 20,
+    "file_sha256": "2cd48a9e4633e193f0f27f05c389739952aea3bf37dd95b9aca46aa7382648a5",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.RunSize.pastEntry": {
+    "path": "scope/lean/RCCRunSize.lean",
+    "line": 33,
+    "file_sha256": "2cd48a9e4633e193f0f27f05c389739952aea3bf37dd95b9aca46aa7382648a5",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.RunSize.uniqueTail": {
+    "path": "scope/lean/RCCRunSize.lean",
+    "line": 50,
+    "file_sha256": "2cd48a9e4633e193f0f27f05c389739952aea3bf37dd95b9aca46aa7382648a5",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.RunSize.finiteCodes": {
+    "path": "scope/lean/RCCRunSize.lean",
+    "line": 70,
+    "file_sha256": "2cd48a9e4633e193f0f27f05c389739952aea3bf37dd95b9aca46aa7382648a5",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.RunSize.finiteAllListed": {
+    "path": "scope/lean/RCCRunSize.lean",
+    "line": 87,
+    "file_sha256": "2cd48a9e4633e193f0f27f05c389739952aea3bf37dd95b9aca46aa7382648a5",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.RunSize.leastIndex": {
+    "path": "scope/lean/RCCRunSize.lean",
+    "line": 101,
+    "file_sha256": "2cd48a9e4633e193f0f27f05c389739952aea3bf37dd95b9aca46aa7382648a5",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.RunSize.separateEarlier": {
+    "path": "scope/lean/RCCRunSize.lean",
+    "line": 112,
+    "file_sha256": "2cd48a9e4633e193f0f27f05c389739952aea3bf37dd95b9aca46aa7382648a5",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.RunSize.listedPredictable": {
+    "path": "scope/lean/RCCRunSize.lean",
+    "line": 136,
+    "file_sha256": "2cd48a9e4633e193f0f27f05c389739952aea3bf37dd95b9aca46aa7382648a5",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.RunSize.recurrenceIffUnlisted": {
+    "path": "scope/lean/RCCRunSize.lean",
+    "line": 169,
+    "file_sha256": "2cd48a9e4633e193f0f27f05c389739952aea3bf37dd95b9aca46aa7382648a5",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.NullRecurrence.singletonSufficient": {
+    "path": "scope/lean/RCCNullRecurrence.lean",
+    "line": 32,
+    "file_sha256": "f25d9cbc4db9c54aef253f48d7913a410850c9013107f0d8c800c97891277dc8",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.NullRecurrence.singletonNecessary": {
+    "path": "scope/lean/RCCNullRecurrence.lean",
+    "line": 47,
+    "file_sha256": "f25d9cbc4db9c54aef253f48d7913a410850c9013107f0d8c800c97891277dc8",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.NullRecurrence.perRuleIff": {
+    "path": "scope/lean/RCCNullRecurrence.lean",
+    "line": 56,
+    "file_sha256": "f25d9cbc4db9c54aef253f48d7913a410850c9013107f0d8c800c97891277dc8",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.NullRecurrence.noShared": {
+    "path": "scope/lean/RCCNullRecurrence.lean",
+    "line": 61,
+    "file_sha256": "f25d9cbc4db9c54aef253f48d7913a410850c9013107f0d8c800c97891277dc8",
+    "cases": [
+      "T17"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.NullRecurrence.perRuleImpliesWitness": {
+    "path": "scope/lean/RCCNullRecurrence.lean",
+    "line": 70,
+    "file_sha256": "f25d9cbc4db9c54aef253f48d7913a410850c9013107f0d8c800c97891277dc8",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  },
+  "RCC.NullRecurrence.witnessNotLaw": {
+    "path": "scope/lean/RCCNullRecurrence.lean",
+    "line": 85,
+    "file_sha256": "f25d9cbc4db9c54aef253f48d7913a410850c9013107f0d8c800c97891277dc8",
+    "cases": [
+      "T18"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.NullRecurrence.silentLosses": {
+    "path": "scope/lean/RCCNullRecurrence.lean",
+    "line": 94,
+    "file_sha256": "f25d9cbc4db9c54aef253f48d7913a410850c9013107f0d8c800c97891277dc8",
+    "cases": [
+      "T19"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.NullRecurrence.coveredRecurrence": {
+    "path": "scope/lean/RCCNullRecurrence.lean",
+    "line": 107,
+    "file_sha256": "f25d9cbc4db9c54aef253f48d7913a410850c9013107f0d8c800c97891277dc8",
+    "cases": [
+      "T19"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Counts.blockCount": {
+    "path": "scope/lean/RCCCounts.lean",
+    "line": 13,
+    "file_sha256": "8df9de4b55ad5708418b50f5c83805ac0912261873b5fe0b588814ffe1195606",
+    "cases": [
+      "T16"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Counts.everyCount": {
+    "path": "scope/lean/RCCCounts.lean",
+    "line": 22,
+    "file_sha256": "8df9de4b55ad5708418b50f5c83805ac0912261873b5fe0b588814ffe1195606",
+    "cases": [
+      "T16"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Counts.onePulse": {
+    "path": "scope/lean/RCCCounts.lean",
+    "line": 32,
+    "file_sha256": "8df9de4b55ad5708418b50f5c83805ac0912261873b5fe0b588814ffe1195606",
+    "cases": [
+      "T06"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Counts.initialFork": {
+    "path": "scope/lean/RCCCounts.lean",
+    "line": 54,
+    "file_sha256": "8df9de4b55ad5708418b50f5c83805ac0912261873b5fe0b588814ffe1195606",
+    "cases": [
+      "T15"
+    ],
+    "role": "witness/control or companion result"
+  },
+  "RCC.Counts.tailDistinction": {
+    "path": "scope/lean/RCCCounts.lean",
+    "line": 66,
+    "file_sha256": "8df9de4b55ad5708418b50f5c83805ac0912261873b5fe0b588814ffe1195606",
+    "cases": [],
+    "role": "theorem, bound, bridge or helper; no separate countermodel designated"
+  }
+}

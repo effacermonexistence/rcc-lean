@@ -1,5 +1,7 @@
 # Counterexamples: which target actually failed?
 
+**v1.3.1:** [Current reclassification, with A1–A4 for each witness](../scope/COUNTERMODELS.md). The following v1.2.0 register is retained as historical evidence.
+
 [All declarations with source positions](LEDGER.md) · [Per-item A1–A4, scope and target fields](ledger.json) · [Revised proof index](INDEX.md)
 
 A witness can be valid mathematics without satisfying the antecedent of the source proposition. None of the v1.0.0 witnesses supplies a full causal account of A1 or an independent global authority model for A3. None uses the new typed event. The entries below do not silently assume these missing properties. “Stronger” refers to the stated stronger reading under the relevant test model, not a proof ordering between English sentences.

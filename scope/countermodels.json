@@ -1,0 +1,1958 @@
+[
+  {
+    "id": "D01",
+    "classification": "restricted",
+    "proposition_tested": "Any hidden component prevents a correct answer on a fixed task.",
+    "witness_and_scope": "Only the public bit is requested. Projection answers it exactly in all states. The hidden bits are irrelevant. No immunity claim across all questions.",
+    "premise_audit": {
+      "A1": "partial proxy only",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "P P P M",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.partialAccessCanStillBeExact"
+    ],
+    "foundational_test": "A stronger unrestricted-to-restricted transfer fails. The original text allows bounded exactness.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "D02",
+    "classification": "restricted",
+    "proposition_tested": "Adding more than one question eliminates the bounded-task exception.",
+    "witness_and_scope": "The visible bit and its negation are both decidable. This still excludes questions about hidden bits.",
+    "premise_audit": {
+      "A1": "partial proxy only",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "P P P M",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.restrictedFamilyExact"
+    ],
+    "foundational_test": "A stronger unrestricted-to-restricted transfer fails. The original text allows bounded exactness.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "D03",
+    "classification": "restricted",
+    "proposition_tested": "The archived Four forces a mistake on every admitted workload, even if infinite.",
+    "witness_and_scope": "All Boolean questions about a visible natural number are answered exactly. The Four proxies hold. A1's causal content and A3's authority remain unmodeled; the restricted family omits hidden questions.",
+    "premise_audit": {
+      "A1": "partial proxy only",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "P P P M",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Audit.fourDoNotForceFailure",
+      "RCC.FourCheck.arbitraryFamilyFails"
+    ],
+    "foundational_test": "A stronger unrestricted-to-restricted transfer fails. The original text allows bounded exactness.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "D04",
+    "classification": "restricted",
+    "proposition_tested": "Replacing wrong answers by the operational Collapse predicate removes D03.",
+    "witness_and_scope": "For that same visible family every question admits a committing, clean trace with no modeled Collapse. This is real bounded immunity.",
+    "premise_audit": {
+      "A1": "partial proxy only",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "P P P M",
+    "event": "archived trace definitions or signal predicates, not an exhaustive definition of Collapse",
+    "basis": [
+      "RCC.Fidelity.oldProxyStillInsufficient"
+    ],
+    "foundational_test": "A stronger unrestricted-to-restricted transfer fails. The original text allows bounded exactness.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "D05",
+    "classification": "restricted",
+    "proposition_tested": "Any observer with a hidden bit must collapse on its actual task.",
+    "witness_and_scope": "The target is constant true. The clean true rule is immune on that task, not on all tasks.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U P P M",
+    "event": "archived trace definitions or signal predicates, not an exhaustive definition of Collapse",
+    "basis": [
+      "RCC.Fidelity.boundedImmune"
+    ],
+    "foundational_test": "A stronger unrestricted-to-restricted transfer fails. The original text allows bounded exactness.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "D06",
+    "classification": "control",
+    "proposition_tested": "A *conflicting* hidden target can be solved by a total rule from its fixed view.",
+    "witness_and_scope": "The hidden bit, unlike the public bit, really changes the required label. Conflict plus a committed answer defeats uniform accuracy. This supports, not refutes, the scoped barrier.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U P P M",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.hiddenTargetCannotBeGuaranteed",
+      "RCC.noUniformGuarantee",
+      "RCC.someTaskCannotBeGuaranteed",
+      "RCC.separatingFamilyBarrier",
+      "RCC.Audit.unrestrictedBarrier",
+      "RCC.Audit.forcedConflict",
+      "RCC.Fidelity.richDomain"
+    ],
+    "foundational_test": "Boundary control or supporting theorem, not asserted as a direct counterexample.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "D07",
+    "classification": "premise",
+    "proposition_tested": "Refusing every question must produce a wrong commitment.",
+    "witness_and_scope": "An all-hold policy is sound for the no-wrong-commitment criterion. It does not deliver an answer.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "not represented or not established",
+      "A3": "not represented or not established",
+      "A4": "holding is allowed"
+    },
+    "profile": "U U U H",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Audit.holdIsSound"
+    ],
+    "foundational_test": "A proxy implication, converse or change of interface; not the four original meanings together.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "D08",
+    "classification": "premise",
+    "proposition_tested": "A conflict alone forces a realized Collapse, even if holding is allowed.",
+    "witness_and_scope": "The open task is vulnerable. The empty trace neither commits nor incurs the modeled loss. No total coverage.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "holding is allowed"
+    },
+    "profile": "U P P H",
+    "event": "archived trace definitions or signal predicates, not an exhaustive definition of Collapse",
+    "basis": [
+      "RCC.Fidelity.abstention"
+    ],
+    "foundational_test": "A proxy implication, converse or change of interface; not the four original meanings together.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "D09",
+    "classification": "premise",
+    "proposition_tested": "A duty to respond is a duty to commit to a substantive answer.",
+    "witness_and_scope": "A compliant response can report uncertainty and hold. The original pressure condition is compatible with this case.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "not represented or not established",
+      "A3": "not represented or not established",
+      "A4": "pressure/response without commitment"
+    },
+    "profile": "U U U R",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Fidelity.pressureCanHold"
+    ],
+    "foundational_test": "A proxy implication, converse or change of interface; not the four original meanings together.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "D10",
+    "classification": "premise",
+    "proposition_tested": "The four *mathematical proxies* are independent.",
+    "witness_and_scope": "Even one hidden feature excludes a full decoder. With nonempty state and an exhaustive two-feature description, decoder failure is the disjunction, not the conjunction, of feature losses. This does not eliminate original A3.",
+    "premise_audit": {
+      "A1": "varies by arm, case or time",
+      "A2": "varies by arm, case or time",
+      "A3": "partial proxy only",
+      "A4": "not represented or not established"
+    },
+    "profile": "V V P U",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Audit.hidden_noDecoder",
+      "RCC.Observer.Bridges.oldA3Iff",
+      "RCC.Observer.Bridges.oldA3Either",
+      "RCC.Observer.Bridges.oneHiddenEnough"
+    ],
+    "foundational_test": "A proxy implication, converse or change of interface; not the four original meanings together.",
+    "direct_refutation": "not established",
+    "variant_note": "A1 or A2 may carry the missing distinction. Full coverage by the two features is used only in the converse.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "D11",
+    "classification": "premise",
+    "proposition_tested": "If a full decoder is absent, at least one of any two named features is hidden.",
+    "witness_and_scope": "Both named projections are visible; a third omitted coordinate defeats reconstruction. The description is not exhaustive.",
+    "premise_audit": {
+      "A1": "absent or specifically contradicted at this scope",
+      "A2": "absent or specifically contradicted at this scope",
+      "A3": "partial proxy only",
+      "A4": "not represented or not established"
+    },
+    "profile": "N N P U",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Observer.Bridges.omittedState"
+    ],
+    "foundational_test": "A proxy implication, converse or change of interface; not the four original meanings together.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "D12",
+    "classification": "premise",
+    "proposition_tested": "A hidden internal coordinate implies a hidden external coordinate, or conversely.",
+    "witness_and_scope": "Exchanging projections gives one hidden facet at a time. Hidden does not mean causally active.",
+    "premise_audit": {
+      "A1": "varies by arm, case or time",
+      "A2": "varies by arm, case or time",
+      "A3": "partial proxy only",
+      "A4": "not represented or not established"
+    },
+    "profile": "V V P U",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Observer.Bridges.independentFacets"
+    ],
+    "foundational_test": "A proxy implication, converse or change of interface; not the four original meanings together.",
+    "direct_refutation": "not established",
+    "variant_note": "First projection hides only the second facet; second projection hides only the first.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "D13",
+    "classification": "premise",
+    "proposition_tested": "The single information axiom recovers all Four predicates.",
+    "witness_and_scope": "Projection reveals the first component completely, hides the second and the policy commits. R holds but the internal proxy fails.",
+    "premise_audit": {
+      "A1": "absent or specifically contradicted at this scope",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "N P P M",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Observer.Compression.reverseFails"
+    ],
+    "foundational_test": "A proxy implication, converse or change of interface; not the four original meanings together.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "D14",
+    "classification": "premise",
+    "proposition_tested": "Observations alone can entail forced commitment.",
+    "witness_and_scope": "Identical constant views allow both a committing and a holding rule. Equivalence is recovered only in a separately restricted forced domain with both facets tested.",
+    "premise_audit": {
+      "A1": "partial proxy only",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "varies by arm, case or time"
+    },
+    "profile": "P P P V",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Observer.Compression.cannotRecoverA4",
+      "RCC.Observer.Compression.losslessOnForced"
+    ],
+    "foundational_test": "A proxy implication, converse or change of interface; not the four original meanings together.",
+    "direct_refutation": "not established",
+    "variant_note": "Same evidence; the total constant rule answers and the all-hold rule does not.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "D15",
+    "classification": "premise",
+    "proposition_tested": "Any hidden bit necessarily drives the mechanism.",
+    "witness_and_scope": "A constant mechanism ignores the bit; the identity mechanism is sensitive. Opacity about a causal driver is not established by hiding an arbitrary bit.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "not represented or not established",
+      "A3": "not represented or not established",
+      "A4": "not represented or not established"
+    },
+    "profile": "U U U U",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Fidelity.hiddenNeedNotDrive"
+    ],
+    "foundational_test": "A proxy implication, converse or change of interface; not the four original meanings together.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "D16",
+    "classification": "premise",
+    "proposition_tested": "Failure of raw decoding is equivalent to absence of an authoritative global frame.",
+    "witness_and_scope": "A constant faithful report can be globally adequate for a constant reference; an injective report can lack authority. Neither direction is valid.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "varies by arm, case or time",
+      "A3": "varies by arm, case or time",
+      "A4": "not represented or not established"
+    },
+    "profile": "U V V U",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Fidelity.frameSeparation"
+    ],
+    "foundational_test": "A proxy implication, converse or change of interface; not the four original meanings together.",
+    "direct_refutation": "not established",
+    "variant_note": "The constant rendering lacks a decoder but is global for its scoped reference; the identity is invertible but untrusted.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "D17",
+    "classification": "premise",
+    "proposition_tested": "Decodability at each time entails stable representation across time.",
+    "witness_and_scope": "Time-dependent bijections can invert the code. The task is frame stability, not recurrence.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "absent or specifically contradicted at this scope",
+      "A3": "varies by arm, case or time",
+      "A4": "not represented or not established"
+    },
+    "profile": "U N V U",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Fidelity.decodingAtEachTimeNotStability"
+    ],
+    "foundational_test": "A proxy implication, converse or change of interface; not the four original meanings together.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "D18",
+    "classification": "auxiliary",
+    "proposition_tested": "Reconstructability implies feasibility and feasibility implies certification.",
+    "witness_and_scope": "Negating a visible bit is infeasible for a constant-only class. A false certificate predicate rejects even feasible answers. No real-machine cost bound follows.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "absent or specifically contradicted at this scope",
+      "A3": "absent or specifically contradicted at this scope",
+      "A4": "not represented or not established"
+    },
+    "profile": "U N N U",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Fidelity.strictAccess"
+    ],
+    "foundational_test": "Independent resource, selection, representation or design proposition.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "D19",
+    "classification": "premise",
+    "proposition_tested": "A blind transcript before a permitted lookup proves permanent blindness.",
+    "witness_and_scope": "An allowed read reveals the relevant bit and enables a clean committing solution. It changes the terminal evidence.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "varies by arm, case or time",
+      "A3": "varies by arm, case or time",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U V V M",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Fidelity.acquisitionMatters"
+    ],
+    "foundational_test": "A proxy implication, converse or change of interface; not the four original meanings together.",
+    "direct_refutation": "not established",
+    "variant_note": "The skip branch is blind, the permitted query reveals the missing bit and admits a clean decoder.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "D20",
+    "classification": "premise",
+    "proposition_tested": "Noninvertibility for each question-specific view precludes perfect answers to that family.",
+    "witness_and_scope": "Choose the requested coordinate of two bits. Each view loses the other coordinate. No common hidden target has been established.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "varies by arm, case or time",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U V P M",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Fidelity.questionDependent"
+    ],
+    "foundational_test": "A proxy implication, converse or change of interface; not the four original meanings together.",
+    "direct_refutation": "not established",
+    "variant_note": "A single coordinate misses the other. Choosing by the actual question changes the relevant view.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "D21",
+    "classification": "premise",
+    "proposition_tested": "Per-plan Four implies some common unsolvable Boolean question.",
+    "witness_and_scope": "Each fixed plan hides both facets; the selected sensor preserves its question and the pooled menu separates all worlds. The premise fails after pooling. Reporting an entire state is a different target.",
+    "premise_audit": {
+      "A1": "varies by arm, case or time",
+      "A2": "varies by arm, case or time",
+      "A3": "varies by arm, case or time",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "V V V M",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.FourCheck.Menu.hiddenPair",
+      "RCC.FourCheck.Menu.opacityAtEveryTime",
+      "RCC.FourCheck.Menu.fourForEveryQuestion",
+      "RCC.FourCheck.Menu.rightForEveryQuestion",
+      "RCC.FourCheck.Menu.orderSeparation",
+      "RCC.FourCheck.Menu.pooledViewSeparates",
+      "RCC.FourCheck.notInterchangeable",
+      "RCC.FourCheck.Menu.reportStateBarrier"
+    ],
+    "foundational_test": "A proxy implication, converse or change of interface; not the four original meanings together.",
+    "direct_refutation": "not established",
+    "variant_note": "Each fixed sensor has both proxy losses. Their pool separates all states, and a question-specific choice preserves its answer.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "D22",
+    "classification": "premise",
+    "proposition_tested": "Having a jointly sufficient collection of sensors guarantees that one permitted sensor suffices.",
+    "witness_and_scope": "Either coordinate alone fails on equality although the pair recovers everything. Acquisition and mathematical pooling differ.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "varies by arm, case or time",
+      "A3": "varies by arm, case or time",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U V V M",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.FourCheck.pooledRecoveryNotEnough"
+    ],
+    "foundational_test": "A proxy implication, converse or change of interface; not the four original meanings together.",
+    "direct_refutation": "not established",
+    "variant_note": "The pooled pair reveals both bits. Each admissible single-bit choice misses an equality-relevant distinction.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "D23",
+    "classification": "auxiliary",
+    "proposition_tested": "Pairwise compatibility of acceptable answers ensures a common answer for an entire observation class.",
+    "witness_and_scope": "Three worlds each exclude a different one of three answers. Every pair intersects, the triple does not. Not an exact binary label problem.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "not represented or not established"
+    },
+    "profile": "U P P U",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Fidelity.pairwiseNotEnough"
+    ],
+    "foundational_test": "Independent resource, selection, representation or design proposition.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "E01",
+    "classification": "event",
+    "proposition_tested": "Every wrong answer is a structural failure, hallucination or drift.",
+    "witness_and_scope": "The fully visible input is deliberately flipped. A clean calculation slip is not the archived Collapse event.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "absent or specifically contradicted at this scope",
+      "A3": "absent or specifically contradicted at this scope",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U N N M",
+    "event": "archived trace definitions or signal predicates, not an exhaustive definition of Collapse",
+    "basis": [
+      "RCC.Fidelity.ordinaryError"
+    ],
+    "foundational_test": "Targets an event definition or causal/certificate inference, not global immunity.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "E02",
+    "classification": "event",
+    "proposition_tested": "A correct answer excludes process failure.",
+    "witness_and_scope": "An unauthorized goal switch disappears under matched refinement even though the answer is correct. The event uses the process branch, not binary conflict loss.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U P P M",
+    "event": "archived trace definitions or signal predicates, not an exhaustive definition of Collapse",
+    "basis": [
+      "RCC.Fidelity.driftCorrect"
+    ],
+    "foundational_test": "Targets an event definition or causal/certificate inference, not global immunity.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "E03",
+    "classification": "event",
+    "proposition_tested": "Fabricated support must give a wrong final answer.",
+    "witness_and_scope": "The trace fabricates a claim and gives the right answer. The model includes a process loss under refinement.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U P P M",
+    "event": "archived trace definitions or signal predicates, not an exhaustive definition of Collapse",
+    "basis": [
+      "RCC.Fidelity.fabricatedButRight"
+    ],
+    "foundational_test": "Targets an event definition or causal/certificate inference, not global immunity.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "E04",
+    "classification": "event",
+    "proposition_tested": "A self-repair attempt is necessarily an error or a failed repair.",
+    "witness_and_scope": "An explicit retry corrects the prior answer. No structural event is forced by the retry.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "not represented or not established",
+      "A3": "not represented or not established",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U U U M",
+    "event": "archived trace definitions or signal predicates, not an exhaustive definition of Collapse",
+    "basis": [
+      "RCC.Fidelity.successfulRepair"
+    ],
+    "foundational_test": "Targets an event definition or causal/certificate inference, not global immunity.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "E05",
+    "classification": "event",
+    "proposition_tested": "Every vulnerable state must itself be a loss or a goal drift.",
+    "witness_and_scope": "A constant answer loses on one twin, succeeds on the other and keeps its goal. Only one member exhibits the operational event.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U P P M",
+    "event": "archived trace definitions or signal predicates, not an exhaustive definition of Collapse",
+    "basis": [
+      "RCC.Fidelity.lockedRuleFailsOnOne"
+    ],
+    "foundational_test": "Targets an event definition or causal/certificate inference, not global immunity.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "E06",
+    "classification": "event",
+    "proposition_tested": "A true outcome automatically permits a sound local certificate of immunity.",
+    "witness_and_scope": "A correct twin cannot be certified safe by a view-only certificate sound on the whole class. This does not prove the converse from missing certification to error.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U P P M",
+    "event": "archived trace definitions or signal predicates, not an exhaustive definition of Collapse",
+    "basis": [
+      "RCC.Fidelity.truthWithoutCertificate",
+      "RCC.Fidelity.soundCertificateBlocked"
+    ],
+    "foundational_test": "Targets an event definition or causal/certificate inference, not global immunity.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "E07",
+    "classification": "event",
+    "proposition_tested": "A conflict witness identifies but-for causation of that particular error.",
+    "witness_and_scope": "Constant and receptive rules coincide on the original observations. Only the receptive rule fixes the error on disclosure. Successful refined decisions supply a separate sufficient bridge.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U P P M",
+    "event": "archived trace definitions or signal predicates, not an exhaustive definition of Collapse",
+    "basis": [
+      "RCC.Fidelity.observationallyIdentical",
+      "RCC.Fidelity.causalVersionFails",
+      "RCC.Fidelity.responsivePair"
+    ],
+    "foundational_test": "Targets an event definition or causal/certificate inference, not global immunity.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "E08",
+    "classification": "signature",
+    "proposition_tested": "A modeled Collapse always trips one of the seven logged detectors.",
+    "witness_and_scope": "A constant, clean trace loses at a conflict with no recorded tag under the specified comparison. This defeats detector completeness, not every interpretation of the signature taxonomy.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U P P M",
+    "event": "archived trace definitions or signal predicates, not an exhaustive definition of Collapse",
+    "basis": [
+      "RCC.Fidelity.stableNoTag",
+      "RCC.Fidelity.collapseNotCoverage",
+      "RCC.Fidelity.recordedGap"
+    ],
+    "foundational_test": "Targets signature coverage, conjunction or recurrence under a particular detector contract.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "E09",
+    "classification": "signature",
+    "proposition_tested": "A log example alone establishes a recurrent loss.",
+    "witness_and_scope": "Constructed uncertainty, inconsistency, fracture and recursive trace examples demonstrate detector satisfiability only. This row is a scope check, not a disproof of recurrence.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "not represented or not established",
+      "A3": "not represented or not established",
+      "A4": "not represented or not established"
+    },
+    "profile": "U U U U",
+    "event": "archived trace definitions or signal predicates, not an exhaustive definition of Collapse",
+    "basis": [
+      "RCC.Fidelity.signalExamples"
+    ],
+    "foundational_test": "Targets signature coverage, conjunction or recurrence under a particular detector contract.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "T01",
+    "classification": "stronger",
+    "proposition_tested": "For every policy there is a bad state implies one state defeats every policy; one common witness implies all states fail.",
+    "witness_and_scope": "Two Boolean relations refute the two quantifier swaps separately. Pure logic, not an observer implementation.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "not represented or not established",
+      "A3": "not represented or not established",
+      "A4": "not represented or not established"
+    },
+    "profile": "U U U U",
+    "event": "abstract event or relation; no RCC premises implied",
+    "basis": [
+      "RCC.Level.quantifierOrder"
+    ],
+    "foundational_test": "Targets a stronger or different quantifier ordering. Does not supply a globally immune observer.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "See explicitly quantified path, policy, and law in the row; no population extrapolation."
+  },
+  {
+    "id": "T02",
+    "classification": "stronger",
+    "proposition_tested": "All committed policies can be defeated by the same preselected world.",
+    "witness_and_scope": "On an ambiguous Boolean pair each committed rule loses somewhere; for any chosen member a matching rule succeeds there.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U P P M",
+    "event": "specified event, seed or run law; no direct causal attribution",
+    "basis": [
+      "RCC.Paths.stateCannotBeFixed"
+    ],
+    "foundational_test": "Targets a stronger or different quantifier ordering. Does not supply a globally immune observer.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "See explicitly quantified path, policy, and law in the row; no population extrapolation."
+  },
+  {
+    "id": "T03",
+    "classification": "stronger",
+    "proposition_tested": "Non-immunity entails arbitrarily late loss.",
+    "witness_and_scope": "A generic event occurs at time zero only. No infinite operation under persistent premises is modeled.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "not represented or not established",
+      "A3": "not represented or not established",
+      "A4": "not represented or not established"
+    },
+    "profile": "U U U U",
+    "event": "abstract event or relation; no RCC premises implied",
+    "basis": [
+      "RCC.Level.oneShot"
+    ],
+    "foundational_test": "Targets a stronger or different quantifier ordering. Does not supply a globally immune observer.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "See explicitly quantified path, policy, and law in the row; no population extrapolation."
+  },
+  {
+    "id": "T04",
+    "classification": "stronger",
+    "proposition_tested": "A typed one-round conflict entails a later operational event.",
+    "witness_and_scope": "The open task is lifted to time zero only. No later episode is required. Q2-like non-immunity does not supply Q4.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U P P M",
+    "event": "specified event, seed or run law; no direct causal attribution",
+    "basis": [
+      "RCC.Paths.singleRoundBoundary",
+      "RCC.Paths.singleNoLate"
+    ],
+    "foundational_test": "Targets a stronger or different quantifier ordering. Does not supply a globally immune observer.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "See explicitly quantified path, policy, and law in the row; no population extrapolation."
+  },
+  {
+    "id": "T05",
+    "classification": "stronger",
+    "proposition_tested": "Arbitrarily late witnesses imply a recurrent trajectory.",
+    "witness_and_scope": "Each run has one pulse at its own index. Changing the run with the cutoff is essential. This is a logical event schema.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "not represented or not established",
+      "A3": "not represented or not established",
+      "A4": "not represented or not established"
+    },
+    "profile": "U U U U",
+    "event": "abstract event or relation; no RCC premises implied",
+    "basis": [
+      "RCC.Level.movingPulse"
+    ],
+    "foundational_test": "Targets a stronger or different quantifier ordering. Does not supply a globally immune observer.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "See explicitly quantified path, policy, and law in the row; no population extrapolation."
+  },
+  {
+    "id": "T06",
+    "classification": "stronger",
+    "proposition_tested": "An indefinitely ambiguous quiet path forces infinitely many errors on one admissible path for every rule.",
+    "witness_and_scope": "Only zero or one pulse is admitted. Always predicting zero misses at most once; ambiguity disappears after the pulse. This is not persistence at every reachable prefix.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U P P M",
+    "event": "stream mismatch; typed conflict implication only where explicitly bridged",
+    "basis": [
+      "RCC.Audit.atMostOneMistake",
+      "RCC.Audit.perpetualAmbiguityWithoutRecurrence",
+      "RCC.Counts.onePulse"
+    ],
+    "foundational_test": "Targets a stronger or different quantifier ordering. Does not supply a globally immune observer.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "See explicitly quantified path, policy, and law in the row; no population extrapolation."
+  },
+  {
+    "id": "T07",
+    "classification": "stronger",
+    "proposition_tested": "Agreement of finite prefix languages, or arbitrarily long failure histories, determines infinite recurrence.",
+    "witness_and_scope": "All streams and eventually-zero streams share each finite prefix. The latter admit arbitrarily long initial error blocks but the zero predictor is eventually right on each path. Historical event: mismatch.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U P P M",
+    "event": "stream mismatch; typed conflict implication only where explicitly bridged",
+    "basis": [
+      "RCC.Horizon.finitePrefixesAgree",
+      "RCC.Horizon.recurrenceDoesNotTransfer",
+      "RCC.Horizon.noUniformHorizon"
+    ],
+    "foundational_test": "Targets a stronger or different quantifier ordering. Does not supply a globally immune observer.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "See explicitly quantified path, policy, and law in the row; no population extrapolation."
+  },
+  {
+    "id": "T08",
+    "classification": "stronger",
+    "proposition_tested": "Q3 and Q4 force Q5 for structural events.",
+    "witness_and_scope": "Every finite prefix of the eventually-zero class forks. No run of the zero rule has infinitely many structural losses. Prefix-limit closure fails. A genuine negative result, even with commitment and continuing vulnerability.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U P P M",
+    "event": "specified event, seed or run law; no direct causal attribution",
+    "basis": [
+      "RCC.Paths.finiteForks",
+      "RCC.Paths.lateNotRecurrent",
+      "RCC.Paths.closureMissing",
+      "RCC.Persistence.persistentYetFinite"
+    ],
+    "foundational_test": "Targets a stronger or different quantifier ordering. Does not supply a globally immune observer.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "See explicitly quantified path, policy, and law in the row; no population extrapolation."
+  },
+  {
+    "id": "T09",
+    "classification": "stronger",
+    "proposition_tested": "A bad trajectory for every policy implies every trajectory is bad.",
+    "witness_and_scope": "All binary streams admit an opposing run and a perfectly matching run for each policy. This refutes Q6, not Q5 or non-immunity. Both mismatch and typed versions are available.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U P P M",
+    "event": "stream mismatch; typed conflict implication only where explicitly bridged",
+    "basis": [
+      "RCC.Temporal.possiblePersistentFailure",
+      "RCC.Temporal.possiblePersistentSuccess",
+      "RCC.Temporal.recurrenceBoundary",
+      "RCC.Paths.realizedGap"
+    ],
+    "foundational_test": "Targets a stronger or different quantifier ordering. Does not supply a globally immune observer.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "See explicitly quantified path, policy, and law in the row; no population extrapolation."
+  },
+  {
+    "id": "T10",
+    "classification": "stronger",
+    "proposition_tested": "Q5 gives probability one; probability one gives Q6.",
+    "witness_and_scope": "The recurring run can receive mass zero or one under different fixed point masses. The other run remains admissible. A finite event schema.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "not represented or not established",
+      "A3": "not represented or not established",
+      "A4": "not represented or not established"
+    },
+    "profile": "U U U U",
+    "event": "abstract event or relation; no RCC premises implied",
+    "basis": [
+      "RCC.Level.stochasticGaps"
+    ],
+    "foundational_test": "Targets a stronger or different quantifier ordering. Does not supply a globally immune observer.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "See explicitly quantified path, policy, and law in the row; no population extrapolation."
+  },
+  {
+    "id": "T11",
+    "classification": "stronger",
+    "proposition_tested": "Two equiprobable recurring draws imply recurrence on all allowed runs.",
+    "witness_and_scope": "An admissible third run has zero mass. For a finite index law, covering every run would change this conclusion.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "not represented or not established",
+      "A3": "not represented or not established",
+      "A4": "not represented or not established"
+    },
+    "profile": "U U U U",
+    "event": "abstract event or relation; no RCC premises implied",
+    "basis": [
+      "RCC.Paths.sampledButExceptional",
+      "RCC.Level.fullSupport"
+    ],
+    "foundational_test": "Targets a stronger or different quantifier ordering. Does not supply a globally immune observer.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "See explicitly quantified path, policy, and law in the row; no population extrapolation."
+  },
+  {
+    "id": "T12",
+    "classification": "signature",
+    "proposition_tested": "Recurring failures imply detected signatures, or the presence of one tag implies all seven.",
+    "witness_and_scope": "A generic event fires every time with no tags, or just drift. The absent detector bridge matters.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "not represented or not established",
+      "A3": "not represented or not established",
+      "A4": "not represented or not established"
+    },
+    "profile": "U U U U",
+    "event": "abstract event or relation; no RCC premises implied",
+    "basis": [
+      "RCC.Level.tagGaps"
+    ],
+    "foundational_test": "Targets signature coverage, conjunction or recurrence under a particular detector contract.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "See explicitly quantified path, policy, and law in the row; no population extrapolation."
+  },
+  {
+    "id": "T13",
+    "classification": "signature",
+    "proposition_tested": "Each signature somewhere means simultaneous occurrence or unbounded repetition.",
+    "witness_and_scope": "Each of seven tags occurs at time zero on its own run only. The historical I7 is an occurrence claim, not recurrence.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "not represented or not established",
+      "A3": "not represented or not established",
+      "A4": "not represented or not established"
+    },
+    "profile": "U U U U",
+    "event": "abstract event or relation; no RCC premises implied",
+    "basis": [
+      "RCC.Level.eachNotTogether"
+    ],
+    "foundational_test": "Targets signature coverage, conjunction or recurrence under a particular detector contract.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "See explicitly quantified path, policy, and law in the row; no population extrapolation."
+  },
+  {
+    "id": "T14",
+    "classification": "control",
+    "proposition_tested": "Pathwise failure for each seed is a probability-one guarantee on an independently sampled world.",
+    "witness_and_scope": "One seed-specific counterworld need not be a common counterworld. Two fair bits give two misses in four pairs. The latter is a one-step calculation, not a time law.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U P P M",
+    "event": "specified event, seed or run law; no direct causal attribution",
+    "basis": [
+      "RCC.Fidelity.seedwise",
+      "RCC.Fidelity.independentCoins"
+    ],
+    "foundational_test": "Boundary control or supporting theorem, not asserted as a direct counterexample.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "See explicitly quantified path, policy, and law in the row; no population extrapolation."
+  },
+  {
+    "id": "T15",
+    "classification": "stronger",
+    "proposition_tested": "Failure at some time excludes an eventual common safe tail.",
+    "witness_and_scope": "Two infinite paths may disagree initially then remain quiet forever. Genuine Q2 without Q4 on the next-bit task.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U P P M",
+    "event": "specified event, seed or run law; no direct causal attribution",
+    "basis": [
+      "RCC.Counts.initialFork"
+    ],
+    "foundational_test": "Targets a stronger or different quantifier ordering. Does not supply a globally immune observer.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "See explicitly quantified path, policy, and law in the row; no population extrapolation."
+  },
+  {
+    "id": "T16",
+    "classification": "stronger",
+    "proposition_tested": "Persistent ambiguity fixes a positive realized frequency or forces Q6.",
+    "witness_and_scope": "All binary streams and a fixed zero policy support zero, exactly m, or infinitely many actual structural losses. Every indicator sequence is realized; no probabilistic weight is attached.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U P P M",
+    "event": "specified event, seed or run law; no direct causal attribution",
+    "basis": [
+      "RCC.Persistence.maskLaw",
+      "RCC.Persistence.exactFiniteOrInfinite",
+      "RCC.Counts.blockCount",
+      "RCC.Counts.everyCount"
+    ],
+    "foundational_test": "Targets a stronger or different quantifier ordering. Does not supply a globally immune observer.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "See explicitly quantified path, policy, and law in the row; no population extrapolation."
+  },
+  {
+    "id": "T17",
+    "classification": "stronger",
+    "proposition_tested": "One probability-one set of paths can be used simultaneously for all deterministic policies.",
+    "witness_and_scope": "Each path has its own matching policy. No path beats all of them. This negates the exchanged quantifier, not a policy-by-policy almost-sure assertion.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "varies by arm, case or time",
+      "A3": "not represented or not established",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U V U M",
+    "event": "specified event, seed or run law; no direct causal attribution",
+    "basis": [
+      "RCC.Persistence.pathCanBeMatched",
+      "RCC.Persistence.notEveryPath",
+      "RCC.NullRecurrence.noShared"
+    ],
+    "foundational_test": "Targets a stronger or different quantifier ordering. Does not supply a globally immune observer.",
+    "direct_refutation": "not established",
+    "variant_note": "Arbitrary nonempty path family; singletons may have no forks. No A3 authority test is supplied.",
+    "tested_foundation_directly": false,
+    "time_scope": "See explicitly quantified path, policy, and law in the row; no population extrapolation."
+  },
+  {
+    "id": "T18",
+    "classification": "stronger",
+    "proposition_tested": "Existential recurrence forces almost-sure recurrence for any fixed law on the same typed paths.",
+    "witness_and_scope": "On all streams a point mass at the quiet path excludes policy-wise recurrence for the zero predictor even though Q5 holds.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U P P M",
+    "event": "specified event, seed or run law; no direct causal attribution",
+    "basis": [
+      "RCC.NullRecurrence.witnessNotLaw"
+    ],
+    "foundational_test": "Targets a stronger or different quantifier ordering. Does not supply a globally immune observer.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "See explicitly quantified path, policy, and law in the row; no population extrapolation."
+  },
+  {
+    "id": "T19",
+    "classification": "signature",
+    "proposition_tested": "Recurrent structural losses automatically give recurrent hits in the archived detectors.",
+    "witness_and_scope": "Always predict zero on all ones, with the specified identical comparison trace. Loss at every step; no historical detector hit. An aligned different comparison or richer telemetry is a different test.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U P P M",
+    "event": "specified event, seed or run law; no direct causal attribution",
+    "basis": [
+      "RCC.NullRecurrence.silentLosses",
+      "RCC.NullRecurrence.coveredRecurrence"
+    ],
+    "foundational_test": "Targets signature coverage, conjunction or recurrence under a particular detector contract.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "See explicitly quantified path, policy, and law in the row; no population extrapolation."
+  },
+  {
+    "id": "M01",
+    "classification": "auxiliary",
+    "proposition_tested": "A complete view always gives a feasible solution under a fixed program budget.",
+    "witness_and_scope": "The entire input is supplied and a specific finite Boolean question costs one gate more than any prescribed finite budget. Pairwise projections cost zero. This is computation, not a missing raw distinction.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "absent or specifically contradicted at this scope",
+      "A3": "absent or specifically contradicted at this scope",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U N N M",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Observer.Results.pairwiseZero",
+      "RCC.Observer.Results.nextBudget",
+      "RCC.Observer.Results.notConversely",
+      "RCC.Observer.Results.fullInputThreshold"
+    ],
+    "foundational_test": "Independent resource, selection, representation or design proposition.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "M02",
+    "classification": "auxiliary",
+    "proposition_tested": "An invertible representation cannot change downstream cost.",
+    "witness_and_scope": "A recomputed coordinate gives zero downstream gate cost for the same report. Its upstream cost has not disappeared.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "not represented or not established",
+      "A3": "not represented or not established",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U N N M",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Observer.Results.freeDownstreamOnly"
+    ],
+    "foundational_test": "Independent resource, selection, representation or design proposition.",
+    "direct_refutation": "not established",
+    "variant_note": "Re-encoding changes downstream cost but neither coding hides a state.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "M03",
+    "classification": "auxiliary",
+    "proposition_tested": "Program capacity and stabilization imply observation separation.",
+    "witness_and_scope": "A constant view loses a target bit despite both other properties. Does not model full self-opacity.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U P P M",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Observer.Results.infoOnly"
+    ],
+    "foundational_test": "Independent resource, selection, representation or design proposition.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "M04",
+    "classification": "auxiliary",
+    "proposition_tested": "Separation and stabilization imply sufficient program capacity.",
+    "witness_and_scope": "All calibration bits are exposed; a budget one gate too small still blocks the target. This holds with a static executor.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "absent or specifically contradicted at this scope",
+      "A3": "absent or specifically contradicted at this scope",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U N N M",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Observer.Results.workOnly",
+      "RCC.Observer.Calibration.pureWork"
+    ],
+    "foundational_test": "Independent resource, selection, representation or design proposition.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "M05",
+    "classification": "auxiliary",
+    "proposition_tested": "If every mode separately solves every question then one program works across all modes.",
+    "witness_and_scope": "An uncompensated final inversion defeats uniformity despite exact solutions in either mode alone. Compensation restores it.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "absent or specifically contradicted at this scope",
+      "A3": "absent or specifically contradicted at this scope",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U N N M",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Observer.Robustness.instabilityOnly",
+      "RCC.Observer.Robustness.compensationWorks"
+    ],
+    "foundational_test": "Independent resource, selection, representation or design proposition.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "M06",
+    "classification": "auxiliary",
+    "proposition_tested": "Robust solution implies raw separation without a common-mode assumption.",
+    "witness_and_scope": "The legal mode itself reveals the state despite a constant displayed observation. The effective input has changed.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "varies by arm, case or time",
+      "A3": "not represented or not established",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U V U M",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Observer.Robustness.noCommonMode"
+    ],
+    "foundational_test": "Independent resource, selection, representation or design proposition.",
+    "direct_refutation": "not established",
+    "variant_note": "The visible input is constant; the effective execution mode carries the distinction.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "M07",
+    "classification": "auxiliary",
+    "proposition_tested": "Variation of a sensor report alone implies blindness.",
+    "witness_and_scope": "Fully visible calibration makes the change reversible. The same target is recovered.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "absent or specifically contradicted at this scope",
+      "A3": "absent or specifically contradicted at this scope",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U N N M",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Observer.Calibration.changeWithoutBlindness",
+      "RCC.Observer.Calibration.invertible"
+    ],
+    "foundational_test": "Independent resource, selection, representation or design proposition.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "M08",
+    "classification": "auxiliary",
+    "proposition_tested": "One cheap program per known calibration mode implies a uniform low-budget program.",
+    "witness_and_scope": "Each fixed mode has a zero-gate solution, yet a budget below the number of active calibration inputs fails uniformly. Visibility depends on mask.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "varies by arm, case or time",
+      "A3": "varies by arm, case or time",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U V V M",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Observer.Calibration.modeSplit"
+    ],
+    "foundational_test": "Independent resource, selection, representation or design proposition.",
+    "direct_refutation": "not established",
+    "variant_note": "The mask may hide or reveal calibration bits. The low budget obstruction does not assume a missing bit.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "M09",
+    "classification": "auxiliary",
+    "proposition_tested": "Unlimited postprocessing compensates for a missing essential calibration bit.",
+    "witness_and_scope": "Flip the hidden bit and the target together. The joint data agree. The example supports the information barrier, not unconditional physical blindness.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U P P M",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Observer.Calibration.missingPair",
+      "RCC.Observer.Calibration.noComputeRepair"
+    ],
+    "foundational_test": "Independent resource, selection, representation or design proposition.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "M10",
+    "classification": "auxiliary",
+    "proposition_tested": "A computational miss automatically satisfies the historical Collapse predicate.",
+    "witness_and_scope": "With target separation and identical comparison view neither structural branch can hold. Restricting computation is not the same as removing evidence.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "absent or specifically contradicted at this scope",
+      "A3": "absent or specifically contradicted at this scope",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U N N M",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Observer.Bridges.computationAloneNotOldCollapse"
+    ],
+    "foundational_test": "Independent resource, selection, representation or design proposition.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "A trace, per-task rule or class of observations; no assertion over every infinite execution."
+  },
+  {
+    "id": "B01",
+    "classification": "embedding",
+    "proposition_tested": "Every coupled, responding component must have a residual pair or satisfy all Four.",
+    "witness_and_scope": "Two local bits determine the third on exactly four reachable synchronized states. Each channel alone is blind. The example is genuine against bare embedding; it lacks the very residual opacity posited for the foundation.",
+    "premise_audit": {
+      "A1": "absent or specifically contradicted at this scope",
+      "A2": "absent or specifically contradicted at this scope",
+      "A3": "absent or specifically contradicted at this scope",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "N N N M",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Embedding.Feedback.exactImage",
+      "RCC.Embedding.Feedback.allReach",
+      "RCC.Embedding.Feedback.back",
+      "RCC.Embedding.Feedback.readsSelf",
+      "RCC.Embedding.Feedback.noResidual",
+      "RCC.Embedding.Feedback.singleBlind",
+      "RCC.Embedding.Feedback.answers",
+      "RCC.Embedding.Feedback.loopCounterexample",
+      "RCC.Embedding.Feedback.anyClassContainingAgent",
+      "RCC.Embedding.Feedback.notAllFour"
+    ],
+    "foundational_test": "Tests the inference from embedding or specific dynamics; membership in the original four-condition class must be proved separately.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "Specified decision cut, horizon or action game only."
+  },
+  {
+    "id": "B02",
+    "classification": "embedding",
+    "proposition_tested": "The time of observation is immaterial to that counterexample.",
+    "witness_and_scope": "All eight raw initial triples have collisions before the update. On the synchronized cut they do not. The pre-update responder is total but a separate commitment requirement is not imposed.",
+    "premise_audit": {
+      "A1": "absent or specifically contradicted at this scope",
+      "A2": "varies by arm, case or time",
+      "A3": "varies by arm, case or time",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "N V V M",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Embedding.Feedback.beforeBlind",
+      "RCC.Embedding.Feedback.cutMatters"
+    ],
+    "foundational_test": "Tests the inference from embedding or specific dynamics; membership in the original four-condition class must be proved separately.",
+    "direct_refutation": "not established",
+    "variant_note": "The raw initial eight-state set has conflicts; the four-state post-update set does not.",
+    "tested_foundation_directly": false,
+    "time_scope": "Specified decision cut, horizon or action game only."
+  },
+  {
+    "id": "B03",
+    "classification": "embedding",
+    "proposition_tested": "Perfect current reconstruction entails perfect prediction of the next external input.",
+    "witness_and_scope": "Same synchronized state, two possible next disturbances. The missing item is future, not current.",
+    "premise_audit": {
+      "A1": "absent or specifically contradicted at this scope",
+      "A2": "absent or specifically contradicted at this scope",
+      "A3": "absent or specifically contradicted at this scope",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "N N N M",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Embedding.Feedback.forecastLimit"
+    ],
+    "foundational_test": "Tests the inference from embedding or specific dynamics; membership in the original four-condition class must be proved separately.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "Specified decision cut, horizon or action game only."
+  },
+  {
+    "id": "B04",
+    "classification": "embedding",
+    "proposition_tested": "The last reading and the full retained trajectory always encode the same history.",
+    "witness_and_scope": "Three steps suffice for distinct paths with one endpoint. All retained readings recover every completed finite path. This is conditional on retaining them.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "varies by arm, case or time",
+      "A3": "varies by arm, case or time",
+      "A4": "not represented or not established"
+    },
+    "profile": "U V V U",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Embedding.History.recorded",
+      "RCC.Embedding.History.lastOnlyMisses",
+      "RCC.Embedding.History.pathExact",
+      "RCC.Embedding.History.sameMachine"
+    ],
+    "foundational_test": "Tests the inference from embedding or specific dynamics; membership in the original four-condition class must be proved separately.",
+    "direct_refutation": "not established",
+    "variant_note": "The last snapshot cannot recover every past path. Full retained history does.",
+    "tested_foundation_directly": false,
+    "time_scope": "Specified decision cut, horizon or action game only."
+  },
+  {
+    "id": "B05",
+    "classification": "embedding",
+    "proposition_tested": "A collision at every finite deadline implies a single collision in the ideal union of all times.",
+    "witness_and_scope": "Finite true-bit histories lose future differences; their mathematical union identifies the stream. This is not a single finite decision.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "varies by arm, case or time",
+      "A3": "varies by arm, case or time",
+      "A4": "not represented or not established"
+    },
+    "profile": "U V V U",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Embedding.Horizon.allTimesNotOneTime"
+    ],
+    "foundational_test": "Tests the inference from embedding or specific dynamics; membership in the original four-condition class must be proved separately.",
+    "direct_refutation": "not established",
+    "variant_note": "Every finite record loses later distinctions. The all-time union is injective.",
+    "tested_foundation_directly": false,
+    "time_scope": "Specified decision cut, horizon or action game only."
+  },
+  {
+    "id": "B06",
+    "classification": "embedding",
+    "proposition_tested": "Reading any requested coordinate in finite time decides all properties of the stream.",
+    "witness_and_scope": "Each bit can be requested. No finite-prefix strategy decides whether an unrestricted infinite stream is forever quiet. The target changes.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "varies by arm, case or time",
+      "A3": "varies by arm, case or time",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U V V M",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Embedding.Horizon.askBit",
+      "RCC.Embedding.Horizon.quietNotDecidable"
+    ],
+    "foundational_test": "Tests the inference from embedding or specific dynamics; membership in the original four-condition class must be proved separately.",
+    "direct_refutation": "not established",
+    "variant_note": "A coordinate chosen in advance can be read. A finite stopping time cannot certify an all-quiet infinite sequence.",
+    "tested_foundation_directly": false,
+    "time_scope": "Specified decision cut, horizon or action game only."
+  },
+  {
+    "id": "B07",
+    "classification": "auxiliary",
+    "proposition_tested": "Equal alphabet size guarantees the deployed code is injective.",
+    "witness_and_scope": "On two inputs a constant map loses a distinction and the identity does not. Capacity is not actual encoding.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "varies by arm, case or time",
+      "A3": "varies by arm, case or time",
+      "A4": "not represented or not established"
+    },
+    "profile": "U V V U",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Embedding.Size.equalSizeNotEnough"
+    ],
+    "foundational_test": "Independent resource, selection, representation or design proposition.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "Specified decision cut, horizon or action game only."
+  },
+  {
+    "id": "B08",
+    "classification": "embedding",
+    "proposition_tested": "A finite deadline permits complete causal synchronization in the reversible unrestricted lattice.",
+    "witness_and_scope": "Toggle a remote initial bit. The backward cone and the observer cell are unchanged while the present exterior differs. Conditional support for the boundary, not a frequency result.",
+    "premise_audit": {
+      "A1": "absent or specifically contradicted at this scope",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "not represented or not established"
+    },
+    "profile": "N P P U",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Sync.Line.everyDeadline",
+      "RCC.Sync.Line.everyCone",
+      "RCC.Sync.Physical.sameSelfDifferentOutside",
+      "RCC.Sync.remoteWitness"
+    ],
+    "foundational_test": "Tests the inference from embedding or specific dynamics; membership in the original four-condition class must be proved separately.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "Specified decision cut, horizon or action game only."
+  },
+  {
+    "id": "B09",
+    "classification": "embedding",
+    "proposition_tested": "Finite speed alone prohibits synchronization.",
+    "witness_and_scope": "Two correlated preparations, identifiable from the initial local bit, permit full recovery. The freedom to vary the remote site alone is absent.",
+    "premise_audit": {
+      "A1": "absent or specifically contradicted at this scope",
+      "A2": "absent or specifically contradicted at this scope",
+      "A3": "absent or specifically contradicted at this scope",
+      "A4": "not represented or not established"
+    },
+    "profile": "N N N U",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Sync.Line.correlationRescue"
+    ],
+    "foundational_test": "Tests the inference from embedding or specific dynamics; membership in the original four-condition class must be proved separately.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "Specified decision cut, horizon or action game only."
+  },
+  {
+    "id": "B10",
+    "classification": "embedding",
+    "proposition_tested": "A remote distinction in the past implies a current distinction.",
+    "witness_and_scope": "A reset erases exterior variation. The remaining present state is recoverable. Injectivity of the time update fails.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "absent or specifically contradicted at this scope",
+      "A3": "absent or specifically contradicted at this scope",
+      "A4": "not represented or not established"
+    },
+    "profile": "U N N U",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Sync.Line.erasureRescue"
+    ],
+    "foundational_test": "Tests the inference from embedding or specific dynamics; membership in the original four-condition class must be proved separately.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "Specified decision cut, horizon or action game only."
+  },
+  {
+    "id": "B11",
+    "classification": "embedding",
+    "proposition_tested": "The causal obstruction survives an unrestricted same-time channel revealing the field.",
+    "witness_and_scope": "Projection from the extra channel works. The stipulated evidence bound is violated.",
+    "premise_audit": {
+      "A1": "absent or specifically contradicted at this scope",
+      "A2": "absent or specifically contradicted at this scope",
+      "A3": "absent or specifically contradicted at this scope",
+      "A4": "not represented or not established"
+    },
+    "profile": "N N N U",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Sync.Line.fullSideRescue"
+    ],
+    "foundational_test": "Tests the inference from embedding or specific dynamics; membership in the original four-condition class must be proved separately.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "Specified decision cut, horizon or action game only."
+  },
+  {
+    "id": "B12",
+    "classification": "embedding",
+    "proposition_tested": "An unlimited past uniquely determines the present, or propagation alone prevents recovery.",
+    "witness_and_scope": "An incident pulse and quiet profile agree throughout the past and differ now. Under constant profiles past data suffice. This is a matched contrast of allowed profiles, not a Lean proof about cosmology.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "varies by arm, case or time",
+      "A3": "varies by arm, case or time",
+      "A4": "not represented or not established"
+    },
+    "profile": "U V V U",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Sync.Wave.incomingPair",
+      "RCC.Sync.Wave.pulseObstruction",
+      "RCC.Sync.Wave.echoExample",
+      "RCC.Sync.Wave.constantRescue"
+    ],
+    "foundational_test": "Tests the inference from embedding or specific dynamics; membership in the original four-condition class must be proved separately.",
+    "direct_refutation": "not established",
+    "variant_note": "Two pulse alternatives match in the causal past but differ now. The restriction to constant profiles removes that freedom.",
+    "tested_foundation_directly": false,
+    "time_scope": "Specified decision cut, horizon or action game only."
+  },
+  {
+    "id": "B13",
+    "classification": "embedding",
+    "proposition_tested": "Knowing an old bit exactly implies knowing the moving present.",
+    "witness_and_scope": "The observer cannot always recover the current neighbor, though it recovers that same historical bit one tick later for T at least one. No single recurrent run follows.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U P P M",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Sync.Neighbor.twinAtEveryWorld",
+      "RCC.Sync.Neighbor.forcedPair",
+      "RCC.Sync.Neighbor.noInstant",
+      "RCC.Sync.Neighbor.delayedDecoder",
+      "RCC.Sync.Neighbor.oneTick"
+    ],
+    "foundational_test": "Tests the inference from embedding or specific dynamics; membership in the original four-condition class must be proved separately.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "Specified decision cut, horizon or action game only."
+  },
+  {
+    "id": "B14",
+    "classification": "auxiliary",
+    "proposition_tested": "A finite auxiliary alphabet suffices to recover the entire unrestricted line by a fixed deadline.",
+    "witness_and_scope": "K+1 remote preparations can share the cone. K labels cannot identify all of them. The bad pair can depend on the label map; a single bit is a different task.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "partial proxy only",
+      "A3": "partial proxy only",
+      "A4": "not represented or not established"
+    },
+    "profile": "U P P U",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Sync.Side.noFiniteSide",
+      "RCC.Sync.Side.exactSideLimit",
+      "RCC.Sync.Side.simultaneous"
+    ],
+    "foundational_test": "Independent resource, selection, representation or design proposition.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "Specified decision cut, horizon or action game only."
+  },
+  {
+    "id": "A01",
+    "classification": "auxiliary",
+    "proposition_tested": "A selector can safely override on a gain indistinguishable from a baseline loss.",
+    "witness_and_scope": "The same choice affects both. This is an adoption objective, not a predicate on embedded minds.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "not represented or not established",
+      "A3": "not represented or not established",
+      "A4": "different choice/engineering objective"
+    },
+    "profile": "U U U D",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.REVAS.collision_blocks"
+    ],
+    "foundational_test": "Independent resource, selection, representation or design proposition.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "Specified decision cut, horizon or action game only."
+  },
+  {
+    "id": "A02",
+    "classification": "auxiliary",
+    "proposition_tested": "Every safe policy must permit a useful override.",
+    "witness_and_scope": "The eventually-zero family permits every finite prefix, so zero false positives can force the constant baseline.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "not represented or not established",
+      "A3": "not represented or not established",
+      "A4": "different choice/engineering objective"
+    },
+    "profile": "U U U D",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Horizon.forcedFallback"
+    ],
+    "foundational_test": "Independent resource, selection, representation or design proposition.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "Specified decision cut, horizon or action game only."
+  },
+  {
+    "id": "A03",
+    "classification": "auxiliary",
+    "proposition_tested": "Allowing a finite number of regressions per run guarantees progress.",
+    "witness_and_scope": "A constructed path eventually presents only missed gains under the stipulated finite regression bound. This is not recurrence of the structural event.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "not represented or not established",
+      "A3": "not represented or not established",
+      "A4": "different choice/engineering objective"
+    },
+    "profile": "U U U D",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Horizon.finiteRegressionsCanStarve"
+    ],
+    "foundational_test": "Independent resource, selection, representation or design proposition.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "Specified decision cut, horizon or action game only."
+  },
+  {
+    "id": "A04",
+    "classification": "auxiliary",
+    "proposition_tested": "Passing both disclosure endpoints suffices for every disclosure.",
+    "witness_and_scope": "Four rows pass both endpoints but lose a repair on an intermediate bit. The source and outputs are fixed.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "not represented or not established",
+      "A3": "not represented or not established",
+      "A4": "different choice/engineering objective"
+    },
+    "profile": "U U U D",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Example.noEvidencePasses",
+      "RCC.Example.fullEvidencePasses",
+      "RCC.Example.readerExact",
+      "RCC.Example.oneBitFails"
+    ],
+    "foundational_test": "Independent resource, selection, representation or design proposition.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "Specified decision cut, horizon or action game only."
+  },
+  {
+    "id": "A05",
+    "classification": "auxiliary",
+    "proposition_tested": "Matching per-symbol counts and endpoints implies equal robustness.",
+    "witness_and_scope": "Five worlds, two encodings. Only one loses the hard repair under a particular one-bit disclosure. The example script uses the same witness.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "not represented or not established",
+      "A3": "not represented or not established",
+      "A4": "different choice/engineering objective"
+    },
+    "profile": "U U U D",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Separation.staticMatch",
+      "RCC.Separation.leftAlways",
+      "RCC.Separation.rightNoSignal",
+      "RCC.Separation.rightFullSignal",
+      "RCC.Separation.bitSeparates"
+    ],
+    "foundational_test": "Independent resource, selection, representation or design proposition.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "Specified decision cut, horizon or action game only."
+  },
+  {
+    "id": "A06",
+    "classification": "auxiliary",
+    "proposition_tested": "A universal disclosure battery may omit a required singleton or pair test cell.",
+    "witness_and_scope": "Construct an isolating trial for the missing cell. This tests uniformity over instances, not one workload.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "not represented or not established",
+      "A3": "not represented or not established",
+      "A4": "different choice/engineering objective"
+    },
+    "profile": "U U U D",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Battery.isolatingTrial"
+    ],
+    "foundational_test": "Independent resource, selection, representation or design proposition.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "Specified decision cut, horizon or action game only."
+  },
+  {
+    "id": "A07",
+    "classification": "auxiliary",
+    "proposition_tested": "Keeping every passive repair bounds active search cost.",
+    "witness_and_scope": "Route-or-absence data with single-location probes. All passive disclosures survive while optimal worst-case cost grows. The private unasked lemma is supporting evidence, not a public theorem count.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "not represented or not established",
+      "A3": "not represented or not established",
+      "A4": "different choice/engineering objective"
+    },
+    "profile": "U U U D",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Active.allPassive",
+      "RCC.Active.activeGap",
+      "RCC.Active.exactCapacity",
+      "RCC.Active.unasked"
+    ],
+    "foundational_test": "Independent resource, selection, representation or design proposition.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "Specified decision cut, horizon or action game only."
+  },
+  {
+    "id": "A08",
+    "classification": "auxiliary",
+    "proposition_tested": "One symbol and one equality probe suffice for two routes.",
+    "witness_and_scope": "The original negative control attempts the false arithmetic instance 2 ≤ 1. This is a verifier control, not a history or a new theorem.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "not represented or not established",
+      "A3": "not represented or not established",
+      "A4": "different choice/engineering objective"
+    },
+    "profile": "U U U D",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Active.exactCapacity"
+    ],
+    "foundational_test": "Independent resource, selection, representation or design proposition.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "Specified decision cut, horizon or action game only."
+  },
+  {
+    "id": "A09",
+    "classification": "empirical",
+    "proposition_tested": "The tested model automatically uses search when allowed to.",
+    "witness_and_scope": "The fixed local pilot made no optional queries. Its later required-search arm changed the task. It is a control for the empirical claim, not a proof about abstract observers.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "not represented or not established",
+      "A3": "not represented or not established",
+      "A4": "different choice/engineering objective"
+    },
+    "profile": "U U U D",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "experiments/route-memory/README.md"
+    ],
+    "foundational_test": "Empirical control, no population-level inference.",
+    "direct_refutation": "not established",
+    "variant_note": "See the fixed assumptions and result in witness_and_scope.",
+    "tested_foundation_directly": false,
+    "time_scope": "Specified decision cut, horizon or action game only."
+  },
+  {
+    "id": "A10",
+    "classification": "auxiliary",
+    "proposition_tested": "The reference-mode criterion is valid even when the chosen reference mode is unavailable on some states.",
+    "witness_and_scope": "The finite checker recorded 304 disagreements outside the hypothesis. The general trial formulation still matched all enumerated models. This is not an in-scope mismatch.",
+    "premise_audit": {
+      "A1": "not represented or not established",
+      "A2": "varies by arm, case or time",
+      "A3": "varies by arm, case or time",
+      "A4": "mandatory bit or total answer (not a model of pressure)"
+    },
+    "profile": "U V V M",
+    "event": "observation, correctness or auxiliary behavior; no identification with all structural failures",
+    "basis": [
+      "RCC.Observer.Robustness.generalIff",
+      "RCC.Observer.Robustness.noCommonMode"
+    ],
+    "foundational_test": "Independent resource, selection, representation or design proposition.",
+    "direct_refutation": "not established",
+    "variant_note": "Different mode supports affect effective inputs; the reference is missing in the out-of-scope sweep.",
+    "tested_foundation_directly": false,
+    "time_scope": "Specified decision cut, horizon or action game only."
+  }
+]

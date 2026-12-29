@@ -1,0 +1,14 @@
+{
+ "same-support-zero": ["∃ s : Run AllRuns, ∀ n, event AllRuns zero s n ↔ n < 0","(exactFiniteOrInfinite 0).2.1"],
+ "same-support-infinite": ["∃ s : Run AllRuns, ∀ n, event AllRuns zero s n","(exactFiniteOrInfinite 0).2.2"],
+ "late-not-recurrent": ["¬ I4 (event EventuallyZero)","persistentYetFinite.2.2.2"],
+ "persistent": ["Persistent EventuallyZero","persistentYetFinite.1"],
+ "initial-only": ["¬ I3 (event initialOnly)","initialFork.2"],
+ "pulse": ["¬ Persistent RCC.Audit.allowed","onePulse.2"],
+ "all-runs": ["¬ I5 (event AllRuns)","notEveryPath AllRuns ⟨fun _ => false,trivial⟩"],
+ "cardinality": ["∀ A : Runs, I4 (event A) ↔ ¬ Listed A","recurrenceIffUnlisted"],
+ "law-scope": ["∀ N : SmallSets (Run AllRuns), PerRule N ↔ Singletons N","perRuleIff"],
+ "not-shared": ["∀ N : SmallSets (Run AllRuns), ¬ Shared N","noShared"],
+ "point-mass": ["¬ PerRule (atPath (A:=AllRuns) ⟨fun _ => false,trivial⟩)","witnessNotLaw.2"],
+ "count-3": ["count (event AllRuns zero ⟨fun n => decide (n < 3),trivial⟩) 9 = min 9 3","blockCount 3 9"]
+}

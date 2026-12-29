@@ -1,5 +1,9 @@
 # Theorem index
 
+**[Current index · 369 declarations in 50 modules](scope/INDEX.md)** · [Scope results](scope/README.md) · [Joint verification](scope/evidence/verification.txt) · [Machine-readable map](scope/theorems.json)
+
+The remainder of this page preserves previous indexes.
+
 **[Complete v1.3.0 index: 331 public declarations in 46 modules](boundary/INDEX.md)** · [Joint compiler transcript](boundary/evidence/verification.txt) · [§§8–13 correspondence](boundary/paper-map.json) · [Semantic fidelity: 72](fidelity/INDEX.md)
 
 ## Historical audit and study: 77

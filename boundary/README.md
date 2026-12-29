@@ -1,8 +1,14 @@
 # When can an embedded observer know the present?
 
+**English** · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Français](README.fr.md)
+
+[Home](../README.md) · [Theory](../RCC.md) · [Q1–Q7 · v1.3.1](../scope/README.md) · [English paper](../paper/rcc.pdf)
+
+This chapter retains the v1.3.0 counts. For the 369 declarations and recurrence correction in v1.3.1, see the [scope audit](../scope/README.md).
+
 **Ben Bae (OmarAGI)** · **Lua (AI collaborator)** · **Omar AGI** · RCC 1.3.0
 
-[Report, §§8–13](../paper/rcc.pdf) · [한국어](README.ko.md) · [Joint theorem index](INDEX.md) · [Reproduce](../REPRODUCE.md) · [Challenge a claim](../FALSIFY.md)
+[Report, §§8–13](../paper/rcc.pdf) · [Joint theorem index](INDEX.md) · [Reproduce](../REPRODUCE.md) · [Challenge a claim](../FALSIFY.md)
 
 The observer belongs to the system being described. Count all information it can jointly use at the decision time. Can one decoder recover the whole state **at that same time**, for every admissible situation?
 

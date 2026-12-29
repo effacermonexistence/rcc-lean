@@ -1,3 +1,60 @@
+# Semantic fidelity audit · v1.3.1
+
+[Seven-proposition report](scope/README.md) · [한국어](SEMANTIC_FIDELITY_AUDIT.ko.md) · [Individual countermodel decisions](scope/COUNTERMODELS.md) · [v1.3.0 under review](https://github.com/effacermonexistence/rcc-lean/tree/v1.3.0)
+
+**Verdict:** no direct refutation of the clarified foundation was established. A synchronized controller refutes embedding as a sufficient condition, not non-immunity under the four premises. The original prose has not been proved in full.
+
+## 1. Original proposition and later clarification
+
+Part 1C §3 addresses an observer with incomplete access to the internal state producing its inference (A1), incomplete access to its containing environment (A2), no complete, stable and globally authoritative frame (A3), and pressure to predict or act under uncertainty (A4). Its claim is a limit on what local state alone can guarantee across **all inputs, contexts, environments and time horizons**: global correctness, global coherence and permanent freedom from structural failure. Section 0 also speaks of certification. A false guarantee cannot have a sound certificate; inability to certify a fact is not proof that it is false.
+
+The later author clarification treats **Collapse as the umbrella category of structural inference failures arising from informational constraints**. It excludes infinite failures on every trajectory as the foundational interpretation. Neither a random wrong answer nor every response to uncertainty is a structural event. The [archived executable envelope](fidelity/lean/RCCOntology.lean) includes an information-conflict loss and a separately witnessed process-loss branch. It is a lower envelope, not a complete characterization of the original concept.
+
+The original recurrence sentence, retained verbatim, is:
+
+> over open-ended operation, collapse signatures recur
+
+This is an affirmative recurrence statement about **signatures**. It is not rewritten as mere possibility, the recurrence of all seven signatures individually, a stipulated rate, or almost-sure failure. The source does not uniquely specify the quantification over policies, runs, detectors or distributions. The clarification rules out one reading; it does not select a unique remaining quantifier. [Source locator and hashes](scope/source.json). The private text was checked locally; a public reader can check the math but not authenticate an unavailable source from its digest.
+
+## 2. Fix a domain before using “inevitable”
+
+Let p be an admissible policy, r an admissible infinite run, n a natural time, and F(p,r,n) a realized event. The run class is common to the policies unless explicitly specified otherwise. Let B(p,r) mean that for every cutoff k, some n > k has F(p,r,n). All domains used for substantive interpretations are nonempty. A single execution is not a distribution.
+
+| ID | Proposition | Exact reading or test used here |
+|---|---|---|
+| Q1 | Structural incompleteness | In the fixed information proxy there are different states that agree on **all** accessible channels. A hidden difference need not change a given answer. |
+| Q2 | No universal correctness guarantee | No admissible local rule is right at every required decision. For all Boolean questions and unrestricted rules on a fixed view this is equivalent to Q1. A restricted workload may escape. |
+| Q3 | Persistent structural possibility | Specify which contexts remain exposed. Global time-slice test: at every active time, each policy admits a possible failure somewhere. Stronger reachable-prefix test: after each admitted prefix, there is a compatible continuation on which it fails now. In the binary game we test this at every reachable prefix via forks. |
+| Q4 | Arbitrarily late failures | For fixed p: ∀k ∃r ∃n > k F(p,r,n). The run may change. The policy-uniform formulation prefixes ∀p. |
+| Q5 | An execution with infinite failures | For fixed p: ∃r B(p,r). The stronger, policy-uniform question studied here is ∀p ∃r B(p,r). The witness need not work for another policy. |
+| Q6 | Infinite failures on every infinite execution | For fixed p: ∀r B(p,r). For the entire class: ∀p ∀r B(p,r). This is **not** the foundational claim. |
+| Q7 | Almost-sure infinite recurrence | For fixed p and a specified law μ: μ{r : B(p,r)} = 1. The fixed-law, policy-wise version is ∀p μ{r : B(p,r)} = 1, not one shared set of full measure. |
+
+Do not infer any of Q4–Q7 merely by naming the four conditions. In Q3 time-slice and prefix tests are explicit operational choices, not definitions retroactively attributed to the original text. If exposure ends, a claim conditional on continuing exposure cannot force arbitrarily late losses. If it persists at every prefix in the game, Q4 follows. The single-pulse class separates these two Q3 tests.
+
+**Three immunity questions.** Keep F and the domains fixed.
+
+- From the outset: ¬∃p ∀r,n ¬F(p,r,n), classically equivalent to ∀p ∃r,n F(p,r,n). This is historical I1/I2, not a frequency claim. It is not generally Q2, which is about correctness.
+- No common safe tail: ¬∃p,k ∀r ∀n > k ¬F(p,r,n). This is policy-uniform Q4 (historical I3).
+- No policy with a safe tail on each run: ¬∃p ∀r ∃k ∀n ≥ k ¬F(p,r,n). This is policy-uniform Q5 (historical I4). See [tailDistinction](scope/lean/RCCCounts.lean#L66).
+
+A violation of any necessary conjunct rules out a joint guarantee. It does not separately establish incoherence, a particular manifestation, or a structural loss. For example, a rule that always holds may avoid wrong commitments but fails to answer. Historical I5 corresponds to policy-uniform Q6. Historical I6 used finite sampled indices and allowed a policy-specific draw; it is not a general measure construction. Historical I7 and I8 address tagged occurrences, not Q7. [Original definitions](fidelity/lean/RCCInevitability.lean).
+
+## 3. Reassessment of the latest extension
+
+| v1.3.0 result | What survives | Invalid upgrade |
+|---|---|---|
+| [Four to one](boundary/lean/Compression.lean) | One pooled pair captures the no-perfect-rule conclusion under unrestricted Boolean queries. | The pair restores all four meanings or compels a decision. |
+| [Program and mode restrictions](boundary/lean/Robust.lean) | Under a common mode, identification, expressivity and stabilization are distinct. | Computational failure is always an information-induced event. |
+| [Feedback loop](boundary/lean/Feedback.lean) | Synchronized current support permits decoding. | A fully opaque observer obtained a global immunity guarantee. |
+| [Causal propagation](boundary/lean/PhysicalBoundary.lean) | The stipulated local dynamics and remote initial freedom with an enduring difference suffice. | Every actual person or AI automatically satisfies this model. |
+| [One tick](boundary/lean/Neighbor.lean) | Each deadline admits a twin, and retrospective recovery is exact. | The same run incurs infinitely many losses. |
+| [Signature and recurrence models](scope/README.md) | Counts, single-run recurrence and law-dependent recurrence now have separate tests. | A detector is exhaustive by definition or every signature must recur. |
+
+The [register](scope/COUNTERMODELS.md) maps all previously flagged witness entries and subsequent cases to their actual targets. The material below is the retained **historical v1.2.0 audit**, not a new numbering of the propositions. For current quantifiers and later author clarification use the sections above and [the new report](scope/README.md).
+
+---
+
 # Does the formal statement match RCC?
 
 **Semantic fidelity audit · v1.2.0**

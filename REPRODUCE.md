@@ -2,10 +2,10 @@
 
 ## 1. Get the artifact
 
-Use the [v1.3.0 release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.3.0) or the following command. No GitHub login is required.
+The [scope audit](scope/README.md) separates seven propositions. Use the [v1.3.1 release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.3.1) or the following command. No GitHub login is required.
 
 ```sh
-git clone --depth 1 --branch v1.3.0 https://github.com/effacermonexistence/rcc-lean.git
+git clone --depth 1 --branch v1.3.1 https://github.com/effacermonexistence/rcc-lean.git
 cd rcc-lean
 git rev-parse HEAD
 ```
@@ -22,21 +22,27 @@ python3 verify.py
 # If needed instead: python3 verify.py --lean /absolute/path/to/bin/lean
 ```
 
-The verifier checks the embedded manifests and original ZIP, deduplicates the three shared modules by name and digest, and compiles in dependency order with warnings treated as errors. It first checks the original 16 modules and 77 public declarations, then the nine semantic-fidelity modules, then 21 observer and causal modules. The final import checks all 331 distinct public declarations in 46 modules with `#print axioms` and a separate Lean environment reader. The explicit allowed list is `propext`, `Classical.choice`, `Quot.sound`. This is not an assertion that all proofs are constructive. See [Lean's discussion of axioms](https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/). No `sorry`, declared project axioms, or native-decision proofs are used.
+The verifier checks the embedded manifests and original ZIP, deduplicates the three shared modules by name and digest, and compiles in dependency order with warnings treated as errors. It first checks the original 16 modules and 77 public declarations, then the nine semantic-fidelity modules, then 21 observer and causal modules. The scope pass adds four modules. The final import checks all 369 distinct public declarations in 50 modules with `#print axioms` and a separate Lean environment reader. The explicit allowed list is `propext`, `Classical.choice`, `Quot.sound`. This is not an assertion that all proofs are constructive. See [Lean's discussion of axioms](https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/). No `sorry`, declared project axioms, or native-decision proofs are used.
 
 An invalid temporary theorem exercises the negative control: two routes cannot be served with one retained symbol and one equality probe. Its arithmetic goal must be rejected. The positive proof of the general bound is checked separately. Expect exit code 0 and this final line:
 
 ```text
-PASS: v1.3.0 | 331 declarations, fidelity, boundary, causal controls, enumerations and offline pilot replay
+PASS: v1.3.1 | 369 declarations, semantic scope, all controls, enumerations and offline pilot replay
 ```
 
-[Joint output](boundary/evidence/verification.txt) records this run. Release checksums are separate from Lean verification. For a deliberate scratch edit, use `python3 verify.py --experiment` on a copy. It skips historical source hashes but still checks Lean, inventory, the negative control and finite tests. Do not describe scratch results as verification of the frozen version.
+[Joint output](scope/evidence/verification.txt) records this run. Release checksums are separate from Lean verification. For a deliberate scratch edit, use `python3 verify.py --experiment` on a copy. It skips historical source hashes but still checks Lean, inventory, the negative control and finite tests. Do not describe scratch results as verification of the frozen version.
+
+### Scope pass (v1.3.1)
+
+The earlier 331-declaration import, its original rejection control, four fidelity pairs, 33 boundary pairs, all finite enumerations and the offline pilot are retained. Then, in the same clean build directory, [the scope verifier](scope/check.py) adds the new modules, checks the joint inventory, compares printed and environment axiom reports, and exercises [12 more positive/negative pairs](scope/controls.json). The complete control count is 1 + 4 + 33 + 12 = 50 negative checks. The cases in the [semantic register](scope/COUNTERMODELS.md) are not a test count.
+
+Use `python3 -B verify.py --export-audit /path/to/new-directory` for JSON records. The `scope-*.json` files cover the new import or its controls. The [public register](scope/countermodels.json) and [source inventory](scope/inventory.json) map tested claims to source locations, premise signals and interpretation. Ledger validation checks coverage, not whether prose has a unique meaning. The private-source hash cannot certify the private source to a reader without it.
 
 ### Observer and causal pass (v1.3.0)
 
 The existing main-branch GitHub Actions job invokes the root checker, so this pass is part of CI. The [source ledger](boundary/SOURCES.json) reconciles the four cumulative snapshots. The checker imports their non-overlapping increments against the original modules. It requires the [source index](boundary/theorems.json), [paper map](boundary/paper-map.json), paired positive and negated types, [recorded axiom lists](boundary/evidence/axioms.json) and the source/proof dependency closure to agree. See the [audit code](boundary/check.py). The full-distribution reader runs separately from the proof modules. The graphs are project-local, not a list of every Lean library dependency.
 
-The 33 pairs here are additional to the fidelity controls and the original false inequality. Finite tests of the 304 mode disagreements deliberately remove a required hypothesis; they are not in-scope verification failures. With `--export-audit`, files named `release-*.json` cover the full import or extension controls, and the unprefixed records retain the v1.2.0 audit scope. Experiment mode still enforces the historical ledger and the public inventory. Use direct Lean commands on a copy for edits that change the interface or line numbers.
+The 33 pairs here are additional to the fidelity controls and the original false inequality. Finite tests of the 304 mode disagreements deliberately remove a required hypothesis; they are not in-scope verification failures. With `--export-audit`, files named `release-*.json` cover the historical v1.3.0 import or extension controls, and the unprefixed records retain the v1.2.0 audit scope. Experiment mode still enforces the historical ledger and the public inventory. Use direct Lean commands on a copy for edits that change the interface or line numbers.
 
 ### Fidelity pass (v1.2.0)
 
@@ -82,6 +88,29 @@ for unit in FourOnly ChangingViews MenuCriterion Observer FourBridge BinaryWork 
 done
 printf '%s\n' 'import Neighbor' '#check RCC.Sync.Physical.derivedBoundary' \
   '#check RCC.Sync.Neighbor.oneTick' '#print axioms RCC.Sync.Neighbor.oneTick' > "$build/Inspect.lean"
+lean "$build/Inspect.lean"
+```
+
+### Inspect the corrected recurrence proofs directly
+
+From the root, with Lean 4.19.0 on PATH, compile the original event definitions and new proofs without the Python wrapper:
+
+```sh
+set -eu
+build="$(mktemp -d)"
+export LEAN_PATH="$build"
+cp lean-toolchain "$build/"
+for unit in audit/original/RCCBoundary audit/original/RCCDynamics audit/original/RCCScope \
+  audit/RCCPremises audit/RCCRecurrence fidelity/lean/RCCOntology \
+  fidelity/lean/RCCStructuralFailure fidelity/lean/RCCConditions fidelity/lean/RCCWitnesses \
+  fidelity/lean/RCCInevitability fidelity/lean/RCCRecurrenceBridge fidelity/lean/RCCFalsification \
+  fidelity/lean/RCCQuantifierBridge fidelity/lean/RCCAlignment scope/lean/RCCPersistence \
+  scope/lean/RCCRunSize scope/lean/RCCNullRecurrence scope/lean/RCCCounts; do
+  lean -DwarningAsError=true -o "$build/${unit##*/}.olean" "$unit.lean"
+done
+printf '%s\n' 'import RCCCounts' '#check RCC.Counts.blockCount' \
+  '#check RCC.RunSize.recurrenceIffUnlisted' '#check RCC.NullRecurrence.perRuleIff' \
+  '#print axioms RCC.NullRecurrence.perRuleIff' > "$build/Inspect.lean"
 lean "$build/Inspect.lean"
 ```
 

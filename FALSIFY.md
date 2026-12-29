@@ -1,5 +1,17 @@
 # How to challenge this research
 
+## Semantic and quantifier challenges · v1.3.1
+
+Specify the event, observer, evidence available at commitment, comparison class, policy quantifier, run support, cutoff and any probability law. Cite the [specific witness](scope/COUNTERMODELS.md) or [theorem](scope/INDEX.md).
+
+- **Foundation:** exhibit the prohibited local guarantee under the four original conditions, with the entire stated scope and the same notion of structural failure. A clean run or a perfect restricted task is not that witness. A different target may still be a valid objection to a stronger or auxiliary claim.
+- **Persistence:** distinguish a fork somewhere at each time from a fork at every reachable history. For the same-policy examples verify which alternatives remain admitted. Changing an infinite path class while preserving every finite prefix can change recurrence.
+- **Q5:** to refute the countability test, keep the full deterministic exact-history binary policy class and the archived structural event. Exhibit one predictor having finitely many fork losses on uncountably many admitted paths, or a countably listable family forcing every such predictor to lose recurrently.
+- **Q7:** keep the same law for all policies. Distinguish a point-mass path from an exceptional null path. A counterexample to the null-ideal theorem must satisfy all four ideal properties. A change to policy-dependent sampling tests a different proposition.
+- **Signatures:** state the detector and comparison trace, the times and paths, and whether the claim concerns one, any or every tag. A missing tag already refutes the historical detectors’ automatic coverage; show why a proposed replacement bridges the gap.
+
+[Original and revised claims](SEMANTIC_FIDELITY_AUDIT.md) · [한국어](scope/README.ko.md) · [Independent verification](REPRODUCE.md)
+
 A useful objection can be a countermodel, a discrepancy between prose and a formal statement, a failure to reproduce, or a prior result. They require different evidence. [Open an issue](https://github.com/effacermonexistence/rcc-lean/issues/new/choose) with the release tag and theorem name.
 
 ## Observer and causal challenges (v1.3.0)

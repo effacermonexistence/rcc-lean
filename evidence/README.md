@@ -1,5 +1,7 @@
 # Evidence and provenance
 
+**Current build:** [v1.3.1 scope pass](../scope/evidence/verification.txt) · [all declarations](../scope/theorems.json) · [witness register](../scope/countermodels.json). Older receipts below retain their own historical coverage.
+
 This directory connects the versioned research note to the source packages. The [v1.1.0 transcript](joint-verification.txt) is the output of the root verifier. GitHub Actions provides a separate Linux run on the uploaded revision. Ben Bae (OmarAGI) is the credited human author. Lua is credited separately as an AI collaborator. [Roles and reuse terms](../REUSE.md). No peer review or external endorsement is implied.
 
 ## v1.3.0
