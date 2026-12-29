@@ -1,0 +1,137 @@
+Cross.law {V U O : Type} (see : Nat → V → O) (p : O → U) : Mutable.Law V Unit U
+Cross.blind {V X A Y U E O : Type} (B : Endo.Robust.Arena V U E) (J : Mutable.Interface V X A Y) (D : Mutable.Spec)
+  (see : Nat → V → O) : Prop
+Cross.compatible {V U E O : Type} (B : Endo.Robust.Arena V U E) (see : Nat → V → O) (W : Nat → V → Prop) : Prop
+Cross.observationIff {V X A Y U E O : Type} (B : Endo.Robust.Arena V U E) (J : Mutable.Interface V X A Y)
+  (D : Mutable.Spec) (see : Nat → V → O) [Nonempty E] (h : Endo.Sensors.Nested J.plant J.data) :
+  Cross.blind B J D see ↔
+    ∃ W, W 0 B.G.root ∧ (∀ (g : Nat) (v : V), W g v → Mutable.ready B J D g v) ∧ Cross.compatible B see W
+Cross.observedFull {V X A Y U E : Type} (B : Endo.Robust.Arena V U E) (J : Mutable.Interface V X A Y) (D : Mutable.Spec)
+  [Nonempty E] (h : Endo.Sensors.Nested J.plant J.data) : (Cross.blind B J D fun i v => (i, v)) ↔ Mutable.possible B J D
+Cross.machine {V X A Y U E O Z : Type} (B : Endo.Robust.Arena V U E) (J : Mutable.Interface V X A Y) (D : Mutable.Spec)
+  (see : Nat → V → O) (label : Nat → V → U → E → Z) : Boundary.Adaptive (Nat × V) O U Z
+Cross.visits {V X A Y U E O Z : Type} (B : Endo.Robust.Arena V U E) (J : Mutable.Interface V X A Y) (D : Mutable.Spec)
+  (see : Nat → V → O) (label : Nat → V → U → E → Z) (p : O → U) (i : Nat) (v : V) :
+  Mutable.Visit B (Cross.law see p) i v ↔
+    Team.Reach (Cross.machine B J D see label).init ((Cross.machine B J D see label).relation p) (i, v)
+Cross.conforms {V X A Y U E O T Z : Type} (B : Endo.Robust.Arena V U E) (J : Mutable.Interface V X A Y)
+  (D : Mutable.Spec) (see : Nat → V → O) (label : Nat → V → U → E → Z) (ref : Boundary.LTS T Z) : Prop
+Cross.fixed {V X A Y U E O T Z : Type} (B : Endo.Robust.Arena V U E) (J : Mutable.Interface V X A Y) (D : Mutable.Spec)
+  (see : Nat → V → O) (label : Nat → V → U → E → Z) (ref : Boundary.LTS T Z) [Nonempty E]
+  (h : Endo.Sensors.Nested J.plant J.data) (p : O → U) :
+  (Cross.machine B J D see label).Win ref p ↔
+    Mutable.secure B J D (Cross.law see p) ∧ ((Cross.machine B J D see label).run p).Cover ref
+Cross.residualIff {V X A Y U E O T Z : Type} (B : Endo.Robust.Arena V U E) (J : Mutable.Interface V X A Y)
+  (D : Mutable.Spec) (see : Nat → V → O) (label : Nat → V → U → E → Z) (ref : Boundary.LTS T Z) [Nonempty E]
+  (h : Endo.Sensors.Nested J.plant J.data) (b : ref.compactBranch) :
+  Cross.conforms B J D see label ref ↔ ∃ W, (Cross.machine B J D see label).Witness ref W
+Cross.Hidden.S : Type
+Cross.Hidden.arena : Endo.Robust.Arena Cross.Hidden.S Bool Bool
+Cross.Hidden.ports : Mutable.Interface Cross.Hidden.S Bool (Bool × Bool) Bool
+Cross.Hidden.nesting : Endo.Sensors.Nested Cross.Hidden.ports.plant Cross.Hidden.ports.data
+Cross.Hidden.seen (T : Nat → Nat) :
+  (Cross.blind Cross.Hidden.arena Cross.Hidden.ports (Mutable.Rotation.D T) fun x v => v.snd) ↔
+    ∀ (g : Nat), 4 * (g + 1) ≤ T g
+Cross.Hidden.full : Mutable.possible Cross.Hidden.arena Cross.Hidden.ports (Mutable.Rotation.D Endo.Example.dates)
+Cross.Hidden.incompatible (T : Nat → Nat) {O : Type} (s : Nat → Cross.Hidden.S → O)
+  (eq : s 1 (Mutable.Rotation.intact 1, false) = s 1 (Mutable.Rotation.intact 1, true)) :
+  ¬Cross.blind Cross.Hidden.arena Cross.Hidden.ports (Mutable.Rotation.D T) s
+Cross.Hidden.strict :
+  Mutable.possible Cross.Hidden.arena Cross.Hidden.ports (Mutable.Rotation.D Endo.Example.dates) ∧
+    ¬Cross.blind Cross.Hidden.arena Cross.Hidden.ports (Mutable.Rotation.D Endo.Example.dates) fun g x => g
+Cross.Timing.shocks : Endo.Robust.Stream Bool
+Cross.Timing.forces (π : Endo.Robust.Online Endo.Design.family 3) (h : List Bool) :
+  2 * List.count true h ≤ (π.u Cross.Timing.shocks).atLog h
+Cross.Timing.timed (g t : Nat) : Prop
+Cross.Timing.exact (g t : Nat) : Cross.Timing.timed g t ↔ 7 * g + 4 ≤ t
+Cross.Timing.sixtySeven : Cross.Timing.timed 9 67 ∧ ¬Cross.Timing.timed 9 66
+Cross.Timing.byTime (count : Nat → Nat) (g t : Nat) : Prop
+Cross.Timing.translated (count : Nat → Nat) (g t : Nat) : Cross.Timing.byTime count g t ↔ 7 * g + 4 ≤ count t
+Cross.Timing.refusal (g : Nat) : ¬∃ t, Cross.Timing.byTime (fun x => 0) g t
+Cross.Timing.halfSpeed : Cross.Timing.byTime (fun t => t / 2) 9 134 ∧ ¬Cross.Timing.byTime (fun t => t / 2) 9 133
+Cross.Unified.lts {U O S B Z : Type} (g : Refusal.Game S B O U Z) (p : O → U) : Boundary.LTS S Z
+Cross.Unified.allThree {V X A Y U E O S B Z T : Type} (env : Endo.Robust.Arena V U E) (J : Mutable.Interface V X A Y)
+  (D : Mutable.Spec) (see : Nat → V → O) (g : Refusal.Game S B O U Z) (ref : Boundary.LTS T Z) (H : Nat) : Prop
+Cross.Unified.Certificate {V X A Y U E O S B Z T : Type} (env : Endo.Robust.Arena V U E) (J : Mutable.Interface V X A Y)
+  (D : Mutable.Spec) (see : Nat → V → O) (g : Refusal.Game S B O U Z) (ref : Boundary.LTS T Z) (H : Nat)
+  (W : Nat → V → Prop) (R : S → (T → Prop) → Prop) (P : S → Prop) (N : S → S → Prop) (v : S → Nat) : Prop
+Cross.Unified.extract {V X A Y U E O S B Z T : Type} (env : Endo.Robust.Arena V U E) (J : Mutable.Interface V X A Y)
+  (D : Mutable.Spec) (see : Nat → V → O) (g : Refusal.Game S B O U Z) (ref : Boundary.LTS T Z) [Nonempty E]
+  (n : Endo.Sensors.Nested J.plant J.data) (H : Nat) (ok : Cross.Unified.allThree env J D see g ref H) :
+  ∃ W R P N v, Cross.Unified.Certificate env J D see g ref H W R P N v
+Cross.Unified.joint {V X A Y U E O S B Z T : Type} (env : Endo.Robust.Arena V U E) (J : Mutable.Interface V X A Y)
+  (D : Mutable.Spec) (see : Nat → V → O) (g : Refusal.Game S B O U Z) (ref : Boundary.LTS T Z) [Nonempty E]
+  (n : Endo.Sensors.Nested J.plant J.data) (fin : ref.compactBranch) (H : Nat) :
+  Cross.Unified.allThree env J D see g ref H ↔ ∃ W R P N v, Cross.Unified.Certificate env J D see g ref H W R P N v
+Cross.Unified.transfer {U O S B Z T : Type} (g : Refusal.Game S B O U Z) (ref : Boundary.LTS T Z) {C : Type} (p : O → U)
+  (c : Boundary.LTS C Z) (cover : c.Cover (Cross.Unified.lts g p)) (m : (Cross.Unified.lts g p).Cover ref) : c.Cover ref
+Cross.Stress.signal (s : Nat) : Mutable.Interface Nat Bool Bool (Nat × Nat)
+Cross.Stress.budget (T : Nat → Nat) : Mutable.Spec
+Cross.Stress.view : Nat → Nat → Unit
+Cross.Stress.uniform (s : Nat) (T : Nat → Nat) :
+  Cross.blind Endo.Design.family (Cross.Stress.signal s) (Cross.Stress.budget T) Cross.Stress.view ↔
+    12 ≤ s ∧ ∀ (g : Nat), 7 * g + 4 ≤ T g
+Cross.Stress.locked : Endo.Robust.Arena Nat Unit Bool
+Cross.Stress.safeEvents : Boundary.LTS Unit Refusal.Engine.Event
+Cross.Stress.eventGuard : (Cross.Unified.lts (Refusal.Engine.model true) id).Cover Cross.Stress.safeEvents
+Cross.Stress.combined (b : Bool) :
+  Cross.Unified.allThree Cross.Stress.locked (Cross.Stress.signal 12) (Cross.Stress.budget Endo.Design.finish)
+      Cross.Stress.view (Refusal.Engine.model b) Cross.Stress.safeEvents 0 ↔
+    b = true
+Cross.Stress.conversion (f : Nat → Refusal.Engine.State)
+  (r : ∀ (n : Nat), (Refusal.Engine.model true).step id (f n) (f (n + 1))) (start : (f 0).n = 0) (t : Nat) :
+  Cross.Timing.byTime (fun i => (f i).n / 2) 9 t ↔ 134 ≤ Refusal.Engine.count f t
+Cross.Cost.wired {X A : Type} (I : Relay.Channel X) (F : Relay.Actuator A) (r : X → A) (s : Nat) :
+  Mutable.Interface Nat X A (Nat × Nat)
+Cross.Cost.spec (c H : Nat) (T : Nat → Nat) : Mutable.Spec
+Cross.Cost.nested {X A : Type} (I : Relay.Channel X) (F : Relay.Actuator A) (r : X → A) (s : Nat) :
+  Endo.Sensors.Nested (Cross.Cost.wired I F r s).plant (Cross.Cost.wired I F r s).data
+Cross.Cost.separation {X A : Type} (I : Relay.Channel X) (F : Relay.Actuator A) (r : X → A) (s c H : Nat)
+  (T : Nat → Nat) :
+  Cross.blind Endo.Design.family (Cross.Cost.wired I F r s) (Cross.Cost.spec c H T) Cross.Stress.view ↔
+    Relay.faithful I F r ∧ c = 0 ∧ 12 ≤ s ∧ ∀ (g : Nat), 7 * g + 4 ≤ T g
+Cross.Cost.buys (s c H : Nat) (T : Nat → Nat) (f e ci ca fixedCost limit : Nat) : Prop
+Cross.Cost.jointPrice (s c H : Nat) (T : Nat → Nat) (f e ci ca fixedCost limit : Nat) :
+  Cross.Cost.buys s c H T f e ci ca fixedCost limit ↔
+    ci * (2 * f + 1) + ca * (2 * e + 1) + fixedCost ≤ limit ∧ c = 0 ∧ 12 ≤ s ∧ ∀ (g : Nat), 7 * g + 4 ≤ T g
+Cross.Cost.test :
+  Cross.Cost.buys 12 0 0 Endo.Design.finish 1 1 1 1 0 6 ∧
+    ¬Cross.Cost.buys 12 0 0 Endo.Design.finish 1 1 1 1 0 5 ∧
+      Cross.Cost.buys 12 0 0 Endo.Design.finish 1 1 0 0 0 0 ∧
+        ¬Cross.Cost.buys 12 1 1000000 Endo.Design.finish 1 1 0 0 0 0
+Cross.Cost.commonFailure {X A : Type} (I : Relay.Channel X) (F : Relay.Actuator A) (r : X → A) {x : X} (a : I.R false x)
+  (b : I.R true x) (s c H : Nat) (T : Nat → Nat) :
+  ¬Cross.blind Endo.Design.family (Cross.Cost.wired I F r s) (Cross.Cost.spec c H T) Cross.Stress.view
+Cross.Physical.vote (A : Quorum.Panel → Bool → Prop) (live : ∀ (p : Quorum.Panel), ∃ b, A p b) : Relay.Actuator Bool
+Cross.Physical.correct (A : Quorum.Panel → Bool → Prop) : Prop
+Cross.Physical.quorum (A : Quorum.Panel → Bool → Prop) (live : ∀ (p : Quorum.Panel), ∃ b, A p b) :
+  Cross.blind Endo.Design.family (Cross.Cost.wired Endo.Example.clear (Cross.Physical.vote A live) id 12)
+      (Cross.Cost.spec 0 0 Endo.Design.finish) Cross.Stress.view ↔
+    Cross.Physical.correct A
+Cross.Physical.circuit (p : Quorum.Panel) (y : Bool) : Prop
+Cross.Physical.operational : Cross.Physical.correct Cross.Physical.circuit
+Cross.Physical.failingEach (cmd : Nat → Bool) :
+  (∀ (i : Fin 3) (N : Nat), ∃ t, N ≤ t ∧ Quorum.sample t (cmd t) i ≠ cmd t) ∧
+    ∀ (t : Nat), Quorum.physical (Quorum.sample t (cmd t)) = cmd t
+Cross.Physical.faultyAggregate : ¬Cross.Physical.correct fun x x => True
+Cross.Physical.noUniformPrice (k : Nat) (pos : 0 < k) : ∃ n, 0 < n ∧ 0 < 6 ∧ 6 * k < n
+Cross.Oracles.guess : Boundary.LTS Bool Bool
+Cross.Oracles.compact : Cross.Oracles.guess.compactBranch
+Cross.Oracles.offline (a : Nat → Bool) : Cross.Oracles.guess.Chain a
+Cross.Oracles.causal (p : (Nat → Bool) → Nat → Bool) : Prop
+Cross.Oracles.noOnline : ¬∃ p, Cross.Oracles.causal p ∧ ∀ (a : Nat → Bool), Cross.Oracles.guess.runs a (p a)
+Cross.CoverageLaw.unlimited {V X A Y U E O S B Z T : Type} (env : Endo.Robust.Arena V U E)
+  (J : Mutable.Interface V X A Y) (D : Mutable.Spec) (see : Nat → V → O) (g : Refusal.Game S B O U Z)
+  (ref : Boundary.LTS T Z) [Nonempty E] (n : Endo.Sensors.Nested J.plant J.data) (H : Nat) :
+  Cross.Unified.allThree env J D see g ref H ↔
+    ∃ p,
+      (∀ (i : Nat) (v : V), Mutable.Visit env (Cross.law see p) i v → Mutable.ready env J D i v) ∧
+        g.Win p H ∧
+          (∃ R, (Cross.Unified.lts g p).Cert ref R) ∧
+            ∀ (a : Nat → Z), (Cross.Unified.lts g p).productive a → ref.productive a
+Cross.CoverageLaw.stronger :
+  (Shield.Demo.rig false).run Shield.Demo.fixed = (Shield.Demo.rig true).run Shield.Demo.fixed ∧
+    (Shield.Demo.rig true).verified Shield.Demo.fixed 1 0 ∧ ¬(Shield.Demo.rig false).verified Shield.Demo.fixed 1 0
+Cross.CoverageLaw.handover {Z T : Type} (ref : Boundary.LTS T Z) {S' : Type} (past rest : List Z)
+  (next : Boundary.LTS S' Z) (ok : next.Cover (ref.residual past)) (run : ∃ s, next.front rest s) :
+  ∃ t, ref.front (rest ++ past) t

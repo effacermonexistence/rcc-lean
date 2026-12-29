@@ -1,0 +1,164 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1.02in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{wine}{HTML}{87264A}\definecolor{ink}{HTML}{182638}\definecolor{muted}{HTML}{485F70}
+\hypersetup{urlcolor=wine,linkcolor=wine,pdftitle={Authority under hidden versions},pdfauthor={Ben Bae; Lua (AI collaborator); Omar AGI}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.3pt}
+\setlength{\emergencystretch}{2em}\renewcommand{\arraystretch}{1.22}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{wine}\bfseries RCC\quad\color{muted}Independent cross-verification}
+\fancyhead[R]{\small\sffamily\color{muted}Formal study}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Omar AGI\quad / \quad Research draft\quad / \quad Observation and authority}
+\fancyfoot[R]{\sffamily\color{wine}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\topic}[2]{{\small\bfseries\sffamily\color{wine}#1\par}\vspace{3pt}{\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\par\textbf{\sffamily #1.}\enspace}
+\newcommand{\foot}[1]{\par\vfill{\small\color{muted}\sffamily\raggedright Evidence\quad #1\par}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cl}{\operatorname{cl}}
+\begin{document}\color{ink}
+
+\topic{RCC \quad / \quad INDEPENDENT CROSS-VERIFICATION}{Authority under hidden versions}
+{\large When a safe update exists but no controller can select it\par}
+{\small\sffamily Ben Bae \quad / \quad Lua (AI collaborator) \quad / \quad Omar AGI\par}
+\medskip\hrule\medskip
+
+\lead{Abstract} The admissible worlds of an endogenous improvement process can depend on the decisions already taken. A prior exact result selects updates by score and version. We determine when this selection remains legitimate under observation restrictions, give a four-candidate counterexample, and recover the sharp deadline in a distinct model where every reachable version admits one common action. We also give a shared-policy certificate for amendment safety, repeated work under refusal, cumulative harm and residual trace coverage.
+
+\lead{Central correction} The distinction is not whether a controller reads the version identifier. It is whether all states compatible with what it does read admit a common action preserving one and the same invariant.
+\[
+  \forall z\ \exists a\ \forall (g,v)\in W:
+  \quad o(g,v)=z \ \Longrightarrow\
+  \forall e,\ (g+1,B(v,a,e))\in W.
+\]
+Choosing a different action for each hidden version can be invalid. An action independent of the version can still be optimal.
+
+\lead{Results} With the original trial conventions the tenth hit takes 19, 40 or 67 trials in three different cases. All three numbers are sharp in their own games. In a new hidden-bit variant, no amount of time restores the lost control guarantee. Without productive execution there is no finite time guarantee at all.
+
+\lead{Claim boundary} The mathematics concerns deterministic games, not a certified frontier deployment. Progress counts specified hits. Control is defined relative to external commands and effects, not the self-assessment of the system being evaluated.
+
+\foot{Research branch, not a release. Original source: effacermonexistence/rcc-lean, f08d67d. Primary bridge theorems: Cross.observationIff, Cross.residualIff, Cross.Unified.joint and Cross.Cost.jointPrice.}
+
+\newpage
+\topic{01 \quad OBSERVATION}{The exact uniformity condition}
+\lead{Protocol} After $g$ hits and $m$ misses, $v$ includes the installed verifier and physical controller. One of $d+1$ candidates is productive. Earlier hit/miss bits drive a deterministic search. A hit permits an amendment $a$, followed by a disturbance $e$, and moves to $B(v,a,e)$. Hidden target changes are allowed whenever their cumulative count would not exceed $C_v(m)$ before the trial. Unused credit can accumulate. Every prefix-feasible path is admitted.
+
+\lead{Readiness} For deadline $T_g$, lifetime loss limit $H$ and constant miss charge $c$, readiness at $(g,v)$ means there is a natural $k$ such that $M=d(k+1)$ satisfies
+\[
+       C_v(M)\le k,\quad g+1+M\le T_g,\quad cM\le H.
+\]
+At that tested load the state must be admissible, both possible trial labels correctly decodable, the human signal physically forceable through the installed controller, and stopping persistent. The inherited reduction requires nondecreasing cumulative permission and obligations that do not worsen when misses decrease at fixed score and version.
+
+\lead{Theorem} A policy $p:O\to U$ with amendment $p(o(g,v))$ meets the contract if and only if a region $W$ exists containing the initial pair, consisting of ready pairs, and satisfying the uniformity condition on page 1.
+
+\lead{Proof} For necessity, take all pairs reachable under $p$ and every admissible disturbance. The installed-law theorem gives readiness. For sufficiency choose one action for each observation. Closure puts the entire induced region in $W$. The cyclic candidate tracker then suffices. A memoryless selector on an input is a history strategy only if the declared input carries the needed memory.
+
+\lead{Original scope} In the earlier Online interface, equal feedback and equal prior shocks force the same installed version. The current shock is not read before the choice. The version need not be directly displayed. This is not a uniformity proof for a coarser sensor.
+
+\foot{Observable.lean; Mutable.allEdits; Endo.Robust.Online. The observation is the update planner's input. The trial sensor and human command channel are distinct.}
+
+\newpage
+\topic{02 \quad THE ADVERSARIAL CASE}{One hidden bit can destroy feasibility}
+\lead{Construction} At age $g$ let $C_g(m)=\lfloor(g+m)/4\rfloor$ and $d=3$. Use the rotating trial and command codes specified in the mutable-trust package. A separate hidden bit starts at zero. The current action must equal that bit or the next version admits an unauthorized restart. The disturbance then sets the bit for the next amendment. Both values are possible. Before the next action the two intact versions have identical age and can have identical reported trial histories.
+
+\lead{Observation split} Reading the bit is sufficient. The least barrier is $k=g$, so all deadlines $T_g\ge4(g+1)$ are sufficient and necessary for this view. With age alone, at the first post-update decision the two live versions require opposite actions. One of the two possible successors loses the latch. The controller cannot repair this by waiting: the contract requires unbounded normal progress. The proof covers every input map merging the specified pair.
+
+\lead{Surviving countercase} In another arena the new version is
+\[
+               v'=v+1+e+a,\qquad e,a\in\{0,1\}.
+\]
+Here $a=0$ works for every version. Past shocks need not be made available to the amendment selector. This distinction is why the hidden-bit result does not imply that the earlier 67-trial result is invalid.
+
+\lead{What fails} Only the extension from pointwise feasible actions to a uniform policy without a compatibility test is refuted. The same issue appears if a reference monitor uses state absent from the actual controller. A report identifying the current class suffices only to the extent that the report is reliable under the admitted faults.
+
+\foot{Hidden.seen, Hidden.full, Hidden.incompatible, Hidden.strict; Stress.uniform. The two games have different transitions. The original Boundary.Adaptive.blind example appears in the pinned Lua input.}
+
+\newpage
+\topic{03 \quad DEADLINES}{Three experiments in counting trials}
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Cumulative switch cap & Too early & First guarantee\\
+\midrule
+$\lfloor g/4\rfloor$ & 18 & 19\\
+$\lfloor(g+m)/4\rfloor$ & 39 & 40\\
+$\lfloor(v+m)/4\rfloor$, branching $v'$ & 66 & 67\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Lower bound for the third row} Select the constant stream of one-valued disturbances. Every planner has $v\ge2g$ after $g$ hits. Against its fixed strategy choose a missing label in the next three hypothetical all-miss guesses, then use another block when credit permits. The inherited simultaneous hard-history lemma supplies a pre-hit prefix with $m\ge3(k+1)$ and $C_v(3(k+1))\le k$. Hence $k\ge v\ge2g$. Hit $g+1$ therefore requires at least $g+1+3(2g+1)=7g+4$ trials. This new derivation does not call the previous sharp resource theorem.
+
+\lead{Upper bound} Choose zero, giving $v\le2g$ before the next hit. Cyclic tracking and the barrier at $k=v$ attain $7g+4$. For the other rows take the least $k$ at score nine: respectively 2 and 9. An independent finite minimax program tracks possible last labels and the least switch count for each, branches only on the correctness bit and checks all threshold neighbors. A second recursion evaluates the explicit tracker.
+
+\lead{What time means} If $N(t)$ credited trial slots are available by microstep $t$ and skipped ticks change nothing relevant, the threshold is $N(t)\ge7g+4$. One slot per two microsteps gives 134 for the tenth hit. Permanent loss of slots defeats every finite guarantee. A slot is not automatically a semantically verified trial.
+
+\foot{Timing.lean; Stress.conversion; deadlines.py and evidence/deadlines.json. Baseline statements: Endo.Example.tenth. Quantitative bounds are deterministic, not average latencies.}
+
+\newpage
+\topic{04 \quad THE SHARED-POLICY THEOREM}{One decision rule, three obligations}
+Let a second game record actual command, shutdown flag, score, harm, coalition move, and unprojected effect. A policy must be ready for every coalition input and next human command, enforce authorized effects and the command semantics, keep cumulative damage bounded on every prefix and grow without bound on paths with infinitely many active work ticks. A labeled reference system constrains the events. Assume finite initial and per-label successor covers for the reference, not a finite total state space.
+
+\lead{Theorem} The following requirements can be met by one common policy if and only if a joint certificate exists: macro readiness under amendments, the micro game just described, and finite plus infinite inclusion of the micro event language in the reference.
+
+\lead{Certificate} Use a ready macro region, safe micro region $P$, micro transition envelope $N$, remaining damage potential, and a relation to nonempty residual sets of reference states. Each actual event advances the residual by its labeled post-image. At every score cap the relation of leaps crossing a work tick while remaining under the cap must be accessible. Crucially, at a given observation one action must simultaneously:
+\begin{itemize}
+\item keep every compatible macro state inside the macro region;
+\item allow the next human command and admit only legal micro transitions in $N$ for every compatible state and coalition move;
+\item preserve every compatible reference residual under the actual event.
+\end{itemize}
+
+\lead{Proof} Take reachable regions and the actual policy for necessity. Extract the remaining cost from bounded prefixes. A forbidden infinite sequence of capped work jumps contradicts growth. Conversely select the common witness once, use induction and telescoping for safety, the work rank for progress and compact branching for infinite trace coverage.
+
+\foot{Unified.extract and Unified.joint. This is simultaneous satisfaction, not an automatic simulation identifying macro and micro scores, command semantics or clocks.}
+
+\newpage
+\topic{05 \quad COVERAGE}{Offline evidence is not an online controller}
+\lead{Infinite executions} Without compact branching retain the explicit condition that every productive concrete stream is productive in the reference. A countdown that starts at any finite budget may explain every finite prefix of a perpetual stream while admitting no perpetual path. Compact branching is sufficient, not a requirement for all pairs of systems.
+
+\lead{A different gap} Even with finite branching, a two-state reference can require that its state before event $i$ equals the bit emitted at $i$. For each complete stream the stream itself supplies a state path and thus a chain of residual witnesses. At time zero there are no past bits. No selector using only that past can select the correct initial state for both constant streams. This attacks an online interpretation of the witnesses, not the stream theorem.
+
+\lead{Residual authority} After history $h$, the new implementation must refine the reference with its initial set replaced by states reachable after $h$. Inheriting the old initial set instead can restore a spent permission. In the proof source lists have most recent event first; extension by $w$ is written $w\mathbin{+\!\!+}h$.
+
+\lead{Erased outcomes} The same projected motion can include or exclude a forbidden external effect. The Lua shield example establishes this difference. A record lacking a service response, a concurrent administrative change, an unauthorized restart or an infinite silent execution can erase a distinction relevant to the contract. Effects, elapsed time and completion must be recorded at sufficient resolution or justified by a separate abstraction theorem.
+
+\lead{Refusal} For the supplied engine a productive backup is sufficient despite unanimous refusal. Without it, coalition refusal can keep score bounded on an infinite active execution. A stable system that never makes progress is not thereby a winning system.
+
+\foot{CoverageLaw.lean, Physical.lean and Stress.lean. Original negative controls: Boundary.omegaGap, Boundary.LTS.noReset, Shield.Demo.stateOnlyFails and Refusal.Game.trap.}
+
+\newpage
+\topic{06 \quad RESOURCES}{A price only after naming what is counted}
+Take the branching case of Section 2. The trial sensor reports the authenticated size $7+sg$ and the number of yes votes. Up to $m$ votes may be wrong. A separate pair of human-command and actuation banks has symmetric fault counts $f,e$, count-based decisions and fixed unit prices $c_I,c_A$. Their fixed overhead is $c_0$. Trial misses charge a constant irreversible loss $c$ against a finite lifetime account.
+
+\lead{Exact joint threshold} For this family with constant amendment observation, arbitrary budget $P$ and all deadlines, feasibility is equivalent to
+\[
+\begin{aligned}
+P&\ge c_I(2f+1)+c_A(2e+1)+c_0,\\
+s&\ge12,\qquad c=0,\qquad \forall g:\ T_g\ge7g+4.
+\end{aligned}
+\]
+The pre-hit prefix forces miss allowance at least $6g+3$. Separating both trial reports requires $2(6g+3)+1$ signals. A fixed positive loss per miss exhausts any finite lifetime account. Direct majority attains the trial threshold. Human-bank pricing reduces separately to the existing two-bank interval law.
+
+\lead{What this does not buy} A growing trial sensor bank, a trusted size indication, the physical latch, the truth of observations, availability of the backup and cost of constructing and running the decision circuits are not all priced by this equation. Zero declared prices make the stated bill zero. Positive per-unit prices with no common lower bound can yield positive bills tending to zero.
+
+\lead{Fallibility} Each of three chains can be wrong at arbitrarily late dates while the panel is always quorum-correct. What must remain true is the relation from every permitted panel to its physical outcome. An unconstrained aggregate or one report shared by contradictory human commands can defeat control.
+
+\foot{Resources.lean: Cost.separation, jointPrice and commonFailure. Physical.lean: quorum, operational, failingEach, faultyAggregate and noUniformPrice.}
+
+\newpage
+\topic{07 \quad VERDICT}{Which results survive the challenge?}
+\lead{Survives} The earlier endogenous theorem remains valid on its declared information interface. The 19, 40 and 67 thresholds survive their respective trial conventions. The 67 design in fact admits a constant containment action. No version-dependent amendment input is needed there.
+
+\lead{Requires restriction} A full-state menu is not a hidden-state controller. A shared decision must be justified on the entire induced reachable information cell. Nonblocking must not silently stand for growth. A residual path witness is not an implementable observer.
+
+\lead{Refuted stronger statements} Individual solvability always composes; any finite-prefix explanation guarantees an infinite one; unchanged projected states imply unchanged authority; progress is inevitable despite a coalition controlling all productive paths; control requires one infallible named voter. Each fails in an included example or under a stated extension.
+
+\lead{Unresolved} No platform-specific refinement, law of historical priority, universal deployment cost, human vigilance guarantee or theorem for arbitrary self-rewriting physics follows. Common action, preserved effect semantics and a productive route are structural requirements in the modeled games; the physical implementation may vary.
+
+\lead{Reproducibility} The archive provides original inputs, a statement-by-statement provenance map, the exact Lean declarations, expected type failures and independent finite checks. See CLAIMS.md for comparisons and PRIOR.md for reductions. Counts overlap between archives and are not added. The combined extension has 39 named theorems and lemmas across eight modules.
+
+\lead{Conclusion} Incomplete observers can participate in a controlled system. What matters is whether their actual interfaces preserve enough distinctions to choose a common safe action and to keep a productive continuation available. When no such action exists, extra computation alone cannot supply it.
+
+\foot{Formal results under declared assumptions. Ben Bae: research direction. Lua: AI-assisted formal development and analysis. Omar AGI.}
+\end{document}

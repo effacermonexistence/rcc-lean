@@ -1,0 +1,10 @@
+# Independent challenge protocol
+
+1. Read [the exact scope](CLAIMS.md), check SHA256SUMS.txt, run the README commands from an isolated directory and report toolchain, logs and new index digest. The original handoff bytes are in artifacts/RCC-Lua-Handoff.zip. Do not replace them with a generated copy.
+2. Try to falsify the new uniformity theorem using two hidden states with identical observations but no common safe update. Distinguish the actuator, human command and trial evidence inputs from the upgrade selector. Try histories that distinguish the version without a direct label. The formal controller is stationary on the declared view; an arbitrary memory state is not magically available.
+3. Inspect the exact reduction to Boundary.Adaptive.combined. Check that all hidden reference residuals must be handled by the same selected action. Compare the mutable version from the preceding paper to the actual information available to Endo.Robust.Online.
+4. Independently solve the 18/19, 39/40 and 66/67 finite games. Check Timing.exact without invoking Design.sharp. Try loss of the productive fallback, inactive ticks, false evidence, the wrong sensor slope, or latching failure. Separate a changed hypothesis from a counterexample to a theorem.
+5. Audit Unified.joint and CoverageLaw.unlimited. Try to violate shared-policy compatibility, telescope costs incorrectly, hide an event in a projected state or use a stream witness online. The simultaneous game does not prove any particular micro/macro simulation. Formulate and separately test that missing bridge for any proposed implementation.
+6. Try to reduce the remaining result to imperfect-information safety games with ranks or a change of clock. Preserve negative results, scope and quantifiers. Compare alternative controllers that remember all observable history or update parameters privately. No claim of historical priority is assumed.
+
+The original research snapshots overlap. Use [the occurrence ledger](evidence/map.tsv) and [discrepancy ledger](evidence/collisions.tsv); never add the reported totals.

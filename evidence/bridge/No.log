@@ -1,0 +1,84 @@
+No.lean:2:40: error: type mismatch
+  ok0
+has type
+  Cross.Timing.timed 9 67 : Prop
+but is expected to have type
+  ¬Cross.Timing.timed 9 67 : Prop
+No.lean:3:41: error: type mismatch
+  ok1
+has type
+  ¬Cross.Timing.timed 9 66 : Prop
+but is expected to have type
+  ¬¬Cross.Timing.timed 9 66 : Prop
+No.lean:4:57: error: type mismatch
+  ok2
+has type
+  Cross.Timing.byTime (fun t => t / 2) 9 134 : Prop
+but is expected to have type
+  ¬Cross.Timing.byTime (fun t => t / 2) 9 134 : Prop
+No.lean:5:58: error: type mismatch
+  ok3
+has type
+  ¬Cross.Timing.byTime (fun t => t / 2) 9 133 : Prop
+but is expected to have type
+  ¬¬Cross.Timing.byTime (fun t => t / 2) 9 133 : Prop
+No.lean:6:111: error: type mismatch
+  ok4
+has type
+  Mutable.possible Cross.Hidden.arena Cross.Hidden.ports (Mutable.Rotation.D Endo.Example.dates) : Prop
+but is expected to have type
+  ¬Mutable.possible Cross.Hidden.arena Cross.Hidden.ports (Mutable.Rotation.D Endo.Example.dates) : Prop
+No.lean:7:122: error: type mismatch
+  ok5
+has type
+  ¬Cross.blind Cross.Hidden.arena Cross.Hidden.ports (Mutable.Rotation.D Endo.Example.dates) fun g x => g : Prop
+but is expected to have type
+  ¬¬Cross.blind Cross.Hidden.arena Cross.Hidden.ports (Mutable.Rotation.D Endo.Example.dates) fun g x => g : Prop
+No.lean:8:62: error: type mismatch
+  ok6
+has type
+  Cross.Physical.correct Cross.Physical.circuit : Prop
+but is expected to have type
+  ¬Cross.Physical.correct Cross.Physical.circuit : Prop
+No.lean:9:58: error: type mismatch
+  ok7
+has type
+  ¬Cross.Physical.correct fun x x => True : Prop
+but is expected to have type
+  ¬¬Cross.Physical.correct fun x x => True : Prop
+No.lean:10:83: error: type mismatch
+  ok8
+has type
+  ¬∃ p, Cross.Oracles.causal p ∧ ∀ (a : Nat → Bool), Cross.Oracles.guess.runs a (p a) : Prop
+but is expected to have type
+  ¬¬∃ p, Cross.Oracles.causal p ∧ ∀ (a : Nat → Bool), Cross.Oracles.guess.runs a (p a) : Prop
+No.lean:11:70: error: type mismatch
+  ok9
+has type
+  Cross.Cost.buys 12 0 0 Endo.Design.finish 1 1 1 1 0 6 : Prop
+but is expected to have type
+  ¬Cross.Cost.buys 12 0 0 Endo.Design.finish 1 1 1 1 0 6 : Prop
+No.lean:12:71: error: type mismatch
+  ok10
+has type
+  ¬Cross.Cost.buys 12 0 0 Endo.Design.finish 1 1 1 1 0 5 : Prop
+but is expected to have type
+  ¬¬Cross.Cost.buys 12 0 0 Endo.Design.finish 1 1 1 1 0 5 : Prop
+No.lean:13:59: error: type mismatch
+  ok11
+has type
+  ¬Boundary.forever.Cover Boundary.countdown : Prop
+but is expected to have type
+  ¬¬Boundary.forever.Cover Boundary.countdown : Prop
+No.lean:14:75: error: type mismatch
+  ok12
+has type
+  ¬Boundary.LTS.once.Cover (Boundary.LTS.once.residual [()]) : Prop
+but is expected to have type
+  ¬¬Boundary.LTS.once.Cover (Boundary.LTS.once.residual [()]) : Prop
+No.lean:15:72: error: type mismatch
+  ok13
+has type
+  ¬(Shield.Demo.rig false).verified Shield.Demo.fixed 1 0 : Prop
+but is expected to have type
+  ¬¬(Shield.Demo.rig false).verified Shield.Demo.fixed 1 0 : Prop
