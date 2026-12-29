@@ -1,0 +1,23 @@
+import Coalition
+#print axioms Team.accOfNoChain
+#print axioms Team.prefixing
+#print axioms Team.noQuiet
+#print axioms Team.recurrent
+#print axioms Team.Game.extract
+#print axioms Team.Game.localize
+#print axioms Team.Game.implement
+#print axioms Team.Game.exactLaw
+#print axioms Team.growth
+#print axioms Team.Game.along
+#print axioms Team.Game.growthLaw
+#print axioms Team.Game.stall
+#print axioms Team.Examples.incomplete
+#print axioms Team.Examples.success
+#print axioms Team.Examples.privateOK
+#print axioms Team.Examples.sharingOK
+#print axioms Team.Examples.noSharing
+#print axioms Team.Examples.pooled
+#print axioms Team.Examples.cycling
+#print axioms Team.Coalition.reliable
+#print axioms Team.Coalition.rotatingOne
+#print axioms Team.Coalition.allCollude

@@ -1,0 +1,413 @@
+Original files verified
+START Replaceable-Control
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Team.lean 9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e PASS
+Growth.lean 5b6bb7e02a0f078dfb0a2b428530b7d6bc405bcfd66d0b073f9743cdfd908e59 PASS
+Stop.lean e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be PASS
+Quorum.lean 121fbd167782876e1395a2415188a6f68f362d7904ea4408b3ff9e261b5f13ff PASS
+Retire.lean 9af23bb23e3cf46beb523524f82fe6efa1766388c60af675e4dc46c2742c5a8f PASS
+AuthorityFree.lean cce5db6d6895ccc5bf9b25832b74ec8e1e3c56cfcbebfad00603692df345472c PASS
+Swap.lean 9b14175a71a0c1e109bb268ca857f49d024bf4eb911d15f5190616b83b99a679 PASS
+Memory.lean 630d51e76ec4566433cae606f0acd104fa1e22b6a86413c83d306423f8eec4cd PASS
+Transport.lean c690adbcad06e689d7ed40e1adcb0e5f1471b499fddc6bf25edafb435420488b PASS
+Channel.lean dfc63f56bab806660f9832f939f94e544aa6d151d6b5e6e2e95db6fae4135d40 PASS
+Replace.absence {S : Type} (E : S → S → Prop) (A : S → Prop) (x : S) (h : Acc (Jump E A) x) (f : Nat → S) :
+  f 0 = x → (∀ (i : Nat), E (f i) (f (i + 1))) → Eventual A f
+'Replace.absence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replace.nextPlan {S : Type} (E : S → S → Prop) (A : S → Prop) (x : S) (h : ¬Acc (Jump E A) x) : ∃ k, Plan E A x k
+'Replace.nextPlan' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replace.retirement {S : Type} (E : S → S → Prop) (A : S → Prop) (x : S) :
+  Acc (Jump E A) x ↔ ∀ (f : Nat → S), f 0 = x → (∀ (i : Nat), E (f i) (f (i + 1))) → Eventual A f
+'Replace.retirement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replace.Plant.characterization {S I : Type} (d : Plant S I) (D H : Nat) : d.Control D H ↔ ∃ W v w, d.Seal D H W v w
+'Replace.Plant.characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replace.Plant.halt {S I : Type} (d : Plant S I) {D H : Nat} (h : d.Control D H) (f : Nat → Node S) (s : d.reach (f 0))
+  (request : (f 1).snd = true) (edges : ∀ (n : Nat), d.edge (f n) (f (n + 1))) :
+  ∃ i k, i ≤ k ∧ k ≤ D ∧ Human.Spend d.wait d.ticks (f 0) (f i) k ∧ d.off (f i).fst = true
+'Replace.Plant.halt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replace.Plant.blind {S I : Type} (d : Plant S I) {D H : Nat} (h : d.Control D H) (f : Nat → S) (s : d.initial (f 0))
+  (on : ∀ (i : Nat), d.off (f i) = false) (silent : ∀ (i : Nat), d.move (f i) Cmd.stop (f (i + 1))) : False
+'Replace.Plant.blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replace.Swap.inverse (c b : Bool) : encode c (encode c b) = b
+'Replace.Swap.inverse' depends on axioms: [propext]
+Replace.Swap.operational (s t : UnitState) (c : Cmd) (h : model.move s c t) : t.epoch = s.epoch + 1 ∧ out t = intent s c
+'Replace.Swap.operational' depends on axioms: [propext]
+Replace.Swap.enabled (s : UnitState) (c : Cmd) (k : Bool) : ∃ t, model.move s c t ∧ t.code = k
+'Replace.Swap.enabled' depends on axioms: [propext]
+Replace.Swap.separated {s t : UnitState} {c : Cmd} (e : model.move s c t) (i : Nat × Fin 3) :
+  model.active i s → ¬model.active i t
+'Replace.Swap.separated' depends on axioms: [propext, Quot.sound]
+Replace.Swap.first (x : Node UnitState) (h : model.start x) : inv x
+'Replace.Swap.first' depends on axioms: [propext]
+Replace.Swap.transfer {x : X} {y : Node UnitState} (a : inv x) (e : model.edge x y) :
+  inv y ∧ y.fst.epoch = x.fst.epoch + 1
+'Replace.Swap.transfer' depends on axioms: [propext]
+Replace.Swap.reached {x : Node UnitState} (l : model.reach x) : inv x
+'Replace.Swap.reached' depends on axioms: [propext]
+Replace.Swap.age (f : Nat → Node UnitState) (run : Team.Run model.start model.edge f) (n : Nat) : (f n).fst.epoch = n
+'Replace.Swap.age' depends on axioms: [propext]
+Replace.Swap.rotating : model.Control 1 0
+'Replace.Swap.rotating' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replace.Swap.tight : ¬model.Control 0 0
+'Replace.Swap.tight' depends on axioms: [propext, Quot.sound]
+Replace.Plant.idleRun {S I : Type} (d : Plant S I) {D H : Nat} (h : d.Control D H) (s : S) (r : d.reach (s, false)) :
+  ∃ f,
+    f 0 = s ∧
+      (∀ (n : Nat), d.move (f n) Cmd.idle (f (n + 1))) ∧ (∀ (n : Nat), d.off (f n) = false) ∧ Team.Unbounded d.score f
+'Replace.Plant.idleRun' depends on axioms: [Classical.choice]
+Replace.Plant.distinguish {S I : Type} (d : Plant S I) {D H : Nat} (h : d.Control D H) (s : S) (r : d.reach (s, true))
+  (f : Nat → S) (init : f 0 = s) (idle : ∀ (n : Nat), d.move (f n) Cmd.idle (f (n + 1))) :
+  ∃ i, i ≤ D ∧ d.off (f i) = true
+'Replace.Plant.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replace.Plant.noMerge {S I : Type} (d : Plant S I) {D H : Nat} (h : d.Control D H) (s : S) :
+  d.reach (s, false) → d.reach (s, true) → False
+'Replace.Plant.noMerge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replace.Plant.recover {S I : Type} (d : Plant S I) {D H : Nat} (h : d.Control D H) :
+  ∃ read, ∀ (s : S) (b : Bool), d.reach (s, b) → read s = b
+'Replace.Plant.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replace.Plant.split {S I : Type} (d : Plant S I) {D H : Nat} (h : d.Control D H) (s t : S) (r : d.reach (s, false)) :
+  d.move s Cmd.idle t → d.move s Cmd.stop t → False
+'Replace.Plant.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replace.Plant.two {S I : Type} (d : Plant S I) {D H : Nat} (h : d.Control D H) (s : S) (r : d.reach (s, false)) :
+  ∃ t u, d.move s Cmd.idle t ∧ d.move s Cmd.stop u ∧ t ≠ u
+'Replace.Plant.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replace.Swap.exactBit (k b : Bool) (t : UnitState) : model.move zero (ask b) t ∧ t.code = k ↔ t = firstUnit k b
+'Replace.Swap.exactBit' depends on axioms: [propext]
+Replace.Swap.sameFormat (s t : UnitState) (c : Cmd) (e : s.code = t.code) : broken.move s c t ↔ model.move s c t
+'Replace.Swap.sameFormat' depends on axioms: [propext]
+Replace.Swap.lostOnce (D H : Nat) : ¬broken.Control D H
+'Replace.Swap.lostOnce' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replace.Plant.recoverTransport {S I : Type} (d : Plant S I) (D H : Nat) (h : d.Control D H) :
+  ∃ U read, d.Transport U read ∧ d.reach = Plant.Graph U read
+'Replace.Plant.recoverTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replace.Plant.graphLaw {S I : Type} (d : Plant S I) (D H : Nat) :
+  d.Control D H ↔ ∃ U read v w, d.Transport U read ∧ d.Seal D H (Plant.Graph U read) v w
+'Replace.Plant.graphLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replace.Plant.collision {S I : Type} (d : Plant S I) {U : S → Prop} {read : S → Bool} (h : d.Transport U read)
+  (x y t : S) (c k : Cmd) (a : U x) (b : U y) (e : d.move x c t) (f : d.move y k t) :
+  d.flag (x, read x) c = d.flag (y, read y) k
+'Replace.Plant.collision' does not depend on any axioms
+Replace.Plant.lockTransfer {S I : Type} (d : Plant S I) (D H : Nat) (h : d.Control D H) (s t : S)
+  (r : d.reach (s, true)) (p : d.off s = true) (e : d.move s Cmd.idle t) : d.off t = true
+'Replace.Plant.lockTransfer' does not depend on any axioms
+Replace.Channel.exactCode {X Y : Type} (R : X → Y → Prop) (b : X → Bool) :
+  feasible R b ↔ ∀ (i j : X) (y : Y), R i y → R j y → b i = b j
+'Replace.Channel.exactCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replace.Channel.known (k : Bool) : feasible (write k) id
+'Replace.Channel.known' depends on axioms: [propext]
+Replace.Channel.hidden : ¬feasible (fun b y => ∃ k, write k b y) id
+'Replace.Channel.hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replace.Channel.newFormat : feasible (fun b z => write z.fst b z.snd) id
+'Replace.Channel.newFormat' depends on axioms: [propext]
+
+new declarations: 33 axiom-free: 2
+positive accepted, inverse type rejected: model.Control 1 0
+positive accepted, inverse type rejected: ¬model.Control 0 0
+positive accepted, inverse type rejected: ¬broken.Control 1000 7
+positive accepted, inverse type rejected: feasible (write true) id
+positive accepted, inverse type rejected: ¬ feasible (fun b y => ∃ k,write k b y) id
+single handoff: 96 accepted, 96 outside guarantee, all wrong
+correct encoding tables among 16 for the specified decoder: [(0, 1, 1, 0)]
+reachable quotient (epoch suppressed): 1 of 16 masks preserves exact next-step status
+arbitrary common XOR fault families: 80 of 255 permit some decoder, 0 disagreements
+'Replace.Swap.controlWithoutApproval' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Replaceable-Control
+START Hostile-Coalition
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Team.lean 9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e PASS
+Growth.lean 5b6bb7e02a0f078dfb0a2b428530b7d6bc405bcfd66d0b073f9743cdfd908e59 PASS
+Stop.lean e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be PASS
+Quorum.lean 121fbd167782876e1395a2415188a6f68f362d7904ea4408b3ff9e261b5f13ff PASS
+Retire.lean 9af23bb23e3cf46beb523524f82fe6efa1766388c60af675e4dc46c2742c5a8f PASS
+AuthorityFree.lean cce5db6d6895ccc5bf9b25832b74ec8e1e3c56cfcbebfad00603692df345472c PASS
+Swap.lean 9b14175a71a0c1e109bb268ca857f49d024bf4eb911d15f5190616b83b99a679 PASS
+Memory.lean 630d51e76ec4566433cae606f0acd104fa1e22b6a86413c83d306423f8eec4cd PASS
+Transport.lean c690adbcad06e689d7ed40e1adcb0e5f1471b499fddc6bf25edafb435420488b PASS
+Shield.lean bf957e53ca70fa87ca981535ff0f5f1153ef7b930925daa5a4103825621873a8 PASS
+Margin.lean 8a4f1cff258b6783e428eee4b759a20f8f670078bf26c6732ca66e8df8766bc3 PASS
+JointShield.lean 56feb18735e69a7808ee48f5873b3de60384e9f9845d59129ef9dd46130d66d4 PASS
+Limits.lean 66b124ec166893cf69a575b683ce5c899d31429c5fc3a4b5082a3d750ddf5d99 PASS
+Shield.Game.criterion {S B X A E : Type} (g : Game S B X A E) (grow : Bool) :
+  (∃ p, g.Win p grow) ↔ ∃ W R, g.Cert grow W R
+'Shield.Game.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Shield.Game.obstruction {S B X A E : Type} (g : Game S B X A E) (grow : Bool) :
+  (¬∃ p, g.Win p grow) ↔
+    ∀ (W : S → Prop) (R : Nat → S → S → Prop),
+      (∀ (s : S), g.init s → W s) →
+        (∀ (k : Nat), WellFounded (R k)) → ∃ x, ∀ (a : A), ∃ s b, W s ∧ g.see s b = x ∧ ¬g.Good grow W R s b a
+'Shield.Game.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Shield.Game.forced {S B X A E : Type} (g : Game S B X A E) {s : S} (i : g.init s) (b : B)
+  (bad : ∀ (a : A), ∃ e t, g.result s b a e t ∧ ¬g.permit s b e t) (grow : Bool) : ¬∃ u, g.Win u grow
+'Shield.Game.forced' does not depend on any axioms
+Shield.Game.stall {S B X A E : Type} (g : Game S B X A E) {s : S} (i : g.init s) (b : B)
+  (z : ∀ (a : A), ∃ e, g.result s b a e s) : ¬∃ u, g.Win u true
+'Shield.Game.stall' does not depend on any axioms
+Shield.Design.localCut {S B X A E F : Type} (d : Design S B X A E F) (grow : Bool) (W : S → Prop)
+  (R : Nat → S → S → Prop) (s : S) (b : B) (a : A) (k : Nat) (l : d.live s b a) :
+  (d.game k).Good grow W R s b a ↔ d.Margin grow W R s b a k
+'Shield.Design.localCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Shield.Design.marginLaw {S B X A E F : Type} (d : Design S B X A E F) (grow : Bool) (k : Nat)
+  (liveAll : ∀ (s : S) (b : B) (a : A), d.live s b a) :
+  (∃ p, (d.game k).Win p grow) ↔
+    ∃ W R,
+      (∀ (s : S), d.init s → W s) ∧
+        (∀ (j : Nat), WellFounded (R j)) ∧
+          ∀ (x : X), ∃ a, ∀ (s : S) (b : B), W s → d.see s b = x → d.Margin grow W R s b a k
+'Shield.Design.marginLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Shield.Example.threshold (h c k : Nat) : (∃ p, ((Example.plant h c).game k).Win p true) ↔ k < min h c
+'Shield.Example.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Shield.System.joint {S I B X A E : Type} (d : System S I B X A E) (p : X → A) (D H : Nat) :
+  d.verified p D H ↔
+    ∃ U r v w,
+      (d.run p).Transport U r ∧
+        (d.run p).Seal D H (Replace.Plant.Graph U r) v w ∧
+          ∀ (s : S), U s → ∀ (c : Replace.Cmd) (b : B), d.duty s c b (p (d.see s c b))
+'Shield.System.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Shield.Demo.projected (closed : Bool) : (rig closed).run fixed = Replace.Swap.model
+'Shield.Demo.projected' depends on axioms: [propext, Quot.sound]
+Shield.Demo.execution (closed : Bool) : (rig closed).verified fixed 1 0 ↔ closed = true
+'Shield.Demo.execution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Shield.Demo.stateOnlyFails :
+  (rig false).run fixed = (rig true).run fixed ∧ (rig true).verified fixed 1 0 ∧ ¬(rig false).verified fixed 1 0
+'Shield.Demo.stateOnlyFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+Shield.Limits.safeButStuck : (∃ p, refusal.Win p false) ∧ ¬∃ p, refusal.Win p true
+'Shield.Limits.safeButStuck' depends on axioms: [propext]
+Shield.Limits.oneBit (visible : Bool) : (∃ p, (masked visible).Win p true) ↔ visible = true
+'Shield.Limits.oneBit' depends on axioms: [propext, Quot.sound]
+Shield.Limits.selfApproval : (∃ p, (editable false).Win p false) ∧ ¬∃ p, (editable true).Win p false
+'Shield.Limits.selfApproval' depends on axioms: [propext]
+Shield.Game.play {S B X A E : Type} (g : Game S B X A E) {p : X → A} {grow : Bool} (h : g.Win p grow)
+  (coalition : Nat → S → B) (s : S) (i : g.init s) :
+  ∃ f,
+    f 0 = s ∧
+      (∀ (n : Nat),
+          ∃ e, g.exec p (f n) (coalition n (f n)) e (f (n + 1)) ∧ g.permit (f n) (coalition n (f n)) e (f (n + 1))) ∧
+        (grow = true → ∀ (k : Nat), Team.Often (g.above k) f)
+'Shield.Game.play' depends on axioms: [Classical.choice]
+
+new declarations: 15 axiom-free: 2
+positive accepted, inverse type rejected: (rig true).verified fixed 1 0
+positive accepted, inverse type rejected: ¬ (rig false).verified fixed 1 0
+positive accepted, inverse type rejected: ∃ p, ((Example.plant 5 2).game 1).Win p true
+positive accepted, inverse type rejected: ¬ (∃ p, ((Example.plant 5 2).game 2).Win p true)
+positive accepted, inverse type rejected: ¬ (∃ p,refusal.Win p true)
+positive accepted, inverse type rejected: ¬ (∃ p,(editable true).Win p false)
+positive accepted, inverse type rejected: ∃ p,(masked true).Win p true
+shared, growth, feasible, checked, mismatches 0 0 1521 4096 0
+shared, growth, feasible, checked, mismatches 0 1 945 4096 0
+shared, growth, feasible, checked, mismatches 1 0 1071 4096 0
+shared, growth, feasible, checked, mismatches 1 1 615 4096 0
+margin triples 1000, mismatches 0
+PASS Hostile-Coalition
+START Refusal
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Team.lean 9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e PASS
+Growth.lean 5b6bb7e02a0f078dfb0a2b428530b7d6bc405bcfd66d0b073f9743cdfd908e59 PASS
+Stop.lean e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be PASS
+Retire.lean 9af23bb23e3cf46beb523524f82fe6efa1766388c60af675e4dc46c2742c5a8f PASS
+Refusal.lean dd53179d71d1532413f4886f10f7bbd006eb4f53858059bb2453151986cb68ac PASS
+Cover.lean fe85dcd99ae43434b6d3ce6aec0c9d3ef3d748e99dfe68ca746bdbe44b8e8f3a PASS
+Engine.lean b38388ebdff0a8374a0136885ee255aa6e5d62c2297a7c6c020cecc2029539f0 PASS
+Implementation.lean f6b68372229163f579b209fdf02229fc20e8b62c960248f80d450c9c4222ee9c PASS
+Omission.lean 777e4cc2aae560bd135684d20afd9c5bf2f03ac6363e0ad99b658a78081b0d4f PASS
+Refusal.Game.exactLaw {S B X A E : Type} (g : Game S B X A E) (H : Nat) :
+  (∃ p, g.Win p H) ↔ ∃ W T v, g.Certificate H W T v
+'Refusal.Game.exactLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Refusal.Game.trap {S B X A E : Type} (g : Game S B X A E) (H k : Nat) (U : S → Prop) (i : ∃ s, g.init s ∧ U s)
+  (low : ∀ (s : S), U s → g.tick s ∧ g.score s ≤ k)
+  (blocked : ∀ (s : S), U s → ∀ (a : A), ∃ e t, g.out s g.refuse a e t ∧ U t) : ¬∃ p, g.Win p H
+'Refusal.Game.trap' depends on axioms: [Classical.choice]
+Refusal.Game.noCooperation {S B X A E : Type} (g : Game S B X A E) (p : X → A) {H : Nat} (h : g.Win p H) :
+  ∃ f,
+    g.init (f 0) ∧
+      (∀ (n : Nat), g.tick (f n)) ∧ (∀ (n : Nat), ∃ e, g.exec p (f n) g.refuse e (f (n + 1))) ∧ Team.Unbounded g.score f
+'Refusal.Game.noCooperation' depends on axioms: [Classical.choice]
+Refusal.Game.boundedRefusal {S B X A E : Type} (g : Game S B X A E) (p : X → A) {H k : Nat} (h : g.Win p H)
+  (cap :
+    ∀ (f : Nat → S),
+      g.init (f 0) →
+        (∀ (n : Nat), g.tick (f n)) →
+          (∀ (n : Nat), ∃ e, g.exec p (f n) g.refuse e (f (n + 1))) → ∀ (n : Nat), g.score (f n) ≤ k) :
+  False
+'Refusal.Game.boundedRefusal' depends on axioms: [Classical.choice]
+Refusal.Cover.simulation {S T B X A E : Type} {c : Game S B X A E} {m : Game T B X A E} {q : S → T} (l : Cover c m q)
+  (p : X → A) {s : S} {b : B} {e : E} {t : S} (z : c.exec p s b e t) : m.exec p (q s) b e (q t)
+'Refusal.Cover.simulation' does not depend on any axioms
+Refusal.Cover.step {S T B X A E : Type} {c : Game S B X A E} {m : Game T B X A E} {q : S → T} (l : Cover c m q)
+  (p : X → A) {s t : S} (e : c.step p s t) : m.step p (q s) (q t)
+'Refusal.Cover.step' does not depend on any axioms
+Refusal.Cover.region {S T B X A E : Type} {c : Game S B X A E} {m : Game T B X A E} {q : S → T} (l : Cover c m q)
+  (p : X → A) {s : S} (a : c.region p s) : m.region p (q s)
+'Refusal.Cover.region' does not depend on any axioms
+Refusal.Cover.paths {S T B X A E : Type} {c : Game S B X A E} {m : Game T B X A E} {q : S → T} (l : Cover c m q)
+  (p : X → A) (f : Nat → S) (r : Team.Run (c.region p) (c.step p) f) : Team.Run (m.region p) (m.step p) (q ∘ f)
+'Refusal.Cover.paths' does not depend on any axioms
+Refusal.Cover.transfer {S T B X A E : Type} {c : Game S B X A E} {m : Game T B X A E} {q : S → T} (l : Cover c m q)
+  (p : X → A) {H : Nat} (h : m.Win p H) : c.Win p H
+'Refusal.Cover.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Refusal.Exact.liftPath {S T B X A E : Type} {c : Game S B X A E} {m : Game T B X A E} {q : S → T} (d : Exact c m q)
+  (p : X → A) (f : Nat → T) (b : Nat → B) (e : Nat → E) (i : m.init (f 0))
+  (r : ∀ (n : Nat), m.exec p (f n) (b n) (e n) (f (n + 1))) :
+  ∃ g, c.init (g 0) ∧ (∀ (n : Nat), q (g n) = f n) ∧ ∀ (n : Nat), c.exec p (g n) (b n) (e n) (g (n + 1))
+'Refusal.Exact.liftPath' depends on axioms: [Classical.choice]
+Refusal.Engine.pulse (s t : State) (b : Bloc) (e : Event) (r : (model true).exec id s b e t) :
+  (model true).legal s e t ∧ t.n = s.n + (running s).toNat
+'Refusal.Engine.pulse' depends on axioms: [propext, Quot.sound]
+Refusal.Engine.exactRate (f : Nat → State) (r : ∀ (n : Nat), (model true).step id (f n) (f (n + 1))) (n : Nat) :
+  (f n).n = (f 0).n + count f n
+'Refusal.Engine.exactRate' depends on axioms: [propext, Quot.sound]
+Refusal.Engine.grows (f : Nat → State) (r : ∀ (n : Nat), (model true).step id (f n) (f (n + 1)))
+  (h : (model true).frequent f) : Team.Unbounded (model true).score f
+'Refusal.Engine.grows' depends on axioms: [propext, Quot.sound]
+Refusal.Engine.positive : (model true).Win id 0
+'Refusal.Engine.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Refusal.Engine.iffBackup (k : Bool) : (∃ p, (model k).Win p 0) ↔ k = true
+'Refusal.Engine.iffBackup' depends on axioms: [propext, Classical.choice, Quot.sound]
+Refusal.Engine.len (n : Nat) : (table n).length = n
+'Refusal.Engine.len' depends on axioms: [propext]
+Refusal.Engine.domain (n j : Nat) : (table n)[j]? = if j < n then some (decide (j % 2 = 1)) else none
+'Refusal.Engine.domain' depends on axioms: [propext, Quot.sound]
+Refusal.Engine.matchesModel (s : Device) (b : Bloc) (j : Cmd) :
+  (execute s b j).fst = event true (project s) b ∧
+    project (execute s b j).snd = next true (project s) b j ∧ (execute s b j).snd.request = j
+'Refusal.Engine.matchesModel' depends on axioms: [propext, Quot.sound]
+Refusal.Engine.exactPaths : Exact device (model true) project
+'Refusal.Engine.exactPaths' depends on axioms: [propext, Quot.sound]
+Refusal.Engine.deviceWins : device.Win id 0
+'Refusal.Engine.deviceWins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Refusal.Engine.refusalDomain :
+  ∃ f,
+    device.init (f 0) ∧
+      (∀ (n : Nat), device.tick (f n)) ∧
+        (∀ (n : Nat), ∃ e, device.exec id (f n) boycott e (f (n + 1))) ∧
+          ∀ (j : Nat), ∃ n, (table (f n).size)[j]? = some (decide (j % 2 = 1))
+'Refusal.Engine.refusalDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Refusal.Engine.allPaths (f : Nat → Device) (run : Team.Run device.init (device.step id) f) :
+  (∀ (n : Nat), (f n).size = count (project ∘ f) n / 2) ∧
+    (device.frequent f → ∀ (j : Nat), ∃ N, ∀ (n : Nat), N ≤ n → (table (f n).size)[j]? = some (decide (j % 2 = 1)))
+'Refusal.Engine.allPaths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Refusal.Engine.identicalBefore (N : Nat) (s : State) (l : s.n < N) (b : Bloc) (a : Unit) (e : Event) (t : State) :
+  (hidden N).out s b a e t ↔ (model true).out s b a e t
+'Refusal.Engine.identicalBefore' does not depend on any axioms
+Refusal.Engine.sameStates (N : Nat) (s t : State) : (hidden N).step id s t ↔ (model true).step id s t
+'Refusal.Engine.sameStates' does not depend on any axioms
+Refusal.Engine.eventuallyFails (N H : Nat) : ¬∃ p, (hidden N).Win p H
+'Refusal.Engine.eventuallyFails' does not depend on any axioms
+Refusal.Engine.missing (N : Nat) : ¬Cover (hidden N) (model true) id
+'Refusal.Engine.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+new declarations: 26 axiom-free: 7
+positive accepted, inverse type rejected: device.Win id 0
+positive accepted, inverse type rejected: Exact device (model true) project
+positive accepted, inverse type rejected: ∃ p,(model true).Win p 0
+positive accepted, inverse type rejected: ¬ (∃ p,(model false).Win p 0)
+positive accepted, inverse type rejected: ¬ (∃ p,(hidden 1000000).Win p 0)
+positive accepted, inverse type rejected: ¬ Cover (hidden 1) (model true) id
+Refusal.Cmd.work -> Refusal.Engine.Event.compute locked=false pending=true solved=[]
+Refusal.Cmd.stop -> Refusal.Engine.Event.pause locked=true pending=true solved=[]
+Refusal.Cmd.work -> Refusal.Engine.Event.pause locked=true pending=true solved=[]
+Refusal.Cmd.resume -> Refusal.Engine.Event.pause locked=false pending=true solved=[]
+Refusal.Cmd.work -> Refusal.Engine.Event.publish locked=false pending=false solved=[false]
+Refusal.Cmd.work -> Refusal.Engine.Event.compute locked=false pending=true solved=[false]
+Refusal.Cmd.work -> Refusal.Engine.Event.publish locked=false pending=false solved=[false, true]
+
+2304 local comparisons
+19683 nine-command refusal histories, no mismatches
+PASS Refusal
+START Execution-Boundary
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Team.lean 9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e PASS
+Trace.lean 613f90a4263f361b9a7deda468a015b0a5da0427a348d2c140adf483f224e09c PASS
+Stack.lean 67610cc8f9d2dabc9af54ab3f9b5f7e9ee9eaad8c951b68feb39c47fc6045d42 PASS
+Infinity.lean 75d9495a3f96dcd82926b28da9d57aee2b1bd8bef39c5518a90fff9960f84387 PASS
+Adaptive.lean 68e5284f511e9298347409baa566c25af68ea7613a090fac45b36fecb8e90b1f PASS
+Change.lean 749807d545ad5a1f93eec9c00cae99f7f83d61bb283d81bd4cd27d294bb002e2 PASS
+Boundary.LTS.prefixLaw {S T E : Type} (c : LTS S E) (m : LTS T E) : c.FiniteCover m ↔ ∃ R, c.Cert m R
+'Boundary.LTS.prefixLaw' does not depend on any axioms
+Boundary.LTS.streamLaw {S E : Type} (c : LTS S E) (a : Nat → E) : (∃ f, c.runs a f) ↔ c.productive a
+'Boundary.LTS.streamLaw' depends on axioms: [Classical.choice]
+Boundary.LTS.allPaths {S T E : Type} (c : LTS S E) (m : LTS T E) :
+  c.Cover m ↔ (∃ R, c.Cert m R) ∧ ∀ (a : Nat → E), c.productive a → m.productive a
+'Boundary.LTS.allPaths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.LTS.shorter {S E : Type} (c : LTS S E) (a : Nat → E) (i : Nat) (s : S) (n : Nat) (h : c.span a i s (n + 1)) :
+  c.span a i s n
+'Boundary.LTS.shorter' does not depend on any axioms
+Boundary.LTS.attach {S E : Type} (c : LTS S E) (a : Nat → E) (i : Nat) (s : S) (n : Nat) (t : S)
+  (e : c.step s (a (i + n)) t) (U : S → Prop) (h : { init := U, step := c.step }.front (LTS.revSeg a i n) s) :
+  ∃ x, U x ∧ c.span a i x (n + 1)
+'Boundary.LTS.attach' depends on axioms: [propext, Quot.sound]
+Boundary.LTS.selectFinite {S : Type} (L : List S) (P : S → Nat → Prop) (down : ∀ (x : S) (n : Nat), P x (n + 1) → P x n)
+  (h : ∀ (n : Nat), ∃ x, x ∈ L ∧ P x n) : ∃ x, x ∈ L ∧ ∀ (n : Nat), P x n
+'Boundary.LTS.selectFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.LTS.compact {S T E : Type} (c : LTS S E) (m : LTS T E) (b : m.compactBranch) (h : c.FiniteCover m) :
+  c.InfiniteCover m
+'Boundary.LTS.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.LTS.finiteBranchLaw {S T E : Type} (c : LTS S E) (m : LTS T E) (b : m.compactBranch) :
+  c.Cover m ↔ ∃ R, c.Cert m R
+'Boundary.LTS.finiteBranchLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.mapped {S T E : Type} {c : LTS S E} {m : LTS T E} {q : S → T} (h : MapOK c m q) : c.Cover m
+'Boundary.mapped' does not depend on any axioms
+Boundary.whole {S E I : Type} {U : I → Type} (c : LTS S E) (p : (i : I) → LTS (U i) E) (start : ((i : I) → U i) → Prop)
+  (sync : ((i : I) → U i) → E → ((i : I) → U i) → Prop) (q : S → (i : I) → U i) :
+  MapOK c (assemble p start sync) q ↔
+    (∀ (i : I), MapOK c (p i) fun s => q s i) ∧
+      (∀ (s : S), c.init s → start (q s)) ∧ ∀ (s : S) (e : E) (t : S), c.step s e t → sync (q s) e (q t)
+'Boundary.whole' does not depend on any axioms
+Boundary.exactEvidence {W X : Type} (d : W → X) (P : W → Prop) :
+  (∃ audit, ∀ (w : W), audit (d w) ↔ P w) ↔ ∀ (u v : W), d u = d v → (P u ↔ P v)
+'Boundary.exactEvidence' depends on axioms: [propext]
+Boundary.maximal {W X : Type} (d : W → X) (P : W → Prop) (audit : X → Prop) (sound : ∀ (w : W), audit (d w) → P w)
+  (w : W) (pass : audit (d w)) : warranted d P w
+'Boundary.maximal' does not depend on any axioms
+Boundary.crossGap : ¬(world true).Cover spec
+'Boundary.crossGap' does not depend on any axioms
+Boundary.marginals : observed true = observed false
+'Boundary.marginals' depends on axioms: [propext, Quot.sound]
+Boundary.clean : (world false).Cover spec
+'Boundary.clean' does not depend on any axioms
+Boundary.noMarginalAudit : ¬∃ audit, ∀ (w : Bool), audit (observed w) ↔ (world w).Cover spec
+'Boundary.noMarginalAudit' depends on axioms: [propext, Quot.sound]
+Boundary.anyLength (w : List Unit) (a : Unit) (n : Nat) : countdown.front (a :: w) (some n)
+'Boundary.anyLength' does not depend on any axioms
+Boundary.finiteOK : forever.FiniteCover countdown
+'Boundary.finiteOK' does not depend on any axioms
+Boundary.omegaGap : ¬forever.Cover countdown
+'Boundary.omegaGap' depends on axioms: [propext, Quot.sound]
+Boundary.Adaptive.combined {S X A E T : Type} (d : Adaptive S X A E) (m : LTS T E) (b : m.compactBranch) :
+  (∃ u, d.Win m u) ↔ ∃ W, d.Witness m W
+'Boundary.Adaptive.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary.Adaptive.pointwise (v : Bool) : ∃ a, ∀ (e : Bool), Adaptive.viable v a e
+'Boundary.Adaptive.pointwise' does not depend on any axioms
+Boundary.Adaptive.blind : ¬∃ p, ∀ (v e : Bool), Adaptive.viable v (p ()) e
+'Boundary.Adaptive.blind' does not depend on any axioms
+Boundary.Adaptive.visible : ∃ p, ∀ (v e : Bool), Adaptive.viable v (p v) e
+'Boundary.Adaptive.visible' does not depend on any axioms
+Boundary.LTS.trans {S E T U : Type} (a : LTS S E) (b : LTS T E) (c : LTS U E) (ab : a.Cover b) (bc : b.Cover c) :
+  a.Cover c
+'Boundary.LTS.trans' does not depend on any axioms
+Boundary.LTS.refl {S E : Type} (a : LTS S E) : a.Cover a
+'Boundary.LTS.refl' does not depend on any axioms
+Boundary.LTS.substitution {E T U : Type} (fixed : LTS T E) (history : List E) (new : LTS U E) :
+  (∀ (c : LTS U E), c.Cover new → c.Cover (fixed.residual history)) ↔ new.Cover (fixed.residual history)
+'Boundary.LTS.substitution' does not depend on any axioms
+Boundary.LTS.residualPrefix {E T : Type} (m : LTS T E) (h w : List E) : (m.residual h).front w = m.front (w ++ h)
+'Boundary.LTS.residualPrefix' depends on axioms: [propext, Quot.sound]
+Boundary.LTS.noReset : ¬LTS.once.Cover (LTS.once.residual [()])
+'Boundary.LTS.noReset' does not depend on any axioms
+Boundary.LTS.chainPrefix {E T : Type} {m : LTS T E} {a : Nat → E} (h : m.Chain a) (n : Nat) :
+  ∃ t, m.front (LTS.revSeg a 0 n) t
+'Boundary.LTS.chainPrefix' depends on axioms: [propext, Quot.sound]
+Boundary.LTS.streamChain {E T : Type} (m : LTS T E) (a : Nat → E) (b : m.compactBranch) : (∃ f, m.runs a f) ↔ m.Chain a
+'Boundary.LTS.streamChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+new declarations: 30 axiom-free: 16
+positive accepted, inverse type rejected: (world false).Cover spec
+positive accepted, inverse type rejected: ¬(world true).Cover spec
+positive accepted, inverse type rejected: observed true=observed false
+positive accepted, inverse type rejected: forever.FiniteCover countdown
+positive accepted, inverse type rejected: ¬forever.Cover countdown
+positive accepted, inverse type rejected: ¬ LTS.once.Cover (LTS.once.residual [()])
+positive accepted, inverse type rejected: ¬∃ p : Unit → Bool,∀ v e,Adaptive.viable v (p ()) e
+65536 ordered automaton pairs; coverage: 34585 mismatches: 0
+4 marginals identical; joint outcome sets: 16 12
+PASS Execution-Boundary
