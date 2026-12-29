@@ -1,1 +1,1 @@
-RCC independent replay of the pinned Lua handoff f08d67d and its public inputs. Research branch, not a release. No new findings asserted in this input snapshot.
+RCC mutable trust and partial observation — source snapshot for cross-platform checks. Research branch, not a tagged release. The pinned inputs and locally checked proofs are included. No claim of physical implementation.

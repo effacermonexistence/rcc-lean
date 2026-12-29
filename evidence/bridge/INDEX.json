@@ -1,0 +1,628 @@
+{
+ "Cross.law": {
+  "source": "proof/Observable.lean",
+  "line": 12,
+  "kind": "def",
+  "sha": "9c29c4a60f28cf337b991a0abd600af98187e88367938e7a2a118df88aebda55",
+  "axioms": []
+ },
+ "Cross.blind": {
+  "source": "proof/Observable.lean",
+  "line": 13,
+  "kind": "def",
+  "sha": "9c29c4a60f28cf337b991a0abd600af98187e88367938e7a2a118df88aebda55",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.compatible": {
+  "source": "proof/Observable.lean",
+  "line": 14,
+  "kind": "def",
+  "sha": "9c29c4a60f28cf337b991a0abd600af98187e88367938e7a2a118df88aebda55",
+  "axioms": []
+ },
+ "Cross.observationIff": {
+  "source": "proof/Observable.lean",
+  "line": 17,
+  "kind": "theorem",
+  "sha": "9c29c4a60f28cf337b991a0abd600af98187e88367938e7a2a118df88aebda55",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.observedFull": {
+  "source": "proof/Observable.lean",
+  "line": 33,
+  "kind": "theorem",
+  "sha": "9c29c4a60f28cf337b991a0abd600af98187e88367938e7a2a118df88aebda55",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.machine": {
+  "source": "proof/Observable.lean",
+  "line": 55,
+  "kind": "def",
+  "sha": "9c29c4a60f28cf337b991a0abd600af98187e88367938e7a2a118df88aebda55",
+  "axioms": []
+ },
+ "Cross.visits": {
+  "source": "proof/Observable.lean",
+  "line": 62,
+  "kind": "theorem",
+  "sha": "9c29c4a60f28cf337b991a0abd600af98187e88367938e7a2a118df88aebda55",
+  "axioms": []
+ },
+ "Cross.conforms": {
+  "source": "proof/Observable.lean",
+  "line": 81,
+  "kind": "def",
+  "sha": "9c29c4a60f28cf337b991a0abd600af98187e88367938e7a2a118df88aebda55",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.fixed": {
+  "source": "proof/Observable.lean",
+  "line": 84,
+  "kind": "theorem",
+  "sha": "9c29c4a60f28cf337b991a0abd600af98187e88367938e7a2a118df88aebda55",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.residualIff": {
+  "source": "proof/Observable.lean",
+  "line": 98,
+  "kind": "theorem",
+  "sha": "9c29c4a60f28cf337b991a0abd600af98187e88367938e7a2a118df88aebda55",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Hidden.S": {
+  "source": "proof/Hidden.lean",
+  "line": 6,
+  "kind": "abbrev",
+  "sha": "b0f001fcf62d4e93fa70e71dd5d95e207ce7046b3768357a6ffe32f5f980a986",
+  "axioms": []
+ },
+ "Cross.Hidden.arena": {
+  "source": "proof/Hidden.lean",
+  "line": 7,
+  "kind": "def",
+  "sha": "b0f001fcf62d4e93fa70e71dd5d95e207ce7046b3768357a6ffe32f5f980a986",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Cross.Hidden.ports": {
+  "source": "proof/Hidden.lean",
+  "line": 16,
+  "kind": "def",
+  "sha": "b0f001fcf62d4e93fa70e71dd5d95e207ce7046b3768357a6ffe32f5f980a986",
+  "axioms": []
+ },
+ "Cross.Hidden.nesting": {
+  "source": "proof/Hidden.lean",
+  "line": 18,
+  "kind": "theorem",
+  "sha": "b0f001fcf62d4e93fa70e71dd5d95e207ce7046b3768357a6ffe32f5f980a986",
+  "axioms": []
+ },
+ "Cross.Hidden.seen": {
+  "source": "proof/Hidden.lean",
+  "line": 22,
+  "kind": "theorem",
+  "sha": "b0f001fcf62d4e93fa70e71dd5d95e207ce7046b3768357a6ffe32f5f980a986",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Hidden.full": {
+  "source": "proof/Hidden.lean",
+  "line": 51,
+  "kind": "theorem",
+  "sha": "b0f001fcf62d4e93fa70e71dd5d95e207ce7046b3768357a6ffe32f5f980a986",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Hidden.incompatible": {
+  "source": "proof/Hidden.lean",
+  "line": 55,
+  "kind": "theorem",
+  "sha": "b0f001fcf62d4e93fa70e71dd5d95e207ce7046b3768357a6ffe32f5f980a986",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Hidden.strict": {
+  "source": "proof/Hidden.lean",
+  "line": 73,
+  "kind": "theorem",
+  "sha": "b0f001fcf62d4e93fa70e71dd5d95e207ce7046b3768357a6ffe32f5f980a986",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Timing.shocks": {
+  "source": "proof/Timing.lean",
+  "line": 6,
+  "kind": "def",
+  "sha": "3fb0789ab708581c1978d350ca2fd76a6a50af83f0aab83b3df4b940f4a789c0",
+  "axioms": []
+ },
+ "Cross.Timing.forces": {
+  "source": "proof/Timing.lean",
+  "line": 7,
+  "kind": "theorem",
+  "sha": "3fb0789ab708581c1978d350ca2fd76a6a50af83f0aab83b3df4b940f4a789c0",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Timing.timed": {
+  "source": "proof/Timing.lean",
+  "line": 19,
+  "kind": "def",
+  "sha": "3fb0789ab708581c1978d350ca2fd76a6a50af83f0aab83b3df4b940f4a789c0",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Timing.exact": {
+  "source": "proof/Timing.lean",
+  "line": 23,
+  "kind": "theorem",
+  "sha": "3fb0789ab708581c1978d350ca2fd76a6a50af83f0aab83b3df4b940f4a789c0",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Timing.sixtySeven": {
+  "source": "proof/Timing.lean",
+  "line": 60,
+  "kind": "theorem",
+  "sha": "3fb0789ab708581c1978d350ca2fd76a6a50af83f0aab83b3df4b940f4a789c0",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Timing.byTime": {
+  "source": "proof/Timing.lean",
+  "line": 64,
+  "kind": "def",
+  "sha": "3fb0789ab708581c1978d350ca2fd76a6a50af83f0aab83b3df4b940f4a789c0",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Timing.translated": {
+  "source": "proof/Timing.lean",
+  "line": 65,
+  "kind": "theorem",
+  "sha": "3fb0789ab708581c1978d350ca2fd76a6a50af83f0aab83b3df4b940f4a789c0",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Timing.refusal": {
+  "source": "proof/Timing.lean",
+  "line": 67,
+  "kind": "theorem",
+  "sha": "3fb0789ab708581c1978d350ca2fd76a6a50af83f0aab83b3df4b940f4a789c0",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Timing.halfSpeed": {
+  "source": "proof/Timing.lean",
+  "line": 70,
+  "kind": "theorem",
+  "sha": "3fb0789ab708581c1978d350ca2fd76a6a50af83f0aab83b3df4b940f4a789c0",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Unified.lts": {
+  "source": "proof/Unified.lean",
+  "line": 10,
+  "kind": "def",
+  "sha": "aed42aa2cc6f3f4575ed8037056183233948e7db20af99a64a82613673fdebd2",
+  "axioms": []
+ },
+ "Cross.Unified.allThree": {
+  "source": "proof/Unified.lean",
+  "line": 12,
+  "kind": "def",
+  "sha": "aed42aa2cc6f3f4575ed8037056183233948e7db20af99a64a82613673fdebd2",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Unified.Certificate": {
+  "source": "proof/Unified.lean",
+  "line": 17,
+  "kind": "structure",
+  "sha": "aed42aa2cc6f3f4575ed8037056183233948e7db20af99a64a82613673fdebd2",
+  "axioms": []
+ },
+ "Cross.Unified.extract": {
+  "source": "proof/Unified.lean",
+  "line": 33,
+  "kind": "theorem",
+  "sha": "aed42aa2cc6f3f4575ed8037056183233948e7db20af99a64a82613673fdebd2",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Unified.joint": {
+  "source": "proof/Unified.lean",
+  "line": 62,
+  "kind": "theorem",
+  "sha": "aed42aa2cc6f3f4575ed8037056183233948e7db20af99a64a82613673fdebd2",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Unified.transfer": {
+  "source": "proof/Unified.lean",
+  "line": 104,
+  "kind": "theorem",
+  "sha": "aed42aa2cc6f3f4575ed8037056183233948e7db20af99a64a82613673fdebd2",
+  "axioms": []
+ },
+ "Cross.Stress.signal": {
+  "source": "proof/Stress.lean",
+  "line": 4,
+  "kind": "def",
+  "sha": "1bb4a5ed5f4c2a80b0cf20f2469f5dbd4c09809426bb37c2b764744058cb93e7",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Cross.Stress.budget": {
+  "source": "proof/Stress.lean",
+  "line": 6,
+  "kind": "def",
+  "sha": "1bb4a5ed5f4c2a80b0cf20f2469f5dbd4c09809426bb37c2b764744058cb93e7",
+  "axioms": []
+ },
+ "Cross.Stress.view": {
+  "source": "proof/Stress.lean",
+  "line": 7,
+  "kind": "def",
+  "sha": "1bb4a5ed5f4c2a80b0cf20f2469f5dbd4c09809426bb37c2b764744058cb93e7",
+  "axioms": []
+ },
+ "Cross.Stress.uniform": {
+  "source": "proof/Stress.lean",
+  "line": 9,
+  "kind": "theorem",
+  "sha": "1bb4a5ed5f4c2a80b0cf20f2469f5dbd4c09809426bb37c2b764744058cb93e7",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Stress.locked": {
+  "source": "proof/Stress.lean",
+  "line": 58,
+  "kind": "def",
+  "sha": "1bb4a5ed5f4c2a80b0cf20f2469f5dbd4c09809426bb37c2b764744058cb93e7",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Stress.safeEvents": {
+  "source": "proof/Stress.lean",
+  "line": 61,
+  "kind": "def",
+  "sha": "1bb4a5ed5f4c2a80b0cf20f2469f5dbd4c09809426bb37c2b764744058cb93e7",
+  "axioms": []
+ },
+ "Cross.Stress.eventGuard": {
+  "source": "proof/Stress.lean",
+  "line": 63,
+  "kind": "theorem",
+  "sha": "1bb4a5ed5f4c2a80b0cf20f2469f5dbd4c09809426bb37c2b764744058cb93e7",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Stress.combined": {
+  "source": "proof/Stress.lean",
+  "line": 69,
+  "kind": "theorem",
+  "sha": "1bb4a5ed5f4c2a80b0cf20f2469f5dbd4c09809426bb37c2b764744058cb93e7",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Stress.conversion": {
+  "source": "proof/Stress.lean",
+  "line": 95,
+  "kind": "theorem",
+  "sha": "1bb4a5ed5f4c2a80b0cf20f2469f5dbd4c09809426bb37c2b764744058cb93e7",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Cost.wired": {
+  "source": "proof/Resources.lean",
+  "line": 5,
+  "kind": "def",
+  "sha": "2ebc5b9d118825a1272059954a392bd72ff7e08143a7be3a93ecb94f7a0814a5",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Cross.Cost.spec": {
+  "source": "proof/Resources.lean",
+  "line": 8,
+  "kind": "def",
+  "sha": "2ebc5b9d118825a1272059954a392bd72ff7e08143a7be3a93ecb94f7a0814a5",
+  "axioms": []
+ },
+ "Cross.Cost.nested": {
+  "source": "proof/Resources.lean",
+  "line": 10,
+  "kind": "theorem",
+  "sha": "2ebc5b9d118825a1272059954a392bd72ff7e08143a7be3a93ecb94f7a0814a5",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Cross.Cost.separation": {
+  "source": "proof/Resources.lean",
+  "line": 14,
+  "kind": "theorem",
+  "sha": "2ebc5b9d118825a1272059954a392bd72ff7e08143a7be3a93ecb94f7a0814a5",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Cost.buys": {
+  "source": "proof/Resources.lean",
+  "line": 49,
+  "kind": "def",
+  "sha": "2ebc5b9d118825a1272059954a392bd72ff7e08143a7be3a93ecb94f7a0814a5",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Cost.jointPrice": {
+  "source": "proof/Resources.lean",
+  "line": 53,
+  "kind": "theorem",
+  "sha": "2ebc5b9d118825a1272059954a392bd72ff7e08143a7be3a93ecb94f7a0814a5",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Cost.test": {
+  "source": "proof/Resources.lean",
+  "line": 64,
+  "kind": "theorem",
+  "sha": "2ebc5b9d118825a1272059954a392bd72ff7e08143a7be3a93ecb94f7a0814a5",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Cost.commonFailure": {
+  "source": "proof/Resources.lean",
+  "line": 76,
+  "kind": "theorem",
+  "sha": "2ebc5b9d118825a1272059954a392bd72ff7e08143a7be3a93ecb94f7a0814a5",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Physical.vote": {
+  "source": "proof/Physical.lean",
+  "line": 9,
+  "kind": "def",
+  "sha": "9f258be5704ed6b20f308c3a21f9b30c62b1cda2c79120b84487e46ffa140547",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Cross.Physical.correct": {
+  "source": "proof/Physical.lean",
+  "line": 15,
+  "kind": "def",
+  "sha": "9f258be5704ed6b20f308c3a21f9b30c62b1cda2c79120b84487e46ffa140547",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Cross.Physical.quorum": {
+  "source": "proof/Physical.lean",
+  "line": 17,
+  "kind": "theorem",
+  "sha": "9f258be5704ed6b20f308c3a21f9b30c62b1cda2c79120b84487e46ffa140547",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Physical.circuit": {
+  "source": "proof/Physical.lean",
+  "line": 29,
+  "kind": "def",
+  "sha": "9f258be5704ed6b20f308c3a21f9b30c62b1cda2c79120b84487e46ffa140547",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Cross.Physical.operational": {
+  "source": "proof/Physical.lean",
+  "line": 30,
+  "kind": "theorem",
+  "sha": "9f258be5704ed6b20f308c3a21f9b30c62b1cda2c79120b84487e46ffa140547",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Cross.Physical.failingEach": {
+  "source": "proof/Physical.lean",
+  "line": 33,
+  "kind": "theorem",
+  "sha": "9f258be5704ed6b20f308c3a21f9b30c62b1cda2c79120b84487e46ffa140547",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Physical.faultyAggregate": {
+  "source": "proof/Physical.lean",
+  "line": 37,
+  "kind": "theorem",
+  "sha": "9f258be5704ed6b20f308c3a21f9b30c62b1cda2c79120b84487e46ffa140547",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Cross.Physical.noUniformPrice": {
+  "source": "proof/Physical.lean",
+  "line": 42,
+  "kind": "theorem",
+  "sha": "9f258be5704ed6b20f308c3a21f9b30c62b1cda2c79120b84487e46ffa140547",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Oracles.guess": {
+  "source": "proof/Physical.lean",
+  "line": 49,
+  "kind": "def",
+  "sha": "9f258be5704ed6b20f308c3a21f9b30c62b1cda2c79120b84487e46ffa140547",
+  "axioms": []
+ },
+ "Cross.Oracles.compact": {
+  "source": "proof/Physical.lean",
+  "line": 50,
+  "kind": "theorem",
+  "sha": "9f258be5704ed6b20f308c3a21f9b30c62b1cda2c79120b84487e46ffa140547",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Cross.Oracles.offline": {
+  "source": "proof/Physical.lean",
+  "line": 53,
+  "kind": "theorem",
+  "sha": "9f258be5704ed6b20f308c3a21f9b30c62b1cda2c79120b84487e46ffa140547",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.Oracles.causal": {
+  "source": "proof/Physical.lean",
+  "line": 55,
+  "kind": "def",
+  "sha": "9f258be5704ed6b20f308c3a21f9b30c62b1cda2c79120b84487e46ffa140547",
+  "axioms": []
+ },
+ "Cross.Oracles.noOnline": {
+  "source": "proof/Physical.lean",
+  "line": 57,
+  "kind": "theorem",
+  "sha": "9f258be5704ed6b20f308c3a21f9b30c62b1cda2c79120b84487e46ffa140547",
+  "axioms": []
+ },
+ "Cross.CoverageLaw.unlimited": {
+  "source": "proof/CoverageLaw.lean",
+  "line": 10,
+  "kind": "theorem",
+  "sha": "1064b87b099c5a0b00f913b4690e61441a878a50c87e65ecd7a654ecdc080f33",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.CoverageLaw.stronger": {
+  "source": "proof/CoverageLaw.lean",
+  "line": 22,
+  "kind": "theorem",
+  "sha": "1064b87b099c5a0b00f913b4690e61441a878a50c87e65ecd7a654ecdc080f33",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Cross.CoverageLaw.handover": {
+  "source": "proof/CoverageLaw.lean",
+  "line": 29,
+  "kind": "theorem",
+  "sha": "1064b87b099c5a0b00f913b4690e61441a878a50c87e65ecd7a654ecdc080f33",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ }
+}
