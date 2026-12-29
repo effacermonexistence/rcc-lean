@@ -1,0 +1,29 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'Team.accOfNoChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.prefixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.noQuiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.recurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Game.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Game.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Game.implement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Game.exactLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Game.along' does not depend on any axioms
+'Team.Game.growthLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Game.stall' does not depend on any axioms
+'Team.Examples.incomplete' does not depend on any axioms
+'Team.Examples.success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Examples.privateOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Examples.sharingOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Examples.noSharing' does not depend on any axioms
+'Team.Examples.pooled' depends on axioms: [Quot.sound]
+'Team.Examples.cycling' depends on axioms: [propext, Quot.sound]
+'Team.Coalition.reliable' depends on axioms: [propext]
+'Team.Coalition.rotatingOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Coalition.allCollude' depends on axioms: [propext]
+axiom-free 4
+two-state checks 1024
+cross 0 share 0 policies 16 winning 1
+cross 1 share 0 policies 16 winning 0
+cross 1 share 1 policies 256 winning 1
+negative controls rejected: 2

@@ -1,0 +1,29 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'RCCGeneral.perpetual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCCGeneral.commonAction' depends on axioms: [Classical.choice]
+'RCCGeneral.orderMatters' does not depend on any axioms
+'RCCGeneral.safeStall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCCGeneral.clockWins' does not depend on any axioms
+'RCCGeneral.arbitraryDelay' depends on axioms: [propext, Quot.sound]
+'RCCGeneral.noUniformLift' does not depend on any axioms
+'Review.Model.safe' does not depend on any axioms
+'Review.Model.maximal' does not depend on any axioms
+'Review.Model.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Model.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Model.audits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Model.silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.fixed' depends on axioms: [propext]
+'Review.mobileFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.totalCapture' does not depend on any axioms
+'Review.Process.deployed' does not depend on any axioms
+'Review.Process.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.Process.trap' does not depend on any axioms
+'Review.rotating' does not depend on any axioms
+'Review.unanimous' does not depend on any axioms
+'Review.bypass' does not depend on any axioms
+transcript vs coverage 4161600 overlapping 4129160
+fixed bad [0, 1, 2, 4] good [3, 5, 6, 7]
+rotating bad [0, 1, 2, 3, 4, 5, 6, 7] good [0, 1, 2, 3, 4, 5, 6, 7]
+rejected ill-typed proof 1
+rejected ill-typed proof 2
+rejected ill-typed proof 3
