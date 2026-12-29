@@ -1,0 +1,35 @@
+RCC16.verifiedRate :
+  ∃ c,
+    0 < c ∧
+      ∀ (g : RCC16.Stream),
+        RCC16.Mono g →
+          g 0 = 0 →
+            ∀ (H : ℕ),
+              2 ^ g H * RCC16.messages g H ≤ RCC16.bill g H ∧ RCC16.bill g H ≤ c * (2 ^ g H * RCC16.messages g H)
+RCC16.exactThreshold (g : RCC16.Stream) (m : RCC16.Mono g) (z : g 0 = 0) :
+  (∃ K, ∀ (H : ℕ), RCC16.Fits g 0 H K) ↔ ∃ B, ∀ (H : ℕ), RCC16.mass g H H ≤ B * 2 ^ g H
+RCC16.verifiedLinear :
+  ∃ c,
+    0 < c ∧
+      ∀ (h : ℕ),
+        RCC14.Deadline.cost RCC14.Deadline.oddFan 0 h ≤ h + 1 ∧
+          h + 1 ≤ c * RCC14.Deadline.cost RCC14.Deadline.oddFan 0 h
+'Matveev.StatementCheck.two_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.Math.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.powerSpacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.verifiedRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.exactThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.verifiedLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+RCC16.realRate :
+  ∃ c,
+    0 < c ∧
+      ∀ (g : RCC16.Stream),
+        RCC16.Mono g →
+          g 0 = 0 →
+            ∀ (H : ℕ),
+              ↑(RCC16.messages g H) ≤ 1 + ∑ i ∈ Finset.range H, RCC16.term g i ∧
+                1 + ∑ i ∈ Finset.range H, RCC16.term g i ≤ ↑c * ↑(RCC16.messages g H)
+RCC16.infiniteBudget (g : RCC16.Stream) (m : RCC16.Mono g) (z : g 0 = 0) :
+  (∃ K, ∀ (H : ℕ), RCC16.Fits g 0 H K) ↔ Summable (RCC16.term g)
+'RCC16.realRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.infiniteBudget' depends on axioms: [propext, Classical.choice, Quot.sound]

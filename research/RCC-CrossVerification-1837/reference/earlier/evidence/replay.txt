@@ -1,0 +1,263 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release) 3.9.6
+Release target 573500af82302f4cf9cb842994eca4438d4d2f4d source manifest verified; CI metadata for both jobs matches
+native 11 source assemblies reconstructed; all hashes match stored transcript. Not a new compilation.
+grouped 11 source assemblies reconstructed; all hashes match stored transcript. Not a new compilation.
+v1.8 historic analytic/transferred joint axiom records: 47 allowed subset; new analytic-only: 24
+
+Inherited stock modules rebuilt: 37
+Causality 0104907d06d17f8a0ec4193479d85e4a4079a068ba027246eb7c002ae4df4c5f 10
+Cuts db1e116cd3aa4e807e6da421e097ac6bfaed38392aad6560b19091d127a0d9d6 6
+Block 63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d 17
+Selector 8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554 20
+Decode d0c99da3468ec17f00c5546c26b1c39012097bd7b0d0fc005e88f85aa8cd9291 4
+Frontier 801b7af80c868a707c789ef34549feeabdbf3ae94a1d8c529a22c3ccb8d8df33 13
+Evolving 9f36aef78bba760a3cda09c7447a3164c9032802d9449bac13c641d65e5b3e28 7
+Limits a78d707040b549f10d300164f95a0997446a7d7de689ae966f89a91c180f79af 10
+Preview 4fa8867fe423570a5e3d212066c8477d3d4d58cc86bedf9247d2959a0373d413 5
+Serial 45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938 32
+Incidence 98e6b9ff09c8421d46f72a502fa1e047cab9c430bfb77044322fc93986469aff 3
+'Challenge.Clock.current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Clock.strict' depends on axioms: [propext, Quot.sound]
+'Challenge.Clock.lagTwo' depends on axioms: [propext, Quot.sound]
+'Challenge.Clock.mono' depends on axioms: [propext, Quot.sound]
+'Challenge.Clock.allFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Clock.placementFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Clock.oldVsNew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Clock.scalarSumNotEnough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Clock.sameMean' depends on axioms: [propext, Quot.sound]
+'Challenge.Clock.fastWorks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Cuts.pos' does not depend on any axioms
+'Challenge.Cuts.parts' depends on axioms: [propext, Quot.sound]
+'Challenge.Cuts.fit' depends on axioms: [propext]
+'Challenge.Cuts.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Cuts.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Cuts.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Block.upper' does not depend on any axioms
+'Challenge.Block.ceiling' depends on axioms: [propext]
+'Challenge.Block.lo' does not depend on any axioms
+'Challenge.Block.contain' depends on axioms: [propext, Quot.sound]
+'Challenge.Block.takeBox' depends on axioms: [propext]
+'Challenge.Block.ancestor' depends on axioms: [propext, Quot.sound]
+'Challenge.Block.locate' depends on axioms: [propext, Quot.sound]
+'Challenge.Block.oneCross' depends on axioms: [propext, Quot.sound]
+'Challenge.Block.marked' does not depend on any axioms
+'Challenge.Block.standard' does not depend on any axioms
+'Challenge.Block.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Block.bucket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Block.compose' depends on axioms: [propext, Quot.sound]
+'Challenge.Block.received' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Block.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Block.unique' depends on axioms: [propext, Quot.sound]
+'Challenge.Block.timely' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.found' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.assigned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.which' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.sameA' depends on axioms: [propext, Quot.sound]
+'Challenge.Selector.sameBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.localBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.exactK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.localPort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.fromReleased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Selector.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Decode.enumerate' depends on axioms: [propext, Quot.sound]
+'Challenge.Decode.finiteUse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Decode.roundTrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Decode.exactReleased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Frontier.clock' does not depend on any axioms
+'Challenge.Frontier.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Frontier.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Frontier.ratio' depends on axioms: [propext, Quot.sound]
+'Challenge.Frontier.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Frontier.replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Frontier.attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Frontier.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Frontier.invalidTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Frontier.earlierWorse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Frontier.largest' depends on axioms: [propext, Quot.sound]
+'Challenge.Frontier.bankClock' depends on axioms: [propext, Quot.sound]
+'Challenge.Frontier.optimumNow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Game.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Game.expand' does not depend on any axioms
+'Challenge.Game.exactHorizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Game.inductionSafe' does not depend on any axioms
+'Challenge.Game.stable' does not depend on any axioms
+'Challenge.Game.late' does not depend on any axioms
+'Challenge.Game.pooling' does not depend on any axioms
+'Challenge.Limits.exactCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Limits.extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Limits.twoRisks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Limits.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Limits.shift' depends on axioms: [propext]
+'Challenge.Limits.allTasks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Limits.changeTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Limits.charge' depends on axioms: [propext, Quot.sound]
+'Challenge.Limits.learningCut' depends on axioms: [propext, Quot.sound]
+'Challenge.Limits.learningUpper' depends on axioms: [propext, Quot.sound]
+'Challenge.Preview.forward' depends on axioms: [propext, Quot.sound]
+'Challenge.Preview.hit' depends on axioms: [Classical.choice]
+'Challenge.Preview.congrArgDepPick' depends on axioms: [Classical.choice]
+'Challenge.Preview.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Preview.exactLayers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Serial.duration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Serial.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Serial.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Serial.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Serial.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Serial.strictDefeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Serial.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Serial.extend' depends on axioms: [propext, Quot.sound]
+'Challenge.Serial.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Serial.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Serial.splitWorst' depends on axioms: [propext, Quot.sound]
+'Challenge.Serial.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Serial.splitCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Serial.ceilCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Serial.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Serial.exampleRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Serial.accounting' depends on axioms: [propext]
+'Challenge.Serial.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Serial.improves' depends on axioms: [propext, Quot.sound]
+'Challenge.Serial.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Serial.exactChecker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Serial.allRewrites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Serial.acceleration' depends on axioms: [propext, Quot.sound]
+'Challenge.Serial.unbounded' does not depend on any axioms
+'Challenge.Serial.noLinearWork' depends on axioms: [propext, Quot.sound]
+'Challenge.Serial.corrupted' does not depend on any axioms
+'Challenge.Serial.finiteTrace' depends on axioms: [propext]
+'Challenge.Serial.undetected' depends on axioms: [propext, Quot.sound]
+'Challenge.Serial.impossibleAudit' depends on axioms: [propext, Quot.sound]
+'Challenge.Serial.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Serial.weightedUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Serial.weightedLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Incidence.size4' depends on axioms: [propext, Quot.sound]
+'Challenge.Incidence.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Challenge.Incidence.aggregate' depends on axioms: [propext, Quot.sound]
+'Challenge.Selector.incoming' does not depend on any axioms
+'Challenge.Selector.wire' depends on axioms: [propext]
+'Challenge.Decode.limit' does not depend on any axioms
+'Challenge.Decode.decode' depends on axioms: [propext]
+
+Joint public-theorem audit: 127 empty: 13 nonstandard: 0
+No.lean:13:60: error: type mismatch
+  control0
+has type
+  ¬Challenge.Clock.Online Challenge.Clock.cal 1 2 : Prop
+but is expected to have type
+  Challenge.Clock.Online Challenge.Clock.cal 1 2 : Prop
+No.lean:14:56: error: type mismatch
+  control1
+has type
+  ¬Challenge.Clock.Lagged id (fun x => 2) 1 2 : Prop
+but is expected to have type
+  Challenge.Clock.Lagged id (fun x => 2) 1 2 : Prop
+No.lean:15:57: error: type mismatch
+  control2
+has type
+  ¬RCC18.Causal.Now Challenge.Frontier.shifted : Prop
+but is expected to have type
+  RCC18.Causal.Now Challenge.Frontier.shifted : Prop
+No.lean:16:89: error: type mismatch
+  control3
+has type
+  ¬∃ N, Challenge.Frontier.Service id id 1 1 N ∧ RCC18.Resource.Sustains N 1 1 : Prop
+but is expected to have type
+  ∃ N, Challenge.Frontier.Service id id 1 1 N ∧ RCC18.Resource.Sustains N 1 1 : Prop
+No.lean:17:51: error: type mismatch
+  control4
+has type
+  ¬Challenge.Game.early fun x => false : Prop
+but is expected to have type
+  Challenge.Game.early fun x => false : Prop
+No.lean:18:100: error: type mismatch
+  control5
+has type
+  ¬∀ (x y : Challenge.Game.bits), x.fst = y.fst → Challenge.Game.parity x = Challenge.Game.parity y : Prop
+but is expected to have type
+  ∀ (x y : Challenge.Game.bits), x.fst = y.fst → Challenge.Game.parity x = Challenge.Game.parity y : Prop
+No.lean:19:63: error: type mismatch
+  control6
+has type
+  ¬Challenge.Serial.Wins Challenge.Serial.sample 1 4 : Prop
+but is expected to have type
+  Challenge.Serial.Wins Challenge.Serial.sample 1 4 : Prop
+No.lean:20:61: error: type mismatch
+  control7
+has type
+  ¬∀ (t : Nat), Challenge.Serial.accelerated t ≤ 5 * t + 100 : Prop
+but is expected to have type
+  ∀ (t : Nat), Challenge.Serial.accelerated t ≤ 5 * t + 100 : Prop
+No.lean:21:77: error: type mismatch
+  control8
+has type
+  ¬Challenge.Limits.closedGoals (fun x => ()) fun x => id : Prop
+but is expected to have type
+  Challenge.Limits.closedGoals (fun x => ()) fun x => id : Prop
+No.lean:22:38: error: type mismatch
+  control9
+has type
+  ¬∃ p, 2 ≤ p ∧ p ≤ 1 : Prop
+but is expected to have type
+  ∃ p, 2 ≤ p ∧ p ≤ 1 : Prop
+
+Rejections as intended: 10
+Checking online
+one-preview, general families vs scalar: 177147 comparisons; 64590 feasible
+single-starved-site test: all 48 horizon checks passed
+current allowed vs one preview, (2,2): False True
+immediate/no slack, immediate/grace, late/no slack, late/grace: [(True, None), (True, None), (False, 1), (True, None)]
+first unavoidable failure after two forced successes: 3
+bill properties n=1..500 OK
+
+Checking second
+families=9; decisions={'AB': 1020, 'BA': 1020, 'BCA': 5100}; mismatches=0
+positive BCA rows=4059; tested row/column pairs=36531
+L=3 anchor: 5 permutation types; 81 ordered comparisons
+
+Checking selector
+irregular: horizon-10 minimum K=4; 729 valid of 1024 first-block addresses; redirected starts [(511, 520), (767, 840)]
+linked: 243 first suffixes × 3 reachable colors; cuts 0/8/20
+regular: five deterministic paths through 80; all prefixes; required source length 115
+paired: five deterministic paths through 80; all prefixes; required source length 127
+irregular: five deterministic paths through 24; all prefixes; required source length 25782
+naive allocation: opposite forced flags for all 64 nested mixed prefixes tested; maximum extra ternary depth 6
+sweep: 3508 distinct first blocks; 1415691 suffix-slot pairs; 384 redirected suffixes in 185 blocks, (marker packet bits, slack)=[(0, 1), (0, 2), (1, 1), (1, 2), (2, 1)]
+
+Checking serial
+{"cache": {"queries": 354294, "scripts": 2187}, "game": {"best_fixed_width": "6/35", "configurations": 5832, "example_minimum_slots": 6, "inverse_checks": 46656, "sample": ["1/6", "2/9", "6/29", "6/31", "2/11", "6/35"]}}
+
+Checking shift
+deadline distinct actions 22 all HOLD, tokens in/out 2146 154
+mode k unique-call-ids-in-cell logical-probes logical-tokens FP/8 TP/8 reweighted-TP[TV=.25] (routes only)
+search 1 1 0 2384 0 0 0..0
+search 2 2 0 2384 0 0 0..0
+search 4 4 0 2364 0 0 0..0
+search 8 8 0 2384 0 0 0..0
+supplied 1 9 0 2272 0 8 1..1
+supplied 2 10 0 2272 0 8 1..1
+supplied 4 12 0 2272 0 8 1..1
+supplied 8 16 0 2272 0 8 1..1
+required 1 5 31 6623 0 2 0..1/2
+required 2 8 31 6623 0 2 0..1/2
+required 4 16 31 6623 0 4 1/4..3/4
+required 8 32 31 6653 0 8 1..1
+paired misses among positive worlds by common route: 00 01 10 11
+8 4 4 4 0 0
+8 2 2 6 0 0
+8 1 2 6 0 0
+4 2 1 3 1 3
+4 1 1 3 1 3
+2 1 1 1 1 5
+twoRisks all n<=12 pass
+
+PASS: audit extensions; historical 4.37.1 hashes only

@@ -1,0 +1,44 @@
+'Cross.Final.preview' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.Final.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cross.Run.uniform :
+  ∃ C,
+    0 < C ∧
+      ∀ (g : ℕ → ℕ),
+        RCC16.Mono (RCC18.Time.smooth g) →
+          g 0 = 0 →
+            ∀ (H : ℕ),
+              have K := RCC18.Raw.messages (RCC18.Time.inc (RCC18.Time.smooth g)) H;
+              ∑ i ∈ Finset.range H, RCC16.term g i ≤ C * (↑K + √↑K * Cross.Run.B g H)
+Cross.Final.selector (d : ℕ → ℕ) (md : RCC16.Mono d) (z : d 0 = 0) (K : ℕ) (kp : 0 < K) {η S : ℝ} (ep : 0 < η)
+  (sum : HasSum (Cross.Analytic.price d) S) (cut : S + η ≤ ↑K) :
+  let m := Cross.Stream.machine d md ⌈1 / η⌉₊ K ⋯ kp;
+  ∃ (c : m.reserve),
+    (∀ (H : ℕ),
+        RCC18.Raw.Timely id (fun x => Cross.Stream.header m c (Cross.Stream.liftPath x))
+          (fun x => Cross.Stream.send m c (Cross.Stream.liftPath x)) H) ∧
+      (∀ (x y : Cross.Stream.Digits m.t),
+          (∀ i < m.cut c 1, x i = y i) → Cross.Stream.header m c x = Cross.Stream.header m c y) ∧
+        (∀ (n : ℕ) (x y : Cross.Stream.Digits m.t),
+            (∀ i < m.cut c (Cross.Stream.owner m c n + 2), x i = y i) →
+              Cross.Stream.send m c x n = Cross.Stream.send m c y n) ∧
+          (∀ (p : ℕ) (y z : Cross.Stream.Digits m.r) (n : ℕ),
+              (∀ i < n + 1, y i = z i) → Cross.Stream.receive m c p y n = Cross.Stream.receive m c p z n) ∧
+            (∀ (x : Cross.Stream.Digits m.t),
+                Cross.Stream.receive m c (↑(Cross.Stream.header m c x)) (Cross.Stream.send m c x) = x) ∧
+              ∀ (x : Cross.Stream.Digits m.t) (i : ℕ),
+                Cross.Table.read m c (Cross.Table.pre m c (Cross.Stream.pack x 0 (m.cut c 1))) i
+                    (Cross.Stream.pack (Cross.Table.digit m c x) 0 (i + 1)) =
+                  ↑(x i)
+Cross.Final.preview :
+  ∃ C,
+    0 < C ∧
+      ∀ (g : ℕ → ℕ),
+        RCC16.Mono (RCC18.Time.smooth g) →
+          ∀ (a H L k : ℕ),
+            a ≤ H →
+              (∀ (i : ℕ), a ≤ i → i ≤ H → g i = g a) →
+                ∀ (e : RCC17.Path → Fin k) (s : RCC17.Path → RCC18.Raw.Sent (RCC18.Time.inc (RCC18.Time.smooth g))),
+                  RCC18.Raw.Timely id e s H →
+                    (∀ (x y : RCC17.Path),
+                        (∀ i < a + L, x i = y i) → RCC18.Raw.recordAt e s a x = RCC18.Raw.recordAt e s a y) →
+                      H - a ≤ C * 2 ^ L

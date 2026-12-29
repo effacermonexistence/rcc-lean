@@ -1,0 +1,21 @@
+RCC18.Physical.deadline {W X : Type} (v : W → X) (a : W → RCC17.Path) (rich : RCC17.Full a) (m : ℕ)
+  (B tau : RCC16.Stream) (z : RCC18.Physical.byTime B tau 0 = 0)
+  (tick : RCC18.Time.regular (RCC18.Physical.byTime B tau)) :
+  RCC18.Physical.Possible v a m (RCC18.Physical.byTime B tau) ↔
+    (∀ (x : X), ¬RCC17.Pack (fun w => v w = x) a (m + 1)) ∧
+      Summable (RCC16.term (RCC18.Time.surplus (RCC18.Physical.byTime B tau)))
+RCC18.Physical.plainBoundary {W X : Type} (v : W → X) (a : W → RCC17.Path) (rich : RCC17.Full a) (m : ℕ) (c : ℝ)
+  (p : 0 ≤ c) :
+  RCC18.Physical.Possible v a m (RCC18.Time.smooth (RCC18.Phase.plain c)) ↔
+    (∀ (x : X), ¬RCC17.Pack (fun w => v w = x) a (m + 1)) ∧ 1 < c
+RCC18.Physical.iteratedBoundary {W X : Type} (v : W → X) (a : W → RCC17.Path) (rich : RCC17.Full a) (m : ℕ) (c : ℝ)
+  (p : 0 ≤ c) :
+  RCC18.Physical.Possible v a m (RCC18.Time.smooth (RCC18.Phase.iter c)) ↔
+    (∀ (x : X), ¬RCC17.Pack (fun w => v w = x) a (m + 1)) ∧ 1 < c
+RCC18.Physical.saturation {W X : Type} (v : W → X) (a : W → RCC17.Path) (rich : RCC17.Full a) (m : ℕ) :
+  ¬RCC18.Physical.Possible v a m id
+'RCC18.Physical.transferIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Physical.deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Physical.plainBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Physical.iteratedBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Physical.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,128 @@
+name	file	line	file_sha256	axioms
+Challenge.Block.ancestor	lean/Block.lean	40	63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d	propext, Quot.sound
+Challenge.Block.bucket	lean/Block.lean	115	63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d	propext, Classical.choice, Quot.sound
+Challenge.Block.ceiling	lean/Block.lean	19	63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d	propext
+Challenge.Block.compose	lean/Block.lean	134	63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d	propext, Quot.sound
+Challenge.Block.contain	lean/Block.lean	25	63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d	propext, Quot.sound
+Challenge.Block.detect	lean/Block.lean	142	63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d	propext, Classical.choice, Quot.sound
+Challenge.Block.fixed	lean/Block.lean	93	63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d	propext, Classical.choice, Quot.sound
+Challenge.Block.lo	lean/Block.lean	23	63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d	none
+Challenge.Block.locate	lean/Block.lean	44	63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d	propext, Quot.sound
+Challenge.Block.marked	lean/Block.lean	89	63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d	none
+Challenge.Block.oneCross	lean/Block.lean	67	63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d	propext, Quot.sound
+Challenge.Block.received	lean/Block.lean	137	63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d	propext, Classical.choice, Quot.sound
+Challenge.Block.standard	lean/Block.lean	91	63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d	none
+Challenge.Block.takeBox	lean/Block.lean	38	63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d	propext
+Challenge.Block.timely	lean/Block.lean	166	63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d	propext, Classical.choice, Quot.sound
+Challenge.Block.unique	lean/Block.lean	154	63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d	propext, Quot.sound
+Challenge.Block.upper	lean/Block.lean	14	63d92dcc8b46e0ca7ae311e7139e03cff4e1f0dfa2013ad9e961c1a59e734d0d	none
+Challenge.Clock.allFit	lean/Causality.lean	76	0104907d06d17f8a0ec4193479d85e4a4079a068ba027246eb7c002ae4df4c5f	propext, Classical.choice, Quot.sound
+Challenge.Clock.current	lean/Causality.lean	25	0104907d06d17f8a0ec4193479d85e4a4079a068ba027246eb7c002ae4df4c5f	propext, Classical.choice, Quot.sound
+Challenge.Clock.fastWorks	lean/Causality.lean	118	0104907d06d17f8a0ec4193479d85e4a4079a068ba027246eb7c002ae4df4c5f	propext, Classical.choice, Quot.sound
+Challenge.Clock.lagTwo	lean/Causality.lean	62	0104907d06d17f8a0ec4193479d85e4a4079a068ba027246eb7c002ae4df4c5f	propext, Quot.sound
+Challenge.Clock.mono	lean/Causality.lean	73	0104907d06d17f8a0ec4193479d85e4a4079a068ba027246eb7c002ae4df4c5f	propext, Quot.sound
+Challenge.Clock.oldVsNew	lean/Causality.lean	93	0104907d06d17f8a0ec4193479d85e4a4079a068ba027246eb7c002ae4df4c5f	propext, Classical.choice, Quot.sound
+Challenge.Clock.placementFails	lean/Causality.lean	89	0104907d06d17f8a0ec4193479d85e4a4079a068ba027246eb7c002ae4df4c5f	propext, Classical.choice, Quot.sound
+Challenge.Clock.sameMean	lean/Causality.lean	115	0104907d06d17f8a0ec4193479d85e4a4079a068ba027246eb7c002ae4df4c5f	propext, Quot.sound
+Challenge.Clock.scalarSumNotEnough	lean/Causality.lean	103	0104907d06d17f8a0ec4193479d85e4a4079a068ba027246eb7c002ae4df4c5f	propext, Classical.choice, Quot.sound
+Challenge.Clock.strict	lean/Causality.lean	52	0104907d06d17f8a0ec4193479d85e4a4079a068ba027246eb7c002ae4df4c5f	propext, Quot.sound
+Challenge.Cuts.extend	lean/Cuts.lean	76	db1e116cd3aa4e807e6da421e097ac6bfaed38392aad6560b19091d127a0d9d6	propext, Classical.choice, Quot.sound
+Challenge.Cuts.fit	lean/Cuts.lean	21	db1e116cd3aa4e807e6da421e097ac6bfaed38392aad6560b19091d127a0d9d6	propext
+Challenge.Cuts.narrow	lean/Cuts.lean	26	db1e116cd3aa4e807e6da421e097ac6bfaed38392aad6560b19091d127a0d9d6	propext, Classical.choice, Quot.sound
+Challenge.Cuts.parts	lean/Cuts.lean	14	db1e116cd3aa4e807e6da421e097ac6bfaed38392aad6560b19091d127a0d9d6	propext, Quot.sound
+Challenge.Cuts.pos	lean/Cuts.lean	13	db1e116cd3aa4e807e6da421e097ac6bfaed38392aad6560b19091d127a0d9d6	none
+Challenge.Cuts.spare	lean/Cuts.lean	39	db1e116cd3aa4e807e6da421e097ac6bfaed38392aad6560b19091d127a0d9d6	propext, Classical.choice, Quot.sound
+Challenge.Decode.enumerate	lean/Decode.lean	16	d0c99da3468ec17f00c5546c26b1c39012097bd7b0d0fc005e88f85aa8cd9291	propext, Quot.sound
+Challenge.Decode.exactReleased	lean/Decode.lean	67	d0c99da3468ec17f00c5546c26b1c39012097bd7b0d0fc005e88f85aa8cd9291	propext, Classical.choice, Quot.sound
+Challenge.Decode.finiteUse	lean/Decode.lean	37	d0c99da3468ec17f00c5546c26b1c39012097bd7b0d0fc005e88f85aa8cd9291	propext, Classical.choice, Quot.sound
+Challenge.Decode.roundTrip	lean/Decode.lean	48	d0c99da3468ec17f00c5546c26b1c39012097bd7b0d0fc005e88f85aa8cd9291	propext, Classical.choice, Quot.sound
+Challenge.Frontier.attainment	lean/Frontier.lean	64	801b7af80c868a707c789ef34549feeabdbf3ae94a1d8c529a22c3ccb8d8df33	propext, Classical.choice, Quot.sound
+Challenge.Frontier.bankClock	lean/Frontier.lean	132	801b7af80c868a707c789ef34549feeabdbf3ae94a1d8c529a22c3ccb8d8df33	propext, Quot.sound
+Challenge.Frontier.clock	lean/Frontier.lean	9	801b7af80c868a707c789ef34549feeabdbf3ae94a1d8c529a22c3ccb8d8df33	none
+Challenge.Frontier.earlierWorse	lean/Frontier.lean	95	801b7af80c868a707c789ef34549feeabdbf3ae94a1d8c529a22c3ccb8d8df33	propext, Classical.choice, Quot.sound
+Challenge.Frontier.enough	lean/Frontier.lean	14	801b7af80c868a707c789ef34549feeabdbf3ae94a1d8c529a22c3ccb8d8df33	propext, Classical.choice, Quot.sound
+Challenge.Frontier.invalidTransfer	lean/Frontier.lean	84	801b7af80c868a707c789ef34549feeabdbf3ae94a1d8c529a22c3ccb8d8df33	propext, Classical.choice, Quot.sound
+Challenge.Frontier.largest	lean/Frontier.lean	111	801b7af80c868a707c789ef34549feeabdbf3ae94a1d8c529a22c3ccb8d8df33	propext, Quot.sound
+Challenge.Frontier.least	lean/Frontier.lean	20	801b7af80c868a707c789ef34549feeabdbf3ae94a1d8c529a22c3ccb8d8df33	propext, Classical.choice, Quot.sound
+Challenge.Frontier.linear	lean/Frontier.lean	42	801b7af80c868a707c789ef34549feeabdbf3ae94a1d8c529a22c3ccb8d8df33	propext, Classical.choice, Quot.sound
+Challenge.Frontier.loss	lean/Frontier.lean	76	801b7af80c868a707c789ef34549feeabdbf3ae94a1d8c529a22c3ccb8d8df33	propext, Classical.choice, Quot.sound
+Challenge.Frontier.optimumNow	lean/Frontier.lean	137	801b7af80c868a707c789ef34549feeabdbf3ae94a1d8c529a22c3ccb8d8df33	propext, Classical.choice, Quot.sound
+Challenge.Frontier.ratio	lean/Frontier.lean	33	801b7af80c868a707c789ef34549feeabdbf3ae94a1d8c529a22c3ccb8d8df33	propext, Quot.sound
+Challenge.Frontier.replace	lean/Frontier.lean	56	801b7af80c868a707c789ef34549feeabdbf3ae94a1d8c529a22c3ccb8d8df33	propext, Classical.choice, Quot.sound
+Challenge.Game.compress	lean/Evolving.lean	25	9f36aef78bba760a3cda09c7447a3164c9032802d9449bac13c641d65e5b3e28	propext, Classical.choice, Quot.sound
+Challenge.Game.exactHorizon	lean/Evolving.lean	54	9f36aef78bba760a3cda09c7447a3164c9032802d9449bac13c641d65e5b3e28	propext, Classical.choice, Quot.sound
+Challenge.Game.expand	lean/Evolving.lean	44	9f36aef78bba760a3cda09c7447a3164c9032802d9449bac13c641d65e5b3e28	none
+Challenge.Game.inductionSafe	lean/Evolving.lean	62	9f36aef78bba760a3cda09c7447a3164c9032802d9449bac13c641d65e5b3e28	none
+Challenge.Game.late	lean/Evolving.lean	77	9f36aef78bba760a3cda09c7447a3164c9032802d9449bac13c641d65e5b3e28	none
+Challenge.Game.pooling	lean/Evolving.lean	83	9f36aef78bba760a3cda09c7447a3164c9032802d9449bac13c641d65e5b3e28	none
+Challenge.Game.stable	lean/Evolving.lean	68	9f36aef78bba760a3cda09c7447a3164c9032802d9449bac13c641d65e5b3e28	none
+Challenge.Incidence.aggregate	lean/Incidence.lean	15	98e6b9ff09c8421d46f72a502fa1e047cab9c430bfb77044322fc93986469aff	propext, Quot.sound
+Challenge.Incidence.piece	lean/Incidence.lean	12	98e6b9ff09c8421d46f72a502fa1e047cab9c430bfb77044322fc93986469aff	propext, Classical.choice, Quot.sound
+Challenge.Incidence.size4	lean/Incidence.lean	5	98e6b9ff09c8421d46f72a502fa1e047cab9c430bfb77044322fc93986469aff	propext, Quot.sound
+Challenge.Limits.allTasks	lean/Limits.lean	40	a78d707040b549f10d300164f95a0997446a7d7de689ae966f89a91c180f79af	propext, Classical.choice, Quot.sound
+Challenge.Limits.changeTarget	lean/Limits.lean	47	a78d707040b549f10d300164f95a0997446a7d7de689ae966f89a91c180f79af	propext, Classical.choice, Quot.sound
+Challenge.Limits.charge	lean/Limits.lean	57	a78d707040b549f10d300164f95a0997446a7d7de689ae966f89a91c180f79af	propext, Quot.sound
+Challenge.Limits.exactCounts	lean/Limits.lean	6	a78d707040b549f10d300164f95a0997446a7d7de689ae966f89a91c180f79af	propext, Classical.choice, Quot.sound
+Challenge.Limits.extreme	lean/Limits.lean	12	a78d707040b549f10d300164f95a0997446a7d7de689ae966f89a91c180f79af	propext, Classical.choice, Quot.sound
+Challenge.Limits.learningCut	lean/Limits.lean	66	a78d707040b549f10d300164f95a0997446a7d7de689ae966f89a91c180f79af	propext, Quot.sound
+Challenge.Limits.learningUpper	lean/Limits.lean	79	a78d707040b549f10d300164f95a0997446a7d7de689ae966f89a91c180f79af	propext, Quot.sound
+Challenge.Limits.opposite	lean/Limits.lean	26	a78d707040b549f10d300164f95a0997446a7d7de689ae966f89a91c180f79af	propext, Classical.choice, Quot.sound
+Challenge.Limits.shift	lean/Limits.lean	32	a78d707040b549f10d300164f95a0997446a7d7de689ae966f89a91c180f79af	propext
+Challenge.Limits.twoRisks	lean/Limits.lean	19	a78d707040b549f10d300164f95a0997446a7d7de689ae966f89a91c180f79af	propext, Classical.choice, Quot.sound
+Challenge.Preview.backward	lean/Preview.lean	56	4fa8867fe423570a5e3d212066c8477d3d4d58cc86bedf9247d2959a0373d413	propext, Classical.choice, Quot.sound
+Challenge.Preview.congrArgDepPick	lean/Preview.lean	53	4fa8867fe423570a5e3d212066c8477d3d4d58cc86bedf9247d2959a0373d413	Classical.choice
+Challenge.Preview.exactLayers	lean/Preview.lean	89	4fa8867fe423570a5e3d212066c8477d3d4d58cc86bedf9247d2959a0373d413	propext, Classical.choice, Quot.sound
+Challenge.Preview.forward	lean/Preview.lean	26	4fa8867fe423570a5e3d212066c8477d3d4d58cc86bedf9247d2959a0373d413	propext, Quot.sound
+Challenge.Preview.hit	lean/Preview.lean	50	4fa8867fe423570a5e3d212066c8477d3d4d58cc86bedf9247d2959a0373d413	Classical.choice
+Challenge.Selector.advance	lean/Selector.lean	52	8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554	propext, Classical.choice, Quot.sound
+Challenge.Selector.assigned	lean/Selector.lean	64	8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554	propext, Classical.choice, Quot.sound
+Challenge.Selector.bridge	lean/Selector.lean	103	8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554	propext, Classical.choice, Quot.sound
+Challenge.Selector.chain	lean/Selector.lean	166	8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554	propext, Classical.choice, Quot.sound
+Challenge.Selector.cuts	lean/Selector.lean	41	8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554	propext, Classical.choice, Quot.sound
+Challenge.Selector.digit	lean/Selector.lean	122	8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554	propext, Classical.choice, Quot.sound
+Challenge.Selector.exactK	lean/Selector.lean	178	8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554	propext, Classical.choice, Quot.sound
+Challenge.Selector.fits	lean/Selector.lean	100	8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554	propext, Classical.choice, Quot.sound
+Challenge.Selector.found	lean/Selector.lean	24	8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554	propext, Classical.choice, Quot.sound
+Challenge.Selector.fromReleased	lean/Selector.lean	206	8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554	propext, Classical.choice, Quot.sound
+Challenge.Selector.localBase	lean/Selector.lean	139	8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554	propext, Classical.choice, Quot.sound
+Challenge.Selector.localPort	lean/Selector.lean	190	8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554	propext, Classical.choice, Quot.sound
+Challenge.Selector.modulus	lean/Selector.lean	196	8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554	propext, Classical.choice, Quot.sound
+Challenge.Selector.order	lean/Selector.lean	54	8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554	propext, Classical.choice, Quot.sound
+Challenge.Selector.port	lean/Selector.lean	91	8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554	propext, Classical.choice, Quot.sound
+Challenge.Selector.sameA	lean/Selector.lean	106	8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554	propext, Quot.sound
+Challenge.Selector.sameBase	lean/Selector.lean	110	8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554	propext, Classical.choice, Quot.sound
+Challenge.Selector.segment	lean/Selector.lean	148	8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554	propext, Classical.choice, Quot.sound
+Challenge.Selector.selector	lean/Selector.lean	211	8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554	propext, Classical.choice, Quot.sound
+Challenge.Selector.which	lean/Selector.lean	79	8da1668e5db667c24eef427a7d586f606b9834a6b21fa04b51957b4a99f92554	propext, Classical.choice, Quot.sound
+Challenge.Serial.acceleration	lean/Serial.lean	527	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Quot.sound
+Challenge.Serial.accounting	lean/Serial.lean	456	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext
+Challenge.Serial.align	lean/Serial.lean	118	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Classical.choice, Quot.sound
+Challenge.Serial.allRewrites	lean/Serial.lean	516	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Classical.choice, Quot.sound
+Challenge.Serial.ceilCut	lean/Serial.lean	364	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Classical.choice, Quot.sound
+Challenge.Serial.corrupted	lean/Serial.lean	555	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	none
+Challenge.Serial.duration	lean/Serial.lean	71	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Classical.choice, Quot.sound
+Challenge.Serial.endpoint	lean/Serial.lean	135	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Classical.choice, Quot.sound
+Challenge.Serial.exactChecker	lean/Serial.lean	509	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Classical.choice, Quot.sound
+Challenge.Serial.exampleRate	lean/Serial.lean	403	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Classical.choice, Quot.sound
+Challenge.Serial.extend	lean/Serial.lean	257	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Quot.sound
+Challenge.Serial.finiteTrace	lean/Serial.lean	580	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext
+Challenge.Serial.impossibleAudit	lean/Serial.lean	608	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Quot.sound
+Challenge.Serial.improves	lean/Serial.lean	482	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Quot.sound
+Challenge.Serial.invariant	lean/Serial.lean	499	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Classical.choice, Quot.sound
+Challenge.Serial.inverse	lean/Serial.lean	370	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Classical.choice, Quot.sound
+Challenge.Serial.necessary	lean/Serial.lean	334	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Classical.choice, Quot.sound
+Challenge.Serial.noLinearWork	lean/Serial.lean	541	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Quot.sound
+Challenge.Serial.nonnegative	lean/Serial.lean	163	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Classical.choice, Quot.sound
+Challenge.Serial.obstruction	lean/Serial.lean	290	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Classical.choice, Quot.sound
+Challenge.Serial.preserve	lean/Serial.lean	466	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Classical.choice, Quot.sound
+Challenge.Serial.rectangle	lean/Serial.lean	624	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Classical.choice, Quot.sound
+Challenge.Serial.sharp	lean/Serial.lean	309	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Classical.choice, Quot.sound
+Challenge.Serial.span	lean/Serial.lean	99	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Classical.choice, Quot.sound
+Challenge.Serial.splitCut	lean/Serial.lean	350	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Classical.choice, Quot.sound
+Challenge.Serial.splitWorst	lean/Serial.lean	329	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Quot.sound
+Challenge.Serial.stationary	lean/Serial.lean	217	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Classical.choice, Quot.sound
+Challenge.Serial.strictDefeat	lean/Serial.lean	186	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Classical.choice, Quot.sound
+Challenge.Serial.unbounded	lean/Serial.lean	533	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	none
+Challenge.Serial.undetected	lean/Serial.lean	592	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Quot.sound
+Challenge.Serial.weightedLower	lean/Serial.lean	651	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Classical.choice, Quot.sound
+Challenge.Serial.weightedUpper	lean/Serial.lean	637	45733dd0dbc8bd4c5a4d90a2f329cf29de7c8edde0f206937607a6a4b08d1938	propext, Classical.choice, Quot.sound

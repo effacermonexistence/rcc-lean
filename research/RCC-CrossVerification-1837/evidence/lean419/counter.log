@@ -1,0 +1,15 @@
+No.lean:3:2: error: type mismatch
+  Cross.Compare.limitFails
+has type
+  ¬Cross.Compare.covered Cross.Compare.small Cross.Compare.monotone 1 ⋯ : Prop
+but is expected to have type
+  Cross.Compare.covered Cross.Compare.small Cross.Compare.monotone 1 ⋯ : Prop
+No.lean:4:50: error: type mismatch
+  Cross.Compare.strict.right.right
+has type
+  ¬RCC18.Causal.Now Cross.Compare.small : Prop
+but is expected to have type
+  RCC18.Causal.Now Cross.Compare.small : Prop
+No.lean:5:49: error: tactic 'decide' proved that the proposition
+  Wire.demo.cut Wire.demoCap 1 = 5
+is false

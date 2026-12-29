@@ -1,0 +1,12 @@
+RCC17.jointLaw {W X : Type} (v : W → X) (a : W → RCC17.Path) (m : ℕ) (g : RCC16.Stream) (rich : RCC17.Full a)
+  (mo : RCC16.Mono g) (zero : g 0 = 0) :
+  (∃ k, RCC17.Delivery v a g m k fun x => True) ↔
+    (∀ (x : X), ¬RCC17.Pack (fun w => v w = x) a (m + 1)) ∧ Summable (RCC16.term g)
+RCC17.autonomousIff {W X : Type} (v : W → X) (a : W → RCC17.Path) (g : RCC16.Stream) (rich : RCC17.Full a)
+  (mo : RCC16.Mono g) (zero : g 0 = 0) :
+  (∃ k, RCC17.Delivery v a g 1 k fun x => True) ↔ (∀ (w u : W), v w = v u → a w = a u) ∧ Summable (RCC16.term g)
+RCC17.insufficientTotal (k b : ℕ) : ¬∀ (h : ℕ), ∃ g, RCC16.Mono g ∧ g 0 = 0 ∧ g h ≤ b ∧ RCC16.messages g h ≤ k
+'RCC17.jointLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.autonomousIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.insufficientTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.physicalRate' depends on axioms: [propext, Classical.choice, Quot.sound]

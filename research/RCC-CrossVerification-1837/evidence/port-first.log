@@ -1,0 +1,59 @@
+Independent.lean:306:34: error: Type mismatch: After simplification, term
+  initial s.N s.K s.np s.kp
+ has type
+  Budget 1 (s.N * s.K - 1) s.N 0 1 s.K
+but is expected to have type
+  Budget 1 s.H s.N 0 1 s.K
+Independent.lean:306:4: error: (kernel) declaration has metavariables 'Wire.System.seed'
+Independent.lean:350:4: error: Failed to find LCNF signature for Wire.System.seed
+Independent.lean:354:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'state', which is 'noncomputable'
+Independent.lean:355:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'state', which is 'noncomputable'
+Independent.lean:366:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'B', which is 'noncomputable'
+Independent.lean:367:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'B', which is 'noncomputable'
+Independent.lean:376:8: error: (kernel) application type mismatch
+  And.intro (carryOK s cap ok 0)
+argument has type
+  s.carry cap path 0 < (s.B cap 0).u
+but function has type
+  s.carry cap path 0 < s.K →
+    (∀ (j : Nat), s.packet cap path j < s.r.n (s.cut cap j) (s.cut cap (j + 1))) →
+      s.carry cap path 0 < s.K ∧ ∀ (j : Nat), s.packet cap path j < s.r.n (s.cut cap j) (s.cut cap (j + 1))
+Independent.lean:437:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'carry', which is 'noncomputable'
+Independent.lean:478:8: error: (kernel) application type mismatch
+  And.intro (Nat.le_refl (s.cut cap 0))
+argument has type
+  s.cut cap 0 ≤ s.cut cap 0
+but function has type
+  s.cut cap 0 ≤ 0 → 0 < s.cut cap (0 + 1) → s.cut cap 0 ≤ 0 ∧ 0 < s.cut cap (0 + 1)
+'Wire.nextBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wire.System.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wire.System.finiteUse' depends on axioms: [propext, Classical.choice, Quot.sound, System.seed]
+'Wire.System.wireBounds' depends on axioms: [propext, Classical.choice, Quot.sound, System.seed, System.wireBounds]
+'Wire.System.onTime' depends on axioms: [propext, Classical.choice, Quot.sound, System.seed]
+'Wire.System.decoded' depends on axioms: [propext, Classical.choice, Quot.sound, System.seed]
+'Wire.System.observable' depends on axioms: [propext, Classical.choice, Quot.sound, System.seed]
+'Wire.System.covers' depends on axioms: [propext, Classical.choice, Quot.sound, System.covers, System.seed]
+'Wire.binaryTernary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Independent.lean:554:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'B', which is 'noncomputable'
+Independent.lean:563:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'cut', which is 'noncomputable'
+'Wire.System.selector' depends on axioms: [propext, Classical.choice, Quot.sound, covers, seed, wireBounds]
+Independent.lean:602:52: error: `dsimp` made no progress
+Independent.lean:602:4: error: (kernel) declaration has metavariables 'Wire.demo'
+Independent.lean:608:22: error: (kernel) declaration has metavariables 'Wire.demo.eq_1'
+Independent.lean:603:8: error: (kernel) application type mismatch
+  id (Eq.refl true)
+argument has type
+  true = true
+but function has type
+  decide (demo.F 0 + 2 ^ 0 ≤ demo.D 0) = true → decide (demo.F 0 + 2 ^ 0 ≤ demo.D 0) = true
+Independent.lean:618:8: error: (kernel) application type mismatch
+  id (Eq.refl true)
+argument has type
+  true = true
+but function has type
+  decide (demo.H = 1) = true → decide (demo.H = 1) = true
+Independent.lean:624:0: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'System.cut', which is 'noncomputable'
+Independent.lean:625:0: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'System.decode', which is 'noncomputable'
+'Wire.demoCap' depends on axioms: [demo, demoCap]
+'Wire.System.splitPrefix' depends on axioms: [propext]
+'Wire.System.reserveIff' depends on axioms: [propext, Classical.choice, Quot.sound]

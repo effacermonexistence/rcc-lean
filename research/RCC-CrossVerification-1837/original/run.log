@@ -1,0 +1,34 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'Wire.nextBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wire.System.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wire.System.finiteUse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wire.System.wireBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wire.System.onTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wire.System.decoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wire.System.observable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wire.System.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wire.binaryTernary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wire.System.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+(4, 1, 63)
+[0, 2, 2, 7]
+'Wire.demoCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wire.System.splitPrefix' depends on axioms: [propext]
+'Wire.System.reserveIff' depends on axioms: [propext, Quot.sound]
+is false
+Rejected example : Wire.demo.cut Wire.demoCap 1 = 5 := by decide
+is false
+Rejected example : Wire.demo.decode Wire.demoCap (Wire.demo.carry Wire.demoCap Wire.sample 0) (Wire.demo.packet Wire.demoCap Wire.sample) 0 4 = 6 := by decide +kernel
+v1.6 finite schedules (h=12, values 0..7): 50388
+h, schedule, K, bill: 16 flat 4 17
+h, schedule, K, bill: 16 critical 1 97/32
+h, schedule, K, bill: 16 double 1 1505/1024
+h, schedule, K, bill: 256 flat 41 257
+h, schedule, K, bill: 256 critical 1 2561/512
+h, schedule, K, bill: 256 double 1 392705/262144
+h, schedule, K, bill: 4096 flat 593 4097
+h, schedule, K, bill: 4096 critical 1 57345/8192
+h, schedule, K, bill: 4096 double 1 100655105/67108864
+a,b,T,u,v [(0, 4, 9, 1, 82), (4, 13, 729, 82, 195), (13, 26, 6561, 195, 930)]
+a,b,T,u,v [(0, 4, 9, 1, 95), (4, 15, 2187, 95, 2637), (15, 31, 59049, 2637, 11108)]
+critical K=1 first failure (exact integers): 11125
+no extra bits K=1, first five slot counts [2, 1, 2, 1, 0]
