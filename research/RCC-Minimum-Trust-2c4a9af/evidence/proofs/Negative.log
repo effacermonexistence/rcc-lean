@@ -1,0 +1,74 @@
+Negative.lean:2:65: error: type mismatch
+  correct0
+has type
+  ¬Trust.Omissions.goal.Holds Trust.Omissions.flow 1 0 : Prop
+but is expected to have type
+  Trust.Omissions.goal.Holds Trust.Omissions.flow 1 0 : Prop
+Negative.lean:3:85: error: type mismatch
+  correct1
+has type
+  ¬∃ G, (Trust.Panel.captured.relay G).possible Trust.Panel.count.goal 2 0 : Prop
+but is expected to have type
+  ∃ G, (Trust.Panel.captured.relay G).possible Trust.Panel.count.goal 2 0 : Prop
+Negative.lean:4:72: error: type mismatch
+  correct2
+has type
+  ¬Challenge.casualty.goal.Holds Trust.Panel.Stream.ideal 1 0 : Prop
+but is expected to have type
+  Challenge.casualty.goal.Holds Trust.Panel.Stream.ideal 1 0 : Prop
+Negative.lean:5:70: error: type mismatch
+  correct3
+has type
+  ¬Challenge.leak.goal.Holds Trust.Panel.Stream.ideal 1 100 : Prop
+but is expected to have type
+  Challenge.leak.goal.Holds Trust.Panel.Stream.ideal 1 100 : Prop
+Negative.lean:6:70: error: type mismatch
+  correct4
+has type
+  ¬Challenge.late.goal.Holds Trust.Panel.Stream.ideal 100 0 : Prop
+but is expected to have type
+  Challenge.late.goal.Holds Trust.Panel.Stream.ideal 100 0 : Prop
+Negative.lean:7:78: error: type mismatch
+  correct5
+has type
+  ¬(Trust.Omissions.fabric false).possible Trust.Omissions.goal 8 0 : Prop
+but is expected to have type
+  (Trust.Omissions.fabric false).possible Trust.Omissions.goal 8 0 : Prop
+Negative.lean:8:67: error: type mismatch
+  correct6
+has type
+  ¬Intent.workable (Intent.signal 3) (Intent.timing 2 4) : Prop
+but is expected to have type
+  Intent.workable (Intent.signal 3) (Intent.timing 2 4) : Prop
+Negative.lean:9:104: error: type mismatch
+  correct7
+has type
+  ¬Trust.Regime.device Trust.Panel.count 1 0 1 2 1 2 1 1 Trust.Regime.left Trust.Regime.right : Prop
+but is expected to have type
+  Trust.Regime.device Trust.Panel.count 1 0 1 2 1 2 1 1 Trust.Regime.left Trust.Regime.right : Prop
+Negative.lean:10:64: error: type mismatch
+  correct8
+has type
+  ¬(Challenge.fixed 4 4 0).feasible 3 1 1 12 26 3 3 1 : Prop
+but is expected to have type
+  (Challenge.fixed 4 4 0).feasible 3 1 1 12 26 3 3 1 : Prop
+Negative.lean:11:105: error: type mismatch
+  correct9
+has type
+  ¬((∀ (a : Fin 3), Asymmetry.read 0 (Asymmetry.r a) = false) ∧
+      ∀ (b : Fin 3), Asymmetry.read 0 (Asymmetry.s b) = true) : Prop
+but is expected to have type
+  (∀ (a : Fin 3), Asymmetry.read 0 (Asymmetry.r a) = false) ∧
+    ∀ (b : Fin 3), Asymmetry.read 0 (Asymmetry.s b) = true : Prop
+Negative.lean:12:117: error: type mismatch
+  correct10
+has type
+  ¬(Changing.profile WhileChanging.increase WhileChanging.increase 0 (WhileChanging.fast false)).ok 10 100 : Prop
+but is expected to have type
+  (Changing.profile WhileChanging.increase WhileChanging.increase 0 (WhileChanging.fast false)).ok 10 100 : Prop
+Negative.lean:13:77: error: type mismatch
+  correct11
+has type
+  ¬∃ d, ∀ (b : Bool) (r : Trust.Panel.Report (Fin 3)), Trust.Panel.three.can b r → d (r 0) = b : Prop
+but is expected to have type
+  ∃ d, ∀ (b : Bool) (r : Trust.Panel.Report (Fin 3)), Trust.Panel.three.can b r → d (r 0) = b : Prop

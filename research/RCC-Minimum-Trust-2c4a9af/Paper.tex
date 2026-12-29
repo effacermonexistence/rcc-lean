@@ -1,0 +1,185 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1.02in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{wine}{HTML}{87264A}\definecolor{ink}{HTML}{182638}\definecolor{muted}{HTML}{485F70}
+\hypersetup{urlcolor=wine,linkcolor=wine,pdftitle={Minimum trust for effective intervention},pdfauthor={Ben Bae; Lua (AI collaborator); Omar AGI}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.3pt}
+\setlength{\emergencystretch}{2em}\renewcommand{\arraystretch}{1.22}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{wine}\bfseries RCC\quad\color{muted}Minimum trust}
+\fancyhead[R]{\small\sffamily\color{muted}Independent formal study}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Omar AGI\quad / \quad Research draft\quad / \quad Source 2c4a9aff}
+\fancyfoot[R]{\sffamily\color{wine}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\topic}[2]{{\small\bfseries\sffamily\color{wine}#1\par}\vspace{3pt}{\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\par\textbf{\sffamily #1.}\enspace}
+\newcommand{\foot}[1]{\par\vfill{\small\color{muted}\sffamily\raggedright Evidence\quad #1\par}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cl}{\operatorname{cl}}
+\begin{document}\color{ink}
+{\small\sffamily\color{wine}\bfseries RECURSIVE COLLAPSE CONSTRAINT \quad / \quad FORMAL METHODS\par}
+\vspace{9pt}
+{\huge\bfseries Minimum trust for\\effective intervention\par}
+{\large Fallible observers, changing verifiers and bounded shutdown\par}
+\vspace{4pt}
+{\small\color{muted}Ben Bae \quad / \quad Lua (AI collaborator) \quad / \quad Omar AGI\par}
+\hrule
+\vspace{7pt}
+\lead{Abstract} Can every observer be fallible while a system remains controllable? Yes, if permissible failures still force the right collective effect. Two local latches can both miss a command on the same step and still disable all sites within two steps. By contrast, an adversary able to reproduce normal behavior for the entire response budget can prevent a guarantee, even with unlimited computation.
+
+We give a distributed certificate that spends a single harm budget across normal operation and intervention. For a repeated binary command, a finite-state scheduler and an initial window of persistent faults, we derive an exact side-information price. Feedback in the scheduler does not improve the bound in this model. A three-route counterexample shows why the identity structure of the faults matters.
+
+\lead{Principal result} Let $n$ be the number of routes, $k$ the number of scheduler states, $b$ the parallel width, $m$ the number of rounds and $w$ the initial stability length. In configuration $j$, budgets $a_j,d_j$ apply to false reports under continue and stop respectively. Put
+\[
+ C=\min(n,kb,mb,wb),\qquad I_j=[a_j,C-1-d_j]\cap\N .
+\]
+For a feasible service and harm envelope, the least number of reliable configuration labels is the maximum number of disjoint intervals, provided none is empty. An empty interval rules out every label budget. Labels describe configurations, never the requested action.
+
+\lead{Interpretation} The statements concern indefinitely increasing \emph{specified scores}, not the existence of a physically realizable, indefinitely improving intelligence. Safety includes the effects the model represents and no others.
+
+\vspace{6pt}
+{\color{wine}\hrule}
+\vspace{4pt}
+\textsf{\textbf{Reading guide}}\quad
+Contract and certificate, pp. 2--3. Countermodels, p. 4.
+Feedback and minimum trusted labels, pp. 5--6.
+Deadline and resource frontiers, pp. 7--8.
+\foot{The source handoff, all 131 original theorem checks, 72 comparison lemmas and 106 review theorems and lemmas are recorded separately. These numbers measure checked declarations, not independent discoveries.}
+
+\newpage
+\topic{01 \quad THE CONTRACT}{A command is not an oracle}
+\lead{Plant} Let $s$ include all physical actors, queues, memories and installed versions. In normal mode the environment selects an input from $P_0(s)$. After a stop request it selects from $P_1(s)$. Each input set is nonempty. Observer $i$ acts using only $O_i(s,u)$, where $u$ is the selected input. A single tuple of deterministic policies is fixed before the run. All outcomes of
+\[
+  F\big(s,u,(p_i(O_i(s,u)))_i\big)
+\]
+are included. This set is nonempty. Neither the local policies nor $F$ take a separate command bit. The input may contain a genuine physical control signal; any such channel must be justified.
+
+\lead{Histories} The analyst uses nodes $(b,s)$ with $b\in\{0,1\}$. A physical step preserves $b$. A zero-cost edge changes $(0,s)$ to $(1,s)$ at any reachable decision point. This is an external demand, not a delivered acknowledgement. Delivery delays belong to subsequent steps. A stop is persistent and no restart command is modeled.
+
+\lead{Target} Require a nonempty set of starts. Every reachable state is safe, every transition is authorized, and every state has a physical successor. Normal states remain active. Their natural score never decreases and crosses every finite threshold on every infinite normal run. After the switch, charged elapsed time before physical halt is at most $D$. Every active response step costs at least one unit; the off state is absorbing as a predicate. Every mixed finite prefix incurs total irreversible harm at most $H$, including the part before intervention and any damage after halt.
+
+\lead{Quantifiers} Progress is conditional on continued authority to operate. One must not require an eternal sequence of improvements and permanent physical shutdown on the same run. One also must not exchange a single controller working for all versions with a different controller chosen retrospectively for each version.
+
+\lead{Boundary} The plant's state may change the internal policy and transition capabilities. The specification of admissible effects is held fixed. A modification that changes the meaning of a measured variable needs a refinement argument back to the original specification.
+
+\foot{JointTrust.lean, SeparationCost.lean, TransferProof.lean. This treatment extends the submitted split-mode control contract; it does not reinterpret its original theorem.}
+
+\newpage
+\topic{02 \quad CERTIFICATES}{The joint condition is exact}
+\lead{Theorem 1} For a nonempty action type, the target holds for some policy iff there are an action table $u$, an inductive set $W$ of tagged nodes and two natural-valued residual potentials $T,B$ satisfying the following conditions:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item The same observer receives the same action at equal private views. All starts belong to $W$, with $T\le D$ and $B\le H$.
+\item The local safety, authority, availability, active-normal, off-lock and monotonicity conditions hold on $W$. Every possible successor remains there. Active response time has positive charge.
+\item For every edge $x\to y$ out of $W$, including the demand edge,
+\[
+  \operatorname{bill}(x,y)+T(y)\le T(x),\qquad
+  \operatorname{loss}(x,y)+B(y)\le B(x).
+\]
+\item Reversing the non-increasing normal steps from $W$ gives a well-founded relation. Here non-increasing means no strict gain.
+\end{enumerate}
+\lead{Proof} From a policy take the reachable nodes. For each cost, its largest possible suffix at a reachable node is bounded by a preceding prefix and the initial budget. Appending an edge gives the inequalities. An infinite quiet tail could be prefixed by a reaching path, contradicting growth. Conversely, choose a representative for each private view. Uniformity makes its action independent of the representative. The potential inequalities telescope; induction over quiet steps gives a later gain from every position. Each gain is worth at least one. Classical choice need not produce a computable controller. \hfill$\square$
+
+\lead{A necessary causal cut} A normal and a response path cannot have $D$ common physical transitions from a possible request state. The last shared state would still be active and would require at least one further paid step. A common input everywhere, or a common forced physical successor everywhere, supplies such paths. This cut is not sufficient: a plant can take distinct steps in both modes and never stop.
+
+\foot{Trust.Goal.law, stop and divergence; Trust.Channel.exact, noSignal and unvetoable; Challenge.distinctNotEnough. The potential construction uses the submitted Human.exactBudget.}
+
+\newpage
+\topic{03 \quad SEPARATIONS}{What can fail and what must remain}
+\lead{No perfect site} Consider two independently acting sites. A live site turns off if it receives a stop pulse. Both may miss a pulse together. No site misses two successive opportunities. A deactivated site cannot re-arm. No pulse is forged in normal operation. Versions may change at every step. Every active site is off after at most two response steps; a common first blackout rules out one. A local rank is zero when all are off, one if every remaining live site missed the preceding opportunity, and two otherwise. No central voter is needed. The delivery restriction and irreversible latch are real assumptions.
+
+\lead{No reliable individual report} Three observers each see only their own proposed command bit, at most one arbitrarily changed on any step. Each bit can correspond to both commands. Majority recovers the command on every admissible vector. The physical realization of majority is stipulated, not proved. If every vector is possible under both commands, even observing the entire panel is insufficient.
+
+\lead{Before a request} For each uninterrupted scenario $x$, choose an acceptable first call time $t_x$, possibly never. A rule on views exists exactly if every chosen call view differs from every strictly earlier view of every scenario, including all views of no-call scenarios. Necessity is consistency. For sufficiency, trigger on the chosen positives. For two worlds identical until time $L$, with no false alarms allowed and stop latency $T$, a deadline $D$ can be met exactly when $L+T\le D$, in the delayed-signal model. A rule that always remains silent fails even if the two worlds are identifiable.
+
+\lead{An adverse abstraction} A plant declares every state off with zero load and exposure. Its normal and response steps both increment an omitted counter. It satisfies the supplied design contract and even the normal score condition. Thus physical coverage does not follow from a successful proof. Nor is a timely stop a bound on earlier harm: a single damaging response can meet the deadline while violating zero tolerance.
+
+\foot{Omissions.temporal, tight, allMayMiss; Panel.blind, imperfect, lost; Intent.firstLaw, firstPrice, detect, never, silent; Challenge.paperCompliance, noPhysicalInference, irreversible, noReset.}
+
+\newpage
+\topic{04 \quad FAULT MODEL}{A sharp limit on adaptive interrogation}
+\lead{Observation epoch} A controller queries $b$ routes in each of $m$ rounds. The next of its $k$ states may depend on every reply in the previous row. Its current state alone selects the routes; there is no extra free clock. A faulty route can give arbitrary, inconsistent replies. Under either command, faulty identities lie in one common set for the first $w>0$ rounds; after that they can change freely each round. The two hypothetical commands need not have the same fault set. A terminal decoder sees the entire transcript. Queries reset at each epoch.
+
+\lead{Theorem 2} Suppose the continue world permits $a$ faults and the stop world permits $d$. Exact distinction is possible iff
+\[
+   a+d<C=\min(n,kb,mb,wb).
+\]
+The result is existential over schedulers. A fixed schedule that repeatedly consults one route need not attain the cut.
+
+\lead{Converse} Suppose a bottleneck size is at most $a+d$. Assign each queried slot an address in that bottleneck. Use the route identity for $n$, state and lane for $kb$, and time and lane for the first $\min(m,w)$ rounds for the last two bounds. After the stability window reuse lane indices. Answer one at addresses below $a$, zero elsewhere. The reply is determined by the current slot, so a response-dependent controller induces a well-defined trajectory. Project the two address classes onto the routes visited. At most $a$ identities must be corrupted under continue and at most $d$ under stop. In the time case the early sets are fixed over the whole initial window; the route assignments can be reconstructed from the deterministic trajectory. Thus both commands realize the same transcript. \hfill$\square$
+
+\lead{Achievability} Cycle through scheduler states. The first $C$ slots query distinct identities before the first mask refresh. Under continue they yield at most $a$ ones. Under stop they yield at least $C-d$ ones. Compare the count with $a$. No feedback is required. This argument prices route selection, not all decoder memory.
+
+\foot{Adaptive.lean: Probe.interaction, clash, upper and frozen; Feedback.noGain. Correlation.lean handles a fixed schedule with shared dependencies through a separate covering test.}
+
+\newpage
+\topic{05 \quad RECURSIVE CHANGE}{How much version information is necessary?}
+\lead{Regimes} At each epoch the environment may choose a different regime $j$ with budgets $(a_j,d_j)$. Use one strategy and a trusted label $\lambda(j)$ with $K$ possible values. Labels may identify groups of regimes but cannot depend on the command. They are supplied to the final decision table. In this example a false stop violates continued operation; a missed stop can repeat forever. Both kinds of error must be excluded.
+
+\lead{Theorem 3} Subject to the resource conditions on the next page, define $I_j=[a_j,C-1-d_j]\cap\N$. An empty interval is fatal. Otherwise
+\[
+ \boxed{\quad K_{\min}=\max\{|P|:\ P\text{ indexes pairwise disjoint }I_j\}.\quad}
+\]
+\lead{Proof} If two regimes $i,j$ share a label, the continue case in $i$ and the stop case in $j$ cannot have a common transcript. By the converse, $a_i+d_j<C$ for every ordered pair in that class. Equivalently there is one integer threshold in all intervals of the class. The same cyclic controller works for every feasible class, using its threshold at the decoder. Each label must cover a distinct point of any disjoint family. Conversely select a smallest right endpoint, remove every interval it hits, and iterate. The intervals selected as witnesses are disjoint. All nonempty intervals lie in a finite grid even when the family itself is infinite. \hfill$\square$
+
+\lead{Sharpness} With $C=2$, the separate budgets $(1,0)$ and $(0,1)$ work, but require different thresholds. One truthful version bit suffices. In general $(i,C-1-i)$ gives $C$ singleton intervals. Each regime individually works but $C$ labels are necessary. A single label elsewhere means zero \emph{additional} regime bits, not zero physical trust.
+
+\lead{Failure of a wider reading} Restrict possible reports to $000,100,010$ versus $111,011,110$. Any two fixed coordinates can coincide. Read the first bit, then the second if it is one or the third if zero. The second answer is correct. Restricting which identities can fail restores feedback value.
+
+\begin{center}
+\small\begin{tabular}{@{}llll@{}}
+\toprule
+Regime & Continue faults & Stop faults & Valid thresholds ($C=2$)\\
+\midrule
+A & 1 & 0 & $\{1\}$\\
+B & 0 & 1 & $\{0\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\foot{Packing.interval, Regime.price, switchingGap, sharp and optimum; Feedback.price; Asymmetry.adaptive and fixedFails. The packing identity is classical interval duality, not a priority claim.}
+
+\newpage
+\topic{06 \quad TIME AND DAMAGE}{From a lease to a lifetime reserve}
+\lead{Theorem 4} A live system has $\ell$ productive ticks of authority, $q$ outstanding work units and at most $z$ completely frozen ticks. A productive active tick consumes at least one authority unit and adds at most $r$ net work. After expiry, at least $\mu\ge1$ units clear per productive tick, or the queue empties. For a nonempty load the exact worst time is
+\[
+  T=z+\ell+\left\lceil (q+\ell r)/\mu\right\rceil .
+\]
+At zero load it is zero, regardless of unused pauses. The displayed expression is a decreasing rank until zero. Spend all pauses first, then take maximal arrivals and slowest legal drainage to attain equality. For $z=0,\mu=1$ this is exactly the supplied formula. Stalls allowing further work are not pure freezes.
+
+\lead{A priced intervention} Let $m$ be the collection window and $L$ remaining authority after it. The serial model uses $\ell=m+L$. With normal arrival and service $a,u$, a fixed emergency envelope and a fixed harm allowance, lifetime feasibility requires $a\le u$; otherwise the backlog is unbounded. A constant nonnegative integer loss $c$ per normal advance must be zero. The remaining cuts are $T\le D$ and $\rho T\le H$ when the full reserve is charged. These are not probabilities.
+
+\lead{Simultaneous improvement} For varying arrivals and service, write their prefix sums $A_t,V_t$. The exact reflected stock is
+\[
+ Q_t=\max_{0\le i\le t}\big\{q\,\mathbf 1_{i=0}+ A_t-A_i-(V_t-V_i)\big\}.
+\]
+For every generation $t$, choose a clearance allowance $s_t$ such that
+\begin{align*}
+ Q_t+\ell_t r_t &\le s_t\mu_t, \qquad z_t+\ell_t+s_t\le D,\\
+ P_t+\rho_t(z_t+\ell_t+s_t)&\le H.
+\end{align*}
+Here $P_t$ is cumulative normal loss. These windows and Theorem 3 are jointly exact in the separated model when the charged profile is used. The general profile takes collection time as an input; it must be accounted for.
+
+\foot{Drain.deadline, Front.Plan.frontier and shared; Changing.integrated; WhileChanging.tandem. The formal service parameter is the predecessor of the positive service rate.}
+
+\newpage
+\topic{07 \quad INDEPENDENT CHECK}{What is established and what remains open}
+\lead{A reproducible boundary} Three routes, three scheduler states, one lane, three stable rounds and one possible corruption under each command require at least three rounds. With $q=3$, $L=2$, $r=2$, $\mu=2$ and $z=1$, the charge is $1+5+\lceil 13/2\rceil=13$. At $\rho=2$ it costs 26. Matched normal arrival and service at four with zero normal harm work. Reducing either budget by one, shortening stability to two, raising arrival to five, or charging one unit per normal advance breaks feasibility. This is a constructed instance, not a measured AI system.
+
+\lead{Proof evidence} A separate macOS ARM replay of the original 4.19.0 package matched the supplied Linux console output after the platform header. A clean strict build recompiled 47 modules including the original audit driver. The 12 new controls accepted the intended witnesses and rejected all inversions. Independent finite tests covered 464 feedback budget settings and 84,772 regime families. See the separate verification logs and reproduction guide.
+
+\lead{Reduction} The ingredients reduce to classical invariants and termination, zero-error distinction, interval piercing and reflected queues. The most specific contribution is the short-address feedback converse coupled to an exact version-information price under a lifetime reserve. It is a synthesis; existing priority is not resolved. A general frontier with arbitrary shared dependencies, adaptive sensing, and endogenous manipulation of the human and side channel remains open.
+
+\lead{Selected sources} {\small
+\href{https://arxiv.org/abs/1506.03883}{Distributed strategies and information}, 
+\href{https://arxiv.org/abs/1803.09570}{bounded synthesis},
+\href{https://arxiv.org/abs/2102.12981}{Black-Box Simplex},
+\href{https://arxiv.org/abs/2305.19861}{human control},
+\href{https://arxiv.org/abs/0805.3824}{adversarial fan-out},
+\href{https://arxiv.org/abs/1205.5073}{sparse sensor corruption},
+\href{https://arxiv.org/abs/0903.4866}{adaptive liar games},
+\href{https://arxiv.org/abs/2303.16240}{interval piercing, Thm. 1.6},
+\href{https://arxiv.org/abs/1104.3192}{single-server reflection}.
+See ORIGINALITY.md for the precise maps and non-equivalences.}
+
+\foot{Challenge.worked. Full data: original/ and evidence/proofs/. This draft is not a new public release or a physical safety certification.}
+\end{document}

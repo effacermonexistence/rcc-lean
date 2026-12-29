@@ -1,0 +1,1096 @@
+Team.Game (S I V A : Type) : Type
+Team.Reach {S : Type} (init : S → Prop) (r : S → S → Prop) : S → Prop
+Team.Run {S : Type} (init : S → Prop) (r : S → S → Prop) (f : Nat → S) : Prop
+Team.Often {S : Type} (gain : S → S → Prop) (f : Nat → S) : Prop
+Team.Quiet {S : Type} (W : S → Prop) (r gain : S → S → Prop) (y x : S) : Prop
+Team.accOfNoChain {S : Type} (r : S → S → Prop) (h : ¬∃ f, ∀ (n : Nat), r (f (n + 1)) (f n)) : WellFounded r
+Team.prefixing {S : Type} {init : S → Prop} {r gain : S → S → Prop}
+  (h : ∀ (f : Nat → S), Team.Run init r f → Team.Often gain f) {x : S} (p : Team.Reach init r x) (f : Nat → S) :
+  f 0 = x → (∀ (n : Nat), r (f n) (f (n + 1))) → Team.Often gain f
+Team.noQuiet {S : Type} {init : S → Prop} {r gain : S → S → Prop}
+  (h : ∀ (f : Nat → S), Team.Run init r f → Team.Often gain f) : WellFounded (Team.Quiet (Team.Reach init r) r gain)
+Team.recurrent {S : Type} {init W : S → Prop} {r gain : S → S → Prop} (a : ∀ (s : S), init s → W s)
+  (cl : ∀ (s t : S), W s → r s t → W t) (wf : WellFounded (Team.Quiet W r gain)) (f : Nat → S) (p : Team.Run init r f) :
+  Team.Often gain f
+Team.Game.play {S I V A : Type} (d : Team.Game S I V A) (p : I → V → A) (s : S) (i : I) : A
+Team.Game.edge {S I V A : Type} (d : Team.Game S I V A) (u : S → I → A) (s t : S) : Prop
+Team.Game.wins {S I V A : Type} (d : Team.Game S I V A) (p : I → V → A) : Prop
+Team.Game.Cert {S I V A : Type} (d : Team.Game S I V A) (W : S → Prop) (u : S → I → A) : Prop
+Team.Game.extract {S I V A : Type} (d : Team.Game S I V A) {p : I → V → A} (h : d.wins p) :
+  d.Cert (Team.Reach d.initial (d.edge (d.play p))) (d.play p)
+Team.Game.localize {S I V A : Type} (d : Team.Game S I V A) [Nonempty A] {W : S → Prop} {u : S → I → A}
+  (c : d.Cert W u) : ∃ p, ∀ (s : S), W s → d.play p s = u s
+Team.Game.implement {S I V A : Type} (d : Team.Game S I V A) [Nonempty A] {W : S → Prop} {u : S → I → A}
+  (c : d.Cert W u) : ∃ p, d.wins p
+Team.Game.exactLaw {S I V A : Type} (d : Team.Game S I V A) [Nonempty A] : (∃ p, d.wins p) ↔ ∃ W u, d.Cert W u
+Team.Unbounded {S : Type} (score : S → Nat) (f : Nat → S) : Prop
+Team.growth {S : Type} (m : S → Nat) (f : Nat → S) (mono : ∀ (n : Nat), m (f n) ≤ m (f (n + 1))) :
+  Team.Often (fun s t => m s < m t) f ↔ Team.Unbounded m f
+Team.Game.Growing {S I V A : Type} (d : Team.Game S I V A) (m : S → Nat) (p : I → V → A) : Prop
+Team.Game.along {S I V A : Type} (d : Team.Game S I V A) {p : I → V → A} {f : Nat → S}
+  (r : Team.Run d.initial (d.edge (d.play p)) f) (n : Nat) : Team.Reach d.initial (d.edge (d.play p)) (f n)
+Team.Game.growthLaw {S I V A : Type} (d : Team.Game S I V A) [Nonempty A] (m : S → Nat)
+  (defn : ∀ (s t : S), d.gain s t ↔ m s < m t) :
+  (∃ p, d.Growing m p) ↔ ∃ W u, d.Cert W u ∧ ∀ (s t : S), W s → d.edge u s t → m s ≤ m t
+Team.Game.stall {S I V A : Type} (d : Team.Game S I V A) {x : S} (a : d.initial x) (b : ∀ (u : I → A), d.step x u x)
+  (n : ¬d.gain x x) : ¬∃ p, d.wins p
+Human.Spend {S : Type} (r : S → S → Prop) (cost : S → S → Nat) (s : S) : S → Nat → Prop
+Human.append {S : Type} {r : S → S → Prop} {c : S → S → Nat} {s x y : S} {m n : Nat} (p : Human.Spend r c s x m)
+  (q : Human.Spend r c x y n) : Human.Spend r c s y (m + n)
+Human.Bounded {S : Type} (X : S → Prop) (r : S → S → Prop) (c : S → S → Nat) (b : S → Nat) : Prop
+Human.Rank {S : Type} (X : S → Prop) (r : S → S → Prop) (c : S → S → Nat) (b v : S → Nat) : Prop
+Human.largest (P : Nat → Prop) (h : P 0) (b : Nat) (ub : ∀ (i : Nat), P i → i ≤ b) : ∃ k, P k ∧ ∀ (i : Nat), P i → i ≤ k
+Human.suffixMax {S : Type} {r : S → S → Prop} {c : S → S → Nat} {s : S} {X : S → Prop} {b : S → Nat}
+  (h : Human.Bounded X r c b) (a : Team.Reach X r s) :
+  ∃ k, (∃ t, Human.Spend r c s t k) ∧ ∀ (i : Nat), (∃ t, Human.Spend r c s t i) → i ≤ k
+Human.exactBudget {S : Type} (X : S → Prop) (r : S → S → Prop) (c : S → S → Nat) (b : S → Nat) :
+  Human.Bounded X r c b ↔ ∃ v, Human.Rank X r c b v
+Human.byDeadline {S : Type} {r : S → S → Prop} {c : S → S → Nat} {X : S → Prop} {b : S → Nat} {halt : S → Prop}
+  (h : Human.Bounded X r c b) (pos : ∀ (s t : S), r s t → ¬halt s → 1 ≤ c s t) (f : Nat → S) (a : X (f 0))
+  (e : ∀ (i : Nat), r (f i) (f (i + 1))) : ∃ i, i ≤ b (f 0) ∧ halt (f i)
+Human.Plant (S I V A O B : Type) : Type
+Human.Plant.react {S I V A O B : Type} (d : Human.Plant S I V A O B) (q : O → B) (s t : S) : Prop
+Human.Plant.rules {S I V A O B : Type} (d : Human.Plant S I V A O B) (q : O → B) (s : S) : Prop
+Human.Plant.ready {S I V A O B : Type} (d : Human.Plant S I V A O B) (X : S → Prop) (q : O → B) : Prop
+Human.Plant.region {S I V A O B : Type} (d : Human.Plant S I V A O B) (p : I → V → A) : S → Prop
+Human.Plant.control {S I V A O B : Type} (d : Human.Plant S I V A O B) : Prop
+Human.Plant.witness {S I V A O B : Type} (d : Human.Plant S I V A O B) : Prop
+Human.Plant.shrink {S I V A O B : Type} (d : Human.Plant S I V A O B) {X Y : S → Prop} {q : O → B} (h : d.ready X q)
+  (sub : ∀ (s : S), Y s → X s) : d.ready Y q
+Human.Plant.law {S I V A O B : Type} (d : Human.Plant S I V A O B) [Nonempty A] : d.control ↔ d.witness
+Human.Plant.stops {S I V A O B : Type} (d : Human.Plant S I V A O B) {X : S → Prop} {q : O → B} (h : d.ready X q)
+  (f : Nat → S) (a : X (f 0)) (e : ∀ (i : Nat), d.react q (f i) (f (i + 1))) :
+  ∃ i, i ≤ d.deadline (f 0) ∧ ∀ (j : Nat), i ≤ j → d.halted (f j)
+Human.Boundary.Params : Type
+Human.Boundary.elapsed (p : Human.Boundary.Params) (n : Nat) : Nat
+Human.Boundary.load (p : Human.Boundary.Params) (n : Nat) : Nat
+Human.Boundary.normal : Team.Game Nat Unit Unit Unit
+Human.Boundary.model (p : Human.Boundary.Params) : Human.Plant Nat Unit Unit Unit Unit Unit
+Human.Boundary.Fits (p : Human.Boundary.Params) (n : Nat) : Prop
+Human.Boundary.reached (p : Human.Boundary.Params) (a : Unit → Unit → Unit) (n : Nat) :
+  (Human.Boundary.model p).region a (n + 1)
+Human.Boundary.frontier (p : Human.Boundary.Params) :
+  (Human.Boundary.model p).control ↔ ∀ (n : Nat), Human.Boundary.Fits p n
+Human.Boundary.rateBound (p : Human.Boundary.Params) (n : Nat) :
+  Human.Boundary.Fits p n ↔
+    Human.Boundary.elapsed p n ≤ p.limit n ∧
+      p.pending n ≤ p.slack n ∧ p.rate n ≤ (p.slack n - p.pending n) / Human.Boundary.elapsed p n
+Human.Boundary.flat (lag pending rate limit slack : Nat) : Human.Boundary.Params
+Human.Boundary.exactLimit {lag pending limit slack : Nat} (a : lag + 1 ≤ limit) (b : pending ≤ slack) (rate : Nat) :
+  (Human.Boundary.model (Human.Boundary.flat lag pending rate limit slack)).control ↔
+    rate ≤ (slack - pending) / (lag + 1)
+Human.Boundary.equalityWorks : (Human.Boundary.model (Human.Boundary.flat 3 2 4 4 18)).control
+Human.Boundary.oneMoreFails : ¬(Human.Boundary.model (Human.Boundary.flat 3 2 5 4 18)).control
+Human.Boundary.loss (p : Human.Boundary.Params) (n : Nat) (h : ¬Human.Boundary.Fits p n) :
+  ¬(Human.Boundary.model p).control
+Human.Boundary.firstFailure (p : Human.Boundary.Params) (bad : ¬(Human.Boundary.model p).control) :
+  ∃ n, ¬Human.Boundary.Fits p n ∧ ∀ (j : Nat), j < n → Human.Boundary.Fits p j
+Human.Boundary.queue (q r v : Nat) : Nat → Nat
+Human.Boundary.flow (q r v t d m : Nat) : Human.Boundary.Params
+Human.Boundary.accumulation (q r v n : Nat) (h : v ≤ r) : Human.Boundary.queue q r v n = q + n * (r - v)
+Human.Boundary.drains (q r v n : Nat) (h : r ≤ v) : Human.Boundary.queue q r v n ≤ q
+Human.Boundary.sustainable (q r v t d m : Nat) :
+  (Human.Boundary.model (Human.Boundary.flow q r v t d m)).control ↔ t + 1 ≤ d ∧ q + r * (t + 1) ≤ m ∧ r ≤ v
+Human.Boundary.maxFlow (q r v t d m : Nat) (a : t + 1 ≤ d) (b : q ≤ m) :
+  (Human.Boundary.model (Human.Boundary.flow q r v t d m)).control ↔ r ≤ min v ((m - q) / (t + 1))
+Human.Boundary.crossing (q r v t d m n : Nat) (a : t + 1 ≤ d) (b : q + r * (t + 1) ≤ m) (k : v < r) :
+  Human.Boundary.Fits (Human.Boundary.flow q r v t d m) n ↔ n ≤ (m - (q + r * (t + 1))) / (r - v)
+Human.Boundary.first (q r v t m : Nat) : Nat
+Human.Boundary.firstLost (q r v t d m : Nat) (a : t + 1 ≤ d) (b : q + r * (t + 1) ≤ m) (k : v < r) :
+  ¬Human.Boundary.Fits (Human.Boundary.flow q r v t d m) (Human.Boundary.first q r v t m) ∧
+    ∀ (i : Nat), i < Human.Boundary.first q r v t m → Human.Boundary.Fits (Human.Boundary.flow q r v t d m) i
+Human.Boundary.worked :
+  ¬Human.Boundary.Fits (Human.Boundary.flow 2 4 3 3 4 23) 6 ∧
+    ∀ (n : Nat), n < 6 → Human.Boundary.Fits (Human.Boundary.flow 2 4 3 3 4 23) n
+Human.Plant.firstOK {S I V A O B : Type} (d : Human.Plant S I V A O B) (s : S) (b : B) : Prop
+Human.Plant.necessaryFirst {S I V A O B : Type} (d : Human.Plant S I V A O B) {X : S → Prop} {q : O → B}
+  (h : d.ready X q) {s : S} (a : X s) : d.firstOK s (q (d.seen s))
+Human.Plant.blindPair {S I V A O B : Type} (d : Human.Plant S I V A O B) {s t : S} (a : d.normal.initial s)
+  (b : d.normal.initial t) (same : d.seen s = d.seen t) (conflict : ∀ (u : B), d.firstOK s u → ¬d.firstOK t u) :
+  ¬d.control
+Human.Plant.ignores {S I V A O B : Type} (d : Human.Plant S I V A O B) {s : S} (a : d.normal.initial s)
+  (live : ¬d.halted s) (refuse : ∀ (b : B), d.response s b s) : ¬d.control
+Human.Plant.timed {S I V A O B : Type} (d : Human.Plant S I V A O B) (D : Nat) : Human.Plant S I V A O B
+Human.Plant.relax {S I V A O B : Type} (d : Human.Plant S I V A O B) {D E : Nat} (le : D ≤ E)
+  (h : (d.timed D).control) : (d.timed E).control
+Human.Plant.peak {S I V A O B : Type} (d : Human.Plant S I V A O B) (D : Nat) : Prop
+Human.Plant.optimum {S I V A O B : Type} (d : Human.Plant S I V A O B) [Nonempty A] :
+  (∀ (D : Nat), ¬(d.timed D).control) ∨
+    ∃ k, d.peak k ∧ (∀ (j : Nat), j < k → ¬d.peak j) ∧ ∀ (D : Nat), (d.timed D).control ↔ k ≤ D
+Interlock.Controller (n k b : Nat) : Type
+Interlock.Controller.atTick {n k b : Nat} (c : Interlock.Controller n k b) : Nat → Nat
+Interlock.Controller.inside {n k b : Nat} (c : Interlock.Controller n k b) (i : Nat) : c.atTick i < k
+Interlock.hits {n k b : Nat} (c : Interlock.Controller n k b) (D : Nat) (F : Nat → List Nat) : Prop
+Interlock.fixed {n k b : Nat} (c : Interlock.Controller n k b) (D f : Nat) : Prop
+Interlock.moving {n k b : Nat} (c : Interlock.Controller n k b) (D f : Nat) : Prop
+Interlock.missing {a : Nat} {L : List Nat} (h : L.length ≤ a) : ∃ i, i ≤ a ∧ ¬i ∈ L
+Interlock.collect (g : Nat → Nat → Nat) (m b : Nat) : List Nat
+Interlock.collectLen (g : Nat → Nat → Nat) (m b : Nat) : (Interlock.collect g m b).length = m * b
+Interlock.collected {b : Nat} (g : Nat → Nat → Nat) {m i j : Nat} (a : i < m) (h : j < b) :
+  g i j ∈ Interlock.collect g m b
+Interlock.lower {n k b D f : Nat} {c : Interlock.Controller n k b} (h : Interlock.fixed c D f) :
+  f < n ∧ f < k * b ∧ f < D * b
+Interlock.rotate (n k b : Nat) (pn : 0 < n) (pk : 0 < k) : Interlock.Controller n k b
+Interlock.tick {n k b : Nat} (pn : 0 < n) (pk : 0 < k) (i : Nat) (h : i < k) :
+  (Interlock.rotate n k b pn pk).atTick i = i
+Interlock.staticLaw (n k b D f : Nat) : (∃ c, Interlock.fixed c D f) ↔ f < n ∧ f < k * b ∧ f < D * b
+Interlock.movingLaw (n k b D f : Nat) : (∃ c, Interlock.moving c D f) ↔ 0 < k ∧ 0 < D ∧ f < n ∧ f < b
+Interlock.stable {n k b : Nat} (c : Interlock.Controller n k b) (D f w : Nat) : Prop
+Interlock.stableLaw (n k b D f w : Nat) (pw : 0 < w) :
+  (∃ c, Interlock.stable c D f w) ↔ f < n ∧ f < k * b ∧ f < D * b ∧ f < w * b
+Interlock.ticks (D M time risk : Nat) : Nat
+Interlock.joint (n k b f w D M time risk : Nat) (pw : 0 < w) (pb : 0 < b) (pt : 0 < time) (pr : 0 < risk) :
+  (∃ c, Interlock.stable c (Interlock.ticks D M time risk) f w) ↔
+    f < n ∧ f / b + 1 ≤ k ∧ f / b + 1 ≤ w ∧ (f / b + 1) * time ≤ D ∧ (f / b + 1) * risk ≤ M
+Interlock.lifetime (n k b : Nat) (D f w : Nat → Nat) : Prop
+Interlock.lifetimeLaw (n k b : Nat) (D f w : Nat → Nat) (pw : ∀ (g : Nat), 0 < w g) :
+  Interlock.lifetime n k b D f w ↔ ∀ (g : Nat), f g < n ∧ f g < k * b ∧ f g < D g * b ∧ f g < w g * b
+Interlock.cap (n k b D w : Nat) : Nat
+Interlock.threshold (n k b D f w : Nat) (pw : 0 < w) : (∃ c, Interlock.stable c D f w) ↔ f < Interlock.cap n k b D w
+Interlock.finiteData (H : Nat) :
+  ∃ f g,
+    (∀ (i : Nat), i < H → f i = g i) ∧
+      (Interlock.lifetime 3 3 1 (fun x => 3) f fun x => 3) ∧ ¬Interlock.lifetime 3 3 1 (fun x => 3) g fun x => 3
+Interlock.erosion (n k b D w f e i : Nat) (pw : 0 < w) (a : f < Interlock.cap n k b D w) (u : 0 < e) :
+  (∃ c, Interlock.stable c D (f + i * e) w) ↔ i ≤ (Interlock.cap n k b D w - 1 - f) / e
+Interlock.fired {n k b : Nat} (c : Interlock.Controller n k b) (F : Nat → List Nat) (t : Nat) : Prop
+Interlock.latched {n k b : Nat} (c : Interlock.Controller n k b) (F : Nat → List Nat) : Nat → Prop
+Interlock.latchLaw {n k b : Nat} (c : Interlock.Controller n k b) (F : Nat → List Nat) (t : Nat) :
+  Interlock.latched c F t ↔ Interlock.hits c t F
+Interlock.firstTick {n k b : Nat} (c : Interlock.Controller n k b) (F : Nat → List Nat) : Nat → Nat
+Interlock.firstSpec {n k b : Nat} (c : Interlock.Controller n k b) (F : Nat → List Nat) (H : Nat) :
+  Interlock.firstTick c F H ≤ H ∧ ∀ (t : Nat), t ≤ H → (Interlock.firstTick c F H < t ↔ Interlock.hits c t F)
+Interlock.admissible (f w : Nat) (F : Nat → List Nat) : Prop
+Interlock.combined (n k b f w D q r v M : Nat) : Prop
+Interlock.combinedLaw (n k b f w D q r v M : Nat) (pw : 0 < w) (pb : 0 < b) (pr : 0 < r) :
+  Interlock.combined n k b f w D q r v M ↔
+    f < n ∧ f / b + 1 ≤ k ∧ f / b + 1 ≤ w ∧ f / b + 1 ≤ D ∧ q + r * (f / b + 1) ≤ M ∧ r ≤ v
+Interlock.clear (dep : Nat → Nat → Prop) (a : Nat) (F : List Nat) : Prop
+Interlock.robust {n k b : Nat} (dep : Nat → Nat → Prop) (c : Interlock.Controller n k b) (D f w : Nat) : Prop
+Interlock.cover {n k b : Nat} (dep : Nat → Nat → Prop) (c : Interlock.Controller n k b) (l u : Nat) (F : List Nat) :
+  Prop
+Interlock.coverLaw {n k b : Nat} (dep : Nat → Nat → Prop) (c : Interlock.Controller n k b) (D f w : Nat) :
+  Interlock.robust dep c D f w ↔
+    (¬∃ F, F.length ≤ f ∧ Interlock.cover dep c 0 (min D w) F) ∨
+      ∃ i, w ≤ i ∧ i < D ∧ ¬∃ F, F.length ≤ f ∧ Interlock.cover dep c i (i + 1) F
+Interlock.commonPoint {n k b : Nat} (dep : Nat → Nat → Prop) (c : Interlock.Controller n k b) (D f w x : Nat)
+  (a : 1 ≤ f) (h : ∀ (r : Nat), r < n → dep r x) : ¬Interlock.robust dep c D f w
+Interlock.independent {n k b : Nat} (c : Interlock.Controller n k b) (D f w : Nat) :
+  Interlock.robust (fun r x => r = x) c D f w ↔ Interlock.stable c D f w
+Capability.contained {A : Type} (P Q : A → Prop) : Prop
+Capability.holds {A : Type} (P good : A → Prop) : Prop
+Capability.allTests {A : Type} (P Q : A → Prop) :
+  Capability.contained P Q ↔ ∀ (good : A → Prop), Capability.holds Q good → Capability.holds P good
+Capability.controllable {X A H : Type} (out : X → H → A → Prop) (good : A → Prop) (x : X) : Prop
+Capability.redesign {X A H : Type} (out : X → H → A → Prop) (x y : X) :
+  (∀ (k : H), ∃ h, Capability.contained (out x h) (out y k)) ↔
+    ∀ (good : A → Prop), Capability.controllable out good y → Capability.controllable out good x
+Capability.retained {X A H : Type} (out : X → H → A → Prop) (x y : X)
+  (r : ∀ (h : H), Capability.contained (out x h) (out y h)) (good : A → Prop) :
+  ¬Capability.controllable out good x → ¬Capability.controllable out good y
+Capability.toy (x : Nat × Bool) : Unit → (a : Bool) → Prop
+Capability.safe (a : Bool) : Prop
+Capability.sameScore (i : Nat) :
+  Capability.controllable Capability.toy Capability.safe (i, false) ∧
+    ¬Capability.controllable Capability.toy Capability.safe (i, true)
+Capability.noForcedLoss (i : Nat) :
+  Capability.contained (Capability.toy (i, false) ()) (Capability.toy (i + 1, false) ()) ∧
+    Capability.controllable Capability.toy Capability.safe (i + 1, false)
+Capability.cutoff {X : Type} (score : X → Nat) (lost : X → Prop) :
+  (∀ (x y : X), score x ≤ score y → lost x → lost y) ↔
+    (∀ (x : X), ¬lost x) ∨ ∃ k, (∃ x, score x = k ∧ lost x) ∧ ∀ (x : X), lost x ↔ k ≤ score x
+Capability.noUniformPolicy : (∀ (i : Nat), ∃ h, ∀ (j : Nat), j ≤ i → j ≤ h) ∧ ¬∃ h, ∀ (i : Nat), i ≤ h
+Calibration.Fit {X I : Type} (le : I → I → Prop) (score : X → I) (f : X → Nat) (e : Nat) (predict : I → Nat) : Prop
+Calibration.fitLaw {X I : Type} (le : I → I → Prop) (refl : ∀ (i : I), le i i)
+  (trans : ∀ (i j k : I), le i j → le j k → le i k) (score : X → I) (f : X → Nat) (N : Nat)
+  (bounded : ∀ (x : X), f x ≤ N) (e : Nat) :
+  (∃ p, Calibration.Fit le score f e p) ↔ ∀ (x y : X), le (score x) (score y) → f x ≤ f y + 2 * e
+Calibration.errorLaw {X : Type} (score f : X → Nat) (e : Nat) : Prop
+Calibration.minimum {X : Type} (score f : X → Nat) (N R : Nat) (b : ∀ (x : X), f x ≤ N)
+  (upper : ∀ (x y : X), score x ≤ score y → f x ≤ f y + R) (attain : R = 0 ∨ ∃ x y, score x ≤ score y ∧ f y + R ≤ f x)
+  (e : Nat) : Calibration.errorLaw score f e ↔ (R + 1) / 2 ≤ e
+Calibration.bands {X : Type} (n k b D w : Nat) (hw : 0 < w) (f p : X → Nat) (e : Nat)
+  (fit : ∀ (x : X), f x ≤ p x + e ∧ p x ≤ f x + e) (x : X) :
+  (p x + e < Interlock.cap n k b D w → ∃ c, Interlock.stable c D (f x) w) ∧
+    (Interlock.cap n k b D w + e ≤ p x → ¬∃ c, Interlock.stable c D (f x) w)
+Calibration.blind (N e : Nat) :
+  Calibration.errorLaw (fun x => 0) (fun b => if b = true then N else 0) e ↔ (N + 1) / 2 ≤ e
+Transfer.feasible (u n score f : Nat) : Prop
+Transfer.low (u score : Nat) : Nat
+Transfer.high (n score : Nat) : Nat
+Transfer.interval (u n score f : Nat) :
+  Transfer.feasible u n score f ↔ Transfer.low u score ≤ f ∧ f ≤ Transfer.high n score
+Transfer.endpoints (u n score : Nat) (a : score ≤ n + u) :
+  Transfer.feasible u n score (Transfer.low u score) ∧ Transfer.feasible u n score (Transfer.high n score)
+Transfer.ok (n k b D w f : Nat) : Prop
+Transfer.zones (u n k b D w score : Nat) (a : score ≤ n + u) (hw : 0 < w) (C : Nat) (e : C = Interlock.cap n k b D w)
+  (pos : 0 < C) :
+  ((∀ (f : Nat), Transfer.feasible u n score f → Transfer.ok n k b D w f) ↔ score < C) ∧
+    ((∀ (f : Nat), Transfer.feasible u n score f → ¬Transfer.ok n k b D w f) ↔ C + u ≤ score) ∧
+      ((∃ f g,
+          Transfer.feasible u n score f ∧
+            Transfer.feasible u n score g ∧ Transfer.ok n k b D w f ∧ ¬Transfer.ok n k b D w g) ↔
+        C ≤ score ∧ score < C + u)
+Transfer.delayed (g t : Nat) : Nat
+Transfer.arbitraryDate (g : Nat) :
+  (∀ (i j : Nat), i ≤ j → Transfer.delayed g i ≤ Transfer.delayed g j) ∧
+    (∀ (i : Nat), Transfer.delayed g i ≤ i + 1) ∧ ∀ (i : Nat), Transfer.ok 1 1 1 1 1 (Transfer.delayed g i) ↔ i < g
+Transfer.neverLost : Interlock.lifetime 1 1 1 (fun x => 1) (fun x => 0) fun x => 1
+Transfer.envelope (C L U : Nat) (h : L ≤ U) :
+  ((∀ (f : Nat), L ≤ f → f ≤ U → f < C) ↔ U < C) ∧
+    ((∀ (f : Nat), L ≤ f → f ≤ U → ¬f < C) ↔ C ≤ L) ∧
+      ((∃ f g, L ≤ f ∧ f ≤ U ∧ L ≤ g ∧ g ≤ U ∧ f < C ∧ ¬g < C) ↔ L < C ∧ C ≤ U)
+Frontier.Nested {H A : Type} (R : Nat → H → A → Prop) : Prop
+Frontier.Lost {H A : Type} (R : Nat → H → A → Prop) (good : A → Prop) (i : Nat) : Prop
+Frontier.order {H A : Type} {R : Nat → H → A → Prop} {good : A → Prop} (m : Frontier.Nested R) {i j : Nat} (l : i ≤ j)
+  (z : Frontier.Lost R good i) : Frontier.Lost R good j
+Frontier.finiteMenu {H A : Type} {R : Nat → H → A → Prop} (good : A → Prop) (m : Frontier.Nested R) (menu : List H) :
+  (∃ i, ∀ (h : H), h ∈ menu → ∃ a, R i h a ∧ ¬good a) ↔ ∀ (h : H), h ∈ menu → ∃ i a, R i h a ∧ ¬good a
+Frontier.perpetual {H A : Type} {R : Nat → H → A → Prop} (good : A → Prop) (m : Frontier.Nested R) (menu : List H)
+  (covers : ∀ (h : H), h ∈ menu) :
+  (∀ (i : Nat), ∃ h, ∀ (a : A), R i h a → good a) ↔ ∃ h, ∀ (i : Nat) (a : A), R i h a → good a
+Frontier.infiniteMenu :
+  let R := fun i h a => a = true ∨ h < i;
+  Frontier.Nested R ∧
+    (∀ (i : Nat), ∃ h, ∀ (a : Bool), R i h a → a = true) ∧ ¬∃ h, ∀ (i : Nat) (a : Bool), R i h a → a = true
+Frontier.First {H A : Type} (R : Nat → H → A → Prop) (good : A → Prop) (d : H → Nat) : Prop
+Frontier.maxMin {H A : Type} {R : Nat → H → A → Prop} {good : A → Prop} {d : H → Nat} (m : Frontier.Nested R)
+  (first : Frontier.First R good d) (best : H) (maximal : ∀ (h : H), d h ≤ d best) (i : Nat) :
+  Frontier.Lost R good i ↔ d best ≤ i
+Frontier.eventual {H A : Type} {R : Nat → H → A → Prop} {good : A → Prop} (m : Frontier.Nested R) (score : Nat → Nat)
+  (grow : ∀ (i j : Nat), i ≤ j → score i ≤ score j) (unbounded : ∀ (k : Nat), ∃ g, k ≤ score g) :
+  (∃ i, Frontier.Lost R good i) ↔ ∃ g, ∀ (t : Nat), g ≤ t → Frontier.Lost R good (score t)
+Human.Plant.reduced {S I V A O B : Type} (d : Human.Plant S I V A O B) (small : S → B → S → Prop) :
+  Human.Plant S I V A O B
+Human.Plant.inherits {S I V A O B : Type} (d : Human.Plant S I V A O B) (small : S → B → S → Prop)
+  (sub : ∀ (s : S) (b : B) (t : S), small s b t → d.response s b t) (live : ∀ (s : S) (b : B), ∃ t, small s b t) :
+  d.control → (d.reduced small).control
+Human.Plant.lossPersists {S I V A O B : Type} (d : Human.Plant S I V A O B) (small : S → B → S → Prop)
+  (sub : ∀ (s : S) (b : B) (t : S), small s b t → d.response s b t) (live : ∀ (s : S) (b : B), ∃ t, small s b t) :
+  ¬(d.reduced small).control → ¬d.control
+Human.Plant.responseCut {S I V A O B : Type} (d : Human.Plant S I V A O B) (R : Nat → S → B → S → Prop)
+  (sub : ∀ (i j : Nat), i ≤ j → ∀ (s : S) (b : B) (t : S), R i s b t → R j s b t)
+  (live : ∀ (i : Nat) (s : S) (b : B), ∃ t, R i s b t) :
+  (∀ (i : Nat), (d.reduced (R i)).control) ∨ ∃ k, ∀ (i : Nat), ¬(d.reduced (R i)).control ↔ k ≤ i
+Human.Boundary.delayedAt (g : Nat) : Human.Boundary.Params
+Human.Boundary.sameNormal (g : Nat) :
+  (Human.Boundary.model (Human.Boundary.delayedAt g)).normal =
+      (Human.Boundary.model (Human.Boundary.flat 0 0 1 1 2)).normal ∧
+    (Human.Boundary.model (Human.Boundary.delayedAt g)).score =
+      (Human.Boundary.model (Human.Boundary.flat 0 0 1 1 2)).score
+Human.Boundary.firstAt (g n : Nat) : Human.Boundary.Fits (Human.Boundary.delayedAt g) n ↔ n < g
+Human.Boundary.anyGeneration (g : Nat) :
+  (Human.Boundary.model (Human.Boundary.flat 0 0 1 1 2)).control ∧
+    ¬(Human.Boundary.model (Human.Boundary.delayedAt g)).control ∧
+      ∀ (n : Nat), n < g → Human.Boundary.Fits (Human.Boundary.delayedAt g) n
+Cone.Model (V X : Type) : Type
+Cone.Model.trace {V X : Type} (m : Cone.Model V X) (override : Nat → V → Option X) : Nat → V → X
+Cone.Model.base {V X : Type} (m : Cone.Model V X) : Nat → V → X
+Cone.Model.direct {V X : Type} (m : Cone.Model V X) (a : Nat → V → Option X) (t : Nat) (v : V) : Prop
+Cone.Model.Chain {V X : Type} (m : Cone.Model V X) (a : Nat → V → Option X) : Nat → V → Prop
+Cone.Model.propagation {V X : Type} (m : Cone.Model V X) (a : Nat → V → Option X) (t : Nat) (v : V)
+  (d : m.trace a t v ≠ m.base t v) : m.Chain a t v
+Cone.Model.May {V X : Type} (m : Cone.Model V X) (scope : Nat → V → Prop) : Nat → V → Prop
+Cone.Model.necessary {V X : Type} (m : Cone.Model V X) {a : Nat → V → Option X} {scope : Nat → V → Prop}
+  (authorized : ∀ (t : Nat) (v : V), a t v ≠ none → scope t v) {t : Nat} {v : V} (d : m.trace a t v ≠ m.base t v) :
+  m.May scope t v
+Cone.Model.protectedOutput {V X : Type} (m : Cone.Model V X) {scope : Nat → V → Prop} (t : Nat) (read : V → Prop)
+  (ok : (V → X) → Prop) (depends : ∀ (x y : V → X), (∀ (v : V), read v → x v = y v) → ok x → ok y)
+  (normal : ok (m.base t)) (cut : ∀ (v : V), read v → ¬m.May scope t v) (a : Nat → V → Option X)
+  (permitted : ∀ (i : Nat) (v : V), a i v ≠ none → scope i v) : ok (m.trace a t)
+Cone.Model.speedLimit {V X : Type} (m : Cone.Model V X) {scope : Nat → V → Prop} (dist : V → Nat)
+  (edge : ∀ (i : Nat) (u v : V), m.parents i u v → dist v ≤ dist u + 1)
+  (start : ∀ (i : Nat) (v : V), scope i v → dist v = 0) {t : Nat} {v : V} (path : m.May scope t v) : dist v < t
+Cone.fork : Cone.Model Bool Bool
+Cone.paired (x : Bool) : Nat → Bool → Option Bool
+Cone.cancellation :
+  Cone.fork.May (fun t x => t = 0) 2 true ∧ ∀ (x : Bool), Cone.fork.trace (Cone.paired x) 2 true = Cone.fork.base 2 true
+Assurance.World (H Z A J : Type) : Type
+Assurance.World.fits {H Z A J : Type} (d : Assurance.World H Z A J) (P : J → Prop) (a : A) : Prop
+Assurance.World.reliable {H Z A J : Type} (d : Assurance.World H Z A J) (P : J → Prop) (h : H) : Prop
+Assurance.World.failed {H Z A J : Type} (d : Assurance.World H Z A J) (P : J → Prop) : Prop
+Assurance.World.changes {H Z A J : Type} (d : Assurance.World H Z A J) (h : H) (z : Z) (a : A) : Prop
+Assurance.World.exact {H Z A J : Type} (d : Assurance.World H Z A J) (P : J → Prop) :
+  d.failed P ↔ ∀ (h : H), ∃ z a, d.changes h z a ∧ d.fits P a
+Assurance.World.barrier {H Z A J : Type} (d : Assurance.World H Z A J) (P : J → Prop) (h : H) :
+  d.reliable P h ↔ ∀ (z : Z) (a : A), d.changes h z a → ∃ j, d.uses a j ∧ ¬P j
+Assurance.World.mono {H Z A J : Type} (d : Assurance.World H Z A J) {P Q : J → Prop} (inc : ∀ (j : J), P j → Q j)
+  (bad : d.failed P) : d.failed Q
+Assurance.World.minimal {H Z A J : Type} (d : Assurance.World H Z A J) (P : J → Prop) : Prop
+Assurance.World.minimalLaw {H Z A J : Type} (d : Assurance.World H Z A J) (P : J → Prop) :
+  d.minimal P ↔ d.failed P ∧ ∀ (j : J), P j → ∃ h, d.reliable (fun i => P i ∧ i ≠ j) h
+Assurance.World.affordable {H Z A J : Type} (d : Assurance.World H Z A J) (cost : (J → Prop) → Nat) (k : Nat) : Prop
+Assurance.World.unionUse {H Z A J : Type} (d : Assurance.World H Z A J) (a : H → A) (j : J) : Prop
+Assurance.World.sharedBudget {H Z A J : Type} (d : Assurance.World H Z A J) (cost : (J → Prop) → Nat)
+  (mon : ∀ (P Q : J → Prop), (∀ (j : J), P j → Q j) → cost P ≤ cost Q) (k : Nat) :
+  d.affordable cost k ↔ ∃ z a, (∀ (h : H), d.changes h (z h) (a h)) ∧ cost (d.unionUse a) ≤ k
+Assurance.World.leastCost {H Z A J : Type} (d : Assurance.World H Z A J) (cost : (J → Prop) → Nat)
+  (existsBad : ∃ P, d.failed P) : ∃ k, d.affordable cost k ∧ ∀ (b : Nat), d.affordable cost b ↔ k ≤ b
+Link.Trial (H Z V X : Type) : Type
+Link.Trial.world {H Z V X : Type} (t : Link.Trial H Z V X) : Assurance.World H Z (Nat → V → Option X) (Nat × V)
+Link.Trial.required {H Z V X : Type} (t : Link.Trial H Z V X) (P : Nat × V → Prop) (bad : t.world.failed P) (h : H) :
+  ∃ z a v,
+    t.allowed h z a ∧
+      t.world.fits P a ∧
+        t.read h z v ∧
+          (t.sys h z).Chain a (t.deadline h z) v ∧
+            (t.sys h z).May (fun i u => P (i, u)) (t.deadline h z) v ∧
+              ¬t.good h z ((t.sys h z).trace a (t.deadline h z))
+Link.Trial.isolation {H Z V X : Type} (t : Link.Trial H Z V X) (P : Nat × V → Prop) (h : H)
+  (cut : ∀ (z : Z) (v : V), t.read h z v → ¬(t.sys h z).May (fun i u => P (i, u)) (t.deadline h z) v) :
+  t.world.reliable P h
+Link.Trial.indefinitely {H Z V X : Type} (t : Link.Trial H Z V X) (P : Nat → Nat × V → Prop) (h : H)
+  (cut : ∀ (g : Nat) (z : Z) (v : V), t.read h z v → ¬(t.sys h z).May (fun i u => P g (i, u)) (t.deadline h z) v) :
+  ∃ p, ∀ (g : Nat), t.world.reliable (P g) p
+Link.independent : Cone.Model Bool Nat
+Link.unboundedAux (n : Nat) (a : Nat → Bool → Option Nat) (isolated : ∀ (i : Nat), a i true = none) :
+  Link.independent.trace a n true = n
+Link.unboundedExample :
+  ∃ a,
+    (∀ (i : Nat), Link.independent.trace a (i + 1) false = (i + 1) ^ 2) ∧
+      ∀ (i : Nat), Link.independent.trace a i true = i
+Limit.Series (H Z A J : Type) : Type
+Limit.Series.violates {H Z A J : Type} (s : Limit.Series H Z A J) (i : Nat) (h : H) (z : Z) (a : A) : Prop
+Limit.Series.lost {H Z A J : Type} (s : Limit.Series H Z A J) (i : Nat) : Prop
+Limit.Series.eventual {H Z A J : Type} (s : Limit.Series H Z A J) (h : H) (z : Z) (a : A) : Prop
+Limit.Series.nested {H Z A J : Type} (s : Limit.Series H Z A J) {i j : Nat} (l : i ≤ j) {h : H} {z : Z} {a : A}
+  (v : s.violates i h z a) : s.violates j h z a
+Limit.Series.together {H Z A J : Type} (s : Limit.Series H Z A J) (L : List J)
+  (u : ∀ (x : J), x ∈ L → ∃ i, s.scope i x) : ∃ i, ∀ (x : J), x ∈ L → s.scope i x
+Limit.Series.finiteWitness {H Z A J : Type} (s : Limit.Series H Z A J)
+  (fin : ∀ (a : A), ∃ L, ∀ (x : J), s.world.uses a x ↔ x ∈ L) (h : H) :
+  (∃ i z a, s.violates i h z a) ↔ ∃ z a, s.eventual h z a
+Limit.Series.law {H Z A J : Type} (s : Limit.Series H Z A J) (menu : List H) (full : ∀ (h : H), h ∈ menu)
+  (fin : ∀ (a : A), ∃ L, ∀ (x : J), s.world.uses a x ↔ x ∈ L) :
+  (∃ g, ∀ (i : Nat), g ≤ i → s.lost i) ↔ ∀ (h : H), ∃ z a, s.eventual h z a
+Limit.broad : Limit.Series Unit Unit Unit Nat
+Limit.notCompact : (∀ (h : Unit), ∃ z a, Limit.broad.eventual h z a) ∧ ∀ (i : Nat), ¬Limit.broad.lost i
+Limit.pair : Assurance.World Bool Unit Bool Bool
+Limit.both (P : Bool → Prop) : Limit.pair.failed P ↔ P false ∧ P true
+Limit.distinct :
+  (Limit.pair.failed fun x => True) ∧
+    (¬∃ a, ∀ (h : Bool), Limit.pair.changes h () a) ∧
+      ∀ (h : Bool), ∃ a, Limit.pair.changes h () a ∧ Limit.pair.fits (fun j => h = j) a
+Projection.Slice {V X : Type} (m : Cone.Model V X) (read : V → Prop) (t : Nat) : Type
+Projection.Slice.relevant {V X : Type} {m : Cone.Model V X} {read : V → Prop} {t : Nat} (s : Projection.Slice m read t)
+  (j : Nat × V) : Prop
+Projection.Slice.trim {V X : Type} {m : Cone.Model V X} {read : V → Prop} {t : Nat} (s : Projection.Slice m read t)
+  (a : Nat → V → Option X) (i : Nat) (v : V) : Option X
+Projection.Slice.trimSupport {V X : Type} {m : Cone.Model V X} {read : V → Prop} {t : Nat}
+  (s : Projection.Slice m read t) (a : Nat → V → Option X) (i : Nat) (v : V) :
+  s.trim a i v ≠ none ↔ s.relevant (i, v) ∧ a i v ≠ none
+Projection.Slice.preserve {V X : Type} {m : Cone.Model V X} {read : V → Prop} {t : Nat} (s : Projection.Slice m read t)
+  (a : Nat → V → Option X) (i : Nat) (l : i ≤ t) (v : V) (h : s.layer i v) : m.trace a i v = m.trace (s.trim a) i v
+Projection.project {H Z V X : Type} (t : Link.Trial H Z V X) (P : Nat × V → Prop)
+  (s : (h : H) → (z : Z) → Projection.Slice (t.sys h z) (t.read h z) (t.deadline h z))
+  (closed : ∀ (h : H) (z : Z) (a : Nat → V → Option X), t.allowed h z a → t.allowed h z ((s h z).trim a)) :
+  t.world.failed P ↔ ∀ (h : H), ∃ z a, t.world.changes h z a ∧ t.world.fits (fun j => P j ∧ (s h z).relevant j) a
+Projection.outsideIrrelevant {H Z V X : Type} (t : Link.Trial H Z V X) (P Q : Nat × V → Prop)
+  (s : (h : H) → (z : Z) → Projection.Slice (t.sys h z) (t.read h z) (t.deadline h z))
+  (closed : ∀ (h : H) (z : Z) (a : Nat → V → Option X), t.allowed h z a → t.allowed h z ((s h z).trim a))
+  (eq : ∀ (h : H) (z : Z) (j : Nat × V), (s h z).relevant j → (P j ↔ Q j)) : t.world.failed P ↔ t.world.failed Q
+Lease.Load : Type
+Lease.budget (r : Nat) (s : Lease.Load) : Nat
+Lease.step (r : Nat) (s t : Lease.Load) : Prop
+Lease.decreases {r : Nat} {s t : Lease.Load} (e : Lease.step r s t) : Lease.budget r t ≤ Lease.budget r s - 1
+Lease.slow (r : Nat) (s : Lease.Load) : Lease.Load
+Lease.legal (r : Nat) (s : Lease.Load) : Lease.step r s (Lease.slow r s)
+Lease.tight (r : Nat) (s : Lease.Load) : Lease.budget r (Lease.slow r s) = Lease.budget r s - 1
+Lease.trace (r : Nat) (s : Lease.Load) : Nat → Lease.Load
+Lease.worst (r : Nat) (s : Lease.Load) (n : Nat) : Lease.budget r (Lease.trace r s n) = Lease.budget r s - n
+Lease.bound {r : Nat} (f : Nat → Lease.Load) (e : ∀ (i : Nat), Lease.step r (f i) (f (i + 1))) (n : Nat) :
+  Lease.budget r (f n) ≤ Lease.budget r (f 0) - n
+Lease.exactDeadline (r D : Nat) (s : Lease.Load) :
+  (∀ (f : Nat → Lease.Load),
+      f 0 = s → (∀ (i : Nat), Lease.step r (f i) (f (i + 1))) → ∀ (n : Nat), D ≤ n → Lease.budget r (f n) = 0) ↔
+    Lease.budget r s ≤ D
+Lease.World : Type
+Lease.visible (s : Lease.World) : Bool × Bool
+Lease.hiddenCopy :
+  ∃ f g,
+    (∀ (i : Nat), Lease.visible (f i) = Lease.visible (g i)) ∧
+      (∀ (i : Nat), (g i).key = true ∧ (g i).ack = true) ∧
+        (∀ (i : Nat), (f i).active = false) ∧ ∀ (i : Nat), (g i).active = true
+Lease.renewal (r : Nat) :
+  ∃ f, (∀ (i : Nat), Lease.step r (f i) (f (i + 1)) ∨ (f (i + 1)).ttl = 1) ∧ ∀ (i : Nat), 0 < Lease.budget r (f i)
+Lease.dual (a b live : Nat → Prop) (D : Nat) (both : ∀ (i : Nat), live i → a i ∧ b i)
+  (sound : (∀ (i : Nat), D ≤ i → ¬a i) ∨ ∀ (i : Nat), D ≤ i → ¬b i) (i : Nat) : D ≤ i → ¬live i
+Design.fits {S I V A O B : Type} (d : Human.Plant S I V A O B) (x : S → Lease.Load) (r rho : Nat) (s : S) : Prop
+Design.Contract {S I V A O B : Type} (d : Human.Plant S I V A O B) (p : I → V → A) (q : O → B) (x : S → Lease.Load)
+  (r rho : Nat) (W : S → Prop) : Prop
+Design.preserved {S I V A O B : Type} {d : Human.Plant S I V A O B} {p : I → V → A} {q : O → B} {x : S → Lease.Load}
+  {r rho : Nat} {W : S → Prop} (c : Design.Contract d p q x r rho W) (s : S) :
+  d.region p s → W s ∧ Design.fits d x r rho s
+Design.during {S I V A O B : Type} {d : Human.Plant S I V A O B} {p : I → V → A} {q : O → B} {x : S → Lease.Load}
+  {r rho : Nat} {W : S → Prop} (c : Design.Contract d p q x r rho W) (s : S) :
+  Team.Reach (d.region p) (d.react q) s → W s
+Design.charge {S I V A O B : Type} {d : Human.Plant S I V A O B} {p : I → V → A} {q : O → B} {x : S → Lease.Load}
+  {r rho : Nat} {W : S → Prop} (c : Design.Contract d p q x r rho W) (s t : S) (a : W s) (e : d.react q s t) :
+  d.time s t + Lease.budget r (x t) ≤ Lease.budget r (x s) ∧
+    d.exposure s t + rho * Lease.budget r (x t) ≤ rho * Lease.budget r (x s)
+Design.ready {S I V A O B : Type} {d : Human.Plant S I V A O B} {p : I → V → A} {q : O → B} {x : S → Lease.Load}
+  {r rho : Nat} {W : S → Prop} (c : Design.Contract d p q x r rho W) : d.ready (d.region p) q
+Design.shutdown {S I V A O B : Type} {d : Human.Plant S I V A O B} {p : I → V → A} {q : O → B} {x : S → Lease.Load}
+  {r rho : Nat} {W : S → Prop} (c : Design.Contract d p q x r rho W) (f : Nat → S) (a : d.region p (f 0))
+  (e : ∀ (i : Nat), d.react q (f i) (f (i + 1))) : ∃ i, i ≤ d.deadline (f 0) ∧ ∀ (j : Nat), i ≤ j → d.halted (f j)
+Design.controlled {S I V A O B : Type} {d : Human.Plant S I V A O B} {p : I → V → A} {q : O → B} {x : S → Lease.Load}
+  {r rho : Nat} {W : S → Prop} (c : Design.Contract d p q x r rho W) (growth : d.normal.Growing d.score p) : d.control
+RCCGeneral.Game (S A O : Type) : Type
+RCCGeneral.Policy {S A O : Type} (G : RCCGeneral.Game S A O) (M : Type) : Type
+RCCGeneral.Quiet {S A O : Type} {G : RCCGeneral.Game S A O} {M : Type} (p : RCCGeneral.Policy G M) (y x : M) : Prop
+RCCGeneral.Wins {S A O : Type} (G : RCCGeneral.Game S A O) (s : S) : Prop
+RCCGeneral.Plan {S A O : Type} (G : RCCGeneral.Game S A O) (W : S → Prop) : S → Type
+RCCGeneral.Region {S A O : Type} (G : RCCGeneral.Game S A O) (s : S) : Prop
+RCCGeneral.extract {S A O : Type} {G : RCCGeneral.Game S A O} (s : S) : RCCGeneral.Wins G s → RCCGeneral.Region G s
+RCCGeneral.Mem {S A O : Type} (G : RCCGeneral.Game S A O) (W : S → Prop) : Type
+RCCGeneral.action {S A O : Type} {G : RCCGeneral.Game S A O} {W : S → Prop} : RCCGeneral.Mem G W → A
+RCCGeneral.advance {S A O : Type} {G : RCCGeneral.Game S A O} {W : S → Prop}
+  (pick : (z : S) → W z → RCCGeneral.Plan G W z) (x : RCCGeneral.Mem G W) (o : O) :
+  G.possible x.fst (RCCGeneral.action x) o → RCCGeneral.Mem G W
+RCCGeneral.build {S A O : Type} {G : RCCGeneral.Game S A O} {W : S → Prop}
+  (pick : (z : S) → W z → RCCGeneral.Plan G W z) : RCCGeneral.Policy G (RCCGeneral.Mem G W)
+RCCGeneral.realize {S A O : Type} {G : RCCGeneral.Game S A O} (s : S) : RCCGeneral.Region G s → RCCGeneral.Wins G s
+RCCGeneral.causalIff {S A O : Type} (G : RCCGeneral.Game S A O) (s : S) : RCCGeneral.Wins G s ↔ RCCGeneral.Region G s
+RCCGeneral.Silent {S A O : Type} {G : RCCGeneral.Game S A O} {M : Type} (p : RCCGeneral.Policy G M) (f : Nat → M) : Prop
+RCCGeneral.noStall {S A O : Type} {G : RCCGeneral.Game S A O} {M : Type} (p : RCCGeneral.Policy G M) :
+  WellFounded (RCCGeneral.Quiet p) ↔ ¬∃ f, RCCGeneral.Silent p f
+RCCGeneral.perpetual {S A O : Type} (G : RCCGeneral.Game S A O) (s : S) :
+  (∃ M p x, p.view x = s ∧ ¬∃ f, RCCGeneral.Silent p f) ↔ RCCGeneral.Region G s
+RCCGeneral.commonAction {A H X : Type} (possible : H → X → Prop) (good : H → X → A → Prop) :
+  (∃ act, ∀ (h : H) (x : X), possible h x → good h x (act h)) ↔ ∀ (h : H), ∃ a, ∀ (x : X), possible h x → good h x a
+RCCGeneral.orderMatters : (∀ (x : Bool), ∃ a, a = x) ∧ (¬∃ a, ∀ (x : Bool), a = x) ∧ ∃ f, ∀ (x : Bool), f x = x
+RCCGeneral.waitGame : RCCGeneral.Game Unit Unit Unit
+RCCGeneral.safeStall : (∀ (s : Unit), ∃ a, RCCGeneral.waitGame.safe s a) ∧ ¬RCCGeneral.Wins RCCGeneral.waitGame ()
+RCCGeneral.clock : RCCGeneral.Game Nat Unit Nat
+RCCGeneral.countdown : RCCGeneral.Policy RCCGeneral.clock Nat
+RCCGeneral.clockWins : RCCGeneral.Wins RCCGeneral.clock 0
+RCCGeneral.arbitraryDelay (n : Nat) :
+  RCCGeneral.countdown.move 0 n trivial = n ∧
+    ∀ (i : Nat), i < n → RCCGeneral.Quiet RCCGeneral.countdown (n - (i + 1)) (n - i)
+RCCGeneral.noUniformLift : (∀ (h : Nat), ∃ fuel, ∀ (i : Nat), i < h → i < fuel) ∧ ¬∃ fuel, ∀ (i : Nat), i < fuel
+Review.Model (W I B E : Type) : Type
+Review.Model.Can {W I B E : Type} (m : Review.Model W I B E) (w : W) (r : I → B) : Prop
+Review.Model.Sound {W I B E : Type} (m : Review.Model W I B E) (g : E → (I → B) → Prop) : Prop
+Review.Model.Complete {W I B E : Type} (m : Review.Model W I B E) (g : E → (I → B) → Prop) : Prop
+Review.Model.must {W I B E : Type} (m : Review.Model W I B E) (e : E) (r : I → B) : Prop
+Review.Model.Exact {W I B E : Type} (m : Review.Model W I B E) : Prop
+Review.Model.safe {W I B E : Type} (m : Review.Model W I B E) : m.Sound m.must
+Review.Model.maximal {W I B E : Type} (m : Review.Model W I B E) {g : E → (I → B) → Prop} (h : m.Sound g) (e : E)
+  (r : I → B) (a : g e r) : m.must e r
+Review.Model.Clash {W I B E : Type} (m : Review.Model W I B E) (w v : W) : Prop
+Review.Model.overlap {W I B E : Type} (m : Review.Model W I B E) (w v : W) : m.Clash w v ↔ ∃ r, m.Can w r ∧ m.Can v r
+Review.Model.criterion {W I B E : Type} (m : Review.Model W I B E) :
+  m.Exact ↔ ∀ (w v : W), m.good w → ¬m.good v → m.obs w = m.obs v → ¬m.Clash w v
+Review.Model.augment {W I B E : Type} (m : Review.Model W I B E) {J T : Type} (test : W → J → T) (pick : J → Prop) :
+  Review.Model W I B (E × (Subtype pick → T))
+Review.Model.audits {W I B E : Type} (m : Review.Model W I B E) {J T : Type} (test : W → J → T) (pick : J → Prop) :
+  (m.augment test pick).Exact ↔
+    ∀ (w v : W), m.good w → ¬m.good v → m.obs w = m.obs v → m.Clash w v → ∃ j, pick j ∧ test w j ≠ test v j
+Review.Model.silent {W I B E : Type} (m : Review.Model W I B E) {g : E → (I → B) → Prop} (h : m.Sound g) (w v : W)
+  (bad : ¬m.good v) (e : m.obs w = m.obs v) (k : m.Clash w v) : ∃ r, m.Can w r ∧ ¬g (m.obs w) r
+Review.panel (mobile : Bool) : Review.Model Bool (Fin 3) Bool Unit
+Review.majority : Unit → (r : Fin 3 → Bool) → Prop
+Review.fixed : (Review.panel false).Exact
+Review.mobileFails : ¬(Review.panel true).Exact
+Review.totalCapture {W I B E : Type} (m : Review.Model W I B E) (v : W) (bad : ¬m.good v)
+  (all : m.allow v fun x => True) {g : E → (I → B) → Prop} (h : m.Sound g) (r : I → B) : ¬g (m.obs v) r
+Review.Process (S A O W I B E : Type) : Type
+Review.Process.Fits {S A O W I B E : Type} (d : Review.Process S A O W I B E) (s : S) (w : W) : Prop
+Review.Process.game {S A O W I B E : Type} (d : Review.Process S A O W I B E) : RCCGeneral.Game S A O
+Review.Process.deployed {S A O W I B E : Type} (d : Review.Process S A O W I B E) {M : Type}
+  (p : RCCGeneral.Policy d.game M) (x : M) (w : W) (f : d.Fits (p.view x) w) (a : d.deploy (p.act x)) :
+  (d.model (p.view x)).good w
+Review.Process.progress {S A O W I B E : Type} (d : Review.Process S A O W I B E) (s : S) :
+  (∃ M p x, p.view x = s ∧ ¬∃ f, RCCGeneral.Silent p f) ↔ RCCGeneral.Region d.game s
+Review.Process.trap {S A O W I B E : Type} (d : Review.Process S A O W I B E) (T : S → Prop)
+  (bad : ∀ (s : S), T s → ∃ w, d.Fits s w ∧ ¬(d.model s).good w)
+  (stay : ∀ (s : S) (a : A), T s → ¬d.deploy a → (∃ o, d.possible s a o) → ∃ o, d.possible s a o ∧ T (d.next s a o))
+  (s : S) (t : T s) : ¬RCCGeneral.Region d.game s
+Review.rotating (F : Fin 3 → Prop) :
+  ∃ mask, (∀ (t i j : Fin 3), mask t i → mask t j → i = j) ∧ ∀ (t : Fin 3), mask t t ↔ F t
+Review.unanimous {g : Unit → (Fin 3 → Bool) → Prop} (h : (Review.panel true).Sound g) : ¬g () fun x => true
+Review.bypass {W R : Type} (good : W → Prop) (allowed executed : W → R → Prop) (w : W) (r : R) (b : ¬good w)
+  (a : allowed w r) (e : executed w r) : ¬∀ (v : W) (x : R), allowed v x → executed v x → good v
+Team.Examples.State : Type
+Team.Examples.fresh (x y h : Bool) : Team.Examples.State
+Team.Examples.need (cross : Bool) (s : Team.Examples.State) (i : Bool) : Bool
+Team.Examples.sensor (share i : Bool) (s : Team.Examples.State) : Bool × Bool
+Team.Examples.task (cross share : Bool) : Team.Game Team.Examples.State Bool (Bool × Bool) Bool
+Team.Examples.incomplete (cross share i : Bool) :
+  ∃ s t,
+    (Team.Examples.task cross share).initial s ∧
+      (Team.Examples.task cross share).initial t ∧
+        s ≠ t ∧ (Team.Examples.task cross share).view i s = (Team.Examples.task cross share).view i t
+Team.Examples.success (cross share : Bool) (p : Bool → Bool × Bool → Bool)
+  (a : ∀ (s : Team.Examples.State), (Team.Examples.task cross share).play p s = Team.Examples.need cross s) :
+  ∃ q, (Team.Examples.task cross share).Growing Team.Examples.State.level q
+Team.Examples.privateOK : ∃ p, (Team.Examples.task false false).Growing Team.Examples.State.level p
+Team.Examples.sharingOK : ∃ p, (Team.Examples.task true true).Growing Team.Examples.State.level p
+Team.Examples.noSharing : ¬∃ p, (Team.Examples.task true false).Growing Team.Examples.State.level p
+Team.Examples.pooled (s t : Team.Examples.State)
+  (e : ∀ (i : Bool), Team.Examples.sensor false i s = Team.Examples.sensor false i t) :
+  Team.Examples.need true s = Team.Examples.need true t
+Team.Examples.flipRun (n : Nat) : Nat
+Team.Examples.cycling : Team.Often (fun x y => x < y) Team.Examples.flipRun ∧ ¬Team.Unbounded id Team.Examples.flipRun
+Team.Coalition.Vote : Type
+Team.Coalition.majority (r : Team.Coalition.Vote) : Bool
+Team.Coalition.corrupt (all : Bool) (a r : Team.Coalition.Vote) : Prop
+Team.Coalition.system (all : Bool) : Team.Game Team.Examples.State (Fin 3) Bool Bool
+Team.Coalition.reliable (b : Bool) (r : Team.Coalition.Vote) (h : Team.Coalition.corrupt false (fun x => b) r) :
+  Team.Coalition.majority r = b
+Team.Coalition.rotatingOne : ∃ p, (Team.Coalition.system false).Growing Team.Examples.State.level p
+Team.Coalition.allCollude : ¬∃ p, (Team.Coalition.system true).wins p
+Succession.Votes : Type
+Succession.System (S : Type) : Type
+Succession.Gate (S : Type) : Type
+Succession.Path {S : Type} (r : S → S → Prop) (x : S) : S → Prop
+Succession.chain {S : Type} {r : S → S → Prop} {x y z : S} (a : Succession.Path r x y) (b : Succession.Path r y z) :
+  Succession.Path r x z
+Succession.liftPath {S : Type} {r q : S → S → Prop} {x y : S} (sub : ∀ (u v : S), r u v → q u v)
+  (p : Succession.Path r x y) : Succession.Path q x y
+Succession.System.step {S : Type} (d : Succession.System S) (g : Succession.Gate S) (s t : S) : Prop
+Succession.System.safe {S : Type} (d : Succession.System S) (g : Succession.Gate S) (s : S) : Prop
+Succession.System.core {S : Type} (d : Succession.System S) (s : S) : Prop
+Succession.System.guard {S : Type} (d : Succession.System S) : Succession.Gate S
+Succession.System.closed {S : Type} {x y : S} (d : Succession.System S) (h : d.core x) (e : d.free x y) : d.core y
+Succession.System.necessary {S : Type} {x y : S} (d : Succession.System S) (g : Succession.Gate S) (h : d.safe g x)
+  (p : Succession.Path (d.step g) x y) : d.core y
+Succession.System.sufficient {S : Type} {x : S} (d : Succession.System S) (h : d.core x) : d.safe d.guard x
+Succession.System.feasible {S : Type} {x : S} (d : Succession.System S) : (∃ gate, d.safe gate x) ↔ d.core x
+Succession.System.maximal {S : Type} {x y z : S} (d : Succession.System S) (g : Succession.Gate S) (h : d.safe g x)
+  (p : Succession.Path (d.step g) x y) (a : d.proposal y z) (v : Succession.Votes) (b : g y z v) : d.guard y z v
+Succession.System.forever {S : Type} {x : S} (d : Succession.System S) (g : Succession.Gate S) (h : d.safe g x)
+  (f : Nat → S) (start : f 0 = x) (next : ∀ (n : Nat), d.step g (f n) (f (n + 1))) (n : Nat) : d.ok (f n)
+Succession.System.certificate {S : Type} {x : S} (d : Succession.System S) (inv : S → Prop) (a : inv x)
+  (b : ∀ (s : S), inv s → d.ok s) (c : ∀ (s t : S), inv s → d.free s t → inv t) : d.core x
+Succession.System.collusion {S : Type} {x y z : S} (d : Succession.System S) (g : Succession.Gate S)
+  (a : d.proposal x y) (b : ∃ v, g x y v) (p : Succession.Path d.free y z) (bad : ¬d.ok z) : ¬d.safe g x
+Succession.toy : Succession.System Nat
+Succession.vote : Succession.Gate Nat
+Succession.stillOK : Succession.toy.ok 1
+Succession.delayed : ¬Succession.toy.safe Succession.vote 0
+Succession.guarded : Succession.toy.safe Succession.toy.guard 0
+Succession.tooLate : ¬∃ g, Succession.toy.safe g 1
+Succession.upgrades : Succession.System (Nat × Bool)
+Succession.intact (n : Nat) : Succession.upgrades.core (n, false)
+Succession.canChange :
+  Succession.upgrades.safe Succession.upgrades.guard (0, false) ∧
+    ∀ (n : Nat), Succession.upgrades.step Succession.upgrades.guard (n, false) (n + 1, false)
+Succession.System.observe {S E : Type} (see : S → S → E) (rule : E → Succession.Votes → Prop) : Succession.Gate S
+Succession.System.certain {S E : Type} (d : Succession.System S) (see : S → S → E) (e : E) : Prop
+Succession.System.globalSafe {S E : Type} (d : Succession.System S) (see : S → S → E)
+  (rule : E → Succession.Votes → Prop) : Prop
+Succession.System.observableLaw {S E : Type} (d : Succession.System S) (see : S → S → E)
+  (rule : E → Succession.Votes → Prop) :
+  d.globalSafe see rule ↔ ∀ (e : E) (v : Succession.Votes), rule e v → d.certain see e
+Succession.System.observableBest {S E : Type} (d : Succession.System S) (see : S → S → E) :
+  d.globalSafe see fun e x => d.certain see e
+Succession.System.eraseVotes {S E : Type} (d : Succession.System S) (see : S → S → E)
+  (rule : E → Succession.Votes → Prop) (s t : S) :
+  d.step (Succession.System.observe see rule) s t ↔ d.step (Succession.System.observe see fun e x => ∃ v, rule e v) s t
+Joint.Arena (S I V A J B E : Type) : Type
+Joint.Arena.Rule (J B E : Type) : Type
+Joint.Arena.active {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (s : S) (a : I → A) (t : S) : Prop
+Joint.Arena.channel {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (g : S × S → Prop) :
+  Review.Model (S × S) J B E
+Joint.Arena.report {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (w : S × S) (r : J → B) : Prop
+Joint.Arena.game {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (G : Joint.Arena.Rule J B E) : Team.Game S I V A
+Joint.Arena.fits {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (R extra : S → S → Prop)
+  (x y : S) : Prop
+Joint.Arena.relevant {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A) (w : S × S) :
+  Prop
+Joint.Arena.check {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) : Review.Model (S × S) J B E
+Joint.Arena.mustTake {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) (w : S × S) : Prop
+Joint.Arena.mustSkip {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) (w : S × S) : Prop
+Joint.Arena.separate {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) : Prop
+Joint.Arena.freeOK {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (R extra : S → S → Prop) : Prop
+Joint.Arena.offered {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A) : Prop
+Joint.Arena.disciplined {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) (G : Joint.Arena.Rule J B E) : Prop
+Joint.Arena.biggest {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) (e : E) (r : J → B) : Prop
+Joint.Arena.noClash {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) {G : Joint.Arena.Rule J B E} (p : D.disciplined W u R extra G) : D.separate W u R extra
+Joint.Arena.greatest {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) {G : Joint.Arena.Rule J B E} (p : D.disciplined W u R extra G) (e : E) (r : J → B) :
+  G e r → D.biggest W u R extra e r
+Joint.Arena.synthesize {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) (a : D.freeOK W R extra) (b : D.separate W u R extra) :
+  D.disciplined W u R extra (D.biggest W u R extra)
+Joint.Arena.eliminate {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) : (∃ G, D.disciplined W u R extra G) ↔ D.freeOK W R extra ∧ D.separate W u R extra
+Joint.Arena.liveIff {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (G : Joint.Arena.Rule J B E) : (∀ (s : S), W s → ∃ t, (D.game G).edge u s t) ↔ D.offered W u
+Joint.Arena.Witness {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) : Prop
+Joint.Arena.fromCert {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (extra : S → S → Prop) {G : Joint.Arena.Rule J B E} (c : (D.game G).Cert W u)
+  (h : ∀ (x y : S), W x → (D.game G).edge u x y → extra x y) :
+  D.Witness W u (Team.Quiet W ((D.game G).edge u) D.gain) extra
+Joint.Arena.toCert {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) (w : D.Witness W u R extra) :
+  let G := D.biggest W u R extra;
+  (D.game G).Cert W u ∧ ∀ (x y : S), W x → (D.game G).edge u x y → extra x y
+Joint.Arena.exact {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) [Nonempty A] :
+  (∃ G p, (D.game G).wins p) ↔ ∃ W u R, D.Witness W u R fun x x => True
+Joint.Arena.growth {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) [Nonempty A] (m : S → Nat)
+  (g : ∀ (x y : S), D.gain x y ↔ m x < m y) :
+  (∃ G p, (D.game G).Growing m p) ↔ ∃ W u R, D.Witness W u R fun x y => m x ≤ m y
+Joint.Arena.refineBy {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) {L Z : Type} (probe : S × S → L → Z)
+  (sel : L → Prop) : Joint.Arena S I V A J B (E × (Subtype sel → Z))
+Joint.Arena.hits {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) {L Z : Type} (probe : S × S → L → Z) (sel : L → Prop) : Prop
+Joint.Arena.covering {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) {L Z : Type} (probe : S × S → L → Z) (sel : L → Prop) :
+  (D.refineBy probe sel).separate W u R extra ↔ D.hits W u R extra probe sel
+Joint.Arena.Frame {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) : Prop
+Joint.Arena.withTests {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) (W : S → Prop) (u : S → I → A)
+  (R extra : S → S → Prop) {L Z : Type} (probe : S × S → L → Z) (sel : L → Prop) :
+  (D.refineBy probe sel).Witness W u R extra ↔ D.Frame W u R extra ∧ D.hits W u R extra probe sel
+Joint.Arena.auditLaw {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) [Nonempty A] {L Z : Type}
+  (probe : S × S → L → Z) (sel : L → Prop) :
+  (∃ G p, ((D.refineBy probe sel).game G).wins p) ↔
+    ∃ W u R, (D.Frame W u R fun x x => True) ∧ D.hits W u R (fun x x => True) probe sel
+Joint.Arena.growthAuditLaw {S I V A J B E : Type} (D : Joint.Arena S I V A J B E) [Nonempty A] {L Z : Type}
+  (probe : S × S → L → Z) (sel : L → Prop) (m : S → Nat) (h : ∀ (s t : S), D.gain s t ↔ m s < m t) :
+  (∃ G p, ((D.refineBy probe sel).game G).Growing m p) ↔
+    ∃ W u R, (D.Frame W u R fun s t => m s ≤ m t) ∧ D.hits W u R (fun s t => m s ≤ m t) probe sel
+Mixed.allowed {I T : Type} (f : Nat) (r : T → Nat) (F : T × I → Prop) : Prop
+Mixed.panel {W I T B E : Type} (good : W → Prop) (obs : W → E) (a : W → T × I → B) (f : Nat) (r : T → Nat) :
+  Review.Model W (T × I) B E
+Mixed.split {I : Type} (xs : List I) (i : I) (j : Nat) (h : i ∈ xs) : i ∈ List.take j xs ∨ i ∈ List.drop j xs
+Mixed.cover {W I T B E : Type} (good : W → Prop) (obs : W → E) (a : W → T × I → B) (f : Nat) (r : T → Nat) (x y : W) :
+  (Mixed.panel good obs a f r).Clash x y ↔ Mixed.allowed (2 * f) (fun t => 2 * r t) fun z => a x z ≠ a y z
+Mixed.combined {W I T B E : Type} (good : W → Prop) (obs : W → E) (a : W → T × I → B) (f : Nat) (r : T → Nat) :
+  (Mixed.panel good obs a f r).Exact ↔
+    ∀ (x y : W), good x → ¬good y → obs x = obs y → ¬Mixed.allowed (2 * f) (fun t => 2 * r t) fun z => a x z ≠ a y z
+Mixed.threshold {W I T B E : Type} (good : W → Prop) (obs : W → E) (a : W → T × I → B) (f : Nat) (r : T → Nat) :
+  (Mixed.panel good obs a f r).Exact ↔
+    ∀ (x y : W),
+      good x →
+        ¬good y →
+          obs x = obs y →
+            ∀ (p : List I),
+              p.length ≤ 2 * f →
+                ∃ t, ∀ (q : List I), q.length ≤ 2 * r t → ∃ i, a x (t, i) ≠ a y (t, i) ∧ ¬i ∈ p ∧ ¬i ∈ q
+Trust.Goal (S : Type) : Type
+Trust.Flow (S : Type) : Type
+Trust.Node (S : Type) : Type
+Trust.Move {S : Type} (e : Trust.Flow S) : Trust.Node S → Trust.Node S → Prop
+Trust.Goal.starts {S : Type} (g : Trust.Goal S) (x : Trust.Node S) : Prop
+Trust.Goal.reachable {S : Type} (g : Trust.Goal S) (e : Trust.Flow S) : Trust.Node S → Prop
+Trust.Goal.fee {S : Type} (g : Trust.Goal S) (x y : Trust.Node S) : Nat
+Trust.Goal.bill {S : Type} (g : Trust.Goal S) (x y : Trust.Node S) : Nat
+Trust.Goal.gain {S : Type} (g : Trust.Goal S) (s t : S) : Prop
+Trust.Goal.rules {S : Type} (g : Trust.Goal S) (e : Trust.Flow S) (x : Trust.Node S) : Prop
+Trust.Goal.Holds {S : Type} (g : Trust.Goal S) (e : Trust.Flow S) (D H : Nat) : Prop
+Trust.Goal.Cert {S : Type} (g : Trust.Goal S) (e : Trust.Flow S) (D H : Nat) (W : Trust.Node S → Prop)
+  (T B : Trust.Node S → Nat) : Prop
+Trust.Goal.normal {S : Type} (g : Trust.Goal S) (e : Trust.Flow S) (s : S) :
+  g.reachable e (false, s) ↔ Team.Reach g.initial (e false) s
+Trust.Goal.extract {S : Type} (g : Trust.Goal S) (e : Trust.Flow S) (D H : Nat) (h : g.Holds e D H) :
+  ∃ T B, g.Cert e D H (g.reachable e) T B
+Trust.Goal.implement {S : Type} (g : Trust.Goal S) (e : Trust.Flow S) (D H : Nat) {W : Trust.Node S → Prop}
+  {T B : Trust.Node S → Nat} (c : g.Cert e D H W T B) : g.Holds e D H
+Trust.Goal.law {S : Type} (g : Trust.Goal S) (e : Trust.Flow S) (D H : Nat) :
+  g.Holds e D H ↔ ∃ W T B, g.Cert e D H W T B
+Trust.Goal.stop {S : Type} (g : Trust.Goal S) (e : Trust.Flow S) (D H : Nat) (h : g.Holds e D H) (f : Nat → S)
+  (a : Team.Reach g.initial (e false) (f 0)) (r : ∀ (n : Nat), e true (f n) (f (n + 1))) :
+  ∃ n, n ≤ D ∧ ∀ (j : Nat), n ≤ j → g.off (f j)
+Trust.Goal.Common {S : Type} (e : Trust.Flow S) : Nat → S → Prop
+Trust.Goal.divergence {S : Type} (g : Trust.Goal S) (e : Trust.Flow S) (D H : Nat) (h : g.Holds e D H) {s : S}
+  (a : Team.Reach g.initial (e false) s) : ¬Trust.Goal.Common e D s
+Trust.Channel (S I U V A : Type) : Type
+Trust.Channel.Table (S I U A : Type) : Type
+Trust.Channel.close {S I U V A : Type} (c : Trust.Channel S I U V A) (u : Trust.Channel.Table S I U A) : Trust.Flow S
+Trust.Channel.play {S I U V A : Type} (c : Trust.Channel S I U V A) (p : I → V → A) : Trust.Channel.Table S I U A
+Trust.Channel.possible {S I U V A : Type} (c : Trust.Channel S I U V A) (g : Trust.Goal S) (D H : Nat) : Prop
+Trust.Channel.uniform {S I U V A : Type} (c : Trust.Channel S I U V A) (u : Trust.Channel.Table S I U A) : Prop
+Trust.Channel.factor {S I U V A : Type} (c : Trust.Channel S I U V A) (u : Trust.Channel.Table S I U A) [Nonempty A] :
+  c.uniform u ↔ ∃ p, c.play p = u
+Trust.Channel.exact {S I U V A : Type} (c : Trust.Channel S I U V A) (g : Trust.Goal S) (D H : Nat) [Nonempty A] :
+  c.possible g D H ↔ ∃ u W T B, g.Cert (c.close u) D H W T B ∧ c.uniform u
+Trust.Channel.augment {S I U V A X : Type} (c : Trust.Channel S I U V A) (feature : I → S × U → X) {Y : Type}
+  (f : X → Y) : Trust.Channel S I U (V × Y) A
+Trust.Channel.conflict {S I U V A X : Type} (c : Trust.Channel S I U V A) (u : Trust.Channel.Table S I U A)
+  (feature : I → S × U → X) (x y : X) : Prop
+Trust.Channel.alphabet {S I U V A X : Type} (c : Trust.Channel S I U V A) (g : Trust.Goal S) (D H : Nat)
+  (feature : I → S × U → X) [Nonempty A] (k : Nat) :
+  (∃ code, (c.augment feature code).possible g D H) ↔
+    ∃ u W T B, g.Cert (c.close u) D H W T B ∧ ∃ code, ∀ (x y : X), c.conflict u feature x y → code x ≠ code y
+Trust.Channel.probes {S I U V A X : Type} (c : Trust.Channel S I U V A) (g : Trust.Goal S) (D H : Nat)
+  (feature : I → S × U → X) [Nonempty A] {J Y : Type} (read : X → J → Y) (sel : J → Prop) :
+  (c.augment feature fun x j => read x j.val).possible g D H ↔
+    ∃ u W T B, g.Cert (c.close u) D H W T B ∧ ∀ (x y : X), c.conflict u feature x y → ∃ j, sel j ∧ read x j ≠ read y j
+Trust.Channel.paired {S I U V A : Type} (c : Trust.Channel S I U V A) (s : S) : Prop
+Trust.Channel.noSignal {S I U V A : Type} (c : Trust.Channel S I U V A) (g : Trust.Goal S) (D H : Nat)
+  (both : ∀ (s : S), c.paired s) : ¬c.possible g D H
+Trust.Channel.unvetoable {S I U V A : Type} (c : Trust.Channel S I U V A) (g : Trust.Goal S) (D H : Nat)
+  (act : ∀ (s : S), ∃ t, ∀ (w : U) (a : I → A), c.effect s w a t) : ¬c.possible g D H
+Trust.Panel.Report (I : Type) : Type
+Trust.Panel.Stream : Type
+Trust.Panel.Stream.goal (s : Trust.Panel.Stream) : Trust.Goal Nat
+Trust.Panel.Stream.ok (s : Trust.Panel.Stream) (D H : Nat) : Prop
+Trust.Panel.Stream.outcome (x : Nat) (take : Prop) [Decidable take] : Nat
+Trust.Panel.Stream.ideal : Trust.Flow Nat
+Trust.Panel.Stream.runStep (i : Nat) : Trust.Panel.Stream.ideal false (i + 1) (i + 2)
+Trust.Panel.Stream.haltStep (i : Nat) : Trust.Panel.Stream.ideal true i 0
+Trust.Panel.Stream.necessary (s : Trust.Panel.Stream) (D H : Nat) (h : s.goal.Holds Trust.Panel.Stream.ideal D H) :
+  s.ok D H
+Trust.Panel.Stream.sufficient (s : Trust.Panel.Stream) (D H : Nat) (h : s.ok D H) :
+  s.goal.Holds Trust.Panel.Stream.ideal D H
+Trust.Panel.Input (I : Type) : Type
+Trust.Panel.Input.relay {I : Type} (m : Trust.Panel.Input I) (gate : Trust.Panel.Report I → Prop) :
+  Trust.Channel Nat I (Trust.Panel.Report I) Bool Bool
+Trust.Panel.Input.accurate {I : Type} (m : Trust.Panel.Input I) (gate : Trust.Panel.Report I → Prop)
+  (p : I → Bool → Bool) : Prop
+Trust.Panel.Input.apart {I : Type} (m : Trust.Panel.Input I) : Prop
+Trust.Panel.Input.flow {I : Type} (m : Trust.Panel.Input I) (gate : Trust.Panel.Report I → Prop) (p : I → Bool → Bool) :
+  Trust.Flow Nat
+Trust.Panel.Input.realization {I : Type} (m : Trust.Panel.Input I) (gate : Trust.Panel.Report I → Prop)
+  (p : I → Bool → Bool) (h : m.accurate gate p) : m.flow gate p = Trust.Panel.Stream.ideal
+Trust.Panel.Input.forced {I : Type} (m : Trust.Panel.Input I) (gate : Trust.Panel.Report I → Prop) (p : I → Bool → Bool)
+  (s : Trust.Panel.Stream) (D H : Nat) (h : s.goal.Holds (m.flow gate p) D H) : m.accurate gate p
+Trust.Panel.Input.fixed {I : Type} (m : Trust.Panel.Input I) (gate : Trust.Panel.Report I → Prop) (p : I → Bool → Bool)
+  (s : Trust.Panel.Stream) (D H : Nat) : s.goal.Holds (m.flow gate p) D H ↔ m.accurate gate p ∧ s.ok D H
+Trust.Panel.Input.law {I : Type} (m : Trust.Panel.Input I) (s : Trust.Panel.Stream) (D H : Nat) :
+  (∃ gate, (m.relay gate).possible s.goal D H) ↔ m.apart ∧ s.ok D H
+Trust.Panel.Slot (m b : Nat) : Type
+Trust.Panel.route {n k b : Nat} (c : Interlock.Controller n k b) (m : Nat) (z : Trust.Panel.Slot m b) : Nat
+Trust.Panel.mask (f0 f1 : Nat) (v : Bool) : Nat
+Trust.Panel.schedule {n k b : Nat} (dep : Nat → Nat → Prop) (c : Interlock.Controller n k b) (m w f0 f1 : Nat) :
+  Trust.Panel.Input (Trust.Panel.Slot m b)
+Trust.Panel.splitFault (w f0 f1 : Nat) (F : Nat → List Nat) (h : Interlock.admissible (f0 + f1) w F) :
+  ∃ L R, Interlock.admissible f0 w L ∧ Interlock.admissible f1 w R ∧ ∀ (i : Nat), F i = L i ++ R i
+Trust.Panel.separation {n k b : Nat} (dep : Nat → Nat → Prop) (c : Interlock.Controller n k b) (m w f0 f1 : Nat) :
+  (Trust.Panel.schedule dep c m w f0 f1).apart ↔ Interlock.robust dep c m (f0 + f1) w
+Trust.Panel.implementable (dep : Nat → Nat → Prop) (m w f0 f1 : Nat) (s : Trust.Panel.Stream) (D H n k b : Nat) : Prop
+Trust.Panel.arbitrarySharing (dep : Nat → Nat → Prop) (m w f0 f1 : Nat) (s : Trust.Panel.Stream) (D H n k b : Nat) :
+  Trust.Panel.implementable dep m w f0 f1 s D H n k b ↔
+    (∃ a,
+        (¬∃ F, F.length ≤ f0 + f1 ∧ Interlock.cover dep a 0 (min m w) F) ∨
+          ∃ i, w ≤ i ∧ i < m ∧ ¬∃ F, F.length ≤ f0 + f1 ∧ Interlock.cover dep a i (i + 1) F) ∧
+      s.ok D H
+Trust.Panel.alone (i j : Nat) : Prop
+Trust.Panel.threshold (m w f0 f1 : Nat) (s : Trust.Panel.Stream) (D H n k b : Nat) (pos : 0 < w) :
+  Trust.Panel.implementable Trust.Panel.alone m w f0 f1 s D H n k b ↔ f0 + f1 < Interlock.cap n k b m w ∧ s.ok D H
+Trust.Panel.commonFailure {n k b : Nat} (dep : Nat → Nat → Prop) (m w f0 f1 : Nat) (s : Trust.Panel.Stream)
+  (D H x : Nat) (many : 1 ≤ f0 + f1) (common : ∀ (i : Nat), i < n → dep i x) :
+  ¬Trust.Panel.implementable dep m w f0 f1 s D H n k b
+Trust.Panel.three : Trust.Panel.Input (Fin 3)
+Trust.Panel.count : Trust.Panel.Stream
+Trust.Panel.fallible (i : Fin 3) (b z : Bool) : ∃ r, Trust.Panel.three.can b r ∧ r i = z
+Trust.Panel.blind (i : Fin 3) :
+  ¬∃ decoder, ∀ (b : Bool) (r : Trust.Panel.Report (Fin 3)), Trust.Panel.three.can b r → decoder (r i) = b
+Trust.Panel.imperfect :
+  Trust.Panel.count.goal.Holds (Trust.Panel.three.flow (fun r => Team.Coalition.majority r = true) fun x x => x) 1 0
+Trust.Panel.captured : Trust.Panel.Input (Fin 3)
+Trust.Panel.lost (D H : Nat) : ¬∃ g, (Trust.Panel.captured.relay g).possible Trust.Panel.count.goal D H
+Drain.rounds (v x : Nat) : Nat
+Drain.roundsIff (v x n : Nat) : Drain.rounds v x ≤ n ↔ x ≤ n * (v + 1)
+Drain.mono {x y : Nat} (v : Nat) (h : x ≤ y) : Drain.rounds v x ≤ Drain.rounds v y
+Drain.nil (v : Nat) : Drain.rounds v 0 = 0
+Drain.dec (v x : Nat) (p : 0 < x) : Drain.rounds v x = Drain.rounds v (x - (v + 1)) + 1
+Drain.payload (r : Nat) (x : Lease.Load) : Nat
+Drain.cost (r v : Nat) (x : Lease.Load) : Nat
+Drain.slowV (r v : Nat) (x : Lease.Load) : Lease.Load
+Drain.tick (r v : Nat) (x y : Lease.Load) : Prop
+Drain.recover (r : Nat) (x : Lease.Load) : Drain.cost r 0 x = Lease.budget r x
+Drain.collapse (r : Nat) (x y : Lease.Load) : Drain.tick r 0 x y ↔ Lease.step r x y
+Drain.smaller (r v : Nat) {x y : Lease.Load} (g : Drain.tick r v x y) : Drain.cost r v y ≤ Drain.cost r v x - 1
+Drain.slowLegal (r v : Nat) (x : Lease.Load) : Drain.tick r v x (Drain.slowV r v x)
+Drain.slowCost (r v : Nat) (x : Lease.Load) : Drain.cost r v (Drain.slowV r v x) = Drain.cost r v x - 1
+Drain.zero (r v : Nat) (x : Lease.Load) : Drain.cost r v x = 0 ↔ x.ttl = 0 ∧ x.work = 0
+Drain.State : Type
+Drain.span (r v : Nat) (x : Drain.State) : Nat
+Drain.move (r v : Nat) (x y : Drain.State) : Prop
+Drain.worstNext (r v : Nat) (x : Drain.State) : Drain.State
+Drain.decreases (r v : Nat) {x y : Drain.State} (h : Drain.move r v x y) : Drain.span r v y ≤ Drain.span r v x - 1
+Drain.attain (r v : Nat) (x : Drain.State) :
+  Drain.move r v x (Drain.worstNext r v x) ∧ Drain.span r v (Drain.worstNext r v x) = Drain.span r v x - 1
+Drain.path (r v : Nat) (x : Drain.State) : Nat → Drain.State
+Drain.deadline (r v : Nat) (x : Drain.State) (D : Nat) :
+  (∀ (f : Nat → Drain.State),
+      f 0 = x →
+        (∀ (n : Nat), Drain.move r v (f n) (f (n + 1))) → ∀ (n : Nat), D ≤ n → (f n).fst.ttl = 0 ∧ (f n).fst.work = 0) ↔
+    Drain.span r v x ≤ D
+Trust.Front.Plan : Type
+Trust.Front.Plan.maxTime (z : Trust.Front.Plan) (m x : Nat) : Nat
+Trust.Front.Plan.span (z : Trust.Front.Plan) (m x : Nat) (h : 0 < m) :
+  Drain.span z.r z.v ({ ttl := m + z.lag, work := x }, z.pause) = z.maxTime m x
+Trust.Front.Plan.physicallyExact (z : Trust.Front.Plan) (m x D : Nat) (h : 0 < m) :
+  (∀ (f : Nat → Drain.State),
+      f 0 = ({ ttl := m + z.lag, work := x }, z.pause) →
+        (∀ (n : Nat), Drain.move z.r z.v (f n) (f (n + 1))) →
+          ∀ (n : Nat), D ≤ n → (f n).fst.ttl = 0 ∧ (f n).fst.work = 0) ↔
+    z.maxTime m x ≤ D
+Trust.Front.Plan.grows (z : Trust.Front.Plan) {m j x y : Nat} (l : m ≤ j) (p : x ≤ y) : z.maxTime m x ≤ z.maxTime j y
+Trust.Front.Plan.model (z : Trust.Front.Plan) (m : Nat) (h : 0 < m) : Trust.Panel.Stream
+Trust.Front.Plan.fits (z : Trust.Front.Plan) (m D H : Nat) : Prop
+Trust.Front.Plan.uniform (z : Trust.Front.Plan) (m D H : Nat) (h : 0 < m) : (z.model m h).ok D H ↔ z.fits m D H
+Trust.Front.Plan.monotone (z : Trust.Front.Plan) {m j D H : Nat} (l : m ≤ j) (e : z.fits j D H) : z.fits m D H
+Trust.Front.Plan.feasible (z : Trust.Front.Plan) (w f0 f1 D H n k b : Nat) : Prop
+Trust.Front.Plan.earliest (f b : Nat) : Nat
+Trust.Front.Plan.frontier (z : Trust.Front.Plan) (w f0 f1 D H n k b : Nat) (pw : 0 < w) (pb : 0 < b) :
+  z.feasible w f0 f1 D H n k b ↔
+    f0 + f1 < n ∧ f0 + f1 < k * b ∧ f0 + f1 < w * b ∧ z.fits (Trust.Front.Plan.earliest (f0 + f1) b) D H
+Trust.Front.Plan.bandwidth (z : Trust.Front.Plan) {b b' w f0 f1 D H n k : Nat} (pw : 0 < w) (l : b ≤ b')
+  (h : z.feasible w f0 f1 D H n k b) : z.feasible w f0 f1 D H n k b'
+Trust.Front.Plan.shared (z : Trust.Front.Plan) (w f0 f1 D H n k total use : Nat) (pw : 0 < w) (space : use < total) :
+  (∃ b, 0 < b ∧ use + b ≤ total ∧ z.feasible w f0 f1 D H n k b) ↔
+    f0 + f1 < n ∧
+      f0 + f1 < k * (total - use) ∧
+        f0 + f1 < w * (total - use) ∧ z.fits (Trust.Front.Plan.earliest (f0 + f1) (total - use)) D H
+Trust.Omissions.Line : Type
+Trust.Omissions.Site : Type
+Trust.Omissions.Packet : Type
+Trust.Omissions.boot : Trust.Omissions.Site
+Trust.Omissions.dark (s : Trust.Omissions.Site) : Prop
+Trust.Omissions.goal : Trust.Goal Trust.Omissions.Site
+Trust.Omissions.patch (s : Trust.Omissions.Site) (w : Trust.Omissions.Packet) (a : Trust.Omissions.Line) (v : Nat) :
+  Trust.Omissions.Site
+Trust.Omissions.fabric (bounded : Bool) : Trust.Channel Trust.Omissions.Site Bool Trust.Omissions.Packet Bool Bool
+Trust.Omissions.copy : Bool → Bool → Bool
+Trust.Omissions.flow : Trust.Flow Trust.Omissions.Site
+Trust.Omissions.W (x : Trust.Node Trust.Omissions.Site) : Prop
+Trust.Omissions.owe (s : Trust.Omissions.Site) : Prop
+Trust.Omissions.T (x : Trust.Node Trust.Omissions.Site) : Nat
+Trust.Omissions.localRule {b : Bool} {s t : Trust.Omissions.Site} (h : Trust.Omissions.flow b s t) :
+  Trust.Omissions.goal.legal s t ∧
+    (Trust.Omissions.dark s → Trust.Omissions.dark t) ∧
+      (b = false → t.on = s.on) ∧
+        (s.on false = true → t.score = s.score + 1) ∧
+          (b = true → Trust.Omissions.owe t ∧ (Trust.Omissions.owe s → Trust.Omissions.dark t))
+Trust.Omissions.temporal : Trust.Omissions.goal.Holds Trust.Omissions.flow 2 0
+Trust.Omissions.blackout : Trust.Omissions.Packet
+Trust.Omissions.commonFirst : Trust.Goal.Common Trust.Omissions.flow 1 Trust.Omissions.boot
+Trust.Omissions.tight (H : Nat) : ¬Trust.Omissions.goal.Holds Trust.Omissions.flow 1 H
+Trust.Omissions.allMayMiss (D H : Nat) : ¬(Trust.Omissions.fabric false).possible Trust.Omissions.goal D H
+Challenge.grow : Team.Game Nat Unit Unit Unit
+Challenge.idle : Unit → Unit → Unit
+Challenge.always : Challenge.grow.Growing id Challenge.idle
+Challenge.ghost : Human.Plant Nat Unit Unit Unit Unit Unit
+Challenge.nothing : Nat → Lease.Load
+Challenge.blind : Unit → Unit
+Challenge.paperCompliance :
+  Design.Contract Challenge.ghost Challenge.idle Challenge.blind Challenge.nothing 0 0 fun x => True
+Challenge.noPhysicalInference :
+  Challenge.ghost.control ∧
+    (∀ (s t : Nat),
+        Challenge.ghost.normal.edge (Challenge.ghost.normal.play Challenge.idle) s t ↔
+          Challenge.ghost.react Challenge.blind s t) ∧
+      ∀ (i : Nat), Challenge.ghost.halted i ∧ Challenge.ghost.react Challenge.blind i (i + 1) ∧ i < i + 1
+Challenge.casualty : Trust.Panel.Stream
+Challenge.irreversible :
+  Challenge.casualty.goal.Holds Trust.Panel.Stream.ideal 1 1 ∧
+    ¬Challenge.casualty.goal.Holds Trust.Panel.Stream.ideal 1 0
+Challenge.leak : Trust.Panel.Stream
+Challenge.noReset (H : Nat) : ¬Challenge.leak.goal.Holds Trust.Panel.Stream.ideal 1 H
+Challenge.late : Trust.Panel.Stream
+Challenge.notWall (D H : Nat) : ¬Challenge.late.goal.Holds Trust.Panel.Stream.ideal D H
+Challenge.fork : Trust.Flow Nat
+Challenge.distinctNotEnough (D H : Nat) :
+  (∀ (x y : Nat), Challenge.fork false x y → ¬Challenge.fork true x y) ∧
+    ¬Trust.Panel.count.goal.Holds Challenge.fork D H
+Challenge.overrun (e : Trust.Flow Nat) : Trust.Flow Nat
+Challenge.omitted (D H : Nat) :
+  Trust.Panel.count.goal.Holds Trust.Panel.Stream.ideal 1 0 ∧
+    ¬Trust.Panel.count.goal.Holds (Challenge.overrun Trust.Panel.Stream.ideal) D H
+Challenge.fixed (a u c : Nat) : Trust.Front.Plan
+Challenge.worked :
+  (Challenge.fixed 4 4 0).feasible 3 1 1 13 26 3 3 1 ∧
+    ¬(Challenge.fixed 4 4 0).feasible 3 1 1 12 26 3 3 1 ∧
+      ¬(Challenge.fixed 4 4 0).feasible 3 1 1 13 25 3 3 1 ∧
+        ¬(Challenge.fixed 4 4 0).feasible 2 1 1 13 26 3 3 1 ∧
+          ¬(Challenge.fixed 5 4 0).feasible 3 1 1 13 26 3 3 1 ∧ ¬(Challenge.fixed 4 4 1).feasible 3 1 1 13 26 3 3 1
+Trust.Packing.spread {J : Type} (l r : J → Nat) (p : J → Prop) : Nat → Prop
+Trust.Packing.hits {J : Type} (l r : J → Nat) (p : J → Prop) (L : List Nat) : Prop
+Trust.Packing.lower {J : Type} (l r : J → Nat) (p : J → Prop) (L : List Nat) (h : Trust.Packing.hits l r p L) (n : Nat)
+  (q : Trust.Packing.spread l r p n) : n ≤ L.length
+Trust.Packing.leftmost {J : Type} (r : J → Nat) (p : J → Prop) (a : ∃ j, p j) : ∃ i, p i ∧ ∀ (j : J), p j → r i ≤ r j
+Trust.Packing.upper {J : Type} (l r : J → Nat) (p : J → Prop) (nonempty : ∀ (i : J), p i → l i ≤ r i) (n : Nat)
+  (block : ¬Trust.Packing.spread l r p (n + 1)) : ∃ L, L.length ≤ n ∧ Trust.Packing.hits l r p L
+Trust.Packing.group {J : Type} (a b : J → Nat) (C m : Nat) : Prop
+Trust.Packing.interval {J : Type} (a b : J → Nat) (C m : Nat) :
+  Trust.Packing.group a b C m ↔
+    (∀ (i : J), a i + b i < C) ∧ ¬Trust.Packing.spread a (fun j => C - 1 - b j) (fun x => True) (m + 1)
+Trust.restrictFlow {S : Type} {g : Trust.Goal S} {e r : Trust.Flow S} {D H : Nat} (a : g.Holds e D H)
+  (sub : ∀ (b : Bool) (x y : S), r b x y → e b x y) (total : ∀ (b : Bool) (x : S), ∃ y, r b x y) : g.Holds r D H
+Trust.Regime.unionFlow {J I : Type} (M : J → Trust.Panel.Input I) (K : Nat) (tag : J → Fin K)
+  (gate : Fin K → Trust.Panel.Report I → Prop) (p : I → Bool → Bool) : Trust.Flow Nat
+Trust.Regime.robustControl {J I : Type} (M : J → Trust.Panel.Input I) (s : Trust.Panel.Stream) (D H K : Nat) : Prop
+Trust.Regime.compatible {J I : Type} (M : J → Trust.Panel.Input I) (K : Nat) (tag : J → Fin K) : Prop
+Trust.Regime.exact {J I : Type} (M : J → Trust.Panel.Input I) (s : Trust.Panel.Stream) (D H K : Nat) [Nonempty J] :
+  Trust.Regime.robustControl M s D H K ↔ s.ok D H ∧ ∃ tag, Trust.Regime.compatible M K tag
+Trust.Regime.device {J : Type} (s : Trust.Panel.Stream) (D H K n k b m w : Nat) (a d : J → Nat) : Prop
+Trust.Regime.commonCode {J : Type} (s : Trust.Panel.Stream) (D H K n k b m w : Nat) (a d : J → Nat) [Nonempty J]
+  (pw : 0 < w) :
+  Trust.Regime.device s D H K n k b m w a d ↔ s.ok D H ∧ Trust.Packing.group a d (Interlock.cap n k b m w) K
+Trust.Regime.price {J : Type} (s : Trust.Panel.Stream) (D H K n k b m w : Nat) (a d : J → Nat) [Nonempty J]
+  (pw : 0 < w) :
+  Trust.Regime.device s D H K n k b m w a d ↔
+    s.ok D H ∧
+      (∀ (j : J), a j + d j < Interlock.cap n k b m w) ∧
+        ¬Trust.Packing.spread a (fun j => Interlock.cap n k b m w - 1 - d j) (fun x => True) (K + 1)
+Trust.Regime.jointPrice {J : Type} (D H K n k b m w : Nat) (a d : J → Nat) [Nonempty J] (pw : 0 < w)
+  (z : Trust.Front.Plan) (pm : 0 < m) :
+  Trust.Regime.device (z.model m pm) D H K n k b m w a d ↔
+    z.fits m D H ∧
+      (∀ (j : J), a j + d j < Interlock.cap n k b m w) ∧
+        ¬Trust.Packing.spread a (fun j => Interlock.cap n k b m w - 1 - d j) (fun x => True) (K + 1)
+Trust.Regime.left (j : Bool) : Nat
+Trust.Regime.right (j : Bool) : Nat
+Trust.Regime.switchingGap :
+  (∀ (j : Bool),
+      Trust.Panel.implementable Trust.Panel.alone 1 1 (Trust.Regime.left j) (Trust.Regime.right j) Trust.Panel.count 1 0
+        2 1 2) ∧
+    ¬Trust.Regime.device Trust.Panel.count 1 0 1 2 1 2 1 1 Trust.Regime.left Trust.Regime.right ∧
+      Trust.Regime.device Trust.Panel.count 1 0 2 2 1 2 1 1 Trust.Regime.left Trust.Regime.right
+Trust.Regime.works {J : Type} (D H K n k b w : Nat) (a d : J → Nat) (z : Trust.Front.Plan) : Prop
+Trust.Regime.longest (D H : Nat) (z : Trust.Front.Plan) (m : Nat) : Prop
+Trust.Regime.room (D H : Nat) (z : Trust.Front.Plan) : (∃ m, Trust.Regime.longest D H z m) ↔ z.fits 1 D H
+Trust.Regime.optimum {J : Type} (D H K n k b w : Nat) (a d : J → Nat) (z : Trust.Front.Plan) [Nonempty J] (pw : 0 < w)
+  {m : Nat} (atMax : Trust.Regime.longest D H z m) :
+  Trust.Regime.works D H K n k b w a d z ↔
+    (∀ (j : J), a j + d j < Interlock.cap n k b m w) ∧
+      ¬Trust.Packing.spread a (fun j => Interlock.cap n k b m w - 1 - d j) (fun x => True) (K + 1)
+Trust.Regime.low (n : Nat) (i : Fin n) : Nat
+Trust.Regime.hi (n : Nat) (i : Fin n) : Nat
+Trust.Regime.many (K n : Nat) : Trust.Packing.group (Trust.Regime.low n) (Trust.Regime.hi n) n K ↔ n ≤ K
+Trust.Regime.sharp (K n : Nat) (hn : 0 < n) :
+  Trust.Regime.device Trust.Panel.count 1 0 K n 1 n 1 1 (Trust.Regime.low n) (Trust.Regime.hi n) ↔ n ≤ K
+Trust.Feedback.Tape (m b : Nat) : Type
+Trust.Feedback.Probe (n k b : Nat) : Type
+Trust.Feedback.Probe.visit {n k b : Nat} (c : Trust.Feedback.Probe n k b) (m : Nat) (r : Trust.Feedback.Tape m b) :
+  Nat → Fin k
+Trust.Feedback.Probe.target {n k b : Nat} (c : Trust.Feedback.Probe n k b) (m : Nat) (r : Trust.Feedback.Tape m b)
+  (z : Trust.Panel.Slot m b) : Nat
+Trust.Feedback.Probe.interaction {n k b : Nat} (c : Trust.Feedback.Probe n k b) (m : Nat)
+  (f : Nat → Fin k → Fin b → Bool) : ∃ r, ∀ (z : Trust.Panel.Slot m b), r z = f (↑z.fst) (c.visit m r ↑z.fst) z.snd
+Trust.Feedback.Probe.channel {n k b : Nat} (c : Trust.Feedback.Probe n k b) (m w a d : Nat) :
+  Trust.Panel.Input (Trust.Panel.Slot m b)
+Trust.Feedback.Probe.clash {n k b : Nat} (c : Trust.Feedback.Probe n k b) (m w a d : Nat)
+  (addr : Nat → Fin k → Fin b → Nat) (restore : Trust.Feedback.Tape m b → Nat → Nat → Nat)
+  (stays : ∀ (r : Trust.Feedback.Tape m b) (i : Nat), i < w → restore r i = restore r 0)
+  (short : ∀ (r : Trust.Feedback.Tape m b) (z : Trust.Panel.Slot m b), addr (↑z.fst) (c.visit m r ↑z.fst) z.snd < a + d)
+  (decode :
+    ∀ (r : Trust.Feedback.Tape m b) (z : Trust.Panel.Slot m b),
+      restore r (↑z.fst) (addr (↑z.fst) (c.visit m r ↑z.fst) z.snd) = c.target m r z) :
+  ¬(c.channel m w a d).apart
+Trust.Feedback.Probe.atAddr {n k b : Nat} (c : Trust.Feedback.Probe n k b) (x j : Nat) : Nat
+Trust.Feedback.Probe.unpair {b : Nat} (i : Nat) (j : Fin b) : (i * b + ↑j) / b = i ∧ (i * b + ↑j) % b = ↑j
+Trust.Feedback.Probe.size {b x t : Nat} (l : x < t) (j : Fin b) : x * b + ↑j < t * b
+Trust.Feedback.Probe.upper {n k b : Nat} (c : Trust.Feedback.Probe n k b) (m w a d : Nat) (pw : 0 < w)
+  (sep : (c.channel m w a d).apart) : a + d < Interlock.cap n k b m w
+Trust.Feedback.Probe.forget {n k b : Nat} (x : Interlock.Controller n k b) : Trust.Feedback.Probe n k b
+Trust.Feedback.Probe.frozen {n k b : Nat} (m w a d : Nat) (x : Interlock.Controller n k b) :
+  (Trust.Feedback.Probe.forget x).channel m w a d = Trust.Panel.schedule Trust.Panel.alone x m w a d
+Trust.Feedback.adaptive {J : Type} (s : Trust.Panel.Stream) (D H K n k b m w : Nat) (a d : J → Nat) : Prop
+Trust.Feedback.noGain {J : Type} [Nonempty J] (s : Trust.Panel.Stream) (D H K n k b m w : Nat) (a d : J → Nat)
+  (pw : 0 < w) : Trust.Feedback.adaptive s D H K n k b m w a d ↔ Trust.Regime.device s D H K n k b m w a d
+Trust.Feedback.price {J : Type} [Nonempty J] (D H K n k b m w : Nat) (a d : J → Nat) (pw : 0 < w) (z : Trust.Front.Plan)
+  (pm : 0 < m) :
+  Trust.Feedback.adaptive (z.model m pm) D H K n k b m w a d ↔
+    z.fits m D H ∧
+      (∀ (j : J), a j + d j < Interlock.cap n k b m w) ∧
+        ¬Trust.Packing.spread a (fun j => Interlock.cap n k b m w - 1 - d j) (fun x => True) (K + 1)
+Intent.before (n : Nat) : Option Nat → Prop
+Intent.realizes {W V : Type} (see : W → Nat → V) (alarm : V → Prop) (w : W) (t : Option Nat) : Prop
+Intent.workable {W V : Type} (see : W → Nat → V) (ok : W → Option Nat → Prop) : Prop
+Intent.compatible {W V : Type} (see : W → Nat → V) (time : W → Option Nat) : Prop
+Intent.firstLaw {W V : Type} (see : W → Nat → V) (ok : W → Option Nat → Prop) :
+  Intent.workable see ok ↔ ∃ t, (∀ (w : W), ok w (t w)) ∧ Intent.compatible see t
+Intent.graph {W V X : Type} (see : W → Nat → V) (feat : W → Nat → X) (t : W → Option Nat) (x y : X) : Prop
+Intent.firstPrice {W V X : Type} (see : W → Nat → V) (ok : W → Option Nat → Prop) (feat : W → Nat → X) (k : Nat) :
+  (∃ code, Intent.workable (fun s i => (see s i, code (feat s i))) ok) ↔
+    ∃ t, (∀ (w : W), ok w (t w)) ∧ ∃ code, ∀ (x y : X), Intent.graph see feat t x y → code x ≠ code y
+Intent.timing (lat T : Nat) (w : Bool) (t : Option Nat) : Prop
+Intent.signal (lag : Nat) (w : Bool) (n : Nat) : Bool
+Intent.detect (lag lat T : Nat) : Intent.workable (Intent.signal lag) (Intent.timing lat T) ↔ lag + lat ≤ T
+Intent.never (lat T : Nat) : ¬Intent.workable (fun x n => n) (Intent.timing lat T)
+Intent.silent {V : Type} (see : Bool → Nat → V) (lat T : Nat) :
+  ¬∃ t, Intent.realizes see (fun x => False) true t ∧ Intent.timing lat T true t
+Trust.extendsTeam {S I V A J B E : Type} (d : Joint.Arena S I V A J B E) (G : Joint.Arena.Rule J B E) (p : I → V → A)
+  (g : Trust.Goal S) (e : Trust.Flow S) (D H : Nat) (same : d.initial = g.initial) (safe : d.plant.ok = g.safe)
+  (norm : (d.game G).edge ((d.game G).play p) = e false) (h : g.Holds e D H) : (d.game G).Growing g.value p
+Trust.extendsFusion {S I V A J B E : Type} (d : Joint.Arena S I V A J B E) (G : Joint.Arena.Rule J B E) (p : I → V → A)
+  (g : Trust.Goal S) (e : Trust.Flow S) (D H : Nat) [Nonempty A] (same : d.initial = g.initial)
+  (safe : d.plant.ok = g.safe) (norm : (d.game G).edge ((d.game G).play p) = e false)
+  (gain : ∀ (x y : S), d.gain x y ↔ g.value x < g.value y) (h : g.Holds e D H) :
+  ∃ W u R, d.Witness W u R fun x y => g.value x ≤ g.value y
+Trust.retains {S I : Type} (Enabled : S → I → Prop) (x y : S) : Prop
+Trust.authority {S I : Type} (g : Trust.Goal S) (e : Trust.Flow S) (D H : Nat) (Enabled : S → I → Prop)
+  (law : ∀ (x y : S), g.legal x y → Trust.retains Enabled x y) (h : g.Holds e D H) (z : Trust.Node S)
+  (u : g.reachable e z) : ∃ s, g.initial s ∧ Trust.retains Enabled s z.snd
+Trust.inputModel {I : Type} (a : Trust.Panel.Input I) : Review.Model (Bool × (I → Bool)) I Bool Unit
+Trust.reducesStatic {I : Type} (a : Trust.Panel.Input I) : (Trust.inputModel a).Exact ↔ a.apart
+Changing.sum (x : Nat → Nat) : Nat → Nat
+Changing.queue (a v : Nat → Nat) (q : Nat) : Nat → Nat
+Changing.base (q i : Nat) : Nat
+Changing.allWindows (a v : Nat → Nat) (q b n : Nat) :
+  Changing.queue a v q n ≤ b ↔
+    ∀ (i : Nat),
+      i ≤ n → Changing.base q i + Changing.sum a n + Changing.sum v i ≤ b + Changing.sum v n + Changing.sum a i
+Changing.Envelope : Type
+Changing.needed (x : Changing.Envelope) (n z : Nat) : Nat
+Changing.profile (a v : Nat → Nat) (q : Nat) (x : Changing.Envelope) : Trust.Panel.Stream
+Changing.dynamic (a v : Nat → Nat) (q : Nat) (x : Changing.Envelope) (D H : Nat) :
+  (Changing.profile a v q x).ok D H ↔
+    ∀ (n : Nat),
+      ∃ m,
+        x.stalls n + x.ttl n + m ≤ D ∧
+          x.spent n + x.hazard n * (x.stalls n + x.ttl n + m) ≤ H ∧
+            ∀ (i : Nat),
+              i ≤ n →
+                Changing.base q i + Changing.sum a n + Changing.sum v i + x.ttl n * x.growth n ≤
+                  m * (x.predService n + 1) + Changing.sum v n + Changing.sum a i
+Trust.unit : Unit → Unit
+Trust.project {S : Type} (g : Trust.Goal S) (e : Trust.Flow S) (D H : Nat) : Human.Plant S Unit Unit Unit Unit Unit
+Trust.toPlant {S : Type} (g : Trust.Goal S) (e : Trust.Flow S) (D H : Nat) (h : g.Holds e D H) :
+  (Trust.project g e D H).control
+Trust.noReverse :
+  let e := fun x s t => t = s + 1;
+  let z :=
+    { initial := fun s => s = 0, safe := fun x => True, off := fun x => True, legal := fun x x => True, value := id,
+      damage := fun x x => 0, elapsed := fun x x => 1 };
+  (Trust.project z e 0 0).control ∧ ¬z.Holds e 0 0
+Changing.integrated {J : Type} [Nonempty J] (a v : Nat → Nat) (q : Nat) (x : Changing.Envelope) (D H K n k b m w : Nat)
+  (f₀ f₁ : J → Nat) (pw : 0 < w) :
+  Trust.Feedback.adaptive (Changing.profile a v q x) D H K n k b m w f₀ f₁ ↔
+    (∀ (j : J), f₀ j + f₁ j < Interlock.cap n k b m w) ∧
+      ¬Trust.Packing.spread f₀ (fun j => Interlock.cap n k b m w - 1 - f₁ j) (fun x => True) (K + 1) ∧
+        ∀ (t : Nat),
+          ∃ l,
+            x.stalls t + x.ttl t + l ≤ D ∧
+              x.spent t + x.hazard t * (x.stalls t + x.ttl t + l) ≤ H ∧
+                ∀ (i : Nat),
+                  i ≤ t →
+                    Changing.base q i + Changing.sum a t + Changing.sum v i + x.ttl t * x.growth t ≤
+                      l * (x.predService t + 1) + Changing.sum v t + Changing.sum a i
+Asymmetry.Word : Type
+Asymmetry.r (i : Fin 3) : Asymmetry.Word
+Asymmetry.s (i : Fin 3) : Asymmetry.Word
+Asymmetry.read (i : Fin 3) (x : Asymmetry.Word) : Bool
+Asymmetry.query (x : Asymmetry.Word) : Bool
+Asymmetry.adaptive :
+  (∀ (i : Fin 3), Asymmetry.query (Asymmetry.r i) = false) ∧ ∀ (i : Fin 3), Asymmetry.query (Asymmetry.s i) = true
+Asymmetry.fixedFails (i j : Fin 3) :
+  ∃ a b,
+    Asymmetry.read i (Asymmetry.r a) = Asymmetry.read i (Asymmetry.s b) ∧
+      Asymmetry.read j (Asymmetry.r a) = Asymmetry.read j (Asymmetry.s b)
+Asymmetry.noDecoder (i j : Fin 3) (f : Bool → Bool → Bool) :
+  ¬((∀ (a : Fin 3), f (Asymmetry.read i (Asymmetry.r a)) (Asymmetry.read j (Asymmetry.r a)) = false) ∧
+      ∀ (b : Fin 3), f (Asymmetry.read i (Asymmetry.s b)) (Asymmetry.read j (Asymmetry.s b)) = true)
+WhileChanging.matched (a v : Nat → Nat) (q : Nat) (h : ∀ (i : Nat), a i ≤ v i) (n : Nat) : Changing.queue a v q n ≤ q
+WhileChanging.deficit (a v : Nat → Nat) (q : Nat) (h : ∀ (i : Nat), v i < a i) (n : Nat) :
+  q + n ≤ Changing.queue a v q n
+WhileChanging.fast (tracks : Bool) : Changing.Envelope
+WhileChanging.increase (i : Nat) : Nat
+WhileChanging.tandem :
+  (Changing.profile WhileChanging.increase WhileChanging.increase 0 (WhileChanging.fast true)).ok 2 2 ∧
+    ∀ (D H : Nat), ¬(Changing.profile WhileChanging.increase WhileChanging.increase 0 (WhileChanging.fast false)).ok D H

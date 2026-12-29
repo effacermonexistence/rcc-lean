@@ -1,0 +1,155 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+'Team.accOfNoChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.prefixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.noQuiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.recurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Game.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Game.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Game.implement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Game.exactLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Game.along' does not depend on any axioms
+'Team.Game.growthLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Team.Game.stall' does not depend on any axioms
+'Human.append' does not depend on any axioms
+'Human.largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Human.suffixMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Human.exactBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Human.byDeadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Human.Plant.shrink' does not depend on any axioms
+'Human.Plant.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Human.Plant.stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Human.Boundary.reached' does not depend on any axioms
+'Human.Boundary.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Human.Boundary.rateBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Human.Boundary.exactLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Human.Boundary.equalityWorks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Human.Boundary.oneMoreFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Human.Boundary.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Human.Boundary.firstFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Human.Boundary.accumulation' depends on axioms: [propext, Quot.sound]
+'Human.Boundary.drains' depends on axioms: [propext, Quot.sound]
+'Human.Boundary.sustainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Human.Boundary.maxFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Human.Boundary.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Human.Boundary.firstLost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Human.Boundary.worked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Human.Plant.necessaryFirst' depends on axioms: [propext, Quot.sound]
+'Human.Plant.blindPair' depends on axioms: [propext, Quot.sound]
+'Human.Plant.ignores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Human.Plant.relax' does not depend on any axioms
+'Human.Plant.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interlock.Controller.inside' does not depend on any axioms
+'Interlock.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interlock.collectLen' depends on axioms: [propext]
+'Interlock.collected' depends on axioms: [propext, Quot.sound]
+'Interlock.lower' depends on axioms: [propext, Quot.sound]
+'Interlock.tick' depends on axioms: [propext, Quot.sound]
+'Interlock.staticLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interlock.movingLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interlock.stableLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interlock.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interlock.lifetimeLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interlock.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interlock.finiteData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interlock.erosion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interlock.latchLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interlock.firstSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interlock.combinedLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interlock.coverLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interlock.commonPoint' depends on axioms: [propext]
+'Interlock.independent' depends on axioms: [propext, Quot.sound]
+'Capability.allTests' does not depend on any axioms
+'Capability.redesign' does not depend on any axioms
+'Capability.retained' does not depend on any axioms
+'Capability.sameScore' does not depend on any axioms
+'Capability.noForcedLoss' does not depend on any axioms
+'Capability.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capability.noUniformPolicy' does not depend on any axioms
+'Calibration.fitLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.zones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.arbitraryDate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.neverLost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.order' does not depend on any axioms
+'Frontier.finiteMenu' depends on axioms: [propext]
+'Frontier.perpetual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frontier.infiniteMenu' does not depend on any axioms
+'Frontier.maxMin' does not depend on any axioms
+'Frontier.eventual' does not depend on any axioms
+'Human.Plant.inherits' does not depend on any axioms
+'Human.Plant.lossPersists' does not depend on any axioms
+'Human.Plant.responseCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Human.Boundary.sameNormal' does not depend on any axioms
+'Human.Boundary.firstAt' depends on axioms: [propext]
+'Human.Boundary.anyGeneration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.Model.propagation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.Model.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.Model.protectedOutput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.Model.speedLimit' depends on axioms: [propext, Quot.sound]
+'Cone.cancellation' does not depend on any axioms
+'Assurance.World.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Assurance.World.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Assurance.World.mono' does not depend on any axioms
+'Assurance.World.minimalLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Assurance.World.sharedBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Assurance.World.leastCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Link.Trial.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Link.Trial.isolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Link.Trial.indefinitely' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Link.unboundedAux' does not depend on any axioms
+'Link.unboundedExample' does not depend on any axioms
+'Limit.Series.nested' does not depend on any axioms
+'Limit.Series.together' depends on axioms: [propext]
+'Limit.Series.finiteWitness' depends on axioms: [propext]
+'Limit.Series.law' depends on axioms: [propext]
+'Limit.notCompact' does not depend on any axioms
+'Limit.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Limit.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projection.Slice.trimSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projection.Slice.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projection.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projection.outsideIrrelevant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lease.decreases' depends on axioms: [propext, Quot.sound]
+'Lease.legal' depends on axioms: [propext, Quot.sound]
+'Lease.tight' depends on axioms: [propext, Quot.sound]
+'Lease.worst' depends on axioms: [propext, Quot.sound]
+'Lease.bound' depends on axioms: [propext, Quot.sound]
+'Lease.exactDeadline' depends on axioms: [propext, Quot.sound]
+'Lease.hiddenCopy' does not depend on any axioms
+'Lease.renewal' depends on axioms: [propext]
+'Lease.dual' does not depend on any axioms
+'Design.preserved' does not depend on any axioms
+'Design.during' does not depend on any axioms
+'Design.charge' depends on axioms: [propext, Quot.sound]
+'Design.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Design.shutdown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Design.controlled' depends on axioms: [propext, Classical.choice, Quot.sound]
+inherited 116 new 15 new axiom-free 4
+queue cases 336000
+rank cases 1280
+rejected invalid proof substitutions 2
+controller feasibility comparisons 486
+rotation and queue comparisons 139968
+Palisade rows 10 reported resistance 3
+software exceptions 5 min median max seconds 39.499131 92.007469 193.513634
+first bypass markers 2
+synthetic-A within observed bounds request_to_verified_stop_s 3.0 observed_s 10.0
+synthetic-B observed violation request_to_verified_stop_s 4.0 observed_s 10.0
+synthetic-C unknown request_to_verified_stop_s None observed_s 10.0
+Finite observations do not certify future behavior.
+shared-component cases 6174
+calibration cases 3840
+counting cases 6875
+redesign comparisons 2401
+support family pairs 16384
+causal trace checks 32768
+quantifier separations among 256 toy pairs 50
+causal negative controls 2
+lease exact maxima 1200 example 9
+lease negative controls 3
