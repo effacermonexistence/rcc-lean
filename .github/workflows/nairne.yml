@@ -1,0 +1,31 @@
+name: Nairne linear growth (Lean 4.37.1)
+on:
+  push:
+    branches: [main]
+    paths: ['nairne/**', '.github/workflows/nairne.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify supplement and install elan
+        working-directory: nairne
+        run: |
+          sha256sum -c SHA256SUMS
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+      - name: Rebuild proof and check finite examples
+        working-directory: nairne
+        run: |
+          set -eo pipefail
+          bash check.sh | tee "$RUNNER_TEMP/nairne.log"
+          for name in establishedGap X_linear X_oscillates slots_linear bit_cost exact_linear; do
+            grep -Fx "'Oxford.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/nairne.log"
+          done
