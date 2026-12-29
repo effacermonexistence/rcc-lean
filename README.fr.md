@@ -8,6 +8,12 @@
 
 **Ben Bae** (OmarAGI) · **Lua** (IA collaboratrice) · [Rapport technique v1.4.0 · PDF en anglais](paper/rcc.pdf) · [Théorie](RCC.fr.md) · [Vérification](REPRODUCE.md)
 
+## v1.5.0 · Que reste-t-il après comparaison ?
+
+La récurrence existe déjà dans la littérature sur les arbres. Lean confirme que tout entier initial positif donne le même verdict de bornitude. Pour un arbre fixé, la croissance linéaire du nombre de messages initiaux est démontrée sur papier. Le modèle local a toujours choisi de différer. La priorité historique reste à établir.
+
+[Paper · PDF](paper/stream.pdf) · [한국어](stream/KOREAN.md) · [Prior art](stream/PRIOR.md) · [Proof status](stream/README.md) · [Code](stream/lean/) · [Local experiment](experiments/deadlines/README.md) · [Release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.5.0)
+
 ## v1.4.0 · Peut-on progresser plus vite que l’on ne vérifie ?
 
 Oui, sous certaines hypothèses. Une seule modification peut exiger de contrôler chaque tâche protégée. Même si cinq bits suffisent pour coder les 27 historiques finaux, il faut parfois 18 préfixes distincts à la quatrième échéance, alors que quatre bits n’en donnent que 16. Ce résultat n’impose aucun ralentissement universel.
@@ -107,20 +113,22 @@ Une tâche précise peut rester parfaitement soluble si les différences cachée
 
 ## Vérification dans Lean
 
-**Lean 4.19.0 · 62 modules · 443 déclarations publiques de théorèmes distinctes**, y compris les lemmes et contre-exemples. Ce nombre ne mesure pas la nouveauté.
+**Lean 4.19.0 · 69 modules · 481 déclarations publiques de théorèmes distinctes**, y compris les lemmes et contre-exemples. Ce nombre ne mesure pas la nouveauté.
+
+**v1.5.0:** 443 + 38 = 481 · [N0–N5](stream/PRIOR.md) · [JSON](stream/classification.json)
 
 **v1.4.0:** 369 + 74 = 443 · [N0–N5](prior-art/ORIGINALITY.md) · [JSON](prior-art/classification.json)
 
 **v1.3.1:** Les 331 déclarations de la v1.3.0 sont conservées. Cette correction ajoute 38 déclarations et 12 paires de contrôles. Les 85 entrées du registre comprennent aussi des cas témoins.
 
-[Index complet](verification/INDEX.md) · [Dépendances axiomatiques](verification/evidence/axioms.json) · [Journal de compilation](verification/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [Télécharger la v1.4.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.4.0)
+[Index complet](stream/INDEX.md) · [Dépendances axiomatiques](stream/evidence/axioms.json) · [Journal de compilation](stream/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [Télécharger la v1.5.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.5.0)
 
 ## Reproduire ou contester un résultat
 
 Avec Git, Python 3.9 ou une version ultérieure et Lean 4.19.0, vérifiez la version figée de l’étude :
 
 ```sh
-git clone --branch v1.4.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
+git clone --branch v1.5.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
 cd rcc-lean
 python3 verify.py
 ```

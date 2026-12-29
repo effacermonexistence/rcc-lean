@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.5.0) — 2026-12-29
+
+- Re-audit both previous N4 entries. Prove the exact reversed recurrence, initial-value invariance for Nairne's arithmetic question, the reciprocal forward criterion, and a stronger all-scale finite bound. Preserve historical assessments in place.
+- Supply a ten-page follow-up, including a hand proof of linear advice-alphabet growth and a weighted redundancy threshold for one fixed tree. Separate the finite Lean lemmas from the external number theory and asymptotics.
+- Add irregular trees, partial observations, error and lookahead analysis, fractional cover values, the 12 missing m=6 cases and a negative local policy result (all HOLD).
+- Keep all previous proofs, controls and study files unchanged. Add seven modules, 38 public theorems and 12 paired controls. Prior releases are not retagged.
+
 ## [1.4.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.4.0) — 2026-12-29
 
 - Rebuild the two historical baselines. Check both independent reductions against original definitions, the numerical Sperner bound, binary saturation, and arbitrary support families.

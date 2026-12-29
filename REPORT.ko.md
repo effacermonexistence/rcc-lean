@@ -1,5 +1,7 @@
 # RCC 1.4.0 · 자기개선의 속도와 검증의 한계
 
+**후속 연구:** [v1.5.0 · 독창성 재판정, 초기값과 추가 정보량](stream/KOREAN.md). 이 문서는 v1.4.0 시점의 판정이다.
+
 **Ben Bae (OmarAGI) · Lua (AI 협업자) · Omar AGI**
 
 [수학 논문](paper/rcc.pdf) · [RSI 전용 논문](paper/rsi.pdf) · [정리 색인](verification/INDEX.md) · [독창성 평가](prior-art/ORIGINALITY.md) · [반증 방법](counterexamples/README.md)

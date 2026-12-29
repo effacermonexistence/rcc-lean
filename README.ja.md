@@ -8,6 +8,12 @@
 
 **Ben Bae**（OmarAGI）· **Lua**（AI 共同作業者）· [技術報告 v1.4.0 · 英語版 PDF](paper/rcc.pdf) · [理論の解説](RCC.ja.md) · [検証方法](REPRODUCE.md)
 
+## v1.5.0 · 先行研究との比較で何が残ったか
+
+同じ整数演算が木の埋め込みの研究に存在した。正の整数の初期値を変えても有界性は変わらないことを Lean で確認した。特定の木で必要な初期メッセージ数が期間に比例することは手計算による証明である。ローカルモデルはすべて保留した。歴史的先取性は未確定。
+
+[Paper · PDF](paper/stream.pdf) · [한국어](stream/KOREAN.md) · [Prior art](stream/PRIOR.md) · [Proof status](stream/README.md) · [Code](stream/lean/) · [Local experiment](experiments/deadlines/README.md) · [Release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.5.0)
+
 ## v1.4.0 · 改善は検証より速く進み得るか
 
 条件によっては可能です。一つの変更でも、保護対象すべての検査が必要になり得ます。最終的な判定履歴が27通りなら5ビットに収まりますが、第4段階の期限に18通りが必要なら4ビットでは足りません。すべての知能が必ず減速するという主張ではありません。
@@ -107,20 +113,22 @@ $$
 
 ## Lean による検証
 
-**Lean 4.19.0 · 62 モジュール · 重複を除いた公開定理宣言 443 件。** 補題や反例を含む宣言数であり、独自の発見の数ではありません。
+**Lean 4.19.0 · 69 モジュール · 重複を除いた公開定理宣言 481 件。** 補題や反例を含む宣言数であり、独自の発見の数ではありません。
+
+**v1.5.0:** 443 + 38 = 481 · [N0–N5](stream/PRIOR.md) · [JSON](stream/classification.json)
 
 **v1.4.0:** 369 + 74 = 443 · [N0–N5](prior-art/ORIGINALITY.md) · [JSON](prior-art/classification.json)
 
 **v1.3.1:** v1.3.0 の 331 件を維持し、38 件の宣言と 12 組の対照試験を追加しました。監査表の 85 項目には対照例も含まれ、すべてが反例という意味ではありません。
 
-[全宣言の索引](verification/INDEX.md) · [公理への依存](verification/evidence/axioms.json) · [ビルド記録](verification/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [v1.4.0 を入手](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.4.0)
+[全宣言の索引](stream/INDEX.md) · [公理への依存](stream/evidence/axioms.json) · [ビルド記録](stream/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [v1.5.0 を入手](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.5.0)
 
 ## 再現と反証
 
 Git、Python 3.9 以上、Lean 4.19.0 を用意し、固定した研究リリースを検証します。
 
 ```sh
-git clone --branch v1.4.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
+git clone --branch v1.5.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
 cd rcc-lean
 python3 verify.py
 ```

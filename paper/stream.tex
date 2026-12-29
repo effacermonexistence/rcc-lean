@@ -1,0 +1,241 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=0.97in,bottom=0.93in,left=1.05in,right=1.05in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{accent}{HTML}{8A264A}
+\definecolor{ink}{HTML}{172431}
+\definecolor{muted}{HTML}{45576A}
+\hypersetup{pdftitle={Integer Rounding at Verification Deadlines},pdfauthor={Ben Bae (OmarAGI); Lua (AI collaborator)},pdfsubject={Tree embeddings and sequential evidence, v1.5.0},linkcolor=accent,citecolor=accent,urlcolor=accent}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.7pt}
+\renewcommand{\arraystretch}{1.22}
+\setlength{\emergencystretch}{1.6em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{accent}\textbf{RCC}\quad\color{muted}Integer rounding at verification deadlines}
+\fancyhead[R]{\small\sffamily\color{muted}Research note \enspace 1.5.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}OmarAGI \enspace / \enspace Lean 4.19.0}
+\fancyfoot[R]{\footnotesize\sffamily\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\topic}[2]{\par{\small\sffamily\bfseries\color{accent}#1}\par\vspace{1pt}{\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\lead}[1]{\par{\sffamily\bfseries\color{ink}#1}\quad}
+\newcommand{\id}[1]{\texttt{\small #1}}
+\newcommand{\src}[2]{\par{\footnotesize\sffamily\color{muted}Lean\quad\href{https://github.com/effacermonexistence/rcc-lean/blob/v1.5.0/#1.lean}{\texttt{#1.lean}}\quad #2}\par}
+\newcommand{\yes}{\mathsf{true}}
+\newcommand{\no}{\mathsf{false}}
+\newcommand{\botv}{\bot}
+\newcommand{\Rset}{\mathcal R}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\done}{\hfill\(\square\)}
+\begin{document}
+\color{ink}
+\thispagestyle{plain}
+{\small\sffamily\bfseries\color{accent}RCC \enspace / \enspace OMAR AGI\hfill RESEARCH NOTE \enspace 1.5.0}
+\par\vspace{16pt}
+{\fontsize{26}{30}\selectfont\bfseries Integer Rounding at\\Verification Deadlines\par}
+{\large\color{muted}Tree embeddings, sequential evidence and a sharp redundancy threshold\par}
+\vspace{8pt}
+{\large\bfseries Ben Bae}\enspace{\sffamily OmarAGI}\par
+{\small\sffamily With Lua (AI collaborator)\enspace / \enspace 29 December 2026\enspace / \enspace
+\href{https://github.com/effacermonexistence/rcc-lean/tree/v1.5.0}{Proofs, data and review materials}}
+\par\noindent{\color{accent}\rule{\linewidth}{0.9pt}}
+\lead{Abstract}
+A sender knows a whole path in advance. A receiver must identify each successive branch by its deadline. We compare two recent RCC claims with the arithmetic recurrence used by Nairne for embeddings of trees. We resolve the initial-value question stated in his Section 3 for positive integer seeds, distinguish forward from backward iteration and recover the bounded-band criterion by discrete descent. For a specific binary channel and ternary decision schedule, we improve the initial slot bounds from $\Omega(h/\log h)$ and $O(h)$ to $\Theta(h)$. More generally, with $g(t)$ extra bits available by deadline $t$, the minimum number of initial messages satisfies
+\[
+ K_h(g)\asymp 1+\sum_{t=1}^h 2^{-g(t)} .
+\]
+Here $g$ is any nondecreasing nonnegative integer schedule with $g(0)=0$. The upper bound is already a consequence of layered Kraft coding. The converse is for one fixed tree with all paths required. It uses a lower bound on two logarithms and a count of possible rounding records. These are mathematical claims, not statements about any deployed AI.
+
+\lead{Verification boundary}
+Lean checks the discrete reductions, the initial-value result, a strengthened finite obstruction, tree allocation, and the finite counting and separation lemmas. The asymptotic argument, including the logarithmic estimate, is a hand proof, not an end-to-end Lean result. Numerical checks do not certify asymptotic behavior. No historical first is asserted.
+
+\lead{Motivation}
+In a successor-verification problem a branch can name which of several alternative patches is safe. A single pass/fail bit with an immediate trusted answer is easier. Here irreversible decoding matters: an accurate explanation tomorrow need not certify today's installation.
+\newpage
+\topic{01 \enspace / \enspace THE MODEL}{Which direction does time run?}
+Let $b_t,r_t$ be positive integers. At time $t$ each decision history has $b_t$ possible next verdicts, all continuations admissible. Each signal prefix has $r_t$ possible next symbols. At time zero a sender chooses one of $K$ slots. It may know the entire future. The decoder knows the protocol but has no side information. Define
+\[
+ P_t=\prod_{j<t}b_j,\qquad D_t=\prod_{j<t}r_j,\qquad p_t=P_t/D_t .
+\]
+At depth $h$ one slot per leaf suffices. At earlier times disjoint sets of extensions must be reserved for distinct next verdicts. The exact requirement is
+\[
+ w_h=1,\quad w_t=\ceil{b_t w_{t+1}/r_t},\qquad K_h=w_0 .
+\]
+Necessity follows by counting extensions. For sufficiency assign disjoint consecutive extensions and trace a requested leaf back through its ancestors. This construction does not require a single slot per interior node. For variable child subtrees the numerator is the sum of the individual child costs. Leaves can be omitted by a zero-demand node. The Lean tree proof allows uneven child allocations and proves optimality by deleting one used slot at a time for the lower bound, concatenating intervals for the upper bound.
+\src{stream/lean/TreeSlots}{spaceIff, exactCost}
+
+\lead{Prior recurrence}
+For an event with integer multiplier $a$ and divisor $c$ put $T_{a,c}(x)=\ceil{ax/c}$. The three cases in Nairne \cite{nairne}, Section 3, correspond to $(a,1),(1,c),(a,c)$ respectively. A positive integer seed represents multiplicity. Thus the finite deadline cost is \emph{exactly} his arithmetic iteration on the reversed event list $(b_t,r_t)$, starting at one. This is an identity of recurrences, not an identification of the two geometric problems. Arbitrary integer schedules may not come from a pair of metric trees under his assumptions.
+
+\lead{Order cannot be dropped}
+On events $(1,2),(3,2)$ the forward result from one is two. The reverse result is one. The reverse of an extended prefix appends a step at the input side of the old transformation, not its output side. An infinite forward unboundedness result cannot simply be read as a bound at each reversed finite horizon.
+\src{stream/lean/Waterfall}{bumpIff, reverseIff, reversed, fitsPass, orderMatters}
+\newpage
+\topic{02 \enspace / \enspace INITIAL VALUE}{A question in the tree literature}
+\lead{Proposition 1}
+Let $a_n,c_n$ be any positive integer sequences and set
+\[
+  X_0(x)=x,\qquad X_{n+1}(x)=T_{a_n,c_n}(X_n(x)).
+\]
+Then for all positive integer seeds $x$ and all $n$,
+\[
+                    X_n(1)\le X_n(x)\le x X_n(1).
+\]
+Consequently changing a positive integer initial value cannot change boundedness. This directly answers the initial-value question in \cite{nairne}, journal page 8, immediately before Theorem 5 (preprint page 9). No regularity of the ordering of events is needed.
+
+\lead{Proof}
+Each transformation is nondecreasing. For nonnegative integers $k,u,v$ with $u\le kv$, the integer $k\ceil{a v/c}$ is at least $a u/c$. Therefore $T_{a,c}(u)\le kT_{a,c}(v)$. Induct with $(u,v,k)=(x,1,x)$ at the beginning of the stream. For the other inequality start from $1\le x$ and use monotonicity. This proves the pointwise comparison and both boundedness implications. \done
+
+The argument preserves growth order, not a limiting ratio. The seed zero is different: under constant multiplier two and divisor one, zero stays zero and one grows as $2^n$. This also handles conventions under which the natural numbers include zero. A fixed finite change to a common initial event list cannot change boundedness of a positive tail when the subsequent event lists are identical.
+\src{stream/lean/Initial}{compare, sandwich, initialValue, zeroException}
+
+\lead{Why this does not answer every embedding question}
+The statement concerns time sequences produced by the three arithmetic operations. It gives no classification of all embeddings at bounded distance from a waterfall map. It neither asserts that a bounded sequence always yields such an embedding nor substitutes a different target tree. A short proof of an explicitly posed question is not evidence of first authorship of its answer.
+
+\lead{Next step}
+To compare with a descending slot constraint, exchange multiplier and divisor and normalize. The forward condition that works in full generality under our band premise is bounded \emph{normalized} height. We give the extra condition needed for our unweighted version on the next page.
+\newpage
+\topic{03 \enspace / \enspace THE BAND CANDIDATE}{What remains after discrete descent?}
+\lead{Proposition 2}
+Suppose $D_{t+1}\le L P_t$ for every $t$ and some finite positive integer $L$. The following are equivalent:
+\begin{enumerate}
+\item Positive integers $u_t$ exist with $b_tu_{t+1}\le r_tu_t$.
+\item Some positive integer $K$ satisfies $P_t\mid K D_t$ for every $t$.
+\item The forward iteration $X$ from one, with events $(r_t,b_t)$, satisfies $\sup_t p_t X_t<\infty$.
+\end{enumerate}
+If $p_t$ is also bounded above, (3) is equivalent to boundedness of $X$ itself for any positive initial value.
+
+\lead{Proof}
+All positive multiples of $p_t$ and of $p_{t+1}$ lie in a common grid of spacing $P_t/D_{t+1}\ge1/L$. Accordingly any strict change of the normalized integer state costs at least $1/L$. In (1) the states $p_tu_t$ decrease weakly. In (3) the states $p_t X_t$ increase weakly and are bounded. Either sequence therefore has a constant positive rational tail. Multiplying its value by a common denominator and clearing the finitely many earlier ratios gives (2). More explicitly, if the tail begins at $T$, take $K=P_T u_T$ (or $P_T X_T$). For earlier times $P_t\mid P_T$, and later $KD_t=P_tu_tD_T$.
+
+Conversely, $K/p_t$ is a positive integer equality path. The forward ceilings from one stay below it by induction. Also $p_t\ge1/L$, so the extra upper bound on $p_t$ makes the two notions of boundedness equivalent. \done
+\src{stream/lean/Lattice}{rankOrder, floorCriterion, ceilingCriterion, forwardIff}
+\src{stream/lean/Initial}{bandWaterfall}
+
+\lead{Limits of the reduction}
+At $b=2,r=1$ the forward ceilings are bounded but no multiplier exists. At $b=2,r=3$ the band fails: one slot suffices yet no fixed multiplier clears all powers of two. Under the band, (2) is simply bounded reduced numerators (take a common multiple); since $p_t\ge1/L$, this also means finitely many ratios. No independent rigidity axiom is required. The proof is elementary. A prior statement in the full nonstationary setting is a separate bibliographic question.
+\newpage
+\topic{04 \enspace / \enspace THE FINITE CANDIDATE}{Which estimates actually follow?}
+\lead{Proposition 3}
+Take $r_t=2$, $b_t\in\{1,3\}$, and $P_t\ge 2^t/3$ for $0\le t\le h$. If $K$ initial messages suffice and $2^\ell>3K$, then
+\[
+                       h < 6K\ell .
+\]
+The previous $(6K+1)\ell$ estimate follows. No irrational rotation assumption is needed.
+
+\lead{Proof}
+Write $e_t=2w_t-b_t w_{t+1}$ and $z_t=p_tw_t$. Then $e_t$ is zero or one, and
+\[
+ z_t-z_{t+1}=p_te_t/2,\qquad 1\le w_t\le 3K .
+\]
+There are at most $6K-2$ nonzero errors since $z_h\ge1/3$. On a stretch of $\ell$ zero errors the product of the odd factors times its final multiplicity is $2^\ell$ times its initial multiplicity. Thus $2^\ell$ divides a positive integer at most $3K$, impossible. Charge each full disjoint block of length $\ell$ one nonzero error to get the displayed bound. The same argument counts total slack on any feasible positive integer allocation, not only a minimal one. \done
+\src{stream/lean/Waterfall}{conserve, blockExpense, deadline}
+
+\lead{A sharper question}
+Now fix the schedule
+\[
+ \alpha=\log_3 2,\quad P_t=3^{\lfloor t\alpha\rfloor},\quad b_t=P_{t+1}/P_t .
+\]
+The possible history counts fit the binary capacity at every deadline. The infinite impossibility also follows from Balka--Keleti \cite{bk} by the Cantor-space comparison in the v1.4.0 note. But neither that qualitative result nor the recurrence identity in Section 1 states how fast the required multiplicity grows. The exact finite estimate above is useful even at small sizes. The large-horizon argument below is stronger in order, with no useful small numerical constant promised.
+
+\lead{Main estimate (hand proof)}
+For the fixed schedule and no extra bits, $K_h=\Theta(h)$. For a nondecreasing integer schedule of extra bits, the two-sided estimate on the first page holds with absolute constants independent of $h$ and the schedule. We prove the local lemma first.
+\newpage
+\topic{05 \enspace / \enspace LOCAL LEMMA}{Many divisions must round}
+On an arbitrary contiguous interval of ordinary binary steps let $w$ be positive integers satisfying $2w_t=b_tw_{t+1}+e_t$ with $e_t\in\{0,1\}$. Write $n$ for the length, $M\ge2$ for any upper bound on the multiplicities and $E$ for the number of nonzero errors. There is an absolute $C$ such that
+\[
+                      n\le C E + C M^{3/4}. \tag{1}
+\]
+The terminal value is arbitrary. This uniformity matters when extra bits arrive later.
+
+\lead{Spacing}
+For $1\le j\le W$, the ratio $p_{i+j}/p_i$ has the form $3^a2^{-j}$ with $0\le a\le j$. It is not one. Matveev's bound \cite{mat,form}, applied in degree one to $3,2$ with exponents $a,-j$, gives $|p_i-p_{i+j}|\ge c W^{-A}$ for fixed $c>0,A\ge1$. For $a=0$ this follows directly from $p_i>1/3$. If $w_i=w_{i+j}\ge\sqrt M$, the change in $z=pw$ has magnitude at least $c\sqrt M W^{-A}$ but at most $W/2$. Choose $0<\eta<1/(2(A+1))$, $W=\lfloor M^\eta\rfloor$. For sufficiently large $M$ these inequalities conflict. Hence all such multiplicities in each window of $W$ steps are distinct.
+\src{stream/lean/ClockGap}{finite drift and distinctness given the spacing inequality}
+
+\lead{Counting}
+Use $l=\lceil\log_2(2M)\rceil$ and $J=\lfloor W/l\rfloor$. Split the part with $z_t\ge\sqrt M$ into groups of $J$ consecutive disjoint blocks of length $l$, retaining only blocks whose two endpoints belong to this part. There are at most $l+1$ different length-$l$ factor strings: starting phase $\{i\alpha\}$ changes the partial floors at at most $l$ thresholds. Two blocks with identical factor and error strings give the same terminal $w$ modulo $2^l$: subtract the equations and use oddness of each factor. Since $w<2^l$, the terminal values coincide. Thus all $J$ block keys (factor string, error string) in a group are distinct. Here $p_t$ always denotes the original $P_t/2^t$, without extra bits.
+\newpage
+\topic{06 \enspace / \enspace DISCRETE PRESSURE}{From a count to a linear bound}
+\lead{Density of rounding}
+For an integer $a\ge2$, give a length-$l$ binary string with $j$ ones weight $a^{l-j}$. The total weight per factor string is $(a+1)^l$. The number of keys with at most $s=\lfloor\delta l\rfloor$ ones is consequently at most
+\[
+  (l+1)(a+1)^l /a^{l-s}
+     \ \le\ (l+1)\left((1+1/a)a^\delta\right)^l .
+\]
+Choose $a$ sufficiently large and then $\delta>0$ sufficiently small that the parenthesized base is below $2^{\eta/2}$. The bound is $O((\log M) M^{\eta/2})=o(J)$. For large $M$ at least half the blocks therefore have more than $s$ ones. Every full group costs at least $\delta Jl/2$ nonzero digits.
+\src{stream/lean/Pressure}{residue, sameEnd, total, pressure}
+\src{stream/lean/ClockGap}{largeBlock: finite group estimate given the inputs}
+
+\lead{Remainders}
+The high portion loses at most $W$ steps to an incomplete group and one crossing. Since $z$ decreases, the low portion is a single tail with $w_t<3\sqrt M$. Each nonzero digit costs at least $1/6$ in $z$, so this tail has at most $6\sqrt M$ such digits. A stretch without any has length at most $\log_2(3\sqrt M)$ by odd-factor divisibility. Its total length is $O(\sqrt M\log(2M))$. This proves (1); bounded $M$ is absorbed by the same stretch argument with bound $M$ itself.
+
+\lead{The unaugmented channel}
+Here $M=3K_h$ works and $E\le6K_h$. Hence (1) implies $h=O(K_h)$. Conversely $z_h\le1$ and $z$ loses at most $1/2$ per step, giving $K_h\le1+h/2$. The logarithmic gap in the \emph{order} of the slot count is closed by this hand argument. Initial fixed-length bits cost $\log_2 h+O(1)$ for $h\ge1$. No limiting leading coefficient for slots is inferred.
+
+\lead{Formal boundary}
+The verified finite lemmas take explicit spacing and counting inequalities. The logarithm theorem, phase count, parameter choice, aggregation of groups and resulting asymptotics are not kernel-certified. See the companion audit for an independent way to check the finite steps.
+\newpage
+\topic{07 \enspace / \enspace VARIABLE REDUNDANCY}{A threshold for one fixed tree}
+At depth $t$ the sender has sent $t+g(t)$ bits after the initial message. Write $r_t=2^{1+g(t+1)-g(t)}$, $Z_t=p_tw_t2^{-g(t)}$ and $K=K_h(g)$. Keep the \emph{minimal} backward allocation. Its rounding residual $e_t=r_tw_t-b_tw_{t+1}$ satisfies $0\le e_t<r_t$. Therefore
+\[
+ Z_t-Z_{t+1}=p_t\,2^{-g(t)} e_t/r_t,\qquad
+             w_t\le 3K\,2^{g(t)}.
+\]
+This gives $K\le1+\sum_{t=0}^{h-1}2^{-g(t)}$. The alternative upper bound via a layered Kraft tree \cite{layer,shen} is discussed in the audit.
+
+\lead{Converse}
+Ignore steps where $g$ jumps: their starting weights sum to at most two. On a flat stretch at level $j$, let $n_j$ be its number of steps and $E_j$ its number of nonzero residuals. Each costs at least $2^{-j}/6$, hence $\sum_j 2^{-j}E_j\le6K$. Apply (1) separately with $M=3K2^j$ and use monotonicity of $g$ (at most one stretch at each level):
+\[
+ \sum_{t=0}^{h-1}2^{-g(t)}
+ \le 2 + 6CK + C (3K)^{3/4}\sum_{j\ge0}2^{-j/4}=O(K).
+\]
+Shifting the sum by one changes it by at most one. This proves the announced two-sided estimate. Uniform boundedness of finite costs gives an infinite plan by finite branching: at every fixed depth each slot count is uniformly bounded; take a diagonal subsequence and then assign disjoint extensions. For each requested path choose an infinite compatible prefix chain. Conversely any such plan restricts to every finite horizon. No computability or probability-one exception is assumed.
+
+\lead{Consequences}
+A fixed finite initial allowance exists for all time exactly when $\sum 2^{-g(t)}$ converges. For $g(t)=\lceil c\log_2(t+1)\rceil$, $c\ge0$, this is precisely $c>1$. At $c=1$ one needs $\Theta(\log h)$ initial messages or $\log_2\log h+O(1)$ bits. Balanced binary verdicts on a binary stream need no such overhead. The threshold is not a law for all intelligence.
+\newpage
+\topic{08 \enspace / \enspace FINITE EXPERIMENT}{Why channel capacity is not performance}
+Consider eight stages with branch counts $1,3,1,3,3,1,3,3$, giving 243 decision histories. Each stage appends a new key to a routing table. There is one required color at each step in each world. Prior entries do not change. We compare eight binary signals, ten bits with two extras at the first step, and ten with the extras at the last. No later evidence can rewrite an earlier entry.
+
+\lead{Best possible}
+For $u$ slots maximize correct leaves by distributing $r_tu$ extensions among the children, with value one at a leaf iff it gets a slot. With identical subtrees the optimum uses balanced allocations: the leaf value has decreasing discrete increments; merge all child increment lists in decreasing order, then sum consecutive groups of $r_t$ increments. This preserves decreasing increments, proves the algorithm and yields optimal attainable counts. Exhaustive integer allocations give the same results. There is no requirement to guess correctly on paths outside the chosen subtree.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Schedule & Total bits & Forced maximum & Sound ceiling$^*$ & Model correct\\
+\midrule
+Base & 8 & 179 & 131 & 0\\
+Early & 10 & 243 & 243 & 0\\
+Late & 10 & 207 & 171 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small $^*$For the particular fixed encoder with all unrepresented leaves mapped to a represented leaf. The maximum is over encoders; this column is not.}
+
+\lead{Local measurement}
+A local Qwen3.5 9B instance was asked to select a certified extension or hold. It saw only a stage number and the set of colors consistent with the received prefix. The model returned HOLD for all 22 distinct requests, including singleton sets. We therefore observed no successful paths, no wrong edits and no evidence that earlier information improved this particular policy. The deterministic completeness gap is a property of the channel and checker, not a measured improvement in the model. No automated rewriting of the model itself occurred. The missing performance effect is part of the result.
+
+\lead{Reproduction}
+See the \href{https://github.com/effacermonexistence/rcc-lean/tree/v1.5.0/experiments/deadlines}{frozen synthetic study} for the decision rule, action records and capture hashes. Replaying the data requires no model. Reissuing a request is not guaranteed to reproduce identical text.
+\newpage
+\topic{09 \enspace / \enspace INTERPRETATION}{What is left for independent review?}
+\lead{Prior mathematics}
+The recurrence is not new. The positive-seed comparison is elementary. The band criterion reduces to separation of adjacent arithmetic grids, monotonicity and divisibility. These reductions are not evidence that someone previously printed the same statement. We have not established publication priority for any theorem. The candidate with the greatest remaining interest is the lower bound for a fixed balanced schedule under time-varying extra capacity, rather than the infinite impossibility or the use of ceilings.
+
+\lead{What would refute the argument?}
+A failure of the local digit count, the uniformity in the starting phase, or the two-logarithm specialization would invalidate the hand derivation. A prior quantitative result implying the fixed-tree lower bound under the same encoder, time and correctness constraints would remove the corresponding novelty candidate. Distributional success, decoding only at the end and changing which worlds are admissible are different questions.
+
+\lead{Scope}
+The first application is a deterministic, zero-error verification channel with a trusted anticipatory source. The work does not establish a universal slowdown for recursive self-improvement. See the \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.5.0/stream/README.md}{technical supplement} for side information, noisy or partial coverage, real-time senders and remaining open problems.
+{\small
+\begin{thebibliography}{9}
+\bibitem{nairne} P. S. Nairne. \href{https://doi.org/10.1007/s10711-022-00745-z}{Embeddings of trees, Cantor sets and solvable Baumslag--Solitar groups}. Geom. Dedicata 217, 13 (2023), Sections 3--4.
+\bibitem{bk} R. Balka and T. Keleti. \href{https://arxiv.org/abs/2308.02639}{Lipschitz images and dimensions}. Adv. Math. (2024), Theorem 7.7.
+\bibitem{mat} E. M. Matveev. \href{https://doi.org/10.1070/IM2000v064n06ABEH000314}{An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II}. Izv. Math. 64 (2000), 1217--1269.
+\bibitem{form} M. Ddamulira, C. A. G\'omez and F. Luca. \href{https://arxiv.org/pdf/1707.07519#page=4}{Explicit multiplicative version of Matveev's bound}, Theorem 2.
+\bibitem{layer} G. Barmpalias and A. Lewis-Pye. \href{https://arxiv.org/abs/1710.02092}{Compression of data streams down to their information content}. Theorem 2.9 (preprint numbering).
+\bibitem{shen} A. Shen. \href{https://arxiv.org/abs/2304.04852}{The Kraft--Barmpalias--Lewis-Pye lemma revisited} (2023).
+\end{thebibliography}
+}
+{\footnotesize Ben Bae: RCC concept and direction. Lua: AI-assisted proofs, search, code, experiments and writing. Omar AGI. Text CC BY 4.0; code MIT. No claim of external peer review.}
+\end{document}

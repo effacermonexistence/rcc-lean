@@ -133,8 +133,13 @@ def run():
         corrected=verify_scope(d,lean,env,joint,ALLOWED)
         from verification.check import verify as latest
         final=latest(d,lean,env,corrected,ALLOWED)
+        from stream.check import verify as stream_verify
+        extended=stream_verify(d,lean,env,final,ALLOWED)
         if args.export_audit:
             args.export_audit.mkdir(parents=True,exist_ok=False)
+            for key,value in extended.items():
+                (args.export_audit/('stream-'+key+'.json')).write_text(
+                    json.dumps(value,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
             for key,value in [('kernel',graph),('imports',imports),('declarations',decls),('negative-controls',controls)]:
                 (args.export_audit/(key+'.json')).write_text(json.dumps(value,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
             for key,value in joint.items():
@@ -177,7 +182,9 @@ def run():
             print('Offline pilot replay:',arm,'correct per 16 at k=8,4,2,1:',scores)
     sys.stdout.flush()
     subprocess.run([sys.executable,'-B',str(ROOT/'experiments/verify14.py')],cwd=ROOT,check=True)
-    print('PASS: '+('scratch experiment only' if args.experiment else 'v1.4.0 | 443 declarations, independent reductions, verification complexity, self-modification, all controls, enumerations and offline pilot replay'))
+    for f in ['stream/enumerate.py','experiments/deadlines/pilot.py']:
+        subprocess.run([sys.executable,'-B',str(ROOT/f)],cwd=ROOT,check=True)
+    print('PASS: '+('scratch experiment only' if args.experiment else 'v1.5.0 | 481 declarations, independent reductions, deadline costs, controls and offline replays'))
 
 if __name__=='__main__':
     run()

@@ -2,10 +2,10 @@
 
 ## 1. Get the artifact
 
-The [scope audit](scope/README.md) separates seven propositions. Use the [v1.4.0 release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.4.0) or the following command. No GitHub login is required.
+The [scope audit](scope/README.md) separates seven propositions. Use the [v1.5.0 release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.5.0) or the following command. No GitHub login is required.
 
 ```sh
-git clone --depth 1 --branch v1.4.0 https://github.com/effacermonexistence/rcc-lean.git
+git clone --depth 1 --branch v1.5.0 https://github.com/effacermonexistence/rcc-lean.git
 cd rcc-lean
 git rev-parse HEAD
 ```
@@ -22,15 +22,33 @@ python3 verify.py
 # If needed instead: python3 verify.py --lean /absolute/path/to/bin/lean
 ```
 
-The verifier checks the embedded manifests and original ZIP, deduplicates the three shared modules by name and digest, and compiles in dependency order with warnings treated as errors. It first checks the original 16 modules and 77 public declarations, then the nine semantic-fidelity modules, then 21 observer and causal modules. The scope pass adds four modules. The final import checks all 443 distinct public declarations in 62 modules after 12 additional modules with `#print axioms` and a separate Lean environment reader. The explicit allowed list is `propext`, `Classical.choice`, `Quot.sound`. This is not an assertion that all proofs are constructive. See [Lean's discussion of axioms](https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/). No `sorry`, declared project axioms, or native-decision proofs are used.
+The verifier checks the embedded manifests and original ZIP, deduplicates the three shared modules by name and digest, and compiles in dependency order with warnings treated as errors. It first checks the original 16 modules and 77 public declarations, then the nine semantic-fidelity modules, then 21 observer and causal modules. The scope pass adds four modules. The final import checks all 481 distinct public declarations in 69 modules after the 12 reduction and seven stream modules with `#print axioms` and a separate Lean environment reader. The explicit allowed list is `propext`, `Classical.choice`, `Quot.sound`. This is not an assertion that all proofs are constructive. See [Lean's discussion of axioms](https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/). No `sorry`, declared project axioms, or native-decision proofs are used.
 
 An invalid temporary theorem exercises the negative control: two routes cannot be served with one retained symbol and one equality probe. Its arithmetic goal must be rejected. The positive proof of the general bound is checked separately. Expect exit code 0 and this final line:
 
 ```text
-PASS: v1.4.0 | 443 declarations, independent reductions, verification complexity, self-modification, all controls, enumerations and offline pilot replay
+PASS: v1.5.0 | 481 declarations, independent reductions, deadline costs, controls and offline replays
 ```
 
-[Joint output](verification/evidence/verification.txt) records this run. Release checksums are separate from Lean verification. For a deliberate scratch edit, use `python3 verify.py --experiment` on a copy. It skips the initial historical manifest pass but still checks the joint graph, types, source digests, controls and finite tests. For modified hypotheses compile standalone modules separately. Do not describe scratch results as verification of the frozen version.
+[Joint output](stream/evidence/verification.txt) records this run. Release checksums are separate from Lean verification. For a deliberate scratch edit, use `python3 verify.py --experiment` on a copy. It skips the initial historical manifest pass but still checks the joint graph, types, source digests, controls and finite tests. For modified hypotheses compile standalone modules separately. Do not describe scratch results as verification of the frozen version.
+
+### Deadline pass (v1.5.0)
+
+[Types](stream/classification.json) · [proof graph](stream/evidence/graph.json) · [imports](stream/evidence/imports.json) · [axioms](stream/evidence/axioms.json). The release check includes 74 negative controls (62 earlier, 12 more). Every new proof is checked for transitive dependencies on earlier public theorems. `python3 -B stream/enumerate.py` and `python3 -B experiments/deadlines/pilot.py` replay the finite checks and synthetic pilot offline. No automatic model call. The exported stream-kernel.json also includes compiler entries outside the checked proof closure.
+
+To inspect the main reductions without relying on Python, run from the root with Lean 4.19.0:
+
+~~~sh
+set -eu
+D=$(mktemp -d)
+export LEAN_PATH="$D"
+for f in independent-proofs/Deadline independent-proofs/Band stream/lean/Lattice \
+  stream/lean/Waterfall stream/lean/Initial stream/lean/Pressure stream/lean/ClockGap \
+  stream/lean/TreeSlots stream/lean/Information
+do
+  lean -DwarningAsError=true -o "$D/$(basename "$f").olean" "$f.lean"
+done
+~~~
 
 ### Independent proof pass (v1.4.0)
 
@@ -155,3 +173,5 @@ The root verifier also reconstructs and scores the logged synthetic decisions wi
 From the root, run `cd paper && tectonic --untrusted rcc.tex`. The release PDF was built with Tectonic 0.17.0. The first typesetting run can require network access for TeX resources. Rebuilding the PDF is optional and outside the proof check. PDF hashes need not match after rebuilding with a different TeX bundle or timestamp.
 
 For the accompanying paper run `cd paper && tectonic --untrusted rsi.tex` from the repository root. PDF container metadata need not be bit-reproducible.
+
+Build the 1.5.0 paper with `cd paper && tectonic --untrusted stream.tex`. The two earlier PDFs are preserved at version 1.4.0.

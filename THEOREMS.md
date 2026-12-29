@@ -1,6 +1,8 @@
 # Theorem index
 
-**[Current index · 443 public theorem declarations in 62 modules](verification/INDEX.md)** · [Exact types and assessments](prior-art/classification.json) · [Kernel graph](verification/evidence/graph.json) · [Import graph](verification/evidence/imports.json) · [Rebuild output](verification/evidence/verification.txt)
+**[Current index · 481 declarations in 69 modules](stream/INDEX.md)** · [Lean types and current ratings](stream/classification.json) · [Joint graph](stream/evidence/graph.json) · [Proof log](stream/evidence/verification.txt)
+
+**[v1.4.0 · 443 public theorem declarations in 62 modules](verification/INDEX.md)** · [Exact types and assessments](prior-art/classification.json) · [Kernel graph](verification/evidence/graph.json) · [Import graph](verification/evidence/imports.json) · [Rebuild output](verification/evidence/verification.txt)
 
 **[v1.3.1 index · 369 declarations in 50 modules](scope/INDEX.md)** · [Scope results](scope/README.md) · [Joint verification](scope/evidence/verification.txt) · [Machine-readable map](scope/theorems.json)
 

@@ -1,5 +1,9 @@
 # How to challenge this research
 
+## Arithmetic, coding and deadlines · v1.5.0
+
+[Compare the precise reductions](stream/PRIOR.md). A violation of the initial-value result must give a positive integer seed and the same event list. The zero exception is already a control. For the finite bound give the fanout schedule, prefix counts, horizon, allowable initial messages, and integral assignment. For the hand theorem check the local spacing and block estimate before the summation; the formal result is deliberately narrower. [Falsifiers and limits](stream/README.md) · [Controls](stream/controls.json)
+
 ## Verification complexity and self-improvement · v1.4.0
 
 [Counterinstances, challenge protocol and controls](counterexamples/README.md) · [Prior results that would supersede the candidates](prior-art/ORIGINALITY.md)

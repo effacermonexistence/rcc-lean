@@ -8,6 +8,12 @@
 
 **Ben Bae**（OmarAGI）· **Lua**（AI 协作者）· [技术报告 v1.4.0 · 英文 PDF](paper/rcc.pdf) · [理论详解](RCC.zh-CN.md) · [验证方法](REPRODUCE.md)
 
+## v1.5.0 · 与已有数学结果相比，还剩下什么？
+
+树嵌入文献中已有同样的整数运算。Lean 验证了正整数初值不改变有界性。对于一个特定的树，初始消息数随期限线性增长的结论来自手工证明。本地模型每次都选择暂缓。尚未确定历史首创性。
+
+[Paper · PDF](paper/stream.pdf) · [한국어](stream/KOREAN.md) · [Prior art](stream/PRIOR.md) · [Proof status](stream/README.md) · [Code](stream/lean/) · [Local experiment](experiments/deadlines/README.md) · [Release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.5.0)
+
 ## v1.4.0 · 改进能比验证更快吗？
 
 在特定条件下可以。一次修改可能需要逐一检查全部受保护的任务。即使五位能容纳最终的27种判定历史，第四个截止点也可能需要18种不同的前缀，而四位只能提供16种。这并不意味着所有智能系统都必然减速。
@@ -107,20 +113,22 @@ $$
 
 ## Lean 形式验证
 
-**Lean 4.19.0 · 62 个模块 · 443 条不重复的公开定理声明。** 总数包括辅助引理和反例，并不代表原创发现的数量。
+**Lean 4.19.0 · 69 个模块 · 481 条不重复的公开定理声明。** 总数包括辅助引理和反例，并不代表原创发现的数量。
+
+**v1.5.0:** 443 + 38 = 481 · [N0–N5](stream/PRIOR.md) · [JSON](stream/classification.json)
 
 **v1.4.0:** 369 + 74 = 443 · [N0–N5](prior-art/ORIGINALITY.md) · [JSON](prior-art/classification.json)
 
 **v1.3.1:** 保留 v1.3.0 的 331 条声明，增加 38 条声明和 12 组对照。审查表包含 85 项案例与对照，并不代表 85 个反例。
 
-[完整索引](verification/INDEX.md) · [公理依赖](verification/evidence/axioms.json) · [构建记录](verification/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [下载 v1.4.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.4.0)
+[完整索引](stream/INDEX.md) · [公理依赖](stream/evidence/axioms.json) · [构建记录](stream/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [下载 v1.5.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.5.0)
 
 ## 复现与反驳
 
 安装 Git、Python 3.9 或更高版本及 Lean 4.19.0 后，运行以下命令验证固定版本：
 
 ```sh
-git clone --branch v1.4.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
+git clone --branch v1.5.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
 cd rcc-lean
 python3 verify.py
 ```
