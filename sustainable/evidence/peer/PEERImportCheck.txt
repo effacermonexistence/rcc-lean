@@ -1,0 +1,206 @@
+RCC18.Raw.radixPos : ∀ (g : RCC16.Stream) (i : ℕ), 0 < RCC18.Raw.radix g i
+'RCC18.Raw.radixPos' does not depend on any axioms
+RCC18.Raw.least : ∀ (g : RCC16.Stream) (t n k : ℕ), RCC18.Raw.Fits g t n k ↔ RCC18.Raw.need g t n ≤ k
+'RCC18.Raw.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+RCC18.Raw.live : ∀ (g : RCC16.Stream) (H i : ℕ), 0 < RCC18.Raw.w g H i
+'RCC18.Raw.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RCC18.Raw.nextRecord : ∀ {W : Type} {g : RCC16.Stream} {k : ℕ} (e : W → Fin k) (s : W → RCC18.Raw.Sent g) (t : ℕ)
+  (x y : W),
+  RCC18.Raw.recordAt e s (t + 1) x = RCC18.Raw.recordAt e s (t + 1) y ↔
+    RCC18.Raw.recordAt e s t x = RCC18.Raw.recordAt e s t y ∧ s x t = s y t
+'RCC18.Raw.nextRecord' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RCC18.Raw.distinctRecords : ∀ {W : Type} {a : W → RCC17.Path},
+  RCC17.Full a →
+    ∀ {g : RCC16.Stream} {k : ℕ} (e : W → Fin k) (s : W → RCC18.Raw.Sent g) {H : ℕ},
+      RCC18.Raw.Timely a e s H →
+        ∀ (n t : ℕ),
+          t + n ≤ H →
+            ∀ (z : RCC17.Path), RCC17.Pack (RCC17.cell a z t) (RCC18.Raw.recordAt e s t) (RCC18.Raw.need g t n)
+'RCC18.Raw.distinctRecords' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RCC18.Raw.wireLower : ∀ {W : Type} {a : W → RCC17.Path},
+  RCC17.Full a →
+    ∀ {g : RCC16.Stream} {k h : ℕ} (e : W → Fin k) (s : W → RCC18.Raw.Sent g),
+      RCC18.Raw.Timely a e s h → RCC18.Raw.messages g h ≤ k
+'RCC18.Raw.wireLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+RCC18.Raw.survive : ∀ (g : RCC16.Stream) (k h : ℕ), RCC18.Raw.messages g h ≤ k ↔ 1 ≤ RCC18.Raw.capacity g k h
+'RCC18.Raw.survive' depends on axioms: [propext, Classical.choice, Quot.sound]
+RCC18.Raw.encoder : ∀ (g : RCC16.Stream) (k : ℕ) (D : ℕ → Prop),
+  D 0 →
+    RCC18.Raw.Supported D →
+      (∀ (h : ℕ), D h → RCC18.Raw.messages g h ≤ k) → ∃ e s, ∀ (h : ℕ), D h → RCC18.Raw.Timely id e s h
+'RCC18.Raw.encoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RCC18.Raw.condition : ∀ {W X : Type} (v : W → X) (a : W → RCC17.Path) (g : RCC16.Stream) (m k : ℕ) (D : ℕ → Prop),
+  RCC17.Full a →
+    D 0 →
+      RCC18.Raw.Supported D →
+        (RCC18.Raw.Delivery v a g m k D ↔
+          (∀ (h : ℕ), D h → RCC17.Hint v (RCC17.takePath a h) m) ∧ ∀ (h : ℕ), D h → RCC18.Raw.messages g h ≤ k)
+'RCC18.Raw.condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RCC18.Raw.finiteLaw : ∀ {W X : Type} (v : W → X) (a : W → RCC17.Path) (g : RCC16.Stream) (m k H : ℕ),
+  RCC17.Full a →
+    ((RCC18.Raw.Delivery v a g m k fun h => h ≤ H) ↔ RCC17.Hint v (RCC17.takePath a H) m ∧ RCC18.Raw.messages g H ≤ k)
+'RCC18.Raw.finiteLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RCC18.Raw.infiniteLaw : ∀ {W X : Type} (v : W → X) (a : W → RCC17.Path) (g : RCC16.Stream) (m k : ℕ),
+  RCC17.Full a →
+    ((RCC18.Raw.Delivery v a g m k fun x => True) ↔ RCC17.Hint v a m ∧ ∀ (h : ℕ), RCC18.Raw.messages g h ≤ k)
+'RCC18.Raw.infiniteLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RCC18.Raw.singleCode : ∀ {W X : Type} (v : W → X) (a : W → RCC17.Path) (g : RCC16.Stream) (m k : ℕ),
+  RCC17.Full a → ((∀ (h : ℕ), RCC18.Raw.Delivery v a g m k fun n => n ≤ h) ↔ RCC18.Raw.Delivery v a g m k fun x => True)
+'RCC18.Raw.singleCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RCC18.Raw.packetCost : ∀ {W X : Type} (v : W → X) (a : W → RCC17.Path),
+  RCC17.Full a →
+    ∀ (g : RCC16.Stream) (m k : ℕ),
+      (RCC18.Raw.Delivery v a g m k fun x => True) ↔
+        (∀ (x : X), ¬RCC17.Pack (fun w => v w = x) a (m + 1)) ∧ ∀ (h : ℕ), 1 ≤ RCC18.Raw.capacity g k h
+'RCC18.Raw.packetCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+RCC18.Time.regularIff : ∀ (d : RCC16.Stream),
+  d 0 = 0 → (RCC18.Time.regular d ↔ ∃ g, RCC16.Mono g ∧ g 0 = 0 ∧ d = RCC18.Time.smooth g)
+'RCC18.Time.regularIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RCC18.Time.compare : ∀ (g : RCC16.Stream),
+  RCC16.Mono g → ∀ (t h : ℕ), RCC18.Raw.need (RCC18.Time.inc (RCC18.Time.smooth g)) t h = RCC16.need g t h
+'RCC18.Time.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RCC18.Time.transfer : ∀ {W X : Type} (v : W → X) (a : W → RCC17.Path),
+  RCC17.Full a →
+    ∀ (g : RCC16.Stream),
+      RCC16.Mono g →
+        ∀ (m k : ℕ),
+          (RCC18.Raw.Delivery v a (RCC18.Time.inc (RCC18.Time.smooth g)) m k fun x => True) ↔
+            RCC17.Delivery v a g m k fun x => True
+'RCC18.Time.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RCC18.Time.demand : ∀ {W X : Type} (v : W → X) (a : W → RCC17.Path),
+  RCC17.Full a →
+    ∀ (g : RCC16.Stream),
+      RCC16.Mono g →
+        ∀ (m k h : ℕ),
+          (RCC18.Raw.Delivery v a (RCC18.Time.inc (RCC18.Time.smooth g)) m k fun n => n ≤ h) ↔
+            RCC17.Hint v (RCC17.takePath a h) m ∧ RCC16.messages g h ≤ k
+'RCC18.Time.demand' depends on axioms: [propext, Classical.choice, Quot.sound]
+RCC18.Time.prefixDominance : ∀ (d e : RCC16.Stream),
+  RCC16.Mono d →
+    RCC16.Mono e →
+      d 0 = 0 →
+        e 0 = 0 →
+          ∀ (h : ℕ),
+            (∀ i ≤ h, d i ≤ e i) →
+              ∀ (k : ℕ),
+                2 ^ (e h - d h) * RCC18.Raw.capacity (RCC18.Time.inc d) k h ≤ RCC18.Raw.capacity (RCC18.Time.inc e) k h
+'RCC18.Time.prefixDominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RCC18.Time.advanceLetters : ∀ {W X : Type} (v : W → X) (a : W → RCC17.Path),
+  RCC17.Full a →
+    ∀ (d e : RCC16.Stream),
+      RCC16.Mono d →
+        RCC16.Mono e →
+          d 0 = 0 →
+            e 0 = 0 →
+              (∀ (i : ℕ), d i ≤ e i) →
+                ∀ (m k : ℕ),
+                  (RCC18.Raw.Delivery v a (RCC18.Time.inc d) m k fun x => True) →
+                    RCC18.Raw.Delivery v a (RCC18.Time.inc e) m k fun x => True
+'RCC18.Time.advanceLetters' depends on axioms: [propext, Classical.choice, Quot.sound]
+RCC18.Time.widthStep : ∀ (i : ℕ), RCC14.Deadline.width (i + 1) = RCC14.Deadline.width i * RCC14.Deadline.oddFan i
+'RCC18.Time.widthStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+RCC18.Time.count : ∀ (d : RCC16.Stream),
+  RCC16.Mono d → d 0 = 0 → ∀ (k n : ℕ), RCC14.Deadline.width n * RCC18.Raw.capacity (RCC18.Time.inc d) k n ≤ 2 ^ d n * k
+'RCC18.Time.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+RCC18.Time.ceiling : ∀ (d : RCC16.Stream),
+  RCC16.Mono d → d 0 = 0 → ∀ (k n : ℕ), 1 ≤ RCC18.Raw.capacity (RCC18.Time.inc d) k n → n ≤ d n + (3 * k).log2
+'RCC18.Time.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+RCC18.Time.irregular : have d := fun n => if n = 0 then 0 else 2;
+RCC16.Mono d ∧
+  ¬RCC18.Time.regular d ∧ RCC18.Raw.messages (RCC18.Time.inc d) 2 = 1 ∧ RCC18.Time.surplus d 1 > RCC18.Time.surplus d 2
+'RCC18.Time.irregular' depends on axioms: [propext, Classical.choice, Quot.sound]
+RCC18.Phase.indexShift : ∀ (g : RCC16.Stream), Summable (RCC16.term g) ↔ Summable (RCC18.Phase.cost g)
+'RCC18.Phase.indexShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+RCC18.Phase.bounds : ∀ (z : ℝ), 0 ≤ z → 1 / 2 ^ ⌈z⌉₊ ≤ 1 / 2 ^ z ∧ 1 / 2 ^ z ≤ 2 * (1 / 2 ^ ⌈z⌉₊)
+'RCC18.Phase.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+RCC18.Phase.squeeze : ∀ (f h : ℕ → ℝ),
+  (∀ (n : ℕ), 0 ≤ f n) →
+    (∀ (n : ℕ), 0 ≤ h n) → (∀ (n : ℕ), 0 < n → f n ≤ h n ∧ h n ≤ 2 * f n) → (Summable f ↔ Summable h)
+'RCC18.Phase.squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+RCC18.Phase.logpow : ∀ (x p : ℝ), 0 < x → 2 ^ (p * Real.logb 2 x) = x ^ p
+'RCC18.Phase.logpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RCC18.Phase.plainBase : ∀ {c : ℝ}, 0 ≤ c → RCC16.Mono (RCC18.Phase.plain c) ∧ RCC18.Phase.plain c 0 = 0
+'RCC18.Phase.plainBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+RCC18.Phase.logTwo : Real.logb 2 2 = 1
+'RCC18.Phase.logTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RCC18.Phase.iterBase : ∀ {a : ℝ}, 0 ≤ a → RCC16.Mono (RCC18.Phase.iter a) ∧ RCC18.Phase.iter a 0 = 0
+'RCC18.Phase.iterBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+RCC18.Phase.simple : ∀ (c : ℝ), 0 ≤ c → (Summable (RCC16.term (RCC18.Phase.plain c)) ↔ 1 < c)
+'RCC18.Phase.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+RCC18.Phase.loglog : ∀ (a : ℝ), 0 ≤ a → (Summable (RCC16.term (RCC18.Phase.iter a)) ↔ 1 < a)
+'RCC18.Phase.loglog' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RCC18.Physical.transferIff : ∀ {W X : Type} (v : W → X) (a : W → RCC17.Path),
+  RCC17.Full a →
+    ∀ (m : ℕ) (g : RCC16.Stream),
+      RCC16.Mono g →
+        g 0 = 0 →
+          (RCC18.Physical.Possible v a m (RCC18.Time.smooth g) ↔
+            (∀ (x : X), ¬RCC17.Pack (fun w => v w = x) a (m + 1)) ∧ Summable (RCC16.term g))
+'RCC18.Physical.transferIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RCC18.Physical.deadline : ∀ {W X : Type} (v : W → X) (a : W → RCC17.Path),
+  RCC17.Full a →
+    ∀ (m : ℕ) (B tau : RCC16.Stream),
+      RCC18.Physical.byTime B tau 0 = 0 →
+        RCC18.Time.regular (RCC18.Physical.byTime B tau) →
+          (RCC18.Physical.Possible v a m (RCC18.Physical.byTime B tau) ↔
+            (∀ (x : X), ¬RCC17.Pack (fun w => v w = x) a (m + 1)) ∧
+              Summable (RCC16.term (RCC18.Time.surplus (RCC18.Physical.byTime B tau))))
+'RCC18.Physical.deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RCC18.Physical.plainBoundary : ∀ {W X : Type} (v : W → X) (a : W → RCC17.Path),
+  RCC17.Full a →
+    ∀ (m : ℕ) (c : ℝ),
+      0 ≤ c →
+        (RCC18.Physical.Possible v a m (RCC18.Time.smooth (RCC18.Phase.plain c)) ↔
+          (∀ (x : X), ¬RCC17.Pack (fun w => v w = x) a (m + 1)) ∧ 1 < c)
+'RCC18.Physical.plainBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RCC18.Physical.iteratedBoundary : ∀ {W X : Type} (v : W → X) (a : W → RCC17.Path),
+  RCC17.Full a →
+    ∀ (m : ℕ) (c : ℝ),
+      0 ≤ c →
+        (RCC18.Physical.Possible v a m (RCC18.Time.smooth (RCC18.Phase.iter c)) ↔
+          (∀ (x : X), ¬RCC17.Pack (fun w => v w = x) a (m + 1)) ∧ 1 < c)
+'RCC18.Physical.iteratedBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RCC18.Physical.saturation : ∀ {W X : Type} (v : W → X) (a : W → RCC17.Path),
+  RCC17.Full a → ∀ (m : ℕ), ¬RCC18.Physical.Possible v a m id
+'RCC18.Physical.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+RCC18.Risk.survival : ∀ (h : ℕ → ℝ) (n : ℕ), RCC18.Risk.alive h n = ∏ i ∈ Finset.range n, (1 - h i)
+'RCC18.Risk.survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+RCC18.Risk.exactBudget : ∀ (h : ℕ → ℝ) (δ : ℝ),
+  RCC18.Risk.Budget h δ ↔ ∀ (n : ℕ), 1 - ∏ i ∈ Finset.range n, (1 - h i) ≤ δ
+'RCC18.Risk.exactBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RCC18.Risk.unit : ∀ {h : ℕ → ℝ}, RCC18.Risk.Hazard h → ∀ (n : ℕ), 0 ≤ RCC18.Risk.alive h n ∧ RCC18.Risk.alive h n ≤ 1
+'RCC18.Risk.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RCC18.Risk.spending : ∀ {h : ℕ → ℝ},
+  RCC18.Risk.Hazard h → ∀ (n : ℕ), 1 - RCC18.Risk.alive h n ≤ ∑ i ∈ Finset.range n, h i
+'RCC18.Risk.spending' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RCC18.Risk.sufficient : ∀ {h : ℕ → ℝ} {δ : ℝ},
+  RCC18.Risk.Hazard h → (∀ (n : ℕ), ∑ i ∈ Finset.range n, h i ≤ δ) → RCC18.Risk.Budget h δ
+'RCC18.Risk.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RCC18.Risk.necessary : ∀ {h : ℕ → ℝ} {δ : ℝ},
+  RCC18.Risk.Hazard h → RCC18.Risk.Budget h δ → ∀ (n : ℕ), (1 - δ) * ∑ i ∈ Finset.range n, h i ≤ δ
+'RCC18.Risk.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RCC18.Risk.lowerWork : ∀ {h : ℕ → ℝ} {δ : ℝ},
+  RCC18.Risk.Hazard h →
+    RCC18.Risk.Budget h δ →
+      δ < 1 →
+        ∀ (w : ℕ → ℝ) (a k : ℝ),
+          0 < a →
+            ∀ (n : ℕ),
+              0 < n →
+                (∀ (i : ℕ), a * Real.exp (-k * w i) ≤ h i) →
+                  (1 - δ) * (↑n * a * Real.exp (-k * ((∑ i ∈ Finset.range n, w i) / ↑n))) ≤ δ
+'RCC18.Risk.lowerWork' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RCC18.Risk.summableBudget : ∀ {h : ℕ → ℝ} {δ : ℝ}, RCC18.Risk.Hazard h → RCC18.Risk.Budget h δ → δ < 1 → Summable h
+'RCC18.Risk.summableBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+RCC18.Risk.correlated : ∀ (p : ℝ), 0 ≤ p → RCC18.Risk.Budget (fun i => if i = 0 then p else 0) p
+'RCC18.Risk.correlated' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RCC18.Risk.meanEscapes : ∀ {h : ℕ → ℝ} {δ : ℝ},
+  RCC18.Risk.Hazard h →
+    RCC18.Risk.Budget h δ →
+      δ < 1 →
+        ∀ (w : ℕ → ℝ) (a k : ℝ),
+          0 < a →
+            0 < k →
+              (∀ (i : ℕ), a * Real.exp (-k * w i) ≤ h i) →
+                ∀ (M : ℝ), ∃ N, ∀ (n : ℕ), N ≤ n → M < (∑ i ∈ Finset.range n, w i) / ↑n
+'RCC18.Risk.meanEscapes' depends on axioms: [propext, Classical.choice, Quot.sound]

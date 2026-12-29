@@ -1,0 +1,300 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=0.97in,bottom=0.93in,left=1.05in,right=1.05in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{accent}{HTML}{8A264A}
+\definecolor{ink}{HTML}{172431}
+\definecolor{muted}{HTML}{45576A}
+\hypersetup{pdftitle={Maximum Sustainable Verified Self-Improvement Rate},pdfauthor={Ben Bae (OmarAGI); Lua (AI collaborator)},pdfsubject={Clock, bandwidth, memory and risk, v1.8.0},linkcolor=accent,citecolor=accent,urlcolor=accent}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.7pt}
+\renewcommand{\arraystretch}{1.22}
+\setlength{\emergencystretch}{1.6em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{accent}\textbf{RCC}\quad\color{muted}Sustainable verified rates}
+\fancyhead[R]{\small\sffamily\color{muted}Research note \enspace 1.8.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Omar AGI \enspace / \enspace Lean 4.19.0 + 4.37.1}
+\fancyfoot[R]{\footnotesize\sffamily\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\topic}[2]{\par{\small\sffamily\bfseries\color{accent}#1}\par\vspace{1pt}{\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\lead}[1]{\par{\sffamily\bfseries\color{ink}#1}\quad}
+\newcommand{\id}[1]{\texttt{\small #1}}
+\newcommand{\src}[2]{\par{\footnotesize\sffamily\color{muted}Lean\quad\href{https://github.com/effacermonexistence/rcc-lean/blob/v1.8.0/#1.lean}{\texttt{#1.lean}}\quad #2}\par}
+\newcommand{\yes}{\mathsf{true}}
+\newcommand{\no}{\mathsf{false}}
+\newcommand{\botv}{\bot}
+\newcommand{\Rset}{\mathcal R}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\doc}[2]{\href{https://github.com/effacermonexistence/rcc-lean/blob/v1.8.0/sustainable/#1}{#2}}
+\begin{document}
+\color{ink}
+\thispagestyle{plain}
+{\small\sffamily\bfseries\color{accent}RCC \enspace / \enspace OMAR AGI\hfill TECHNICAL REPORT \enspace 1.8.0}
+\par\vspace{17pt}
+{\fontsize{25}{29}\selectfont\bfseries Maximum Sustainable Verified\\ Self-Improvement Rate\par}
+{\large\color{muted}Sharp physical clocks, effective transmission and lifetime risk\par}
+\vspace{8pt}
+{\large\bfseries Ben Bae}\enspace{\sffamily OmarAGI}\par
+{\small\color{muted}Lua (AI collaborator) \enspace / \enspace Omar AGI \enspace / \enspace 29 December 2026}
+\par\noindent{\color{accent}\rule{\linewidth}{0.9pt}}
+
+\lead{Abstract}
+We study how fast a system can complete verified improvements when the required decisions must arrive before irreversible commitments. A single speed limit independent of the task, information source and allowed policies does not exist. For the specified full branching tree with an informed anticipatory sender, we obtain an attained maximum. It is the minimum of the lower asymptotic rates of usable bits and other feasible completions, and the service rate of parallel verification lanes. One schedule attains every lower rational cut with no information in the preamble.
+
+There are three distinct boundary behaviors even at one bit per unit time. A verdict at every tick is impossible indefinitely. An anticipatory code can achieve one verdict per tick in the limiting average. A family of finite-state decoders approaches this rate, but no member attains it. We give an exact uniform-window test for finite state and for bounded lookahead. We also show why a familiar redundancy series fails as a necessary test under irregular deliveries.
+
+\lead{Interpretation}
+A proof can replace repeated checking, not a missing fact. A bit may carry old information; a new measurement may arrive too late. A verifier can grow faster than a fixed pool of workers by changing the work per decision. Such changes must be charged in the correct units. A mathematical existence proof is not a deployment measurement.
+
+\lead{Record}
+The discrete rate, clock, state, feedback and workload results have Lean proofs. A separate analytic build joins the earlier weighted theorem to actual packet schedules, including two real critical exponents and risk bounds. Effective selection, irregular-calendar separation and additional asymptotic consequences include hand proofs. The accompanying notes supply detailed reductions, proofs and limitations. No empirical frontier study or historical priority is claimed.
+
+{\small\doc{README.md}{Executive summary}\quad\doc{STATUS.md}{Proof ledger}\quad\doc{PRIOR.md}{Prior-art matrix}\quad\doc{BUILD.md}{Reproduction}}
+\newpage
+\topic{01 \enspace / \enspace OBJECT}{What is a verified improvement?}
+RCC (Recursive Collapse Constraint) studies the limits of an observer embedded in a larger system. Here a state $S$ includes a program, a verification rule, its trusted dependencies and the protected obligations. A generator proposes $S'$. Evaluation produces measurements. Verification tests the specified relation. The acceptance gate authorizes that exact transition, or rejects or defers it. An installation is an additional event. The next step must use the correct predecessor. A recorded approval of one artifact cannot justify deploying another.
+
+A transition counts only if $S'\succ S$, the intended invariant holds, the checker actually certifies it under its contract, and the decision is accepted. In stochastic models a false acceptance never earns credit. Set the granularity in advance. One summary for a batch of $k$ logically distinct certified steps does not by itself count as $k$ installations. If the next proposal requires installation, use deployed predecessors; a fixed lag with no loss preserves the lower asymptotic rate.
+
+\lead{Definitions}
+For an admissible policy $\pi$ let $N^\pi_v(T)$ count these transitions by physical time $T$, with finite counts on finite intervals. With fixed utility $u$, put
+\[
+ R_v(\pi)=\liminf_{T\to\infty}N^\pi_v(T)/T,\qquad
+ R_*=\sup_{\pi\in\Pi}R_v(\pi),\qquad
+ G_v(T)=\frac{u(S_{N_v(T)})-u(S_0)}{T}.
+\]
+An empty feasible class means infeasibility. A feasible idle plan may give zero. A greatest attainable value is a maximum, not simply a supremum. We measure worst-case exact service when every path must succeed. Per-window peak, mean count, mean lower rate, almost-sure lower bound, finite-horizon optimum and a guaranteed quantile are separate objectives.
+
+\lead{Rate cuts}
+For a nondecreasing integer completion clock $N$ with $N(0)=0$, use step interpolation. For integers $p\ge0,q>0$, the Lean predicate is
+\[
+ \forall k\in\mathbb N\ \exists T_0\ \forall t\ge T_0:
+ \quad kpt\le kqN(t)+t .
+\]
+Divide at positive $k,t$; tolerances $1/(kq)$ decrease to zero, giving exactly the lower-average cut $p/q$. Between ticks the ratio is squeezed between $N(t)/(t+1)$ and $N(t)/t$. All rational cuts on one policy determine its extended-real rate. These interpretations are elementary hand reductions.
+\src{sustainable/lean/VResource}{Sustains, cut, beatRate, target}
+\newpage
+\topic{02 \enspace / \enspace THE INTERFACES}{Trusted facts and the physical clock}
+Let $V(w)$ be the sender's entire authorized initial view. The required answer path $A(w)$ ranges over the full product tree with
+\[
+ P_0=1,\quad P_n=3^{\lfloor n\log_3 2\rfloor},\qquad b_i=P_{i+1}/P_i\in\{1,3\}.
+\]
+There are $P_n$ distinct prefixes of length $n$. The symbol $x_i$ is due at stage $i+1$. The input may be viewed as a stream of verification decisions. We do not infer this branching law from the definition of intelligence.
+
+A trusted helper that knows the world gives a single private label in $[m]$ to the sender. The sender can anticipate all answers determined by that pair of inputs. A receiver sees only an initial signal in $[K]$ and the wire. Both alphabets are finite. Define $D$ as the supremum of the numbers of different answer paths in the cells of $V$. Then
+\[
+                    D\le m
+\]
+is necessary for full service. Otherwise two conflicting paths have identical sender inputs. Conversely assign distinct labels to paths in each cell, reusing labels in different cells. For $m=1$ no additional factual content is supplied. This equivalence requires neither an algorithm nor empirical soundness of a helper.
+
+\lead{What actually arrived?}
+Let $\tau_0=0$ and $\tau_n$ be ordered, publicly specified deadlines. Write $d_n=B(\tau_n)$ for whole usable positions received, $d_0=0$, $c_i=d_{i+1}-d_i\ge0$, $r_i=2^{c_i}$. A zero-bit interval has one packet choice. For divisible continuous service take the floor of cumulative bits only if partial service carries. Include propagation delay before rounding. Multiple independent bit pipes add only to the extent their bits are jointly usable. Admissible delivery must be independent of hidden targets unless timing is itself counted.
+
+The signed surplus $d_n-n$ starts at zero and is nondecreasing iff every interval has at least one bit. Under that hypothesis it is nonnegative. Natural subtraction is not a valid surrogate outside that regime. A schedule that sends two bits before the first deadline, then none, may still meet both deadlines.
+\src{sustainable/lean/VClock}{regularIff, irregular, transfer, demand}
+\newpage
+\topic{03 \enspace / \enspace THE PACKET TEST}{An exact test for arbitrary calendars}
+\lead{Theorem 1}
+For the stated origin and full tree there is one code meeting every deadline iff $D\le m$ and the following forward recursion never vanishes:
+\[
+ U_0=K,\qquad U_{i+1}=\left\lfloor r_i U_i/b_i\right\rfloor.
+\]
+Through horizon $H$, use $D_H$ for target prefixes in a cell and the terminal condition $U_H\ge1$. The smallest preamble size for that horizon is $w_0$ from $w_H=1$, $w_i=\ceil{b_i w_{i+1}/r_i}$.
+
+\emph{Proof.} Count actual received histories inside a fixed target node. Each child needs $w_{i+1}$ histories and the children cannot share an extended history because a judgment is due. Each old history has only $r_i$ extensions. This proves the backward inequality by induction. Conversely assign every child-slot pair a distinct parent-slot and packet pair. Trace back from an arbitrary terminal slot. Reversing the construction decodes on time. The ceiling inequality and the forward floor inequality are equivalent over integers.
+
+For infinitely many deadlines, any $m+1$ distinct target paths in a single cell have some finite prefix distinguishing all pairs. Hence the finite hint conditions give the infinite one. For each required path, take a starting slot extendible to all depths; otherwise the maximum of finitely many obstruction depths gives a contradiction. Repeat at the next slot. This finite inverse limit yields a code, but need not compute it. \done
+\src{sustainable/lean/VPulse}{distinctRecords, encoder, singleCode, packetCost}
+
+\lead{Consequences}
+If $e_i\ge d_i$ at every prefix, induction in the recurrence shows $U_i(e)\ge2^{e_i-d_i}U_i(d)$. This monotonicity is for a sender who can transmit early. Also $P_n U_n\le 2^{d_n}K$, so any surviving schedule has $n\le d_n+\lfloor\log_2(3K)\rfloor$. An infinite target-dependent preamble would defeat this bound.
+
+For a fixed horizon, the integer recursion is a decision algorithm. With an uncertain network a guaranteed prefix service curve is sufficient when a common stream can use those positions. Necessity follows if a single allowed delivery realizes all the minima. It does not follow merely by combining incompatible worst cases.
+\src{sustainable/lean/VClock}{prefixDominance, advanceLetters, count, ceiling}
+\newpage
+\topic{04 \enspace / \enspace SUMMABILITY}{When the old boundary survives}
+\lead{Theorem 2}
+Suppose $c_i\ge1$ for every $i$. With $g(n)=d_n-n$, one finite preamble works indefinitely exactly when the source test holds and
+\[
+             \sum_{n\ge1}2^{-g(n)}<\infty.
+\]
+For $g(n)=\ceil{c\log_2 n}$ with $c\ge0$ the threshold is $c>1$. For $g(n)=\ceil{\log_2 n+\alpha\log_2\log_2 n}$ with $\alpha\ge0$ the threshold is $\alpha>1$. Ignore the undefined initial logarithms by setting the corresponding bonus to zero.
+
+\emph{Proof.} The radix is $2\cdot2^{g(i+1)-g(i)}$, exactly the previous law. The suffix recurrences agree pointwise. The v1.6 result [1] supplies a single finite $C>0$, uniform over $H,g$, with
+\[
+ K_H(g)\le1+\sum_{n=1}^H2^{-g(n)}\le C K_H(g).
+\]
+Here $K_H$ counts distinct initial signals, not bits. Apply v1.7 [2] and Theorem 1 for coherence. For the first schedule, rounding puts the term between $n^{-c}/2$ and $n^{-c}$. For the second, terms are nonincreasing. At $n=2^j$, multiplying by $2^j$ gives a quantity between $j^{-\alpha}/2$ and $j^{-\alpha}$ for $j\ge1$. Apply condensation and the real p-series test. \done
+\src{sustainable/Physical}{deadline, plainBoundary, iteratedBoundary, saturation}
+
+\lead{Beyond regularity}
+Write $p_i=P_i/2^{d_i}$. The normalized stock $p_iU_i$ never increases and loses less than $p_{i+1}$ at the next division. Therefore $\sum 2^{i-d_i}<\infty$ suffices for some finite $K$ even when surplus decreases. But it is no longer necessary. If a cumulative schedule differs from a regular one by at most a constant, either can simulate the other by moving a fixed number of bits into a larger finite preamble. Bounded jitter of that kind preserves the existence criterion. Arbitrary bursts do not.
+
+The logarithmic lower estimate in [1] uses a formal two-logarithm bound. It is a previous result, not a repeat novelty claim. The threshold does not price the effort of discovering the source digits.
+\newpage
+\topic{05 \enspace / \enspace A COUNTEREXAMPLE}{Same mean service, opposite outcomes}
+Let $\theta_i=P_i/2^i=3^{-\{i\log_3 2\}}$. Because $\log_3 2$ is irrational, the phases are dense. A simple counterexample chooses later cuts with strictly decreasing $\theta$. At the start of each block $(a,b]$ send its entire word in $b-a$ bits. There are only $2^{b-a}\theta_b/\theta_a$ words. The surplus is zero at every cut, so the proposed series diverges, although $K=1$ works.
+
+\lead{Stronger separation (hand proof)}
+One can require $d_n=n+O(\log n)$ as well. Choose successive cuts $n_j\ge2^j$ for $j\ge1$ with
+\[
+ \tfrac12+2^{-j-2}<\theta_{n_j}<\tfrac12+3\cdot2^{-j-3},\qquad n_0=0.
+\]
+Set $d_i=\min(b,i+6+2\ceil{\log_2(i+1)})$ on each block $(a,b]=(n_j,n_{j+1}]$. Starting locally with one slot, the normalized stock before the packet reaching $b$ loses less than $1/[64(a+1)]$, by comparison with a square sum. This is less than $\theta_a-\theta_b$. After that packet all remaining radices are one. Nested integer divisions combine into one division by the product. Thus one terminal slot survives and every block can reset. In particular $d_n/n\to1$.
+
+\lead{The opposing calendar}
+Use the same clipping rule but end the blocks at every power of two. If it worked then the decreasing normalized stock would have a positive limit: at cuts it is at least $1/3$. At cuts the slot count is an integer bounded by $3K$, so the cut phases have only finitely many limit points. Consequently the doubling orbit of $\log_3 2$ modulo one has a finite limit set. Near that forward-invariant set, the distance to it doubles at every step once below a quarter of its minimum separation. Since the distance must converge to zero, the orbit is eventually in the finite set, contradicting irrationality. This rules out every finite $K$.
+
+Both calendars have zero surplus infinitely often and the same mean rate. Nine finite reset blocks through 1,624 pass. The dyadic prefix needs three slots at 1,624, which by itself does not prove divergence. See \doc{ADVERSARY.md}{the complete arguments}, including a regular-envelope corollary and the distinction between individual and optimized schedules.
+\newpage
+\topic{06 \enspace / \enspace ATTAINMENT}{One schedule attains the capacity cut}
+Suppose $D\le m$ and each completed job requires the next full-tree decision. The physical ceilings $B(t)$ for usable wire bits and $U(t)$ for nonwire completions are nondecreasing integers starting at zero. Unlike the slot stock $U_i$, the function $U(t)$ represents eligibility and resources. Jobs are parallel-ready, with $P$ independent lanes and positive integer duration $L$. All candidate budgets are due at completion. The clocks and levels are public and future digits may be available early.
+
+\lead{Theorem 3}
+The exact maximum is
+\[
+ \boxed{R_*=\min\left\{\liminf_t\frac{B(t)}t,\
+                  \liminf_t\frac{U(t)}t,\ \frac PL\right\}.}
+\]
+\emph{Proof.} Theorem 1 gives the wire cut up to a fixed constant. The nonwire cut is direct. A job finishing at $t$ uses the $L$ preceding slots. Thus $N(s+L)-N(s)\le P$ for each $s$ and no job finishes before $L$. Conversely give job $j$ lane $j\bmod P$: overlapping jobs cannot share a residue. The case $P=0$ has no jobs.
+
+Let $X=\min(B,U)$. Take $F(t)=0$ before $L$ and $F(t)=\min(X(t),F(t-L)+P)$ subsequently. It is a nondecreasing clock by induction. For every nonnegative rate $r$ strictly below all three cuts there is a constant $C$ with $X(t)\ge rt-C$. Enlarge $C$ for the first $L$ slots. Induction using $P\ge rL$ gives $F(t)\ge rt-C$.
+
+Complete the largest $n$ with $d^*(n)=n+2\ceil{\log_2(n+1)}\le F(t)$. This extra-bit series sums to $1/2$ by dyadic grouping, so the integer preamble size can be one. The inverse cannot enlarge a burst since successive thresholds differ by at least one. Its deficit is logarithmic and does not affect lower rate. The same clock works at every strict cut, not just one clock per cut. The zero case follows from nonnegativity. \done
+
+The corresponding count is rate optimal, not necessarily fastest at a finite horizon. For genuine start-time budget requirements one can delay this plan by a fixed $L$ under the shifted-ceiling convention. Feedback, serial dependencies and unpredictable observations require their own constraints.
+\src{sustainable/lean/VEnd}{separate, frontier; see also System.optimum}
+\newpage
+\topic{07 \enspace / \enspace MEMORY}{A sharp test for bounded lookahead}
+\lead{Theorem 4}
+For this full tree and any nondecreasing delivered-bit calendar, allowing a freely chosen finite preamble, the following are equivalent:
+\begin{enumerate}
+\item The receiver needs only finitely many persistent states, with public time.
+\item The encoder needs at most some fixed number of future source digits.
+\item Some bounded positive integer sequence satisfies $b_i f_{i+1}\le r_i f_i$.
+\item Some $b\ge1$ satisfies $d_{i+b}-d_i\ge b+2$ for every $i$.
+\end{enumerate}
+\emph{Proof.} At depth $i$ take the minimum, over target prefixes, of the number of reachable states. A state and packet determine the next digit and state. Counting their combinations at a minimizing prefix proves (3). Under fixed lookahead $h$ use the whole transcript as state. Once the past digits are fixed at most $3^h$ records are possible.
+
+Write $1\le f_i\le M$. Equality throughout an $H$-stage block forces the product of odd arities to divide the initial multiplicity, since transmission radices are powers of two. For $2^H>3M$ the arity product is larger than $M$. Thus every such block has a strict step. At a strict step the ratio of offered to required slots is at least $1+1/(3M)$. Multiplying yields
+\[
+ 2^{d_{i+n}-d_i}\ \ge\ \frac{2^n}{3M}
+      \left(1+\frac1{3M}\right)^{\lfloor n/H\rfloor}.
+\]
+A large common $n$ gives (4). Lean uses the weaker linear Bernoulli factor $1+j/(3M)$ on $j$ complete blocks; it suffices.
+
+Conversely preload the first $b$-digit word. During each block send the next in at most $b+2$ bits because its word count is less than $3\cdot 2^b$. Store the current suffix rank and partial next rank. This takes at most $2^{2b+4}$ states and at most $2b$ source preview. The low bits of each rank arrive first. Packet boundaries and elapsed time are public. \done
+\src{sustainable/lean/VBlock}{stateIff, previewIff; VMargin, VWindow and VInterface}
+\newpage
+\topic{08 \enspace / \enspace THE ENDPOINT}{The same number can denote three boundaries}
+At unit service, exact $d_n=n$ fails by Theorem 2. The schedule of Theorem 3 attains average one when other resources do not bind. Theorem 4 rules out that average for each bounded-state design: $d_n\ge (1+2/b)n-O(b)$ by consecutive windows. Conversely $d_n=n+2\lfloor n/b\rfloor$ admits $\lfloor bt/(b+2)\rfloor$ completions and satisfies the window test. As $b$ varies, one is therefore an unattained supremum for that class.
+\src{sustainable/lean/VCausal}{strict, near, noPreview}
+Without anticipation even the preamble is fixed before any source digit. Sibling continuations have identical past records. Hence every stage requires $r_i\ge b_i$, which suffices by direct transmission. With tied ordered deadlines allowed, the least cumulative bit count through $n$ is $2\lfloor n\log_3 2\rfloor$. The achievable limiting rate at unit wire service is $\log_2(3)/2$.
+
+\lead{Finite rates can hide an infinite obstruction}
+The table is computed by exact backward ceilings. The single-log and double-log bonuses here are $\ceil{\log_2(n+1)}$ and twice that amount. The last column counts decisions per delivered bit under the latter calendar.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$H$ & $K_H(0)$ & $K_H(\mathrm{log})$ & $K_H(2\,\mathrm{log})$ & $H/d^*(H)$\\
+\midrule
+8 & 3 & 1 & 1 & $8/16$\\
+64 & 12 & 1 & 1 & $64/78$\\
+512 & 73 & 1 & 1 & $512/532$\\
+4096 & 593 & 1 & 1 & $4096/4122$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These finite checks cannot establish indefinite operation. At the critical logarithm the table still shows one label at 4,096, yet no fixed finite alphabet works forever. See \doc{figures/critical.svg}{the critical-rate plot} and \doc{figures/critical.csv}{reproducible table}.
+
+The distinction concerns persistent decoder state, not all scratch space. An autonomous implementation must also signal stage boundaries. A grouped finite dictionary can dispense with absolute phase information under the assumptions of the \doc{EFFECTIVE.md}{effective-code supplement}.
+\newpage
+\topic{09 \enspace / \enspace EFFECTIVITY}{Selecting a compatible stream}
+\lead{A sufficient construction (hand proof)}
+The compactness argument does not give a computable selector [3,4]. Assume a computable schedule, access to source digits, $S=\sum_{i\ge1}p_i<\infty$, and a supplied integer $K>S+\eta$ with rational $0<\eta\le1$. Use cuts starting at $a=0$, $u_a=K$. At block $j$ put $\epsilon_j=\eta/((j+1)(j+2))$. Choose the first $b>a$ with $T=P_b/P_a\ge u_a K/\epsilon_j$, and put
+\[
+ u_b=\left\lfloor
+ \frac{u_a p_a-\sum_{a<i<b}p_i-\epsilon_j}{p_b}
+ \right\rfloor .
+\]
+The terminal floor costs less than $p_b$. Summing losses gives $K\ge u_b p_b>K-S-\eta>0$. No tail modulus is queried.
+
+Let $R_i=2^{d_b-d_i}$. In $u_a$ consecutive parent slots of $R_a$ cells, allocate each length-$b$ extension of the fixed prefix an interval of $u_b$ cells in lexicographic order. At each first difference at depth $i$, round the cursor up to the $R_i$ grid. If the new interval would straddle a parent boundary, move to that boundary before allocating. This cannot break alignment.
+
+In units of $p_b/T$, assigned mass is $u_b p_b$. Rounding at depth $i<b$ charges at most $p_i$ in total, and none at terminal depth. Since $u_b\le R_a$, there are at most $u_a$ bumps through a hypothetical first overflow, of total mass at most $u_a u_b p_b/T\le\epsilon_j$. The defining floor rules out that overflow. Aligned boundaries allow every on-time decision. No interval straddles a parent, so the following block's word determines the incoming slot there, independently of more distant digits. Two successive finite blocks suffice for consistent encoding.
+
+If $d_i=i+O(\log(i+2))$ is polynomial-time computable in $i$, then $u_a,T$ are polynomially bounded and the block length is logarithmic. The \doc{EFFECTIVE.md}{full proof} gives the finite algorithm, complexity conventions, and why a sufficient $K$ cannot generally be computed from an index. The result does not select a noncomputable source path from hidden data. The unrestricted divergent-series case remains open here.
+\newpage
+\topic{10 \enspace / \enspace PROVISIONING}{How much resource buys a target rate?}
+For independent bankable rows $j$ with finite initial credit $a_j$ and rate $s_j$, suppose $c_j$ units per job must be available by completion. Pipelined verification uses $L>0$ slots of time per job and $m$ units of workspace per occupied lane. Hardware allows $H$ lanes and memory $M$. Assume ready jobs, separate resources and no additional commitments.
+
+\lead{Theorem 5}
+For target $\rho=p/q$ the exact resource region is
+\[
+ c_j p\le q s_j\quad(\text{all }j),\qquad
+ k=\ceil{L\rho}\le H,\qquad mk\le M.
+\]
+Necessity follows from the prefix and lane cuts. For sufficiency use a delayed floor clock $\lfloor p(t-t_0)_+/q\rfloor$ with $t_0$ at least the startup and occupancy delays. Each window consumes at most $k$ lane slots concurrently. Assign residues modulo $k$. Zero charges impose no rate cut. If a positive charge faces zero continuing supply the rate is zero. With no positive charges or other limits, $N(t)=t^2$ gives infinite lower rate without finite-time explosion.
+\src{sustainable/lean/VLatency}{occupancy, provision, startJoint}
+
+\lead{Variable cost and coupling}
+For monotone prefix bills $W_j(n)$ replace each count ceiling by the inverse affordable prefix, also respecting opportunities. For a finite set of positive-supply rows the sustained cut is $s_j/(\limsup_n W_j(n)/n)$, meaning $s_j$ divided by the entire upper average. At zero supply check every prefix against the reserve before discarding the row. For a coupled finite menu with cost matrix $A$, yields $u$ and supply $s$, the bankable mixture problem is
+\[
+     \sup_{z\ge0,\,Az\le s} u^\top z .
+\]
+Floor the cumulative mode counts to attain a finite maximizing mixture; average any feasible schedule for the converse. A matching nonnegative price certificate proves the same bound. Two unit-supply rows and modes $(1,3),(3,1)$ yield $1/2$, not one. No sharing is permitted across incompatible designs. See \doc{RESOURCES.md}{full proofs}, including LP certificate existence and a locked-design open boundary.
+\src{sustainable/lean/VPortfolio}{primal, dual, sharp, openBoundary}
+\newpage
+\topic{11 \enspace / \enspace DYNAMICS}{Changing the verifier and the objective}
+For additive utility threshold $\epsilon>0$, $N$ accepted transitions require at least $N\epsilon$ net gain. For floors $\epsilon_i$ replace the product by the sum. A bounded utility therefore rules out sustained positive rate for a nonsummable floor sequence, but $u_n=n/(n+1)$ demonstrates count inflation when increments shrink. For a relative threshold $r>0$ and positive starting value one needs $u_n\ge u_0(1+r)^n$. Integer Pareto gains with both coordinates preserved give a unit gain in their sum. For strict transitive progress and $M$ bits representing complete states injectively, $N+1\le2^M$. None of these conditions counts repeated labels or measures intelligence by decree.
+\src{sustainable/lean/VGain}{account, fixed, compound, pareto, bitFloor}
+
+\lead{Theorem 6 (service feedback)}
+Suppose $0\le N(t+1)-N(t)\le v(N(t))$ for an integer nondecreasing $v$, with no other bottleneck. The work-conserving path $F(0)=0$, $F(t+1)=F(t)+v(F(t))$ dominates by induction. If $v(0)=0$ every path stalls. Otherwise $F(t)\ge t$, so after tick $n$ each tick yields at least $v(n)$. Hence the attained rate is $\sup_n v(n)$, including infinity. The gain cannot be spent in the tick that produces it.
+
+A level-$n$ checker accepts $(x,y)$ exactly for $x\le n$ and $y=x+1$. A checked extension to $n+k$, $0<k\le n+1$, preserves all previous approvals and adds coverage while remaining sound for this arithmetic relation. This verifies an upgrade schema, not a general reflection principle. With $v(n)=n+1$, $F(t)=2^t-1$. Charging one operation per arithmetic summary does not imply one actual installation per intermediate number. A fixed independent positive per-job charge against linear supply blocks the exponential path.
+\src{sustainable/lean/VFeedback}{frontier, upgrade, exponential, batchSound, greedyFails}
+
+At target $N(T)$ the cumulative demand of a fixed positive row grows at least in proportion to $N(T)$. Peak concurrency depends on window increments, not just the order of the total. The \doc{RESOURCES.md}{acceleration table} treats linear, $T\log T$, polynomial, exponential and double exponential schedules and the separate memory requirements. Infinite completions at a finite time are outside the model.
+\newpage
+\topic{12 \enspace / \enspace TRUST}{Backlog, control and lifetime safety}
+Let $X,Y$ be cumulative work arrivals and offered service. Starting empty, slot $i$ adds work before work-conserving service. Splitting off the last slot in the maximum gives
+\[
+ Q(t)=\max_{i\le t}[X(t)-X(i)-Y(t)+Y(i)] .
+\]
+The FIFO prefix admitted through $s$ clears within $d$ more slots iff for all $i\le s$, $X(s)-X(i)\le Y(s+d)-Y(i)$. Bounded delay requires one such $d$ for all $s$. Starvation instead requires some $s$ defeating every $d$. Two admitted units and one served per tick give divergent backlog but no starvation. A single admitted job without future service gives bounded backlog and starvation.
+
+Define control loss as a violation of the protected invariant by an actual deployment. Sound certificates for the deployed artifacts imply that loss requires a bypass of this gate. A closed gate can contain any queue. A bypass need not be harmful. Rejection and nondeployment need no credit toward throughput.
+\src{sustainable/lean/VQueue}{delayed, starvation, persistent, containment, safeCut}
+
+\lead{Theorem 7 (hazard accounting)}
+Let $h_i$ be the probability of unsafe acceptance conditional on no earlier unsafe acceptance. Put $S_0=1$, $S_{i+1}=S_i(1-h_i)$. Probability continuity shows that lifetime risk is at most $\delta<1$ iff every $S_n\ge1-\delta$. No independence is required. Summing $S_i-S_{i+1}=S_i h_i$ gives the sufficient budget $\sum h_i\le\delta$ and necessary bound $(1-\delta)\sum h_i\le\delta$.
+
+Under the \emph{additional lower bound} $h_i\ge a e^{-\kappa w_i}$ for positive constants and per-step effort, the exponential tangent at mean effort gives
+\[
+      (1-\delta)Na\exp(-\kappa W_N/N)\le\delta .
+\]
+Mean work must diverge. If equality in the hazard law is attainable and effort is the only cost, the optimal leading number on the surviving path is $\kappa CT/\log T$ at constant supply $C>0$ and fixed $0<\delta<1$. See \doc{RISK.md}{the matching schedule and exact finite inverse}. Correlations can give radically different results. Event semantics and inversion are by hand.
+\src{sustainable/Risk}{exactBudget, necessary, lowerWork, meanEscapes}
+\newpage
+\topic{13 \enspace / \enspace EVIDENCE}{What remains after reduction?}
+The source test reduces to distinguishing targets within each view. The forward recurrence is the integer slot calculation with varying packet alphabets. The rate optimizer combines inversion, interval scheduling and the previous weighted upper estimate. The finite-state necessity follows either from integer rounding or by comparing windows to [1]. These are specific results under explicit assumptions, not a general limit on intelligence growth.
+
+The strongest candidate for further comparison is the effective block selector: a computable allocation of sets of prefixes need not give an algorithm choosing a consistent infinite sequence. The construction uses finite future queries with a supplied slack budget. An earlier result giving the same mapping under identical hypotheses would remove the originality claim. We do not certify priority. The \doc{PRIOR.md}{adversarial comparison} and \doc{STATUS.md}{statement ledger} identify both reductions and remaining gaps.
+
+\lead{Verification}
+Lean 4.19.0 checks 797 declarations in 108 modules, including the inherited 634 declarations. There are 126 negative checks. Lean 4.37.1 separately checks 24 new analytic declarations, reusing 23 transferred discrete results without counting them twice. The logs identify the dependencies. The kernel does not verify physical mappings, literature completeness or the original hand arguments. No new model experiment was run. No independent human endorsement is implied.
+
+\lead{Selected references}
+{\small
+\begin{enumerate}
+\item Ben Bae, Lua (AI collaborator), Omar AGI. \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.6.0/paper/rate.pdf}{The Cost of Timely Evidence on a Fixed Branching Tree}, RCC v1.6.0. See the \href{https://github.com/jcobosmeta/lean-matveev-theorem/tree/75e0bc940574298e3fdd1cf77934328d544fe1ee}{pinned Matveev formalization}.
+\item Same authors. \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.7.0/paper/endogenous.pdf}{Endogenous Verification and Recursive Self-Improvement}, v1.7.0.
+\item G. Barmpalias and A. Lewis-Pye, \href{https://arxiv.org/abs/1710.02092}{Compression of data streams down to their information content}, Theorem 2.9.
+\item A. Shen, \href{https://arxiv.org/abs/2304.04852}{The Kraft--Barmpalias--Lewis-Pye lemma revisited}, discussion of compactness, p. 5.
+\item P. S. Nairne, \href{https://arxiv.org/abs/2204.03983}{Embeddings of trees, Cantor sets and solvable Baumslag--Solitar groups}, Theorem 5.
+\item J. Tian and A. Ramdas, \href{https://arxiv.org/abs/1910.04900}{Online control of the familywise error rate}.
+\end{enumerate}}
+{\small\color{muted}Ben Bae: RCC concept and direction. Lua: AI-assisted proofs, review, implementation and exposition. Omar AGI: project credit. Text CC BY 4.0; original code MIT.}
+\end{document}

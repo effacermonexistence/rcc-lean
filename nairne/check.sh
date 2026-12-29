@@ -38,3 +38,11 @@ if [[ "${RCC17_JOINT:-0}" == 1 || ( "${GITHUB_ACTIONS:-}" == true && "${GITHUB_R
   test "$(git -C "$root" rev-parse HEAD)" = "$rev"
   python3 -I -B "$here/../endogenous/joint.py" "$bin"
 fi
+
+# Companion 1.8: keep the 1.7 run above and independently check the
+# actual calendar bridge, both p-series thresholds and risk bounds.
+if [[ "${RCC18_JOINT:-0}" == 1 || ( "${GITHUB_ACTIONS:-}" == true && "${GITHUB_REPOSITORY:-}" == effacermonexistence/rcc-lean ) ]]; then
+  test "$(git -C "$root" rev-parse HEAD)" = "$rev"
+  (cd "$root" && lake build Mathlib.Analysis.PSeries Mathlib.Analysis.SpecialFunctions.Log.Base)
+  python3 -I -B "$here/../sustainable/transport.py" "$bin"
+fi

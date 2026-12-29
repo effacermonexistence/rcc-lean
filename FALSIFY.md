@@ -1,5 +1,9 @@
 # How to challenge this research
 
+## Sustainable verified improvement · v1.8.0
+
+[Adversarial constructions](sustainable/ADVERSARY.md) · [Proof boundaries](sustainable/STATUS.md). For the maximum, keep the same information sets, all paths, timing, bankability, granularity and control contract. A burst counterexample to the unrestricted series converse is not a counterexample to the regular one. For constructive challenges check the exact slack, computational representation and direction of anticipation.
+
 ## Endogenous verification · v1.7.0
 
 [Claims, witnesses and disproof conditions](endogenous/FALSIFY.md) · [Joint statement](endogenous/Joint.lean). Keep original target, full path support, information sets and timing fixed when testing the joint theorem.

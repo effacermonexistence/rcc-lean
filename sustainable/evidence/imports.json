@@ -1,0 +1,316 @@
+{
+ "Antichains": [
+  "Cells",
+  "RCCRounds"
+ ],
+ "Band": [
+  "Deadline"
+ ],
+ "Binary": [
+  "RCCRounds",
+  "Reduction"
+ ],
+ "BinaryWork": [
+  "FourBridge"
+ ],
+ "Calibration": [
+  "BinaryWork"
+ ],
+ "CapacityTest": [
+  "Horizon",
+  "RCCRounds"
+ ],
+ "CausalCone": [
+  "History"
+ ],
+ "Cells": [],
+ "Certification": [],
+ "ChangingViews": [
+  "FourOnly"
+ ],
+ "Chunks": [
+  "Parameters",
+  "Phases"
+ ],
+ "ClockGap": [
+  "Pressure"
+ ],
+ "Compression": [
+  "Results"
+ ],
+ "Conclusions": [
+  "Threshold"
+ ],
+ "Credit": [
+  "ScaleChoice",
+  "Schedule"
+ ],
+ "Cube": [],
+ "Deadline": [],
+ "EChoice": [
+  "ECoherent"
+ ],
+ "EClasses": [
+  "TreeSlots"
+ ],
+ "ECoherent": [
+  "EWire"
+ ],
+ "EControl": [
+  "EChoice"
+ ],
+ "EFrontier": [
+  "ETapes",
+  "ETiming"
+ ],
+ "EOrigin": [
+  "Certification"
+ ],
+ "EOriginCost": [
+  "ECoherent"
+ ],
+ "EPayment": [
+  "EOriginCost"
+ ],
+ "EProbe": [
+  "EClasses"
+ ],
+ "ESource": [
+  "EOrigin",
+  "ETapes"
+ ],
+ "ETapes": [
+  "EClasses"
+ ],
+ "ETiming": [],
+ "EWire": [
+  "Conclusions",
+  "EClasses"
+ ],
+ "Families": [
+  "Cells"
+ ],
+ "Feedback": [
+  "Locality"
+ ],
+ "FourBridge": [
+  "Observer"
+ ],
+ "FourOnly": [
+  "RCCPremises",
+  "RCCStructuralFailure"
+ ],
+ "History": [
+  "CapacityTest"
+ ],
+ "Horizon": [
+  "Feedback"
+ ],
+ "IncomingWave": [
+  "LineWorld"
+ ],
+ "Information": [],
+ "Initial": [
+  "Lattice",
+  "Waterfall"
+ ],
+ "Lattice": [
+  "Band"
+ ],
+ "LineWorld": [
+  "PhysicalBoundary"
+ ],
+ "Locality": [
+  "Compression"
+ ],
+ "MenuCriterion": [
+  "ChangingViews"
+ ],
+ "Neighbor": [
+  "SideInformation"
+ ],
+ "Noisy": [],
+ "Observer": [
+  "MenuCriterion",
+  "RCCConditions"
+ ],
+ "Parameters": [],
+ "Phases": [
+  "ClockGap",
+  "Deadline"
+ ],
+ "PhysicalBoundary": [
+  "CausalCone"
+ ],
+ "Pressure": [],
+ "QueryCost": [
+  "RCCRounds"
+ ],
+ "RCCActive": [
+  "RCCRounds"
+ ],
+ "RCCAdoption": [],
+ "RCCAlignment": [
+  "RCCQuantifierBridge"
+ ],
+ "RCCAlphabet": [
+  "RCCFutureEvidence"
+ ],
+ "RCCBattery": [
+  "RCCFutureEvidence"
+ ],
+ "RCCBoundary": [],
+ "RCCChannels": [
+  "RCCAdoption"
+ ],
+ "RCCConditions": [
+  "RCCPremises",
+  "RCCStructuralFailure"
+ ],
+ "RCCCounts": [
+  "RCCNullRecurrence"
+ ],
+ "RCCDynamics": [],
+ "RCCExample": [
+  "RCCFutureEvidence"
+ ],
+ "RCCFalsification": [
+  "RCCRecurrenceBridge"
+ ],
+ "RCCFutureEvidence": [
+  "RCCChannels"
+ ],
+ "RCCGraph": [
+  "RCCFutureEvidence"
+ ],
+ "RCCInevitability": [],
+ "RCCNullRecurrence": [
+  "RCCRunSize"
+ ],
+ "RCCOntology": [],
+ "RCCPersistence": [
+  "RCCAlignment"
+ ],
+ "RCCPremises": [
+  "RCCDynamics",
+  "RCCScope"
+ ],
+ "RCCQuantifierBridge": [
+  "RCCFalsification"
+ ],
+ "RCCRecurrence": [
+  "RCCDynamics"
+ ],
+ "RCCRecurrenceBridge": [
+  "RCCInevitability",
+  "RCCRecurrence",
+  "RCCWitnesses"
+ ],
+ "RCCReduction": [
+  "RCCBoundary",
+  "RCCChannels"
+ ],
+ "RCCRounds": [
+  "RCCBattery"
+ ],
+ "RCCRunSize": [
+  "RCCPersistence"
+ ],
+ "RCCScope": [
+  "RCCBoundary"
+ ],
+ "RCCSeparation": [
+  "RCCFutureEvidence"
+ ],
+ "RCCStructuralFailure": [
+  "RCCBoundary",
+  "RCCOntology"
+ ],
+ "RCCWitnesses": [
+  "RCCConditions"
+ ],
+ "Reduction": [
+  "Cells",
+  "RCCBattery"
+ ],
+ "Results": [
+  "Robust"
+ ],
+ "Robust": [
+  "Calibration"
+ ],
+ "ScaleChoice": [
+  "Chunks"
+ ],
+ "Schedule": [
+  "Phases"
+ ],
+ "Service": [],
+ "SideInformation": [
+  "IncomingWave"
+ ],
+ "Slots": [
+  "Deadline",
+  "RCCRounds"
+ ],
+ "Threshold": [
+  "Credit"
+ ],
+ "TreeSlots": [],
+ "Trials": [],
+ "VBlock": [
+  "VInterface"
+ ],
+ "VBoundary": [
+  "VClock",
+  "VResource"
+ ],
+ "VCausal": [
+  "VEnd"
+ ],
+ "VClock": [
+  "VPulse"
+ ],
+ "VEnd": [
+  "VBlock",
+  "VSystem"
+ ],
+ "VFeedback": [
+  "VResource"
+ ],
+ "VGain": [
+  "EClasses",
+  "VResource"
+ ],
+ "VInterface": [
+  "VWindow"
+ ],
+ "VLatency": [
+  "EClasses",
+  "VResource"
+ ],
+ "VMargin": [
+  "VClock"
+ ],
+ "VPortfolio": [
+  "VResource"
+ ],
+ "VPulse": [
+  "EOriginCost"
+ ],
+ "VQueue": [
+  "Service",
+  "VResource"
+ ],
+ "VResource": [],
+ "VSystem": [
+  "VBoundary",
+  "VLatency"
+ ],
+ "VWindow": [
+  "VMargin"
+ ],
+ "Waterfall": [
+  "Deadline"
+ ]
+}

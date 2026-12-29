@@ -1,0 +1,1308 @@
+@RCC18.Resource.monotoneRate : ∀ {N F : Nat → Nat} {p q : Nat},
+  RCC18.Resource.Sustains N p q → (∀ (t : Nat), N t ≤ F t) → RCC18.Resource.Sustains F p q
+@RCC18.Resource.boundedDeficit : ∀ {N : Nat → Nat} {p q : Nat} (d : Nat),
+  (∀ (t : Nat), p * t ≤ q * N t + d) → RCC18.Resource.Sustains N p q
+@RCC18.Resource.cut : ∀ {N : Nat → Nat} {p q : Nat} (a b c : Nat),
+  RCC18.Resource.Sustains N p q → (∀ (t : Nat), c * N t ≤ b * t + a) → c * p ≤ q * b
+@RCC18.Resource.divMono : ∀ {x y d : Nat}, x ≤ y → x / d ≤ y / d
+RCC18.Resource.beatClock : ∀ (p q lag : Nat), RCC18.Resource.Clock (RCC18.Resource.beat p q lag)
+RCC18.Resource.beatRate : ∀ (p q lag : Nat), 0 < q → RCC18.Resource.Sustains (RCC18.Resource.beat p q lag) p q
+@RCC18.Resource.beatFits : ∀ {J : Type} (a b c : J → Nat) (lag p q : Nat),
+  0 < q → (∀ (j : J), c j * p ≤ q * b j) → RCC18.Resource.Fits a b c lag (RCC18.Resource.beat p q lag)
+@RCC18.Resource.target : ∀ {J : Type} (a b c : J → Nat) (lag p q : Nat),
+  0 < q → ((∃ N, RCC18.Resource.Fits a b c lag N ∧ RCC18.Resource.Sustains N p q) ↔ ∀ (j : J), c j * p ≤ q * b j)
+RCC18.Resource.minimum : ∀ (d q : Nat),
+  0 < q →
+    let m := (d + (q - 1)) / q;
+    (∀ (b : Nat), m ≤ b ↔ d ≤ q * b) ∧ q * m < d + q
+@RCC18.Resource.inverse : ∀ {J : Type} (a b c : J → Nat) (lag p q : Nat),
+  0 < q →
+    ((∃ N, RCC18.Resource.Fits a b c lag N ∧ RCC18.Resource.Sustains N p q) ↔ ∀ (j : J), (c j * p + (q - 1)) / q ≤ b j)
+@RCC18.Resource.maximum : ∀ {J : Type} (a b c : J → Nat) (lag : Nat) (j : J),
+  0 < c j →
+    (∀ (i : J), c i * b j ≤ c j * b i) →
+      (RCC18.Resource.Fits a b c lag (RCC18.Resource.beat (b j) (c j) lag) ∧
+          RCC18.Resource.Sustains (RCC18.Resource.beat (b j) (c j) lag) (b j) (c j)) ∧
+        ∀ (N : Nat → Nat),
+          RCC18.Resource.Fits a b c lag N → ∀ (p q : Nat), 0 < q → RCC18.Resource.Sustains N p q → c j * p ≤ q * b j
+@RCC18.Resource.noCharge : ∀ {J : Type} (a b : J → Nat) (lag : Nat),
+  (RCC18.Resource.Fits a b (fun x => 0) lag fun t => t * t) ∧ ∀ (p : Nat), RCC18.Resource.Sustains (fun t => t * t) p 1
+RCC18.Resource.searchSpec : ∀ (test : Nat → Bool),
+  test 0 = true →
+    ∀ (n : Nat),
+      RCC18.Resource.search test n ≤ n ∧
+        test (RCC18.Resource.search test n) = true ∧
+          ∀ (i : Nat), i ≤ n → test i = true → i ≤ RCC18.Resource.search test n
+RCC18.Resource.allHorizons : ∀ (test : Nat → Nat → Bool) (limit : Nat → Nat),
+  RCC18.Resource.Clock limit →
+    (∀ (t : Nat), test t 0 = true) →
+      (∀ (s t : Nat), s ≤ t → ∀ (n : Nat), test s n = true → test t n = true) →
+        RCC18.Resource.Allowed test limit (RCC18.Resource.best test limit) ∧
+          ∀ (N : Nat → Nat), RCC18.Resource.Allowed test limit N → ∀ (t : Nat), N t ≤ RCC18.Resource.best test limit t
+RCC18.Resource.profile : ∀ (test : Nat → Nat → Bool) (limit : Nat → Nat),
+  RCC18.Resource.Clock limit →
+    (∀ (t : Nat), test t 0 = true) →
+      (∀ (s t : Nat), s ≤ t → ∀ (n : Nat), test s n = true → test t n = true) →
+        ∀ (p q : Nat),
+          (∃ N, RCC18.Resource.Allowed test limit N ∧ RCC18.Resource.Sustains N p q) ↔
+            RCC18.Resource.Sustains (RCC18.Resource.best test limit) p q
+RCC18.Resource.coupled : ∀ (p q : Nat), (∃ N, RCC18.Resource.Mixed N ∧ RCC18.Resource.Sustains N p q) ↔ 2 * p ≤ q
+RCC18.Raw.radixPos : ∀ (g : RCC16.Stream) (i : Nat), 0 < RCC18.Raw.radix g i
+RCC18.Raw.least : ∀ (g : RCC16.Stream) (t n k : Nat), RCC18.Raw.Fits g t n k ↔ RCC18.Raw.need g t n ≤ k
+RCC18.Raw.live : ∀ (g : RCC16.Stream) (H i : Nat), 0 < RCC18.Raw.w g H i
+@RCC18.Raw.nextRecord : ∀ {W : Type} {g : RCC16.Stream} {k : Nat} (e : W → Fin k) (s : W → RCC18.Raw.Sent g) (t : Nat)
+  (x y : W),
+  RCC18.Raw.recordAt e s (t + 1) x = RCC18.Raw.recordAt e s (t + 1) y ↔
+    RCC18.Raw.recordAt e s t x = RCC18.Raw.recordAt e s t y ∧ s x t = s y t
+@RCC18.Raw.distinctRecords : ∀ {W : Type} {a : W → RCC17.Path},
+  RCC17.Full a →
+    ∀ {g : RCC16.Stream} {k : Nat} (e : W → Fin k) (s : W → RCC18.Raw.Sent g) {H : Nat},
+      RCC18.Raw.Timely a e s H →
+        ∀ (n t : Nat),
+          t + n ≤ H →
+            ∀ (z : RCC17.Path), RCC17.Pack (RCC17.cell a z t) (RCC18.Raw.recordAt e s t) (RCC18.Raw.need g t n)
+@RCC18.Raw.wireLower : ∀ {W : Type} {a : W → RCC17.Path},
+  RCC17.Full a →
+    ∀ {g : RCC16.Stream} {k h : Nat} (e : W → Fin k) (s : W → RCC18.Raw.Sent g),
+      RCC18.Raw.Timely a e s h → RCC18.Raw.messages g h ≤ k
+RCC18.Raw.survive : ∀ (g : RCC16.Stream) (k h : Nat), RCC18.Raw.messages g h ≤ k ↔ 1 ≤ RCC18.Raw.capacity g k h
+RCC18.Raw.encoder : ∀ (g : RCC16.Stream) (k : Nat) (D : Nat → Prop),
+  D 0 →
+    RCC18.Raw.Supported D →
+      (∀ (h : Nat), D h → RCC18.Raw.messages g h ≤ k) → ∃ e s, ∀ (h : Nat), D h → RCC18.Raw.Timely id e s h
+@RCC18.Raw.condition : ∀ {W X : Type} (v : W → X) (a : W → RCC17.Path) (g : RCC16.Stream) (m k : Nat) (D : Nat → Prop),
+  RCC17.Full a →
+    D 0 →
+      RCC18.Raw.Supported D →
+        (RCC18.Raw.Delivery v a g m k D ↔
+          (∀ (h : Nat), D h → RCC17.Hint v (RCC17.takePath a h) m) ∧ ∀ (h : Nat), D h → RCC18.Raw.messages g h ≤ k)
+@RCC18.Raw.finiteLaw : ∀ {W X : Type} (v : W → X) (a : W → RCC17.Path) (g : RCC16.Stream) (m k H : Nat),
+  RCC17.Full a →
+    ((RCC18.Raw.Delivery v a g m k fun h => h ≤ H) ↔ RCC17.Hint v (RCC17.takePath a H) m ∧ RCC18.Raw.messages g H ≤ k)
+@RCC18.Raw.infiniteLaw : ∀ {W X : Type} (v : W → X) (a : W → RCC17.Path) (g : RCC16.Stream) (m k : Nat),
+  RCC17.Full a →
+    ((RCC18.Raw.Delivery v a g m k fun x => True) ↔ RCC17.Hint v a m ∧ ∀ (h : Nat), RCC18.Raw.messages g h ≤ k)
+@RCC18.Raw.singleCode : ∀ {W X : Type} (v : W → X) (a : W → RCC17.Path) (g : RCC16.Stream) (m k : Nat),
+  RCC17.Full a →
+    ((∀ (h : Nat), RCC18.Raw.Delivery v a g m k fun n => n ≤ h) ↔ RCC18.Raw.Delivery v a g m k fun x => True)
+@RCC18.Raw.packetCost : ∀ {W X : Type} (v : W → X) (a : W → RCC17.Path),
+  RCC17.Full a →
+    ∀ (g : RCC16.Stream) (m k : Nat),
+      (RCC18.Raw.Delivery v a g m k fun x => True) ↔
+        (∀ (x : X), ¬RCC17.Pack (fun w => v w = x) a (m + 1)) ∧ ∀ (h : Nat), 1 ≤ RCC18.Raw.capacity g k h
+RCC18.Feedback.runFull : ∀ (v : Nat → Nat), RCC18.Feedback.Run v (RCC18.Feedback.full v)
+@RCC18.Feedback.horizon : ∀ {v N : Nat → Nat},
+  RCC18.Feedback.Run v N → (∀ (a b : Nat), a ≤ b → a + v a ≤ b + v b) → ∀ (t : Nat), N t ≤ RCC18.Feedback.full v t
+@RCC18.Feedback.deadSeed : ∀ {v N : Nat → Nat}, RCC18.Feedback.Run v N → v 0 = 0 → ∀ (t : Nat), N t = 0
+@RCC18.Feedback.grows : ∀ {v : Nat → Nat}, RCC18.Feedback.Rising v → 0 < v 0 → ∀ (t : Nat), t ≤ RCC18.Feedback.full v t
+@RCC18.Feedback.lastLower : ∀ {v : Nat → Nat},
+  RCC18.Feedback.Rising v → 0 < v 0 → ∀ (n t : Nat), v n * t ≤ RCC18.Feedback.full v t + v n * n
+@RCC18.Feedback.achievable : ∀ {v : Nat → Nat},
+  RCC18.Feedback.Rising v → 0 < v 0 → ∀ (p q n : Nat), p ≤ q * v n → RCC18.Resource.Sustains (RCC18.Feedback.full v) p q
+@RCC18.Feedback.ceiling : ∀ {v N : Nat → Nat},
+  RCC18.Feedback.Run v N → ∀ (p q : Nat), 0 < q → RCC18.Resource.Sustains N p q → p = 0 ∨ 0 < v 0 ∧ ∃ n, p ≤ q * v n
+@RCC18.Feedback.frontier : ∀ {v : Nat → Nat},
+  RCC18.Feedback.Rising v →
+    ∀ (p q : Nat),
+      0 < q → ((∃ N, RCC18.Feedback.Run v N ∧ RCC18.Resource.Sustains N p q) ↔ p = 0 ∨ 0 < v 0 ∧ ∃ n, p ≤ q * v n)
+@RCC18.Feedback.unlimited : ∀ {v : Nat → Nat},
+  RCC18.Feedback.Rising v →
+    ((∃ N, RCC18.Feedback.Run v N ∧ ∀ (p : Nat), RCC18.Resource.Sustains N p 1) ↔ 0 < v 0 ∧ ∀ (p : Nat), ∃ n, p ≤ v n)
+RCC18.Feedback.sound : ∀ (n x y : Nat), RCC18.Feedback.check n x y = true → y = x + 1
+RCC18.Feedback.upgrade : ∀ (n k : Nat),
+  RCC18.Feedback.gate n k = true →
+    (∀ (x y : Nat), RCC18.Feedback.check n x y = true → RCC18.Feedback.check (n + k) x y = true) ∧
+      (∃ x y, RCC18.Feedback.check n x y = false ∧ RCC18.Feedback.check (n + k) x y = true) ∧
+        (∀ (x y : Nat), RCC18.Feedback.check (n + k) x y = true → y = x + 1) ∧ k ≤ n + 1
+RCC18.Feedback.exponential : ∀ (t : Nat),
+  RCC18.Feedback.full Nat.succ t + 1 = 2 ^ t ∧
+    RCC18.Feedback.gate (RCC18.Feedback.full Nat.succ t) (RCC18.Feedback.full Nat.succ t + 1) = true
+RCC18.Feedback.explosive : ∃ N, RCC18.Feedback.Run Nat.succ N ∧ ∀ (p : Nat), RCC18.Resource.Sustains N p 1
+@RCC18.Feedback.obstruction : ∀ {N : Nat → Nat} (a b c : Nat),
+  0 < c → (∀ (t : Nat), c * N t ≤ b * t + a) → ¬RCC18.Resource.Sustains N (b + 1) 1
+RCC18.Feedback.greedyFails : (∀ (t : Nat), RCC18.Feedback.full RCC18.Feedback.trap (t + 1) = 2) ∧
+  RCC18.Feedback.Run RCC18.Feedback.trap RCC18.Feedback.skip ∧ RCC18.Resource.Sustains RCC18.Feedback.skip 1 1
+RCC18.Feedback.stageRecovers : ∀ (F : Nat → Nat),
+  F 0 = 0 → (∀ (i j : Nat), i < j → F i < F j) → ∀ (t : Nat), RCC18.Feedback.stage F (F t) = t
+RCC18.Feedback.realize : ∀ (F : Nat → Nat),
+  F 0 = 0 → (∀ (i j : Nat), i < j → F i < F j) → RCC18.Feedback.full (RCC18.Feedback.capacityFor F) = F
+RCC18.Feedback.batchSound : ∀ (n k m : Nat),
+  RCC18.Feedback.batch n k m = true →
+    n < m ∧
+      (∀ (i : Nat), i < k → n + i + 1 ≤ m ∧ RCC18.Feedback.gate (n + i) 1 = true) ∧
+        ∀ (i x y : Nat), i ≤ k → RCC18.Feedback.check (n + i) x y = true → y = x + 1
+RCC18.Feedback.onePerTick : ∀ (F : Nat → Nat),
+  (∀ (i : Nat), F i < F (i + 1)) → ∀ (t : Nat), RCC18.Feedback.batch (F t) (F (t + 1) - F t) (F (t + 1)) = true
+@RCC18.Portfolio.add : ∀ {M : Type} (xs : List M) (f g : M → Nat),
+  (RCC18.Portfolio.total xs fun i => f i + g i) = RCC18.Portfolio.total xs f + RCC18.Portfolio.total xs g
+@RCC18.Portfolio.times : ∀ {M : Type} (xs : List M) (f : M → Nat) (k : Nat),
+  (RCC18.Portfolio.total xs fun i => k * f i) = k * RCC18.Portfolio.total xs f
+@RCC18.Portfolio.compare : ∀ {M : Type} (xs : List M) {f g : M → Nat},
+  (∀ (i : M), f i ≤ g i) → RCC18.Portfolio.total xs f ≤ RCC18.Portfolio.total xs g
+@RCC18.Portfolio.swap : ∀ {M J : Type} (ms : List M) (js : List J) (f : M → J → Nat),
+  (RCC18.Portfolio.total ms fun m => RCC18.Portfolio.total js (f m)) =
+    RCC18.Portfolio.total js fun j => RCC18.Portfolio.total ms fun m => f m j
+@RCC18.Portfolio.scale : ∀ {M : Type} (ms : List M) (c x : M → Nat) (k : Nat),
+  (RCC18.Portfolio.lin ms c fun m => x m * k) = RCC18.Portfolio.lin ms c x * k
+@RCC18.Portfolio.primal : ∀ {M J : Type} (ms : List M) (cost : J → M → Nat) (cap : J → Nat) (value x : M → Nat)
+  (q : Nat),
+  0 < q →
+    (∀ (j : J), RCC18.Portfolio.lin ms (cost j) x ≤ cap j * q) →
+      ∃ N, RCC18.Portfolio.Feasible ms cost cap value N ∧ RCC18.Resource.Sustains N (RCC18.Portfolio.lin ms value x) q
+@RCC18.Portfolio.price : ∀ {M J : Type} (ms : List M) (js : List J) (cost : J → M → Nat) (cap : J → Nat)
+  (value : M → Nat) (w : J → Nat) (d : Nat),
+  (∀ (m : M), d * value m ≤ RCC18.Portfolio.lin js w fun j => cost j m) →
+    ∀ (x : M → Nat) (t : Nat),
+      (∀ (j : J), RCC18.Portfolio.lin ms (cost j) x ≤ cap j * t) →
+        d * RCC18.Portfolio.lin ms value x ≤ RCC18.Portfolio.lin js w cap * t
+@RCC18.Portfolio.dual : ∀ {M J : Type} (ms : List M) (js : List J) (cost : J → M → Nat) (cap : J → Nat)
+  (value : M → Nat) (w : J → Nat) (d : Nat),
+  (∀ (m : M), d * value m ≤ RCC18.Portfolio.lin js w fun j => cost j m) →
+    ∀ (N : Nat → Nat),
+      RCC18.Portfolio.Feasible ms cost cap value N →
+        ∀ (p q : Nat), RCC18.Resource.Sustains N p q → d * p ≤ q * RCC18.Portfolio.lin js w cap
+@RCC18.Portfolio.sharp : ∀ {M J : Type} (ms : List M) (js : List J) (cost : J → M → Nat) (cap : J → Nat)
+  (value x : M → Nat) (w : J → Nat) (q : Nat),
+  0 < q →
+    (∀ (j : J), RCC18.Portfolio.lin ms (cost j) x ≤ cap j * q) →
+      (∀ (m : M), q * value m ≤ RCC18.Portfolio.lin js w fun j => cost j m) →
+        RCC18.Portfolio.lin ms value x = RCC18.Portfolio.lin js w cap →
+          (∃ N,
+              RCC18.Portfolio.Feasible ms cost cap value N ∧
+                RCC18.Resource.Sustains N (RCC18.Portfolio.lin ms value x) q) ∧
+            ∀ (N : Nat → Nat),
+              RCC18.Portfolio.Feasible ms cost cap value N →
+                ∀ (a b : Nat), RCC18.Resource.Sustains N a b → q * a ≤ b * RCC18.Portfolio.lin ms value x
+RCC18.Portfolio.openBoundary : ∀ (p q : Nat),
+  0 < q → ((∃ N, RCC18.Portfolio.Locked N ∧ RCC18.Resource.Sustains N p q) ↔ p < q)
+RCC18.Queue.sumMonotone : ∀ (x : RCC18.Queue.Series) {s t : Nat}, s ≤ t → RCC14.Service.sum x s ≤ RCC14.Service.sum x t
+RCC18.Queue.tailWork : ∀ (a c : RCC18.Queue.Series) (s n : Nat),
+  RCC18.Queue.remaining a c s n = RCC14.Service.queue a c s + RCC14.Service.sum c s - RCC14.Service.sum c (s + n)
+RCC18.Queue.delayed : ∀ (a c : RCC18.Queue.Series) (s n : Nat),
+  RCC18.Queue.remaining a c s n = 0 ↔
+    ∀ (i : Nat),
+      i ≤ s → RCC14.Service.sum a s + RCC14.Service.sum c i ≤ RCC14.Service.sum a i + RCC14.Service.sum c (s + n)
+RCC18.Queue.boundedDelay : ∀ (a c : RCC18.Queue.Series),
+  RCC18.Queue.lagBound a c ↔
+    ∃ d,
+      ∀ (s i : Nat),
+        i ≤ s → RCC14.Service.sum a s + RCC14.Service.sum c i ≤ RCC14.Service.sum a i + RCC14.Service.sum c (s + d)
+RCC18.Queue.arbitraryDelay : ∀ (a c : RCC18.Queue.Series),
+  ¬RCC18.Queue.lagBound a c ↔
+    ∀ (d : Nat),
+      ∃ s i, i ≤ s ∧ RCC14.Service.sum a i + RCC14.Service.sum c (s + d) < RCC14.Service.sum a s + RCC14.Service.sum c i
+RCC18.Queue.starvation : ∀ (a c : RCC18.Queue.Series),
+  RCC18.Queue.stalled a c ↔
+    ∃ s, ∀ (n : Nat), RCC14.Service.sum c (s + n) < RCC14.Service.queue a c s + RCC14.Service.sum c s
+RCC18.Queue.persistent : ∀ (a c : RCC18.Queue.Series),
+  RCC18.Queue.diverges a c ↔
+    ∀ (b : Nat),
+      ∃ t,
+        ∀ (n : Nat),
+          t ≤ n →
+            ∃ i,
+              i ≤ n ∧ b + RCC14.Service.sum c n + RCC14.Service.sum a i < RCC14.Service.sum a n + RCC14.Service.sum c i
+RCC18.Queue.clears : ∀ (a c : RCC18.Queue.Series), (∀ (n : Nat), 1 ≤ c n) → ¬RCC18.Queue.stalled a c
+RCC18.Queue.growing : (RCC18.Queue.diverges (fun x => 2) fun x => 1) ∧ ¬RCC18.Queue.stalled (fun x => 2) fun x => 1
+RCC18.Queue.finiteStarvation : let a := fun i => if i = 0 then 1 else 0;
+let c := fun x => 0;
+(∀ (t : Nat), RCC14.Service.queue a c t ≤ 1) ∧ RCC18.Queue.stalled a c
+RCC18.Queue.containment : ∀ (deploy certified safe : Nat → Prop),
+  (∀ (i : Nat), certified i → safe i) → RCC18.Queue.Loss deploy safe → RCC18.Queue.Bypass deploy certified
+RCC18.Queue.blockedButSafe : (RCC18.Queue.diverges (fun x => 2) fun x => 1) ∧
+  ¬RCC18.Queue.Loss (fun x => False) fun x => False
+RCC18.Queue.bypassWithoutHarm : (RCC18.Queue.Bypass (fun x => True) fun x => False) ∧
+  ¬RCC18.Queue.Loss (fun x => True) fun x => True
+RCC18.Queue.safeCut : ∀ (D V : RCC18.Queue.Series) (b a p q : Nat),
+  (∀ (t : Nat), D t ≤ V t) → (∀ (t : Nat), V t ≤ b * t + a) → RCC18.Resource.Sustains D p q → p ≤ q * b
+@RCC18.Gain.account : ∀ {N U e : Nat → Nat},
+  RCC18.Gain.Progressive N U e → ∀ (t n : Nat), n ≤ N t → U 0 + RCC18.Gain.bill e n ≤ U n
+RCC18.Gain.fixed : ∀ (N U : Nat → Nat) (d : Nat),
+  (RCC18.Gain.Progressive N U fun x => d) → ∀ (t : Nat), U 0 + d * N t ≤ U (N t)
+RCC18.Gain.bounded : ∀ (N U : Nat → Nat) (d K : Nat),
+  0 < d →
+    (RCC18.Gain.Progressive N U fun x => d) →
+      (∀ (t : Nat), U (N t) ≤ K) →
+        (∀ (t : Nat), N t ≤ (K - U 0) / d) ∧ ∀ (p q : Nat), RCC18.Resource.Sustains N p q → p = 0
+RCC18.Gain.costOfThreshold : ∀ (d b p q : Nat),
+  0 < q → ((∃ N U, RCC18.Gain.Economy N U d b ∧ RCC18.Resource.Sustains N p q) ↔ d * p ≤ q * b)
+RCC18.Gain.compound : ∀ (N U : Nat → Nat) (a b : Nat),
+  (∀ (t i : Nat), i < N t → a * U i ≤ b * U (i + 1)) → ∀ (t n : Nat), n ≤ N t → a ^ n * U 0 ≤ b ^ n * U n
+RCC18.Gain.pareto : ∀ (N X Y : Nat → Nat) (B C : Nat),
+  (∀ (t i : Nat), i < N t → X i ≤ X (i + 1) ∧ Y i ≤ Y (i + 1) ∧ (X i < X (i + 1) ∨ Y i < Y (i + 1))) →
+    (∀ (t : Nat), X (N t) ≤ B) →
+      (∀ (t : Nat), Y (N t) ≤ C) →
+        (∀ (t : Nat), N t ≤ B + C - (X 0 + Y 0)) ∧ ∀ (p q : Nat), RCC18.Resource.Sustains N p q → p = 0
+RCC18.Gain.shrinking : ∀ (n : Nat), n < n + 1 ∧ n * (n + 2) + 1 = (n + 1) * (n + 1) ∧ n + 1 ≤ (n + 1) * (n + 2)
+RCC18.Gain.tinyStep : ∀ (k n : Nat), k ≤ n → k * ((n + 1) * (n + 1) - n * (n + 2)) < (n + 1) * (n + 2)
+RCC18.Gain.flatGain : ∀ (N : Nat → Nat) (k t : Nat), k ≤ t → k * N t ≤ t * (N t + 1)
+@RCC18.Gain.distinct : ∀ {S : Type} (s : Nat → S) (r : S → S → Prop),
+  (∀ (x : S), ¬r x x) →
+    (∀ (x y z : S), r x y → r y z → r x z) →
+      ∀ (n : Nat), (∀ (i : Nat), i < n → r (s i) (s (i + 1))) → ∀ (i j : Nat), i ≤ n → j ≤ n → s i = s j → i = j
+@RCC18.Gain.bitFloor : ∀ {S : Type} (s : Nat → S) (n M : Nat),
+  (∀ (i j : Nat), i ≤ n → j ≤ n → s i = s j → i = j) → (RCC18.Gain.Recorded s n M ↔ n + 1 ≤ 2 ^ M)
+@RCC18.Gain.finiteState : ∀ {S : Type} (s : Nat → S) (r : S → S → Prop),
+  (∀ (x : S), ¬r x x) →
+    (∀ (x y z : S), r x y → r y z → r x z) →
+      ∀ (N : Nat → Nat) (M : Nat),
+        (∀ (t i : Nat), i < N t → r (s i) (s (i + 1))) →
+          (∀ (t : Nat), RCC18.Gain.Recorded s (N t) M) → ∀ (p q : Nat), RCC18.Resource.Sustains N p q → p = 0
+@RCC18.Latency.sameSlot : ∀ {P i j : Nat}, i < j + P → j < i + P → i % P = j % P → i = j
+RCC18.Latency.occupancy : ∀ (P L : Nat) (N : Nat → Nat), RCC18.Latency.Coloring P L N ↔ ∀ (s : Nat), N (s + L) ≤ N s + P
+@RCC18.Latency.prefixBound : ∀ {P L : Nat} {N : Nat → Nat},
+  RCC18.Latency.Lanes P L N → 0 < L → ∀ (t : Nat), N t ≤ P * (t / L)
+@RCC18.Latency.laneCut : ∀ {P L : Nat} {N : Nat → Nat}, RCC18.Latency.Lanes P L N → ∀ (t : Nat), L * N t ≤ P * t
+@RCC18.Latency.schedule : ∀ {P L p q : Nat},
+  0 < q → L * p ≤ q * P → ∀ (lag : Nat), L ≤ lag → RCC18.Latency.Lanes P L (RCC18.Resource.beat p q lag)
+@RCC18.Latency.joint : ∀ {J : Type} (a b c : J → Nat) (lag P L p q : Nat),
+  0 < q →
+    ((∃ N, RCC18.Resource.Fits a b c lag N ∧ RCC18.Latency.Lanes P L N ∧ RCC18.Resource.Sustains N p q) ↔
+      (∀ (j : J), c j * p ≤ q * b j) ∧ L * p ≤ q * P)
+@RCC18.Latency.provision : ∀ {J : Type} (a b c : J → Nat) (lag H L m M p q : Nat),
+  0 < q →
+    ((∃ P,
+        P ≤ H ∧
+          m * P ≤ M ∧
+            ∃ N, RCC18.Resource.Fits a b c lag N ∧ RCC18.Latency.Lanes P L N ∧ RCC18.Resource.Sustains N p q) ↔
+      (∀ (j : J), c j * p ≤ q * b j) ∧
+        let k := (L * p + (q - 1)) / q;
+        k ≤ H ∧ m * k ≤ M)
+@RCC18.Latency.startJoint : ∀ {J : Type} (a b c : J → Nat) (lag P L p q : Nat),
+  0 < q →
+    ((∃ N, RCC18.Latency.Ready a b c lag L N ∧ RCC18.Latency.Lanes P L N ∧ RCC18.Resource.Sustains N p q) ↔
+      (∀ (j : J), c j * p ≤ q * b j) ∧ L * p ≤ q * P)
+RCC18.Latency.instant : ∀ (P : Nat) (N : Nat → Nat), RCC18.Resource.Clock N → RCC18.Latency.Lanes P 0 N
+RCC18.Latency.areaInsufficient : RCC18.Resource.Clock RCC18.Latency.burst ∧
+  (∀ (t : Nat), 2 * RCC18.Latency.burst t ≤ t) ∧ ¬RCC18.Latency.Lanes 1 2 RCC18.Latency.burst
+RCC18.Time.regularIff : ∀ (d : RCC16.Stream),
+  d 0 = 0 → (RCC18.Time.regular d ↔ ∃ g, RCC16.Mono g ∧ g 0 = 0 ∧ d = RCC18.Time.smooth g)
+RCC18.Time.compare : ∀ (g : RCC16.Stream),
+  RCC16.Mono g → ∀ (t h : Nat), RCC18.Raw.need (RCC18.Time.inc (RCC18.Time.smooth g)) t h = RCC16.need g t h
+@RCC18.Time.transfer : ∀ {W X : Type} (v : W → X) (a : W → RCC17.Path),
+  RCC17.Full a →
+    ∀ (g : RCC16.Stream),
+      RCC16.Mono g →
+        ∀ (m k : Nat),
+          (RCC18.Raw.Delivery v a (RCC18.Time.inc (RCC18.Time.smooth g)) m k fun x => True) ↔
+            RCC17.Delivery v a g m k fun x => True
+@RCC18.Time.demand : ∀ {W X : Type} (v : W → X) (a : W → RCC17.Path),
+  RCC17.Full a →
+    ∀ (g : RCC16.Stream),
+      RCC16.Mono g →
+        ∀ (m k h : Nat),
+          (RCC18.Raw.Delivery v a (RCC18.Time.inc (RCC18.Time.smooth g)) m k fun n => n ≤ h) ↔
+            RCC17.Hint v (RCC17.takePath a h) m ∧ RCC16.messages g h ≤ k
+RCC18.Time.prefixDominance : ∀ (d e : RCC16.Stream),
+  RCC16.Mono d →
+    RCC16.Mono e →
+      d 0 = 0 →
+        e 0 = 0 →
+          ∀ (h : Nat),
+            (∀ (i : Nat), i ≤ h → d i ≤ e i) →
+              ∀ (k : Nat),
+                2 ^ (e h - d h) * RCC18.Raw.capacity (RCC18.Time.inc d) k h ≤ RCC18.Raw.capacity (RCC18.Time.inc e) k h
+@RCC18.Time.advanceLetters : ∀ {W X : Type} (v : W → X) (a : W → RCC17.Path),
+  RCC17.Full a →
+    ∀ (d e : RCC16.Stream),
+      RCC16.Mono d →
+        RCC16.Mono e →
+          d 0 = 0 →
+            e 0 = 0 →
+              (∀ (i : Nat), d i ≤ e i) →
+                ∀ (m k : Nat),
+                  (RCC18.Raw.Delivery v a (RCC18.Time.inc d) m k fun x => True) →
+                    RCC18.Raw.Delivery v a (RCC18.Time.inc e) m k fun x => True
+RCC18.Time.widthStep : ∀ (i : Nat), RCC14.Deadline.width (i + 1) = RCC14.Deadline.width i * RCC14.Deadline.oddFan i
+RCC18.Time.count : ∀ (d : RCC16.Stream),
+  RCC16.Mono d →
+    d 0 = 0 → ∀ (k n : Nat), RCC14.Deadline.width n * RCC18.Raw.capacity (RCC18.Time.inc d) k n ≤ 2 ^ d n * k
+RCC18.Time.ceiling : ∀ (d : RCC16.Stream),
+  RCC16.Mono d → d 0 = 0 → ∀ (k n : Nat), 1 ≤ RCC18.Raw.capacity (RCC18.Time.inc d) k n → n ≤ d n + (3 * k).log2
+RCC18.Time.irregular : let d := fun n => if n = 0 then 0 else 2;
+RCC16.Mono d ∧
+  ¬RCC18.Time.regular d ∧ RCC18.Raw.messages (RCC18.Time.inc d) 2 = 1 ∧ RCC18.Time.surplus d 1 > RCC18.Time.surplus d 2
+RCC18.Margin.concatenate : ∀ (d : RCC16.Stream),
+  RCC16.Mono d →
+    ∀ (i n m : Nat), RCC18.Margin.scale d i (n + m) = RCC18.Margin.scale d i n * RCC18.Margin.scale d (i + n) m
+RCC18.Margin.cancelOdd : ∀ (n x y : Nat), 2 ^ n ∣ (2 * y + 1) * x → 2 ^ n ∣ x
+RCC18.Margin.odd : ∀ (n : Nat), ∃ y, RCC14.Deadline.width n = 2 * y + 1
+RCC18.Margin.spread : ∀ (i n : Nat), 2 ^ n * RCC14.Deadline.width i ≤ 3 * RCC14.Deadline.width (i + n)
+@RCC18.Margin.positive : ∀ {d f : RCC16.Stream} {M : Nat},
+  RCC18.Margin.Flow d f M → ∀ (i : Nat), 0 < RCC18.Margin.volume f i
+@RCC18.Margin.one : ∀ {d f : RCC16.Stream} {M : Nat},
+  RCC18.Margin.Flow d f M →
+    ∀ (i : Nat),
+      RCC18.Margin.volume f (i + 1) = RCC18.Margin.scale d i 1 * RCC18.Margin.volume f i ∨
+        (3 * M + 1) * RCC18.Margin.volume f (i + 1) ≤ 3 * M * (RCC18.Margin.scale d i 1 * RCC18.Margin.volume f i)
+@RCC18.Margin.stepBlock : ∀ {d f : RCC16.Stream} {M : Nat},
+  RCC16.Mono d →
+    RCC18.Margin.Flow d f M →
+      ∀ (i n : Nat),
+        RCC18.Margin.volume f (i + n) = RCC18.Margin.scale d i n * RCC18.Margin.volume f i ∨
+          (3 * M + 1) * RCC18.Margin.volume f (i + n) ≤ 3 * M * (RCC18.Margin.scale d i n * RCC18.Margin.volume f i)
+@RCC18.Margin.payment : ∀ {d f : RCC16.Stream} {M : Nat},
+  RCC16.Mono d →
+    RCC18.Margin.Flow d f M →
+      ∀ (H : Nat),
+        3 * M < 2 ^ H →
+          ∀ (i : Nat),
+            (3 * M + 1) * RCC18.Margin.volume f (i + H) ≤ 3 * M * (RCC18.Margin.scale d i H * RCC18.Margin.volume f i)
+@RCC18.Margin.repeated : ∀ {d f : RCC16.Stream} {M : Nat},
+  RCC16.Mono d →
+    RCC18.Margin.Flow d f M →
+      ∀ (H : Nat),
+        3 * M < 2 ^ H →
+          ∀ (i j : Nat),
+            (3 * M + j) * RCC18.Margin.volume f (i + j * H) ≤
+              3 * M * (RCC18.Margin.scale d i (j * H) * RCC18.Margin.volume f i)
+@RCC18.Margin.forcesMargin : ∀ {d f : RCC16.Stream} {M : Nat},
+  RCC16.Mono d → RCC18.Margin.Flow d f M → RCC18.Margin.Uniform d
+RCC18.Boundary.start : RCC18.Boundary.bonus 0 = 0
+RCC18.Boundary.increasing : RCC16.Mono RCC18.Boundary.bonus
+RCC18.Boundary.square : ∀ (n : Nat), (n + 1) * (n + 2) ≤ 2 ^ RCC18.Boundary.bonus (n + 1)
+RCC18.Boundary.telescope : ∀ (H n : Nat),
+  n ≤ H → RCC16.mass RCC18.Boundary.bonus H n * (n + 1) ≤ 2 ^ RCC18.Boundary.bonus H * n
+RCC18.Boundary.one : ∀ (h : Nat), RCC16.messages RCC18.Boundary.bonus h ≤ 1
+RCC18.Boundary.slow : ∀ (k : Nat), ∃ C, ∀ (n : Nat), RCC18.Boundary.bonus n * k ≤ n + C
+RCC18.Boundary.witness : RCC18.Resource.Clock RCC18.Boundary.profile ∧ RCC18.Boundary.usable RCC18.Boundary.profile 1
+RCC18.Boundary.completion : ∀ (B : RCC16.Stream),
+  RCC18.Resource.Clock B →
+    RCC18.Resource.Clock (RCC18.Boundary.completed B) ∧
+      ∀ (t : Nat),
+        RCC18.Boundary.profile (RCC18.Boundary.completed B t) ≤ B t ∧
+          B t < RCC18.Boundary.profile (RCC18.Boundary.completed B t + 1)
+@RCC18.Boundary.costZero : ∀ {X Y : RCC16.Stream} {p q : Nat},
+  0 < q →
+    (∀ (k : Nat), ∃ C, ∀ (t : Nat), X t * k ≤ Y t * k + Y t + C) →
+      RCC18.Resource.Sustains X p q → RCC18.Resource.Sustains Y p q
+@RCC18.Boundary.sameRate : ∀ {B : RCC16.Stream},
+  RCC18.Resource.Clock B →
+    ∀ {p q : Nat}, 0 < q → (RCC18.Resource.Sustains (RCC18.Boundary.completed B) p q ↔ RCC18.Resource.Sustains B p q)
+RCC18.Boundary.exact : ∀ (B : RCC16.Stream),
+  RCC18.Resource.Clock B →
+    ∀ (p q : Nat),
+      0 < q → ((∃ N, RCC18.Boundary.FitsClock B N ∧ RCC18.Resource.Sustains N p q) ↔ RCC18.Resource.Sustains B p q)
+RCC18.Window.tree : ∀ (i n : Nat), RCC14.Deadline.width i * RCC18.Window.paths i n = RCC14.Deadline.width (i + n)
+RCC18.Window.count : ∀ (i n : Nat), 1 ≤ RCC18.Window.paths i n ∧ RCC18.Window.paths i n ≤ 2 ^ (n + 2)
+RCC18.Window.link : ∀ (B t : Nat), RCC18.Window.base B t + t % B = t
+RCC18.Window.index : ∀ (B t : Nat),
+  0 < B →
+    RCC18.Window.base B (t + 1) = RCC18.Window.base B t ∧ RCC18.Window.rem B t = RCC18.Window.rem B (t + 1) + 1 ∨
+      RCC18.Window.base B (t + 1) = t + 1 ∧ RCC18.Window.rem B t = 1 ∧ RCC18.Window.base B t + B = t + 1
+RCC18.Window.next : ∀ (d : RCC16.Stream),
+  RCC16.Mono d →
+    ∀ (B : Nat),
+      0 < B →
+        (∀ (i : Nat), d i + B + 2 ≤ d (i + B)) →
+          ∀ (t : Nat),
+            RCC14.Deadline.oddFan t * RCC18.Window.load d B (t + 1) ≤ 2 ^ RCC18.Time.inc d t * RCC18.Window.load d B t
+RCC18.Window.packetMargin : ∀ (d : RCC16.Stream),
+  RCC16.Mono d → ((∃ f M, RCC18.Margin.Flow d f M) ↔ RCC18.Margin.Uniform d)
+RCC18.System.step : ∀ (X : RCC16.Stream) (P L : Nat),
+  0 < L → ∀ (s : Nat), RCC18.System.fill X P L (s + L) = min (X (s + L)) (RCC18.System.fill X P L s + P)
+RCC18.System.valid : ∀ (X : RCC16.Stream),
+  RCC18.Resource.Clock X →
+    ∀ (P L : Nat),
+      0 < L → RCC18.Latency.Lanes P L (RCC18.System.fill X P L) ∧ ∀ (t : Nat), RCC18.System.fill X P L t ≤ X t
+RCC18.System.dominates : ∀ (X N : RCC16.Stream) (P L C : Nat),
+  0 < L → RCC18.Latency.Lanes P L N → (∀ (t : Nat), N t ≤ X t + C) → ∀ (t : Nat), N t ≤ RCC18.System.fill X P L t + C
+RCC18.System.fillRate : ∀ (X : RCC16.Stream),
+  RCC18.Resource.Clock X →
+    ∀ (P L p q : Nat),
+      0 < L → (RCC18.Resource.Sustains (RCC18.System.fill X P L) p q ↔ RCC18.Resource.Sustains X p q ∧ L * p ≤ q * P)
+RCC18.System.noBurst : ∀ (X : RCC16.Stream),
+  RCC18.Resource.Clock X →
+    ∀ (i j : Nat), i ≤ j → RCC18.Boundary.completed X j + X i ≤ RCC18.Boundary.completed X i + X j
+RCC18.System.attainable : ∀ (B U : RCC16.Stream),
+  RCC18.Resource.Clock B →
+    RCC18.Resource.Clock U →
+      ∀ (P L : Nat),
+        0 < L → RCC18.System.Plan B U P L (RCC18.Boundary.completed (RCC18.System.fill (RCC18.System.Envelope B U) P L))
+RCC18.System.envelopeRate : ∀ (B U : RCC16.Stream) (p q : Nat),
+  RCC18.Resource.Sustains (RCC18.System.Envelope B U) p q ↔
+    RCC18.Resource.Sustains B p q ∧ RCC18.Resource.Sustains U p q
+RCC18.System.optimum : ∀ (B U : RCC16.Stream),
+  RCC18.Resource.Clock B →
+    RCC18.Resource.Clock U →
+      ∀ (P L p q : Nat),
+        0 < L →
+          0 < q →
+            ((∃ N, RCC18.System.Plan B U P L N ∧ RCC18.Resource.Sustains N p q) ↔
+                (RCC18.Resource.Sustains B p q ∧ RCC18.Resource.Sustains U p q) ∧ L * p ≤ q * P) ∧
+              (RCC18.Resource.Sustains (RCC18.Boundary.completed (RCC18.System.fill (RCC18.System.Envelope B U) P L)) p
+                  q ↔
+                (RCC18.Resource.Sustains B p q ∧ RCC18.Resource.Sustains U p q) ∧ L * p ≤ q * P)
+RCC18.Interface.minimum : ∀ (p : Nat → Prop) (m : Nat), p m → ∃ j, j ≤ m ∧ p j ∧ ∀ (i : Nat), i < j → ¬p i
+@RCC18.Interface.interfaceFlow : ∀ {W X : Type} {a : W → RCC17.Path},
+  RCC17.Full a →
+    ∀ {d : RCC16.Stream} {state : Nat → W → X} {s : W → RCC18.Raw.Sent (RCC18.Time.inc d)},
+      RCC18.Interface.Valid a d state s → ∀ {M : Nat}, RCC18.Interface.Limit a state M → ∃ f, RCC18.Margin.Flow d f M
+@RCC18.Interface.memory : ∀ {W : Type} {a : W → RCC17.Path},
+  RCC17.Full a →
+    ∀ {d : RCC16.Stream},
+      RCC16.Mono d →
+        ∀ {M : Nat} {state : Nat → W → Fin M} {s : W → RCC18.Raw.Sent (RCC18.Time.inc d)},
+          RCC18.Interface.Valid a d state s → RCC18.Margin.Uniform d
+RCC18.Interface.tri : ∀ (a : RCC17.Path) (t : Nat), ↑(a t) < 3
+RCC18.Interface.small : ∀ (a : RCC17.Path) (t n : Nat), RCC18.Interface.future a t n < 3 ^ n
+RCC18.Interface.past : ∀ (a b : RCC17.Path) (t n : Nat),
+  (∀ (i : Nat), i < t → a i = b i) →
+    RCC18.Interface.future a t n = RCC18.Interface.future b t n → ∀ (i : Nat), i < t + n → a i = b i
+@RCC18.Interface.lookahead : ∀ {W X : Type} {a : W → RCC17.Path},
+  RCC17.Full a →
+    ∀ {d : RCC16.Stream},
+      RCC16.Mono d →
+        ∀ {state : Nat → W → X} {s : W → RCC18.Raw.Sent (RCC18.Time.inc d)},
+          RCC18.Interface.Valid a d state s →
+            ∀ (L : Nat),
+              (∀ (t : Nat) (i j : W), (∀ (k : Nat), k < t + L → a i k = a j k) → state t i = state t j) →
+                RCC18.Margin.Uniform d
+RCC18.Block.rangeRank : ∀ (a : RCC17.Path) (i n : Nat), RCC18.Block.rank a i n < RCC18.Window.paths i n
+@RCC18.Block.rankStep : ∀ {a b : RCC17.Path} {i n : Nat},
+  RCC18.Block.rank a i (n + 1) = RCC18.Block.rank b i (n + 1) →
+    a i = b i ∧ RCC18.Block.rank a (i + 1) n = RCC18.Block.rank b (i + 1) n
+RCC18.Block.rankLocal : ∀ (a b : RCC17.Path) (i n : Nat),
+  (∀ (j : Nat), i ≤ j → j < i + n → a j = b j) → RCC18.Block.rank a i n = RCC18.Block.rank b i n
+RCC18.Block.push : ∀ (d : RCC16.Stream),
+  RCC16.Mono d →
+    ∀ (B i : Nat) (x y : RCC17.Path),
+      RCC18.Block.buffer d B i x = RCC18.Block.buffer d B i y →
+        RCC18.Block.packet d B x i = RCC18.Block.packet d B y i →
+          RCC18.Block.futureBlock B i x % 2 ^ (d (i + 1) - d (RCC18.Window.base B i)) =
+            RCC18.Block.futureBlock B i y % 2 ^ (d (i + 1) - d (RCC18.Window.base B i))
+RCC18.Block.correct : ∀ (d : RCC16.Stream),
+  RCC16.Mono d →
+    ∀ (B : Nat),
+      0 < B →
+        (∀ (i : Nat), d i + B + 2 ≤ d (i + B)) →
+          RCC18.Interface.Valid id d (RCC18.Block.pair d B) (RCC18.Block.packet d B)
+RCC18.Block.nearby : ∀ (d : RCC16.Stream) (B t : Nat) (x y : RCC17.Path),
+  (∀ (j : Nat), j < t + 2 * B → x j = y j) → RCC18.Block.pair d B t x = RCC18.Block.pair d B t y
+RCC18.Block.readState : ∀ (d : RCC16.Stream) (B i : Nat) (x y : RCC17.Path),
+  RCC18.Block.state d B i x = RCC18.Block.state d B i y → RCC18.Block.pair d B i x = RCC18.Block.pair d B i y
+RCC18.Block.stateIff : ∀ (d : RCC16.Stream), RCC16.Mono d → (RCC18.Block.Bounded d ↔ RCC18.Margin.Uniform d)
+RCC18.Block.previewIff : ∀ (d : RCC16.Stream), RCC16.Mono d → (RCC18.Block.Preview d ↔ RCC18.Margin.Uniform d)
+@RCC18.EndToEnd.separate : ∀ {W X : Type} (v : W → X) (a : W → RCC17.Path) (m : Nat),
+  RCC17.Full a →
+    ∀ (B U : RCC16.Stream) (P L : Nat) (N : RCC16.Stream),
+      RCC18.EndToEnd.Operational v a m B U P L N ↔ RCC17.Hint v a m ∧ RCC18.System.Plan B U P L N
+@RCC18.EndToEnd.frontier : ∀ {W X : Type} (v : W → X) (a : W → RCC17.Path) (m : Nat),
+  RCC17.Full a →
+    ∀ (B U : RCC16.Stream),
+      RCC18.Resource.Clock B →
+        RCC18.Resource.Clock U →
+          ∀ (P L p q : Nat),
+            0 < L →
+              0 < q →
+                ((∃ N, RCC18.EndToEnd.Operational v a m B U P L N ∧ RCC18.Resource.Sustains N p q) ↔
+                  RCC17.Hint v a m ∧ RCC18.Resource.Sustains B p q ∧ RCC18.Resource.Sustains U p q ∧ L * p ≤ q * P)
+@RCC18.EndToEnd.uniformGrowth : ∀ {d : RCC16.Stream} {B : Nat},
+  (∀ (i : Nat), d i + B + 2 ≤ d (i + B)) → ∀ (n : Nat), n * B + 2 * n ≤ d (n * B)
+RCC18.EndToEnd.noUniform : ¬RCC18.Margin.Uniform RCC18.Boundary.profile
+RCC18.EndToEnd.profileGap : (RCC18.Raw.Delivery id id (RCC18.Time.inc RCC18.Boundary.profile) 1 1 fun x => True) ∧
+  ¬RCC18.Block.Bounded RCC18.Boundary.profile ∧ ¬RCC18.Block.Preview RCC18.Boundary.profile
+RCC18.Causal.noPreview : ∀ (d : RCC16.Stream),
+  RCC18.Causal.Now d ↔ ∀ (i : Nat), RCC14.Deadline.oddFan i ≤ 2 ^ RCC18.Time.inc d i
+RCC18.Causal.strict : ∀ (N : RCC16.Stream), RCC18.Causal.limited N → ¬RCC18.Resource.Sustains N 1 1
+RCC18.Causal.near : ∀ (b : Nat),
+  0 < b →
+    RCC18.Causal.limited (RCC18.Resource.beat b (b + 2) 0) ∧
+      RCC18.Resource.Sustains (RCC18.Resource.beat b (b + 2) 0) b (b + 2)
+'RCC.Active.activeGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Active.allPassive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Active.capacityNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Active.capacitySufficient' depends on axioms: [propext]
+'RCC.Active.exactCapacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Alphabet.achievable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Alphabet.minimumAlphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Alphabet.supportCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Alphabet.unavoidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Audit.atMostOneMistake' depends on axioms: [propext]
+'RCC.Audit.forcedConflict' does not depend on any axioms
+'RCC.Audit.fourDoNotForceFailure' does not depend on any axioms
+'RCC.Audit.hidden_noDecoder' does not depend on any axioms
+'RCC.Audit.holdIsSound' does not depend on any axioms
+'RCC.Audit.perpetualAmbiguityWithoutRecurrence' depends on axioms: [propext]
+'RCC.Audit.unrestrictedBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.indexLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.injectionSize' depends on axioms: [propext, Quot.sound]
+'RCC.Battery.isolatingTrial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.optimalRounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.roundsHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.roundsNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.roundsSuffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Battery.universal_iff_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Counts.blockCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Counts.everyCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Counts.initialFork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Counts.onePulse' depends on axioms: [propext, Quot.sound]
+'RCC.Counts.tailDistinction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.Feedback.allReach' does not depend on any axioms
+'RCC.Embedding.Feedback.answers' does not depend on any axioms
+'RCC.Embedding.Feedback.anyClassContainingAgent' depends on axioms: [Quot.sound]
+'RCC.Embedding.Feedback.back' does not depend on any axioms
+'RCC.Embedding.Feedback.beforeBlind' does not depend on any axioms
+'RCC.Embedding.Feedback.closed' does not depend on any axioms
+'RCC.Embedding.Feedback.cutMatters' does not depend on any axioms
+'RCC.Embedding.Feedback.enters' does not depend on any axioms
+'RCC.Embedding.Feedback.exactImage' does not depend on any axioms
+'RCC.Embedding.Feedback.forecastLimit' does not depend on any axioms
+'RCC.Embedding.Feedback.loopCounterexample' depends on axioms: [Quot.sound]
+'RCC.Embedding.Feedback.noResidual' does not depend on any axioms
+'RCC.Embedding.Feedback.notAllFour' depends on axioms: [Quot.sound]
+'RCC.Embedding.Feedback.readsSelf' does not depend on any axioms
+'RCC.Embedding.Feedback.singleBlind' does not depend on any axioms
+'RCC.Embedding.History.lastOnlyMisses' depends on axioms: [propext]
+'RCC.Embedding.History.pathExact' depends on axioms: [Quot.sound]
+'RCC.Embedding.History.recorded' does not depend on any axioms
+'RCC.Embedding.History.sameMachine' depends on axioms: [propext, Quot.sound]
+'RCC.Embedding.History.stepInput' does not depend on any axioms
+'RCC.Embedding.Horizon.adaptiveBoundary' depends on axioms: [propext]
+'RCC.Embedding.Horizon.allTimesNotOneTime' depends on axioms: [propext, Quot.sound]
+'RCC.Embedding.Horizon.askBit' does not depend on any axioms
+'RCC.Embedding.Horizon.causalBoundary' depends on axioms: [propext]
+'RCC.Embedding.Horizon.honestHistory' depends on axioms: [Quot.sound]
+'RCC.Embedding.Horizon.nextPair' depends on axioms: [propext]
+'RCC.Embedding.Horizon.noNextPrediction' depends on axioms: [propext]
+'RCC.Embedding.Horizon.openFutureBoundary' depends on axioms: [propext]
+'RCC.Embedding.Horizon.quietNotDecidable' depends on axioms: [propext]
+'RCC.Embedding.Size.capacityGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.Size.equalSizeNotEnough' does not depend on any axioms
+'RCC.Embedding.Size.exactThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.Size.fromRegister' depends on axioms: [Quot.sound]
+'RCC.Embedding.Size.sizeBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.Size.sizeConsequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.allLocalExtensions' depends on axioms: [Quot.sound]
+'RCC.Embedding.boundaryIff' depends on axioms: [Quot.sound]
+'RCC.Embedding.classTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.graphCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.outsideSuffices' depends on axioms: [Quot.sound]
+'RCC.Embedding.preciseTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Embedding.productBoundary' depends on axioms: [Quot.sound]
+'RCC.Embedding.productFree' does not depend on any axioms
+'RCC.Embedding.twoSources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Example.fullEvidencePasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Example.noEvidencePasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Example.oneBitFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Example.readerExact' does not depend on any axioms
+'RCC.Fidelity.abstention' does not depend on any axioms
+'RCC.Fidelity.accessChain' does not depend on any axioms
+'RCC.Fidelity.acquisitionMatters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.binaryBridge' depends on axioms: [propext]
+'RCC.Fidelity.boundedImmune' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.causalVersionFails' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.cleanConstant' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.collapseNotCoverage' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.commonTruth' does not depend on any axioms
+'RCC.Fidelity.decisiveEvidence' does not depend on any axioms
+'RCC.Fidelity.decoderPolicy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.decodingAtEachTimeNotStability' depends on axioms: [propext]
+'RCC.Fidelity.driftCorrect' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.errorNotCorrect' does not depend on any axioms
+'RCC.Fidelity.exactBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.fabricatedButRight' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.frameSeparation' does not depend on any axioms
+'RCC.Fidelity.hiddenNeedNotDrive' does not depend on any axioms
+'RCC.Fidelity.inclusion' does not depend on any axioms
+'RCC.Fidelity.independentCoins' does not depend on any axioms
+'RCC.Fidelity.lockedRuleFailsOnOne' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.observationallyIdentical' does not depend on any axioms
+'RCC.Fidelity.oldProxyStillInsufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.ordinaryError' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.pairCollapse' depends on axioms: [propext]
+'RCC.Fidelity.pairError' does not depend on any axioms
+'RCC.Fidelity.pairwiseNotEnough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.pressureCanHold' does not depend on any axioms
+'RCC.Fidelity.protocolNonImmunity' depends on axioms: [propext]
+'RCC.Fidelity.questionDependent' does not depend on any axioms
+'RCC.Fidelity.recordedGap' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.responsivePair' depends on axioms: [propext]
+'RCC.Fidelity.richDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.seedwise' depends on axioms: [propext]
+'RCC.Fidelity.setValuedBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Fidelity.signalExamples' depends on axioms: [propext]
+'RCC.Fidelity.soundCertificateBlocked' depends on axioms: [propext]
+'RCC.Fidelity.stableNoTag' depends on axioms: [propext, Quot.sound]
+'RCC.Fidelity.strictAccess' does not depend on any axioms
+'RCC.Fidelity.successfulRepair' does not depend on any axioms
+'RCC.Fidelity.truthWithoutCertificate' depends on axioms: [propext]
+'RCC.Fidelity.validityBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.Menu.fourForEveryQuestion' depends on axioms: [propext]
+'RCC.FourCheck.Menu.hiddenPair' depends on axioms: [propext]
+'RCC.FourCheck.Menu.opacityAtEveryTime' depends on axioms: [propext]
+'RCC.FourCheck.Menu.orderSeparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.Menu.pooledViewSeparates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.Menu.preserve' depends on axioms: [propext]
+'RCC.FourCheck.Menu.reportStateBarrier' does not depend on any axioms
+'RCC.FourCheck.Menu.rightForEveryQuestion' depends on axioms: [propext]
+'RCC.FourCheck.Menu.twoAgree' depends on axioms: [propext]
+'RCC.FourCheck.arbitraryFamilyFails' does not depend on any axioms
+'RCC.FourCheck.commonBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.directFeatureBarrier' does not depend on any axioms
+'RCC.FourCheck.everyFeature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.failureOnOneQuestion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.fixedFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.fixedFourCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.fourOnlyDirect' does not depend on any axioms
+'RCC.FourCheck.globalIffInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.menuCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.noPerfectPolicy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.noRecoveryNoPerfection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.notInterchangeable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.pooledBlindness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.FourCheck.pooledRecoveryNotEnough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.asColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.binaryTestsSuffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.covered_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.loopFree' does not depend on any axioms
+'RCC.Future.oneBitCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.pairCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Future.unrestrictedLimit' does not depend on any axioms
+'RCC.Horizon.finitePrefixesAgree' does not depend on any axioms
+'RCC.Horizon.finiteRegressionsCanStarve' does not depend on any axioms
+'RCC.Horizon.floorTransfer' does not depend on any axioms
+'RCC.Horizon.forcedFallback' does not depend on any axioms
+'RCC.Horizon.noUniformHorizon' does not depend on any axioms
+'RCC.Horizon.recurrenceDoesNotTransfer' does not depend on any axioms
+'RCC.Level.eachNotTogether' does not depend on any axioms
+'RCC.Level.eachSome' does not depend on any axioms
+'RCC.Level.fullSupport' does not depend on any axioms
+'RCC.Level.lateWorst' does not depend on any axioms
+'RCC.Level.movingPulse' does not depend on any axioms
+'RCC.Level.nonImmunity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Level.oneShot' does not depend on any axioms
+'RCC.Level.quantifierOrder' does not depend on any axioms
+'RCC.Level.recurrentLate' does not depend on any axioms
+'RCC.Level.sampledRecurrent' depends on axioms: [propext]
+'RCC.Level.someWorst' does not depend on any axioms
+'RCC.Level.stochasticGaps' depends on axioms: [propext]
+'RCC.Level.tagGaps' does not depend on any axioms
+'RCC.Level.universalSampled' does not depend on any axioms
+'RCC.Level.withCoverage' does not depend on any axioms
+'RCC.NullRecurrence.coveredRecurrence' does not depend on any axioms
+'RCC.NullRecurrence.noShared' depends on axioms: [propext]
+'RCC.NullRecurrence.perRuleIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.NullRecurrence.perRuleImpliesWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.NullRecurrence.silentLosses' depends on axioms: [propext, Quot.sound]
+'RCC.NullRecurrence.singletonNecessary' depends on axioms: [propext]
+'RCC.NullRecurrence.singletonSufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.NullRecurrence.witnessNotLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Bridges.collisionToOldCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Bridges.computationAloneNotOldCollapse' does not depend on any axioms
+'RCC.Observer.Bridges.holdOrWrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Bridges.independentFacets' does not depend on any axioms
+'RCC.Observer.Bridges.infeasibleFeature' does not depend on any axioms
+'RCC.Observer.Bridges.oldA3Either' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Bridges.oldA3Iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Bridges.oldFourSuffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Bridges.omittedState' does not depend on any axioms
+'RCC.Observer.Bridges.oneHiddenEnough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.adjustCost' depends on axioms: [propext]
+'RCC.Observer.Calibration.adjustLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.adjustValue' depends on axioms: [propext]
+'RCC.Observer.Calibration.changeWithoutBlindness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.decode' depends on axioms: [propext]
+'RCC.Observer.Calibration.exactThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.invertible' depends on axioms: [propext, Quot.sound]
+'RCC.Observer.Calibration.missingPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.modeSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.noComputeRepair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.parityOff' depends on axioms: [propext]
+'RCC.Observer.Calibration.paritySeen' depends on axioms: [propext]
+'RCC.Observer.Calibration.paritySingle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.pureWork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.separateIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Calibration.xorCancel' does not depend on any axioms
+'RCC.Observer.Compression.allEmbedded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Compression.anySufficientImpliesOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Compression.cannotRecoverA4' does not depend on any axioms
+'RCC.Observer.Compression.fourToOne' does not depend on any axioms
+'RCC.Observer.Compression.losslessOnForced' does not depend on any axioms
+'RCC.Observer.Compression.observerChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Compression.oneBlocksRobust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Compression.oneIffForcedMiss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Compression.oneIffImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Compression.reduceFour' does not depend on any axioms
+'RCC.Observer.Compression.reverseFails' does not depend on any axioms
+'RCC.Observer.Compression.singleAxiomIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.fourToRobust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.freeDownstreamOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.fullInputThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.infoOnly' does not depend on any axioms
+'RCC.Observer.Results.jointThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.nextBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.notConversely' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.pairwiseZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.robustHidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Results.workOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Robustness.compensationWorks' does not depend on any axioms
+'RCC.Observer.Robustness.generalIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Robustness.instabilityOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Robustness.liftExact' does not depend on any axioms
+'RCC.Observer.Robustness.noCommonMode' does not depend on any axioms
+'RCC.Observer.Robustness.robustFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Robustness.robustIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Robustness.staticStable' does not depend on any axioms
+'RCC.Observer.Work.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Work.depends' depends on axioms: [propext]
+'RCC.Observer.Work.essential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.Work.fanInBound' depends on axioms: [propext, Quot.sound]
+'RCC.Observer.commonQuestion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.enlargeClass' depends on axioms: [Classical.choice]
+'RCC.Observer.feasibleBridge' does not depend on any axioms
+'RCC.Observer.hiddenIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.obstructionIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.poolCriterion' depends on axioms: [Quot.sound]
+'RCC.Observer.recodeBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.taskSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.universalIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Observer.unrestrictedIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.atFork' depends on axioms: [propext]
+'RCC.Paths.branchingCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.closureMissing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.eventNeedsError' does not depend on any axioms
+'RCC.Paths.finiteForks' depends on axioms: [propext, Quot.sound]
+'RCC.Paths.lateNotRecurrent' depends on axioms: [propext, Quot.sound]
+'RCC.Paths.pastLen' depends on axioms: [propext]
+'RCC.Paths.pathAdmitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.realizedGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.recurrentConflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.sampledButExceptional' does not depend on any axioms
+'RCC.Paths.singleNoLate' depends on axioms: [propext, Quot.sound]
+'RCC.Paths.singleRoundBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.stateCannotBeFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Paths.stepFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Persistence.allForks' depends on axioms: [propext, Quot.sound]
+'RCC.Persistence.conflictIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Persistence.eventAt' depends on axioms: [propext]
+'RCC.Persistence.eventuallyForks' depends on axioms: [propext, Quot.sound]
+'RCC.Persistence.exactFiniteOrInfinite' depends on axioms: [propext, Quot.sound]
+'RCC.Persistence.finiteIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Persistence.lateIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Persistence.maskLaw' depends on axioms: [propext, Quot.sound]
+'RCC.Persistence.nonImmunityIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Persistence.notEveryPath' depends on axioms: [propext]
+'RCC.Persistence.oneLoses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Persistence.pathCanBeMatched' depends on axioms: [propext]
+'RCC.Persistence.perfectIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Persistence.persistentLate' depends on axioms: [propext]
+'RCC.Persistence.persistentYetFinite' depends on axioms: [propext, Quot.sound]
+'RCC.Persistence.possibilityAtPrefix' depends on axioms: [propext]
+'RCC.REVAS.allPolicies_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.anchor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.collision_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.compression_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.fixed_iff' does not depend on any axioms
+'RCC.REVAS.fullRepair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.gatePreservation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.jointMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.postprocess_bound' does not depend on any axioms
+'RCC.REVAS.repairable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.safe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.REVAS.sameViewRecursion' does not depend on any axioms
+'RCC.Reduction.asPrediction' does not depend on any axioms
+'RCC.Reduction.fullRepairIsFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.repairAsLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.reverseEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.safetyAsKnowledge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Reduction.sameGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.RunSize.finiteAllListed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.RunSize.finiteCodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.RunSize.leastIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.RunSize.listedPredictable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.RunSize.pastEntry' depends on axioms: [propext, Quot.sound]
+'RCC.RunSize.recurrenceIffUnlisted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.RunSize.separateEarlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.RunSize.serialInj' depends on axioms: [propext, Quot.sound]
+'RCC.RunSize.uniqueTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Separation.bitSeparates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Separation.leftAlways' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Separation.rightFullSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Separation.rightNoSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Separation.staticMatch' does not depend on any axioms
+'RCC.Sync.Line.correlationRescue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Line.erasureRescue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Line.everyCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Line.everyDeadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Line.fullSideRescue' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Line.leftInverse' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Line.localEvent' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Line.reversible' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Line.triangle' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Neighbor.delayedDecoder' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Neighbor.forcedPair' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Neighbor.front' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Neighbor.noInstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Neighbor.oneTick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Neighbor.twinAtEveryWorld' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Neighbor.xorDiff' depends on axioms: [propext]
+'RCC.Sync.Physical.allFieldsVariable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Physical.currentCollision' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Physical.derivedBoundary' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Physical.exactRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Physical.noUniversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Physical.sameSelfDifferentOutside' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Physical.sideBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Physical.sideThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Physical.stateLabels' does not depend on any axioms
+'RCC.Sync.Side.distinct' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Side.exactSideLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Side.noFiniteSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Side.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Side.unseen' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.Wave.constantRescue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Wave.echoExample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.Wave.historiesAgree' depends on axioms: [Quot.sound]
+'RCC.Sync.Wave.incomingPair' depends on axioms: [Quot.sound]
+'RCC.Sync.Wave.pulseObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.coneIff' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.coneSyncIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.failureIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.preserves' does not depend on any axioms
+'RCC.Sync.propagates' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.recoverIfDetermined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Sync.remoteWitness' depends on axioms: [propext, Quot.sound]
+'RCC.Sync.syncCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.Temporal.possiblePersistentFailure' does not depend on any axioms
+'RCC.Temporal.possiblePersistentSuccess' does not depend on any axioms
+'RCC.Temporal.recurrenceBoundary' does not depend on any axioms
+'RCC.exactCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.familyCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.hiddenTargetCannotBeGuaranteed' does not depend on any axioms
+'RCC.noUniformGuarantee' does not depend on any axioms
+'RCC.partialAccessCanStillBeExact' does not depend on any axioms
+'RCC.restrictedFamilyExact' does not depend on any axioms
+'RCC.separatingFamilyBarrier' does not depend on any axioms
+'RCC.someTaskCannotBeGuaranteed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC.soundGateMustHold' does not depend on any axioms
+'RCC14.Band.bandCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Band.divisible' depends on axioms: [propext, Classical.choice]
+'RCC14.Band.eventuallyExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Band.potential' depends on axioms: [propext, Quot.sound]
+'RCC14.Band.prodPos' does not depend on any axioms
+'RCC14.Binary.formula' depends on axioms: [propext, Quot.sound]
+'RCC14.Binary.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Binary.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Binary.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Binary.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Binary.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Cert.ambiguousHold' does not depend on any axioms
+'RCC14.Cert.binaryMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Cert.ceiling' depends on axioms: [propext, Quot.sound]
+'RCC14.Cert.circular' does not depend on any axioms
+'RCC14.Cert.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Cert.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Cert.infiniteProgress' depends on axioms: [propext]
+'RCC14.Cert.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Cert.trustedChain' does not depend on any axioms
+'RCC14.Cert.zeroError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Deadline.actual' depends on axioms: [propext, Quot.sound]
+'RCC14.Deadline.anyFixedAdviceFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Deadline.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Deadline.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Deadline.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Deadline.exactBudget' depends on axioms: [propext, Quot.sound]
+'RCC14.Deadline.noWaste' depends on axioms: [propext, Quot.sound]
+'RCC14.Deadline.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Deadline.positive' depends on axioms: [propext, Quot.sound]
+'RCC14.Deadline.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Families.agreement' depends on axioms: [propext]
+'RCC14.Families.allPass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Families.convert' does not depend on any axioms
+'RCC14.Families.partitionCost' depends on axioms: [Classical.choice]
+'RCC14.Families.quotient' does not depend on any axioms
+'RCC14.Query.enough' depends on axioms: [propext, Quot.sound]
+'RCC14.Query.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Query.optimal' depends on axioms: [propext, Quot.sound]
+'RCC14.Query.unread' depends on axioms: [propext]
+'RCC14.Service.growing' depends on axioms: [propext, Quot.sound]
+'RCC14.Service.notAlways' depends on axioms: [propext]
+'RCC14.Service.overload' depends on axioms: [propext, Quot.sound]
+'RCC14.Service.stable' depends on axioms: [propext, Quot.sound]
+'RCC14.Service.threshold' does not depend on any axioms
+'RCC14.Service.window' depends on axioms: [propext, Quot.sound]
+'RCC14.Slots.dInj' depends on axioms: [propext, Quot.sound]
+'RCC14.Slots.fixedBudgetImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Slots.optimal' depends on axioms: [propext, Quot.sound]
+'RCC14.Sperner.anchored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Sperner.chainCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Sperner.numerical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Sperner.pascal' depends on axioms: [propext]
+'RCC14.Sperner.sperner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Sperner.step' depends on axioms: [propext, Quot.sound]
+'RCC14.Trials.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Trials.existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.Trials.independent' depends on axioms: [propext]
+'RCC14.Trials.size' depends on axioms: [propext, Quot.sound]
+'RCC14.augmented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.booleanClause' does not depend on any axioms
+'RCC14.cellInterval' does not depend on any axioms
+'RCC14.changingSupports' does not depend on any axioms
+'RCC14.consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.enlarge' does not depend on any axioms
+'RCC14.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.nonemptyTests' does not depend on any axioms
+'RCC14.oldSupport' depends on axioms: [propext, Quot.sound]
+'RCC14.originalFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC14.zeroHazard' does not depend on any axioms
+'RCC15.Clock.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC15.Clock.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC15.Clock.largeBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC15.Clock.step' depends on axioms: [propext]
+'RCC15.Grid.ceilingCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC15.Grid.clearTail' depends on axioms: [propext, Quot.sound]
+'RCC15.Grid.discreteDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC15.Grid.exactPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC15.Grid.floorCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC15.Grid.forwardIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC15.Grid.rankOrder' depends on axioms: [propext, Quot.sound]
+'RCC15.Info.coarsenTarget' does not depend on any axioms
+'RCC15.Info.impossible' depends on axioms: [propext, Quot.sound]
+'RCC15.Info.refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC15.Info.restricted' does not depend on any axioms
+'RCC15.Pressure.massAll' depends on axioms: [propext]
+'RCC15.Pressure.pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC15.Pressure.residue' depends on axioms: [propext, Quot.sound]
+'RCC15.Pressure.sameEnd' depends on axioms: [propext, Quot.sound]
+'RCC15.Pressure.subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC15.Pressure.total' depends on axioms: [propext]
+'RCC15.Round.blockExpense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC15.Round.bumpIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC15.Round.conserve' depends on axioms: [propext, Quot.sound]
+'RCC15.Round.deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC15.Round.fitsPass' does not depend on any axioms
+'RCC15.Round.orderMatters' does not depend on any axioms
+'RCC15.Round.reverseIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC15.Round.reversed' depends on axioms: [propext, Quot.sound]
+'RCC15.Seed.bandWaterfall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC15.Seed.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC15.Seed.initialValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC15.Seed.one' does not depend on any axioms
+'RCC15.Seed.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC15.Seed.zeroException' depends on axioms: [propext]
+'RCC15.Tree.exactCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC15.Tree.monotone' depends on axioms: [propext]
+'RCC15.Tree.spaceIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.Cube.certificate' depends on axioms: [propext, Quot.sound]
+'RCC16.Cube.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.Cube.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.Cube.fiberBound' depends on axioms: [propext, Quot.sound]
+'RCC16.Cube.plotkinNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.Cube.supportPrivate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.Noise.coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.Noise.finiteFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.Noise.initialSegment' depends on axioms: [propext, Quot.sound]
+'RCC16.Noise.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.Noise.noLoops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.areas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.bitsLength' does not depend on any axioms
+'RCC16.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.catalogue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.chunk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.clockSpacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.countAdd' depends on axioms: [propext]
+'RCC16.dropOne' depends on axioms: [propext, Quot.sound]
+'RCC16.elapsed' depends on axioms: [propext, Quot.sound]
+'RCC16.energyDown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.entropy' depends on axioms: [propext, Quot.sound]
+'RCC16.equalWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.factor' does not depend on any axioms
+'RCC16.flatCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.flatRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.jumpCap' depends on axioms: [propext, Quot.sound]
+'RCC16.jumpOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.linear' depends on axioms: [propext]
+'RCC16.live' depends on axioms: [propext, Quot.sound]
+'RCC16.lowCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.maxSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.ordinary' does not depend on any axioms
+'RCC16.parameter' depends on axioms: [propext, Quot.sound]
+'RCC16.purchase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.radixPos' does not depend on any axioms
+'RCC16.rangeClk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.reserveDrop' depends on axioms: [propext, Quot.sound]
+'RCC16.room' depends on axioms: [propext, Quot.sound]
+'RCC16.scale' depends on axioms: [propext, Quot.sound]
+'RCC16.segment' depends on axioms: [propext, Quot.sound]
+'RCC16.shift' depends on axioms: [propext, Quot.sound]
+'RCC16.squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.stepCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.tick' depends on axioms: [propext, Quot.sound]
+'RCC16.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Control.choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Control.inductionLaw' depends on axioms: [propext, Quot.sound]
+'RCC17.Control.intervention' does not depend on any axioms
+'RCC17.Control.saturation' depends on axioms: [propext, Quot.sound]
+'RCC17.Control.selfUpdate' depends on axioms: [propext, Quot.sound]
+'RCC17.Cost.allFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Cost.ample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Cost.differs' does not depend on any axioms
+'RCC17.Cost.emptySource' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Cost.noFixedSupplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Cost.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Cost.paidTail' depends on axioms: [propext, Quot.sound]
+'RCC17.Cost.prepay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Cost.stored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Cost.timingMatters' does not depend on any axioms
+'RCC17.Frontier.batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Frontier.bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Frontier.boundedButUncertain' depends on axioms: [propext, Quot.sound]
+'RCC17.Frontier.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Frontier.exactLists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Frontier.growingUncertainty' depends on axioms: [propext, Quot.sound]
+'RCC17.Frontier.residualLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Frontier.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Frontier.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Game.allHorizons' does not depend on any axioms
+'RCC17.Game.autonomous' does not depend on any axioms
+'RCC17.Game.finiteMenu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Game.fuel' depends on axioms: [propext, Quot.sound]
+'RCC17.Game.incompatible' does not depend on any axioms
+'RCC17.Game.noCompactMenu' depends on axioms: [propext, Quot.sound]
+'RCC17.Game.policy' depends on axioms: [Classical.choice]
+'RCC17.Game.safeAlternative' does not depend on any axioms
+'RCC17.Game.shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Origin.diagonal' depends on axioms: [propext]
+'RCC17.Origin.exactRepair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Origin.jointOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Origin.noNew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Origin.outsideNotNeeded' does not depend on any axioms
+'RCC17.Origin.recursiveClosure' does not depend on any axioms
+'RCC17.Origin.replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Origin.simulation' depends on axioms: [Quot.sound]
+'RCC17.Origin.splitNotEnough' does not depend on any axioms
+'RCC17.Origin.unreadBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Origin.untrusted' does not depend on any axioms
+'RCC17.Probe.bellman' depends on axioms: [Classical.choice]
+'RCC17.Probe.blind' depends on axioms: [Classical.choice]
+'RCC17.Probe.exactMenu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Probe.exhaust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Probe.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Probe.noUniformDepth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Probe.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Probe.separate' depends on axioms: [propext]
+'RCC17.Source.helpsNotExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Source.memoryUseful' does not depend on any axioms
+'RCC17.Source.newInternal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Source.outsideUseless' does not depend on any axioms
+'RCC17.Source.pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Source.reliable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Source.sameSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Source.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Source.weakOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Tapes.addTotal' depends on axioms: [propext, Quot.sound]
+'RCC17.Tapes.halfTight' depends on axioms: [propext, Quot.sound]
+'RCC17.Tapes.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Tapes.residual' depends on axioms: [propext, Quot.sound]
+'RCC17.Tapes.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Tapes.successBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.Tapes.transpose' depends on axioms: [propext, Quot.sound]
+'RCC17.Time.before' depends on axioms: [propext, Quot.sound]
+'RCC17.Time.bottleneck' depends on axioms: [propext, Quot.sound]
+'RCC17.Time.deadline' depends on axioms: [propext, Quot.sound]
+'RCC17.Time.fastButLate' does not depend on any axioms
+'RCC17.Time.lateForever' depends on axioms: [propext, Quot.sound]
+'RCC17.Time.periodic' depends on axioms: [propext, Quot.sound]
+'RCC17.Time.permanent' depends on axioms: [propext, Quot.sound]
+'RCC17.Time.release' depends on axioms: [propext, Quot.sound]
+'RCC17.Time.window' depends on axioms: [propext, Quot.sound]
+'RCC17.Time.workUnits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.commonChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.copies' depends on axioms: [propext]
+'RCC17.coverIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.distinctRecords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.encoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.finBound' depends on axioms: [propext, Quot.sound]
+'RCC17.finiteLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.hintIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.infiniteLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.inversePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.lockHint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.nextRecord' depends on axioms: [propext, Quot.sound]
+'RCC17.oneHint' depends on axioms: [propext]
+'RCC17.packBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.singleCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.sizeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.survive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.weightedLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC17.wireLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Block.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Block.nearby' depends on axioms: [propext, Quot.sound]
+'RCC18.Block.previewIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Block.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Block.rangeRank' depends on axioms: [propext, Quot.sound]
+'RCC18.Block.rankLocal' depends on axioms: [propext, Quot.sound]
+'RCC18.Block.rankStep' depends on axioms: [propext]
+'RCC18.Block.readState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Block.stateIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Boundary.completion' depends on axioms: [propext, Quot.sound]
+'RCC18.Boundary.costZero' depends on axioms: [propext, Quot.sound]
+'RCC18.Boundary.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Boundary.increasing' depends on axioms: [propext, Quot.sound]
+'RCC18.Boundary.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Boundary.sameRate' depends on axioms: [propext, Quot.sound]
+'RCC18.Boundary.slow' depends on axioms: [propext, Quot.sound]
+'RCC18.Boundary.square' depends on axioms: [propext, Quot.sound]
+'RCC18.Boundary.start' depends on axioms: [propext]
+'RCC18.Boundary.telescope' depends on axioms: [propext, Quot.sound]
+'RCC18.Boundary.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Causal.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Causal.noPreview' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Causal.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.EndToEnd.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.EndToEnd.noUniform' depends on axioms: [propext, Quot.sound]
+'RCC18.EndToEnd.profileGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.EndToEnd.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.EndToEnd.uniformGrowth' depends on axioms: [propext, Quot.sound]
+'RCC18.Feedback.achievable' depends on axioms: [propext, Quot.sound]
+'RCC18.Feedback.batchSound' depends on axioms: [propext, Quot.sound]
+'RCC18.Feedback.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Feedback.deadSeed' depends on axioms: [propext, Quot.sound]
+'RCC18.Feedback.explosive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Feedback.exponential' depends on axioms: [propext, Quot.sound]
+'RCC18.Feedback.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Feedback.greedyFails' depends on axioms: [propext, Quot.sound]
+'RCC18.Feedback.grows' does not depend on any axioms
+'RCC18.Feedback.horizon' does not depend on any axioms
+'RCC18.Feedback.lastLower' depends on axioms: [propext, Quot.sound]
+'RCC18.Feedback.obstruction' depends on axioms: [propext, Quot.sound]
+'RCC18.Feedback.onePerTick' depends on axioms: [propext, Quot.sound]
+'RCC18.Feedback.realize' depends on axioms: [propext, Quot.sound]
+'RCC18.Feedback.runFull' does not depend on any axioms
+'RCC18.Feedback.sound' depends on axioms: [propext]
+'RCC18.Feedback.stageRecovers' depends on axioms: [propext, Quot.sound]
+'RCC18.Feedback.unlimited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Feedback.upgrade' depends on axioms: [propext, Quot.sound]
+'RCC18.Gain.account' depends on axioms: [propext, Quot.sound]
+'RCC18.Gain.bitFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Gain.bounded' depends on axioms: [propext, Quot.sound]
+'RCC18.Gain.compound' depends on axioms: [propext, Quot.sound]
+'RCC18.Gain.costOfThreshold' depends on axioms: [propext, Quot.sound]
+'RCC18.Gain.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Gain.finiteState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Gain.fixed' depends on axioms: [propext, Quot.sound]
+'RCC18.Gain.flatGain' does not depend on any axioms
+'RCC18.Gain.pareto' depends on axioms: [propext, Quot.sound]
+'RCC18.Gain.shrinking' depends on axioms: [propext, Quot.sound]
+'RCC18.Gain.tinyStep' depends on axioms: [propext, Quot.sound]
+'RCC18.Interface.interfaceFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Interface.lookahead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Interface.memory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Interface.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Interface.past' depends on axioms: [propext, Quot.sound]
+'RCC18.Interface.small' depends on axioms: [propext, Quot.sound]
+'RCC18.Interface.tri' depends on axioms: [propext, Quot.sound]
+'RCC18.Latency.areaInsufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Latency.instant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Latency.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Latency.laneCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Latency.occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Latency.prefixBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Latency.provision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Latency.sameSlot' depends on axioms: [propext, Quot.sound]
+'RCC18.Latency.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Latency.startJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Margin.cancelOdd' depends on axioms: [propext, Quot.sound]
+'RCC18.Margin.concatenate' depends on axioms: [propext, Quot.sound]
+'RCC18.Margin.forcesMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Margin.odd' depends on axioms: [propext, Quot.sound]
+'RCC18.Margin.one' depends on axioms: [propext, Quot.sound]
+'RCC18.Margin.payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Margin.positive' depends on axioms: [propext, Quot.sound]
+'RCC18.Margin.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Margin.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Margin.stepBlock' depends on axioms: [propext, Quot.sound]
+'RCC18.Portfolio.add' depends on axioms: [propext, Quot.sound]
+'RCC18.Portfolio.compare' does not depend on any axioms
+'RCC18.Portfolio.dual' depends on axioms: [propext, Quot.sound]
+'RCC18.Portfolio.openBoundary' depends on axioms: [propext, Quot.sound]
+'RCC18.Portfolio.price' depends on axioms: [propext, Quot.sound]
+'RCC18.Portfolio.primal' depends on axioms: [propext, Quot.sound]
+'RCC18.Portfolio.scale' depends on axioms: [propext, Quot.sound]
+'RCC18.Portfolio.sharp' depends on axioms: [propext, Quot.sound]
+'RCC18.Portfolio.swap' depends on axioms: [propext, Quot.sound]
+'RCC18.Portfolio.times' depends on axioms: [propext, Quot.sound]
+'RCC18.Queue.arbitraryDelay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Queue.blockedButSafe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Queue.boundedDelay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Queue.bypassWithoutHarm' does not depend on any axioms
+'RCC18.Queue.clears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Queue.containment' does not depend on any axioms
+'RCC18.Queue.delayed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Queue.finiteStarvation' depends on axioms: [propext]
+'RCC18.Queue.growing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Queue.persistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Queue.safeCut' depends on axioms: [propext, Quot.sound]
+'RCC18.Queue.starvation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Queue.sumMonotone' depends on axioms: [propext, Quot.sound]
+'RCC18.Queue.tailWork' depends on axioms: [propext, Quot.sound]
+'RCC18.Raw.condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Raw.distinctRecords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Raw.encoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Raw.finiteLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Raw.infiniteLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Raw.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Raw.live' depends on axioms: [propext, Quot.sound]
+'RCC18.Raw.nextRecord' depends on axioms: [propext, Quot.sound]
+'RCC18.Raw.packetCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Raw.radixPos' does not depend on any axioms
+'RCC18.Raw.singleCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Raw.survive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Raw.wireLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Resource.allHorizons' depends on axioms: [propext, Quot.sound]
+'RCC18.Resource.beatClock' depends on axioms: [propext, Quot.sound]
+'RCC18.Resource.beatFits' depends on axioms: [propext, Quot.sound]
+'RCC18.Resource.beatRate' depends on axioms: [propext, Quot.sound]
+'RCC18.Resource.boundedDeficit' depends on axioms: [propext, Quot.sound]
+'RCC18.Resource.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Resource.cut' depends on axioms: [propext, Quot.sound]
+'RCC18.Resource.divMono' depends on axioms: [propext, Quot.sound]
+'RCC18.Resource.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Resource.maximum' depends on axioms: [propext, Quot.sound]
+'RCC18.Resource.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Resource.monotoneRate' does not depend on any axioms
+'RCC18.Resource.noCharge' depends on axioms: [propext, Quot.sound]
+'RCC18.Resource.profile' depends on axioms: [propext, Quot.sound]
+'RCC18.Resource.searchSpec' depends on axioms: [propext, Quot.sound]
+'RCC18.Resource.target' depends on axioms: [propext, Quot.sound]
+'RCC18.System.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.System.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.System.envelopeRate' depends on axioms: [propext, Quot.sound]
+'RCC18.System.fillRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.System.noBurst' depends on axioms: [propext, Quot.sound]
+'RCC18.System.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.System.step' depends on axioms: [propext, Quot.sound]
+'RCC18.System.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Time.advanceLetters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Time.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Time.compare' depends on axioms: [propext, Quot.sound]
+'RCC18.Time.count' depends on axioms: [propext, Quot.sound]
+'RCC18.Time.demand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Time.irregular' depends on axioms: [propext, Quot.sound]
+'RCC18.Time.prefixDominance' depends on axioms: [propext, Quot.sound]
+'RCC18.Time.regularIff' depends on axioms: [propext, Quot.sound]
+'RCC18.Time.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Time.widthStep' depends on axioms: [propext, Quot.sound]
+'RCC18.Window.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Window.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Window.link' depends on axioms: [propext]
+'RCC18.Window.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Window.packetMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC18.Window.tree' depends on axioms: [propext, Quot.sound]

@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.8.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.8.0) — 2026-12-29
+
+- Characterize the maximum attained lower rate with full path support, source hints, delivered bits, joint opportunity ceilings and constant-duration parallel lanes. Separate sustainable averages from feasibility of a particular calendar.
+- Extend the actual packet criterion to arbitrary nonnegative whole-bit increments. Prove both log thresholds and the bounded-state / fixed-lookahead window criterion. Include contrasting burst calendars, an effective encoder with supplied slack, and finite controls.
+- Add utility, inverse provisioning, coupled modes, changing verification, FIFO delay, risk accounting, plots and a separate adversarial report. No frontier-model experiment.
+- Preserve earlier theorem sources and tags. Add 163 stock declarations, 22 paired controls and 24 analytic-only declarations. The 23 repeated transfer declarations are not counted again. Append the new joint check to the existing analytic build.
+- [Paper](paper/sustainable.pdf) · [Results A–R](sustainable/README.md) · [Korean report](sustainable/KOREAN.md) · [Claims](sustainable/STATUS.md)
+
 ## [1.7.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.7.0) — 2026-12-29
 
 - Separate exact discrimination, trusted update selection and timely transmission. Prove actual packet necessity, a coherent infinite code and the weighted two-interface law for the full fixed tree.

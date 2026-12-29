@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img">
+<title>Capacity matching / why a mean rate is not a deadline</title><desc>Work left after service. Each slot receives 2 units. Service per tick is indicated below.</desc>
+<rect width="960" height="480" fill="#fbfaf7"/>
+<g font-family="Arial, sans-serif" fill="#14293d">
+<text x="56" y="51" font-size="25" font-weight="bold">Capacity matching / why a mean rate is not a deadline</text>
+<text x="56" y="79" font-size="16">Work left after service. Each slot receives 2 units. Service per tick is indicated below.</text>
+<path d="M78 386.00 H894" stroke="#d4d9db"/><text x="64" y="391.00" text-anchor="end" font-size="15">0</text>
+<path d="M78 325.00 H894" stroke="#d4d9db"/><text x="64" y="330.00" text-anchor="end" font-size="15">6</text>
+<path d="M78 264.00 H894" stroke="#d4d9db"/><text x="64" y="269.00" text-anchor="end" font-size="15">12</text>
+<path d="M78 203.00 H894" stroke="#d4d9db"/><text x="64" y="208.00" text-anchor="end" font-size="15">18</text>
+<path d="M78 142.00 H894" stroke="#d4d9db"/><text x="64" y="147.00" text-anchor="end" font-size="15">24</text>
+<text x="78.00" y="411" text-anchor="middle" font-size="15">0</text>
+<text x="214.00" y="411" text-anchor="middle" font-size="15">2</text>
+<text x="350.00" y="411" text-anchor="middle" font-size="15">4</text>
+<text x="486.00" y="411" text-anchor="middle" font-size="15">6</text>
+<text x="622.00" y="411" text-anchor="middle" font-size="15">8</text>
+<text x="758.00" y="411" text-anchor="middle" font-size="15">10</text>
+<text x="894.00" y="411" text-anchor="middle" font-size="15">12</text>
+<circle cx="80" cy="110" r="5" fill="#aa3759"/><text x="94" y="115" font-size="16">Service 0 · starvation</text>
+<polyline points="78.00,386.00 146.00,365.67 214.00,345.33 282.00,325.00 350.00,304.67 418.00,284.33 486.00,264.00 554.00,243.67 622.00,223.33 690.00,203.00 758.00,182.67 826.00,162.33 894.00,142.00" fill="none" stroke="#aa3759" stroke-width="3.5"/>
+<circle cx="78.00" cy="386.00" r="3.7" fill="#aa3759"/>
+<circle cx="146.00" cy="365.67" r="3.7" fill="#aa3759"/>
+<circle cx="214.00" cy="345.33" r="3.7" fill="#aa3759"/>
+<circle cx="282.00" cy="325.00" r="3.7" fill="#aa3759"/>
+<circle cx="350.00" cy="304.67" r="3.7" fill="#aa3759"/>
+<circle cx="418.00" cy="284.33" r="3.7" fill="#aa3759"/>
+<circle cx="486.00" cy="264.00" r="3.7" fill="#aa3759"/>
+<circle cx="554.00" cy="243.67" r="3.7" fill="#aa3759"/>
+<circle cx="622.00" cy="223.33" r="3.7" fill="#aa3759"/>
+<circle cx="690.00" cy="203.00" r="3.7" fill="#aa3759"/>
+<circle cx="758.00" cy="182.67" r="3.7" fill="#aa3759"/>
+<circle cx="826.00" cy="162.33" r="3.7" fill="#aa3759"/>
+<circle cx="894.00" cy="142.00" r="3.7" fill="#aa3759"/>
+<circle cx="355" cy="110" r="5" fill="#a75a09"/><text x="369" y="115" font-size="16">Service 1 · lag grows</text>
+<polyline points="78.00,386.00 146.00,375.83 214.00,365.67 282.00,355.50 350.00,345.33 418.00,335.17 486.00,325.00 554.00,314.83 622.00,304.67 690.00,294.50 758.00,284.33 826.00,274.17 894.00,264.00" fill="none" stroke="#a75a09" stroke-width="3.5"/>
+<circle cx="78.00" cy="386.00" r="3.7" fill="#a75a09"/>
+<circle cx="146.00" cy="375.83" r="3.7" fill="#a75a09"/>
+<circle cx="214.00" cy="365.67" r="3.7" fill="#a75a09"/>
+<circle cx="282.00" cy="355.50" r="3.7" fill="#a75a09"/>
+<circle cx="350.00" cy="345.33" r="3.7" fill="#a75a09"/>
+<circle cx="418.00" cy="335.17" r="3.7" fill="#a75a09"/>
+<circle cx="486.00" cy="325.00" r="3.7" fill="#a75a09"/>
+<circle cx="554.00" cy="314.83" r="3.7" fill="#a75a09"/>
+<circle cx="622.00" cy="304.67" r="3.7" fill="#a75a09"/>
+<circle cx="690.00" cy="294.50" r="3.7" fill="#a75a09"/>
+<circle cx="758.00" cy="284.33" r="3.7" fill="#a75a09"/>
+<circle cx="826.00" cy="274.17" r="3.7" fill="#a75a09"/>
+<circle cx="894.00" cy="264.00" r="3.7" fill="#a75a09"/>
+<circle cx="630" cy="110" r="5" fill="#00695a"/><text x="644" y="115" font-size="16">Service 2 · clears</text>
+<polyline points="78.00,386.00 146.00,386.00 214.00,386.00 282.00,386.00 350.00,386.00 418.00,386.00 486.00,386.00 554.00,386.00 622.00,386.00 690.00,386.00 758.00,386.00 826.00,386.00 894.00,386.00" fill="none" stroke="#00695a" stroke-width="3.5"/>
+<circle cx="78.00" cy="386.00" r="3.7" fill="#00695a"/>
+<circle cx="146.00" cy="386.00" r="3.7" fill="#00695a"/>
+<circle cx="214.00" cy="386.00" r="3.7" fill="#00695a"/>
+<circle cx="282.00" cy="386.00" r="3.7" fill="#00695a"/>
+<circle cx="350.00" cy="386.00" r="3.7" fill="#00695a"/>
+<circle cx="418.00" cy="386.00" r="3.7" fill="#00695a"/>
+<circle cx="486.00" cy="386.00" r="3.7" fill="#00695a"/>
+<circle cx="554.00" cy="386.00" r="3.7" fill="#00695a"/>
+<circle cx="622.00" cy="386.00" r="3.7" fill="#00695a"/>
+<circle cx="690.00" cy="386.00" r="3.7" fill="#00695a"/>
+<circle cx="758.00" cy="386.00" r="3.7" fill="#00695a"/>
+<circle cx="826.00" cy="386.00" r="3.7" fill="#00695a"/>
+<circle cx="894.00" cy="386.00" r="3.7" fill="#00695a"/>
+<text x="486" y="454" text-anchor="middle" font-size="16">Time · ticks</text></g></svg>

@@ -139,8 +139,13 @@ def run():
         rate_result=rate_verify(d,lean,env,extended,ALLOWED)
         from endogenous.check import verify as endogenous_verify
         origin_result=endogenous_verify(d,lean,env,rate_result,ALLOWED)
+        from sustainable.check import verify as sustainable_verify
+        sustain_result=sustainable_verify(d,lean,env,origin_result,ALLOWED)
         if args.export_audit:
             args.export_audit.mkdir(parents=True,exist_ok=False)
+            for key,value in sustain_result.items():
+                (args.export_audit/('sustain-'+key+'.json')).write_text(
+                    json.dumps(value,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
             for key,value in origin_result.items():
                 (args.export_audit/('origin-'+key+'.json')).write_text(
                     json.dumps(value,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
@@ -192,9 +197,9 @@ def run():
             print('Offline pilot replay:',arm,'correct per 16 at k=8,4,2,1:',scores)
     sys.stdout.flush()
     subprocess.run([sys.executable,'-B',str(ROOT/'experiments/verify14.py')],cwd=ROOT,check=True)
-    for f in ['stream/enumerate.py','experiments/deadlines/pilot.py','rate/cube.py','rate/noise_check.py','endogenous/examples.py']:
+    for f in ['stream/enumerate.py','experiments/deadlines/pilot.py','rate/cube.py','rate/noise_check.py','endogenous/examples.py','sustainable/effective.py','sustainable/tables.py']:
         subprocess.run([sys.executable,'-B',str(ROOT/f)],cwd=ROOT,check=True)
-    print('PASS: '+('scratch experiment only' if args.experiment else 'v1.7.0 | 634 stock declarations; origin, delivery, time, controls; analytic joint build separate'))
+    print('PASS: '+('scratch experiment only' if args.experiment else 'v1.8.0 | 797 stock declarations; packet, window, rate and queue checks; analytic targets separate'))
 
 if __name__=='__main__':
     run()

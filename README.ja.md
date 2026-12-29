@@ -8,6 +8,12 @@
 
 **Ben Bae**（OmarAGI）· **Lua**（AI 共同作業者）· [技術報告 v1.4.0 · 英語版 PDF](paper/rcc.pdf) · [理論の解説](RCC.ja.md) · [検証方法](REPRODUCE.md)
 
+## v1.8.0 · 検証済み自己改善の最大持続速度
+
+指定した木では毎時刻に一回という締切を守れなくても、長期平均ではその速度に達し得る。受信状態数または先読みを設計ごとに有限に制限すると、同じ値は到達できない上限になる。情報源、通信、作業機会、並列処理の条件を明示した。
+
+[Paper · PDF](paper/sustainable.pdf) · [English · A–R](sustainable/README.md) · [한국어](sustainable/KOREAN.md) · [Formal results](sustainable/STATUS.md) · [Prior work](sustainable/PRIOR.md) · [Rebuild](sustainable/BUILD.md) · [Release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.8.0)
+
 ## v1.7.0 · システムは自らの改善を検証し続けられるか？
 
 新たな外部の事実なしに改善を順次証明できる系がある。一方、同じ観測から異なる判定が必要な二つの状況を、内部計算だけで区別することはできない。指定した木で一つの符号が全期限を満たす必要十分条件を、情報の入手と伝達容量に分けて証明した。
@@ -127,7 +133,9 @@ $$
 
 ## Lean による検証
 
-**Lean 4.19.0 · 92 モジュール · 重複を除いた公開定理宣言 634 件。** 補題や反例を含む宣言数であり、独自の発見の数ではありません。
+**Lean 4.19.0 · 108 モジュール · 重複を除いた公開定理宣言 797 件。** 補題や反例を含む宣言数であり、独自の発見の数ではありません。
+
+**v1.8.0:** 634 + 163 = 797 (Lean 4.19.0) · [Lean 4.37.1 · +24](sustainable/evidence/analytic.json) · [JSON](sustainable/classification.json)
 
 **v1.7.0:** 536 + 98 = 634 (Lean 4.19.0) · [Lean 4.37.1](endogenous/BUILD.md) · [JSON](endogenous/classification.json)
 
@@ -139,14 +147,14 @@ $$
 
 **v1.3.1:** v1.3.0 の 331 件を維持し、38 件の宣言と 12 組の対照試験を追加しました。監査表の 85 項目には対照例も含まれ、すべてが反例という意味ではありません。
 
-[全宣言の索引](endogenous/INDEX.md) · [公理への依存](endogenous/evidence/axioms.json) · [ビルド記録](endogenous/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [v1.7.0 を入手](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.7.0)
+[全宣言の索引](sustainable/INDEX.md) · [公理への依存](sustainable/evidence/axioms.json) · [ビルド記録](sustainable/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [v1.8.0 を入手](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.8.0)
 
 ## 再現と反証
 
 Git、Python 3.9 以上、Lean 4.19.0 を用意し、固定した研究リリースを検証します。
 
 ```sh
-git clone --branch v1.7.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
+git clone --branch v1.8.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
 cd rcc-lean
 python3 verify.py
 ```
