@@ -1,0 +1,20 @@
+{
+  "blind-wire": "OriginNo.lean:94:76: error: type mismatch\n  this\nhas type\n  ¬Delivery (fun x => ()) id id 1 1 fun x => True : Prop\nbut is expected to have type\n  ¬¬Delivery (fun x => ()) id id 1 1 fun x => True : Prop\n",
+  "budget": "OriginNo.lean:94:40: error: type mismatch\n  this\nhas type\n  ¬Frontier.Lists 9 4 2 : Prop\nbut is expected to have type\n  ¬¬Frontier.Lists 9 4 2 : Prop\n",
+  "delay": "OriginNo.lean:94:47: error: type mismatch\n  this\nhas type\n  Frontier.backlog 3 2 1 1 5 = 7 : Prop\nbut is expected to have type\n  ¬Frontier.backlog 3 2 1 1 5 = 7 : Prop\n",
+  "early": "OriginNo.lean:94:54: error: type mismatch\n  this\nhas type\n  RCC16.messages (Cost.front 2) 8 = 1 : Prop\nbut is expected to have type\n  ¬RCC16.messages (Cost.front 2) 8 = 1 : Prop\n",
+  "finite-only": "OriginNo.lean:94:48: error: type mismatch\n  this\nhas type\n  ¬Game.Forever Game.clock none : Prop\nbut is expected to have type\n  ¬¬Game.Forever Game.clock none : Prop\n",
+  "fresh-tape": "OriginNo.lean:94:86: error: type mismatch\n  this\nhas type\n  ∀ (i : Fin 2), (RCC15.Tree.total fun t => Tapes.slots (i = t)) = 1 : Prop\nbut is expected to have type\n  ¬∀ (i : Fin 2), (RCC15.Tree.total fun t => Tapes.slots (i = t)) = 1 : Prop\n",
+  "late": "OriginNo.lean:94:71: error: type mismatch\n  this\nhas type\n  RCC16.messages (fun i => if i < 8 then 0 else 2) 8 = 2 : Prop\nbut is expected to have type\n  ¬RCC16.messages (fun i => if i < 8 then 0 else 2) 8 = 2 : Prop\n",
+  "list-equality": "OriginNo.lean:94:39: error: type mismatch\n  this\nhas type\n  Frontier.Lists 8 4 2 : Prop\nbut is expected to have type\n  ¬Frontier.Lists 8 4 2 : Prop\n",
+  "noisy": "OriginNo.lean:94:95: error: type mismatch\n  this\nhas type\n  ¬Source.uniformExact Origin.origin id fun w z => ∃ u, Source.erasure w u = z : Prop\nbut is expected to have type\n  ¬¬Source.uniformExact Origin.origin id fun w z => ∃ u, Source.erasure w u = z : Prop\n",
+  "one-hidden-bit": "OriginNo.lean:94:51: error: type mismatch\n  this\nhas type\n  ¬Hint (fun x => ()) id 1 : Prop\nbut is expected to have type\n  ¬¬Hint (fun x => ()) id 1 : Prop\n",
+  "overlap": "OriginNo.lean:94:56: error: type mismatch\n  this\nhas type\n  Time.tandem (fun i => i * 2) 3 4 7 = 35 : Prop\nbut is expected to have type\n  ¬Time.tandem (fun i => i * 2) 3 4 7 = 35 : Prop\n",
+  "queue": "OriginNo.lean:94:56: error: type mismatch\n  this\nhas type\n  Time.tandem (fun i => i * 6) 3 4 7 = 49 : Prop\nbut is expected to have type\n  ¬Time.tandem (fun i => i * 6) 3 4 7 = 49 : Prop\n",
+  "rich-origin": "OriginNo.lean:94:56: error: type mismatch\n  this\nhas type\n  Delivery id id id 1 1 fun x => True : Prop\nbut is expected to have type\n  ¬Delivery id id id 1 1 fun x => True : Prop\n",
+  "strict-extension": "OriginNo.lean:94:45: error: type mismatch\n  this\nhas type\n  Game.Forever Game.extend 0 : Prop\nbut is expected to have type\n  ¬Game.Forever Game.extend 0 : Prop\n",
+  "two-labels": "OriginNo.lean:94:49: error: type mismatch\n  this\nhas type\n  Hint (fun x => ()) id 2 : Prop\nbut is expected to have type\n  ¬Hint (fun x => ()) id 2 : Prop\n",
+  "unbounded-menu": "OriginNo.lean:94:64: error: type mismatch\n  this\nhas type\n  ¬Probe.Can Probe.query id (fun x => True) 100 : Prop\nbut is expected to have type\n  ¬¬Probe.Can Probe.query id (fun x => True) 100 : Prop\n",
+  "unread": "OriginNo.lean:94:120: error: type mismatch\n  this\nhas type\n  ∃ z, Source.revealed Origin.origin z ∧ Source.sufficient Origin.origin id z : Prop\nbut is expected to have type\n  ¬∃ z, Source.revealed Origin.origin z ∧ Source.sufficient Origin.origin id z : Prop\n",
+  "zero-labels": "OriginNo.lean:94:41: error: type mismatch\n  this\nhas type\n  ¬Hint id id 0 : Prop\nbut is expected to have type\n  ¬¬Hint id id 0 : Prop\n"
+}

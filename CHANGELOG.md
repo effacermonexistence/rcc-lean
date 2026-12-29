@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.7.0) — 2026-12-29
+
+- Separate exact discrimination, trusted update selection and timely transmission. Prove actual packet necessity, a coherent infinite code and the weighted two-interface law for the full fixed tree.
+- Add a strict-growth witness, failing fuel model, support and randomized bounds, resource cuts and exact tandem timing. No new frontier-model experiment or priority claim.
+- Add 13 stock modules, 98 public declarations and 18 paired controls. Keep all earlier Lean sources; append the joint target to the existing pinned 4.37.1 build for CI and opt-in users. No workflow or permission change.
+- [English paper](paper/endogenous.pdf) · [Korean report](endogenous/KOREAN.md) · [Reproduction](endogenous/BUILD.md)
+
 ## [1.6.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.6.0) — 2026-12-29
 
 - Close the previously analytic gap with a verified external Matveev dependency and a separate Lean 4.37.1 target. Give the integer and real inequalities, linear specialization and summability criterion.

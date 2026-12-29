@@ -8,6 +8,12 @@
 
 **Ben Bae** (OmarAGI) · **Lua** (IA collaboratrice) · [Rapport technique v1.4.0 · PDF en anglais](paper/rcc.pdf) · [Théorie](RCC.fr.md) · [Vérification](REPRODUCE.md)
 
+## v1.7.0 · Un système peut-il vérifier ses propres améliorations ?
+
+Certaines améliorations successives se prouvent sans nouvelle observation externe. Deux situations indiscernables qui exigent des verdicts différents restent pourtant incompatibles. Sur un arbre fixé, nous caractérisons l’existence d’un code unique respectant toutes les échéances. Le critère sépare accès aux faits et capacité de transmission.
+
+[English paper](paper/endogenous.pdf) · [한국어 보고서](endogenous/KOREAN.md) · [A–H](endogenous/README.md) · [Lean](endogenous/Joint.lean) · [Review](endogenous/PRIOR.md) · [Counterexamples](endogenous/FALSIFY.md) · [Build](endogenous/BUILD.md) · [v1.7.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.7.0)
+
 ## v1.6.0 · Quelle information doit arriver à temps ?
 
 Pour un arbre fixé, la preuve Lean 4.37.1 de la borne pondérée et du critère de convergence utilise le théorème de Matveev. Lean 4.19.0 contrôle séparément la partie entière. Le cas de 1 000 valeurs passe à **20–29** tests ; optimum et priorité restent à établir.
@@ -121,7 +127,9 @@ Une tâche précise peut rester parfaitement soluble si les différences cachée
 
 ## Vérification dans Lean
 
-**Lean 4.19.0 · 79 modules · 536 déclarations publiques de théorèmes distinctes**, y compris les lemmes et contre-exemples. Ce nombre ne mesure pas la nouveauté.
+**Lean 4.19.0 · 92 modules · 634 déclarations publiques de théorèmes distinctes**, y compris les lemmes et contre-exemples. Ce nombre ne mesure pas la nouveauté.
+
+**v1.7.0:** 536 + 98 = 634 (Lean 4.19.0) · [Lean 4.37.1](endogenous/BUILD.md) · [JSON](endogenous/classification.json)
 
 **v1.6.0:** 481 + 55 = 536 (Lean 4.19.0) · [Lean 4.37.1](rate/BUILD.md) · [JSON](rate/classification.json)
 
@@ -131,14 +139,14 @@ Une tâche précise peut rester parfaitement soluble si les différences cachée
 
 **v1.3.1:** Les 331 déclarations de la v1.3.0 sont conservées. Cette correction ajoute 38 déclarations et 12 paires de contrôles. Les 85 entrées du registre comprennent aussi des cas témoins.
 
-[Index complet](rate/INDEX.md) · [Dépendances axiomatiques](rate/evidence/axioms.json) · [Journal de compilation](rate/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [Télécharger la v1.6.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.6.0)
+[Index complet](endogenous/INDEX.md) · [Dépendances axiomatiques](endogenous/evidence/axioms.json) · [Journal de compilation](endogenous/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [Télécharger la v1.7.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.7.0)
 
 ## Reproduire ou contester un résultat
 
 Avec Git, Python 3.9 ou une version ultérieure et Lean 4.19.0, vérifiez la version figée de l’étude :
 
 ```sh
-git clone --branch v1.6.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
+git clone --branch v1.7.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
 cd rcc-lean
 python3 verify.py
 ```

@@ -8,6 +8,12 @@
 
 **Ben Bae** (OmarAGI) · **Lua** (AI collaborator) · [Technical report v1.4.0 · PDF](paper/rcc.pdf) · [Theory](RCC.md) · [Verify](REPRODUCE.md)
 
+## v1.7.0 · Can a system verify its own improvements?
+
+A checker can prove successive improvements without new external facts. It cannot infer a fixed hidden verdict from two identical views that require opposite answers. We prove exactly when a trusted sender can supply a single code that meets every deadline on the specified tree. The test separates access to the truth from the capacity to deliver it.
+
+[English paper](paper/endogenous.pdf) · [한국어 보고서](endogenous/KOREAN.md) · [A–H](endogenous/README.md) · [Lean](endogenous/Joint.lean) · [Review](endogenous/PRIOR.md) · [Counterexamples](endogenous/FALSIFY.md) · [Build](endogenous/BUILD.md) · [v1.7.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.7.0)
+
 ## v1.6.0 · How much evidence must arrive on time?
 
 For the fixed branching schedule the full weighted cost inequality and its summability criterion now have a Lean 4.37.1 proof with a pinned Matveev dependency. The separate 4.19.0 regression suite checks the elementary reduction. A projection argument and the published Chubenko–Kurz construction narrow the 1,000-value test count to **20–29**, not an exact optimum. No new model study or priority claim.
@@ -123,7 +129,9 @@ A specific task can remain solvable if hidden distinctions do not matter. With m
 
 ## Lean verification
 
-**Lean 4.19.0 · 79 modules · 536 distinct public theorem declarations**, including supporting lemmas and countermodels. The count is not a measure of novelty.
+**Lean 4.19.0 · 92 modules · 634 distinct public theorem declarations**, including supporting lemmas and countermodels. The count is not a measure of novelty.
+
+**v1.7.0:** 536 + 98 = 634 (Lean 4.19.0) · [Lean 4.37.1](endogenous/BUILD.md) · [JSON](endogenous/classification.json)
 
 **v1.6.0:** 481 + 55 = 536 (Lean 4.19.0) · [Lean 4.37.1](rate/BUILD.md) · [JSON](rate/classification.json)
 
@@ -133,14 +141,14 @@ A specific task can remain solvable if hidden distinctions do not matter. With m
 
 **v1.3.1:** The 331 declarations from v1.3.0 remain intact. This correction adds 38 declarations and 12 paired controls. The 85 audit entries are cases and controls, not 85 refutations.
 
-[All declarations](rate/INDEX.md) · [Axiom reports](rate/evidence/axioms.json) · [Build log](rate/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [Download v1.6.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.6.0)
+[All declarations](endogenous/INDEX.md) · [Axiom reports](endogenous/evidence/axioms.json) · [Build log](endogenous/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [Download v1.7.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.7.0)
 
 ## Reproduce or challenge a result
 
 With Git, Python 3.9+ and Lean 4.19.0 installed, check the frozen research release:
 
 ```sh
-git clone --branch v1.6.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
+git clone --branch v1.7.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
 cd rcc-lean
 python3 verify.py
 ```

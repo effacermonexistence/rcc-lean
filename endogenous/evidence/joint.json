@@ -1,0 +1,66 @@
+{
+  "lean": "4.37.1",
+  "revision": "75e0bc940574298e3fdd1cf77934328d544fe1ee",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "assembly_digests": {
+    "macOS_grouped": {
+      "RateCore": "d244772744164b4177de694ce82665aa700fa4b2f26e19c721b8344616977da7",
+      "Numeric": "7db76b172bad8f9f1159d079003c79441b2266eafbbecbc87ae093a2505375f1",
+      "Series": "0990d1e2180b02d65f841f012f2d3b49807be6eb87b9a7b8f298e12737c29d74",
+      "VerifiedRate": "72a87fef80318c04c9b0b7b7a64d3ad86af7c67544b64b142a3ec525ed63bd26",
+      "Transfer17": "228b318df43dbe705f992c5e6582ec97e53fe98f15bce2101bf36cef775987a2",
+      "Joint": "710cd7b98c7b6b3e1ae8a7e56b12e4fb9c121ff9427173dd241e9c4bf6135806"
+    },
+    "Linux_native": {
+      "RateCore": "d244772744164b4177de694ce82665aa700fa4b2f26e19c721b8344616977da7",
+      "Numeric": "7db76b172bad8f9f1159d079003c79441b2266eafbbecbc87ae093a2505375f1",
+      "Series": "0990d1e2180b02d65f841f012f2d3b49807be6eb87b9a7b8f298e12737c29d74",
+      "VerifiedRate": "0752de4a863a2c83bfe1db091eead5d57b41774aaa8a2b0a684a912bf4ec1edc",
+      "Transfer17": "228b318df43dbe705f992c5e6582ec97e53fe98f15bce2101bf36cef775987a2",
+      "Joint": "710cd7b98c7b6b3e1ae8a7e56b12e4fb9c121ff9427173dd241e9c4bf6135806"
+    }
+  },
+  "local_transcript_sha256": "336026d1e29b879aa0f3dc536f380ec4d332c3cb454ac42537f2d00e764e939d",
+  "local_olean_sha256": {
+    "RateCore": "a35fd78f4fae75df8c1cdd4925d72c725c1f62fa2f73d6361299fae3ca12e1be",
+    "Numeric": "c2ebbb02983600e59dcfd345d8a876df1c0335c0a3d890cf14083b577a46e099",
+    "Series": "abf09ff724cc20558c78db72f63631464011ab151f15f313e995c08b2115bf43",
+    "VerifiedRate": "870c16122471de8cd325767b0a82574e86e87059e5a8566de4f2d42b35cb1b0f",
+    "Transfer17": "b3e9ab60f6daf61673bb04e04990e6762145126f35af5c98c4ff11908dc3e06d",
+    "Joint": "8c0b3e49cb128969a5d451646af23cec7ccc9643bc58f6cde4f9fac6a84fdf8e"
+  },
+  "local_grouped_olean_inputs": {
+    "HeightPrelude": "617a5ba2e7cb2fba634f8599c67578f8afbc639921345b8598b98ff83ec6ddaf",
+    "Layer0": "e19af1c8709fd54e554a76a2126a869461bfb7be039fd79ac709644e14bbaebf",
+    "Layer1": "ea7b3cb191b29f07ed27cdc8fa464d71fbfa4ba8707c3fb660f6e618d5dfed6a",
+    "Layer2": "25f57d0889603085fd6bc45ff40f270812b1c643e7b3c2083e648e784f7e5337",
+    "Layer3": "5183456ecf35f3d0847d403bc93347656aa96904b354cc2088e58aee0405b978",
+    "Layer4": "d1aa1cd341c0dd40b4fca86cee2b460763f14abafe94461991d2fe2ad5d4439e",
+    "Layer5": "28edba804f409e61b358444d171509442429ffddd4918a2f45428e707cd88c23",
+    "Layer6": "0b68f1fc78cf7588ee6242d474f4add3e70e02210ea98c5b3b59e474b8e70cd0"
+  },
+  "axiom_dependencies": {
+    "RCC17.jointLaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RCC17.autonomousIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RCC17.insufficientTotal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RCC17.physicalRate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "linux": "Expected assembly digests for the native route; see actual CI on the release commit.",
+  "stock_inventory_is_separate": true
+}

@@ -1,0 +1,252 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=0.97in,bottom=0.93in,left=1.05in,right=1.05in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{accent}{HTML}{8A264A}
+\definecolor{ink}{HTML}{172431}
+\definecolor{muted}{HTML}{45576A}
+\hypersetup{pdftitle={Endogenous Verification and Recursive Self-Improvement},pdfauthor={Ben Bae (OmarAGI); Lua (AI collaborator)},pdfsubject={Evidence origin, delivery and autonomy, v1.7.0},linkcolor=accent,citecolor=accent,urlcolor=accent}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.7pt}
+\renewcommand{\arraystretch}{1.22}
+\setlength{\emergencystretch}{1.6em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{accent}\textbf{RCC}\quad\color{muted}Endogenous verification}
+\fancyhead[R]{\small\sffamily\color{muted}Research note \enspace 1.7.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Omar AGI \enspace / \enspace Lean 4.19.0 + 4.37.1}
+\fancyfoot[R]{\footnotesize\sffamily\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\topic}[2]{\par{\small\sffamily\bfseries\color{accent}#1}\par\vspace{1pt}{\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\lead}[1]{\par{\sffamily\bfseries\color{ink}#1}\quad}
+\newcommand{\id}[1]{\texttt{\small #1}}
+\newcommand{\src}[2]{\par{\footnotesize\sffamily\color{muted}Lean\quad\href{https://github.com/effacermonexistence/rcc-lean/blob/v1.7.0/#1.lean}{\texttt{#1.lean}}\quad #2}\par}
+\newcommand{\yes}{\mathsf{true}}
+\newcommand{\no}{\mathsf{false}}
+\newcommand{\botv}{\bot}
+\newcommand{\Rset}{\mathcal R}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\done}{\hfill\(\square\)}
+\begin{document}
+\color{ink}
+\thispagestyle{plain}
+{\small\sffamily\bfseries\color{accent}RCC \enspace / \enspace OMAR AGI\hfill TECHNICAL REPORT \enspace 1.7.0}
+\par\vspace{17pt}
+{\fontsize{25}{29}\selectfont\bfseries Endogenous Verification and\\Recursive Self-Improvement\par}
+{\large\color{muted}Where the evidence comes from, and when it can be used\par}
+\vspace{9pt}
+{\large\bfseries Ben Bae}\enspace{\sffamily OmarAGI}\par
+{\small\color{muted}Lua (AI collaborator) \enspace / \enspace Omar AGI \enspace / \enspace 29 December 2026}
+\par\noindent{\color{accent}\rule{\linewidth}{0.9pt}}
+
+\lead{Abstract}
+Can a system produce the evidence required to certify every successive improvement without new external facts? We give positive and negative constructions. A closed transformation cannot separate hidden states that agree on all accessible input. Yet a verified program can strictly extend its task set at every step. We distinguish these statements by separating the sensor, the decision, the choice of improvement and the time at which the result is required.
+
+For an anticipating sender and an irrevocable receiver on a specified tree, we characterize the existence of a single infinite code. Two conditions are necessary and jointly sufficient: the sender's residual target multiplicity must fit a one-time hint, and a weighted series determined by the receiver's channel must converge. We prove this directly for packet histories, not by interpreting physical capacity as knowledge. We also derive finite list and randomized bounds, a controlled-invariance criterion and an exact two-stage timing law.
+
+\lead{Main result in brief}
+At step $t$ there are $P_t$ required prefixes, where $P_t$ is the largest power of three at most $2^t$. Let $D$ be the greatest number (possibly infinite) of different complete target paths compatible with a sender observation. With one trusted hint from an alphabet of size $m$, one base bit per step, and $g(t)$ nondecreasing cumulative extra bits, $g(0)=0$, the test for some finite initial alphabet is
+\[
+\boxed{\quad D\le m \qquad\text{and}\qquad \sum_{t\ge 1}2^{-g(t)}<\infty .\quad}
+\]
+The first test asks what the sender can distinguish. The second asks whether the answer can reach the receiver in time. With $m=1$ the hint conveys nothing.
+
+\lead{Scope}
+Unrestricted functions need not be computable. The exact channel theorem assumes every path occurs and permits anticipation. Recursive choices with feedback are treated separately. This is not a growth forecast, a proof of historical priority or a frontier-model experiment.
+
+{\small\href{https://github.com/effacermonexistence/rcc-lean/tree/v1.7.0}{Repository and source}
+\quad\href{https://github.com/effacermonexistence/rcc-lean/blob/v1.7.0/endogenous/Joint.lean}{Joint Lean statements}
+\quad\href{https://github.com/effacermonexistence/rcc-lean/blob/v1.7.0/endogenous/BUILD.md}{Reproduction}}
+\newpage
+\topic{01 \enspace / \enspace INFORMATION}{A certificate is not a new observation}
+RCC (Recursive Collapse Constraint) asks what inference an observer inside a larger system can guarantee. A successful self-rewrite can create a proof that did not exist as a document before. It does not follow that the rewrite supplied a previously missing fact about the world.
+
+Let $W$ contain the admitted situations, $V:W\to X$ the full view of the decision maker and $A:W\to Y$ a fixed target, $Y$ nonempty. A conflict is a pair with identical $V$ but different $A$. A signal $Z$ is derived if $Z=f(V)$ on reachable inputs, relevant if it separates some conflict, and sufficient with $V$ if it separates every conflict. These last two predicates differ even logically: with no conflicts the second holds vacuously, the first does not.
+
+\lead{Theorem 1 (exact discrimination)}
+An exact decision exists iff $A$ is constant on each view cell. For an additional report with admissible nonempty sets $O(w)$, exactness for every admitted report is equivalent to
+\[
+ V(w)=V(u),\quad O(w)\cap O(u)\ne\varnothing
+ \quad\Longrightarrow\quad A(w)=A(u).
+\]
+\emph{Proof.} Necessity uses the same decoder input twice. For sufficiency, select a representative world per reachable input and use its target. The condition ensures uniqueness of the answer. Define the rule arbitrarily elsewhere. Singleton reports yield the deterministic statement. \done
+\src{endogenous/lean/ESource}{support, reliable, weakOverlap}
+
+\lead{Origin}
+Physical origin and informational novelty are different coordinates. An external echo does nothing. A first read of a previously inaccessible internal bit can settle the target. The latter is a new input relative to the checker, not a new fact relative to the entire stored state. Correct provenance alone does not make a measurement reliable. If a bad twin can offer every certificate available to the good twin, a perfectly sound verifier cannot accept any such certificate for the good twin at their common view.
+
+\lead{Computation}
+Choose a fixed menu $f_i:\mathbb N\to\{0,1\}$. The target $i\mapsto 1-f_i(i)$ is determined by the input $i$ but no listed function computes it everywhere. This diagonal does not assert an effective enumeration of all total computable rules. It separates informational sufficiency from membership in a specified class.
+\src{endogenous/lean/EOrigin}{exactRepair, noNew, untrusted, diagonal}
+\newpage
+\topic{02 \enspace / \enspace RECURSION}{What can change under self-improvement?}
+Let $S_0$ depend only on $V$. Let the current program, proposer, checker, transcript, synthetic corpus and other agents' public state be components of $S_n$. A fixed interpreter can execute a changing program:
+\[
+ S_{n+1}=F_n(S_n,V,U).
+\]
+Here $U$ is a tape, coupled across worlds of equal view. For statistical interpretations its conditional law is identical throughout that cell.
+
+\lead{Theorem 2 (closure)}
+At a fixed tape, the entire trace factors through $V$. More generally, suppose the initial memories of two twins satisfy a relation $R_0$, transitions preserve $R_n$ into $R_{n+1}$ on twins, and related memories yield identical public outputs. Then all public histories agree. Induction proves the relation at each step; function extensionality gives equality of traces. Conversely, for a deterministic protocol whose public histories always agree, equality of accumulated public histories is an invariant along reachable twin runs. A restricted choice of memory relation need not be complete.
+\src{endogenous/lean/EOrigin}{recursiveClosure, simulation; converse by history augmentation}
+
+\lead{Statistical reading}
+For $W\to V\to Z$, retaining $V$ means every randomized decision on $(V,Z)$ can be simulated from $V$ using the same conditional kernel. Conversely projection recovers $V$. Thus the experiments are Blackwell equivalent [1,2]. Randomness can add entropy without improving the posterior. Marginal independence of a new signal and the truth is insufficient: with independent fair bits $B,C$, neither alone identifies $B\oplus C$ but both together do. If a probe erases the true bit half the time, optimal uniform-prior success can rise from $1/2$ to $3/4$ while perfect recovery still fails.
+
+\lead{Mechanisms}
+Self-play, synthetic data, internal simulation and proof search can expose implicit consequences. A new measurement of a hidden parameter changes the experiment. A team restricted to copies of one view is still closed; pooling different views intersects their cells. A rewrite opening a sensor changes the view. A rewrite making an unknown side effect irrelevant changes the target. Randomized exploration of the world can be informative through the response, not through the random choice alone.
+
+\lead{Caveat on targets}
+If the proposed patch depends on the tape, compare worlds under the same realized patch. Searching for a different patch can be useful even when the old one remains undecidable.
+\src{endogenous/lean/ESource}{pullback, sameSupport, helpsNotExact}
+\newpage
+\topic{03 \enspace / \enspace CONTROL}{Choosing an improvement rather than a verdict}
+A verifier need not solve every question it can formulate. Let $B(w,a)$ mean that action $a$ is allowable, certified, preserves the protected semantics and is strictly beneficial in world $w$. There is a view-based action valid everywhere iff each reachable cell has at least one common allowable action. Necessity is immediate. For sufficiency choose one common action per cell. The order of quantifiers matters: two worlds requiring opposite actions have safe actions individually but none in common.
+
+\lead{Theorem 3 (indefinite choice)}
+Use information states $s$ sufficient for the legal moves, obligations and possible successors, not inaccessible world indices. Define $F(P)$ as the states admitting a certified strict move with a nonempty successor set wholly in $P$. A robust indefinitely progressive policy exists exactly from states belonging to a set $P\subseteq F(P)$. The union of all such sets is the greatest fixed point. If there are finitely many candidate actions per state, this is equivalent to viability for every finite horizon:
+\[
+ s\in\bigcap_{n\ge0} F^n(\text{all states}).
+\]
+
+\emph{Proof.} A closed region gives a policy by choosing its witness action at each state. A successful policy gives a region of reachable states; include histories if necessary. Monotonicity shows the union is postfixed and its image is again postfixed, hence equality. Finite feasibility decreases with horizon. If no action works at every horizon, choose one defeating horizon per action. Their maximum contradicts feasibility one step further. This does not require finite branching of the adversarial successors. \done
+
+In Lean the menu has fixed type $\mathrm{Fin}(m)$; a locally finite version follows by the same pointwise argument. If the first action can choose arbitrary finite fuel and no later step refuels, every finite horizon is possible but no single infinite run is. The formal criterion concerns progress per move, not merely avoiding a bad terminal state.
+\src{endogenous/lean/EChoice}{policy, finiteMenu, noCompactMenu}
+
+\lead{Positive witness}
+Program $n$ covers exactly tasks $i<n$. The proposer emits $n+1$ and the immutable gate checks equality with the successor. Every step keeps the old tasks and adds one for either hidden bit. Conversely a bounded integer potential forbids infinitely many strict increases. If a verifier changes too, its trust invariant must hold initially and be preserved by every allowed update. These are explicit obligations, not a certificate of the initial verifier's own soundness.
+\src{endogenous/lean/EControl}{choice, inductionLaw, selfUpdate, saturation}
+\newpage
+\topic{04 \enspace / \enspace ACQUISITION}{The cost of separating the remaining worlds}
+\lead{Theorem 4 (adaptive probes)}
+Let a static, repeatable experiment $q$ return one of $b>0$ symbols. For candidate worlds $C$ let $C_{q,z}$ be the subset returning $z$. Write $D_0(C)$ for target constancy and define
+\[
+ D_{h+1}(C)=D_0(C)\ \lor\ \exists q\ \forall z\ D_h(C_{q,z}).
+\]
+This is necessary and sufficient for a correct decision tree of depth at most $h+1$: inspect the first action or assemble one subtree per response. A depth-$h$ tree covers at most $b^h$ distinct targets. For a finite query menu, eventual feasibility is equivalent to separation of every conflicting pair by some query. Ask the whole menu for sufficiency. Identical replies defeat any adaptive tree for necessity. With all equality queries on the naturals, pairs are separable and sequential enumeration eventually succeeds per input, but no uniform finite depth suffices. This separates pointwise success from a deadline guarantee.
+\src{endogenous/lean/EProbe}{bellman, exactMenu, lower, noUniformDepth}
+
+\lead{Theorem 5 (list and random-tape cuts)}
+Suppose one initial cell contains $n>0$ distinct targets, a truthful fully informed chooser may use $b>0$ reports and a receiver may retain lists of size at most $\ell$. Full coverage is possible exactly when $n\le b\ell$: inject targets into report/position pairs, using quotient and remainder for the converse. If reports are constrained observations this is only a necessary bound.
+
+For $R>0$ equiprobable tapes, suppose every target is covered on at least $s$ tapes. On each tape at most $b\ell$ targets fit. Count the successful pairs of tape and target in either order:
+\[
+ n s\ \le\ R b\ell.
+\]
+For two hidden possibilities, one report and a single guess, a fair guess meets the $1/2$ bound. For general $n$ take $n$ uniform cyclic shifts of a block of $\min(n,b\ell)$ targets and partition each block into lists. A sender knowing both the target and shared shift attains $\min(1,b\ell/n)$ on every target. This last construction is by hand and is not asserted for a particular sensor or private randomization.
+\src{endogenous/lean/ETapes}{matched, successBound, halfTight}
+\src{endogenous/lean/EFrontier}{exactLists, bits, residualLaw}
+\newpage
+\topic{05 \enspace / \enspace THE TWO INTERFACES}{Where a signal originates and where it goes}
+A full-information protocol must not receive missing knowledge for free. We expose the input to the sender and distinguish it from the channel to the receiver. Fix a surjection $A:W\to\prod_{i\ge0}[b_i]$, with $b_i=P_{i+1}/P_i\in\{1,3\}$ and $[n]=\{0,\ldots,n-1\}$. A trusted helper seeing $w$ supplies the sender with a single label in $[m]$. The sender sees $V(w)$ and that label, not $w$ itself. It may anticipate all answers determined by this information. Its entire output is a function of that pair:
+\[
+ (e,s_0,s_1,\ldots)\in[K]\times\prod_{i\ge0}[r_i],\qquad
+ r_i=2^{1+g(i+1)-g(i)} .
+\]
+The receiver sees only $e,s_0,\ldots,s_i$ by decision $i$. Equal received prefixes must imply equal answers at that deadline. This is equivalent to a deterministic decoder by Theorem 1. Clocks, packet alphabets and the code are public and fixed. No timing side channel or erasure is allowed.
+
+\lead{Theorem 6 (finite rectangle)}
+Let $D_H$ be the largest number of distinct required length-$H$ prefixes in any one $V$-cell. Compute $w_H=1$ and, backwards,
+\[
+ w_i=\ceil{b_i w_{i+1}/r_i},\qquad K_H(g)=w_0.
+\]
+A protocol through depth $H$ exists exactly when
+\[
+ \boxed{D_H\le m,\qquad K_H(g)\le K.}
+\]
+\emph{Source proof.} Within a view, different required prefixes cannot share a hint. Conversely assign an index to each distinct prefix, reusing indices across different views. Choose a representative path per attained pair. It remains to code that path. There is no selection cost bound. This is the characteristic graph of a disjoint union of complete multipartite graphs, one per view [3].
+
+\emph{Packet necessity.} At a fixed target node of depth $i$, consider the different received histories among its worlds. Each child needs at least $w_{i+1}$ by induction, starting with one at each leaf. Children use disjoint extended histories because a decision is due then. Each parent history has at most $r_i$ extensions. Therefore at least $w_i$ histories are required. Surjectivity ensures each child is populated.
+\src{endogenous/lean/EWire}{nextRecord, distinctRecords, wireLower}
+\src{endogenous/lean/EClasses}{packBound, coverIff, hintIff}
+\newpage
+\topic{06 \enspace / \enspace THE INFINITE CODE}{The order of the quantifiers}
+\lead{Constructive finite allocation}
+Set $u_0=K$ and $u_{i+1}=\lfloor r_i u_i/b_i\rfloor$. The backward threshold fits exactly when $u_H\ge1$, by the equivalence $b_i v\le r_i u_i$ iff $v\le\lfloor r_i u_i/b_i\rfloor$. Reserve distinct pairs (parent slot, packet) for every (child, child slot). For a chosen finite path, choose one final slot and trace these assignments backwards. Forward decoding from the initial slot then outputs that path. This finishes Theorem 6.
+\src{endogenous/lean/ECoherent}{survive, encoder}
+
+\lead{Theorem 7 (one code)}
+For fixed $V,A,g,m,K$, if a possibly different implementation works through every finite horizon then a single implementation works forever.
+
+\emph{Proof.} If $m+1$ complete paths in a cell differ, select a coordinate of disagreement for every pair. Their finite maximum produces a prefix obstruction. Hence the same static hint alphabet works for complete paths. The forward allocation also survives at every finite $i$. For each path the reserved pairs give maps from the next finite slot set into the current one. There is a starting slot admitting extensions to all depths; otherwise the largest of its finitely many obstruction depths is a contradiction. Apply the same argument at each next slot. Choice supplies one compatible chain for each path. This proves existence, not an effective operation on a stream of unknown future bits. Restriction proves the converse. \done
+\src{endogenous/lean/EOriginCost}{finiteLaw, infiniteLaw, singleCode}
+
+\lead{Theorem 8 (joint threshold)}
+The v1.6 theorem, applied to these actual packet counts, gives a single $C>0$ valid for all admissible schedules and horizons:
+\[
+ K_H(g)\le 1+\sum_{t=1}^H2^{-g(t)}\le C K_H(g).
+\]
+By Theorem 7 and boundedness of nonnegative partial sums, a finite common $K$ exists iff $D\le m$ and the series converges. For $m=1$ this requires $A$ to factor through $V$. The source condition alone fails with a perfect archive and $g=0$; the channel condition alone fails with a constant archive and no hint. The earlier two-logarithm dependency is discharged by a proved declaration [4], not a new axiom.
+\src{endogenous/Joint}{jointLaw, autonomousIff, insufficientTotal, physicalRate}
+\newpage
+\topic{07 \enspace / \enspace QUANTITATIVE TRADEOFF}{How many extra bits, and when?}
+\lead{Theorem 9 (finite total budget)}
+Let $K\ge1$. On the fixed tree, among all nondecreasing extra-bit schedules with $g(0)=0$ and $g(H)\le B$, one works through $H$ with initial capacity $K$ iff
+\[
+                  K_H(0)\le 2^B K.
+\]
+This is a statement about transport conditional on source feasibility.
+
+\emph{Proof.} Move the extra digits of any successful schedule to its preamble and replay them when due. There are at most $2^B K$ preambles. The Lean proof multiplies the remaining suffix requirements by $2^{g(H)-g(i)}$ and inducts backwards. Conversely, put all $B$ bits in the first packet, before the first verdict. That packet and the initial signal together encode any of $2^B K$ initial labels and the first base bit. When $H=0$ only one initial signal is needed. \done
+
+For fixed $K$ the minimum $B$ is the least nonnegative integer above $\log_2(K_H(0)/K)$, so it grows as $\log_2 H+O_K(1)$. No fixed total suffices for all $H$, even with a new schedule per horizon. With $H=8$, two extra bits at the first step permit $K=1$; the same two at the last step require $K=2$.
+\src{endogenous/lean/EPayment}{prepay, allFirst, optimal, timingMatters}
+
+\lead{Permanent schedules are a different optimization}
+For $g(t)=\ceil{\log_2(t+1)}$ the summand lies between $1/[2(t+1)]$ and $1/(t+1)$, so a constant initial alphabet fails. For twice this schedule it is bounded by $(t+1)^{-2}$; it succeeds with zero limiting extra bits per step. More generally $\ceil{c\log_2(t+1)}$ has a finite common budget iff $c>1$ for $c\ge0$. These are direct series comparisons, not additional Lean claims.
+
+\lead{Why a rate can be misleading}
+An archive holding the full path can generate all the needed packets internally. A blank archive cannot recover the same verdicts just by generating more bits. The channel may therefore require unbounded cumulative extra digits even when external factual input is zero. This does not show that a finite physical archive can contain every infinite path.
+\newpage
+\topic{08 \enspace / \enspace LATENCY}{When can proposals outrun verification?}
+\lead{Theorem 10 (uncertainty)}
+Take $h$ proposals with a full Cartesian set of $2^{hr}$ hidden verdict strings in a single cell. A trusted unrestricted encoder can send $q$ useful bits per tick over the batch until time $hp$, less a fixed lag $L$. The smallest worst-case list exponent under an ideal bit budget is
+\[
+ U_h=[hr-q[hp-L]_+]_+,\quad
+ h[r-pq]_+\le U_h\le h[r-pq]_+ + Lq .
+\]
+Here $[x]_+=\max(x,0)$. Apply Theorem 5 with powers of two, then truncate subtraction. Thus uniform boundedness is equivalent to $r\le pq$. This is a batch calculation, not a claim of zero delay. If all proposals reuse one hidden bit, the full-product hypothesis fails and one trusted read suffices forever.
+
+\lead{Theorem 11 (FIFO pipeline)}
+Let $a_i$ be release times in service order from job zero. Each job uses a dedicated information server for $x$ ticks and then a dedicated checking server for $y$ ticks. Assume constant nonnegative service times, unlimited queues and no speculative invalidation. With $F_i$ the end of checking,
+\[
+ F_n=\max_{0\le i\le n}\{a_i+x+y+(n-i)\max(x,y)\}.
+\]
+Indeed a single stage of duration $x$ finishes at $\max(a_n,F^{(x)}_{n-1})+x$, initially $a_0+x$. Expanding twice chooses $i\le j\le n$. The additional time $(j-i)x+(n-j)y$ is maximized at an endpoint. The formula gives the exact deadline test after adding fixed delivery latency. This is max-plus arithmetic [5].
+
+For $a_i=ip$, latency is $x+y+L+n[\max(x,y)-p]_+$. Thus all sufficiently late jobs miss every fixed latency target precisely under strict overload. At equality, latency can be positive and bounded. With $r$ bits, $w$ operations per job and positive rates $q,c$, take $x=\ceil{r/q}$ and $y=\ceil{w/c}$. Uniform latency requires and suffices that $r\le pq$ and $w\le pc$. A serial proposer waiting for approval instead pays extra elapsed time. These ledgers do not add verification errors to compute time.
+\src{endogenous/lean/ETiming}{deadline, periodic, permanent, lateForever}
+\src{endogenous/lean/EFrontier}{batch, drift, stable, simultaneous}
+\newpage
+\topic{09 \enspace / \enspace AUDIT}{What was proved, and what was inherited?}
+\lead{Reduction}
+The source test is deterministic statistical sufficiency. Exact support decoding is the zero-error graph test. Optimal finite list size follows from counting. Adaptive probing is a decision tree. The policy result uses controlled invariance and finite choice. The timing identity is a constant-service tandem specialization. None requires a new incompleteness principle.
+
+The packet proof makes two separate reductions reversible. An encoder gives both a helper coloring and a prefix packing. Combining a coloring with coherent allocations gives an encoder. Either cut alone loses information: allowing a full sender view removes the first, while increasing the wire to at least four symbols per step removes the second. This is an application-specific synthesis. It inherits the fixed-tree lower estimate from v1.6. It does not re-establish that estimate's priority. The layered Kraft argument [6] supplies a broad sufficient direction, not a necessary condition for every tree.
+
+\lead{Scope of proof}
+Gödel incompleteness, Löb reflection and Rice undecidability require distinct formal systems, statements or program classes. A binary hidden-state conflict needs none of them. Conversely, giving an agent its source code does not imply it can decide all semantic program properties. A system restricted to provably useful rewrites [7] faces different constraints from a system required to decide every proposal. Transcript containment [8] constrains acceptance languages, not their truth in indistinguishable worlds.
+
+\lead{Reproduction}
+Lean 4.19.0 verifies the discrete core, 634 public declarations including historical lemmas, and 104 rejection checks. The separate Lean 4.37.1 target imports the analytic estimate and proves the joint statements. These are not additive counts. The theorem checker does not verify the external literature comparison, the identification of a real deployment with a model or any measurements of frontier AI. See the \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.7.0/endogenous/PRIOR.md}{comparison matrix}, \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.7.0/endogenous/FALSIFY.md}{countermodels} and \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.7.0/endogenous/BUILD.md}{build instructions}.
+
+\lead{Conclusion}
+A system can autonomously verify a succession of genuine improvements without growing its factual inputs. It cannot do so for an obligation that requires discriminating permanently indistinguishable facts. The useful question is which obligations change, which observations are reachable and which decisions must arrive on time.
+\newpage
+\topic{10 \enspace / \enspace RESEARCH RECORD}{References and open problems}
+{\small
+\begin{enumerate}
+\item C. E. Shannon. \href{https://web.mit.edu/6.441/spring05/reading/shannon1948.pdf}{A Mathematical Theory of Communication}. Bell System Technical Journal, 1948. See also Y. Polyanskiy and Y. Wu, \href{https://arxiv.org/abs/1508.06025}{Strong data-processing inequalities for channels and Bayesian networks}.
+\item J. Rauh et al. \href{https://arxiv.org/abs/1701.07602}{Coarse-graining and the Blackwell order}. 2017.
+\item H. S. Witsenhausen. \href{https://doi.org/10.1109/TIT.1976.1055607}{The zero-error side information problem and chromatic numbers}. 1976. See also \href{https://arxiv.org/abs/2102.01908}{Information Leakage in Zero-Error Source Coding}.
+\item Ben Bae, Lua (AI collaborator), Omar AGI. \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.6.0/paper/rate.pdf}{The Cost of Timely Evidence on a Fixed Branching Tree}, RCC v1.6.0. External Lean dependency: \href{https://github.com/jcobosmeta/lean-matveev-theorem/tree/75e0bc940574298e3fdd1cf77934328d544fe1ee}{Matveev formalization}, revision 75e0bc9.
+\item N. K. Krivulin. \href{https://arxiv.org/abs/1212.0578}{Max-plus algebra models of queueing networks}.
+\item G. Barmpalias and A. Lewis-Pye. \href{https://arxiv.org/abs/1710.02092}{Compression of data streams down to their information content}, Theorem 2.9.
+\item J. Schmidhuber. \href{https://arxiv.org/abs/cs/0309048}{Goedel Machines: Self-Referential Universal Problem Solvers Making Provably Optimal Self-Improvements}.
+\item \href{https://arxiv.org/abs/2610.10611}{Verification and Self-Improvement in Agentic AI: Foundations and Limits}, Theorem 3.3. See also \href{https://arxiv.org/abs/1609.03543}{Logical Induction} and \href{https://arxiv.org/abs/0706.2619}{Algorithms for Omega-Regular Games with Imperfect Information}.
+\end{enumerate}}
+\lead{Open problems}
+Find a sharp counterpart for a sender with limited lookahead and evolving observations. Separate the effective cost of finding an infinite code from its existence. Determine the optimal constant in the inherited weighted lower bound. For a real system, justify the actual protected obligations, external observations, reachability, verifier integrity and time budget before applying the theorems.
+
+{\small\color{muted}\textbf{Contributions.} Ben Bae: RCC concept and research direction. Lua: AI assistance with formalization, proofs, software, literature comparison and writing. Omar AGI: project credit. No independent human review claimed. Text CC BY 4.0; original code MIT.}
+\end{document}

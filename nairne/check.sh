@@ -31,3 +31,10 @@ for s in Base Density Orbit Growth Linear Nairne Deadline Transfer Jumps Gap Res
   "$bin" -o "$s.olean" "$s.lean"
 done
 python3 test.py
+
+# The 1.7 companion shares the same pinned formal library. In a standalone
+# copy the original supplement remains independently runnable.
+if [[ "${RCC17_JOINT:-0}" == 1 || ( "${GITHUB_ACTIONS:-}" == true && "${GITHUB_REPOSITORY:-}" == effacermonexistence/rcc-lean ) ]]; then
+  test "$(git -C "$root" rev-parse HEAD)" = "$rev"
+  python3 -I -B "$here/../endogenous/joint.py" "$bin"
+fi

@@ -1,0 +1,20 @@
+{
+  "zero-labels": ["¬ Hint id (@id Bool) 0", "by rintro ⟨e,_⟩;exact Fin.elim0 (e false)"],
+  "one-hidden-bit": ["¬ Hint (fun _ : Bool => ()) id 1", "by rw [oneHint];intro h;exact Bool.false_ne_true (h false true rfl)"],
+  "two-labels": ["Hint (fun _ : Bool => ()) id 2", "by exact ⟨fun i => if i then 1 else 0,by decide⟩"],
+  "unread": ["∃ z : Source.Signal Bool Bool, Source.revealed Origin.origin z ∧ Source.sufficient Origin.origin id z", "Source.memoryUseful"],
+  "noisy": ["¬Source.uniformExact Origin.origin id (fun w z => ∃ u, Source.erasure w u=z)", "Source.helpsNotExact.2"],
+  "fresh-tape": ["∀ i : Fin 2, RCC15.Tree.total (n:=2) (fun t => Tapes.slots (i=t))=1", "Tapes.halfTight.1"],
+  "budget": ["¬Frontier.Lists 9 4 2", "by rw [Frontier.exactLists];decide"],
+  "list-equality": ["Frontier.Lists 8 4 2", "by rw [Frontier.exactLists];decide"],
+  "delay": ["Frontier.backlog 3 2 1 1 5=7", "by decide"],
+  "overlap": ["Time.tandem (fun i => i*2) 3 4 7 = 35", "by decide"],
+  "queue": ["Time.tandem (fun i => i*6) 3 4 7 = 49", "by decide"],
+  "early": ["RCC16.messages (Cost.front 2) 8 = 1", "Cost.timingMatters.1"],
+  "late": ["RCC16.messages (fun i => if i<8 then 0 else 2) 8 = 2", "Cost.timingMatters.2"],
+  "rich-origin": ["Delivery id id id 1 1 (fun _ => True)", "Cost.stored"],
+  "blind-wire": ["¬ Delivery (fun _ : Path => ()) id id 1 1 (fun _ => True)", "Cost.emptySource _ _"],
+  "finite-only": ["¬Game.Forever Game.clock none", "Game.noCompactMenu.2"],
+  "strict-extension": ["Game.Forever Game.extend 0", "Game.autonomous _"],
+  "unbounded-menu": ["¬Probe.Can Probe.query id (fun _ => True) 100", "Probe.noUniformDepth _"]
+}

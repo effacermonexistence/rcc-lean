@@ -8,6 +8,12 @@
 
 **Ben Bae** (OmarAGI) · **Lua** (AI 협업자) · [기술 보고서 v1.4.0 · 영문 PDF](paper/rcc.pdf) · [이론 해설](RCC.ko.md) · [검증 방법](REPRODUCE.md)
 
+## v1.7.0 · 스스로 개선하고 끝없이 검증할 수 있는가?
+
+외부 정보 없이도 매번 개선을 증명하는 시스템이 있다. 하지만 같은 관측에서 서로 다른 답이 필요한 두 상황을 내부 계산만으로 구별할 수는 없다. 고정된 트리에서 단 하나의 통신 규칙이 모든 마감을 지킬 필요충분조건을, 정답을 구별할 정보와 전달 용량으로 나누어 증명했다.
+
+[English paper](paper/endogenous.pdf) · [한국어 보고서](endogenous/KOREAN.md) · [A–H](endogenous/README.md) · [Lean](endogenous/Joint.lean) · [Review](endogenous/PRIOR.md) · [Counterexamples](endogenous/FALSIFY.md) · [Build](endogenous/BUILD.md) · [v1.7.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.7.0)
+
 ## v1.6.0 · 제때 검증하려면 정보가 얼마나 필요한가?
 
 고정 분기 일정에 대한 가중 점근식과 급수 수렴 조건을 Lean 4.37.1에서 Matveev 정리까지 연결해 검증한다. 4.19.0 기본 경로는 이와 별도로 정수 부등식의 유도를 검증한다. 1,000개 원시값의 이진 시험 수는 **20~29개**로 좁혔다. 정확한 최솟값과 역사적 최초성은 미확정이다.
@@ -121,7 +127,9 @@ $$
 
 ## Lean 검증
 
-**Lean 4.19.0 · 모듈 79개 · 중복 없는 공개 정리 선언 536개.** 보조정리와 반례를 포함한 선언 수이지 독창적인 발견의 개수가 아니다.
+**Lean 4.19.0 · 모듈 92개 · 중복 없는 공개 정리 선언 634개.** 보조정리와 반례를 포함한 선언 수이지 독창적인 발견의 개수가 아니다.
+
+**v1.7.0:** 536 + 98 = 634 (Lean 4.19.0) · [Lean 4.37.1](endogenous/BUILD.md) · [JSON](endogenous/classification.json)
 
 **v1.6.0:** 481 + 55 = 536 (Lean 4.19.0) · [Lean 4.37.1](rate/BUILD.md) · [JSON](rate/classification.json)
 
@@ -131,14 +139,14 @@ $$
 
 **v1.3.1:** v1.3.0의 331개 선언을 보존하고 38개 선언과 대조군 12쌍을 추가했다. 감사표의 85개 항목에는 반례와 대조 사례가 함께 들어 있다.
 
-[전체 색인](rate/INDEX.md) · [공리 의존성](rate/evidence/axioms.json) · [실행 기록](rate/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [v1.6.0 다운로드](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.6.0)
+[전체 색인](endogenous/INDEX.md) · [공리 의존성](endogenous/evidence/axioms.json) · [실행 기록](endogenous/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [v1.7.0 다운로드](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.7.0)
 
 ## 재현과 반증
 
 Git, Python 3.9 이상, Lean 4.19.0이 설치된 환경에서 연구 배포본을 검증한다.
 
 ```sh
-git clone --branch v1.6.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
+git clone --branch v1.7.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
 cd rcc-lean
 python3 verify.py
 ```

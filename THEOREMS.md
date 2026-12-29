@@ -1,5 +1,7 @@
 # Theorem index
 
+**[v1.7.0 · 634 stock declarations](endogenous/INDEX.md)** · [Axiom reports](endogenous/evidence/axioms.json) · [Dependency graph](endogenous/evidence/graph.json) · [Analytic theorem and three companion declarations](endogenous/Joint.lean) · [Analytic receipt](endogenous/evidence/joint.json)
+
 **[Stock index · 536 declarations in 79 modules](rate/INDEX.md)** · [Separate analytic targets](rate/math/VerifiedRate.lean) · [Types and ratings](rate/classification.json) · [Joint stock graph](rate/evidence/graph.json) · [Analytic log](rate/evidence/analytic.txt)
 
 **[v1.5.0 index · 481 declarations in 69 modules](stream/INDEX.md)** · [Lean types and current ratings](stream/classification.json) · [Joint graph](stream/evidence/graph.json) · [Proof log](stream/evidence/verification.txt)
