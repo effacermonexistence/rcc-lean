@@ -100,7 +100,7 @@ For the stated origin and full tree there is one code meeting every deadline iff
 \[
  U_0=K,\qquad U_{i+1}=\left\lfloor r_i U_i/b_i\right\rfloor.
 \]
-Through horizon $H$, use $D_H$ for target prefixes in a cell and the terminal condition $U_H\ge1$. The smallest preamble size for that horizon is $w_0$ from $w_H=1$, $w_i=\ceil{b_i w_{i+1}/r_i}$.
+Through horizon $H$, use $D_H$ for target prefixes in a cell and the terminal condition $U_H\ge1$. When the prefix hint fits, the least preamble size is $w_0$ from $w_H=1$, $w_i=\ceil{b_i w_{i+1}/r_i}$.
 
 \emph{Proof.} Count actual received histories inside a fixed target node. Each child needs $w_{i+1}$ histories and the children cannot share an extended history because a judgment is due. Each old history has only $r_i$ extensions. This proves the backward inequality by induction. Conversely assign every child-slot pair a distinct parent-slot and packet pair. Trace back from an arbitrary terminal slot. Reversing the construction decodes on time. The ceiling inequality and the forward floor inequality are equivalent over integers.
 
@@ -201,7 +201,7 @@ $H$ & $K_H(0)$ & $K_H(\mathrm{log})$ & $K_H(2\,\mathrm{log})$ & $H/d^*(H)$\\
 \midrule
 8 & 3 & 1 & 1 & $8/16$\\
 64 & 12 & 1 & 1 & $64/78$\\
-512 & 73 & 1 & 1 & $512/532$\\
+512 & 72 & 1 & 1 & $512/532$\\
 4096 & 593 & 1 & 1 & $4096/4122$\\
 \bottomrule
 \end{tabular}

@@ -85,6 +85,15 @@ def plots():
           [(i,str(i)) for i in range(0,13,2)],[(i,str(i)) for i in range(0,25,6)],24)
     return {'critical.csv':csvfile(rows),'frontier.csv':csvfile(frontier()),'critical.svg':c,'backlog.svg':q}
 
+def manuscript():
+    # Reconstruct every numerical row in section 08 from the integer oracle.
+    rows={r[0]:r for r in curves()[1:]}
+    def row(r):
+        return ' & '.join(map(str,r[:4]))+' & $'+str(r[0])+'/'+str(r[6])+'$'+chr(92)*2
+    paper=(ROOT.parent/'paper/sustainable.tex').read_text()
+    lines=paper.split('\\midrule\n',1)[1].split('\\bottomrule',1)[0].splitlines()
+    assert lines==[row(rows[i]) for i in [8,64,512,4096]],'table and oracle differ'
+
 def checks():
     clocks=0
     for n in range(9):
@@ -130,5 +139,6 @@ if __name__=='__main__':
         folder=Path(sys.argv[2]);folder.mkdir()
         for n,s in plots().items():(folder/n).write_bytes(s.encode())
     else:
+        manuscript()
         for n,s in plots().items():assert s.encode()==(ROOT/'figures'/n).read_bytes(),n
         print('Critical-rate plots and resource table: exact source match.')
