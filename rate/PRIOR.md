@@ -1,0 +1,43 @@
+# Second adversarial review · v1.6.0
+
+The central question is whether an earlier **theorem**, not merely a proof technique, gives the weighted lower bound for this fixed tree. This is a model-assisted literature and mathematical review. No outside referee, journal or institution has endorsed it.
+
+## Claim under review
+
+At depth t the fixed decision tree has Pₜ=3^floor(t log₃ 2) prefixes. We require exact, irrevocable decoding at every depth, on every admissible path. An anticipatory encoder can choose K initial messages and later send t+g(t) cumulative binary digits by depth t, with g nondecreasing, integer, g(0)=0. The claim is a **uniform** comparison of Kₕ(g) to 1+Σ_{t=1}^h 2⁻ᵍ⁽ᵗ⁾. Constants do not depend on g or h.
+
+| Candidate parent | Implication actually justified | Missing implication or falsifier |
+|---|---|---|
+| [Nairne §3–4, 2023](https://doi.org/10.1007/s10711-022-00745-z) | Read the event list in reverse to compute each finite optimum. For the reciprocal forward recurrence, normalization and the band give the old arithmetic criterion. The seed comparison uses only monotonicity and integer scaling. | A forward sequence theorem does not automatically apply to all reversed prefixes. A qualitative divergence conclusion does not give uniform finite rates. Example (1,2),(3,2) sends one to two forward and to one backward. |
+| [Balka–Keleti Theorem 7.7](https://arxiv.org/pdf/2308.02639#page=16) | With fixed overhead, binary and ternary Cantor sets of ratios 1/4 and 1/9 convert a code and a Lipschitz surjection in both directions up to bounded prefix overhead. This already rules out a constant K on the unaugmented infinite tree. | Does not distinguish K growing logarithmically from linearly. [Gáspár](https://arxiv.org/abs/2608.16471) treats commensurable similarity systems, not arbitrary nonstationary extra-bit schedules. |
+| [Barmpalias–Lewis-Pye, layered Kraft theorem 2.9](https://arxiv.org/pdf/1710.02092#page=12), [Shen](https://arxiv.org/abs/2304.04852) | Output prefixes give layered requests, each assigned a nonempty set of signal prefixes. Disjoint sibling assignments decode, and valid codes give assignments on used messages. Request weight with B preamble bits is 2⁻ᴮΣ(Pₜ/2ᵗ)2⁻ᵍ⁽ᵗ⁾. Choosing B makes weight ≤1 and yields the upper bound. | Weight ≤1 is sufficient, not necessary for every tree. The binary identity tree admits one slot at all horizons with g=0. It is the **specific** placement of ternary branches that yields the lower bound. |
+| [Barmpalias–Lewis-Pye on oracle redundancy](https://arxiv.org/abs/1606.07910) | The logarithmic threshold has a precedent. | A random oracle and a computable decoder are restrictions. A lower bound with them cannot automatically exclude a nonrandom code with arbitrary decoder. No equivalence asserted. |
+| [Matveev 2000](https://doi.org/10.1070/IM2000v064n06ABEH000314), [Bugeaud–Mignotte–Siksek form, related statement](https://arxiv.org/pdf/1707.07519#page=4), [Lean proof used here](https://github.com/jcobosmeta/lean-matveev-theorem/blob/75e0bc940574298e3fdd1cf77934328d544fe1ee/Matveev/StatementCheck.lean#L164) | Substitute exponents −n,a on rational bases 2,3, use a≤n≤2^(5s), and absorb the fixed constant to obtain Gap A. This is an exact theorem dependency. | A power-gap bound alone is not a density estimate for rounding events. The proof additionally needs factor complexity, integer residue uniqueness, weighted counting, and block amortization. No claim in the reverse direction. |
+| [Zero-error side-information coloring, Witsenhausen 1976](https://doi.org/10.1109/TIT.1976.1055607) | For each feasible plan, exact decoding is proper coloring; conversely define a decoder by common target. Sum over plans and use inclusion–exclusion. | An optimization over all plans, not a tractable generic closed scalar. No novelty claim for coloring, polynomial expansion or equivalence with exact decoding. |
+| [Wide-sense frameproof codes, Zhao–Zhang 2024](https://arxiv.org/abs/2402.05596), [binary separating systems](https://arxiv.org/abs/1010.5764), [minimal linear codes](https://arxiv.org/abs/2312.00885) | With one forbidden point the condition is exactly the outsider test. The cyclic construction for 30 is inherited. | A restriction on divisible or linear codes cannot give a lower bound on all nonlinear sets. Conversely 20 as a necessary length does not supply a construction at that length. |
+
+## What follows from the unweighted case alone?
+
+[Nairne's Oxford thesis, §§1.5–1.6, Question 1.27](https://ora.ox.ac.uk/objects/uuid%3A4dc87a3f-66a8-4072-a029-949924a2c476/files/dnk322f22z#page=29) asks about growth for a forward sequence. The separate [supplement in this repository](../nairne/README.md) treats the ordered tuple (3,3,2,2), including oscillation of the normalized forward sequence. Its [slots_linear](../nairne/Result.lean) gives the same linear *order* as `verifiedLinear` for the unaugmented deadline cost. The latter also follows by putting g=0 in the weighted estimate. Do not count this overlap twice. Conversely the weighted estimate is not an oscillation result for the forward sequence. Neither treatment determines the two limit constants.
+
+Here is a concrete reduction and its limit. Truncate a depth-h code at t≤h, choosing any extension of each prefix. Move its g(t) extra bits to the initial message and replay them when due. This is legal with anticipatory encoding, so
+
+$$
+K_h(g)\ \ge\ \max_{0\le t\le h} 2^{-g(t)}K_t(0).
+$$
+
+Substitution of the linear unweighted order yields the maximum of the weighted prefix lengths up to constant factors. For g(t)=⌈log₂(t+1)⌉ that maximum stays bounded, but the **sum** of weights grows as log h. Thus the reduction via prepayment by itself cannot recover even unboundedness at this critical schedule. The weighted proof must account for losses over multiple levels, not just the worst prefix. This tests one implication, not the impossibility of a different proof from existing results.
+
+## Attempts to break the proof
+
+1. **Quantifier swap.** The horizon-specific encoder may vary with h. The bound holds simultaneously for every schedule and every finite horizon, not just a single fixed g. The infinite statement in Lean says a common finite allowance suffices for all finite horizons. Taking one coherent infinite policy requires the separate compactness argument in [v1.5](../stream/README.md).
+2. **Transient information.** If a receiver may delay a decision until the end, Pₕ≤2ʰ and one initial signal suffices for g=0. This changes the problem.
+3. **Rare jumps.** An adversary can place every jump just before a profitable flat block. In the checked proof the incomplete block is purchased by a drop in the reserve, not assigned a positive rounding count. Consecutive jumps and a final truncated block are included.
+4. **Near coincidences of powers.** Oddness alone does not yield a polynomial rotation gap. The final theorem uses a verified two-logarithm bound rather than assuming finite irrationality measure.
+5. **Scope.** Neither integer separations nor the new analytic lane measure capability growth in an AI laboratory. No deployment or model experiment was undertaken for this follow-up.
+
+## Search limits and disposition
+
+The search extended the [previous index and forward-citation audit](../stream/PRIOR.md) through arXiv full-text and structural queries on hierarchical coding, constrained redundancy, tree embeddings, Cantor surjections, finite disagreement supports, acute sets, short minimal codes and formal logarithm bounds. The [previous citation snapshot](../stream/evidence/citations.json) is historical, not a new survey. [Karnik's hypercube study](https://math.mit.edu/research/highschool/primes/materials/2018/Karnik.pdf) concerns acute configurations. A result about arbitrary Euclidean acute sets such as [Gerencsér–Harangi](https://arxiv.org/abs/2612.04183) has a broader domain but a substantially different upper estimate. Neither supplied the missing exact value here. Search engines, bibliographic indexes, terminology and access are incomplete.
+
+Retain the fixed-tree **necessity and uniform order** as one provisional review candidate, not two discoveries. The independence audit did not produce an earlier theorem with the required implication; that is not proof of priority. The grid argument and the previously weaker finite obstruction do not regain their old N4 labels. For a decisive challenge provide the antecedent theorem, the tree and encoder map, distortion or cost preservation, and the same worst-path and deadline quantifiers. The [formal dependency](math/VerifiedRate.lean) is the relevant result for correctness; priority remains unresolved.

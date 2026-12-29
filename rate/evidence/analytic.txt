@@ -1,0 +1,52 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Pinned external proof closure: 160 source files, HeightPrelude + seven layers.
+Checked units below include nonfatal warnings; full source hashes in analytic.json.
+compiled RateCore (6 warnings)
+compiled Numeric (2 warnings)
+compiled Series (0 warnings)
+compiled HeightPrelude (0 warnings)
+compiled Layer0 (3 warnings)
+compiled Layer1 (4 warnings)
+compiled Layer2 (5 warnings)
+compiled Layer3 (2 warnings)
+compiled Layer4 (5 warnings)
+compiled Layer5 (11 warnings)
+compiled Layer6 (1 warnings)
+compiled VerifiedRate (0 warnings)
+
+Final joint module compiler output:
+RCC16.verifiedRate :
+  ∃ c,
+    0 < c ∧
+      ∀ (g : RCC16.Stream),
+        RCC16.Mono g →
+          g 0 = 0 →
+            ∀ (H : ℕ),
+              2 ^ g H * RCC16.messages g H ≤ RCC16.bill g H ∧ RCC16.bill g H ≤ c * (2 ^ g H * RCC16.messages g H)
+RCC16.exactThreshold (g : RCC16.Stream) (m : RCC16.Mono g) (z : g 0 = 0) :
+  (∃ K, ∀ (H : ℕ), RCC16.Fits g 0 H K) ↔ ∃ B, ∀ (H : ℕ), RCC16.mass g H H ≤ B * 2 ^ g H
+RCC16.verifiedLinear :
+  ∃ c,
+    0 < c ∧
+      ∀ (h : ℕ),
+        RCC14.Deadline.cost RCC14.Deadline.oddFan 0 h ≤ h + 1 ∧
+          h + 1 ≤ c * RCC14.Deadline.cost RCC14.Deadline.oddFan 0 h
+'Matveev.StatementCheck.two_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.Math.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.powerSpacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.verifiedRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.exactThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.verifiedLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+RCC16.realRate :
+  ∃ c,
+    0 < c ∧
+      ∀ (g : RCC16.Stream),
+        RCC16.Mono g →
+          g 0 = 0 →
+            ∀ (H : ℕ),
+              ↑(RCC16.messages g H) ≤ 1 + ∑ i ∈ Finset.range H, RCC16.term g i ∧
+                1 + ∑ i ∈ Finset.range H, RCC16.term g i ≤ ↑c * ↑(RCC16.messages g H)
+RCC16.infiniteBudget (g : RCC16.Stream) (m : RCC16.Mono g) (z : g 0 = 0) :
+  (∃ K, ∀ (H : ℕ), RCC16.Fits g 0 H K) ↔ Summable (RCC16.term g)
+'RCC16.realRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RCC16.infiniteBudget' depends on axioms: [propext, Classical.choice, Quot.sound]

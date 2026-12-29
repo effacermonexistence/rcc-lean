@@ -1,0 +1,198 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=0.97in,bottom=0.93in,left=1.05in,right=1.05in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{accent}{HTML}{8A264A}
+\definecolor{ink}{HTML}{172431}
+\definecolor{muted}{HTML}{45576A}
+\hypersetup{pdftitle={The Cost of Timely Evidence on a Fixed Branching Tree},pdfauthor={Ben Bae (OmarAGI); Lua (AI collaborator)},pdfsubject={A formal rate proof, noisy channels and a binary test bound, v1.6.0},linkcolor=accent,citecolor=accent,urlcolor=accent}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.7pt}
+\renewcommand{\arraystretch}{1.22}
+\setlength{\emergencystretch}{1.6em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{accent}\textbf{RCC}\quad\color{muted}The cost of timely evidence}
+\fancyhead[R]{\small\sffamily\color{muted}Research note \enspace 1.6.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}OmarAGI \enspace / \enspace Lean 4.19.0}
+\fancyfoot[R]{\footnotesize\sffamily\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\topic}[2]{\par{\small\sffamily\bfseries\color{accent}#1}\par\vspace{1pt}{\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\lead}[1]{\par{\sffamily\bfseries\color{ink}#1}\quad}
+\newcommand{\id}[1]{\texttt{\small #1}}
+\newcommand{\src}[2]{\par{\footnotesize\sffamily\color{muted}Lean\quad\href{https://github.com/effacermonexistence/rcc-lean/blob/v1.6.0/#1.lean}{\texttt{#1.lean}}\quad #2}\par}
+\newcommand{\yes}{\mathsf{true}}
+\newcommand{\no}{\mathsf{false}}
+\newcommand{\botv}{\bot}
+\newcommand{\Rset}{\mathcal R}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\done}{\hfill\(\square\)}
+\begin{document}
+\color{ink}
+\thispagestyle{plain}
+{\small\sffamily\bfseries\color{accent}RCC \enspace / \enspace OMAR AGI\hfill RESEARCH NOTE \enspace 1.6.0}
+\par\vspace{17pt}
+{\fontsize{26}{30}\selectfont\bfseries The Cost of Timely Evidence\\on a Fixed Branching Tree\par}
+{\large\color{muted}A formal rate proof, noisy channels and a binary test bound\par}
+\vspace{8pt}
+{\large\bfseries Ben Bae}\enspace{\sffamily OmarAGI}\par
+{\small\sffamily With Lua (AI collaborator)\enspace / \enspace 29 December 2026\enspace / \enspace
+\href{https://github.com/effacermonexistence/rcc-lean/tree/v1.6.0}{Source, proofs and data}}
+\par\noindent{\color{accent}\rule{\linewidth}{0.9pt}}
+\lead{Abstract}
+For one fixed tree, separate the number of possible verdicts from the evidence capacity required to communicate them at successive deadlines. The number of paths at each level fits the available bits. Still, when an earlier answer cannot be changed, finite overhead may not suffice. We give a Lean proof of the uniform cost law previously proved by hand, using a bound for two logarithms. In particular the initial alphabet grows linearly in the horizon without extra capacity. We give a separate finite formula for arbitrary report supports. Finally, we rule out 19 binary tests for the 1,000-value, one-hazard problem by a projection argument. The remaining interval is 20 to 30.
+
+\lead{Statement}
+Let $h$ be a finite horizon. Put $P_t=3^{\lfloor t\log_3 2\rfloor}$ and $b_t=P_{t+1}/P_t$. Let $g$ be any nondecreasing sequence of nonnegative integers with $g(0)=0$. A sender who knows the entire verdict history may choose one of $K$ initial messages. By time $t$ the sender can also transmit $t+g(t)$ bits. Every verdict prefix must be decoded exactly at its own deadline. The least number of initial messages satisfies, for a single constant $C$ independent of $g$ and $h$,
+\[
+\boxed{\displaystyle K_h(g)\ \le\ 1+\sum_{t=1}^h 2^{-g(t)}
+            \ \le\ C K_h(g).}
+\]
+All continuations are admissible. The receiver has no additional distinguishing information. Changing either condition can change the conclusion.
+
+\lead{Status}
+Sections 1--4 explain the formal arithmetic result. The communication interpretation, finite inclusion--exclusion, comparison of historical priority, and combinatorial counting in Sections 5--6 have distinct evidence. This paper is not a claim about the performance of a deployed verifier.
+\newpage
+\topic{01 \enspace / \enspace SLOT MODEL}{What exactly does a message buy?}
+
+At depth $t$ there are $P_t$ distinct verdict histories, each with $b_t$ possible children. Write $r_t=2^{1+g(t+1)-g(t)}$ for the extension count per signal prefix. A slot is a distinct transmitted prefix. Different verdict histories at a common deadline must use disjoint slots. With the terminal quota one, work backwards:
+\[
+w_h=1,\qquad w_t=\ceil{b_tw_{t+1}/r_t},\qquad K_h(g)=w_0.
+\]
+Necessity follows by counting the extensions of all slots at each node. Conversely give the children disjoint groups of the required size, then trace a terminal slot backwards to obtain each encoding. The prescient sender premise matters. This is the homogeneous case of the disjoint slot proof in the earlier study.
+\src{rate/lean/Schedule}{least, ordinary, live, bundle}
+
+\lead{The integer representation}
+Start with width one. At every step triple it if the result is at most $2^{t+1}$, otherwise keep it. Induction shows $P_t\le2^t<3P_t$, and at most one multiplication by three is possible on doubling the budget. Thus this recursion produces exactly the power of three in the statement. The code uses this integer specification, never a floating-point logarithm. Put $p_t=P_t/2^t$.
+
+\lead{Upper bound}
+For $e_t=r_tw_t-b_tw_{t+1}$ one has $0\le e_t<r_t$. The normalized quantity $Z_t=p_t w_t 2^{-g(t)}$ decreases by $p_t2^{-g(t)}e_t/r_t$. Its terminal value is at most $2^{-g(h)}$. The sum of the decrements thus gives
+\[
+ K_h(g)\le \sum_{t=0}^h 2^{-g(t)} .
+\]
+The formal proof clears denominators by powers of two. Summation starts at the beginning of a step in one calculation and at the end in another. The statement uses $g(0)=0$ exactly once to identify the leading term. The terminal inequality does not require a nonzero horizon.
+
+\lead{Why terminal coding is easier}
+When earlier outputs may be revised, $P_h\le2^h$ is already sufficient by enumeration. The obstruction concerns commitments. It is not a lower bound on the information content of a single binary verdict.
+\newpage
+\topic{02 \enspace / \enspace SPACING}{How close can two large counts be?}
+
+\lead{External mathematical input}
+We use the formal positive-real logarithm bound instantiated by \href{https://github.com/jcobosmeta/lean-matveev-theorem/blob/75e0bc940574298e3fdd1cf77934328d544fe1ee/Matveev/StatementCheck.lean}{Matveev.StatementCheck.two\_three}. For $3^a<2^n$, $0\le a\le n$ and $n\ge1$ the inputs are the integers $-n,a$. The rational non-equality follows from the strict power inequality, including $a=0$. There is a fixed positive $c_0$ with
+\[
+ \log(1-3^a2^{-n})>-c_0(1+\log n).
+\]
+If $n\le 2^{5s}$ and $s\ge1$, then $1+\log n\le7s\log 2$. Choose a natural $A>7c_0$. The resulting all-scale inequality is
+\[
+              2^n\le 2^{As}(2^n-3^a).
+\]
+This is the only logarithmic input to the discrete argument. It does not assert that the constants are useful for numerical estimation.
+\src{rate/math/Numeric}{dyadic}
+\src{rate/math/VerifiedRate}{powerSpacing discharges the premise}
+
+\lead{Local consequence}
+For $i<j$ at distance $n\le2^{5s}$, $p_j/p_i=3^a/2^n$ with $a\le n$. Equality to one is excluded by parity. If $p_i>p_j$, their difference is at least $1/(3\cdot2^{As})$. On a flat part of $g$, the quantity $p_tw_t$ cannot increase and decreases by at most $1/2$ per step. Equal positive endpoints are impossible when $p_i<p_j$. In the other direction equal large counts would force a drop exceeding the entire available drift.
+
+\lead{Few kinds of factor blocks}
+Order equal-length blocks by their starting $p_i$. At every partial length, the number of triples in the block with lower starting weight is at least that of the other block and differs by at most one. Indeed the scaled endpoints are both in $(1/3,1]$; changing the triple count by two is too large. The sum of the partial counts therefore takes at most $l+1$ values for length $l$. Equal sums imply equal partial counts and hence equal factor sequences.
+\src{rate/lean/Phases}{jumpOrder, areas, equalWords, catalogue}
+\newpage
+\topic{03 \enspace / \enspace FINITE PRESSURE}{Why a full block pays for its length}
+
+At the start of a flat interval the current multiplicity is $u$. Put $F=A+11$, $D=2F+2$ and $p=2D$ (a weight, not the normalized population $p_t$). For large $u$ select $s$ so that $2^{Fs}\le u<2^{F(s+1)}$ and take
+\[
+ l=Ds,\quad J=2(l+1)4^s,\quad W=Jl,\quad m=\lfloor s/p\rfloor .
+\]
+For $s\ge 2D(D+1)+2p+1$ the parameter inequalities give $W\le2^{5s}$, $W^2\le u$ and $3u<2^l$. If the interval contains $W$ ordinary steps, the $J$ disjoint blocks have distinct terminal multiplicities. Indeed the initial height is at least $u/3$ and the possible drop at most $W/2$. The remaining multiplicities are at least $3\cdot 2^{As} W+1$, so the spacing argument applies.
+\src{rate/lean/Parameters}{entropy, room, parameter}
+
+On such steps $e_t$ is a bit. Equal factor strings and equal error strings imply that the terminal difference is divisible by $2^l$: subtract the two recurrences and cancel the odd factors. Both endpoints are below $2^l$, so this implies equality. The $J$ block keys are therefore distinct.
+
+Give each error string with $j$ ones weight $p^{l-j}$. The total mass over the admissible factor strings and all error strings is at most $(l+1)(p+1)^l$. Since $(p+1)^D\le 2p^D$ and $p^m\le2^s$,
+\[
+                 2(l+1)(p+1)^l\le J p^{l-m}.
+\]
+At most half the keys can have at most $m$ ones. Thus $W$ is bounded by a fixed multiple of the number of nonzero residues. Small $u$ is handled by a fixed length: otherwise an all-zero residual run forces a positive endpoint to be zero by divisibility. These are integer inequalities for actual blocks, not assumptions about independent random rounding.
+\src{rate/lean/Chunks}{clockSpacing, segment, limits, many}
+\src{rate/lean/ScaleChoice}{lowCharge, chunk}
+
+This differs from the earlier hand proof. Instead of invoking a limiting density or summing a big-O remainder at each scale, it chooses a finite block directly from the current state.
+\newpage
+\topic{04 \enspace / \enspace AMORTIZATION}{What if the extra bits arrive just in time?}
+
+Late bursts in $g$ can interrupt an arbitrarily long series of nearly profitable blocks. They cannot be assigned the rounding counts of the blocks they interrupted. We pay for these interruptions from a separate reserve.
+
+\lead{Reserve}
+At level $j=g(i)$ write $q_j=2^{g(h)-j}$ and define
+\[
+ B_j=q_j2^{\lfloor j/2\rfloor}
+       \begin{cases}4&j\text{ even},\\6&j\text{ odd}.\end{cases}
+\]
+Whenever $j$ increases, the reserve decreases by at least $q_j2^{\lfloor j/2\rfloor}$. The height estimate gives $w_i\le 3K_h2^j$. A large-case block of length $W$ satisfies $W^2\le w_i$, hence $W\le 3K_h2^{\lfloor j/2\rfloor}$. A small-case block has a fixed length. A sufficiently large constant times $K_h B_j$ thus pays for the whole interrupted portion, and the terminal remainder fits the unspent reserve.
+
+\lead{Three cases}
+For an uninterrupted block spend the actual normalized height drop. If the level changes, spend the reserve drop instead. If the horizon ends first, use the remaining reserve. Induct on the remaining horizon. This proves the lower bound with one constant independent of $g,h$. Neither an upper bound on jump sizes nor a minimum spacing between them is required.
+\src{rate/lean/Credit}{reserveDrop, squeeze, flatCost}
+\src{rate/lean/Threshold}{purchase, advance, initial, shift, threshold}
+
+\lead{Consequences}
+The no-extra cost grows linearly in $h+1$. Initial bits cost $\log_2 h+O(1)$ for $h\ge1$. A common finite initial allowance works for every finite horizon exactly when $\sum_{t=1}^{\infty}2^{-g(t)}$ converges. For $g(t)=\lceil c\log_2(t+1)\rceil$, $c\ge0$, comparison with the p-series gives the cutoff $c>1$. This last specialization and the interpretation of one infinite code by compactness are mathematical corollaries, not additional Lean declarations.
+\src{rate/math/Series}{clear, sumIff, sandwich}
+\src{rate/math/VerifiedRate}{verifiedRate, realRate, verifiedLinear, infiniteBudget}
+\newpage
+\topic{05 \enspace / \enspace FINITE NOISE}{A closed formula without a tree recurrence}
+Fix a finite set of worlds, deadlines, actions, reports and allowed causal transmission plans. The reliable initial label depends only on an initial view $v$ with $n>0$ possible values. At each deadline all receiver-visible history is a single report. A fixed plan $f$ specifies the possible reports of each world. These possibilities must not depend separately on the numerical choice of the initial label. Impose zero error everywhere in the channel support.
+
+\lead{Conflict graph}
+For plan $f$, put an edge between the initial views of any two worlds that at some common deadline may give an identical report but require different actions. Retain loops. Writing $E_f$ for the edges and $\kappa(V,S)$ for the number of components including isolates, define
+\[
+ Z(k)=\sum_f \sum_{S\subseteq E_f}(-1)^{|S|}k^{\kappa(V,S)}.
+\]
+If $Z(n)=0$, no finite initial budget works. Otherwise
+\[
+                   K_*=\sum_{k=0}^{n-1}{\bf1}\{Z(k)=0\}.
+\]
+
+\lead{Proof}
+A shared initial color on an edge forces a decoding conflict. Conversely under a proper coloring all attainable triples of deadline, report and initial label determine a common answer. Define the decoder by that answer. For each edge subset, forcing equal colors at its endpoints leaves one free color per component. Inclusion--exclusion gives the number of proper colorings, zero for any loop. Summing counts feasible plan/color pairs. Feasibility is monotone and $n$ labels suffice if any plan is loop-free. Count the infeasible initial segment. \done
+\src{rate/lean/Noisy}{coloring, noLoops, finiteFormula; polynomial expansion by hand}
+
+This is a finite expression, not a polynomial-time claim. The same marginal capacities can permit full observation, allow a common erasure, or never permit distinction. No scalar formula in just the capacities distinguishes those cases. For probabilities or tolerated error one must also specify a channel law and objective. The \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.6.0/rate/CHANNELS.md}{supplement} gives the finite strategy formula and independent decoder-table checks.
+\newpage
+\topic{06 \enspace / \enspace BINARY TESTS}{A projection bound in dimension nineteen}
+For $V(1000,1,2)$ the raw values are binary words. For any three distinct words $x,y,z$, some coordinate must have $y=z\ne x$. Assume we have a subcode of $M=993$ such words of length 19. Let $s,e,b$ count singleton, empty and nonsingleton occupied projection patterns on a uniform nine-set. Let $t,a$ count singleton and nonsingleton occupied patterns on a uniform ten-set. Write $u=M-t$.
+
+\lead{Two couplings}
+For complementary sets every word is unique on at least one side, else two others would put it between them. Thus $\mathbb E(s+t)\ge M$. Alternatively extend a nine-set by a uniformly chosen missing coordinate. This also gives a uniform ten-set. Each singleton supplies one child and every larger fibre at most two, so $s+t+a+2e\le1024$ and $t\le512+b$.
+
+A fibre of size at least three contributes at least one to the deficit $1024-s-t$. A doubleton contributes two when unsplit, with probability at least $1/10$ unless the pair disagrees on all remaining coordinates. Each exceptional pair occurs for at most one nine-set. Therefore
+\[
+ \mathbb E b \le 5(1024-M)+\binom{M}{2}/\binom{19}{9}.
+\]
+For complementary sets again, a pair agreeing on ten coordinates differs on a set of size $d$ within the other nine. Neither endpoint can have a third word matching it on all $d$ coordinates. Thus $e\ge 2(2^{9-d}-1)$. If $e<30$ every such distance is at least five. In a fibre of size $l$ the pair distance sum is between $5l(l-1)/2$ and $9l^2/4$, giving $l\le10$. Hence $u\le10a$. If $e\ge30$, then $u\le512\le20e$. Combining,
+\[
+ M=\mathbb E(t+u)\le512+15(1024-M)+499500/92378 <993.
+\]
+This contradiction rules out length 19 and shorter. The inherited 30-test witness remains, hence $20\le V(1000,1,2)\le30$.
+\src{rate/lean/Cube}{geometric lemmas and arithmetic certificate; averaging by hand}
+
+The \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.6.0/rate/CUBE.md}{finite search} also excludes two natural shortening families even with an arbitrary replacement bit. It does not exclude all 29-coordinate constructions.
+\newpage
+\topic{07 \enspace / \enspace EVIDENCE}{Provenance and limitations}
+\lead{Two toolchains}
+The portable Lean 4.19.0 suite validates the elementary theorem conditional on a power gap, and preserves the earlier studies. The separate Lean 4.37.1 target combines those proof bodies with the exact logarithm bound. Only the latter supplies an unconditional result. The new proof uses a pinned version of Mathlib and a source-verified grouping of the external proof. See the \href{https://github.com/effacermonexistence/rcc-lean/blob/v1.6.0/rate/BUILD.md}{reproduction contract}. The compiler checks typed implications, not empirical fit, author credit or priority.
+
+\lead{Priority}
+The recurrence has a precedent in Nairne's Section 3. The upper estimate follows from layered Kraft coding. The infinite obstruction has a Cantor-space reduction. None of these comparisons, as established here, supplies the fixed-tree lower rate uniform over all additional-bit schedules. That remains a candidate for historical review, not an assertion of priority. The formula for finite noise uses ordinary coloring. No general conclusion about an inevitable bottleneck in intelligence follows.
+
+{\small
+\begin{thebibliography}{9}
+\bibitem{mat} E. M. Matveev. \href{https://doi.org/10.1070/IM2000v064n06ABEH000314}{An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II}. Izv. Math. 64, 1217--1269 (2000). Formal dependency: \href{https://github.com/jcobosmeta/lean-matveev-theorem/tree/75e0bc940574298e3fdd1cf77934328d544fe1ee}{jcobosmeta, Matveev in Lean 4}, revision 75e0bc9.
+\bibitem{nairne} P. S. Nairne. \href{https://doi.org/10.1007/s10711-022-00745-z}{Embeddings of trees, Cantor sets and solvable Baumslag--Solitar groups}. Geom. Dedicata 217, 13 (2023).
+\bibitem{bk} R. Balka and T. Keleti. \href{https://arxiv.org/abs/2308.02639}{Lipschitz images and dimensions}, Theorem 7.7 (2024).
+\bibitem{layer} G. Barmpalias and A. Lewis-Pye. \href{https://arxiv.org/abs/1710.02092}{Compression of data streams down to their information content}, Theorem 2.9 (preprint numbering).
+\bibitem{wit} H. Witsenhausen. \href{https://doi.org/10.1109/TIT.1976.1055607}{The zero-error side information problem and chromatic numbers} (1976).
+\bibitem{codes} Y. Zhao and X. Zhang. \href{https://arxiv.org/abs/2402.05596}{Improved upper bounds for wide-sense frameproof codes} (2024). V. Chubenko and S. Kurz. \href{https://arxiv.org/abs/2312.00885}{Divisible minimal codes} (2023).
+\end{thebibliography}
+}
+{\footnotesize Ben Bae: RCC concept and direction. Lua: AI-assisted proofs, implementation, literature comparison and writing. Omar AGI. Text CC BY 4.0; project code MIT. External dependencies retain their own terms.}
+\end{document}

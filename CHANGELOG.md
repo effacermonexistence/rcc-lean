@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.6.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.6.0) — 2026-12-29
+
+- Close the previously analytic gap with a verified external Matveev dependency and a separate Lean 4.37.1 target. Give the integer and real inequalities, linear specialization and summability criterion.
+- Preserve the prior Lean files and historical releases. Add 55 declarations to the 4.19.0 stock audit and 12 new rejection pairs. The stock count does not include Mathlib, Matveev or the separate analytic lane.
+- Add the finite nonrecursive channel expression, projection lower bound and obstructions for two restricted shortening families. No new inference experiment. No historical priority claim.
+
+- Include the separately contributed [Nairne supplement](nairne/README.md) unchanged. Its own [Lean 4.37.1 workflow](https://github.com/effacermonexistence/rcc-lean/actions/runs/52433960259) tests that supplement, not the weighted analytic theorem.
+
 ## [1.5.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.5.0) — 2026-12-29
 
 - Re-audit both previous N4 entries. Prove the exact reversed recurrence, initial-value invariance for Nairne's arithmetic question, the reciprocal forward criterion, and a stronger all-scale finite bound. Preserve historical assessments in place.

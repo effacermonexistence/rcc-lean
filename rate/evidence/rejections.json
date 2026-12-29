@@ -1,0 +1,14 @@
+{
+  "color-value": "RateNo.lean:81:56: error: type mismatch\n  this\nhas type\n  Noise.emptyCount (fun k => 4 ≤ k) 8 = 4 : Prop\nbut is expected to have type\n  ¬Noise.emptyCount (fun k => 4 ≤ k) 8 = 4 : Prop\n",
+  "constant-charge": "RateNo.lean:81:42: error: type mismatch\n  this\nhas type\n  bill (fun x => 0) 6 = 7 : Prop\nbut is expected to have type\n  ¬bill (fun x => 0) 6 = 7 : Prop\n",
+  "dyadic-shift": "RateNo.lean:81:33: error: type mismatch\n  this\nhas type\n  bill id 3 = 15 : Prop\nbut is expected to have type\n  ¬bill id 3 = 15 : Prop\n",
+  "early": "RateNo.lean:81:65: error: type mismatch\n  this\nhas type\n  messages (fun i => if i = 0 then 0 else 2) 8 = 1 : Prop\nbut is expected to have type\n  ¬messages (fun i => if i = 0 then 0 else 2) 8 = 1 : Prop\n",
+  "eight-stages": "RateNo.lean:81:46: error: type mismatch\n  this\nhas type\n  messages (fun x => 0) 8 = 3 : Prop\nbut is expected to have type\n  ¬messages (fun x => 0) 8 = 3 : Prop\n",
+  "five-stages": "RateNo.lean:81:46: error: type mismatch\n  this\nhas type\n  messages (fun x => 0) 5 = 2 : Prop\nbut is expected to have type\n  ¬messages (fun x => 0) 5 = 2 : Prop\n",
+  "late": "RateNo.lean:81:65: error: type mismatch\n  this\nhas type\n  messages (fun i => if i < 8 then 0 else 2) 8 = 2 : Prop\nbut is expected to have type\n  ¬messages (fun i => if i < 8 then 0 else 2) 8 = 2 : Prop\n",
+  "reduction": "RateNo.lean:81:38: error: type mismatch\n  this\nhas type\n  (∃ a, Gap a) → Rate : Prop\nbut is expected to have type\n  ¬((∃ a, Gap a) → Rate) : Prop\n",
+  "sparse-threshold": "RateNo.lean:81:42: error: type mismatch\n  this\nhas type\n  0 < window 1 (cutoff 1) : Prop\nbut is expected to have type\n  ¬0 < window 1 (cutoff 1) : Prop\n",
+  "strong-pair": "RateNo.lean:81:53: error: type mismatch\n  this\nhas type\n  ∀ (n : Nat), 10 * n * (n - 1) ≤ 9 * n * n → n ≤ 10 : Prop\nbut is expected to have type\n  ¬∀ (n : Nat), 10 * n * (n - 1) ≤ 9 * n * n → n ≤ 10 : Prop\n",
+  "zero-jump": "RateNo.lean:81:32: error: type mismatch\n  this\nhas type\n  jumps 0 1 = 0 : Prop\nbut is expected to have type\n  ¬jumps 0 1 = 0 : Prop\n",
+  "zero-stage": "RateNo.lean:81:46: error: type mismatch\n  this\nhas type\n  messages (fun x => 0) 0 = 1 : Prop\nbut is expected to have type\n  ¬messages (fun x => 0) 0 = 1 : Prop\n"
+}

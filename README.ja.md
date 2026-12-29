@@ -8,6 +8,14 @@
 
 **Ben Bae**（OmarAGI）· **Lua**（AI 共同作業者）· [技術報告 v1.4.0 · 英語版 PDF](paper/rcc.pdf) · [理論の解説](RCC.ja.md) · [検証方法](REPRODUCE.md)
 
+## v1.6.0 · 期限内の検証に必要な情報量
+
+指定した分岐木の加重評価と級数の条件を Lean 4.37.1 と Matveev の形式証明で検証する。従来の Lean 4.19.0 では整数部分を検証する。1,000 語の問題は **20～30** に改善したが、最適値と先取性は未確定。
+
+[Paper · PDF](paper/rate.pdf) · [한국어](rate/KOREAN.md) · [Lean](rate/math/VerifiedRate.lean) · [Compiler output](rate/evidence/analytic.txt) · [Build](rate/BUILD.md) · [Priority](rate/PRIOR.md) · [Noise](rate/CHANNELS.md) · [20–30](rate/CUBE.md) · [Release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.6.0)
+
+関連する証明：[Nairne の数列と追加ビットがない場合](nairne/README.md)。加重評価はこの木で累積追加ビット数が減少しないすべての日程に適用できる。
+
 ## v1.5.0 · 先行研究との比較で何が残ったか
 
 同じ整数演算が木の埋め込みの研究に存在した。正の整数の初期値を変えても有界性は変わらないことを Lean で確認した。特定の木で必要な初期メッセージ数が期間に比例することは手計算による証明である。ローカルモデルはすべて保留した。歴史的先取性は未確定。
@@ -113,7 +121,9 @@ $$
 
 ## Lean による検証
 
-**Lean 4.19.0 · 69 モジュール · 重複を除いた公開定理宣言 481 件。** 補題や反例を含む宣言数であり、独自の発見の数ではありません。
+**Lean 4.19.0 · 79 モジュール · 重複を除いた公開定理宣言 536 件。** 補題や反例を含む宣言数であり、独自の発見の数ではありません。
+
+**v1.6.0:** 481 + 55 = 536 (Lean 4.19.0) · [Lean 4.37.1](rate/BUILD.md) · [JSON](rate/classification.json)
 
 **v1.5.0:** 443 + 38 = 481 · [N0–N5](stream/PRIOR.md) · [JSON](stream/classification.json)
 
@@ -121,14 +131,14 @@ $$
 
 **v1.3.1:** v1.3.0 の 331 件を維持し、38 件の宣言と 12 組の対照試験を追加しました。監査表の 85 項目には対照例も含まれ、すべてが反例という意味ではありません。
 
-[全宣言の索引](stream/INDEX.md) · [公理への依存](stream/evidence/axioms.json) · [ビルド記録](stream/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [v1.5.0 を入手](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.5.0)
+[全宣言の索引](rate/INDEX.md) · [公理への依存](rate/evidence/axioms.json) · [ビルド記録](rate/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [v1.6.0 を入手](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.6.0)
 
 ## 再現と反証
 
 Git、Python 3.9 以上、Lean 4.19.0 を用意し、固定した研究リリースを検証します。
 
 ```sh
-git clone --branch v1.5.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
+git clone --branch v1.6.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
 cd rcc-lean
 python3 verify.py
 ```

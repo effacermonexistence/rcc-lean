@@ -8,6 +8,14 @@
 
 **Ben Bae** (OmarAGI) · **Lua** (IA collaboratrice) · [Rapport technique v1.4.0 · PDF en anglais](paper/rcc.pdf) · [Théorie](RCC.fr.md) · [Vérification](REPRODUCE.md)
 
+## v1.6.0 · Quelle information doit arriver à temps ?
+
+Pour un arbre fixé, la preuve Lean 4.37.1 de la borne pondérée et du critère de convergence utilise le théorème de Matveev. Lean 4.19.0 contrôle séparément la partie entière. Le cas de 1 000 valeurs passe à **20–30** tests ; optimum et priorité restent à établir.
+
+[Paper · PDF](paper/rate.pdf) · [한국어](rate/KOREAN.md) · [Lean](rate/math/VerifiedRate.lean) · [Compiler output](rate/evidence/analytic.txt) · [Build](rate/BUILD.md) · [Priority](rate/PRIOR.md) · [Noise](rate/CHANNELS.md) · [20–30](rate/CUBE.md) · [Release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.6.0)
+
+Preuve connexe : [la suite de Nairne et le cas sans bits supplémentaires](nairne/README.md). Le résultat pondéré couvre tout calendrier où le nombre cumulé de bits supplémentaires ne décroît pas sur cet arbre.
+
 ## v1.5.0 · Que reste-t-il après comparaison ?
 
 La récurrence existe déjà dans la littérature sur les arbres. Lean confirme que tout entier initial positif donne le même verdict de bornitude. Pour un arbre fixé, la croissance linéaire du nombre de messages initiaux est démontrée sur papier. Le modèle local a toujours choisi de différer. La priorité historique reste à établir.
@@ -113,7 +121,9 @@ Une tâche précise peut rester parfaitement soluble si les différences cachée
 
 ## Vérification dans Lean
 
-**Lean 4.19.0 · 69 modules · 481 déclarations publiques de théorèmes distinctes**, y compris les lemmes et contre-exemples. Ce nombre ne mesure pas la nouveauté.
+**Lean 4.19.0 · 79 modules · 536 déclarations publiques de théorèmes distinctes**, y compris les lemmes et contre-exemples. Ce nombre ne mesure pas la nouveauté.
+
+**v1.6.0:** 481 + 55 = 536 (Lean 4.19.0) · [Lean 4.37.1](rate/BUILD.md) · [JSON](rate/classification.json)
 
 **v1.5.0:** 443 + 38 = 481 · [N0–N5](stream/PRIOR.md) · [JSON](stream/classification.json)
 
@@ -121,14 +131,14 @@ Une tâche précise peut rester parfaitement soluble si les différences cachée
 
 **v1.3.1:** Les 331 déclarations de la v1.3.0 sont conservées. Cette correction ajoute 38 déclarations et 12 paires de contrôles. Les 85 entrées du registre comprennent aussi des cas témoins.
 
-[Index complet](stream/INDEX.md) · [Dépendances axiomatiques](stream/evidence/axioms.json) · [Journal de compilation](stream/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [Télécharger la v1.5.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.5.0)
+[Index complet](rate/INDEX.md) · [Dépendances axiomatiques](rate/evidence/axioms.json) · [Journal de compilation](rate/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [Télécharger la v1.6.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.6.0)
 
 ## Reproduire ou contester un résultat
 
 Avec Git, Python 3.9 ou une version ultérieure et Lean 4.19.0, vérifiez la version figée de l’étude :
 
 ```sh
-git clone --branch v1.5.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
+git clone --branch v1.6.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
 cd rcc-lean
 python3 verify.py
 ```

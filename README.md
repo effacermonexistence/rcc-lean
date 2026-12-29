@@ -8,6 +8,14 @@
 
 **Ben Bae** (OmarAGI) · **Lua** (AI collaborator) · [Technical report v1.4.0 · PDF](paper/rcc.pdf) · [Theory](RCC.md) · [Verify](REPRODUCE.md)
 
+## v1.6.0 · How much evidence must arrive on time?
+
+For the fixed branching schedule the full weighted cost inequality and its summability criterion now have a Lean 4.37.1 proof with a pinned Matveev dependency. The separate 4.19.0 regression suite checks the elementary reduction. An independent projection argument narrows the 1,000-value test count to **20–30**, not an exact optimum. No new model study or priority claim.
+
+[Paper · PDF](paper/rate.pdf) · [한국어](rate/KOREAN.md) · [Lean](rate/math/VerifiedRate.lean) · [Compiler output](rate/evidence/analytic.txt) · [Build](rate/BUILD.md) · [Priority](rate/PRIOR.md) · [Noise](rate/CHANNELS.md) · [20–30](rate/CUBE.md) · [Release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.6.0)
+
+Related proof: [Nairne’s forward sequence and the zero-extra-bit case](nairne/README.md). The weighted result covers every nondecreasing extra-bit schedule on this tree.
+
 ## v1.5.0 · What survives the priority audit?
 
 The integer recurrence already appears in work on tree embeddings. We prove that its boundedness is independent of a positive initial seed, answering a question printed by Nairne. A separate hand proof closes the previous logarithmic gap for one deadline tree: the initial message count grows linearly with the horizon. The local model held every time; it did not realize the channel advantage. Neither formal correctness nor a bounded search establishes priority.
@@ -115,7 +123,9 @@ A specific task can remain solvable if hidden distinctions do not matter. With m
 
 ## Lean verification
 
-**Lean 4.19.0 · 69 modules · 481 distinct public theorem declarations**, including supporting lemmas and countermodels. The count is not a measure of novelty.
+**Lean 4.19.0 · 79 modules · 536 distinct public theorem declarations**, including supporting lemmas and countermodels. The count is not a measure of novelty.
+
+**v1.6.0:** 481 + 55 = 536 (Lean 4.19.0) · [Lean 4.37.1](rate/BUILD.md) · [JSON](rate/classification.json)
 
 **v1.5.0:** 443 + 38 = 481 · [N0–N5](stream/PRIOR.md) · [JSON](stream/classification.json)
 
@@ -123,14 +133,14 @@ A specific task can remain solvable if hidden distinctions do not matter. With m
 
 **v1.3.1:** The 331 declarations from v1.3.0 remain intact. This correction adds 38 declarations and 12 paired controls. The 85 audit entries are cases and controls, not 85 refutations.
 
-[All declarations](stream/INDEX.md) · [Axiom reports](stream/evidence/axioms.json) · [Build log](stream/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [Download v1.5.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.5.0)
+[All declarations](rate/INDEX.md) · [Axiom reports](rate/evidence/axioms.json) · [Build log](rate/evidence/verification.txt) · [GitHub Actions](https://github.com/effacermonexistence/rcc-lean/actions/workflows/verify.yml) · [Download v1.6.0](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.6.0)
 
 ## Reproduce or challenge a result
 
 With Git, Python 3.9+ and Lean 4.19.0 installed, check the frozen research release:
 
 ```sh
-git clone --branch v1.5.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
+git clone --branch v1.6.0 --depth 1 https://github.com/effacermonexistence/rcc-lean.git
 cd rcc-lean
 python3 verify.py
 ```

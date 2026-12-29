@@ -1,11 +1,13 @@
 # Reproduce the results
 
+**For the full weighted theorem use [the separate analytic build](rate/BUILD.md).** The stock verifier below is offline and does not include the Matveev library.
+
 ## 1. Get the artifact
 
-The [scope audit](scope/README.md) separates seven propositions. Use the [v1.5.0 release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.5.0) or the following command. No GitHub login is required.
+The [scope audit](scope/README.md) separates seven propositions. Use the [v1.6.0 release](https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.6.0) or the following command. No GitHub login is required.
 
 ```sh
-git clone --depth 1 --branch v1.5.0 https://github.com/effacermonexistence/rcc-lean.git
+git clone --depth 1 --branch v1.6.0 https://github.com/effacermonexistence/rcc-lean.git
 cd rcc-lean
 git rev-parse HEAD
 ```
@@ -22,15 +24,19 @@ python3 verify.py
 # If needed instead: python3 verify.py --lean /absolute/path/to/bin/lean
 ```
 
-The verifier checks the embedded manifests and original ZIP, deduplicates the three shared modules by name and digest, and compiles in dependency order with warnings treated as errors. It first checks the original 16 modules and 77 public declarations, then the nine semantic-fidelity modules, then 21 observer and causal modules. The scope pass adds four modules. The final import checks all 481 distinct public declarations in 69 modules after the 12 reduction and seven stream modules with `#print axioms` and a separate Lean environment reader. The explicit allowed list is `propext`, `Classical.choice`, `Quot.sound`. This is not an assertion that all proofs are constructive. See [Lean's discussion of axioms](https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/). No `sorry`, declared project axioms, or native-decision proofs are used.
+The verifier checks the embedded manifests and original ZIP, deduplicates the three shared modules by name and digest, and compiles in dependency order with warnings treated as errors. It first checks the original 16 modules and 77 public declarations, then the nine semantic-fidelity modules, then 21 observer and causal modules. The scope pass adds four modules. The final import checks all 536 distinct public declarations in 79 stock modules after the 12 reduction, seven stream and ten rate modules with `#print axioms` and a separate Lean environment reader. The explicit allowed list is `propext`, `Classical.choice`, `Quot.sound`. This is not an assertion that all proofs are constructive. See [Lean's discussion of axioms](https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/). No `sorry`, declared project axioms, or native-decision proofs are used.
 
 An invalid temporary theorem exercises the negative control: two routes cannot be served with one retained symbol and one equality probe. Its arithmetic goal must be rejected. The positive proof of the general bound is checked separately. Expect exit code 0 and this final line:
 
 ```text
-PASS: v1.5.0 | 481 declarations, independent reductions, deadline costs, controls and offline replays
+PASS: v1.6.0 | 536 stock declarations, conditional rate and all controls; full analytic lane separate
 ```
 
-[Joint output](stream/evidence/verification.txt) records this run. Release checksums are separate from Lean verification. For a deliberate scratch edit, use `python3 verify.py --experiment` on a copy. It skips the initial historical manifest pass but still checks the joint graph, types, source digests, controls and finite tests. For modified hypotheses compile standalone modules separately. Do not describe scratch results as verification of the frozen version.
+[Joint output](rate/evidence/verification.txt) records this run. Release checksums are separate from Lean verification. For a deliberate scratch edit, use `python3 verify.py --experiment` on a copy. It skips the initial historical manifest pass but still checks the joint graph, types, source digests, controls and finite tests. For modified hypotheses compile standalone modules separately. Do not describe scratch results as verification of the frozen version.
+
+### Rate pass (v1.6.0)
+
+[Stock index](rate/INDEX.md) · [Stock graph](rate/evidence/graph.json) · [Analytic proof](rate/math/VerifiedRate.lean). The stock audit checks 86 rejection controls, preserving all 74 earlier ones. The analytic target discharges the spacing input on the later toolchain. Use `python3 -B rate/cube.py` and `python3 -B rate/noise_check.py` for the two finite checks. These do not use models.
 
 ### Deadline pass (v1.5.0)
 
@@ -175,3 +181,5 @@ From the root, run `cd paper && tectonic --untrusted rcc.tex`. The release PDF w
 For the accompanying paper run `cd paper && tectonic --untrusted rsi.tex` from the repository root. PDF container metadata need not be bit-reproducible.
 
 Build the 1.5.0 paper with `cd paper && tectonic --untrusted stream.tex`. The two earlier PDFs are preserved at version 1.4.0.
+
+Build the 1.6.0 paper with `cd paper && tectonic --untrusted rate.tex`. Previous PDFs remain unchanged.

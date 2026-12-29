@@ -135,8 +135,13 @@ def run():
         final=latest(d,lean,env,corrected,ALLOWED)
         from stream.check import verify as stream_verify
         extended=stream_verify(d,lean,env,final,ALLOWED)
+        from rate.check import verify as rate_verify
+        rate_result=rate_verify(d,lean,env,extended,ALLOWED)
         if args.export_audit:
             args.export_audit.mkdir(parents=True,exist_ok=False)
+            for key,value in rate_result.items():
+                (args.export_audit/('rate-'+key+'.json')).write_text(
+                    json.dumps(value,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
             for key,value in extended.items():
                 (args.export_audit/('stream-'+key+'.json')).write_text(
                     json.dumps(value,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
@@ -182,9 +187,9 @@ def run():
             print('Offline pilot replay:',arm,'correct per 16 at k=8,4,2,1:',scores)
     sys.stdout.flush()
     subprocess.run([sys.executable,'-B',str(ROOT/'experiments/verify14.py')],cwd=ROOT,check=True)
-    for f in ['stream/enumerate.py','experiments/deadlines/pilot.py']:
+    for f in ['stream/enumerate.py','experiments/deadlines/pilot.py','rate/cube.py','rate/noise_check.py']:
         subprocess.run([sys.executable,'-B',str(ROOT/f)],cwd=ROOT,check=True)
-    print('PASS: '+('scratch experiment only' if args.experiment else 'v1.5.0 | 481 declarations, independent reductions, deadline costs, controls and offline replays'))
+    print('PASS: '+('scratch experiment only' if args.experiment else 'v1.6.0 | 536 stock declarations, conditional rate and all controls; full analytic lane separate'))
 
 if __name__=='__main__':
     run()

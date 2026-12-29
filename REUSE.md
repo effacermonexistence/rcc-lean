@@ -1,4 +1,4 @@
-# Reuse and attribution · v1.5.0
+# Reuse and attribution · v1.6.0
 
 **Ben Bae · Lua (AI collaborator) · Omar AGI**
 
@@ -16,7 +16,7 @@ The split follows the material, including inside archived copies. The paper and 
 
 **Paper and explanations.** Preserve attribution and notices, link the source and license, and indicate changes. Suggested credit:
 
-> Ben Bae · Lua (AI collaborator) · Omar AGI. *Integer Rounding at Verification Deadlines*, v1.5.0. [Source](https://github.com/effacermonexistence/rcc-lean/tree/v1.5.0) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: [describe any modifications].
+> Ben Bae · Lua (AI collaborator) · Omar AGI. *The Cost of Timely Evidence on a Fixed Branching Tree*, v1.6.0. [Source](https://github.com/effacermonexistence/rcc-lean/tree/v1.6.0) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: [describe any modifications].
 
 This is an example, not an additional license restriction. No endorsement is implied. For academic citations see [CITATION.cff](CITATION.cff) and [references.bib](references.bib).
 
@@ -27,3 +27,5 @@ This is an example, not an additional license restriction. No endorsement is imp
 **Lua (AI collaborator)** — assisted in mathematical formalization, Lean proof construction, counterexamples, literature comparison, computational checks, writing and packaging. Lua is identified by role rather than as a human investigator, legal rights holder or independent reviewer.
 
 **Omar AGI** is the project credit; the affiliation in citation metadata is written **OmarAGI**. Credit is distinct from the formal validity of the statements.
+
+The optional analytic build downloads or uses external libraries under their own licenses. The Matveev dependency is Apache-2.0. Only the build procedure, pins and digests, not the bundled upstream source or compiled library, are distributed here.

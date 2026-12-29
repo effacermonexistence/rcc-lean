@@ -1,0 +1,112 @@
+{
+  "checked_at": "2026-12-29T02:51:52.637373+00:00",
+  "toolchain": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "toolchain_zip_sha256": "9a8b6e4ada5a92736a48dbb841fe7ce8a87a716adaa1b55cf84734e6c73f409d",
+  "upstream": "75e0bc940574298e3fdd1cf77934328d544fe1ee",
+  "upstream_files": 160,
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "mathlib_and_support_cache_files": 3905,
+  "inputs": [
+    {
+      "name": "RateCore",
+      "source_sha256": "d244772744164b4177de694ce82665aa700fa4b2f26e19c721b8344616977da7",
+      "local_olean_sha256": "a35fd78f4fae75df8c1cdd4925d72c725c1f62fa2f73d6361299fae3ca12e1be",
+      "bytes": 518664,
+      "warnings": 6,
+      "local_log_sha256": "8125830cf0aa8dc4ddb995f7462a6096e8b6c49d29abb16501d45a7c4710cf0c"
+    },
+    {
+      "name": "Numeric",
+      "source_sha256": "7db76b172bad8f9f1159d079003c79441b2266eafbbecbc87ae093a2505375f1",
+      "local_olean_sha256": "c2ebbb02983600e59dcfd345d8a876df1c0335c0a3d890cf14083b577a46e099",
+      "bytes": 21512,
+      "warnings": 2,
+      "local_log_sha256": "874e5ad6198972790048254eedfb1646d1d205c67e5e7843be982a375e81aa2b"
+    },
+    {
+      "name": "Series",
+      "source_sha256": "0990d1e2180b02d65f841f012f2d3b49807be6eb87b9a7b8f298e12737c29d74",
+      "local_olean_sha256": "abf09ff724cc20558c78db72f63631464011ab151f15f313e995c08b2115bf43",
+      "bytes": 20568,
+      "warnings": 0,
+      "local_log_sha256": "f25e198889d45ccd34c568e22b7548e309bbc70f72347f74856521d0901c7c0d"
+    },
+    {
+      "name": "HeightPrelude",
+      "source_sha256": "0380f72eec932d4d49f39ed7fc54e45688d3c43ea4a4cffe71cc885270e3a30c",
+      "local_olean_sha256": "617a5ba2e7cb2fba634f8599c67578f8afbc639921345b8598b98ff83ec6ddaf",
+      "bytes": 43664,
+      "warnings": 0,
+      "local_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "Layer0",
+      "source_sha256": "093a3d285c730befea2f7c7299e00d0e77c96be74f8b97c6785db3f3b23e03cc",
+      "local_olean_sha256": "e19af1c8709fd54e554a76a2126a869461bfb7be039fd79ac709644e14bbaebf",
+      "bytes": 774464,
+      "warnings": 3,
+      "local_log_sha256": "2fa74f1ecd1aa71675ba0fa9bcfe02e74de615dee001f9bb896e9ffac350c88a"
+    },
+    {
+      "name": "Layer1",
+      "source_sha256": "02c950ca90bb678a9b33ec0837c28d9a8032a19b9a70c9f8197ae76e63096165",
+      "local_olean_sha256": "ea7b3cb191b29f07ed27cdc8fa464d71fbfa4ba8707c3fb660f6e618d5dfed6a",
+      "bytes": 975352,
+      "warnings": 4,
+      "local_log_sha256": "6cfa70dc965df0187f70c350d282f0de984c6981b39799ade704be8fcc3f93a6"
+    },
+    {
+      "name": "Layer2",
+      "source_sha256": "8a85173ad5c347f2bdba80d9ca9f9cc40c20c8801243863d37ebacf0e4742ebe",
+      "local_olean_sha256": "25f57d0889603085fd6bc45ff40f270812b1c643e7b3c2083e648e784f7e5337",
+      "bytes": 1303152,
+      "warnings": 5,
+      "local_log_sha256": "cbfe0df70bc197e7bf18a38267231999c34f3c1b4eae586f735adba34a0a99b2"
+    },
+    {
+      "name": "Layer3",
+      "source_sha256": "1ca9b79ba910a80114d900e86c2a8e0e893bc38674f9e5235c90ca9c160df088",
+      "local_olean_sha256": "5183456ecf35f3d0847d403bc93347656aa96904b354cc2088e58aee0405b978",
+      "bytes": 749736,
+      "warnings": 2,
+      "local_log_sha256": "ebd85ae0ef683de416390b61f87cc1211e9362521ac16c0f00561a527c9f52c2"
+    },
+    {
+      "name": "Layer4",
+      "source_sha256": "a39bf489618dcc78c0b54ec41c0dd7a22afe617c4ff40864858f34fd3adadb7b",
+      "local_olean_sha256": "d1aa1cd341c0dd40b4fca86cee2b460763f14abafe94461991d2fe2ad5d4439e",
+      "bytes": 733264,
+      "warnings": 5,
+      "local_log_sha256": "fa27a6912e0d603cf75254e54f1c55f14f2c1b632f90b5a4e05714410f56346e"
+    },
+    {
+      "name": "Layer5",
+      "source_sha256": "7ef031580a3c26fde8ea6054d7aa0d51c946c3f5e70ce1cc3bbb3dde363ef8d0",
+      "local_olean_sha256": "28edba804f409e61b358444d171509442429ffddd4918a2f45428e707cd88c23",
+      "bytes": 837120,
+      "warnings": 11,
+      "local_log_sha256": "ea4732cd17a5cf08c8d25d6e04f60ca67b6cb5f9cd65e5b66a907e7f0d53c836"
+    },
+    {
+      "name": "Layer6",
+      "source_sha256": "4b9d4fd6f5465e2f8b01531289ef5fd03affdde5eab64eb63db2716dc929820b",
+      "local_olean_sha256": "0b68f1fc78cf7588ee6242d474f4add3e70e02210ea98c5b3b59e474b8e70cd0",
+      "bytes": 319392,
+      "warnings": 1,
+      "local_log_sha256": "2659d224e6f2f0c23e316580c9dacb4c9573bbb228a9dca7160502fb054cf5c7"
+    },
+    {
+      "name": "VerifiedRate",
+      "source_sha256": "72a87fef80318c04c9b0b7b7a64d3ad86af7c67544b64b142a3ec525ed63bd26",
+      "local_olean_sha256": "870c16122471de8cd325767b0a82574e86e87059e5a8566de4f2d42b35cb1b0f",
+      "bytes": 18192,
+      "warnings": 0,
+      "local_log_sha256": "b5b599dacefd39d8fa19785fe5a70fec3e74b021f824b0a222583ef597359310"
+    }
+  ],
+  "raw_final_stdout_sha256": "b5b599dacefd39d8fa19785fe5a70fec3e74b021f824b0a222583ef597359310",
+  "receipt_sha256": "56a83e2a0f653b52d870c3eb30442397c9ac52ffee0899b11c2ddf54605d33c8",
+  "claim": "Closed uniform inequality and summability for the specified finite-horizon costs; not historical priority or an empirical test.",
+  "mode": "Local Apple ARM. Pinned trusted libraries. No re-export of external source. Grouped proof elaboration, not the upstream default target.",
+  "status": "PASS"
+}

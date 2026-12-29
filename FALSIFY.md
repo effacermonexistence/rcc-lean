@@ -1,5 +1,9 @@
 # How to challenge this research
 
+## Weighted bounds and noisy channels · v1.6.0
+
+[Formal assumptions](rate/README.md) · [Analytic proof](rate/math/VerifiedRate.lean) · [Build](rate/BUILD.md) · [Binary projection inequalities](rate/CUBE.md) · [Channel formula](rate/CHANNELS.md). For a rate challenge preserve the original fanout schedule, initial label and deadlines. A single finite result does not disprove existence of a uniform but unspecified comparison constant. To challenge the binary bound, supply a family satisfying all outsider constraints or identify a particular invalid step in the projection count. Noise-law comparisons require identical success criteria.
+
 ## Arithmetic, coding and deadlines · v1.5.0
 
 [Compare the precise reductions](stream/PRIOR.md). A violation of the initial-value result must give a positive integer seed and the same event list. The zero exception is already a control. For the finite bound give the fanout schedule, prefix counts, horizon, allowable initial messages, and integral assignment. For the hand theorem check the local spacing and block estimate before the summation; the formal result is deliberately narrower. [Falsifiers and limits](stream/README.md) · [Controls](stream/controls.json)
