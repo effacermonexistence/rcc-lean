@@ -1,0 +1,102 @@
+Reveal.Tree.swap {I : Type} [DecidableEq I] (t : Reveal.Tree I) (n : I → Nat) (i : I) (h : Nat) :
+  t.wins (Reveal.Tree.give i n) (h + 1) → t.wins (Reveal.Tree.trim 1 n) h
+Reveal.Tree.leading {I : Type} [DecidableEq I] (t : Reveal.Tree I) (n : I → Nat) (h : Nat) :
+  t.tick.wins n (h + 1) ↔ t.wins (Reveal.Tree.trim 1 n) h
+Reveal.Tree.dropZero {I : Type} (t : Reveal.Tree I) : t.drop 0 = t
+Reveal.Tree.normalize {I : Type} [DecidableEq I] (t : Reveal.Tree I) (n : I → Nat) (h : Nat) (u : h ≤ t.room) :
+  t.wins n h ↔ (t.drop h).wins (Reveal.Tree.trim h n) 0
+Reveal.Tree.dropOcc {I : Type} [DecidableEq I] (t : Reveal.Tree I) (h : Nat) (i : I) :
+  Reveal.Tree.occ i (t.drop h) = Reveal.Tree.occ i t
+Reveal.Tree.duration {I : Type} [DecidableEq I] (t : Reveal.Tree I) (n : I → Nat) (b h : Nat) (k : ∀ (i : I), b ≤ n i)
+  (w : t.wins n h) : b ≤ t.room
+Reveal.Tree.more {I : Type} [DecidableEq I] (t : Reveal.Tree I) (n : I → Nat) (h k : Nat) (a : h ≤ k) (w : t.wins n h) :
+  t.wins n k
+Reveal.Tree.nonincrease {I : Type} (t : Reveal.Tree I) {f n : I → Nat} (a : ∀ (i : I), f i ≤ n i) : t.debt f ≤ t.debt n
+Reveal.Tree.lessDebt {I : Type} [DecidableEq I] (t : Reveal.Tree I) (n : I → Nat) (i : I) :
+  t.debt (Reveal.Tree.give i n) ≤ t.debt n
+Reveal.Tree.loss {I : Type} [DecidableEq I] (t : Reveal.Tree I) (n : I → Nat) (i : I) :
+  t.debt n ≤ t.debt (Reveal.Tree.give i n) + Reveal.Tree.occ i t
+Reveal.Tree.settle {I : Type} [DecidableEq I] (t : Reveal.Tree I) (n : I → Nat) (h : 0 < t.debt n) :
+  ∃ i, t.debt (Reveal.Tree.give i n) < t.debt n
+Reveal.Tree.debtFree {I : Type} [DecidableEq I] (t : Reveal.Tree I) (n : I → Nat) (e : t.debt n = 0) : t.wins n 0
+Reveal.Tree.exactSolo {I : Type} [DecidableEq I] {t : Reveal.Tree I} (e : t.simple) (n : I → Nat) :
+  t.wins n 0 ↔ t.debt n = 0
+Reveal.Tree.zero {I : Type} (t : Reveal.Tree I) : (t.debt fun x => 0) = 0
+Reveal.Tree.optimum {I : Type} [DecidableEq I] {t : Reveal.Tree I} (e : t.simple) (B H : Nat) :
+  t.wins (fun x => B) H ↔ B ≤ t.room ∧ ((t.drop (min B H)).debt fun x => B - H) = 0
+Reveal.Tree.repeated :
+  let t := ((Reveal.Tree.tip false).fork (Reveal.Tree.tip false)).tick;
+  t.wins (fun x => 1) 0 ∧ (t.debt fun x => 1) = 1 ∧ ¬t.simple
+Reveal.Tree.soloPulse {I : Type} [DecidableEq I] (i j : I) (p : Drain.Queue.Word I) (b h : Nat) :
+  Drain.Code.useful (some j :: p) b h i ↔ Drain.Code.useful p (if i = j then b - 1 else b) h i
+Reveal.Tree.boost {I : Type} [DecidableEq I] (i : I) (p : Drain.Queue.Word I) (b h : Nat) :
+  Drain.Code.useful (none :: p) b (h + 1) i ↔ Drain.Code.useful p (b - 1) h i
+Reveal.Tree.emptyLane {I : Type} [DecidableEq I] {i : I} {b : Nat} {p : Drain.Queue.Word I}
+  (w : Drain.Code.useful (none :: p) b 0 i) : b = 0
+Reveal.Tree.physical {I : Type} [DecidableEq I] (t : Reveal.Tree I) (n : I → Nat) (h : Nat) :
+  (∃ p, t.protects n h p) ↔ t.wins n h
+Reveal.Tree.dual {I : Type} {t : Reveal.Tree I} {n : I → Nat} {a b : Nat} (h : Reveal.Tree.Cut n t a b) :
+  a ≤ b + t.debt n
+Reveal.Tree.attained {I : Type} (t : Reveal.Tree I) (n : I → Nat) : ∃ a b, Reveal.Tree.Cut n t a b ∧ a = b + t.debt n
+Reveal.Tree.boundary {I : Type} (t : Reveal.Tree I) (n : I → Nat) (extra : Nat) :
+  t.debt n ≤ extra ↔ ∀ (a b : Nat), Reveal.Tree.Cut n t a b → a ≤ b + extra
+Reveal.Tree.slotDebt {I : Type} (t : Reveal.Tree I) (n : I → Nat) (k : Nat) :
+  (Reveal.Tree.slots k t).debt n = t.debt n - k
+Reveal.Tree.slotRoom {I : Type} (t : Reveal.Tree I) (k : Nat) : (Reveal.Tree.slots k t).room = t.room + k
+Reveal.Tree.slotDrop {I : Type} (t : Reveal.Tree I) (k h : Nat) (a : h ≤ k) :
+  (Reveal.Tree.slots k t).drop h = Reveal.Tree.slots (k - h) t
+Reveal.Tree.uniqueSlots {I : Type} [DecidableEq I] {t : Reveal.Tree I} (e : t.simple) (k : Nat) :
+  (Reveal.Tree.slots k t).simple
+Reveal.Tree.privateTime {I : Type} [DecidableEq I] {t : Reveal.Tree I} (e : t.simple) (n : I → Nat) (k : Nat) :
+  (∃ p, (Reveal.Tree.slots k t).protects n 0 p) ↔ t.debt n ≤ k
+Reveal.Tree.obstruction {I : Type} [DecidableEq I] {t : Reveal.Tree I} (e : t.simple) (B H : Nat) :
+  (∃ p, t.protects (fun x => B) H p) ↔
+    B ≤ t.room ∧ ∀ (a b : Nat), Reveal.Tree.Cut (fun x => B - H) (t.drop (min B H)) a b → a ≤ b
+Reveal.Delay.charge (R p x : Nat) (xs : List Nat) :
+  Reveal.Delay.bill R p (x :: xs) = Reveal.Delay.loss R p x + Reveal.Delay.bill R p xs
+Reveal.Delay.blockFacts (a x n h : Nat) :
+  (Reveal.Delay.block a x).room = 0 ∧
+    (Reveal.Delay.block a x).drop h = Reveal.Delay.block a x ∧ ((Reveal.Delay.block a x).debt fun x => n) = (x + 1) * n
+Reveal.Delay.liftOcc (t : Reveal.Tree Nat) (p i : Nat) : Reveal.Tree.occ i (Reveal.Tree.slots p t) = Reveal.Tree.occ i t
+Reveal.Delay.interval (a x i : Nat) : Reveal.Tree.occ i (Reveal.Delay.block a x) = if a ≤ i ∧ i ≤ a + x then 1 else 0
+Reveal.Delay.partition (a p i : Nat) (xs : List Nat) (h : xs ≠ []) :
+  Reveal.Tree.occ i (Reveal.Delay.layout a p xs) = if a ≤ i ∧ i < a + xs.length + xs.sum then 1 else 0
+Reveal.Delay.layoutFacts (a p R h : Nat) (xs : List Nat) (u : xs ≠ []) (b : h ≤ p) :
+  (Reveal.Delay.layout a p xs).room = p ∧
+    (((Reveal.Delay.layout a p xs).drop h).debt fun x => R) = Reveal.Delay.bill R (p - h) xs
+Reveal.Delay.debtAfter (xs : List Nat) (u : xs ≠ []) (R w p h : Nat) (b : h ≤ p + w) :
+  (((Reveal.Delay.opened w p xs).drop h).debt fun x => R) = Reveal.Delay.bill R (p - (h - w)) xs - (w - h)
+Reveal.Delay.exact (xs : List Nat) (u : xs ≠ []) (B H w p : Nat) :
+  (∃ policy, (Reveal.Delay.opened w p xs).protects (fun x => B) H policy) ↔
+    B ≤ p + w ∧ Reveal.Delay.bill (B - H) (p - (min B H - w)) xs ≤ w - min B H
+Reveal.Delay.step (R p q : Nat) : Reveal.Delay.loss R p (q + 1) = Reveal.Delay.loss R p q + Reveal.Delay.delta R p q
+Reveal.Delay.convex (R p : Nat) {i j : Nat} (l : i ≤ j) : Reveal.Delay.delta R p i ≤ Reveal.Delay.delta R p j
+Reveal.Delay.line (R p q x : Nat) :
+  (x + 1) * Reveal.Delay.delta R p q + Reveal.Delay.loss R p q ≤
+    Reveal.Delay.loss R p x + (q + 1) * Reveal.Delay.delta R p q
+Reveal.Delay.reserve (R p q : Nat) : Reveal.Delay.loss R p q ≤ (q + 1) * Reveal.Delay.delta R p q
+Reveal.Delay.sizeCons (x : Nat) (xs : List Nat) : Reveal.Delay.size (x :: xs) = Reveal.Delay.size xs + (x + 1)
+Reveal.Delay.bound (R p q : Nat) (xs : List Nat) :
+  Reveal.Delay.size xs * Reveal.Delay.delta R p q ≤
+    Reveal.Delay.bill R p xs + xs.length * ((q + 1) * Reveal.Delay.delta R p q - Reveal.Delay.loss R p q)
+Reveal.Delay.addSum (c v : Nat) (l : List Nat) : (List.replicate c v ++ l).sum = c * v + l.sum
+Reveal.Delay.repSum (c v : Nat) : (List.replicate c v).sum = c * v
+Reveal.Delay.optimalSize {k r : Nat} (q : Nat) (e : r ≤ k) :
+  (Reveal.Delay.plan k q r).length = k ∧ Reveal.Delay.size (Reveal.Delay.plan k q r) = k * (q + 1) + r
+Reveal.Delay.optimalBill (R p k q r : Nat) (e : r ≤ k) :
+  Reveal.Delay.bill R p (Reveal.Delay.plan k q r) = k * Reveal.Delay.loss R p q + r * Reveal.Delay.delta R p q
+Reveal.Delay.minimal (R p k q r : Nat) (e : r ≤ k) {xs : List Nat} (l : xs.length ≤ k)
+  (s : Reveal.Delay.size xs = k * (q + 1) + r) :
+  Reveal.Delay.bill R p (Reveal.Delay.plan k q r) ≤ Reveal.Delay.bill R p xs
+Reveal.Delay.exactCode (N k B H w p : Nat) (pos : 0 < k) (cap : k ≤ N) :
+  Reveal.Delay.achievable N k B H w p ↔
+    B ≤ p + w ∧
+      Reveal.Delay.bill (B - H) (p - (min B H - w)) (Reveal.Delay.plan k ((N - k) / k) ((N - k) % k)) ≤ w - min B H
+Reveal.Delay.exampleLate : Reveal.Delay.achievable 8 2 3 1 5 6 ∧ ¬Reveal.Delay.achievable 8 2 3 1 5 5
+Reveal.Delay.lateEight : Reveal.Delay.achievable 8 8 3 1 5 2 ∧ ¬Reveal.Delay.achievable 8 8 3 1 5 1
+Reveal.Delay.pairOcc (a p i : Nat) : Reveal.Tree.occ i (Reveal.Delay.pair a p) = if a ≤ i ∧ i < a + 2 then 1 else 0
+Reveal.Delay.fourOcc (a p i : Nat) : Reveal.Tree.occ i (Reveal.Delay.four a p) = if a ≤ i ∧ i < a + 4 then 1 else 0
+Reveal.Delay.unique (p : Nat) : (Reveal.Delay.progressive p).simple
+Reveal.Delay.spread :
+  (∃ p, (Reveal.Delay.progressive 1).protects (fun x => 3) 1 p) ∧
+    ¬∃ p, (Reveal.Delay.progressive 0).protects (fun x => 3) 1 p

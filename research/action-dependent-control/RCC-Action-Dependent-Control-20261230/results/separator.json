@@ -1,0 +1,55 @@
+{
+  "universal_transfer": false,
+  "forced_quiet": [],
+  "cells": [
+    {
+      "new_report": "A",
+      "old_compatible": [],
+      "rejected": {
+        "A": {
+          "at": [
+            "west",
+            2,
+            2
+          ],
+          "requires": null,
+          "failed": "missing state"
+        },
+        "B": {
+          "at": [
+            "east",
+            2,
+            2
+          ],
+          "requires": null,
+          "failed": "missing state"
+        }
+      }
+    },
+    {
+      "new_report": "B",
+      "old_compatible": [
+        "A",
+        "B"
+      ],
+      "rejected": {}
+    }
+  ],
+  "separating_machine_if_rejected": {
+    "semantics": "choose one action per report. Forced states are locked; absent action/state is blocked. Each entry charges [ticks,harm] then stops.",
+    "actions": {
+      "A": {
+        "east": [
+          1,
+          1
+        ]
+      },
+      "B": {
+        "west": [
+          2,
+          2
+        ]
+      }
+    }
+  }
+}

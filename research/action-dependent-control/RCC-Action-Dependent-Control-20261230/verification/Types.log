@@ -1,0 +1,296 @@
+JointSwitch.Alone {I : Type} [DecidableEq I] (P : Reveal.Tree I) (n : I → Nat) (h : Nat) : Prop
+JointSwitch.Shared {I : Type} [DecidableEq I] (S : Reveal.Tree I) (n : I → Nat) (h : Nat) : Prop
+JointSwitch.firstPrivate {I : Type} [DecidableEq I] (P : Reveal.Tree I) (n : I → Nat) (h : Nat) :
+  JointSwitch.Alone P n h ↔
+    ∃ j p,
+      ∀ (i : I) (z : List Reveal.Event),
+        P.Route i z → Drain.Code.useful (some j :: Reveal.Tree.play p z) (n i) (h + 1) i
+JointSwitch.firstShared {I : Type} [DecidableEq I] (S : Reveal.Tree I) (n : I → Nat) (h : Nat) :
+  JointSwitch.Shared S n h ↔
+    ∃ p,
+      ∀ (i : I) (z : List Reveal.Event), S.Route i z → Drain.Code.useful (none :: Reveal.Tree.play p z) (n i) (h + 1) i
+JointSwitch.perChoice {I : Type} [DecidableEq I] (P : I → Reveal.Tree I) (n : I → Nat) (h : Nat)
+  (un : ∀ (i : I), (P i).simple) (time : ∀ (i : I), h + 1 ≤ (P i).room) :
+  (∃ i p, (P i).protects (Reveal.Tree.give i n) (h + 1) p) ↔
+    ∃ i, ((P i).drop (h + 1)).debt (Reveal.Tree.give i (Reveal.Tree.trim (h + 1) n)) = 0
+JointSwitch.credit {I : Type} [DecidableEq I] (P : Reveal.Tree I) (n : I → Nat) :
+  (∃ i, P.debt (Reveal.Tree.give i n) = 0) → P.simple → P.debt n ≤ 1
+JointSwitch.aloneIff {I : Type} [DecidableEq I] [Nonempty I] {P : Reveal.Tree I} (n : I → Nat) (h : Nat) (un : P.simple)
+  (time : h + 1 ≤ P.room) : JointSwitch.Alone P n h ↔ (P.drop (h + 1)).debt (Reveal.Tree.trim (h + 1) n) ≤ 1
+JointSwitch.sharedIff {I : Type} [DecidableEq I] {S : Reveal.Tree I} (n : I → Nat) (h : Nat) (un : S.simple)
+  (time : h ≤ S.room) : JointSwitch.Shared S n h ↔ (S.drop h).debt (Reveal.Tree.trim (h + 1) n) = 0
+JointSwitch.exchangeFails {I : Type} [DecidableEq I] [Nonempty I] {P S : Reveal.Tree I} (n : I → Nat) (h : Nat)
+  (a : P.simple) (b : S.simple) (c : h + 1 ≤ P.room) (d : h ≤ S.room) :
+  JointSwitch.Alone P n h ∧ ¬JointSwitch.Shared S n h ↔
+    (P.drop (h + 1)).debt (Reveal.Tree.trim (h + 1) n) ≤ 1 ∧ 0 < (S.drop h).debt (Reveal.Tree.trim (h + 1) n)
+JointSwitch.Emulates {I : Type} (S P : Reveal.Tree I) : Prop
+JointSwitch.exchangeOfEmulation {I : Type} [DecidableEq I] {S P : Reveal.Tree I} (m : JointSwitch.Emulates S P)
+  (n : I → Nat) (h : Nat) (a : JointSwitch.Alone P n h) : JointSwitch.Shared S n h
+JointSwitch.fixed {I : Type} [DecidableEq I] (P : Reveal.Tree I) (n : I → Nat) (h : Nat) :
+  JointSwitch.Alone P n h → JointSwitch.Shared P n h
+JointSwitch.early (p : Nat) : Nat → Reveal.Tree Nat
+JointSwitch.late (p n : Nat) : Reveal.Tree Nat
+JointSwitch.earlySupport (n p i : Nat) : Reveal.Tree.occ i (JointSwitch.early p n) = if i ≤ n then 1 else 0
+JointSwitch.sameSupport (n p i : Nat) :
+  Reveal.Tree.occ i (JointSwitch.early p n) = Reveal.Tree.occ i (JointSwitch.late p n)
+JointSwitch.earlySimple (n p : Nat) : (JointSwitch.early p n).simple
+JointSwitch.lateSimple (n p : Nat) : (JointSwitch.late p n).simple
+JointSwitch.earlyFacts (n p h R : Nat) (e : h ≤ p) :
+  (JointSwitch.early p n).room = p ∧ (((JointSwitch.early p n).drop h).debt fun x => R) = (n + 1) * (R - (p - h))
+JointSwitch.fast (n p b h : Nat) (hp : h + 1 ≤ p) :
+  JointSwitch.Alone (JointSwitch.early p (n + 1)) (fun x => b) h ↔ b ≤ p
+JointSwitch.slow (n p b h : Nat) (hp : h ≤ p) :
+  JointSwitch.Shared (JointSwitch.late p n) (fun x => b) h ↔ (n + 1) * (b - (h + 1)) ≤ p - h
+JointSwitch.strictExample :
+  JointSwitch.Alone (JointSwitch.early 2 2) (fun x => 2) 0 ∧ ¬JointSwitch.Shared (JointSwitch.late 2 2) (fun x => 2) 0
+JointSwitch.arbitraryGap (k : Nat) :
+  JointSwitch.Alone (JointSwitch.early 2 (k + 2)) (fun x => 2) 0 ∧
+    ¬JointSwitch.Shared (JointSwitch.late (k + 2) (k + 2)) (fun x => 2) 0 ∧
+      JointSwitch.Shared (JointSwitch.late (k + 3) (k + 2)) (fun x => 2) 0
+Drain.Machine.actionTest {S A O : Type} (M : Drain.Machine S A O) [Nonempty A] (B : Drain.Machine.Belief S) (D : Nat)
+  (a : A) (bound : ∀ (u : Drain.Machine.Node S), B u → u.ticks ≤ D + 1) :
+  (∃ p, p [] = a ∧ ∀ (u : Drain.Machine.Node S), B u → M.behavior p u) ↔
+    (∀ (u : Drain.Machine.Node S), B u → M.ok u a) ∧ ∀ (z : O), M.game (M.child B a z) D
+Drain.Machine.rectangle {S : Type} (B : Drain.Machine.Belief S) : Drain.Machine.Belief S
+Drain.Machine.rectangular {S A O : Type} (M : Drain.Machine S A O) (B : Drain.Machine.Belief S)
+  (p : Drain.Controller O A) :
+  (∀ (u : Drain.Machine.Node S), B u → M.behavior p u) ↔
+    ∀ (u : Drain.Machine.Node S), Drain.Machine.rectangle B u → M.behavior p u
+Drain.Machine.rectGame {S A O : Type} (M : Drain.Machine S A O) [Nonempty A] (B : Drain.Machine.Belief S) (D : Nat)
+  (k : ∀ (u : Drain.Machine.Node S), B u → u.ticks ≤ D) : M.game B D ↔ M.game (Drain.Machine.rectangle B) D
+Drain.Machine.Refines {S A O : Type} (M : Drain.Machine S A O) (B : Drain.Machine.Belief S) (a b : A) : Prop
+Drain.Machine.replacement {S A O : Type} (M : Drain.Machine S A O) [Nonempty A] (B : Drain.Machine.Belief S) (D : Nat)
+  (a b : A) (k : ∀ (u : Drain.Machine.Node S), B u → u.ticks ≤ D + 1) (r : M.Refines B a b)
+  (first : ∃ p, p [] = a ∧ ∀ (u : Drain.Machine.Node S), B u → M.behavior p u) :
+  ∃ q, q [] = b ∧ ∀ (u : Drain.Machine.Node S), B u → M.behavior q u
+JointOrder.LE {S : Type} (u v : Drain.Machine.Node S) : Prop
+JointOrder.Covers {S : Type} (A B : Drain.Machine.Belief S) : Prop
+JointOrder.Respects {S : Type} (F : Drain.Machine.Belief S → Prop) : Prop
+JointOrder.identity {S : Type} (A : Drain.Machine.Belief S) : JointOrder.Covers A A
+JointOrder.chain {S : Type} {A B C : Drain.Machine.Belief S} (x : JointOrder.Covers A B) (y : JointOrder.Covers B C) :
+  JointOrder.Covers A C
+JointOrder.allObjectives {S O : Type} (P Q : O → Drain.Machine.Belief S) :
+  (∀ (F : Drain.Machine.Belief S → Prop), JointOrder.Respects F → (∀ (y : O), F (P y)) → ∀ (z : O), F (Q z)) ↔
+    ∀ (z : O), ∃ y, JointOrder.Covers (P y) (Q z)
+JointOrder.Mix {S : Type} (A B : Drain.Machine.Belief S) : Prop
+JointOrder.Separable {S : Type} (F : Drain.Machine.Belief S → Prop) : Prop
+JointOrder.selfMix {S : Type} (A : Drain.Machine.Belief S) : JointOrder.Mix A A
+JointOrder.mixTrans {S : Type} {A B C : Drain.Machine.Belief S} (x : JointOrder.Mix A B) (y : JointOrder.Mix B C) :
+  JointOrder.Mix A C
+JointOrder.allSeparable {S O : Type} (P Q : O → Drain.Machine.Belief S) :
+  (∀ (F : Drain.Machine.Belief S → Prop), JointOrder.Separable F → (∀ (y : O), F (P y)) → ∀ (z : O), F (Q z)) ↔
+    ∀ (z : O), ∃ y, JointOrder.Mix (P y) (Q z)
+JointOrder.Achieves {S O A : Type} (M : Drain.Machine S A O) (B : Drain.Machine.Belief S) : Prop
+JointOrder.realSeparable {S O A : Type} (M : Drain.Machine S A O) : JointOrder.Separable (JointOrder.Achieves M)
+JointOrder.childTest {S O A : Type} (M : Drain.Machine S A O) [Nonempty A] (B : Drain.Machine.Belief S) (D : Nat)
+  (a : A) (bound : ∀ (u : Drain.Machine.Node S), B u → u.ticks ≤ D + 1) :
+  (∃ p, p [] = a ∧ ∀ (u : Drain.Machine.Node S), B u → M.behavior p u) ↔
+    (∀ (u : Drain.Machine.Node S), B u → M.ok u a) ∧ ∀ (z : O), JointOrder.Achieves M (M.child B a z)
+JointOrder.replaceMix {S O A : Type} (M : Drain.Machine S A O) [Nonempty A] (B : Drain.Machine.Belief S) (D : Nat)
+  (a b : A) (bound : ∀ (u : Drain.Machine.Node S), B u → u.ticks ≤ D + 1)
+  (enabled : ∀ (u : Drain.Machine.Node S), B u → M.ok u b)
+  (map : ∀ (z : O), ∃ y, JointOrder.Mix (M.child B a y) (M.child B b z))
+  (first : ∃ p, p [] = a ∧ ∀ (u : Drain.Machine.Node S), B u → M.behavior p u) :
+  ∃ q, q [] = b ∧ ∀ (u : Drain.Machine.Node S), B u → M.behavior q u
+JointOrder.two : Drain.Machine.Belief Unit
+JointOrder.mid : Drain.Machine.Belief Unit
+JointOrder.strict : JointOrder.Mix JointOrder.two JointOrder.mid ∧ ¬JointOrder.Covers JointOrder.two JointOrder.mid
+JointUniversal.forced {S Y : Type} (P : Y → Drain.Machine.Belief S) (s : S) : Prop
+JointUniversal.Enough {S Y : Type} (P : Y → Drain.Machine.Belief S) (y : Y) (v : Drain.Machine.Node S) : Prop
+JointUniversal.Order {S Y : Type} (P Q : Y → Drain.Machine.Belief S) : Prop
+JointUniversal.pass {S W A O : Type} (M : Drain.Machine W A O) (e : S → W) (B : Drain.Machine.Belief S) : Prop
+JointUniversal.sufficient {S Y : Type} (P Q : Y → Drain.Machine.Belief S) {W A O : Type} (k : JointUniversal.Order P Q)
+  (M : Drain.Machine W A O) (e : S → W) (h : ∀ (y : Y), JointUniversal.pass M e (P y)) (z : Y) :
+  JointUniversal.pass M e (Q z)
+JointUniversal.test {S Y : Type} (P : Y → Drain.Machine.Belief S) : Drain.Machine (Option S) Y Unit
+JointUniversal.latch {S Y : Type} (P : Y → Drain.Machine.Belief S) (x : Option S)
+  (h : (JointUniversal.test P).quiet x) : (JointUniversal.test P).locked x
+JointUniversal.baseline {S Y : Type} (P : Y → Drain.Machine.Belief S) (y : Y) :
+  JointUniversal.pass (JointUniversal.test P) some (P y)
+JointUniversal.necessary {S Y : Type} (P Q : Y → Drain.Machine.Belief S)
+  (good : ∀ (z : Y), JointUniversal.pass (JointUniversal.test P) some (Q z)) : JointUniversal.Order P Q
+JointUniversal.universal {S Y : Type} (P Q : Y → Drain.Machine.Belief S) :
+  (∀ (W A O : Type) (M : Drain.Machine W A O) (e : S → W),
+      (∀ (y : Y), JointUniversal.pass M e (P y)) → ∀ (z : Y), JointUniversal.pass M e (Q z)) ↔
+    JointUniversal.Order P Q
+JointUniversal.oneTest {S Y : Type} (P Q : Y → Drain.Machine.Belief S) :
+  (∀ (z : Y), JointUniversal.pass (JointUniversal.test P) some (Q z)) ↔ JointUniversal.Order P Q
+JointUniversal.oldZero (y : Bool) : Drain.Machine.Belief Bool
+JointUniversal.joined : Bool → Drain.Machine.Belief Bool
+JointUniversal.zeroException :
+  JointUniversal.Order JointUniversal.oldZero JointUniversal.joined ∧
+    ¬∀ (z : Bool), ∃ y, JointOrder.Mix (JointUniversal.oldZero y) (JointUniversal.joined z)
+JointCell.ok {I : Type} [DecidableEq I] (C : List I) (a : Option I) (b H p : Nat) : Prop
+JointCell.hit {I : Type} [DecidableEq I] (C : List I) (a : Option I) : Nat
+JointCell.privateCell {I : Type} [DecidableEq I] {C : List I} (nd : C.Nodup) (ne : C ≠ []) (i : I) (b H p : Nat)
+  (bh : H < b) : JointCell.ok C (some i) b H p ↔ Drain.Code.duration C.length b H ≤ p + if i ∈ C then 1 else 0
+JointCell.cell {I : Type} [DecidableEq I] {C : List I} (nd : C.Nodup) (ne : C ≠ []) (a : Option I) (b h p : Nat)
+  (bh : h + 1 < b) : JointCell.ok C a b (h + 1) p ↔ Drain.Code.duration C.length b (h + 1) ≤ p + JointCell.hit C a
+JointCell.plan {I Z : Type} [DecidableEq I] (C : Option I → Z → List I) (a : Option I) (b H p : Nat) : Prop
+JointCell.robust {I Z : Type} [DecidableEq I] (C : Option I → Z → List I)
+  (reg : ∀ (a : Option I) (z : Z), (C a z).Nodup ∧ C a z ≠ []) (a : Option I) (b h p : Nat) (bh : h + 1 < b) :
+  JointCell.plan C a b (h + 1) p ↔ ∀ (z : Z), Drain.Code.duration (C a z).length b (h + 1) ≤ p + JointCell.hit (C a z) a
+JointCell.Lane : Type
+JointCell.tri (c : JointCell.Lane) (z : Fin 6) : List JointCell.Lane
+JointCell.channel (offset : JointCell.Lane) (a : Option JointCell.Lane) (z : Fin 6) : List JointCell.Lane
+JointCell.aligned (o : JointCell.Lane) (a : Option JointCell.Lane) (p : Nat) :
+  JointCell.plan (JointCell.channel o) a 2 1 p ↔
+    ∀ (z : Fin 6),
+      Drain.Code.duration (JointCell.channel o a z).length 2 1 ≤ p + JointCell.hit (JointCell.channel o a z) a
+JointCell.sameStats :
+  (∀ (o i j : JointCell.Lane),
+      (List.filter (fun z => decide (j ∈ JointCell.channel o (some i) z)) (List.finRange 6)).length = 3) ∧
+    (∀ (o i j k : JointCell.Lane), ∃ z, j ∈ JointCell.channel o (some i) z ∧ k ∈ JointCell.channel o (some i) z) ∧
+      ∀ (o i : JointCell.Lane) (z : Fin 6),
+        (JointCell.channel o (some i) z).length = (JointCell.channel 0 (some i) z).length
+JointCell.separated :
+  (∀ (i : JointCell.Lane), JointCell.plan (JointCell.channel 0) (some i) 2 1 3) ∧
+    (∀ (a : Option JointCell.Lane), ¬JointCell.plan (JointCell.channel 1) a 2 1 3) ∧
+      (∀ (a : Option JointCell.Lane), JointCell.plan (JointCell.channel 1) a 2 1 4) ∧
+        ∀ (a : Option JointCell.Lane), ¬JointCell.plan (JointCell.channel 0) a 2 1 2
+JointRate.blind (n h b : Nat) : Nat
+JointRate.CanStop (n h d c v b : Nat) : Prop
+JointRate.limit (n h d c v : Nat) : Nat
+JointRate.stop_iff (n h d c v b : Nat) : JointRate.CanStop n h d c v b ↔ b ≤ JointRate.limit n h d c v
+JointRate.Trace : Type
+JointRate.peak (g r : JointRate.Trace) : JointRate.Trace
+JointRate.Safe (n h d c : Nat) (g r v : JointRate.Trace) : Prop
+JointRate.peak_iff (n h d c : Nat) (g r v : JointRate.Trace) :
+  JointRate.Safe n h d c g r v ↔ ∀ (t : Nat), JointRate.peak g r t ≤ JointRate.limit n h d c (v t)
+JointRate.cum (f : JointRate.Trace) : JointRate.Trace
+JointRate.windows (g r : JointRate.Trace) (t b : Nat) :
+  JointRate.peak g r t ≤ b ↔
+    ∀ (s : Nat), s ≤ t → JointRate.cum g (t + 1) + JointRate.cum r s ≤ JointRate.cum g s + JointRate.cum r t + b
+JointRate.interval_iff (n h d c : Nat) (g r v : JointRate.Trace) :
+  JointRate.Safe n h d c g r v ↔
+    ∀ (t s : Nat),
+      s ≤ t →
+        JointRate.cum g (t + 1) + JointRate.cum r s ≤
+          JointRate.cum g s + JointRate.cum r t + JointRate.limit n h d c (v t)
+JointRate.steady (q : Nat) : JointRate.Trace
+JointRate.Rising (f : JointRate.Trace) : Prop
+JointRate.cum_steady (q t : Nat) : JointRate.cum (JointRate.steady q) t = t * q
+JointRate.saturated (q t : Nat) (r : JointRate.Trace) (p : ∀ (i : Nat), i < t → r i ≤ q) :
+  JointRate.peak (JointRate.steady q) r t + JointRate.cum r t = (t + 1) * q
+JointRate.finite_iff (n h d c q k : Nat) (r v : JointRate.Trace) (rr : JointRate.Rising r) (vv : JointRate.Rising v)
+  (caught : q ≤ r k) :
+  JointRate.Safe n h d c (JointRate.steady q) r v ↔
+    ∀ (t : Nat), t ≤ k → (t + 1) * q ≤ JointRate.cum r t + JointRate.limit n h d c (v t)
+JointRate.ceiling (n h d c : Nat) (r v : JointRate.Trace) : JointRate.Trace
+JointRate.ceiling_iff (n h d c q k : Nat) (r v : JointRate.Trace) :
+  q ≤ JointRate.ceiling n h d c r v k ↔
+    ∀ (t : Nat), t ≤ k → (t + 1) * q ≤ JointRate.cum r t + JointRate.limit n h d c (v t)
+JointRate.sharp (n h d c q k : Nat) (r v : JointRate.Trace) (rr : JointRate.Rising r) (vv : JointRate.Rising v)
+  (eventual : JointRate.limit n h d c (v 0) ≤ r k) :
+  JointRate.Safe n h d c (JointRate.steady q) r v ↔ q ≤ JointRate.ceiling n h d c r v k
+JointRate.flat (n h d c q r v : Nat) :
+  JointRate.Safe n h d c (JointRate.steady q) (JointRate.steady r) (JointRate.steady v) ↔
+    q ≤ min (JointRate.limit n h d c v) r
+JointRate.linear_price (n h d c q r v a : Nat) (ha : 0 < a) :
+  JointRate.Safe n h d c (JointRate.steady (q * a)) (JointRate.steady r) (JointRate.steady v) ↔
+    q ≤ min (JointRate.limit n h d c v) r / a
+JointRate.no_gain_bound (upper : Nat) :
+  ∃ q, upper < q ∧ JointRate.Safe 1 0 2 1 (JointRate.steady (min q 1)) (JointRate.steady 1) (JointRate.steady 0)
+JointRate.ramp (t : Nat) : Nat
+JointRate.installed (q t : Nat) : Nat
+JointRate.rising_installed (q : Nat) : JointRate.Rising (JointRate.installed q)
+JointRate.disconnected (q : Nat) :
+  JointRate.Safe 1 0 10 1 (JointRate.steady q) JointRate.ramp (JointRate.installed q) ↔ q ≤ 3 ∨ q = 5
+JointRate.endpoint_trap :
+  (∀ (t : Nat),
+      JointRate.CanStop 1 0 10 1 (JointRate.installed 4 t)
+        (JointRate.peak (JointRate.steady 4) JointRate.ramp t - JointRate.ramp t)) ∧
+    ¬JointRate.Safe 1 0 10 1 (JointRate.steady 4) JointRate.ramp (JointRate.installed 4) ∧
+      JointRate.Safe 1 0 10 1 (JointRate.steady 5) JointRate.ramp (JointRate.installed 5)
+JointRate.boost (m t : Nat) : Nat
+JointRate.unlock (m q t : Nat) : Nat
+JointRate.cliff (m q : Nat) (pos : 1 ≤ m) :
+  JointRate.Safe 1 0 (2 * m) 1 (JointRate.steady q) (JointRate.boost m) (JointRate.unlock m q) ↔ 2 * q ≤ m + 1 ∨ q = m
+JointRate.broad_trap (m q : Nat) (over : m + 1 < 2 * q) (below : q < m) :
+  (∀ (t : Nat),
+      JointRate.CanStop 1 0 (2 * m) 1 (JointRate.unlock m q t)
+        (JointRate.peak (JointRate.steady q) (JointRate.boost m) t - JointRate.boost m t)) ∧
+    ¬JointRate.Safe 1 0 (2 * m) 1 (JointRate.steady q) (JointRate.boost m) (JointRate.unlock m q) ∧
+      JointRate.Safe 1 0 (2 * m) 1 (JointRate.steady m) (JointRate.boost m) (JointRate.unlock m m)
+JointRate.menu (m q : Nat) (pos : 1 ≤ m) (F : JointRate.Trace) (start : F 0 = 0) (mono : JointRate.Rising F) :
+  (JointRate.Safe 1 0 (2 * m) 1 (JointRate.steady q) (JointRate.boost m) fun t => F (t * q)) ↔
+    q ≤ m ∧ (2 * q ≤ m + 1 ∨ 2 * q ≤ F q + 1)
+JointRate.represent (m : Nat) (pos : 1 ≤ m) (P : Nat → Bool) :
+  ∃ F,
+    F 0 = 0 ∧
+      JointRate.Rising F ∧
+        (∀ (x : Nat), F x ≤ 2 * m - 1) ∧
+          ∀ (q : Nat),
+            (JointRate.Safe 1 0 (2 * m) 1 (JointRate.steady q) (JointRate.boost m) fun t => F (t * q)) ↔
+              q ≤ m ∧ (2 * q ≤ m + 1 ∨ P q = true)
+JointBridge.blindWords {I : Type} [DecidableEq I] {L : List I} (nd : L.Nodup) (n h b d : Nat) (l : L.length = n + 1) :
+  Drain.Code.relay L b h 1 d ↔ JointRate.blind n h b ≤ d
+JointBridge.seenWords {I : Type} [DecidableEq I] {L : List I} (nd : L.Nodup) (n h b d : Nat) (l : L.length = n + 1) :
+  Drain.Code.relay L b h (n + 1) d ↔ b ≤ d
+JointBridge.routes {I : Type} [DecidableEq I] (L : List I) (h d c v b : Nat) : Prop
+JointBridge.physicalStop {I : Type} [DecidableEq I] {L : List I} (nd : L.Nodup) (n h b d c v : Nat)
+  (l : L.length = n + 1) : JointBridge.routes L h d c v b ↔ JointRate.CanStop n h d c v b
+JointBridge.issued {I : Type} [DecidableEq I] (L : List I) (h d c : Nat) (g r v : JointRate.Trace) : Prop
+JointBridge.physicalRate {I : Type} [DecidableEq I] {L : List I} (nd : L.Nodup) (n h d c : Nat) (l : L.length = n + 1)
+  (g r v : JointRate.Trace) : JointBridge.issued L h d c g r v ↔ JointRate.Safe n h d c g r v
+JointBridge.physicalWindow {I : Type} [DecidableEq I] {L : List I} (nd : L.Nodup) (n h d c : Nat) (l : L.length = n + 1)
+  (g r v : JointRate.Trace) :
+  JointBridge.issued L h d c g r v ↔
+    ∀ (t s : Nat),
+      s ≤ t →
+        JointRate.cum g (t + 1) + JointRate.cum r s ≤
+          JointRate.cum g s + JointRate.cum r t + JointRate.limit n h d c (v t)
+JointBridge.physicalMenu (m : Nat) (pos : 1 ≤ m) (P : Nat → Bool) :
+  ∃ F,
+    F 0 = 0 ∧
+      JointRate.Rising F ∧
+        (∀ (x : Nat), F x ≤ 2 * m - 1) ∧
+          ∀ (q : Nat),
+            (JointBridge.issued [false, true] 0 (2 * m) 1 (JointRate.steady q) (JointRate.boost m) fun t => F (t * q)) ↔
+              q ≤ m ∧ (2 * q ≤ m + 1 ∨ P q = true)
+JointBridge.Prep : Type
+JointBridge.guard (f h d : Nat) (p : JointBridge.Prep) : Prop
+JointBridge.prepared {I : Type} [DecidableEq I] (L : List I) (f h d : Nat) (p : JointBridge.Prep) : Prop
+JointBridge.prepIff {I : Type} [DecidableEq I] {L : List I} (nd : L.Nodup) (ne : L ≠ []) (f h d : Nat)
+  (p : JointBridge.Prep) (pos : 0 < p.symbols) :
+  JointBridge.prepared L f h d p ↔
+    JointBridge.guard f h d p ∧
+      p.elapsed p.phases + Drain.Code.duration ((L.length - 1) / p.symbols + 1) p.finalLoad (h - p.harm p.phases) ≤ d
+JointBridge.trial (margin durationTicks : Nat) : JointBridge.Prep
+JointBridge.lanes : List Nat
+JointBridge.demo (m c : Nat) : JointBridge.prepared JointBridge.lanes 1 1 5 (JointBridge.trial m c) ↔ 2 ≤ m ∧ c ≤ 2
+JointBridge.repairWindow :
+  ¬Drain.Code.relay JointBridge.lanes 3 1 1 5 ∧
+    JointBridge.prepared JointBridge.lanes 1 1 5 (JointBridge.trial 2 2) ∧
+      ¬JointBridge.prepared JointBridge.lanes 1 1 5 (JointBridge.trial 1 2) ∧
+        ¬JointBridge.prepared JointBridge.lanes 1 1 5 (JointBridge.trial 2 3)
+JointSystem.atEveryInterruption {V X A U E Z S M O : Type} [Nonempty E] [Nonempty M] (B : Endo.Robust.Arena V U E)
+  (J : V → Endo.Deploy.Plant X A) (r : X → A) (c H : Nat) (T : Nat → Nat) (d : Nat) (F : Drain.Family V Z S)
+  (G : Drain.Machine S M O) (D : Nat) (pos : 0 < d) (weak : ∀ (v : V), Endo.down (Endo.Deploy.duty (J v) r c H)) :
+  Drain.survives B J r c H T d (Drain.physical F G (D + 1)) ↔
+    ∃ W k,
+      Drain.region B J r c H T d W k ∧
+        ∀ (z : Z),
+          ∃ a,
+            (∀ (u : Drain.Machine.Node S), Drain.initial c H d F G (D + 1) W k z u → G.ok u a) ∧
+              ∀ (o : O), JointOrder.Achieves G (G.child (Drain.initial c H d F G (D + 1) W k z) a o)
+JointSlope.Running (m : Nat) (F : JointRate.Trace) (q : Nat) : Prop
+JointSlope.Step (k : Nat) (F : JointRate.Trace) : Prop
+JointSlope.test (m : Nat) (pos : 1 ≤ m) (F : JointRate.Trace) (start : F 0 = 0) (mono : JointRate.Rising F) (q : Nat) :
+  JointSlope.Running m F q ↔ q ≤ m ∧ (2 * q ≤ m + 1 ∨ 2 * q ≤ F q + 1)
+JointSlope.downClosed (m : Nat) (pos : 1 ≤ m) (F : JointRate.Trace) (start : F 0 = 0) (mono : JointRate.Rising F)
+  (cap : JointSlope.Step 2 F) (q r : Nat) (l : q ≤ r) : JointSlope.Running m F r → JointSlope.Running m F q
+JointSlope.sharpThree (m : Nat) (pos : 1 ≤ m) (P : Nat → Bool) :
+  ∃ F,
+    F 0 = 0 ∧
+      JointRate.Rising F ∧
+        JointSlope.Step 3 F ∧
+          (∀ (x : Nat), F x ≤ 2 * m - 1) ∧ ∀ (q : Nat), JointSlope.Running m F q ↔ q ≤ m ∧ (2 * q ≤ m + 1 ∨ P q = true)
+JointSlope.jumpWitness :
+  ∃ F,
+    F 0 = 0 ∧
+      JointRate.Rising F ∧
+        JointSlope.Step 3 F ∧ JointSlope.Running 5 F 5 ∧ ¬JointSlope.Running 5 F 4 ∧ ¬JointSlope.Step 2 F
+JointSlope.worth (old new B H extra harm time : Nat) (stock : H ≤ B) (cost : harm ≤ H) :
+  time + Drain.Code.duration new (B + extra) (H - harm) < Drain.Code.duration old B H ↔
+    time + new * (B - H) + new * extra + new * harm < old * (B - H) + harm

@@ -1,0 +1,126 @@
+Reject.lean:2:62: error: type mismatch
+  k0
+has type
+  Drain.Rate.actual 3 true 3 0 Drain.Rate.dates : Prop
+but is expected to have type
+  ¬Drain.Rate.actual 3 true 3 0 Drain.Rate.dates : Prop
+Reject.lean:3:65: error: type mismatch
+  k1
+has type
+  ¬Drain.Rate.actual 3 true 2 100 Drain.Rate.dates : Prop
+but is expected to have type
+  ¬¬Drain.Rate.actual 3 true 2 100 Drain.Rate.dates : Prop
+Reject.lean:4:63: error: type mismatch
+  k2
+has type
+  Drain.Rate.actual 3 false 6 0 Drain.Rate.dates : Prop
+but is expected to have type
+  ¬Drain.Rate.actual 3 false 6 0 Drain.Rate.dates : Prop
+Reject.lean:5:64: error: type mismatch
+  k3
+has type
+  ¬Drain.Rate.actual 3 false 5 0 Drain.Rate.dates : Prop
+but is expected to have type
+  ¬¬Drain.Rate.actual 3 false 5 0 Drain.Rate.dates : Prop
+Reject.lean:6:63: error: type mismatch
+  k4
+has type
+  Drain.Rate.actual 3 false 3 3 Drain.Rate.dates : Prop
+but is expected to have type
+  ¬Drain.Rate.actual 3 false 3 3 Drain.Rate.dates : Prop
+Reject.lean:7:64: error: type mismatch
+  k5
+has type
+  ¬Drain.Rate.actual 3 false 3 2 Drain.Rate.dates : Prop
+but is expected to have type
+  ¬¬Drain.Rate.actual 3 false 3 2 Drain.Rate.dates : Prop
+Reject.lean:8:71: error: type mismatch
+  k6
+has type
+  ¬Drain.Rate.actual 2 true 10000 10000 Drain.Rate.dates : Prop
+but is expected to have type
+  ¬¬Drain.Rate.actual 2 true 10000 10000 Drain.Rate.dates : Prop
+Reject.lean:9:60: error: type mismatch
+  k7
+has type
+  (Drain.sensor true).wins (Drain.unseen 2) 2 : Prop
+but is expected to have type
+  ¬(Drain.sensor true).wins (Drain.unseen 2) 2 : Prop
+Reject.lean:10:61: error: type mismatch
+  k8
+has type
+  ¬(Drain.sensor true).wins (Drain.unseen 1) 1 : Prop
+but is expected to have type
+  ¬¬(Drain.sensor true).wins (Drain.unseen 1) 1 : Prop
+Reject.lean:11:66: error: type mismatch
+  k9
+has type
+  ¬(Drain.sensor false).wins (Drain.unseen 500) 500 : Prop
+but is expected to have type
+  ¬¬(Drain.sensor false).wins (Drain.unseen 500) 500 : Prop
+Reject.lean:12:60: error: type mismatch
+  k10
+has type
+  Residual.front.g.Holds Residual.front.e 1 0 : Prop
+but is expected to have type
+  ¬Residual.front.g.Holds Residual.front.e 1 0 : Prop
+Reject.lean:13:96: error: type mismatch
+  k11
+has type
+  ¬(Residual.fine fun x => True).g.Holds (Residual.fine fun x => True).e 99 0 : Prop
+but is expected to have type
+  ¬¬(Residual.fine fun x => True).g.Holds (Residual.fine fun x => True).e 99 0 : Prop
+Reject.lean:14:107: error: type mismatch
+  k12
+has type
+  ¬Drain.Queue.fits [0, 1, 2] (fun w => ∃ i, i ∈ [0, 1, 2] ∧ Drain.Queue.single i = w) 2 : Prop
+but is expected to have type
+  ¬¬Drain.Queue.fits [0, 1, 2] (fun w => ∃ i, i ∈ [0, 1, 2] ∧ Drain.Queue.single i = w) 2 : Prop
+Reject.lean:15:72: error: type mismatch
+  k13
+has type
+  Drain.Code.relay [0, 1, 2, 3, 4, 5, 6, 7] 3 1 2 9 : Prop
+but is expected to have type
+  ¬Drain.Code.relay [0, 1, 2, 3, 4, 5, 6, 7] 3 1 2 9 : Prop
+Reject.lean:16:73: error: type mismatch
+  k14
+has type
+  ¬Drain.Code.relay [0, 1, 2, 3, 4, 5, 6, 7] 3 1 2 8 : Prop
+but is expected to have type
+  ¬¬Drain.Code.relay [0, 1, 2, 3, 4, 5, 6, 7] 3 1 2 8 : Prop
+Reject.lean:17:52: error: type mismatch
+  k15
+has type
+  Reveal.Delay.achievable 8 2 3 1 5 6 : Prop
+but is expected to have type
+  ¬Reveal.Delay.achievable 8 2 3 1 5 6 : Prop
+Reject.lean:18:53: error: type mismatch
+  k16
+has type
+  ¬Reveal.Delay.achievable 8 2 3 1 5 5 : Prop
+but is expected to have type
+  ¬¬Reveal.Delay.achievable 8 2 3 1 5 5 : Prop
+Reject.lean:19:52: error: type mismatch
+  k17
+has type
+  Reveal.Delay.achievable 8 8 3 1 5 2 : Prop
+but is expected to have type
+  ¬Reveal.Delay.achievable 8 8 3 1 5 2 : Prop
+Reject.lean:20:53: error: type mismatch
+  k18
+has type
+  ¬Reveal.Delay.achievable 8 8 3 1 5 1 : Prop
+but is expected to have type
+  ¬¬Reveal.Delay.achievable 8 8 3 1 5 1 : Prop
+Reject.lean:21:75: error: type mismatch
+  k19
+has type
+  ∃ p, (Reveal.Delay.progressive 1).protects (fun x => 3) 1 p : Prop
+but is expected to have type
+  ¬∃ p, (Reveal.Delay.progressive 1).protects (fun x => 3) 1 p : Prop
+Reject.lean:22:76: error: type mismatch
+  k20
+has type
+  ¬∃ p, (Reveal.Delay.progressive 0).protects (fun x => 3) 1 p : Prop
+but is expected to have type
+  ¬¬∃ p, (Reveal.Delay.progressive 0).protects (fun x => 3) 1 p : Prop
