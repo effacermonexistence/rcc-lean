@@ -1,0 +1,17 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Python 3.12.16
+Host: macOS arm64. Original Moving/run.sh unmodified; local PATH supplies python and realpath -m via Python os.path.realpath for the nonexistent output folder.
+bash run.sh <freshly-extracted-Control-Integration> <new-empty-path>
+Manifest of control package: 265 checksums validated.
+MATCH Control Integration lean/INDEX.json
+MATCH Control Integration lean/AuditAll.log
+MATCH Control Integration lean/Statements.log
+MATCH Moving log/INDEX.json
+MATCH Moving log/AuditAll.log
+MATCH Moving log/finite
+c5a820df66d1164ad715aa810741d8d4b2a828cd922d779037841b0e74e59e53  upstream/RCC-Moving/Adaptive.lean
+db5fcb5accb7dfe68288a66abbf69f5d6f9e5435a58b9c942c2c73749d51605f  upstream/RCC-Moving/BridgeLive.lean
+e72f6323caf27eda6fed789d9b8d73f05eb921bafd98287195ad2fcb0d032a46  upstream/RCC-Moving/Local.lean
+2dd6186d2aa07ff8f3e309ceca6307c65d0989a063f6199b9d6d02d0c16070c4  upstream/RCC-Moving/Moving.lean
+f062eb8f42f0e5689a9f69cd00795dd55c7a397afd6b6a2a4a376aede8c7bce5  upstream/RCC-Moving/Reject.lean
+685c2c568e8808dcd73b220523a255c763cb2ae4de8b910b813421b70be825f6  upstream/RCC-Moving/Unbounded.lean

@@ -1,0 +1,890 @@
+{
+  "adjacent": [],
+  "archive_sha256": "c4f7f995646ff8242541f371d6bd81e5a65445d46dfba372b861e5e3a8d690a9",
+  "bytes": 17685448,
+  "embedded": {
+    "HANDOFF.ko.md": "f4c0f1d7a7268b7218aaca2806deb2c997c7482250d13979dd47a7679483e264",
+    "sources.json": "ca3908806cc506452e8ad541162781abf0082ecbace79355b327e3db5415a118"
+  },
+  "packages": [
+    {
+      "archive": "RCC-Adversarial-v1.0-v1.8.zip",
+      "bytes": 3128273,
+      "direct_source_files": 11,
+      "manifest_entries": 49,
+      "members": 50,
+      "recursive_source_occurrences": 143,
+      "root": "RCC-Adversarial-v1.0-v1.8",
+      "sha256": "364549519471d7d4a158e2dd0b93a3d1ac4069b72850f85280d5dfce45d1f2d9"
+    },
+    {
+      "archive": "RCC-Contribution-Study.zip",
+      "bytes": 34521,
+      "direct_source_files": 8,
+      "manifest_entries": 15,
+      "members": 16,
+      "recursive_source_occurrences": 8,
+      "root": "rcc-contribution-study",
+      "sha256": "2d7d855614340daea7198aa67172293ad3ccf97fc22161ee4545dd613b06c45d"
+    },
+    {
+      "archive": "RCC-CrossVerification-1837.zip",
+      "bytes": 6354409,
+      "direct_source_files": 31,
+      "manifest_entries": 155,
+      "members": 156,
+      "recursive_source_occurrences": 296,
+      "root": "RCC-CrossVerification-1837",
+      "sha256": "e6fcf149ad9e4b1a9b8c8f2dff1310399207fd23da7d727aaaaa1a6accfb340b"
+    },
+    {
+      "archive": "RCC-Embedding.zip",
+      "bytes": 102307,
+      "direct_source_files": 23,
+      "manifest_entries": 39,
+      "members": 40,
+      "recursive_source_occurrences": 23,
+      "root": "RCC-Embedding",
+      "sha256": "9a781356f751a1f2115517c06c2cbeba256e85d92a1c51634b4b0afde3bf0574"
+    },
+    {
+      "archive": "RCC-Four-Only.zip",
+      "bytes": 29834,
+      "direct_source_files": 9,
+      "manifest_entries": 16,
+      "members": 17,
+      "recursive_source_occurrences": 9,
+      "root": "RCC-Four-Only",
+      "sha256": "eaab1a2e52d0d325667920c4ed9d23eccee91a094876d0f3b8c5a915438d3762"
+    },
+    {
+      "archive": "RCC-Lean-Assumption-Audit.zip",
+      "bytes": 54978,
+      "direct_source_files": 11,
+      "manifest_entries": 24,
+      "members": 25,
+      "recursive_source_occurrences": 14,
+      "root": "rcc-lean",
+      "sha256": "610fad90cf4c1fef346c0404052cb3e1aa4275315a76678be1040c119ad20233"
+    },
+    {
+      "archive": "RCC-Minimum-Trust-2c4a9af.zip",
+      "bytes": 358985,
+      "direct_source_files": 47,
+      "manifest_entries": 146,
+      "members": 147,
+      "recursive_source_occurrences": 71,
+      "root": "RCC-Minimum-Trust-2c4a9af",
+      "sha256": "6c13142221a3905b88e383a6ffe966d3dac2a7ad3bd00ce5ce03dc3801c75c45"
+    },
+    {
+      "archive": "RCC-Observer.zip",
+      "bytes": 93372,
+      "direct_source_files": 17,
+      "manifest_entries": 34,
+      "members": 35,
+      "recursive_source_occurrences": 17,
+      "root": "RCC-Observer",
+      "sha256": "e76b72cc5a664566bc09523d6830d35e01651f43791de59e705cd59b03396bde"
+    },
+    {
+      "archive": "RCC-Observers-Review-9a750ac.zip",
+      "bytes": 3193954,
+      "direct_source_files": 21,
+      "manifest_entries": 130,
+      "members": 131,
+      "recursive_source_occurrences": 161,
+      "root": "RCC-Observers-Review-9a750ac",
+      "sha256": "8e815de84a9be72527153eb26e35bf13619ad71b47c6a135d4a81fa536f25dfa"
+    },
+    {
+      "archive": "RCC-RSI-Control-d3f335c.zip",
+      "bytes": 465704,
+      "direct_source_files": 74,
+      "manifest_entries": 209,
+      "members": 210,
+      "recursive_source_occurrences": 114,
+      "root": "RCC-RSI-Control-d3f335c",
+      "sha256": "7fe932e10cdeb9be02fc22630000ba517b89e59e30ab4ef98947732d8b139a2d"
+    },
+    {
+      "archive": "RCC-RSI-Coverage-01feeaf.zip",
+      "bytes": 56122,
+      "direct_source_files": 16,
+      "manifest_entries": 45,
+      "members": 46,
+      "recursive_source_occurrences": 16,
+      "root": "RCC-RSI-Coverage-01feeaf",
+      "sha256": "02623567eb4043077fc591c9e0e44f232c950b7f5e626f76bb7f0863f11706b3"
+    },
+    {
+      "archive": "RCC-RSI-Cross-Authority.zip",
+      "bytes": 2689916,
+      "direct_source_files": 8,
+      "manifest_entries": 93,
+      "members": 94,
+      "recursive_source_occurrences": 653,
+      "root": "RCC-RSI-Cross-Authority",
+      "sha256": "63f40e69355d26b0af0a7fda99a75fa5811a45bbfd53e608228c149ed06ae214"
+    },
+    {
+      "archive": "RCC-RSI-Endogenous.zip",
+      "bytes": 236973,
+      "direct_source_files": 44,
+      "manifest_entries": 110,
+      "members": 111,
+      "recursive_source_occurrences": 44,
+      "root": "RCC-RSI-Endogenous",
+      "sha256": "9409c2b302a3cce144eada75d1acc1ee081e5d88e5fefa57250b4e78651a6575"
+    },
+    {
+      "archive": "RCC-RSI-Mutable-Trust.zip",
+      "bytes": 265547,
+      "direct_source_files": 60,
+      "manifest_entries": 140,
+      "members": 141,
+      "recursive_source_occurrences": 60,
+      "root": "RCC-RSI-Mutable-Trust",
+      "sha256": "dad9425d41ffed3dd92f8bac4a71f0b72e44bb3b60b13560f0b3dea4d885c46b"
+    },
+    {
+      "archive": "RCC-RSI-Observer-Obligations.zip",
+      "bytes": 164846,
+      "direct_source_files": 27,
+      "manifest_entries": 74,
+      "members": 75,
+      "recursive_source_occurrences": 27,
+      "root": "RCC-RSI-Observer-Obligations",
+      "sha256": "05c78ee462c79339a9a54b0f17cfd36689526249bf3aee3bbd3400b5915046a6"
+    },
+    {
+      "archive": "RCC-RSI-Quiescence.zip",
+      "bytes": 154776,
+      "direct_source_files": 50,
+      "manifest_entries": 117,
+      "members": 118,
+      "recursive_source_occurrences": 50,
+      "root": "RCC-RSI-Quiescence",
+      "sha256": "66e8cbd07a6b1e0c1275dd248d0bcc115710cbd5eef2690d82ca6cb383284c24",
+      "source_index": {
+        "archived_axiom_log_matches": 678,
+        "base": {
+          "modules": 37,
+          "theorems": 280
+        },
+        "index_names": 678,
+        "lean": {
+          "modules": 13,
+          "theorems": 63
+        },
+        "upstream_module_hash_matches": 37
+      }
+    },
+    {
+      "archive": "RCC-RSI-Revelation.zip",
+      "bytes": 166786,
+      "direct_source_files": 57,
+      "manifest_entries": 130,
+      "members": 131,
+      "recursive_source_occurrences": 57,
+      "root": "RCC-RSI-Revelation",
+      "sha256": "8bd8c0dfba3bb5296bddb9a169f62ac53aae2bd1bfcd43ca82fbb679feddcb08",
+      "source_index": {
+        "archived_axiom_log_matches": 762,
+        "base": {
+          "modules": 50,
+          "theorems": 343
+        },
+        "index_names": 762,
+        "lean": {
+          "modules": 7,
+          "theorems": 55
+        },
+        "upstream_module_hash_matches": 50
+      }
+    },
+    {
+      "archive": "RCC-Sync.zip",
+      "bytes": 124299,
+      "direct_source_files": 29,
+      "manifest_entries": 45,
+      "members": 46,
+      "recursive_source_occurrences": 29,
+      "root": "RCC-Sync",
+      "sha256": "b5d7de1db60b749ee1ab7dc2dc6ddf6b98ec9f5d157a4df6b98330da10518653"
+    }
+  ],
+  "primary_inventory": {
+    "distinct_lean_file_hashes": 332,
+    "distinct_qualified_spellings": 2221,
+    "lean_occurrences": 1792,
+    "nested_reference_zip_hashes": 24,
+    "same_spelling_different_example": [
+      "RCC-RSI-Control-d3f335c/lean/Mutable.lean:133",
+      "RCC-RSI-Mutable-Trust/lean/Maximal.lean:42",
+      "Mutable.exact"
+    ],
+    "scope": "All nested .zip references included recursively, evidence/ excluded. Explicit non-private theorem/lemma spellings only. NOT a semantic result count or a single Lean environment.",
+    "spellings_in_multiple_nonidentical_lean_files": 121
+  },
+  "primary_manifest_entries": 1571,
+  "scope": "Pinned bytes, direct manifests, recursive ZIP CRC, lexical declaration names. No Lean execution.",
+  "verified_chain": {
+    "inherited_Q_in_R": 343,
+    "new_sources": {
+      "Drain.Code.flat": [
+        "RCC-RSI-Quiescence",
+        "lean/Codebook.lean",
+        21
+      ],
+      "Drain.Code.lower": [
+        "RCC-RSI-Quiescence",
+        "lean/Codebook.lean",
+        27
+      ],
+      "Drain.Code.optimal": [
+        "RCC-RSI-Quiescence",
+        "lean/Codebook.lean",
+        121
+      ],
+      "Drain.Code.pack": [
+        "RCC-RSI-Quiescence",
+        "lean/Codebook.lean",
+        97
+      ],
+      "Drain.Code.pigeon": [
+        "RCC-RSI-Quiescence",
+        "lean/Codebook.lean",
+        65
+      ],
+      "Drain.Code.split": [
+        "RCC-RSI-Quiescence",
+        "lean/Codebook.lean",
+        59
+      ],
+      "Drain.Code.trueDemand": [
+        "RCC-RSI-Quiescence",
+        "lean/Codebook.lean",
+        9
+      ],
+      "Drain.Code.upper": [
+        "RCC-RSI-Quiescence",
+        "lean/Codebook.lean",
+        44
+      ],
+      "Drain.Machine.account": [
+        "RCC-RSI-Quiescence",
+        "lean/Drain.lean",
+        87
+      ],
+      "Drain.Machine.complete": [
+        "RCC-RSI-Quiescence",
+        "lean/Operational.lean",
+        37
+      ],
+      "Drain.Machine.exact": [
+        "RCC-RSI-Quiescence",
+        "lean/Drain.lean",
+        52
+      ],
+      "Drain.Machine.finishes": [
+        "RCC-RSI-Quiescence",
+        "lean/Operational.lean",
+        86
+      ],
+      "Drain.Machine.noInfinite": [
+        "RCC-RSI-Quiescence",
+        "lean/Operational.lean",
+        79
+      ],
+      "Drain.Machine.operational": [
+        "RCC-RSI-Quiescence",
+        "lean/Operational.lean",
+        69
+      ],
+      "Drain.Machine.sound": [
+        "RCC-RSI-Quiescence",
+        "lean/Operational.lean",
+        13
+      ],
+      "Drain.Queue.accounting": [
+        "RCC-RSI-Quiescence",
+        "lean/ScheduleTail.lean",
+        19
+      ],
+      "Drain.Queue.adds": [
+        "RCC-RSI-Quiescence",
+        "lean/Actuation.lean",
+        33
+      ],
+      "Drain.Queue.charged": [
+        "RCC-RSI-Quiescence",
+        "lean/ScheduleTail.lean",
+        50
+      ],
+      "Drain.Queue.checkCells": [
+        "RCC-RSI-Quiescence",
+        "lean/Obstructions.lean",
+        20
+      ],
+      "Drain.Queue.cons": [
+        "RCC-RSI-Quiescence",
+        "lean/ScheduleTail.lean",
+        17
+      ],
+      "Drain.Queue.coordinate": [
+        "RCC-RSI-Quiescence",
+        "lean/Obstructions.lean",
+        10
+      ],
+      "Drain.Queue.emit": [
+        "RCC-RSI-Quiescence",
+        "lean/Actuation.lean",
+        98
+      ],
+      "Drain.Queue.equation": [
+        "RCC-RSI-Quiescence",
+        "lean/FrontierQ.lean",
+        85
+      ],
+      "Drain.Queue.executes": [
+        "RCC-RSI-Quiescence",
+        "lean/Actuation.lean",
+        70
+      ],
+      "Drain.Queue.existsFloor": [
+        "RCC-RSI-Quiescence",
+        "lean/FrontierQ.lean",
+        65
+      ],
+      "Drain.Queue.finiteCore": [
+        "RCC-RSI-Quiescence",
+        "lean/Obstructions.lean",
+        75
+      ],
+      "Drain.Queue.front": [
+        "RCC-RSI-Quiescence",
+        "lean/ScheduleTail.lean",
+        69
+      ],
+      "Drain.Queue.frontier": [
+        "RCC-RSI-Quiescence",
+        "lean/FrontierQ.lean",
+        38
+      ],
+      "Drain.Queue.gap": [
+        "RCC-RSI-Quiescence",
+        "lean/FrontierQ.lean",
+        20
+      ],
+      "Drain.Queue.inc": [
+        "RCC-RSI-Quiescence",
+        "lean/FrontierQ.lean",
+        12
+      ],
+      "Drain.Queue.joint": [
+        "RCC-RSI-Quiescence",
+        "lean/JointTail.lean",
+        22
+      ],
+      "Drain.Queue.late": [
+        "RCC-RSI-Quiescence",
+        "lean/ScheduleTail.lean",
+        77
+      ],
+      "Drain.Queue.length": [
+        "RCC-RSI-Quiescence",
+        "lean/Actuation.lean",
+        65
+      ],
+      "Drain.Queue.lift": [
+        "RCC-RSI-Quiescence",
+        "lean/ReleaseQ.lean",
+        20
+      ],
+      "Drain.Queue.lock": [
+        "RCC-RSI-Quiescence",
+        "lean/Actuation.lean",
+        17
+      ],
+      "Drain.Queue.machineLaw": [
+        "RCC-RSI-Quiescence",
+        "lean/Actuation.lean",
+        113
+      ],
+      "Drain.Queue.noBoundInGeneral": [
+        "RCC-RSI-Quiescence",
+        "lean/ReleaseQ.lean",
+        37
+      ],
+      "Drain.Queue.oneLane": [
+        "RCC-RSI-Quiescence",
+        "lean/JointTail.lean",
+        67
+      ],
+      "Drain.Queue.ones": [
+        "RCC-RSI-Quiescence",
+        "lean/Tight.lean",
+        6
+      ],
+      "Drain.Queue.prepend": [
+        "RCC-RSI-Quiescence",
+        "lean/Actuation.lean",
+        36
+      ],
+      "Drain.Queue.price": [
+        "RCC-RSI-Quiescence",
+        "lean/JointTail.lean",
+        49
+      ],
+      "Drain.Queue.pulse": [
+        "RCC-RSI-Quiescence",
+        "lean/ScheduleTail.lean",
+        39
+      ],
+      "Drain.Queue.signal": [
+        "RCC-RSI-Quiescence",
+        "lean/Tight.lean",
+        37
+      ],
+      "Drain.Queue.terminal": [
+        "RCC-RSI-Quiescence",
+        "lean/Actuation.lean",
+        25
+      ],
+      "Drain.Queue.tight": [
+        "RCC-RSI-Quiescence",
+        "lean/Tight.lean",
+        11
+      ],
+      "Drain.Queue.trade": [
+        "RCC-RSI-Quiescence",
+        "lean/Tight.lean",
+        51
+      ],
+      "Drain.Queue.weights": [
+        "RCC-RSI-Quiescence",
+        "lean/ScheduleTail.lean",
+        34
+      ],
+      "Drain.Rate.barrierTest": [
+        "RCC-RSI-Quiescence",
+        "lean/Rate.lean",
+        32
+      ],
+      "Drain.Rate.certified": [
+        "RCC-RSI-Quiescence",
+        "lean/ReleaseQ.lean",
+        48
+      ],
+      "Drain.Rate.exactRate": [
+        "RCC-RSI-Quiescence",
+        "lean/Rate.lean",
+        44
+      ],
+      "Drain.Rate.examples": [
+        "RCC-RSI-Quiescence",
+        "lean/ReleaseQ.lean",
+        56
+      ],
+      "Drain.Rate.expand": [
+        "RCC-RSI-Quiescence",
+        "lean/Rate.lean",
+        36
+      ],
+      "Drain.Rate.unstable": [
+        "RCC-RSI-Quiescence",
+        "lean/ReleaseQ.lean",
+        63
+      ],
+      "Drain.bad": [
+        "RCC-RSI-Quiescence",
+        "lean/Response.lean",
+        96
+      ],
+      "Drain.forever": [
+        "RCC-RSI-Quiescence",
+        "lean/Response.lean",
+        70
+      ],
+      "Drain.interfaceIff": [
+        "RCC-RSI-Quiescence",
+        "lean/Response.lean",
+        25
+      ],
+      "Drain.jointAccount": [
+        "RCC-RSI-Quiescence",
+        "lean/Response.lean",
+        45
+      ],
+      "Drain.merge": [
+        "RCC-RSI-Quiescence",
+        "lean/Splice.lean",
+        42
+      ],
+      "Drain.required": [
+        "RCC-RSI-Quiescence",
+        "lean/Response.lean",
+        78
+      ],
+      "Drain.short": [
+        "RCC-RSI-Quiescence",
+        "lean/Response.lean",
+        112
+      ],
+      "Drain.splice": [
+        "RCC-RSI-Quiescence",
+        "lean/Splice.lean",
+        73
+      ],
+      "Drain.twoTicks": [
+        "RCC-RSI-Quiescence",
+        "lean/Response.lean",
+        121
+      ],
+      "Drain.weaker": [
+        "RCC-RSI-Quiescence",
+        "lean/Splice.lean",
+        33
+      ],
+      "Reveal.Delay.addSum": [
+        "RCC-RSI-Revelation",
+        "lean/Balance.lean",
+        52
+      ],
+      "Reveal.Delay.blockFacts": [
+        "RCC-RSI-Revelation",
+        "lean/Delay.lean",
+        18
+      ],
+      "Reveal.Delay.bound": [
+        "RCC-RSI-Revelation",
+        "lean/Balance.lean",
+        44
+      ],
+      "Reveal.Delay.charge": [
+        "RCC-RSI-Revelation",
+        "lean/Delay.lean",
+        16
+      ],
+      "Reveal.Delay.convex": [
+        "RCC-RSI-Revelation",
+        "lean/Balance.lean",
+        7
+      ],
+      "Reveal.Delay.debtAfter": [
+        "RCC-RSI-Revelation",
+        "lean/Delay.lean",
+        68
+      ],
+      "Reveal.Delay.exact": [
+        "RCC-RSI-Revelation",
+        "lean/Delay.lean",
+        85
+      ],
+      "Reveal.Delay.exactCode": [
+        "RCC-RSI-Revelation",
+        "lean/Balance.lean",
+        94
+      ],
+      "Reveal.Delay.exampleLate": [
+        "RCC-RSI-Revelation",
+        "lean/Results.lean",
+        6
+      ],
+      "Reveal.Delay.fourOcc": [
+        "RCC-RSI-Revelation",
+        "lean/Results.lean",
+        24
+      ],
+      "Reveal.Delay.interval": [
+        "RCC-RSI-Revelation",
+        "lean/Delay.lean",
+        31
+      ],
+      "Reveal.Delay.lateEight": [
+        "RCC-RSI-Revelation",
+        "lean/Results.lean",
+        12
+      ],
+      "Reveal.Delay.layoutFacts": [
+        "RCC-RSI-Revelation",
+        "lean/Delay.lean",
+        51
+      ],
+      "Reveal.Delay.liftOcc": [
+        "RCC-RSI-Revelation",
+        "lean/Delay.lean",
+        28
+      ],
+      "Reveal.Delay.line": [
+        "RCC-RSI-Revelation",
+        "lean/Balance.lean",
+        13
+      ],
+      "Reveal.Delay.minimal": [
+        "RCC-RSI-Revelation",
+        "lean/Balance.lean",
+        78
+      ],
+      "Reveal.Delay.optimalBill": [
+        "RCC-RSI-Revelation",
+        "lean/Balance.lean",
+        72
+      ],
+      "Reveal.Delay.optimalSize": [
+        "RCC-RSI-Revelation",
+        "lean/Balance.lean",
+        64
+      ],
+      "Reveal.Delay.pairOcc": [
+        "RCC-RSI-Revelation",
+        "lean/Results.lean",
+        21
+      ],
+      "Reveal.Delay.partition": [
+        "RCC-RSI-Revelation",
+        "lean/Delay.lean",
+        36
+      ],
+      "Reveal.Delay.repSum": [
+        "RCC-RSI-Revelation",
+        "lean/Balance.lean",
+        58
+      ],
+      "Reveal.Delay.reserve": [
+        "RCC-RSI-Revelation",
+        "lean/Balance.lean",
+        32
+      ],
+      "Reveal.Delay.sizeCons": [
+        "RCC-RSI-Revelation",
+        "lean/Balance.lean",
+        41
+      ],
+      "Reveal.Delay.spread": [
+        "RCC-RSI-Revelation",
+        "lean/Results.lean",
+        30
+      ],
+      "Reveal.Delay.step": [
+        "RCC-RSI-Revelation",
+        "lean/Balance.lean",
+        4
+      ],
+      "Reveal.Delay.unique": [
+        "RCC-RSI-Revelation",
+        "lean/Results.lean",
+        27
+      ],
+      "Reveal.Tree.attained": [
+        "RCC-RSI-Revelation",
+        "lean/CutsR.lean",
+        23
+      ],
+      "Reveal.Tree.boost": [
+        "RCC-RSI-Revelation",
+        "lean/Execution.lean",
+        44
+      ],
+      "Reveal.Tree.boundary": [
+        "RCC-RSI-Revelation",
+        "lean/CutsR.lean",
+        37
+      ],
+      "Reveal.Tree.debtFree": [
+        "RCC-RSI-Revelation",
+        "lean/Debt.lean",
+        40
+      ],
+      "Reveal.Tree.dropOcc": [
+        "RCC-RSI-Revelation",
+        "lean/Revelation.lean",
+        99
+      ],
+      "Reveal.Tree.dropZero": [
+        "RCC-RSI-Revelation",
+        "lean/Revelation.lean",
+        78
+      ],
+      "Reveal.Tree.dual": [
+        "RCC-RSI-Revelation",
+        "lean/CutsR.lean",
+        15
+      ],
+      "Reveal.Tree.duration": [
+        "RCC-RSI-Revelation",
+        "lean/Revelation.lean",
+        108
+      ],
+      "Reveal.Tree.emptyLane": [
+        "RCC-RSI-Revelation",
+        "lean/Execution.lean",
+        62
+      ],
+      "Reveal.Tree.exactSolo": [
+        "RCC-RSI-Revelation",
+        "lean/Debt.lean",
+        61
+      ],
+      "Reveal.Tree.leading": [
+        "RCC-RSI-Revelation",
+        "lean/Revelation.lean",
+        68
+      ],
+      "Reveal.Tree.lessDebt": [
+        "RCC-RSI-Revelation",
+        "lean/Debt.lean",
+        13
+      ],
+      "Reveal.Tree.loss": [
+        "RCC-RSI-Revelation",
+        "lean/Debt.lean",
+        16
+      ],
+      "Reveal.Tree.more": [
+        "RCC-RSI-Revelation",
+        "lean/Revelation.lean",
+        124
+      ],
+      "Reveal.Tree.nonincrease": [
+        "RCC-RSI-Revelation",
+        "lean/Debt.lean",
+        6
+      ],
+      "Reveal.Tree.normalize": [
+        "RCC-RSI-Revelation",
+        "lean/Revelation.lean",
+        81
+      ],
+      "Reveal.Tree.obstruction": [
+        "RCC-RSI-Revelation",
+        "lean/CutsR.lean",
+        78
+      ],
+      "Reveal.Tree.optimum": [
+        "RCC-RSI-Revelation",
+        "lean/Debt.lean",
+        84
+      ],
+      "Reveal.Tree.physical": [
+        "RCC-RSI-Revelation",
+        "lean/Execution.lean",
+        71
+      ],
+      "Reveal.Tree.privateTime": [
+        "RCC-RSI-Revelation",
+        "lean/CutsR.lean",
+        73
+      ],
+      "Reveal.Tree.repeated": [
+        "RCC-RSI-Revelation",
+        "lean/Debt.lean",
+        105
+      ],
+      "Reveal.Tree.settle": [
+        "RCC-RSI-Revelation",
+        "lean/Debt.lean",
+        23
+      ],
+      "Reveal.Tree.slotDebt": [
+        "RCC-RSI-Revelation",
+        "lean/CutsR.lean",
+        49
+      ],
+      "Reveal.Tree.slotDrop": [
+        "RCC-RSI-Revelation",
+        "lean/CutsR.lean",
+        57
+      ],
+      "Reveal.Tree.slotRoom": [
+        "RCC-RSI-Revelation",
+        "lean/CutsR.lean",
+        53
+      ],
+      "Reveal.Tree.soloPulse": [
+        "RCC-RSI-Revelation",
+        "lean/Execution.lean",
+        26
+      ],
+      "Reveal.Tree.swap": [
+        "RCC-RSI-Revelation",
+        "lean/Revelation.lean",
+        46
+      ],
+      "Reveal.Tree.uniqueSlots": [
+        "RCC-RSI-Revelation",
+        "lean/CutsR.lean",
+        67
+      ],
+      "Reveal.Tree.zero": [
+        "RCC-RSI-Revelation",
+        "lean/Debt.lean",
+        81
+      ]
+    },
+    "new_theorems": 118,
+    "scope": "Q/R base and lean only. No generated controls. Identity: qualified name, module digest, source line.",
+    "source_sha256": {
+      "base/Actuation.lean": "21f393d12b4f0a6904a00225cc329c6e52435bf8713529490c26046420acecc5",
+      "base/Authority.lean": "720a4152c638d6d1a1222437297f148f6de1fcccdeb2e99e42ad09777093a77f",
+      "base/BoundaryResults.lean": "eac030163233674f8a903ba3e6990ccc765fba1c3138f0cfdf446f2d96ab442c",
+      "base/Causal.lean": "41bddc027f9f0e141cd4447809b176acdd8aa7f06cb0580b6c635eac1c8941f6",
+      "base/Coalition.lean": "e7780f32999541d78cee460ff2de778a7bddceaf41827bb33ceb02a5aca96773",
+      "base/Codebook.lean": "932adf2b431eac2ce2258907148bbfb1fd7121cd05db9a01e7f8fc85444aa66f",
+      "base/Control.lean": "b478eebcf776acc2d60bed843dbdc52976fb4f59f356fdebd6d7448300a9797d",
+      "base/Coverage.lean": "d86549245743b4a54953d2ea581f6bfca754675b1a3d42bf971b47729d13039e",
+      "base/Credit.lean": "9fe2a6aa2ce6b539e0e6ddd988633811f6df97b75cbfdb8e5914b192638bf4ea",
+      "base/Cuts.lean": "019c531c4a3bad97891dc7b1c60203e54fc951444305f7618a40d2a6d9fbc8fc",
+      "base/Deployment.lean": "5096a0d45505290e49a49a7acf198ffec4a221292c6b937f875e8f339f8473fb",
+      "base/Design.lean": "661794dbc4ca06d5f9c4cfa13e876c4257f689b97200bd3d07dbe513587186d4",
+      "base/Drain.lean": "33702b703a3c576460272214d6575d808ca523fc2dec661e2d5f833ff6527ce9",
+      "base/Envelope.lean": "c59d84bc5876792c9cdd7b08665490593bb7ff9bf02661f4cc71e66a859cd250",
+      "base/Examples.lean": "56c44736466af482d66c81db8796353622115e86c9cca2c8fa280089de768bcb",
+      "base/ExamplesRSI.lean": "95d030505ee5c74cbcb37f54e488ab20e9f3e816f6fd9b5b87c1e2f3364cb870",
+      "base/Frontier.lean": "901149ed8e151c535b682061d68db52499d65752ea9d08ba522bfe51f5c5d749",
+      "base/FrontierQ.lean": "c8e5434af9258a2a9b6cb93530b12326df26200331326c347bffb73ae12e4a30",
+      "base/Fusion.lean": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+      "base/Gate.lean": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+      "base/Growth.lean": "5b6bb7e02a0f078dfb0a2b428530b7d6bc405bcfd66d0b073f9743cdfd908e59",
+      "base/Integrity.lean": "f1a95f20f54348552a76f83d7802c4fb9a5c741d2d8b89c24463e0176fb83973",
+      "base/Interlock.lean": "7e08a7f704589460d744f0b18b195d637a0005a5e2fa30de0a4630c882cf814d",
+      "base/JointTail.lean": "32e9545c7608d1b2931b9034966ff7c0e0667397bdd3a06575ee96b5772aa6a8",
+      "base/JointTrust.lean": "bf69ab7dc42f800b0a31624df4e1487087f65af4358810fcaf1bf2f137c95e3f",
+      "base/Kernel.lean": "ee5a8fc3ee1180fe93ed3e3380a7a814692270de26d57021a7ef690391f9e972",
+      "base/Lease.lean": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+      "base/Linear.lean": "9ac44e009a891c4286dfc53c0e96e29254278bed7909ae23848da33195774f17",
+      "base/Mixed.lean": "192edee1cdec6eb1b7ed80cbb81a8c623740c563e63707be8c95225043fe548e",
+      "base/Mutation.lean": "e94c459fc21d2356c33e505c0fb75a4f119bde512157b25bd6180f26b34a0b43",
+      "base/Obstructions.lean": "142d41bbdb4ebadb7357c74b896de95b32c17a9a140cef8af7ae87b5403bd8a6",
+      "base/Operational.lean": "bd5fb84e4e50c3ad2be1612bea2a15de0221b0a4e73072b8cac5af9fdf28eeaa",
+      "base/Opponent.lean": "6367b179109b41af178d05c64a7d0e1d48adcc057d207497af26363a2315752d",
+      "base/Rate.lean": "007a4bdd14e7c2fb8b1e916acc88a5f090da9fb243f764fba56551b9b62da26f",
+      "base/Recurrence.lean": "6aecc5c3a1ae3a1367e579ce58f431e6b6cd3b28aa09597539211ac187cf81b7",
+      "base/Relay.lean": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+      "base/ReleaseQ.lean": "4600e0fce1688f3daac35d61e28d4b6bbf241dd1d00ebebfb9fb8df26c69ca5f",
+      "base/Residual.lean": "4545085014a8306a603ebd698eaddb4c02164fcd050fddd57c9cb839402dcd0d",
+      "base/Response.lean": "1e20ac69683996d42cda47ded0eac77607b258a61cd1e3be4efce81a5fea99f0",
+      "base/Schedule.lean": "94fe2bf7f72c0008c16f565dbaef5bcbe9c52c55ef4ddc975ccb77215ef7723a",
+      "base/ScheduleTail.lean": "68d39036dcf5dc62ae42fd42777abf7936d6b12d122965f7b8d445e1836205de",
+      "base/Sensors.lean": "e105f62cc77a241e6109341d970be185c74fe1d5f08d20d72510f8b3eb91e4be",
+      "base/Shocks.lean": "d3b02b5edb2be95a016c8e0ae4e16b9aa5e235f26a813d7a15414c3673a1f94b",
+      "base/Splice.lean": "60e15b6e1497d04f5534f7c54ae9d69ddce6dcf65aa33bea3b2a59bbefcc7b14",
+      "base/Stop.lean": "e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be",
+      "base/Succession.lean": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+      "base/Team.lean": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+      "base/Tight.lean": "b8a20a52a6d912b5116f7b3ff9e43312cc2db684c829e4af21b26109c2cf52ec",
+      "base/Tracking.lean": "98e1f55922d30efc795e9ca4da544108c557e05782ceb9cd36b036aefca30ac8",
+      "base/Trigger.lean": "cef4b6bd4a088fff20f9e35aef5502ad5ef88b74d53f16ca6c409d36c6f1cb31",
+      "lean/Balance.lean": "d4314e9cd6ec984b94fcf514214ecb75c8191759bb9d992af57741588ca257e9",
+      "lean/CutsR.lean": "d9dc50f575a69afb058f670b64b0f2b39010f64d4547c45f0c6dfcb9c58a8926",
+      "lean/Debt.lean": "676cfa61cc770123c1b72ed5c2633936cac6806a7a3bd0b5d61d2ae156ea0686",
+      "lean/Delay.lean": "5dff94dafa20abfd069928c0a03a7843b2e335f450c575751187d288c74bbf02",
+      "lean/Execution.lean": "f9a509a2e474e3ec1c70000ab1aa2e14bfc56ce46170bb434966567c907f4aba",
+      "lean/Results.lean": "12c10ef2d477d234c91d9a2761fce9156cc3b00724399078897cbf84125dc03c",
+      "lean/Revelation.lean": "373c3be08956791c6f62abccbbea37a9d8a2ff2cf3f2cd541edd25227432aff4"
+    },
+    "union_theorems": 398,
+    "unique_modules": 57
+  }
+}

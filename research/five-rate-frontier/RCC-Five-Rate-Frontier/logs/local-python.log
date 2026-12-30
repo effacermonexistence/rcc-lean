@@ -1,0 +1,24 @@
+parity 2 2
+parity 2 1
+parity 2 inf
+parity 3 3
+parity 3 1
+parity 3 inf
+parity 4 4
+parity 4 1
+parity 4 inf
+parity 5 5
+parity 5 1
+parity 5 inf
+parity 6 6
+parity 6 1
+parity 6 inf
+parity 7 7
+parity 7 1
+parity 7 inf
+parity 8 8
+parity 8 1
+parity 8 inf
+1 (3, {'observer': 0, 'yes': [0], 'children': [{'observer': 1, 'yes': [0], 'children': [{'menu': {0: 1}}, {'observer': 2, 'yes': [0], 'children': [{'menu': {0: 1}}, {'menu': {0: 0}}]}]}, {'observer': 1, 'yes': [0], 'children': [{'observer': 2, 'yes': [0], 'children': [{'menu': {0: 1}}, {'menu': {0: 0}}]}, {'menu': {0: 0}}]}]})
+2 (inf, {'conflict': (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13)})
+PASS

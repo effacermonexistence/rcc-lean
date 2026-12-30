@@ -1,0 +1,31 @@
+False07.lean:2:33: error: type mismatch
+  Example.costs
+has type
+  List.map (fun r => (Example.opt r 1, Example.opt r 2)) [0, 1, 2, 3, 4] =
+    [(1, 1), (4, 1), (11, 8), (99, 99), (99, 99)] : Prop
+but is expected to have type
+  Example.opt 2 1 = 8 : Prop
+False07.lean:3:43: error: type mismatch
+  Limits.stalePair
+has type
+  (∀ (x : Bool), ∃ a, a = x) ∧ ¬∃ a, ∀ (x : Bool), a = x : Prop
+but is expected to have type
+  ∃ a, ∀ (x : Bool), a = x : Prop
+False07.lean:4:45: error: type mismatch
+  Evidence.pairwiseNotEnough
+has type
+  (∀ (x y : Fin 3), ∃ a, a ≠ x ∧ a ≠ y) ∧ ¬∃ a, ∀ (x : Fin 3), a ≠ x : Prop
+but is expected to have type
+  ∃ a, ∀ (x : Fin 3), a ≠ x : Prop
+False07.lean:5:73: error: type mismatch
+  Ground.noCircular
+has type
+  ¬Ground.Proof (fun x d => d ()) (fun x => False) () : Prop
+but is expected to have type
+  Ground.Proof (fun x d => d ()) (fun x => False) () : Prop
+False07.lean:6:44: error: type mismatch
+  Dynamic.finiteOnly
+has type
+  (∀ (n : Nat), Dynamic.Survive Dynamic.timer n none) ∧ ¬Dynamic.Win Dynamic.timer none : Prop
+but is expected to have type
+  Dynamic.Win Dynamic.timer none : Prop

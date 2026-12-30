@@ -1,0 +1,90 @@
+RejectExtension.lean:2:73: error: type mismatch
+  pass0
+has type
+  JointSwitch.Alone (JointSwitch.early 2 2) (fun x => 2) 0 : Prop
+but is expected to have type
+  ¬JointSwitch.Alone (JointSwitch.early 2 2) (fun x => 2) 0 : Prop
+RejectExtension.lean:3:74: error: type mismatch
+  pass1
+has type
+  ¬JointSwitch.Shared (JointSwitch.late 2 2) (fun x => 2) 0 : Prop
+but is expected to have type
+  ¬¬JointSwitch.Shared (JointSwitch.late 2 2) (fun x => 2) 0 : Prop
+RejectExtension.lean:4:75: error: type mismatch
+  pass2
+has type
+  JointSwitch.Shared (JointSwitch.late 11 10) (fun x => 2) 0 : Prop
+but is expected to have type
+  ¬JointSwitch.Shared (JointSwitch.late 11 10) (fun x => 2) 0 : Prop
+RejectExtension.lean:5:68: error: type mismatch
+  pass3
+has type
+  JointCell.plan (JointCell.channel 0) (some 0) 2 1 3 : Prop
+but is expected to have type
+  ¬JointCell.plan (JointCell.channel 0) (some 0) 2 1 3 : Prop
+RejectExtension.lean:6:69: error: type mismatch
+  pass4
+has type
+  ¬JointCell.plan (JointCell.channel 1) (some 0) 2 1 3 : Prop
+but is expected to have type
+  ¬¬JointCell.plan (JointCell.channel 1) (some 0) 2 1 3 : Prop
+RejectExtension.lean:7:61: error: type mismatch
+  pass5
+has type
+  JointOrder.Mix JointOrder.two JointOrder.mid : Prop
+but is expected to have type
+  ¬JointOrder.Mix JointOrder.two JointOrder.mid : Prop
+RejectExtension.lean:8:65: error: type mismatch
+  pass6
+has type
+  ¬JointOrder.Covers JointOrder.two JointOrder.mid : Prop
+but is expected to have type
+  ¬¬JointOrder.Covers JointOrder.two JointOrder.mid : Prop
+RejectExtension.lean:9:82: error: type mismatch
+  pass7
+has type
+  JointUniversal.Order JointUniversal.oldZero JointUniversal.joined : Prop
+but is expected to have type
+  ¬JointUniversal.Order JointUniversal.oldZero JointUniversal.joined : Prop
+RejectExtension.lean:10:85: error: type mismatch
+  pass8
+has type
+  JointBridge.prepared JointBridge.lanes 1 1 5 (JointBridge.trial 2 2) : Prop
+but is expected to have type
+  ¬JointBridge.prepared JointBridge.lanes 1 1 5 (JointBridge.trial 2 2) : Prop
+RejectExtension.lean:11:86: error: type mismatch
+  pass9
+has type
+  ¬JointBridge.prepared JointBridge.lanes 1 1 5 (JointBridge.trial 1 2) : Prop
+but is expected to have type
+  ¬¬JointBridge.prepared JointBridge.lanes 1 1 5 (JointBridge.trial 1 2) : Prop
+RejectExtension.lean:12:86: error: type mismatch
+  pass10
+has type
+  ¬JointBridge.prepared JointBridge.lanes 1 1 5 (JointBridge.trial 2 3) : Prop
+but is expected to have type
+  ¬¬JointBridge.prepared JointBridge.lanes 1 1 5 (JointBridge.trial 2 3) : Prop
+RejectExtension.lean:13:101: error: type mismatch
+  pass11
+has type
+  ¬JointRate.Safe 1 0 10 1 (JointRate.steady 4) JointRate.ramp (JointRate.installed 4) : Prop
+but is expected to have type
+  ¬¬JointRate.Safe 1 0 10 1 (JointRate.steady 4) JointRate.ramp (JointRate.installed 4) : Prop
+RejectExtension.lean:14:100: error: type mismatch
+  pass12
+has type
+  JointRate.Safe 1 0 10 1 (JointRate.steady 5) JointRate.ramp (JointRate.installed 5) : Prop
+but is expected to have type
+  ¬JointRate.Safe 1 0 10 1 (JointRate.steady 5) JointRate.ramp (JointRate.installed 5) : Prop
+RejectExtension.lean:15:148: error: type mismatch
+  pass13
+has type
+  ∃ F,
+    F 0 = 0 ∧
+      JointRate.Rising F ∧
+        JointSlope.Step 3 F ∧ JointSlope.Running 5 F 5 ∧ ¬JointSlope.Running 5 F 4 ∧ ¬JointSlope.Step 2 F : Prop
+but is expected to have type
+  ¬∃ F,
+      F 0 = 0 ∧
+        JointRate.Rising F ∧
+          JointSlope.Step 3 F ∧ JointSlope.Running 5 F 5 ∧ ¬JointSlope.Running 5 F 4 ∧ ¬JointSlope.Step 2 F : Prop

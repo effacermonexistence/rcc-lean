@@ -1,0 +1,156 @@
+FalseNew.lean:3:34: error: type mismatch
+  right0
+has type
+  ¬identifies 0 0 1 : Prop
+but is expected to have type
+  ¬¬identifies 0 0 1 : Prop
+FalseNew.lean:4:33: error: type mismatch
+  right1
+has type
+  identifies 0 0 2 : Prop
+but is expected to have type
+  ¬identifies 0 0 2 : Prop
+FalseNew.lean:5:34: error: type mismatch
+  right2
+has type
+  ¬identifies 1 2 4 : Prop
+but is expected to have type
+  ¬¬identifies 1 2 4 : Prop
+FalseNew.lean:6:33: error: type mismatch
+  right3
+has type
+  identifies 1 2 5 : Prop
+but is expected to have type
+  ¬identifies 1 2 5 : Prop
+FalseNew.lean:7:41: error: type mismatch
+  right4
+has type
+  ¬protectedBy raw 1 0 6 4 : Prop
+but is expected to have type
+  ¬¬protectedBy raw 1 0 6 4 : Prop
+FalseNew.lean:8:46: error: type mismatch
+  right5
+has type
+  protectedBy (fix 2 2) 1 0 6 4 : Prop
+but is expected to have type
+  ¬protectedBy (fix 2 2) 1 0 6 4 : Prop
+FalseNew.lean:9:47: error: type mismatch
+  right6
+has type
+  ¬protectedBy (fix 1 2) 1 0 6 4 : Prop
+but is expected to have type
+  ¬¬protectedBy (fix 1 2) 1 0 6 4 : Prop
+FalseNew.lean:10:47: error: type mismatch
+  right7
+has type
+  ¬protectedBy (fix 2 3) 1 0 6 4 : Prop
+but is expected to have type
+  ¬¬protectedBy (fix 2 3) 1 0 6 4 : Prop
+FalseNew.lean:11:41: error: type mismatch
+  right8
+has type
+  ¬Feedback.full none 10 3 : Prop
+but is expected to have type
+  ¬¬Feedback.full none 10 3 : Prop
+FalseNew.lean:12:40: error: type mismatch
+  right9
+has type
+  Feedback.full none 10 2 : Prop
+but is expected to have type
+  ¬Feedback.full none 10 2 : Prop
+FalseNew.lean:13:46: error: type mismatch
+  right10
+has type
+  ¬Core (ok tune stopTest 3) 15 : Prop
+but is expected to have type
+  ¬¬Core (ok tune stopTest 3) 15 : Prop
+FalseNew.lean:14:45: error: type mismatch
+  right11
+has type
+  Core (ok tune stopTest 3) 16 : Prop
+but is expected to have type
+  ¬Core (ok tune stopTest 3) 16 : Prop
+FalseNew.lean:15:47: error: type mismatch
+  right12
+has type
+  Burst.can (JointRate.steady 1) : Prop
+but is expected to have type
+  ¬Burst.can (JointRate.steady 1) : Prop
+FalseNew.lean:16:45: error: type mismatch
+  right13
+has type
+  ¬Burst.can Burst.alternating : Prop
+but is expected to have type
+  ¬¬Burst.can Burst.alternating : Prop
+FalseNew.lean:17:45: error: type mismatch
+  right14
+has type
+  running 1 1 1 2 5 1 2 3 1 10 : Prop
+but is expected to have type
+  ¬running 1 1 1 2 5 1 2 3 1 10 : Prop
+FalseNew.lean:18:46: error: type mismatch
+  right15
+has type
+  ¬running 1 1 1 2 5 1 2 4 1 10 : Prop
+but is expected to have type
+  ¬¬running 1 1 1 2 5 1 2 4 1 10 : Prop
+FalseNew.lean:19:62: error: type mismatch
+  right16
+has type
+  Works Prod.fst (opposed 2) (bill 2) clock 4 0 : Prop
+but is expected to have type
+  ¬Works Prod.fst (opposed 2) (bill 2) clock 4 0 : Prop
+FalseNew.lean:20:63: error: type mismatch
+  right17
+has type
+  ¬Works Prod.fst (aligned 2) (bill 2) clock 4 0 : Prop
+but is expected to have type
+  ¬¬Works Prod.fst (aligned 2) (bill 2) clock 4 0 : Prop
+FalseNew.lean:21:62: error: type mismatch
+  right18
+has type
+  Works Prod.fst (aligned 2) (bill 2) clock 6 0 : Prop
+but is expected to have type
+  ¬Works Prod.fst (aligned 2) (bill 2) clock 6 0 : Prop
+FalseNew.lean:22:63: error: type mismatch
+  right19
+has type
+  ¬Works Prod.fst (aligned 2) (bill 2) clock 5 0 : Prop
+but is expected to have type
+  ¬¬Works Prod.fst (aligned 2) (bill 2) clock 5 0 : Prop
+FalseNew.lean:23:81: error: type mismatch
+  right20
+has type
+  ¬Core (Dialogue.transfer Dialogue.channel Dialogue.library 3) 29 : Prop
+but is expected to have type
+  ¬¬Core (Dialogue.transfer Dialogue.channel Dialogue.library 3) 29 : Prop
+FalseNew.lean:24:80: error: type mismatch
+  right21
+has type
+  Core (Dialogue.transfer Dialogue.channel Dialogue.library 3) 30 : Prop
+but is expected to have type
+  ¬Core (Dialogue.transfer Dialogue.channel Dialogue.library 3) 30 : Prop
+FalseNew.lean:25:92: error: type mismatch
+  right22
+has type
+  ¬Dialogue.transfer Dialogue.channel Dialogue.library 3 (Dialogue.segment 3) : Prop
+but is expected to have type
+  ¬¬Dialogue.transfer Dialogue.channel Dialogue.library 3 (Dialogue.segment 3) : Prop
+FalseNew.lean:27:40: error: type mismatch
+  right23
+has type
+  ¬∀ (S : Type) (g : Dialogue.Link S) (P : Bool → Drain.Machine.Belief S), Core (Dialogue.fixed g P 3) 15 : Prop
+but is expected to have type
+  ¬¬∀ (S : Type) (g : Dialogue.Link S) (P : Bool → Drain.Machine.Belief S), Core (Dialogue.fixed g P 3) 15 : Prop
+FalseNew.lean:28:77: error: type mismatch
+  right24
+has type
+  Core (Dialogue.fixed Dialogue.channel Dialogue.library 3) 16 : Prop
+but is expected to have type
+  ¬Core (Dialogue.fixed Dialogue.channel Dialogue.library 3) 16 : Prop
+FalseNew.lean:30:55: error: type mismatch
+  right25
+has type
+  Dialogue.transfer Dialogue.channel Dialogue.library 3 fun u => Dialogue.segment 3 u ∧ u.s ≠ (7, true) : Prop
+but is expected to have type
+  ¬Dialogue.transfer Dialogue.channel Dialogue.library 3 fun u => Dialogue.segment 3 u ∧ u.s ≠ (7, true) : Prop

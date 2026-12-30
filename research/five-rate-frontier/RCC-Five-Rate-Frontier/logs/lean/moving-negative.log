@@ -1,0 +1,12 @@
+Reject.lean:3:39: error: type mismatch
+  noBudget b
+has type
+  ¬controls true b : Prop
+but is expected to have type
+  controls true b : Prop
+Reject.lean:4:32: error: type mismatch
+  flipWorks
+has type
+  controls false 1 : Prop
+but is expected to have type
+  ¬controls false 1 : Prop

@@ -1,0 +1,793 @@
+{
+ "packages": {
+  "RCC-RSI-Quiescence.zip": {
+   "sha256": "66e8cbd07a6b1e0c1275dd248d0bcc115710cbd5eef2690d82ca6cb383284c24",
+   "input_modules": 50,
+   "added_once": 50
+  },
+  "RCC-RSI-Revelation.zip": {
+   "sha256": "8bd8c0dfba3bb5296bddb9a169f62ac53aae2bd1bfcd43ca82fbb679feddcb08",
+   "input_modules": 57,
+   "added_once": 7
+  },
+  "RCC-RSI-Quiescence-Cover.zip": {
+   "sha256": "4d857c04ab255ad20b42217451cec9e51bfe89682208b64a517c87818c778fe4",
+   "input_modules": 51,
+   "added_once": 1
+  },
+  "RCC-Action-Dependent-Control-20261230.zip": {
+   "sha256": "3fd8b464f8296988a8f4a36ba6020daef2669af85d29c99fd3155c0d4771cedb",
+   "input_modules": 65,
+   "added_once": 8
+  },
+  "RCC-Control-Integration.zip": {
+   "sha256": "9b33fa6a18603333985882fbd1b17edad6a031bb9025665c2301510f8dd420e0",
+   "input_modules": 78,
+   "added_once": 18
+  },
+  "RCC-Local-Audit.zip": {
+   "sha256": "159b65b3e8bc86ec75041801afc4ae77590f6d186eac3f0572bd30815fd47458",
+   "input_modules": 1,
+   "added_once": 1
+  },
+  "RCC-Moving.zip": {
+   "sha256": "3d904b096778204997bdede0fa319d5f3f45d045f2637617969f81ff89f46d1d",
+   "input_modules": 5,
+   "added_once": 4
+  }
+ },
+ "modules": {
+  "Authority": {
+   "sha256": "720a4152c638d6d1a1222437297f148f6de1fcccdeb2e99e42ad09777093a77f",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Authority.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Authority.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Authority.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Authority.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Authority.lean"
+   ]
+  },
+  "BoundaryResults": {
+   "sha256": "eac030163233674f8a903ba3e6990ccc765fba1c3138f0cfdf446f2d96ab442c",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/BoundaryResults.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/BoundaryResults.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/BoundaryResults.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/BoundaryResults.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/BoundaryResults.lean"
+   ]
+  },
+  "Causal": {
+   "sha256": "41bddc027f9f0e141cd4447809b176acdd8aa7f06cb0580b6c635eac1c8941f6",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Causal.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Causal.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Causal.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Causal.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Causal.lean"
+   ]
+  },
+  "Coalition": {
+   "sha256": "e7780f32999541d78cee460ff2de778a7bddceaf41827bb33ceb02a5aca96773",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Coalition.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Coalition.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Coalition.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Coalition.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Coalition.lean"
+   ]
+  },
+  "Control": {
+   "sha256": "b478eebcf776acc2d60bed843dbdc52976fb4f59f356fdebd6d7448300a9797d",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Control.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Control.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Control.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Control.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Control.lean"
+   ]
+  },
+  "Coverage": {
+   "sha256": "d86549245743b4a54953d2ea581f6bfca754675b1a3d42bf971b47729d13039e",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Coverage.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Coverage.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Coverage.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Coverage.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Coverage.lean"
+   ]
+  },
+  "Credit": {
+   "sha256": "9fe2a6aa2ce6b539e0e6ddd988633811f6df97b75cbfdb8e5914b192638bf4ea",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Credit.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Credit.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Credit.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Credit.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Credit.lean"
+   ]
+  },
+  "Cuts": {
+   "sha256": "019c531c4a3bad97891dc7b1c60203e54fc951444305f7618a40d2a6d9fbc8fc",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Cuts.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Cuts.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Cuts.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Cuts.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Cuts.lean"
+   ]
+  },
+  "Deployment": {
+   "sha256": "5096a0d45505290e49a49a7acf198ffec4a221292c6b937f875e8f339f8473fb",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Deployment.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Deployment.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Deployment.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Deployment.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Deployment.lean"
+   ]
+  },
+  "Design": {
+   "sha256": "661794dbc4ca06d5f9c4cfa13e876c4257f689b97200bd3d07dbe513587186d4",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Design.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Design.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Design.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Design.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Design.lean"
+   ]
+  },
+  "Envelope": {
+   "sha256": "c59d84bc5876792c9cdd7b08665490593bb7ff9bf02661f4cc71e66a859cd250",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Envelope.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Envelope.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Envelope.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Envelope.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Envelope.lean"
+   ]
+  },
+  "Examples": {
+   "sha256": "56c44736466af482d66c81db8796353622115e86c9cca2c8fa280089de768bcb",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Examples.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Examples.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Examples.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Examples.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Examples.lean"
+   ]
+  },
+  "ExamplesRSI": {
+   "sha256": "95d030505ee5c74cbcb37f54e488ab20e9f3e816f6fd9b5b87c1e2f3364cb870",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/ExamplesRSI.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/ExamplesRSI.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/ExamplesRSI.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/ExamplesRSI.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/ExamplesRSI.lean"
+   ]
+  },
+  "Frontier": {
+   "sha256": "901149ed8e151c535b682061d68db52499d65752ea9d08ba522bfe51f5c5d749",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Frontier.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Frontier.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Frontier.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Frontier.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Frontier.lean"
+   ]
+  },
+  "Fusion": {
+   "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Fusion.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Fusion.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Fusion.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Fusion.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Fusion.lean"
+   ]
+  },
+  "Gate": {
+   "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Gate.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Gate.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Gate.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Gate.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Gate.lean"
+   ]
+  },
+  "Growth": {
+   "sha256": "5b6bb7e02a0f078dfb0a2b428530b7d6bc405bcfd66d0b073f9743cdfd908e59",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Growth.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Growth.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Growth.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Growth.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Growth.lean"
+   ]
+  },
+  "Integrity": {
+   "sha256": "f1a95f20f54348552a76f83d7802c4fb9a5c741d2d8b89c24463e0176fb83973",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Integrity.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Integrity.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Integrity.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Integrity.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Integrity.lean"
+   ]
+  },
+  "Interlock": {
+   "sha256": "7e08a7f704589460d744f0b18b195d637a0005a5e2fa30de0a4630c882cf814d",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Interlock.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Interlock.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Interlock.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Interlock.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Interlock.lean"
+   ]
+  },
+  "JointTrust": {
+   "sha256": "bf69ab7dc42f800b0a31624df4e1487087f65af4358810fcaf1bf2f137c95e3f",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/JointTrust.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/JointTrust.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/JointTrust.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/JointTrust.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/JointTrust.lean"
+   ]
+  },
+  "Kernel": {
+   "sha256": "ee5a8fc3ee1180fe93ed3e3380a7a814692270de26d57021a7ef690391f9e972",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Kernel.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Kernel.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Kernel.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Kernel.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Kernel.lean"
+   ]
+  },
+  "Lease": {
+   "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Lease.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Lease.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Lease.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Lease.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Lease.lean"
+   ]
+  },
+  "Linear": {
+   "sha256": "9ac44e009a891c4286dfc53c0e96e29254278bed7909ae23848da33195774f17",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Linear.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Linear.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Linear.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Linear.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Linear.lean"
+   ]
+  },
+  "Mixed": {
+   "sha256": "192edee1cdec6eb1b7ed80cbb81a8c623740c563e63707be8c95225043fe548e",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Mixed.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Mixed.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Mixed.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Mixed.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Mixed.lean"
+   ]
+  },
+  "Mutation": {
+   "sha256": "e94c459fc21d2356c33e505c0fb75a4f119bde512157b25bd6180f26b34a0b43",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Mutation.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Mutation.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Mutation.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Mutation.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Mutation.lean"
+   ]
+  },
+  "Opponent": {
+   "sha256": "6367b179109b41af178d05c64a7d0e1d48adcc057d207497af26363a2315752d",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Opponent.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Opponent.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Opponent.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Opponent.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Opponent.lean"
+   ]
+  },
+  "Recurrence": {
+   "sha256": "6aecc5c3a1ae3a1367e579ce58f431e6b6cd3b28aa09597539211ac187cf81b7",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Recurrence.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Recurrence.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Recurrence.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Recurrence.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Recurrence.lean"
+   ]
+  },
+  "Relay": {
+   "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Relay.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Relay.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Relay.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Relay.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Relay.lean"
+   ]
+  },
+  "Residual": {
+   "sha256": "4545085014a8306a603ebd698eaddb4c02164fcd050fddd57c9cb839402dcd0d",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Residual.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Residual.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Residual.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Residual.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Residual.lean"
+   ]
+  },
+  "Schedule": {
+   "sha256": "94fe2bf7f72c0008c16f565dbaef5bcbe9c52c55ef4ddc975ccb77215ef7723a",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Schedule.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Schedule.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Schedule.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Schedule.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Schedule.lean"
+   ]
+  },
+  "Sensors": {
+   "sha256": "e105f62cc77a241e6109341d970be185c74fe1d5f08d20d72510f8b3eb91e4be",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Sensors.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Sensors.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Sensors.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Sensors.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Sensors.lean"
+   ]
+  },
+  "Shocks": {
+   "sha256": "d3b02b5edb2be95a016c8e0ae4e16b9aa5e235f26a813d7a15414c3673a1f94b",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Shocks.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Shocks.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Shocks.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Shocks.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Shocks.lean"
+   ]
+  },
+  "Stop": {
+   "sha256": "e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Stop.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Stop.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Stop.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Stop.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Stop.lean"
+   ]
+  },
+  "Succession": {
+   "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Succession.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Succession.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Succession.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Succession.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Succession.lean"
+   ]
+  },
+  "Team": {
+   "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Team.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Team.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Team.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Team.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Team.lean"
+   ]
+  },
+  "Tracking": {
+   "sha256": "98e1f55922d30efc795e9ca4da544108c557e05782ceb9cd36b036aefca30ac8",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Tracking.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Tracking.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Tracking.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Tracking.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Tracking.lean"
+   ]
+  },
+  "Trigger": {
+   "sha256": "cef4b6bd4a088fff20f9e35aef5502ad5ef88b74d53f16ca6c409d36c6f1cb31",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/base/Trigger.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Trigger.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Trigger.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Trigger.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Trigger.lean"
+   ]
+  },
+  "Actuation": {
+   "sha256": "21f393d12b4f0a6904a00225cc329c6e52435bf8713529490c26046420acecc5",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/lean/Actuation.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Actuation.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Actuation.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Actuation.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Actuation.lean"
+   ]
+  },
+  "Codebook": {
+   "sha256": "932adf2b431eac2ce2258907148bbfb1fd7121cd05db9a01e7f8fc85444aa66f",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/lean/Codebook.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Codebook.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Codebook.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Codebook.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Codebook.lean"
+   ]
+  },
+  "Drain": {
+   "sha256": "33702b703a3c576460272214d6575d808ca523fc2dec661e2d5f833ff6527ce9",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/lean/Drain.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Drain.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Drain.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Drain.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Drain.lean"
+   ]
+  },
+  "FrontierQ": {
+   "sha256": "c8e5434af9258a2a9b6cb93530b12326df26200331326c347bffb73ae12e4a30",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/lean/FrontierQ.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/FrontierQ.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/FrontierQ.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/FrontierQ.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/FrontierQ.lean"
+   ]
+  },
+  "JointTail": {
+   "sha256": "32e9545c7608d1b2931b9034966ff7c0e0667397bdd3a06575ee96b5772aa6a8",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/lean/JointTail.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/JointTail.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/JointTail.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/JointTail.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/JointTail.lean"
+   ]
+  },
+  "Obstructions": {
+   "sha256": "142d41bbdb4ebadb7357c74b896de95b32c17a9a140cef8af7ae87b5403bd8a6",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/lean/Obstructions.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Obstructions.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Obstructions.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Obstructions.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Obstructions.lean"
+   ]
+  },
+  "Operational": {
+   "sha256": "bd5fb84e4e50c3ad2be1612bea2a15de0221b0a4e73072b8cac5af9fdf28eeaa",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/lean/Operational.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Operational.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Operational.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Operational.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Operational.lean"
+   ]
+  },
+  "Rate": {
+   "sha256": "007a4bdd14e7c2fb8b1e916acc88a5f090da9fb243f764fba56551b9b62da26f",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/lean/Rate.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Rate.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Rate.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Rate.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Rate.lean"
+   ]
+  },
+  "ReleaseQ": {
+   "sha256": "4600e0fce1688f3daac35d61e28d4b6bbf241dd1d00ebebfb9fb8df26c69ca5f",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/lean/ReleaseQ.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/ReleaseQ.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/ReleaseQ.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/ReleaseQ.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/ReleaseQ.lean"
+   ]
+  },
+  "Response": {
+   "sha256": "1e20ac69683996d42cda47ded0eac77607b258a61cd1e3be4efce81a5fea99f0",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/lean/Response.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Response.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Response.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Response.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Response.lean"
+   ]
+  },
+  "ScheduleTail": {
+   "sha256": "68d39036dcf5dc62ae42fd42777abf7936d6b12d122965f7b8d445e1836205de",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/lean/ScheduleTail.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/ScheduleTail.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/ScheduleTail.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/ScheduleTail.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/ScheduleTail.lean"
+   ]
+  },
+  "Splice": {
+   "sha256": "60e15b6e1497d04f5534f7c54ae9d69ddce6dcf65aa33bea3b2a59bbefcc7b14",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/lean/Splice.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Splice.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Splice.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Splice.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Splice.lean"
+   ]
+  },
+  "Tight": {
+   "sha256": "b8a20a52a6d912b5116f7b3ff9e43312cc2db684c829e4af21b26109c2cf52ec",
+   "origins": [
+    "RCC-RSI-Quiescence.zip!RCC-RSI-Quiescence/lean/Tight.lean",
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/base/Tight.lean",
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/base/Tight.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/base/Tight.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Tight.lean"
+   ]
+  },
+  "Balance": {
+   "sha256": "d4314e9cd6ec984b94fcf514214ecb75c8191759bb9d992af57741588ca257e9",
+   "origins": [
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/lean/Balance.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/lean/Balance.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Balance.lean"
+   ]
+  },
+  "CutsR": {
+   "sha256": "d9dc50f575a69afb058f670b64b0f2b39010f64d4547c45f0c6dfcb9c58a8926",
+   "origins": [
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/lean/CutsR.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/lean/CutsR.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/CutsR.lean"
+   ]
+  },
+  "Debt": {
+   "sha256": "676cfa61cc770123c1b72ed5c2633936cac6806a7a3bd0b5d61d2ae156ea0686",
+   "origins": [
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/lean/Debt.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/lean/Debt.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Debt.lean"
+   ]
+  },
+  "Delay": {
+   "sha256": "5dff94dafa20abfd069928c0a03a7843b2e335f450c575751187d288c74bbf02",
+   "origins": [
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/lean/Delay.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/lean/Delay.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Delay.lean"
+   ]
+  },
+  "Execution": {
+   "sha256": "f9a509a2e474e3ec1c70000ab1aa2e14bfc56ce46170bb434966567c907f4aba",
+   "origins": [
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/lean/Execution.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/lean/Execution.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Execution.lean"
+   ]
+  },
+  "Results": {
+   "sha256": "12c10ef2d477d234c91d9a2761fce9156cc3b00724399078897cbf84125dc03c",
+   "origins": [
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/lean/Results.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/lean/Results.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Results.lean"
+   ]
+  },
+  "Revelation": {
+   "sha256": "373c3be08956791c6f62abccbbea37a9d8a2ff2cf3f2cd541edd25227432aff4",
+   "origins": [
+    "RCC-RSI-Revelation.zip!RCC-RSI-Revelation/lean/Revelation.lean",
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/upstream/lean/Revelation.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Revelation.lean"
+   ]
+  },
+  "Cover": {
+   "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+   "origins": [
+    "RCC-RSI-Quiescence-Cover.zip!RCC-RSI-Quiescence-Cover/lean/Cover.lean"
+   ]
+  },
+  "Alignment": {
+   "sha256": "e233c5a5026e5367c0a4506b16ff60ada5fea19251d9a57869c99e454ab70d87",
+   "origins": [
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/proof/Alignment.lean"
+   ]
+  },
+  "Bridge": {
+   "sha256": "5507a68f4f99400457bd51ddf31145353f7767dc41bc6ccbbdbfa83103598593",
+   "origins": [
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/proof/Bridge.lean"
+   ]
+  },
+  "RateJoint": {
+   "sha256": "b6cb37a95e2e4a6135ce5c55df3e21d63aa345b2ded4cc22075b6e18f2a4bd6a",
+   "origins": [
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/proof/RateJoint.lean"
+   ]
+  },
+  "Refinement": {
+   "sha256": "1b70ad2164ca0d37a7de2900c2a6a33d158378ea214616007fc9d01cbcc2ccdd",
+   "origins": [
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/proof/Refinement.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Refinement.lean"
+   ]
+  },
+  "ResidualJoint": {
+   "sha256": "3ebc4fc00dd2f8772f183465eebc1f96bed70c431878c5dc29b21c98752437ce",
+   "origins": [
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/proof/ResidualJoint.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/ResidualJoint.lean"
+   ]
+  },
+  "Slope": {
+   "sha256": "ee01819162183b1e5dc8164f47a922a06b08a84d2dc377e53420ebf3edcee2a6",
+   "origins": [
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/proof/Slope.lean"
+   ]
+  },
+  "Switch": {
+   "sha256": "43438ee6aa8726708a64197112477c7a4e1f851e357909aff412fb1688e02ad6",
+   "origins": [
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/proof/Switch.lean"
+   ]
+  },
+  "Universal": {
+   "sha256": "2371be650e23a1c28b30f5e34aaa7a7cf1996e1092948a5105bf26f390664d4e",
+   "origins": [
+    "RCC-Action-Dependent-Control-20261230.zip!RCC-Action-Dependent-Control-20261230/proof/Universal.lean",
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Universal.lean"
+   ]
+  },
+  "Gap": {
+   "sha256": "5498ce0a0c2026a3c701ba485d8c4c8481904aedf12fee7cb5f0816f580d6dc4",
+   "origins": [
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Gap.lean"
+   ]
+  },
+  "Info": {
+   "sha256": "c1fc42e396127a9f380a7d0dd07250d61a554e7240af36c84e3b4d4a5e435ec0",
+   "origins": [
+    "RCC-Control-Integration.zip!RCC-Control-Integration/inherited/Info.lean"
+   ]
+  },
+  "Audit": {
+   "sha256": "d00117a557f86f2ad9639341df234bf7dd2bee7d7838404d60e2a7121615d8f5",
+   "origins": [
+    "RCC-Control-Integration.zip!RCC-Control-Integration/original/Audit.lean"
+   ]
+  },
+  "Coalitions": {
+   "sha256": "64f255cb96890f53eeea5d905a127f2856dcc6e45a65fc331be42210fdbd6b28",
+   "origins": [
+    "RCC-Control-Integration.zip!RCC-Control-Integration/original/Coalitions.lean"
+   ]
+  },
+  "Dynamics": {
+   "sha256": "dcb67db2461efb912c7da2a69159064df6a8ed8c65cff5f8c810270b80d975f1",
+   "origins": [
+    "RCC-Control-Integration.zip!RCC-Control-Integration/original/Dynamics.lean"
+   ]
+  },
+  "Example": {
+   "sha256": "51adbd6690a60eb50dff9fdd8b92bb5ed89d6f6d8e74edd24e36c5f3211705dc",
+   "origins": [
+    "RCC-Control-Integration.zip!RCC-Control-Integration/original/Example.lean"
+   ]
+  },
+  "Foundations": {
+   "sha256": "b40e89c7c50a199a35ad30e82cbdc740d66238bd080a8d5a589c3f49ddc19b6c",
+   "origins": [
+    "RCC-Control-Integration.zip!RCC-Control-Integration/original/Foundations.lean"
+   ]
+  },
+  "Limits": {
+   "sha256": "db032e839f8880c1981b520eb79c787f21ea369877ae34a97b2a8887ca86ac52",
+   "origins": [
+    "RCC-Control-Integration.zip!RCC-Control-Integration/original/Limits.lean"
+   ]
+  },
+  "MetaAudit": {
+   "sha256": "9064db60f33ade63517ff593b1a887bc85929f34a0a78139bd5420a0bd295842",
+   "origins": [
+    "RCC-Control-Integration.zip!RCC-Control-Integration/original/MetaAudit.lean"
+   ]
+  },
+  "Renewal": {
+   "sha256": "d55cba004e61e3b125fef25526ee6c4ebd39cfadcbdc08124018f385335b4692",
+   "origins": [
+    "RCC-Control-Integration.zip!RCC-Control-Integration/original/Renewal.lean"
+   ]
+  },
+  "Unified": {
+   "sha256": "f60e073b761a630f5514e5838ec2cd5b397b0cd941e9dd5147f4e05d5429c455",
+   "origins": [
+    "RCC-Control-Integration.zip!RCC-Control-Integration/original/Unified.lean"
+   ]
+  },
+  "AuditLive7": {
+   "sha256": "39850b182f92d319f967de8145a78313d47d4915c51db23f43bb6af5b8191700",
+   "origins": [
+    "RCC-Control-Integration.zip!RCC-Control-Integration/proof/AuditLive7.lean"
+   ]
+  },
+  "Bounds7": {
+   "sha256": "ef314ee88447acd5aa1f92d2829a66ffd868ce02dc0f155abbb4b9dfeca041cf",
+   "origins": [
+    "RCC-Control-Integration.zip!RCC-Control-Integration/proof/Bounds7.lean"
+   ]
+  },
+  "FiniteTest7": {
+   "sha256": "12bf53c3bc80b513cfccc8b96ba4f0dde33ccec620772ef3e7687508ef29dae4",
+   "origins": [
+    "RCC-Control-Integration.zip!RCC-Control-Integration/proof/FiniteTest7.lean"
+   ]
+  },
+  "Interruption7": {
+   "sha256": "e4b74a474d22af4bb2b1620d65ca2ff8c88d1fa87c8b68942d91b467b25b0937",
+   "origins": [
+    "RCC-Control-Integration.zip!RCC-Control-Integration/proof/Interruption7.lean"
+   ]
+  },
+  "Observed7": {
+   "sha256": "3ea8e5f407840e9d68dff5685d7261223d33e57dec66ecb23ab7137dc07a8291",
+   "origins": [
+    "RCC-Control-Integration.zip!RCC-Control-Integration/proof/Observed7.lean"
+   ]
+  },
+  "OptimalSuite7": {
+   "sha256": "a534693b01a1ead9f1c23605ba402f8f0d33042672b4be9c781dede347f9d472",
+   "origins": [
+    "RCC-Control-Integration.zip!RCC-Control-Integration/proof/OptimalSuite7.lean"
+   ]
+  },
+  "Portfolio7": {
+   "sha256": "f144cfdcb787233d0b023c53023c783c082e486ac869e28636b2d91901022f85",
+   "origins": [
+    "RCC-Control-Integration.zip!RCC-Control-Integration/proof/Portfolio7.lean"
+   ]
+  },
+  "Local": {
+   "sha256": "e72f6323caf27eda6fed789d9b8d73f05eb921bafd98287195ad2fcb0d032a46",
+   "origins": [
+    "RCC-Local-Audit.zip!Local.lean",
+    "RCC-Moving.zip!Local.lean"
+   ]
+  },
+  "Moving": {
+   "sha256": "2dd6186d2aa07ff8f3e309ceca6307c65d0989a063f6199b9d6d02d0c16070c4",
+   "origins": [
+    "RCC-Moving.zip!Moving.lean"
+   ]
+  },
+  "Adaptive": {
+   "sha256": "c5a820df66d1164ad715aa810741d8d4b2a828cd922d779037841b0e74e59e53",
+   "origins": [
+    "RCC-Moving.zip!Adaptive.lean"
+   ]
+  },
+  "Unbounded": {
+   "sha256": "685c2c568e8808dcd73b220523a255c763cb2ae4de8b910b813421b70be825f6",
+   "origins": [
+    "RCC-Moving.zip!Unbounded.lean"
+   ]
+  },
+  "BridgeLive": {
+   "sha256": "db5fcb5accb7dfe68288a66abbf69f5d6f9e5435a58b9c942c2c73749d51605f",
+   "origins": [
+    "RCC-Moving.zip!BridgeLive.lean"
+   ]
+  }
+ }
+}

@@ -1,0 +1,513 @@
+MovingSuite.up {I S Y : Type} (L : Portfolio7.Library I S Y) (d : Nat) : Portfolio7.Library I S Y
+MovingSuite.same {I S Y : Type} (L : Portfolio7.Library I S Y) (d : Nat) (x : Suite7.Trial S) :
+  Suite7.passes (MovingSuite.up L d) x d ↔ Suite7.passes L x 0
+MovingSuite.good {I S Y : Type} (L : Portfolio7.Library I S Y) (d : Nat) : Portfolio7.Holds L (MovingSuite.up L d) d
+MovingSuite.bit {I S Y : Type} (L : Portfolio7.Library I S Y) (d : Nat) (x : Suite7.Trial S) : Bool
+MovingSuite.bitEq {I S Y : Type} (L : Portfolio7.Library I S Y) (d : Nat) (x : Suite7.Trial S) :
+  MovingSuite.bit L d x = true ↔ Suite7.passes L x d
+MovingSuite.Query (S : Type) : Type 1
+MovingSuite.hist {I S Y : Type} (q : MovingSuite.Query S) (L : Portfolio7.Library I S Y) (d : Nat) : Nat → List Bool
+MovingSuite.asked {I S Y : Type} (L : Portfolio7.Library I S Y) (d : Nat) (q : MovingSuite.Query S) (n : Nat) :
+  Suite7.Trial S
+MovingSuite.repeatTrace {I J S Y : Type} (L : Portfolio7.Library I S Y) (d : Nat) (q : MovingSuite.Query S)
+  (R : Portfolio7.Library J S Y) (n : Nat)
+  (h : ∀ (k : Fin n), Suite7.passes R (MovingSuite.asked L d q ↑k) d ↔ Suite7.passes L (MovingSuite.asked L d q ↑k) 0) :
+  MovingSuite.hist q R d n = MovingSuite.hist q (MovingSuite.up L d) d n
+MovingSuite.Pos {I S Y : Type} (L : Portfolio7.Library I S Y) (d : Nat) (q : MovingSuite.Query S) (n : Nat) : Type
+MovingSuite.matched {I S Y : Type} (L : Portfolio7.Library I S Y) (d : Nat) (q : MovingSuite.Query S) (n : Nat)
+  (p : MovingSuite.Pos L d q n → I)
+  (w :
+    ∀ (k : MovingSuite.Pos L d q n),
+      L.enabled (p k) ∧
+        L.cost (p k) ≤ (MovingSuite.asked L d q ↑k.val).budget ∧
+          ∀ (y : Y),
+            JointUniversal.pass (MovingSuite.asked L d q ↑k.val).plant (MovingSuite.asked L d q ↑k.val).state
+              (L.cells (p k) y)) :
+  MovingSuite.hist q (Suite7.copyMenu L p d) d n = MovingSuite.hist q (MovingSuite.up L d) d n
+MovingSuite.adaptiveLower {I S Y : Type} (L : Portfolio7.Library I S Y) (d : Nat) (q : MovingSuite.Query S) (n : Nat)
+  (accept : List Bool → Prop) (yes : accept (MovingSuite.hist q (MovingSuite.up L d) d n))
+  (sound : ∀ (J : Type) (R : Portfolio7.Library J S Y), accept (MovingSuite.hist q R d n) → Portfolio7.Holds L R d) :
+  ∃ p, Suite7.Basis L p
+MovingSuite.dropLane (n : Nat) (i : Fin n) (d : Nat) : Portfolio7.Library (Fin n) (Fin n) Unit
+MovingSuite.loses (n : Nat) (i : Fin n) (d : Nat) : ¬Portfolio7.Holds (Suite7.lanes n) (MovingSuite.dropLane n i d) d
+MovingSuite.deletionLower {n m : Nat} (d : Nat) (q : MovingSuite.Query (Fin n)) (acc : List Bool → Prop)
+  (yes : acc (MovingSuite.hist q (MovingSuite.up (Suite7.lanes n) d) d m))
+  (no : ∀ (i : Fin n), ¬acc (MovingSuite.hist q (MovingSuite.dropLane n i d) d m)) :
+  ∃ f, ∀ (i j : Fin n), f i = f j → i = j
+BridgeLive.Channel (I V S : Type) : Type
+BridgeLive.child {I V S : Type} (g : BridgeLive.Channel I V S) (Q : Drain.Machine.Belief S) (i : I) (f : V → Bool)
+  (z : Bool) : Drain.Machine.Belief S
+BridgeLive.live {I V S : Type} (g : BridgeLive.Channel I V S) (Q : Drain.Machine.Belief S) (i : I) (f : V → Bool) : Prop
+BridgeLive.run {I V S : Type} (g : BridgeLive.Channel I V S) (F : Drain.Machine.Belief S → Prop) :
+  LocalControl.Talk I V → Drain.Machine.Belief S → Prop
+BridgeLive.mono {I V S : Type} (g : BridgeLive.Channel I V S) (F G : Drain.Machine.Belief S → Prop)
+  (a : ∀ (Q : Drain.Machine.Belief S), F Q → G Q) (t : LocalControl.Talk I V) (Q : Drain.Machine.Belief S) :
+  BridgeLive.run g F t Q → BridgeLive.run g G t Q
+BridgeLive.movingTransfer {I V S Y : Type} (g : BridgeLive.Channel I V S) [Nonempty Y] (P : Y → Drain.Machine.Belief S)
+  (Q : Drain.Machine.Belief S) (b : Nat) :
+  (∀ (W A O : Type) (M : Drain.Machine W A O) (e : S → W),
+      (∀ (y : Y), JointUniversal.pass M e (P y)) →
+        ∃ d, LocalControl.depth d ≤ b ∧ BridgeLive.run g (JointUniversal.pass M e) d Q) ↔
+    ∃ d, LocalControl.depth d ≤ b ∧ BridgeLive.run g (LocalControl.cover P) d Q
+BridgeLive.frozen {I V S : Type} (v : I → S → V) : BridgeLive.Channel I V S
+BridgeLive.freeze {I V S Y : Type} (P : Y → Drain.Machine.Belief S) (Q : Drain.Machine.Belief S) (v : I → S → V)
+  (b : Nat) :
+  (∃ d, LocalControl.depth d ≤ b ∧ BridgeLive.run (BridgeLive.frozen v) (LocalControl.cover P) d Q) ↔
+    LocalControl.win P v Q b
+LocalControl.Talk (I V : Type) : Type
+LocalControl.depth {I V : Type} : LocalControl.Talk I V → Nat
+LocalControl.trace {I V W : Type} (view : I → W → V) : LocalControl.Talk I V → W → List Bool
+LocalControl.blind {I V W : Type} (v : I → W → V) (x y : W) (h : ∀ (i : I), v i x = v i y) (t : LocalControl.Talk I V) :
+  LocalControl.trace v t x = LocalControl.trace v t y
+LocalControl.Plan (I V O A : Type) : Type
+LocalControl.play {I V W S A R O : Type} (m : Unified.Spec S R W O A) (v : S → I → W → V) (s : S)
+  (p : LocalControl.Plan I V O A) (w : W) : A
+LocalControl.game {I V W S A R O : Type} (m : Unified.Spec S R W O A) (v : S → I → W → V) (b : S → Nat) :
+  Dynamic.Game S (LocalControl.Plan I V O A)
+LocalControl.cells {I V W S A R O : Type} (m : Unified.Spec S R W O A) (v : S → I → W → V) (b : S → Nat) (X : S → Prop)
+  (s : S) : Prop
+LocalControl.stepIff {I V W S A R O : Type} (m : Unified.Spec S R W O A) (v : S → I → W → V) (b : S → Nat)
+  (all : ∀ (s : S), ∃ w, m.possible s w) (X : S → Prop) (s : S) :
+  Dynamic.Can (LocalControl.game m v b) X s ↔ LocalControl.cells m v b X s
+LocalControl.controlIff {I V W S A R O : Type} (m : Unified.Spec S R W O A) (v : S → I → W → V) (b : S → Nat)
+  [Nonempty A] (all : ∀ (s : S), ∃ w, m.possible s w) (s : S) :
+  (∃ p, Renewal.Valid (LocalControl.game m v b).ok (LocalControl.game m v b).step p s) ↔
+    ∃ X, X s ∧ ∀ (t : S), X t → LocalControl.cells m v b X t
+LocalControl.leaf {I V S : Type} (Q : Drain.Machine.Belief S) (v : I → S → V) (d : LocalControl.Talk I V)
+  (l : List Bool) : Drain.Machine.Belief S
+LocalControl.certificate {I V S Y : Type} (P : Y → Drain.Machine.Belief S) (Q : Drain.Machine.Belief S) (v : I → S → V)
+  (d : LocalControl.Talk I V) : Prop
+LocalControl.handles {I V W S A O : Type} (Q : Drain.Machine.Belief S) (v : I → S → V) (d : LocalControl.Talk I V)
+  (M : Drain.Machine W A O) (e : S → W) : Prop
+LocalControl.distributedTransfer {I V S Y : Type} [Nonempty Y] (P : Y → Drain.Machine.Belief S)
+  (Q : Drain.Machine.Belief S) (v : I → S → V) (b : Nat) :
+  (∀ (T B C : Type) (M : Drain.Machine T B C) (e : S → T),
+      (∀ (y : Y), JointUniversal.pass M e (P y)) → ∃ d, LocalControl.depth d ≤ b ∧ LocalControl.handles Q v d M e) ↔
+    ∃ d, LocalControl.depth d ≤ b ∧ LocalControl.certificate P Q v d
+LocalControl.Pair : Type
+LocalControl.bits (i : Bool) (w : LocalControl.Pair) : Bool
+LocalControl.parity (w : LocalControl.Pair) : Bool
+LocalControl.solves (d : LocalControl.Talk Bool Bool) : Prop
+LocalControl.incomplete (i : Bool) :
+  ∃ x y, LocalControl.bits i x = LocalControl.bits i y ∧ LocalControl.parity x ≠ LocalControl.parity y
+LocalControl.zero {d : LocalControl.Talk Bool Bool} (h : LocalControl.depth d = 0) : d = LocalControl.Talk.halt
+LocalControl.xorCost (b : Nat) : (∃ d, LocalControl.depth d ≤ b ∧ LocalControl.solves d) ↔ 2 ≤ b
+LocalControl.cover {Y S : Type} (P : Y → Drain.Machine.Belief S) (Q : Drain.Machine.Belief S) : Prop
+LocalControl.sub {I S V : Type} (v : I → S → V) (Q : Drain.Machine.Belief S) (i : I) (f : V → Bool) (j : Bool) :
+  Drain.Machine.Belief S
+LocalControl.win {Y I S V : Type} (P : Y → Drain.Machine.Belief S) (v : I → S → V) (Q : Drain.Machine.Belief S)
+  (b : Nat) : Prop
+LocalControl.base {Y I S V : Type} (P : Y → Drain.Machine.Belief S) (v : I → S → V) (Q : Drain.Machine.Belief S) :
+  LocalControl.win P v Q 0 ↔ LocalControl.cover P Q
+LocalControl.splitCost {Y I S V : Type} (P : Y → Drain.Machine.Belief S) (v : I → S → V) (Q : Drain.Machine.Belief S)
+  (b : Nat) :
+  LocalControl.win P v Q (b + 1) ↔
+    LocalControl.cover P Q ∨ ∃ i f, ∀ (j : Bool), LocalControl.win P v (LocalControl.sub v Q i f j) b
+LocalControl.World : Type
+LocalControl.readBit (i : Fin 3) (w : LocalControl.World) : Bool
+LocalControl.errors (w : LocalControl.World) : Nat
+LocalControl.poll : LocalControl.Talk (Fin 3) Bool
+LocalControl.decoder : List Bool → Bool
+LocalControl.authority (k : Nat) : Prop
+LocalControl.threshold (k : Nat) : LocalControl.authority k ↔ k ≤ 1
+LocalControl.alwaysHidden :
+  ∃ x y,
+    x ≠ y ∧
+      LocalControl.errors x = 0 ∧
+        LocalControl.errors y = 0 ∧
+          ∀ (d : LocalControl.Talk (Fin 3) Bool),
+            LocalControl.trace LocalControl.readBit d x = LocalControl.trace LocalControl.readBit d y
+LocalControl.one {S Y : Type} (R : S → Y → Prop) (y : Y) : Drain.Machine.Belief S
+LocalControl.unitCell {S : Type} : Drain.Machine.Belief S
+LocalControl.exactRelation {S Y V I : Type} (R : S → Y → Prop) (v : I → S → V) (d : LocalControl.Talk I V) :
+  LocalControl.certificate (LocalControl.one R) LocalControl.unitCell v d ↔
+    ∀ (l : List Bool), ∃ y, ∀ (s : S), LocalControl.trace v d s = l → R s y
+Moving.Move (I V A : Type) : Type
+Moving.Plant (W I V A Z : Type) : Type
+Moving.B (W : Type) : Type
+Moving.edge {W I V A Z : Type} (g : Moving.Plant W I V A Z) (w : W) (d : Moving.Move I V A) (z : Z) (u : W) : Prop
+Moving.clock {I V A : Type} (b n : Nat) (d : Moving.Move I V A) : Nat
+Moving.admiss {W I V A Z : Type} (g : Moving.Plant W I V A Z) (n : Nat) (w : W) (d : Moving.Move I V A) : Prop
+Moving.post {W I V A Z : Type} (g : Moving.Plant W I V A Z) (C : Moving.B W) (d : Moving.Move I V A) (z : Z) :
+  Moving.B W
+Moving.Policy (M I V A Z : Type) : Type
+Moving.Reach {W I V A Z M : Type} (g : Moving.Plant W I V A Z) (b : Nat) (p : Moving.Policy M I V A Z) (m : M)
+  (C : Moving.B W) : M → Nat → W → Prop
+Moving.valid {W I V A Z M : Type} (g : Moving.Plant W I V A Z) (b : Nat) (p : Moving.Policy M I V A Z) (m : M)
+  (C : Moving.B W) : Prop
+Moving.close {W I V A Z : Type} (g : Moving.Plant W I V A Z) (b : Nat) (X : Nat → Moving.B W → Prop) : Prop
+Moving.dynamicIff {W I V A Z : Type} (g : Moving.Plant W I V A Z) (b : Nat) [Nonempty A] (C : Moving.B W) :
+  (∃ M p m, Moving.valid g b p m C) ↔ ∃ X, X b C ∧ Moving.close g b X
+Moving.trap {W I V A Z : Type} (g : Moving.Plant W I V A Z) (b : Nat) (C : Moving.B W) (n : Nat)
+  (X : Nat → Moving.B W → Prop) (h : Moving.close g b X)
+  (bad :
+    ∀ (d : Moving.Move I V A),
+      (∀ (w : W), C w → Moving.admiss g n w d) →
+        ∃ z x y,
+          Moving.post g C d z x ∧
+            Moving.post g C d z y ∧
+              ∀ (a : Moving.Move I V A),
+                Moving.admiss g (Moving.clock b n d) x a → ¬Moving.admiss g (Moving.clock b n d) y a) :
+  ¬X n C
+Moving.Pair : Type
+Moving.wire (chaos : Bool) : Moving.Plant Moving.Pair Bool Bool Bool Bool
+Moving.start : Moving.B Moving.Pair
+Moving.controls (c : Bool) (b : Nat) : Prop
+Moving.flipWorks : Moving.controls false 1
+Moving.mixedImpossible (b : Nat) (X : Nat → Moving.B Moving.Pair → Prop) (h : Moving.close (Moving.wire true) b X)
+  (n : Nat) (C : Moving.B Moving.Pair) (a : C (false, false)) (c : C (false, true)) : ¬X n C
+Moving.noBudget (b : Nat) : ¬Moving.controls true b
+Moving.wfIff {T : Type} (r : T → T → Prop) : WellFounded r ↔ ¬∃ f, ∀ (k : Nat), r (f (k + 1)) (f k)
+Moving.arc {W I V A Z M : Type} (g : Moving.Plant W I V A Z) (p : Moving.Policy M I V A Z) (x y : M × W) : Prop
+Moving.askOnly {W I V A Z M : Type} (p : Moving.Policy M I V A Z) (x : M × W) : Prop
+Moving.Seen {W I V A Z M : Type} (g : Moving.Plant W I V A Z) (p : Moving.Policy M I V A Z) (m : M) (C : Moving.B W) :
+  M × W → Prop
+Moving.preserves {W I V A Z M : Type} (g : Moving.Plant W I V A Z) (p : Moving.Policy M I V A Z) (m : M)
+  (C : Moving.B W) (D : M × W → Prop) : Prop
+Moving.recurring {W I V A Z M : Type} (g : Moving.Plant W I V A Z) (p : Moving.Policy M I V A Z) (m : M)
+  (C : Moving.B W) : Prop
+Moving.recurringIff {W I V A Z M : Type} (g : Moving.Plant W I V A Z) (p : Moving.Policy M I V A Z) (m : M)
+  (C : Moving.B W) :
+  Moving.recurring g p m C ↔
+    ∃ D r,
+      Moving.preserves g p m C D ∧
+        WellFounded r ∧ ∀ (x y : M × W), D x → Moving.askOnly p x → Moving.arc g p x y → r y x
+Moving.noTerminating {M : Type} (p : Moving.Policy M Bool Bool Bool Bool) (m : M) :
+  ¬Moving.recurring (Moving.wire true) p m Moving.start
+Adaptive.Step (X O : Type) : Type
+Adaptive.valid {X O : Type} (g : Adaptive.Step X O) (a : Bool) (x : X) : Prop
+Adaptive.child {X O : Type} (g : Adaptive.Step X O) (A : X → Prop) (a : Bool) (o : O) (y : X) : Prop
+Adaptive.ok {X O : Type} (g : Adaptive.Step X O) (P : (X → Prop) → Prop) : Nat → (X → Prop) → Prop
+Adaptive.Core {X : Type} (P : (X → Prop) → Prop) (r : Nat) : Prop
+Adaptive.leaf {X : Type} (d : DesignCuts.Setup X) : Adaptive.Core (DesignCuts.passes d) 2
+Adaptive.lift {X O : Type} (g : Adaptive.Step X O) (A : X → Prop) (a : Bool) (o : O) (l : List X)
+  (h : ∀ (y : X), y ∈ l → Adaptive.child g A a o y) :
+  ∃ m,
+    m.length = l.length ∧
+      (∀ (x : X), x ∈ m → A x) ∧
+        ∀ (B : X → Prop), (∀ (x : X), x ∈ m → B x) → ∀ (y : X), y ∈ l → Adaptive.child g B a o y
+Adaptive.tries {X O : Type} (g : Adaptive.Step X O) (P : (X → Prop) → Prop) (a : Bool) (A : X → Prop) : Prop
+Adaptive.one {X O : Type} (g : Adaptive.Step X O) {P : (X → Prop) → Prop} {r : Nat} (hr : 0 < r) (k : Adaptive.Core P r)
+  (a : Bool) : Adaptive.Core (Adaptive.tries g P a) r
+Adaptive.binary {X O : Type} (g : Adaptive.Step X O) {P : (X → Prop) → Prop} {r : Nat} (hr : 0 < r)
+  (k : Adaptive.Core P r) (n : Nat) : Adaptive.Core (Adaptive.ok g P n) (2 ^ n * r)
+Adaptive.bound {X O : Type} (g : Adaptive.Step X O) (d : DesignCuts.Setup X) (n : Nat) :
+  Adaptive.Core (Adaptive.ok g (DesignCuts.passes d) n) (2 ^ (n + 1))
+Adaptive.Strategy (X O : Type) : Nat → Type
+Adaptive.readSame {X Y : Type} (x : X) (y : Y) (l : List Bool) (c : JointRate.Trace)
+  (p : CommonDeadline.Plan (List Bool)) (n : Nat) :
+  CommonDeadline.run (Coupled.signal c) p (x, l) n = CommonDeadline.run (Coupled.signal c) p (y, l) n
+Adaptive.handles {X O : Type} (g : Adaptive.Step X O) (d : DesignCuts.Setup X) {n : Nat} :
+  Adaptive.Strategy X O n → X → Prop
+Adaptive.implement {X O : Type} (g : Adaptive.Step X O) (d : DesignCuts.Setup X) (n : Nat) (A : X → Prop) : Prop
+Adaptive.policy {X O : Type} (g : Adaptive.Step X O) (d : DesignCuts.Setup X) (n : Nat) (A : X → Prop) :
+  Adaptive.implement g d n A ↔ d.allowed ∧ Adaptive.ok g (DesignCuts.passes d) n A
+Adaptive.post {X : Type} (d : DesignCuts.Setup X) (A : X → Prop) : Prop
+Adaptive.test {X O : Type} (g : Adaptive.Step X O) (d : DesignCuts.Setup X) (h : d.allowed) (n : Nat) (A : X → Prop) :
+  Adaptive.implement g d n A ↔ Adaptive.ok g (Adaptive.post d) n A
+Adaptive.behavioralCore {X O : Type} (g : Adaptive.Step X O) (d : DesignCuts.Setup X) (h : d.allowed) (n : Nat) :
+  Adaptive.Core (Adaptive.implement g d n) (2 ^ (n + 1))
+Adaptive.optimal (n r : Nat) :
+  (∀ (X O : Type) (g : Adaptive.Step X O) (d : DesignCuts.Setup X),
+      d.allowed → Adaptive.Core (Adaptive.implement g d n) r) ↔
+    2 ^ (n + 1) ≤ r
+Burst.alternating (t : Nat) : Nat
+Burst.can (g : JointRate.Trace) : Prop
+Burst.different :
+  (∀ (t : Nat), Burst.alternating t + Burst.alternating (t + 1) = 2) ∧
+    Burst.can (JointRate.steady 1) ∧ ¬Burst.can Burst.alternating
+Coupled.shorter (b : Bool) (i j : Nat) (r : DriftBits.Prev) (k : Nat) (u : Bool) (l : List Bool) (le : i ≤ j)
+  (h : DriftBits.path b (DriftBits.alternate u j) r k l) :
+  DriftBits.path b (DriftBits.alternate u i) r k (List.take i l)
+Coupled.clash (a b j i : Nat) (x y : List Bool) (le : i ≤ j)
+  (h : DriftBits.path false (DriftBits.alternate false j) none a x)
+  (g : DriftBits.path true (DriftBits.alternate false j) none b y) (eq : List.take i x = List.take i y) : i ≤ a + b + 1
+Coupled.signal {X : Type} (clock : Nat → Nat) : CommonDeadline.Signal (X × List Bool) (List Bool)
+Coupled.Works {X : Type} (lane : X → Bool) (f B : X → Nat) (clock : Nat → Nat) (n H : Nat) : Prop
+Coupled.Condition {X : Type} (lane : X → Bool) (f B : X → Nat) (clock : Nat → Nat) (n H : Nat) : Prop
+Coupled.Hist {X : Type} (lane : X → Bool) (f : X → Nat) (d : DriftBits.Protocol) : Type
+Coupled.see {X : Type} (lane : X → Bool) (f : X → Nat) (d : DriftBits.Protocol) (clock : Nat → Nat) :
+  CommonDeadline.Signal (Coupled.Hist lane f d) (List Bool)
+Coupled.mem {X : Type} (lane : X → Bool) (f : X → Nat) (d : DriftBits.Protocol) (clock : Nat → Nat)
+  (mono : JointRate.Rising clock) : CommonDeadline.recall (Coupled.see lane f d clock)
+Coupled.plays {X : Type} (lane : X → Bool) (f : X → Nat) (d : DriftBits.Protocol) (clock : Nat → Nat)
+  (x : Coupled.Hist lane f d) (k : Nat) (p : CommonDeadline.Plan (List Bool)) :
+  CommonDeadline.run (Coupled.see lane f d clock) p x k = CommonDeadline.run (Coupled.signal clock) p x.val k
+Coupled.commonReads (d : DriftBits.Protocol) (b c : Bool) (a h k : Nat) (e : b ≠ c) (le : k ≤ a + h + 1) :
+  ∃ l m, DriftBits.path b d none a l ∧ DriftBits.path c d none h m ∧ List.take k l = List.take k m
+Coupled.separated (j k a h : Nat) (b c : Bool) (l m : List Bool) (e : b ≠ c) (le : k ≤ j)
+  (u : DriftBits.path b (DriftBits.alternate false j) none a l)
+  (v : DriftBits.path c (DriftBits.alternate false j) none h m) (q : List.take k l = List.take k m) : k ≤ a + h + 1
+Coupled.exact {X : Type} (lane : X → Bool) (f B : X → Nat) (clock : Nat → Nat) (mono : JointRate.Rising clock)
+  (n H : Nat) : Coupled.Works lane f B clock n H ↔ Coupled.Condition lane f B clock n H
+DriftBits.Prev : Type
+DriftBits.Protocol : Type
+DriftBits.expect (b i j x : Bool) : Bool
+DriftBits.toll (b : Bool) (last : DriftBits.Prev) (j y : Bool) : Nat
+DriftBits.path (b : Bool) : DriftBits.Protocol → DriftBits.Prev → Nat → List Bool → Prop
+DriftBits.canRead (b j : Bool) (r : DriftBits.Prev) : ∃ y, DriftBits.toll b r j y = 0
+DriftBits.atMostOne (b j y : Bool) (r : DriftBits.Prev) : DriftBits.toll b r j y ≤ 1
+DriftBits.existsPath (b : Bool) (d : DriftBits.Protocol) (r : DriftBits.Prev) (z : Nat) : ∃ l, DriftBits.path b d r z l
+DriftBits.lengthBound {b : Bool} {d : DriftBits.Protocol} {r : DriftBits.Prev} {z : Nat} {l : List Bool}
+  (h : DriftBits.path b d r z l) : l.length ≤ LocalControl.depth d
+DriftBits.collide (d : DriftBits.Protocol) (r : DriftBits.Prev) (a b n : Nat) (bound : n ≤ a + b) :
+  ∃ l m, DriftBits.path false d r a l ∧ DriftBits.path true d r b m ∧ List.take n l = List.take n m
+DriftBits.common (d : DriftBits.Protocol) (a b : Nat) :
+  ∃ l m,
+    DriftBits.path false d none a l ∧ DriftBits.path true d none b m ∧ List.take (a + b + 1) l = List.take (a + b + 1) m
+DriftBits.alternate (j : Bool) : Nat → DriftBits.Protocol
+DriftBits.height (j : Bool) (n : Nat) : LocalControl.depth (DriftBits.alternate j n) = n
+DriftBits.changes (x : Bool) : List Bool → Nat
+DriftBits.score : List Bool → Nat
+DriftBits.errorBound (i b x : Bool) (n h : Nat) (l : List Bool)
+  (p : DriftBits.path b (DriftBits.alternate (!i) n) (some (i, x)) h l) :
+  l.length = n ∧ (if b = true then n - DriftBits.changes x l else DriftBits.changes x l) ≤ h ∧ DriftBits.changes x l ≤ n
+DriftBits.need (a b : Nat) : Nat
+DriftBits.readout (a : Nat) (l : List Bool) : Bool
+DriftBits.reserve (a b : Nat) (z : Bool) : Nat
+DriftBits.decode (a b : Nat) (z : Bool) (l : List Bool)
+  (p : DriftBits.path z (DriftBits.alternate false (DriftBits.need a b)) none (DriftBits.reserve a b z) l) :
+  l.length = DriftBits.need a b ∧ DriftBits.readout a l = z
+DriftBits.identifies (a b k : Nat) : Prop
+DriftBits.thresholdIff (a b k : Nat) : DriftBits.identifies a b k ↔ DriftBits.need a b ≤ k
+Dialogue.fixed {S : Type} (g : Dialogue.Link S) (P : Bool → Drain.Machine.Belief S) (n : Nat) :
+  (Drain.Machine.Node S → Prop) → Prop
+Dialogue.fixedUpper {S : Type} (g : Dialogue.Link S) (P : Bool → Drain.Machine.Belief S) (n : Nat) :
+  Adaptive.Core (Dialogue.fixed g P n) (2 ^ (n + 1))
+Dialogue.empty {S : Type} (g : Dialogue.Link S) (P : Bool → Drain.Machine.Belief S) (n : Nat)
+  (A : Drain.Machine.Belief S) (h : ∀ (u : Drain.Machine.Node S), ¬A u) : Dialogue.fixed g P n A
+Dialogue.forcedContinue (k : Nat) (A : Drain.Machine.Belief Adaptive.Site) (a : Bool) (h : Dialogue.tidy (k + 1) A) :
+  Adaptive.tries (Dialogue.advance Dialogue.channel) (Dialogue.fixed Dialogue.channel Dialogue.library k) a A ↔
+    Dialogue.fixed Dialogue.channel Dialogue.library k (Dialogue.subB A a)
+Dialogue.forceInterval (k : Nat) (A : Drain.Machine.Belief Adaptive.Site) (h : Dialogue.tidy k A) :
+  ¬Dialogue.fixed Dialogue.channel Dialogue.library k A ↔
+    ∀ (j : Nat), 2 ^ k ≤ j → j < 2 ^ (k + 1) → ∀ (b : Bool), Dialogue.hits k A j b
+Dialogue.fixedWidth (k r : Nat) :
+  (∀ (S : Type) (g : Dialogue.Link S) (P : Bool → Drain.Machine.Belief S), Adaptive.Core (Dialogue.fixed g P k) r) ↔
+    2 ^ (k + 1) ≤ r
+Dialogue.flexible {S : Type} (g : Dialogue.Link S) (P : Bool → Drain.Machine.Belief S) (n : Nat)
+  (A : Drain.Machine.Belief S) : Dialogue.fixed g P n A → Dialogue.transfer g P n A
+Dialogue.static {S : Type} (v : Unit → S → Unit) (P : Bool → Drain.Machine.Belief S) (k : Nat)
+  (A : Drain.Machine.Belief S) : Dialogue.transfer (BridgeLive.frozen v) P k A ↔ LocalControl.cover P A
+Dialogue.library (b : Bool) : Drain.Machine.Belief Adaptive.Site
+Dialogue.channel : Dialogue.Link Adaptive.Site
+Dialogue.tidy (k : Nat) (A : Drain.Machine.Belief Adaptive.Site) : Prop
+Dialogue.hits (k : Nat) (A : Drain.Machine.Belief Adaptive.Site) (j : Nat) (b : Bool) : Prop
+Dialogue.enough (k : Nat) (b : Bool) (s : Adaptive.Site) :
+  JointUniversal.Enough Dialogue.library b { s := s, ticks := k + 1, harm := 0 } ↔ s.fst = 1 → s.snd = b
+Dialogue.miss (k : Nat) (A : Drain.Machine.Belief Adaptive.Site) (h : Dialogue.tidy k A) :
+  ¬LocalControl.cover Dialogue.library A ↔ ∀ (b : Bool), Dialogue.hits k A 1 b
+Dialogue.subB (A : Drain.Machine.Belief Adaptive.Site) (a : Bool) (y : Drain.Machine.Node Adaptive.Site) : Prop
+Dialogue.subGood (k : Nat) (A : Drain.Machine.Belief Adaptive.Site) (a : Bool) (h : Dialogue.tidy (k + 1) A) :
+  Dialogue.tidy k (Dialogue.subB A a)
+Dialogue.shift (k : Nat) (A : Drain.Machine.Belief Adaptive.Site) (a : Bool) (h : Dialogue.tidy (k + 1) A) (j : Nat)
+  (p : 0 < j) (b : Bool) : Dialogue.hits k (Dialogue.subB A a) j b ↔ Dialogue.hits (k + 1) A (2 * j + a.toNat) b
+Dialogue.continuation (k : Nat) (A : Drain.Machine.Belief Adaptive.Site) (a : Bool) (h : Dialogue.tidy (k + 1) A) :
+  Adaptive.tries (Dialogue.advance Dialogue.channel) (Dialogue.ready Dialogue.channel Dialogue.library k) a A ↔
+    Dialogue.ready Dialogue.channel Dialogue.library k (Dialogue.subB A a)
+Dialogue.interval (k : Nat) (A : Drain.Machine.Belief Adaptive.Site) (h : Dialogue.tidy k A) :
+  ¬Dialogue.ready Dialogue.channel Dialogue.library k A ↔
+    ∀ (j : Nat), 0 < j → j < 2 ^ (k + 1) → ∀ (b : Bool), Dialogue.hits k A j b
+Dialogue.segment (k : Nat) : Drain.Machine.Belief Adaptive.Site
+Dialogue.number (x : Drain.Machine.Node Adaptive.Site) : Nat
+Dialogue.lowerBound (k r : Nat) (e : Adaptive.Core (Dialogue.transfer Dialogue.channel Dialogue.library k) r) :
+  Dialogue.width k ≤ r
+Dialogue.exactWidth (k r : Nat) :
+  (∀ (S : Type) (g : Dialogue.Link S) (P : Bool → Drain.Machine.Belief S), Adaptive.Core (Dialogue.transfer g P k) r) ↔
+    Dialogue.width k ≤ r
+DesignCuts.Setup (X : Type) : Type
+DesignCuts.passes {X : Type} (d : DesignCuts.Setup X) (A : X → Prop) : Prop
+DesignCuts.possible {I X : Type} (d : I → DesignCuts.Setup X) (A : X → Prop) : Prop
+DesignCuts.two {X : Type} (x y : X) : X → Prop
+DesignCuts.small {X : Type} (d : DesignCuts.Setup X) (A : X → Prop) (v : ∃ x, A x) :
+  DesignCuts.passes d A ↔ ∀ (x y : X), A x → A y → DesignCuts.passes d (DesignCuts.two x y)
+DesignCuts.pool {I X : Type} (w : I → X × X) : X → Prop
+DesignCuts.obstruction {I X : Type} (d : I → DesignCuts.Setup X) (A : X → Prop) (v : ∃ x, A x) :
+  ¬DesignCuts.possible d A ↔ ∃ w, (∀ (x : X), DesignCuts.pool w x → A x) ∧ ¬DesignCuts.possible d (DesignCuts.pool w)
+DesignCuts.instanceAt {I : Type} [DecidableEq I] (i : I) : DesignCuts.Setup (I × Bool)
+DesignCuts.modeIff {I : Type} [DecidableEq I] (i : I) (A : I × Bool → Prop) :
+  DesignCuts.passes (DesignCuts.instanceAt i) A ↔ ¬(A (i, false) ∧ A (i, true))
+DesignCuts.sharp {I : Type} [DecidableEq I] (A : I × Bool → Prop) :
+  ¬DesignCuts.possible DesignCuts.instanceAt A ↔ ∀ (x : I × Bool), A x
+DesignCuts.recursiveGame {I X S : Type} (d : S → I → DesignCuts.Setup X) (next : S → I → S → Prop) : Dynamic.Game S I
+DesignCuts.forever {I X S : Type} [Nonempty I] (d : S → I → DesignCuts.Setup X) (next : S → I → S → Prop) (s : S) :
+  (∃ p, Renewal.Valid (DesignCuts.recursiveGame d next).ok next p s) ↔
+    ∃ K,
+      K s ∧
+        ∀ (t : S),
+          K t →
+            ∃ j,
+              (d t j).allowed ∧
+                FiveRates.windowsOK (d t j).alpha (fun x => (d t j).record x.val) (d t j).clock (d t j).slots
+                    (d t j).budget ∧
+                  (∃ u, next t j u) ∧ ∀ (u : S), next t j u → K u
+Dialogue.Link (S : Type) : Type
+Dialogue.advance {S : Type} (g : Dialogue.Link S) : Adaptive.Step (Drain.Machine.Node S) Bool
+Dialogue.ready {S : Type} (g : Dialogue.Link S) (P : Bool → Drain.Machine.Belief S) (k : Nat)
+  (Q : Drain.Machine.Belief S) : Prop
+Dialogue.transfer {S : Type} (g : Dialogue.Link S) (P : Bool → Drain.Machine.Belief S) (k : Nat)
+  (Q : Drain.Machine.Belief S) : Prop
+Dialogue.link {S : Type} (g : Dialogue.Link S) (P : Bool → Drain.Machine.Belief S) (k : Nat)
+  (Q : Drain.Machine.Belief S) : Dialogue.transfer g P k Q ↔ Dialogue.ready g P k Q
+Dialogue.start {S : Type} (g : Dialogue.Link S) (P : Bool → Drain.Machine.Belief S) :
+  Dialogue.ready g P 0 = LocalControl.cover P
+Dialogue.unfoldStep {S : Type} (g : Dialogue.Link S) (P : Bool → Drain.Machine.Belief S) (k : Nat)
+  (Q : Drain.Machine.Belief S) :
+  Dialogue.ready g P (k + 1) Q ↔
+    LocalControl.cover P Q ∨
+      Adaptive.tries (Dialogue.advance g) (Dialogue.ready g P k) false Q ∨
+        Adaptive.tries (Dialogue.advance g) (Dialogue.ready g P k) true Q
+Dialogue.either {X : Type} {P R : (X → Prop) → Prop} {n m : Nat} (p : Adaptive.Core P n) (q : Adaptive.Core R m) :
+  Adaptive.Core (fun A => P A ∨ R A) (n + m)
+Dialogue.atom {X : Type} (R : X → Prop) : Adaptive.Core (fun A => ∀ (x : X), A x → R x) 1
+Dialogue.last {S : Type} (P : Bool → Drain.Machine.Belief S) : Adaptive.Core (LocalControl.cover P) 2
+Dialogue.width (k : Nat) : Nat
+Dialogue.upper {S : Type} (g : Dialogue.Link S) (P : Bool → Drain.Machine.Belief S) (k : Nat) :
+  Adaptive.Core (Dialogue.ready g P k) (Dialogue.width k)
+Dialogue.universalUpper {S : Type} (g : Dialogue.Link S) (P : Bool → Drain.Machine.Belief S) (k : Nat) :
+  Adaptive.Core (Dialogue.transfer g P k) (Dialogue.width k)
+CommonDeadline.Signal (W O : Type) : Type
+CommonDeadline.Plan (O : Type) : Type
+CommonDeadline.later {T : Type} (f : Nat → T) (i : Nat) : T
+CommonDeadline.recall {W O : Type} (z : CommonDeadline.Signal W O) : Prop
+CommonDeadline.run {W O : Type} (z : CommonDeadline.Signal W O) (a : CommonDeadline.Plan O) (x : W) :
+  Nat → Drain.Queue.Word Bool
+CommonDeadline.Safe {W O : Type} (lane : W → Bool) (B : W → Nat) (z : CommonDeadline.Signal W O) (n H : Nat) : Prop
+CommonDeadline.Cuts {W O : Type} (lane : W → Bool) (B : W → Nat) (z : CommonDeadline.Signal W O) (n H : Nat) : Prop
+CommonDeadline.len {W O : Type} (z : CommonDeadline.Signal W O) (a : CommonDeadline.Plan O) (x : W) (n : Nat) :
+  List.length (CommonDeadline.run z a x n) = n
+CommonDeadline.sameHead {W O : Type} (z : CommonDeadline.Signal W O) (a : CommonDeadline.Plan O) (x y : W) (n i : Nat)
+  (k : i ≤ n) (obs : ∀ (j : Nat), j < i → z j x = z j y) :
+  ∃ u v t,
+    CommonDeadline.run z a x n = u ++ v ∧
+      CommonDeadline.run z a y n = u ++ t ∧ List.length u = i ∧ List.length v + i = n ∧ List.length t + i = n
+CommonDeadline.necessary {W O : Type} (lane : W → Bool) (B : W → Nat) (z : CommonDeadline.Signal W O) (n H : Nat)
+  (mem : CommonDeadline.recall z) (s : CommonDeadline.Safe lane B z n H) : CommonDeadline.Cuts lane B z n H
+CommonDeadline.due {W O : Type} (lane : W → Bool) (B : W → Nat) (z : CommonDeadline.Signal W O) (n : Nat) (o : O) : Prop
+CommonDeadline.sufficient {W O : Type} (lane : W → Bool) (B : W → Nat) (z : CommonDeadline.Signal W O) (n H : Nat)
+  (mem : CommonDeadline.recall z) (s : CommonDeadline.Cuts lane B z n H) : CommonDeadline.Safe lane B z n H
+CommonDeadline.pairIff {W O : Type} (lane : W → Bool) (B : W → Nat) (z : CommonDeadline.Signal W O) (n H : Nat)
+  (mem : CommonDeadline.recall z) : CommonDeadline.Safe lane B z n H ↔ CommonDeadline.Cuts lane B z n H
+Five.Split (a b w p : Nat) (clock : Nat → Nat) : Prop
+Five.Tape : Type
+Five.Causal (clock : Nat → Nat) (start slots : Nat) (act : Five.Tape) : Prop
+Five.service (a b w p H B : Nat) (clock : Nat → Nat) : Prop
+Five.base (w H : Nat) : Nat
+Five.capacity (w p H : Nat) : Nat
+Five.prefixAgree {l m : List Bool} {i j : Nat} (e : List.take j l = List.take j m) (q : i ≤ j) :
+  List.take i l = List.take i m
+Five.sharedPrefix {a b w p : Nat} {clock : Nat → Nat} (splitAt : Five.Split a b w p clock) {first : Five.Tape}
+  (valid : Five.Causal clock 0 w first) {l m : List Bool} (same : List.take (a + b + 1) l = List.take (a + b + 1) m) :
+  first l = first m
+Five.limitLane (u v : Drain.Queue.Word Bool) (B H : Nat) (i : Bool) (k : Drain.Code.useful (u ++ v) B H i) :
+  B ≤ Drain.Queue.solo u i + min H (Drain.Queue.shared u) + List.length v
+Five.upperBound {a b w p H B : Nat} {clock : Nat → Nat} (splitAt : Five.Split a b w p clock)
+  (h : Five.service a b w p H B clock) : B ≤ Five.capacity w p H
+Five.frontWord (w H : Nat) : Drain.Queue.Word Bool
+Five.frontLen (w H : Nat) : List.length (Five.frontWord w H) = w
+Five.frontCovers (w H p B : Nat) (i : Bool) (e : B ≤ Five.capacity w p H) :
+  Drain.Code.useful (Five.frontWord w H ++ List.replicate p (some i)) B H i
+Five.exactCapacity {a b w p H B : Nat} {clock : Nat → Nat} (splitAt : Five.Split a b w p clock) :
+  Five.service a b w p H B clock ↔ B ≤ Five.capacity w p H
+Five.tax (w p H : Nat) : Five.capacity w p H + (w - H + 1) / 2 = w + p
+Correlation.X : Type
+Correlation.clock (i : Nat) : Nat
+Correlation.tick : JointRate.Rising Correlation.clock
+Correlation.bill (m : Nat) (x : Correlation.X) : Nat
+Correlation.opposed (m : Nat) (x : Correlation.X) : Nat
+Correlation.aligned (m : Nat) (x : Correlation.X) : Nat
+Correlation.swap (x : Correlation.X) : Correlation.X
+Correlation.marginals (m : Nat) (x : Correlation.X) :
+  Correlation.swap (Correlation.swap x) = x ∧
+    (Correlation.swap x).fst = x.fst ∧ Correlation.aligned m (Correlation.swap x) = Correlation.opposed m x
+Correlation.easy (m n : Nat) :
+  Coupled.Works Prod.fst (Correlation.opposed m) (Correlation.bill m) Correlation.clock n 0 ↔ 2 * m ≤ n
+Correlation.hard (m n : Nat) :
+  Coupled.Works Prod.fst (Correlation.aligned m) (Correlation.bill m) Correlation.clock n 0 ↔ 3 * m ≤ n
+Correlation.gap (m : Nat) (p : 0 < m) :
+  Coupled.Works Prod.fst (Correlation.opposed m) (Correlation.bill m) Correlation.clock (2 * m) 0 ∧
+    ¬Coupled.Works Prod.fst (Correlation.aligned m) (Correlation.bill m) Correlation.clock (2 * m) 0
+Feedback.slots (i : Nat) : Nat
+Feedback.rising : JointRate.Rising Feedback.slots
+Feedback.full (a : Option Bool) (B f : Nat) : Prop
+Feedback.privateSafe (B : Nat) (z : Bool) : Feedback.full (some z) B 0
+Feedback.sharedIff (B f : Nat) : Feedback.full none B f ↔ 2 * (B - 1) + min B f ≤ 2 * B
+Feedback.reversal (B f : Nat) (p : 3 ≤ B) : Feedback.full (some false) B 0 ∧ ¬Feedback.full none B f ↔ 3 ≤ f
+Adaptive.Site : Type
+Adaptive.go (a : Bool) (x : Adaptive.Site) : Adaptive.Site
+Adaptive.tune : Adaptive.Step Adaptive.Site Unit
+Adaptive.stopTest (A : Nat × Bool → Prop) : Prop
+Adaptive.atSite (a : Bool) (A : Adaptive.Site → Prop) (j : Nat) (pos : 0 < j) (z : Bool) :
+  Adaptive.child Adaptive.tune A a () (j, z) ↔ A (2 * j + a.toNat, z)
+Adaptive.fullBlock (n : Nat) (A : Adaptive.Site → Prop) :
+  ¬Adaptive.ok Adaptive.tune Adaptive.stopTest n A ↔ ∀ (j : Nat), 2 ^ n ≤ j → j < 2 ^ (n + 1) → ∀ (b : Bool), A (j, b)
+Adaptive.block (n : Nat) (x : Adaptive.Site) : Prop
+Adaptive.allNeeded (n : Nat) :
+  ¬Adaptive.ok Adaptive.tune Adaptive.stopTest n (Adaptive.block n) ∧
+    ∀ (A : Adaptive.Site → Prop),
+      (∀ (x : Adaptive.Site), A x → Adaptive.block n x) →
+        ¬Adaptive.ok Adaptive.tune Adaptive.stopTest n A → ∀ (x : Adaptive.Site), Adaptive.block n x → A x
+Adaptive.label (n : Nat) (x : Adaptive.Site) : Nat
+Adaptive.lower (n r : Nat) (c : Adaptive.Core (Adaptive.ok Adaptive.tune Adaptive.stopTest n) r) : 2 ^ (n + 1) ≤ r
+Adaptive.sharpDepth (n r : Nat) : Adaptive.Core (Adaptive.ok Adaptive.tune Adaptive.stopTest n) r ↔ 2 ^ (n + 1) ≤ r
+Rates.stream (v mu i : Nat) : Nat
+Rates.earlier (a b v mu D : Nat) : Nat
+Rates.laterSlots (a b v mu D : Nat) : Nat
+Rates.bound (a b v mu D H : Nat) : Nat
+Rates.beforeIff {v mu : Nat} (hv : 0 < v) (hm : 0 < mu) (i k : Nat) : Rates.stream v mu i ≤ k ↔ i < k / v * mu
+Rates.clockSplit (a b v mu D : Nat) (hm : 0 < mu) :
+  Five.Split a b (Rates.earlier a b v mu D) (Rates.laterSlots a b v mu D) (Rates.stream v mu)
+Rates.taxLaw (a b v mu D H : Nat) : Rates.bound a b v mu D H + (Rates.earlier a b v mu D - H + 1) / 2 = D * mu
+Rates.running (a b v mu D H alpha q f r : Nat) : Prop
+Rates.constantIff (a b v mu D H alpha q f r : Nat) (hm : 0 < mu) :
+  Rates.running a b v mu D H alpha q f r ↔ alpha * q + f ≤ min r (Rates.bound a b v mu D H)
+Rates.steadyMax (a b v mu D H alpha q f r : Nat) (hm : 0 < mu) (ha : 0 < alpha) :
+  Rates.running a b v mu D H alpha q f r ↔
+    f ≤ min r (Rates.bound a b v mu D H) ∧ q ≤ (min r (Rates.bound a b v mu D H) - f) / alpha
+Rates.Mode : Type
+Rates.protectedBy (m : Rates.Mode) (f H D B : Nat) : Prop
+Rates.room (m : Rates.Mode) (H D : Nat) : Nat
+Rates.repairIff (m : Rates.Mode) (f H D B : Nat) :
+  Rates.protectedBy m f H D B ↔ JointBridge.guard f H D m.prep ∧ B + m.added ≤ Rates.room m H D
+Rates.rescue (x y : Rates.Mode) (f H D B : Nat) (oldOK : JointBridge.guard f H D x.prep) :
+  Rates.protectedBy y f H D B ∧ ¬Rates.protectedBy x f H D B ↔
+    JointBridge.guard f H D y.prep ∧ B + y.added ≤ Rates.room y H D ∧ Rates.room x H D < B + x.added
+Rates.raw : Rates.Mode
+Rates.fix (v time : Nat) : Rates.Mode
+Rates.demo :
+  ¬Rates.protectedBy Rates.raw 1 0 6 4 ∧
+    Rates.protectedBy (Rates.fix 2 2) 1 0 6 4 ∧
+      ¬Rates.protectedBy (Rates.fix 1 2) 1 0 6 4 ∧ ¬Rates.protectedBy (Rates.fix 2 3) 1 0 6 4
+FiveRates.History : Type
+FiveRates.input (a : Nat) (x : FiveRates.History) : JointRate.Trace
+FiveRates.load (a : Nat) (x : FiveRates.History) : Nat
+FiveRates.released (a : Nat) (x : FiveRates.History) (s : Nat) : Nat
+FiveRates.offset (a : Nat) (x : FiveRates.History) (s : Nat) : Nat
+FiveRates.unroll (a : Nat) (x : FiveRates.History) (M C : Nat) :
+  FiveRates.load a x + M ≤ C ↔ ∀ (s : Nat), s ≤ x.time → FiveRates.released a x s + M ≤ FiveRates.offset a x s + C
+FiveRates.viable {X : Type} (a : Nat) (h : X → FiveRates.History) (c : JointRate.Trace) (N H : Nat) : Prop
+FiveRates.windowsOK {X : Type} (a : Nat) (h : X → FiveRates.History) (c : JointRate.Trace) (N H : Nat) : Prop
+FiveRates.frontier {X : Type} (a : Nat) (h : X → FiveRates.History) (c : JointRate.Trace) (mono : JointRate.Rising c)
+  (N H : Nat) : FiveRates.viable a h c N H ↔ FiveRates.windowsOK a h c N H
+FiveRates.twoWitness {X : Type} (a : Nat) (h : X → FiveRates.History) (c : JointRate.Trace) (mono : JointRate.Rising c)
+  (N H : Nat) :
+  FiveRates.viable a h c N H ↔
+    (∀ (x : X), FiveRates.load a (h x) ≤ N) ∧
+      ∀ (x y : X),
+        (h x).target ≠ (h y).target →
+          ∀ (i : Nat),
+            i < N →
+              c i ≤ (h x).drift + (h y).drift + 1 →
+                FiveRates.load a (h x) + FiveRates.load a (h y) + (i + 1 - H) ≤ 2 * N
+FiveRates.pace (q : Nat) (x : FiveRates.History) : FiveRates.History
+FiveRates.steadySum (a q : Nat) (x : FiveRates.History) (t : Nat) :
+  JointRate.cum (FiveRates.input a (FiveRates.pace q x)) t = t * (a * q) + JointRate.cum x.fault t
+FiveRates.paceMono (a q r : Nat) (e : q ≤ r) (x : FiveRates.History) :
+  FiveRates.load a (FiveRates.pace q x) ≤ FiveRates.load a (FiveRates.pace r x)
+FiveRates.downward {X : Type} (a q r : Nat) (e : q ≤ r) (h : X → FiveRates.History) (c : JointRate.Trace)
+  (mono : JointRate.Rising c) (N H : Nat) :
+  FiveRates.viable a (fun x => FiveRates.pace r (h x)) c N H →
+    FiveRates.viable a (fun x => FiveRates.pace q (h x)) c N H
+FiveRates.maximum {X : Type} [Nonempty X] (a : Nat) (ha : 0 < a) (h : X → FiveRates.History) (c : JointRate.Trace)
+  (mono : JointRate.Rising c) (N H : Nat) (zero : FiveRates.viable a (fun x => FiveRates.pace 0 (h x)) c N H) :
+  ∃ m, ∀ (q : Nat), FiveRates.viable a (fun x => FiveRates.pace q (h x)) c N H ↔ q ≤ m
