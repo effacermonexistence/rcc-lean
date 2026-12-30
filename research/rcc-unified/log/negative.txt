@@ -1,0 +1,41 @@
+negative.lean:4:1: error: type mismatch
+  (sharp 1 2).right.mpr (of_decide_eq_true (id (Eq.refl true)))
+has type
+  fixed (examplePlan 1) 2 : Prop
+but is expected to have type
+  fixed (examplePlan 1) 1 : Prop
+negative.lean:6:1: error: type mismatch
+  (sharp 2 2).left.mpr (of_decide_eq_true (id (Eq.refl true)))
+has type
+  flexible (examplePlan 2) 2 : Prop
+but is expected to have type
+  flexible (examplePlan 2) 1 : Prop
+negative.lean:8:1: error: type mismatch
+  EndToEnd.stall.right
+has type
+  ¬cert EndToEnd.idle : Prop
+but is expected to have type
+  cert EndToEnd.idle : Prop
+negative.lean:10:1: error: type mismatch
+  Boundary.informed
+has type
+  ∃ f, ∀ (w : Bool), Reality.Safe (Boundary.guard true) f w ∧ Reality.Live (Boundary.guard true) f w : Prop
+but is expected to have type
+  ∃ f, ∀ (w : Bool), Reality.Safe (Boundary.guard false) f w ∧ Reality.Live (Boundary.guard false) f w : Prop
+negative.lean:12:1: error: type mismatch
+  Rotation.protection ?m.486
+has type
+  Reality.Safe (Rotation.gate false) Rotation.idle ?m.486 : Prop
+but is expected to have type
+  Reality.Safe (Rotation.gate true) Rotation.idle fun x => false : Prop
+negative.lean:14:1: error: type mismatch
+  EndToEnd.stopConflict (fun x => 0) 0
+    (of_eq_true
+      (Eq.trans
+        (forall_congr fun n =>
+          Eq.trans (implies_congr (Init.Data.Nat.Basic._auxLemma.1 n) (eq_self 0)) Init.Core._auxLemma.4)
+        (implies_true Nat)))
+has type
+  ¬∀ (n : Nat), ∃ j, n ≤ j ∧ 0 < 0 : Prop
+but is expected to have type
+  ∀ (n : Nat), ∃ j, n ≤ j ∧ 0 < 0 : Prop
