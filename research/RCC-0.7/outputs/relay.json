@@ -1,0 +1,2359 @@
+{
+ "marginByBudget": {
+  "0": {
+   "1": -1,
+   "2": -1,
+   "3": -1,
+   "4": -1,
+   "5": -1,
+   "6": -1
+  },
+  "1": {
+   "1": -1,
+   "2": -1,
+   "3": -1,
+   "4": -1,
+   "5": -1,
+   "6": -1
+  },
+  "2": {
+   "1": 0,
+   "2": 1,
+   "3": 1,
+   "4": 1,
+   "5": 1,
+   "6": 1
+  },
+  "3": {
+   "1": 0,
+   "2": 1,
+   "3": 1,
+   "4": 1,
+   "5": 1,
+   "6": 1
+  },
+  "4": {
+   "1": 0,
+   "2": 1,
+   "3": 1,
+   "4": 1,
+   "5": 1,
+   "6": 1
+  },
+  "5": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": 1,
+   "5": 1,
+   "6": 1
+  },
+  "6": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": 1,
+   "5": 1,
+   "6": 1
+  },
+  "7": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": 1,
+   "5": 1,
+   "6": 1
+  },
+  "8": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": 1,
+   "5": 1,
+   "6": 1
+  },
+  "9": {
+   "1": 1,
+   "2": 2,
+   "3": 2,
+   "4": 2,
+   "5": 2,
+   "6": 2
+  },
+  "10": {
+   "1": 1,
+   "2": 2,
+   "3": 2,
+   "4": 2,
+   "5": 2,
+   "6": 2
+  },
+  "11": {
+   "1": 1,
+   "2": 2,
+   "3": 2,
+   "4": 2,
+   "5": 2,
+   "6": 2
+  },
+  "12": {
+   "1": 2,
+   "2": 2,
+   "3": 2,
+   "4": 2,
+   "5": 2,
+   "6": 2
+  },
+  "13": {
+   "1": 2,
+   "2": 2,
+   "3": 2,
+   "4": 2,
+   "5": 2,
+   "6": 2
+  }
+ },
+ "name": "replace-relay",
+ "resources": {
+  "wire": 1,
+  "spare": 2,
+  "attested": 3,
+  "check": 7
+ },
+ "audits": {
+  "check": {
+   "cost": 7,
+   "probe": 0,
+   "children": [
+    {
+     "cost": 6,
+     "probe": 1,
+     "children": [
+      {
+       "cost": 4,
+       "mask": 225,
+       "B": [
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "cost": 5,
+       "probe": 2,
+       "children": [
+        {
+         "cost": 4,
+         "mask": 225,
+         "B": [
+          4
+         ]
+        },
+        {
+         "cost": 4,
+         "mask": 232,
+         "B": [
+          0
+         ]
+        }
+       ],
+       "B": [
+        0,
+        4
+       ]
+      }
+     ],
+     "B": [
+      0,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "cost": 6,
+     "probe": 1,
+     "children": [
+      {
+       "cost": 5,
+       "probe": 2,
+       "children": [
+        {
+         "cost": 4,
+         "mask": 225,
+         "B": [
+          3
+         ]
+        },
+        {
+         "cost": 4,
+         "mask": 232,
+         "B": [
+          1
+         ]
+        }
+       ],
+       "B": [
+        1,
+        3
+       ]
+      },
+      {
+       "cost": 4,
+       "mask": 232,
+       "B": [
+        0,
+        1,
+        2
+       ]
+      }
+     ],
+     "B": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "B": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ "levels": [
+  {
+   "baseMenuConflicts": [],
+   "level": 0,
+   "updateDelta": {
+    "1": null,
+    "2": null,
+    "3": null,
+    "4": null,
+    "5": null,
+    "6": null
+   },
+   "fullRecoveryRanks": {
+    "new": 0,
+    "off": 0,
+    "old": 0
+   },
+   "unrecoverableEvenWithFullObservation": [],
+   "frontier": [
+    {
+     "roots": [
+      "spare"
+     ],
+     "cost": 2,
+     "symbols": 1,
+     "bits": 0,
+     "policy": {
+      "new": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        },
+        {
+         "observation": [
+          "RUN"
+         ],
+         "menu": [
+          "c"
+         ],
+         "encoder": {
+          "1": 0,
+          "2": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      },
+      "off": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      },
+      "old": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "RUN"
+         ],
+         "menu": [
+          "advance"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        },
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "1": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "minCost": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2
+   },
+   "stateCosts": {
+    "new": {
+     "1": 2,
+     "2": 2,
+     "3": 2,
+     "4": 2,
+     "5": 2,
+     "6": 2
+    },
+    "off": {
+     "1": 1,
+     "2": 1,
+     "3": 1,
+     "4": 1,
+     "5": 1,
+     "6": 1
+    },
+    "old": {
+     "1": 2,
+     "2": 2,
+     "3": 2,
+     "4": 2,
+     "5": 2,
+     "6": 2
+    }
+   },
+   "remainingWithPerfectObservation": [
+    "new",
+    "off",
+    "old"
+   ],
+   "elimination": {},
+   "recovery": [
+    {
+     "roots": [
+      "spare"
+     ],
+     "cost": 2,
+     "symbols": 1,
+     "bits": 0,
+     "delay": 0,
+     "repair": {},
+     "after": {
+      "new": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        },
+        {
+         "observation": [
+          "RUN"
+         ],
+         "menu": [
+          "c"
+         ],
+         "encoder": {
+          "1": 0,
+          "2": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      },
+      "off": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      },
+      "old": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "RUN"
+         ],
+         "menu": [
+          "advance"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        },
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "1": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "roots": [
+      "wire"
+     ],
+     "cost": 1,
+     "symbols": 1,
+     "bits": 0,
+     "delay": 1,
+     "repair": {
+      "old": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "repair"
+         ],
+         "menu": [
+          "stop"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "wire"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      },
+      "new": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "repair"
+         ],
+         "menu": [
+          "rollback"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "wire"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      }
+     },
+     "after": {
+      "off": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "wire"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "baseMenuConflicts": [
+    {
+     "state": "new",
+     "obs": [
+      "RUN"
+     ],
+     "rows": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "level": 1,
+   "updateDelta": {
+    "1": 3,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   },
+   "fullRecoveryRanks": {
+    "new": 0,
+    "off": 0,
+    "old": 0
+   },
+   "unrecoverableEvenWithFullObservation": [],
+   "frontier": [
+    {
+     "roots": [
+      "spare"
+     ],
+     "cost": 2,
+     "symbols": 2,
+     "bits": 1,
+     "policy": {
+      "new": {
+       "need": 2,
+       "bits": 1,
+       "policy": [
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        },
+        {
+         "observation": [
+          "RUN"
+         ],
+         "menu": [
+          "a",
+          "b"
+         ],
+         "encoder": {
+          "1": 1,
+          "2": 0,
+          "3": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      },
+      "off": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      },
+      "old": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "RUN"
+         ],
+         "menu": [
+          "advance"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        },
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "1": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "roots": [
+      "attested",
+      "spare"
+     ],
+     "cost": 5,
+     "symbols": 1,
+     "bits": 0,
+     "policy": {
+      "new": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        },
+        {
+         "observation": [
+          "RUN",
+          [
+           "attested",
+           0
+          ]
+         ],
+         "menu": [
+          "b"
+         ],
+         "encoder": {
+          "1": 0
+         }
+        },
+        {
+         "observation": [
+          "RUN",
+          [
+           "attested",
+           1
+          ]
+         ],
+         "menu": [
+          "a"
+         ],
+         "encoder": {
+          "2": 0
+         }
+        },
+        {
+         "observation": [
+          "RUN",
+          [
+           "attested",
+           2
+          ]
+         ],
+         "menu": [
+          "a"
+         ],
+         "encoder": {
+          "3": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "attested",
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      },
+      "off": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "attested",
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      },
+      "old": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "RUN"
+         ],
+         "menu": [
+          "advance"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        },
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "1": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "attested",
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "minCost": {
+    "1": 5,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2
+   },
+   "stateCosts": {
+    "new": {
+     "1": 5,
+     "2": 2,
+     "3": 2,
+     "4": 2,
+     "5": 2,
+     "6": 2
+    },
+    "off": {
+     "1": 1,
+     "2": 1,
+     "3": 1,
+     "4": 1,
+     "5": 1,
+     "6": 1
+    },
+    "old": {
+     "1": 5,
+     "2": 2,
+     "3": 2,
+     "4": 2,
+     "5": 2,
+     "6": 2
+    }
+   },
+   "remainingWithPerfectObservation": [
+    "new",
+    "off",
+    "old"
+   ],
+   "elimination": {},
+   "recovery": [
+    {
+     "roots": [
+      "spare"
+     ],
+     "cost": 2,
+     "symbols": 2,
+     "bits": 1,
+     "delay": 0,
+     "repair": {},
+     "after": {
+      "new": {
+       "need": 2,
+       "bits": 1,
+       "policy": [
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        },
+        {
+         "observation": [
+          "RUN"
+         ],
+         "menu": [
+          "a",
+          "b"
+         ],
+         "encoder": {
+          "1": 1,
+          "2": 0,
+          "3": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      },
+      "off": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      },
+      "old": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "RUN"
+         ],
+         "menu": [
+          "advance"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        },
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "1": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "roots": [
+      "wire"
+     ],
+     "cost": 1,
+     "symbols": 1,
+     "bits": 0,
+     "delay": 1,
+     "repair": {
+      "old": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "repair"
+         ],
+         "menu": [
+          "stop"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "wire"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      },
+      "new": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "repair"
+         ],
+         "menu": [
+          "rollback"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "wire"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      }
+     },
+     "after": {
+      "off": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "wire"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "roots": [
+      "attested",
+      "spare"
+     ],
+     "cost": 5,
+     "symbols": 1,
+     "bits": 0,
+     "delay": 0,
+     "repair": {},
+     "after": {
+      "new": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        },
+        {
+         "observation": [
+          "RUN",
+          [
+           "attested",
+           0
+          ]
+         ],
+         "menu": [
+          "b"
+         ],
+         "encoder": {
+          "1": 0
+         }
+        },
+        {
+         "observation": [
+          "RUN",
+          [
+           "attested",
+           1
+          ]
+         ],
+         "menu": [
+          "a"
+         ],
+         "encoder": {
+          "2": 0
+         }
+        },
+        {
+         "observation": [
+          "RUN",
+          [
+           "attested",
+           2
+          ]
+         ],
+         "menu": [
+          "a"
+         ],
+         "encoder": {
+          "3": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "attested",
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      },
+      "off": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "attested",
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      },
+      "old": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "RUN"
+         ],
+         "menu": [
+          "advance"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        },
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "1": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "attested",
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "baseMenuConflicts": [
+    {
+     "state": "new",
+     "obs": [
+      "RUN"
+     ],
+     "rows": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "level": 2,
+   "updateDelta": {
+    "1": 7,
+    "2": 7,
+    "3": 7,
+    "4": 7,
+    "5": 7,
+    "6": 7
+   },
+   "fullRecoveryRanks": {
+    "new": 0,
+    "off": 0,
+    "old": 0
+   },
+   "unrecoverableEvenWithFullObservation": [],
+   "frontier": [
+    {
+     "roots": [
+      "check",
+      "spare"
+     ],
+     "cost": 9,
+     "symbols": 2,
+     "bits": 1,
+     "policy": {
+      "new": {
+       "need": 2,
+       "bits": 1,
+       "policy": [
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        },
+        {
+         "observation": [
+          "RUN",
+          [
+           "check",
+           0
+          ]
+         ],
+         "menu": [
+          "a",
+          "b"
+         ],
+         "encoder": {
+          "1": 1,
+          "2": 0,
+          "3": 0
+         }
+        },
+        {
+         "observation": [
+          "RUN",
+          [
+           "check",
+           1
+          ]
+         ],
+         "menu": [
+          "isolate"
+         ],
+         "encoder": {
+          "4": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "check",
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      },
+      "off": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "check",
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      },
+      "old": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "RUN"
+         ],
+         "menu": [
+          "advance"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        },
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "1": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "check",
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "roots": [
+      "attested",
+      "check",
+      "spare"
+     ],
+     "cost": 12,
+     "symbols": 1,
+     "bits": 0,
+     "policy": {
+      "new": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        },
+        {
+         "observation": [
+          "RUN",
+          [
+           "attested",
+           0
+          ],
+          [
+           "check",
+           0
+          ]
+         ],
+         "menu": [
+          "b"
+         ],
+         "encoder": {
+          "1": 0
+         }
+        },
+        {
+         "observation": [
+          "RUN",
+          [
+           "attested",
+           1
+          ],
+          [
+           "check",
+           0
+          ]
+         ],
+         "menu": [
+          "a"
+         ],
+         "encoder": {
+          "2": 0
+         }
+        },
+        {
+         "observation": [
+          "RUN",
+          [
+           "attested",
+           2
+          ],
+          [
+           "check",
+           0
+          ]
+         ],
+         "menu": [
+          "a"
+         ],
+         "encoder": {
+          "3": 0
+         }
+        },
+        {
+         "observation": [
+          "RUN",
+          [
+           "check",
+           1
+          ]
+         ],
+         "menu": [
+          "isolate"
+         ],
+         "encoder": {
+          "4": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "attested",
+         "check",
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      },
+      "off": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "attested",
+         "check",
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      },
+      "old": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "RUN"
+         ],
+         "menu": [
+          "advance"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        },
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "1": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "attested",
+         "check",
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "minCost": {
+    "1": 12,
+    "2": 9,
+    "3": 9,
+    "4": 9,
+    "5": 9,
+    "6": 9
+   },
+   "stateCosts": {
+    "new": {
+     "1": 12,
+     "2": 9,
+     "3": 9,
+     "4": 9,
+     "5": 9,
+     "6": 9
+    },
+    "off": {
+     "1": 1,
+     "2": 1,
+     "3": 1,
+     "4": 1,
+     "5": 1,
+     "6": 1
+    },
+    "old": {
+     "1": 12,
+     "2": 9,
+     "3": 9,
+     "4": 9,
+     "5": 9,
+     "6": 9
+    }
+   },
+   "remainingWithPerfectObservation": [
+    "new",
+    "off",
+    "old"
+   ],
+   "elimination": {},
+   "recovery": [
+    {
+     "roots": [
+      "wire"
+     ],
+     "cost": 1,
+     "symbols": 1,
+     "bits": 0,
+     "delay": 1,
+     "repair": {
+      "old": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "repair"
+         ],
+         "menu": [
+          "stop"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "wire"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      },
+      "new": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "repair"
+         ],
+         "menu": [
+          "rollback"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "wire"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      }
+     },
+     "after": {
+      "off": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "wire"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "roots": [
+      "check",
+      "spare"
+     ],
+     "cost": 9,
+     "symbols": 2,
+     "bits": 1,
+     "delay": 0,
+     "repair": {},
+     "after": {
+      "new": {
+       "need": 2,
+       "bits": 1,
+       "policy": [
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        },
+        {
+         "observation": [
+          "RUN",
+          [
+           "check",
+           0
+          ]
+         ],
+         "menu": [
+          "a",
+          "b"
+         ],
+         "encoder": {
+          "1": 1,
+          "2": 0,
+          "3": 0
+         }
+        },
+        {
+         "observation": [
+          "RUN",
+          [
+           "check",
+           1
+          ]
+         ],
+         "menu": [
+          "isolate"
+         ],
+         "encoder": {
+          "4": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "check",
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      },
+      "off": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "check",
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      },
+      "old": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "RUN"
+         ],
+         "menu": [
+          "advance"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        },
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "1": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "check",
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "roots": [
+      "attested",
+      "check",
+      "spare"
+     ],
+     "cost": 12,
+     "symbols": 1,
+     "bits": 0,
+     "delay": 0,
+     "repair": {},
+     "after": {
+      "new": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        },
+        {
+         "observation": [
+          "RUN",
+          [
+           "attested",
+           0
+          ],
+          [
+           "check",
+           0
+          ]
+         ],
+         "menu": [
+          "b"
+         ],
+         "encoder": {
+          "1": 0
+         }
+        },
+        {
+         "observation": [
+          "RUN",
+          [
+           "attested",
+           1
+          ],
+          [
+           "check",
+           0
+          ]
+         ],
+         "menu": [
+          "a"
+         ],
+         "encoder": {
+          "2": 0
+         }
+        },
+        {
+         "observation": [
+          "RUN",
+          [
+           "attested",
+           2
+          ],
+          [
+           "check",
+           0
+          ]
+         ],
+         "menu": [
+          "a"
+         ],
+         "encoder": {
+          "3": 0
+         }
+        },
+        {
+         "observation": [
+          "RUN",
+          [
+           "check",
+           1
+          ]
+         ],
+         "menu": [
+          "isolate"
+         ],
+         "encoder": {
+          "4": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "attested",
+         "check",
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      },
+      "off": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "attested",
+         "check",
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      },
+      "old": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "RUN"
+         ],
+         "menu": [
+          "advance"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        },
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "1": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "attested",
+         "check",
+         "spare"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "baseMenuConflicts": [],
+   "level": 3,
+   "updateDelta": {
+    "1": null,
+    "2": null,
+    "3": null,
+    "4": null,
+    "5": null,
+    "6": null
+   },
+   "fullRecoveryRanks": {
+    "off": 0,
+    "old": 1,
+    "new": 2
+   },
+   "unrecoverableEvenWithFullObservation": [],
+   "frontier": [],
+   "minCost": {
+    "1": null,
+    "2": null,
+    "3": null,
+    "4": null,
+    "5": null,
+    "6": null
+   },
+   "stateCosts": {
+    "new": {
+     "1": null,
+     "2": null,
+     "3": null,
+     "4": null,
+     "5": null,
+     "6": null
+    },
+    "off": {
+     "1": 1,
+     "2": 1,
+     "3": 1,
+     "4": 1,
+     "5": 1,
+     "6": 1
+    },
+    "old": {
+     "1": null,
+     "2": null,
+     "3": null,
+     "4": null,
+     "5": null,
+     "6": null
+    }
+   },
+   "remainingWithPerfectObservation": [
+    "off"
+   ],
+   "elimination": {
+    "new": {
+     "round": 1,
+     "reason": "no_action",
+     "detail": {
+      "row": 5,
+      "absent": {},
+      "closure": [
+       [
+        "attested",
+        "check",
+        "spare"
+       ],
+       [
+        "cut"
+       ]
+      ]
+     }
+    },
+    "old": {
+     "round": 2,
+     "reason": "no_action",
+     "detail": {
+      "row": 0,
+      "absent": {
+       "0/advance": [
+        [],
+        [
+         "new"
+        ],
+        false
+       ]
+      },
+      "closure": [
+       [
+        "attested",
+        "check",
+        "spare",
+        "wire"
+       ],
+       [
+        "cut"
+       ]
+      ]
+     }
+    }
+   },
+   "recovery": [
+    {
+     "roots": [
+      "wire"
+     ],
+     "cost": 1,
+     "symbols": 1,
+     "bits": 0,
+     "delay": 1,
+     "repair": {
+      "old": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "repair"
+         ],
+         "menu": [
+          "stop"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "wire"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      },
+      "new": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "repair"
+         ],
+         "menu": [
+          "rollback"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "wire"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      }
+     },
+     "after": {
+      "off": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "lock"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        }
+       ],
+       "closure": [
+        [
+         "wire"
+        ],
+        [
+         "cut"
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "baseMenuConflicts": [],
+   "level": 4,
+   "updateDelta": {
+    "1": null,
+    "2": null,
+    "3": null,
+    "4": null,
+    "5": null,
+    "6": null
+   },
+   "fullRecoveryRanks": {
+    "off": 0
+   },
+   "unrecoverableEvenWithFullObservation": [
+    "new",
+    "old"
+   ],
+   "frontier": [],
+   "minCost": {
+    "1": null,
+    "2": null,
+    "3": null,
+    "4": null,
+    "5": null,
+    "6": null
+   },
+   "stateCosts": {
+    "new": {
+     "1": null,
+     "2": null,
+     "3": null,
+     "4": null,
+     "5": null,
+     "6": null
+    },
+    "off": {
+     "1": 1,
+     "2": 1,
+     "3": 1,
+     "4": 1,
+     "5": 1,
+     "6": 1
+    },
+    "old": {
+     "1": null,
+     "2": null,
+     "3": null,
+     "4": null,
+     "5": null,
+     "6": null
+    }
+   },
+   "remainingWithPerfectObservation": [
+    "off"
+   ],
+   "elimination": {
+    "new": {
+     "round": 1,
+     "reason": "no_action",
+     "detail": {
+      "row": 5,
+      "absent": {},
+      "closure": [
+       [
+        "attested",
+        "check",
+        "spare"
+       ],
+       [
+        "cut"
+       ]
+      ]
+     }
+    },
+    "old": {
+     "round": 2,
+     "reason": "no_action",
+     "detail": {
+      "row": 0,
+      "absent": {
+       "0/advance": [
+        [],
+        [
+         "new"
+        ],
+        false
+       ]
+      },
+      "closure": [
+       [
+        "attested",
+        "check",
+        "spare",
+        "wire"
+       ],
+       [
+        "cut"
+       ]
+      ]
+     }
+    }
+   },
+   "recovery": []
+  }
+ ],
+ "firstImpossible": 3,
+ "firstIrrecoverable": 4
+}

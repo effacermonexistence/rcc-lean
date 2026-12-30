@@ -1,0 +1,30 @@
+{
+ "name": "capacity-1",
+ "start": "x",
+ "roots": {},
+ "states": {
+  "x": {
+   "rows": [
+    {
+     "obs": "RUN",
+     "at": 0,
+     "read": {},
+     "actions": {
+      "advance": {
+       "needs": [],
+       "next": [
+        "x"
+       ]
+      }
+     }
+    },
+    {
+     "obs": "RUN",
+     "at": 1,
+     "read": {},
+     "actions": {}
+    }
+   ]
+  }
+ }
+}

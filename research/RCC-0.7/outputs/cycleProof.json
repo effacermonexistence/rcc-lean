@@ -1,0 +1,55 @@
+{
+ "marginByBudget": {
+  "0": {
+   "1": -1
+  }
+ },
+ "name": "cycleProof",
+ "resources": {},
+ "audits": {},
+ "levels": [
+  {
+   "baseMenuConflicts": [],
+   "level": 0,
+   "updateDelta": {
+    "1": null
+   },
+   "fullRecoveryRanks": {},
+   "unrecoverableEvenWithFullObservation": null,
+   "frontier": [],
+   "minCost": {
+    "1": null
+   },
+   "stateCosts": {
+    "x": {
+     "1": null
+    }
+   },
+   "remainingWithPerfectObservation": [],
+   "elimination": {
+    "x": {
+     "round": 1,
+     "reason": "no_action",
+     "detail": {
+      "row": 0,
+      "absent": {
+       "0/stop": [
+        [
+         "lock"
+        ],
+        [],
+        false
+       ]
+      },
+      "closure": [
+       []
+      ]
+     }
+    }
+   },
+   "recovery": []
+  }
+ ],
+ "firstImpossible": 0,
+ "firstIrrecoverable": null
+}
