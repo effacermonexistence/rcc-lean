@@ -1,0 +1,115 @@
+Meter.Device.off {K S A O : Type} (M : Meter.Device K S A O) (k : Meter.Eye K) {p : Drain.Controller O A} {s : S}
+  {t h : Nat} (a : M.Safe k p s t h) (v : M.quiet s) : M.secured s
+Meter.Device.expired {K S A O : Type} (M : Meter.Device K S A O) (k : Meter.Eye K) {p : Drain.Controller O A} {s : S}
+  {h : Nat} (a : M.Safe k p s 0 h) : M.quiet s ∧ M.secured s
+Meter.conservative {K S A O : Type} (m : Drain.Machine S A O) (k : Meter.Eye K) (p : Drain.Controller O A) (s : S)
+  (t h : Nat) : (Meter.blind m).Safe k p s t h ↔ m.behavior p { s := s, ticks := t, harm := h }
+Meter.transfer {K W A O : Type} (k : Meter.Eye K) {P : Meter.Pool} {t h : Nat} (q : Meter.Good k P t h)
+  (m : Meter.Device K W A O) (p : Drain.Controller O A) (s : W) (w : ∀ (i j : Nat), P i j → m.Safe k p s i j) :
+  m.Safe k p s t h
+Meter.sufficesFor {K V Y : Type} (k : Meter.Eye K) (P Q : Y → Drain.Machine.Belief V) (h : Meter.order k P Q) :
+  Meter.refines k P Q
+Meter.testOld {K V Y : Type} (k : Meter.Eye K) (P : Y → Drain.Machine.Belief V) {F : Meter.Step K} (a : Meter.Valid k F)
+  (p : Drain.Controller Unit Y) (x : V ⊕ Meter.Pool) (t h : Nat) (u : Meter.current P x (p []) t h) :
+  (Meter.probe k P F).Safe k p x t h
+Meter.oldPass {K V Y : Type} (k : Meter.Eye K) (P : Y → Drain.Machine.Belief V) {F : Meter.Step K} (a : Meter.Valid k F)
+  (y : Y) : (Meter.probe k P F).pass k Sum.inl (P y)
+Meter.allLegal {K : Type} (k : Meter.Eye K) : Meter.Valid k (Meter.legal k)
+Meter.testNew {K V Y : Type} (k : Meter.Eye K) (P : Y → Drain.Machine.Belief V) {p : Drain.Controller Unit Y}
+  {x : V ⊕ Meter.Pool} {t h : Nat} (s : (Meter.probe k P (Meter.legal k)).Safe k p x t h) :
+  (Meter.probe k P (Meter.legal k)).quiet x ∨ Meter.Good k (Meter.current P x (p [])) t h
+Meter.characteristic {K V Y : Type} (k : Meter.Eye K) (P Q : Y → Drain.Machine.Belief V) :
+  (∀ (z : Y), (Meter.probe k P (Meter.legal k)).pass k Sum.inl (Q z)) ↔ Meter.order k P Q
+Meter.law {K V Y : Type} (k : Meter.Eye K) (P Q : Y → Drain.Machine.Belief V) : Meter.refines k P Q ↔ Meter.order k P Q
+Meter.reflexive {K V Y : Type} (k : Meter.Eye K) (P : Y → Drain.Machine.Belief V) : Meter.order k P P
+Meter.transitive {K V Y : Type} (k : Meter.Eye K) (P Q R : Y → Drain.Machine.Belief V) (a : Meter.order k P Q)
+  (b : Meter.order k Q R) : Meter.order k P R
+Meter.Clock.shift {K : Type} (f : Nat → K) {u v d : Nat} (e : Meter.Clock.embeds f u v) :
+  Meter.Clock.embeds f (u - d) (v - d)
+Meter.Clock.fromPair {K : Type} (f : Nat → K) {C : Meter.Pool} {t h : Nat} (a : Meter.Clock.pair f C t h) :
+  Meter.Good (Meter.Clock.eye f) C t h
+Meter.Clock.valid {K : Type} (f : Nat → K) : Meter.Valid (Meter.Clock.eye f) (Meter.Clock.debit f)
+Meter.Clock.deterministic {K V Y : Type} (f : Nat → K) (P : Y → Drain.Machine.Belief V) :
+  (Meter.probe (Meter.Clock.eye f) P (Meter.Clock.debit f)).unique
+Meter.Clock.bump {K : Type} (f : Nat → K) {u v : Nat} (h : Meter.Clock.embeds f u v) (z : f (u + 1) = f (v + 1)) :
+  Meter.Clock.embeds f (u + 1) (v + 1)
+Meter.Clock.reads {K V Y : Type} (f : Nat → K) (P : Y → Drain.Machine.Belief V) {p : Drain.Controller Unit Y}
+  {x : V ⊕ Meter.Pool} {t h : Nat}
+  (k : (Meter.probe (Meter.Clock.eye f) P (Meter.Clock.debit f)).Safe (Meter.Clock.eye f) p x t h)
+  (on : ¬(Meter.probe (Meter.Clock.eye f) P (Meter.Clock.debit f)).quiet x) :
+  Meter.Clock.pair f (Meter.current P x (p [])) t h
+Meter.Clock.characterization {K V Y : Type} (f : Nat → K) (P Q : Y → Drain.Machine.Belief V) :
+  Meter.order (Meter.Clock.eye f) P Q ↔
+    ∀ (z : Y),
+      ∃ y,
+        ∀ (v : Drain.Machine.Node V),
+          Q z v → Meter.forced P v.s ∨ Meter.Clock.pair f (Meter.slice P y v.s) v.ticks v.harm
+Meter.Clock.deterministicTest {K V Y : Type} (f : Nat → K) (P Q : Y → Drain.Machine.Belief V) :
+  (∀ (z : Y), (Meter.probe (Meter.Clock.eye f) P (Meter.Clock.debit f)).pass (Meter.Clock.eye f) Sum.inl (Q z)) ↔
+    Meter.order (Meter.Clock.eye f) P Q
+Meter.Clock.reverse {K : Type} (f : Nat → K) (u t : Nat) : Meter.Clock.embeds f u t ↔ Meter.Clock.border f u t
+Meter.Clock.sub {K K' V Y : Type} (f : Nat → K) (g : Nat → K')
+  (h : ∀ (u t : Nat), Meter.Clock.border f u t → Meter.Clock.border g u t) (P Q : Y → Drain.Machine.Belief V)
+  (a : Meter.order (Meter.Clock.eye f) P Q) : Meter.order (Meter.Clock.eye g) P Q
+Meter.Clock.diagnostic {K : Type} (f : Nat → K) (u t : Nat) :
+  Meter.order (Meter.Clock.eye f) (Meter.Clock.timer u) (Meter.Clock.timer t) ↔ Meter.Clock.border f u t
+Meter.Clock.classification {K K' : Type} (f : Nat → K) (g : Nat → K') :
+  Meter.Clock.implies f g ↔ ∀ (u t : Nat), Meter.Clock.border f u t → Meter.Clock.border g u t
+Meter.Clock.full {K : Type} (f : Nat → K) : Meter.Clock.implies f id ↔ Meter.Clock.isolated f
+Meter.Clock.fromFull {K : Type} (f : Nat → K) : Meter.Clock.implies id f
+Meter.Clock.oneBit : Meter.Clock.implies Meter.Clock.lastBit id ∧ Meter.Clock.implies id Meter.Clock.lastBit
+Meter.Clock.prior {V Y : Type} (P Q : Y → Drain.Machine.Belief V) :
+  Meter.refines (Meter.Clock.eye Meter.Clock.opaqueClock) P Q ↔ JointUniversal.Order P Q
+Meter.Clock.exactClock {V Y : Type} (P Q : Y → Drain.Machine.Belief V) :
+  Meter.refines (Meter.Clock.eye id) P Q ↔
+    ∀ (z : Y),
+      ∃ y, ∀ (v : Drain.Machine.Node V), Q z v → Meter.forced P v.s ∨ ∃ b, Meter.slice P y v.s v.ticks b ∧ b ≤ v.harm
+Meter.Depth.paid {K W A O : Type} (M : Meter.Device K W A O) (k : Meter.Eye K) {p : Drain.Controller O A} {s : W}
+  {t h : Nat} (v : M.Safe k p s t h) (n : Nat) (u : t ≤ n) : Meter.Depth.short M k n p s t h
+Meter.Depth.bound {W A O : Type} (M : Meter.Device Bool W A O) (d : Nat) (p : Drain.Controller O A) (s : W)
+  (l :
+    ∀ (i : Nat),
+      1 ≤ i →
+        i ≤ d + 1 →
+          M.Safe (Meter.Clock.eye Meter.Clock.lastBit) p s i 0 ∧
+            Meter.Depth.short M (Meter.Clock.eye Meter.Clock.lastBit) d p s i 0)
+  (t : Nat) (big : d + 1 < t) : M.Safe (Meter.Clock.eye Meter.Clock.lastBit) p s t 0
+Meter.Depth.hard {W A O : Type} (n d : Nat) (lt : d < n) {M : Meter.Device Bool W A O} (s : W)
+  (l : Meter.Depth.shallow M (Meter.Clock.eye Meter.Clock.lastBit) s n d) :
+  ∃ p, M.Safe (Meter.Clock.eye Meter.Clock.lastBit) p s (n + 1) 0
+Meter.Depth.exactBit (n d : Nat) : Meter.Depth.separates (Meter.Clock.eye Meter.Clock.lastBit) n d ↔ n ≤ d
+Meter.Depth.oneRead (n : Nat) : Meter.Depth.separates (Meter.Clock.eye id) n 1
+Meter.Audit.price {I J V Y K : Type} (k : Meter.Eye K) (L : Portfolio7.Library I V Y) (R : Portfolio7.Library J V Y)
+  (loss : Nat) : Meter.Audit.guarantee k L R loss ↔ Meter.Audit.cover k L R loss
+Meter.Audit.trace {I V Y K : Type} (k : Meter.Eye K) (L : Portfolio7.Library I V Y) (loss : Nat)
+  (t : Meter.Audit.Test K V) :
+  ∃ l,
+    l.length ≤ Meter.Audit.depth t ∧
+      ∀ (u : List I),
+        (∀ (i : I), i ∈ l → i ∈ u) →
+          Meter.Audit.verdict k (Meter.Audit.copied L loss u) t = Meter.Audit.verdict k (Meter.Audit.shifted L loss) t
+Meter.Audit.lower {I V Y K : Type} (k : Meter.Eye K) (L : Portfolio7.Library I V Y) (loss : Nat)
+  (t : Meter.Audit.Test K V) (h : Meter.Audit.correct k L loss t) :
+  ∃ l, l.length ≤ Meter.Audit.depth t ∧ Meter.Audit.basis k L l
+Meter.Audit.fixedDepth {I V Y K : Type} (k : Meter.Eye K) (L : Portfolio7.Library I V Y) (loss : Nat) (l : List I) :
+  Meter.Audit.depth (Meter.Audit.fixed k L loss l) = l.length
+Meter.Audit.positive {I J V Y K : Type} (k : Meter.Eye K) (L : Portfolio7.Library I V Y) (loss : Nat)
+  (R : Portfolio7.Library J V Y) (l : List I) :
+  Meter.Audit.verdict k R (Meter.Audit.fixed k L loss l) = true ↔
+    ∀ (i : I), i ∈ l → Meter.Audit.yes k R (Meter.Audit.challenge k L loss i)
+Meter.Audit.upper {I V Y K : Type} (k : Meter.Eye K) (L : Portfolio7.Library I V Y) (loss : Nat) (l : List I)
+  (v : Meter.Audit.basis k L l) : ∃ t, Meter.Audit.correct k L loss t ∧ Meter.Audit.depth t ≤ l.length
+Meter.Audit.optimal {I V Y K : Type} (k : Meter.Eye K) (L : Portfolio7.Library I V Y) (loss n : Nat) :
+  (∃ t, Meter.Audit.correct k L loss t ∧ Meter.Audit.depth t ≤ n) ↔ ∃ l, l.length ≤ n ∧ Meter.Audit.basis k L l
+Meter.Cases.old : Meter.refines (Meter.Clock.eye Meter.Clock.opaqueClock) Meter.Cases.before Meter.Cases.after
+Meter.Cases.fails : ¬Meter.refines (Meter.Clock.eye Meter.Clock.lastBit) Meter.Cases.before Meter.Cases.after
+Meter.Cases.initial : Meter.Clock.lastBit 2 = Meter.Clock.lastBit 4
+Meter.Cases.notRecoverable : ¬∃ r, ∀ (t : Nat), 0 < t → r (Meter.Clock.lastBit t) = t
+Meter.Cases.strict :
+  Meter.Clock.implies Meter.Clock.lastBit Meter.Cases.other ∧
+    Meter.Clock.implies Meter.Cases.other Meter.Clock.lastBit ∧
+      ¬∃ u, ∀ (t : Nat), 0 < t → u (Meter.Clock.lastBit t) = Meter.Cases.other t
+Meter.Cases.gap :
+  Meter.Depth.separates (Meter.Clock.eye id) 100 1 ∧
+    Meter.Depth.separates (Meter.Clock.eye Meter.Clock.lastBit) 100 100 ∧
+      ¬Meter.Depth.separates (Meter.Clock.eye Meter.Clock.lastBit) 100 99

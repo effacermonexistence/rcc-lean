@@ -1,0 +1,184 @@
+Reject.lean:2:91: error: type mismatch
+  k0
+has type
+  Window.Binary.hard (Window.Ternary.sensor 5) 5 (Window.Schedule.targets 5) : Prop
+but is expected to have type
+  ¬Window.Binary.hard (Window.Ternary.sensor 5) 5 (Window.Schedule.targets 5) : Prop
+Reject.lean:3:62: error: type mismatch
+  k1
+has type
+  ¬Window.Binary.few (Window.Ternary.sensor 5) : Prop
+but is expected to have type
+  ¬¬Window.Binary.few (Window.Ternary.sensor 5) : Prop
+Reject.lean:4:115: error: type mismatch
+  k2
+has type
+  Window.Common.suite (Window.Ternary.sensor 5) (Window.ref 6 0) [2, 1, 2] (Window.Schedule.targets 5) : Prop
+but is expected to have type
+  ¬Window.Common.suite (Window.Ternary.sensor 5) (Window.ref 6 0) [2, 1, 2] (Window.Schedule.targets 5) : Prop
+Reject.lean:5:122: error: type mismatch
+  k3
+has type
+  ¬Window.Common.suite (Window.Ternary.sensor 5) (Window.Reset.pool 5) [2, 1, 2] (Window.Schedule.targets 5) : Prop
+but is expected to have type
+  ¬¬Window.Common.suite (Window.Ternary.sensor 5) (Window.Reset.pool 5) [2, 1, 2] (Window.Schedule.targets 5) : Prop
+Reject.lean:6:116: error: type mismatch
+  k4
+has type
+  Window.Common.suite (Window.Ternary.sensor 5) (Window.Reset.pool 5) [5] (Window.Schedule.targets 5) : Prop
+but is expected to have type
+  ¬Window.Common.suite (Window.Ternary.sensor 5) (Window.Reset.pool 5) [5] (Window.Schedule.targets 5) : Prop
+Reject.lean:7:80: error: type mismatch
+  k5
+has type
+  Window.Cross.exactOn ⋯ (Window.Cross.monitor 5) : Prop
+but is expected to have type
+  ¬Window.Cross.exactOn ⋯ (Window.Cross.monitor 5) : Prop
+Reject.lean:8:169: error: type mismatch
+  k6
+has type
+  Window.Residue.accurate (Window.Coupled.read 5) (Window.Coupled.old 5) 36 0
+    (Window.Residue.machine (Window.Coupled.read 5) (Window.Coupled.old 5) 36 0) : Prop
+but is expected to have type
+  ¬Window.Residue.accurate (Window.Coupled.read 5) (Window.Coupled.old 5) 36 0
+      (Window.Residue.machine (Window.Coupled.read 5) (Window.Coupled.old 5) 36 0) : Prop
+Reject.lean:9:113: error: type mismatch
+  k7
+has type
+  Window.Common.suite (Window.Coupled.read 5) (Window.ref 6 0) [2, 1, 2] (Window.Schedule.targets 5) : Prop
+but is expected to have type
+  ¬Window.Common.suite (Window.Coupled.read 5) (Window.ref 6 0) [2, 1, 2] (Window.Schedule.targets 5) : Prop
+Reject.lean:10:121: error: type mismatch
+  k8
+has type
+  ¬Window.Common.suite (Window.Coupled.read 5) (Window.Coupled.old 5) [2, 1, 2] (Window.Schedule.targets 5) : Prop
+but is expected to have type
+  ¬¬Window.Common.suite (Window.Coupled.read 5) (Window.Coupled.old 5) [2, 1, 2] (Window.Schedule.targets 5) : Prop
+Reject.lean:11:115: error: type mismatch
+  k9
+has type
+  Window.Common.suite (Window.Coupled.read 5) (Window.Coupled.old 5) [5] (Window.Schedule.targets 5) : Prop
+but is expected to have type
+  ¬Window.Common.suite (Window.Coupled.read 5) (Window.Coupled.old 5) [5] (Window.Schedule.targets 5) : Prop
+Reject.lean:12:71: error: type mismatch
+  k10
+has type
+  Window.Common.standard [2, 1, 2] (Window.Common.fixed 5) : Prop
+but is expected to have type
+  ¬Window.Common.standard [2, 1, 2] (Window.Common.fixed 5) : Prop
+Reject.lean:13:76: error: type mismatch
+  k11
+has type
+  ¬Window.Common.standard [2, 1, 2] (Window.Common.anchored 5) : Prop
+but is expected to have type
+  ¬¬Window.Common.standard [2, 1, 2] (Window.Common.anchored 5) : Prop
+Reject.lean:14:70: error: type mismatch
+  k12
+has type
+  Window.Common.standard [5] (Window.Common.anchored 5) : Prop
+but is expected to have type
+  ¬Window.Common.standard [5] (Window.Common.anchored 5) : Prop
+Reject.lean:15:55: error: type mismatch
+  k13
+has type
+  Window.Schedule.allSingle fun x => 1 : Prop
+but is expected to have type
+  ¬Window.Schedule.allSingle fun x => 1 : Prop
+Reject.lean:16:56: error: type mismatch
+  k14
+has type
+  ¬Window.Schedule.allPools fun x => 1 : Prop
+but is expected to have type
+  ¬¬Window.Schedule.allPools fun x => 1 : Prop
+Reject.lean:17:50: error: type mismatch
+  k15
+has type
+  Window.Schedule.uniform 5 [2, 1, 2] : Prop
+but is expected to have type
+  ¬Window.Schedule.uniform 5 [2, 1, 2] : Prop
+Reject.lean:18:56: error: type mismatch
+  k16
+has type
+  ¬Window.Schedule.pointwise 5 3 [2, 1, 2] : Prop
+but is expected to have type
+  ¬¬Window.Schedule.pointwise 5 3 [2, 1, 2] : Prop
+Reject.lean:19:91: error: type mismatch
+  k17
+has type
+  Window.inherits Meter.Clock.lastBit (Window.Cap.extremal 101 100) 101 0 98 : Prop
+but is expected to have type
+  ¬Window.inherits Meter.Clock.lastBit (Window.Cap.extremal 101 100) 101 0 98 : Prop
+Reject.lean:20:93: error: type mismatch
+  k18
+has type
+  ¬Window.inherits Meter.Clock.lastBit (Window.Cap.extremal 101 100) 101 0 99 : Prop
+but is expected to have type
+  ¬¬Window.inherits Meter.Clock.lastBit (Window.Cap.extremal 101 100) 101 0 99 : Prop
+Reject.lean:21:91: error: type mismatch
+  k19
+has type
+  Window.inherits Meter.Clock.lastBit (Window.Cap.extremal 101 101) 101 0 99 : Prop
+but is expected to have type
+  ¬Window.inherits Meter.Clock.lastBit (Window.Cap.extremal 101 101) 101 0 99 : Prop
+Reject.lean:22:94: error: type mismatch
+  k20
+has type
+  ¬Window.inherits Meter.Clock.lastBit (Window.Cap.extremal 101 101) 101 0 100 : Prop
+but is expected to have type
+  ¬¬Window.inherits Meter.Clock.lastBit (Window.Cap.extremal 101 101) 101 0 100 : Prop
+Reject.lean:23:85: error: type mismatch
+  k21
+has type
+  Window.inherits Meter.Clock.lastBit (Window.Reset.pool 100) 102 0 99 : Prop
+but is expected to have type
+  ¬Window.inherits Meter.Clock.lastBit (Window.Reset.pool 100) 102 0 99 : Prop
+Reject.lean:24:88: error: type mismatch
+  k22
+has type
+  ¬Window.inherits Meter.Clock.lastBit (Window.Reset.pool 100) 102 0 100 : Prop
+but is expected to have type
+  ¬¬Window.inherits Meter.Clock.lastBit (Window.Reset.pool 100) 102 0 100 : Prop
+Reject.lean:25:154: error: type mismatch
+  k23
+has type
+  Window.Portfolio.can Meter.Clock.lastBit 5 0 [1, 2, 0] (Window.ref 6 0) ↔
+    Window.Portfolio.can Meter.Clock.lastBit 5 0 [3] (Window.ref 6 0) : Prop
+but is expected to have type
+  ¬(Window.Portfolio.can Meter.Clock.lastBit 5 0 [1, 2, 0] (Window.ref 6 0) ↔
+      Window.Portfolio.can Meter.Clock.lastBit 5 0 [3] (Window.ref 6 0)) : Prop
+Reject.lean:26:42: error: type mismatch
+  k24
+has type
+  Window.Fan.suite 100 4 25 : Prop
+but is expected to have type
+  ¬Window.Fan.suite 100 4 25 : Prop
+Reject.lean:27:43: error: type mismatch
+  k25
+has type
+  ¬Window.Fan.suite 100 4 24 : Prop
+but is expected to have type
+  ¬¬Window.Fan.suite 100 4 24 : Prop
+Reject.lean:28:43: error: type mismatch
+  k26
+has type
+  Window.Fan.suite 100 1 100 : Prop
+but is expected to have type
+  ¬Window.Fan.suite 100 1 100 : Prop
+Reject.lean:29:43: error: type mismatch
+  k27
+has type
+  ¬Window.Fan.suite 100 1 99 : Prop
+but is expected to have type
+  ¬¬Window.Fan.suite 100 1 99 : Prop
+Reject.lean:30:43: error: type mismatch
+  k28
+has type
+  Window.Fan.suite 100 100 1 : Prop
+but is expected to have type
+  ¬Window.Fan.suite 100 100 1 : Prop
+Reject.lean:31:89: error: type mismatch
+  k29
+has type
+  Window.Fan.passes 100 (Window.Fan.detector 100 fun x => True) Window.Fan.Mode.beginAt : Prop
+but is expected to have type
+  ¬Window.Fan.passes 100 (Window.Fan.detector 100 fun x => True) Window.Fan.Mode.beginAt : Prop

@@ -1,0 +1,10 @@
+# Independent audit request · RCC Clock research
+
+Start with README.md, verify_handoff.py and PUBLIC-SOURCES.json. Do not edit originals, publish, call paid models or use credentials. Read the scripts before executing. Use an isolated Linux environment with Lean 4.19.0 if possible. Report the platform you actually used. Return your findings in Korean.
+
+1. Recompute manifests and verify the nested archive relationships. Recompile the three studies into separate new directories. Compare declaration indexes, dependencies and expected rejection logs. Explain the old Contingent Authority summary discrepancy from actual files and the new replay. Distinguish old evidence from your execution.
+2. Try to falsify Window.Common.matched, Window.Coupled.controlled and Window.Common.witness. Trace the order of quantifiers, reset semantics and shared-reference-policy vs arbitrary replacement-policy distinction. Check whether the binary comparison keeps the sensor and all targets fixed.
+3. Attack Window.Cap.worstCase at the diagonal and small endpoints. Review Window.Cross.lower/upper and Window.Residue.iffSame/enough/necessary. Separate trusted state carry from disjunction over independently reset trials.
+4. Read Window.Ternary.collision, Window.Binary.hard/lower/three and Window.Ternary.controlled together. Look for a two-output construction under exactly the same zero-harm conditions before relaxing them. Classify any counterexample by the proposition it actually refutes.
+5. Compare with existing mathematics, especially separating tests, teaching sets and Myhill–Nerode. Give exact implication directions. Distinguish standard reductions, new formalizations, unresolved novelty and assumptions required to apply this to RSI. Do not infer priority from a negative search.
+6. Compare against the prior Five-Rate and Autonomy studies only after matching interfaces and budgets. Report the strongest surviving theorem, the largest gap, and a concrete next proof or decisive falsification attempt.

@@ -1,0 +1,280 @@
+Window.shiftCover {K : Type} (f : Nat → K) {C : Meter.Pool} {t h n d c : Nat} (a : Window.Cover f C t h (n + 1))
+  (live : ¬Meter.zero C) (l : Meter.legal (Meter.Clock.eye f) C (f t) d c) :
+  Window.Cover f (Meter.post (Meter.Clock.eye f) C (f t) d c) (t - d) (h - c) n
+Window.safe {K : Type} (f : Nat → K) {C : Meter.Pool} {t h n : Nat} (a : Window.Cover f C t h n) :
+  Window.inherits f C t h n
+Window.least {K : Type} (f : Nat → K) {C : Meter.Pool} {i j : Nat} (x : C i j) : ∃ m b, Window.pay f C (f i) m b
+Window.pos {K : Type} (f : Nat → K) {C : Meter.Pool} {q : K} {m b : Nat} (h : Window.pay f C q m b)
+  (a : ¬Meter.zero C) : 0 < m
+Window.deterministic {K : Type} (f : Nat → K) : (Window.device f).unique
+Window.legacy {K : Type} (f : Nat → K) (L : List Nat) (C : Meter.Pool) (i j : Nat) (x : C i j)
+  (p : Drain.Controller Unit Unit) :
+  (Window.device f).Safe (Meter.Clock.eye f) p (some (C, L)) i j ∧
+    Meter.Depth.short (Window.device f) (Meter.Clock.eye f) (L.length + 1) p (some (C, L)) i j
+Window.atLast {K : Type} (f : Nat → K) {C : Meter.Pool} {t h m b : Nat} {L : List Nat} (a : Window.pay f C (f t) m b)
+  (w : ¬Meter.zero C) (x : m ≤ t) (y : b ≤ h) (e : ∀ (i : Nat), i ∈ L → i < m → i = 0) : Window.Valid f C t h L
+Window.recover {K : Type} (f : Nat → K) (L : List Nat) (C : Meter.Pool) (t h : Nat) (p : Drain.Controller Unit Unit)
+  (ok : (Window.device f).Safe (Meter.Clock.eye f) p (some (C, L)) t h) (a : ¬Meter.zero C) :
+  Window.Valid f C t h (Window.times L)
+Window.restriction {K : Type} (f : Nat → K) (C : Meter.Pool) (t h n : Nat) :
+  Window.inherits f C t h n → Window.det f C t h n
+Window.necessity {K : Type} (f : Nat → K) (C : Meter.Pool) (t h n : Nat) (u : Window.det f C t h n) :
+  Window.Cover f C t h n
+Window.exact {K : Type} (f : Nat → K) (C : Meter.Pool) (t h n : Nat) :
+  Window.inherits f C t h n ↔ Window.Cover f C t h n
+Window.singleton {K : Type} (f : Nat → K) (C : Meter.Pool) (t h n : Nat) :
+  Window.det f C t h n ↔ Window.inherits f C t h n
+Window.length (l : List Nat) : (Window.times l).length = l.length + 1
+Window.hitsZero (l : List Nat) : 0 ∈ Window.times l
+Window.arrange (L : List Nat) : ∃ l, l.length ≤ L.length ∧ ∀ (j : Nat), j ∈ L → j ∈ Window.times l
+Window.allCuts {K : Type} (f : Nat → K) (C : Meter.Pool) (t h n : Nat) :
+  Window.Cover f C t h n ↔ Meter.zero C ∨ ∀ (L : List Nat), L.length ≤ n → Window.Valid f C t h (0 :: L)
+Window.invalid {K : Type} (f : Nat → K) (C : Meter.Pool) (t h : Nat) (L : List Nat) :
+  ¬Window.Valid f C t h (0 :: L) ↔ Window.blocks f C t h L
+Window.threshold {K : Type} (f : Nat → K) (C : Meter.Pool) (t h n : Nat) :
+  ¬Window.inherits f C t h n ↔ ¬Meter.zero C ∧ ∃ L, L.length ≤ n ∧ Window.blocks f C t h L
+Window.Last.mem (C : Meter.Pool) (t h j : Nat) : j ∈ Window.Last.positions C t h ↔ Window.Last.relevant C t h j
+Window.Last.one (C : Meter.Pool) (t h u v : Nat) (a : Window.pair C t h u v) (no : ¬Window.Last.direct C t h)
+  (j : Nat) : ¬Window.agrees Meter.Clock.lastBit u v t j ↔ j = u - 1
+Window.Last.target (C : Meter.Pool) (t h : Nat) (L : List Nat) (pos : 0 < t) :
+  Window.blocks Meter.Clock.lastBit C t h L ↔
+    ¬Window.Last.direct C t h ∧ ∀ (j : Nat), j ∈ Window.Last.positions C t h → j ∈ L
+Window.Last.count (l s : List Nat) (nd : l.Nodup) (sub : ∀ (j : Nat), j ∈ l → j ∈ s) : l.length ≤ s.length
+Window.Last.leastDepth (C : Meter.Pool) (t h : Nat) (pos : 0 < t) (n : Nat) :
+  ¬Window.inherits Meter.Clock.lastBit C t h n ↔
+    ¬Meter.zero C ∧ ¬Window.Last.direct C t h ∧ (Window.Last.positions C t h).length ≤ n
+Window.Report.upper {K V Y : Type} (f : Nat → K) (P Q : Y → Drain.Machine.Belief V) (n : Nat)
+  (u : Window.Report.uniform f P Q n) : Window.Report.universal f P Q n
+Window.Report.detCombined {K V Y : Type} (f : Nat → K) (P : Y → Drain.Machine.Belief V) (L : Y → V → List Nat) :
+  (Window.Report.combined f P L).unique
+Window.Report.attach {K V Y : Type} (f : Nat → K) (P : Y → Drain.Machine.Belief V) (L : Y → V → List Nat)
+  (x : V ⊕ Window.Site) (p : Drain.Controller Unit Y) (i j : Nat)
+  (a : (Window.device f).Safe (Meter.Clock.eye f) Window.idController (Window.Report.start P L x (p [])) i j) :
+  (Window.Report.combined f P L).Safe (Meter.Clock.eye f) p x i j
+Window.Report.quick {K V Y : Type} (f : Nat → K) (P : Y → Drain.Machine.Belief V) (L : Y → V → List Nat)
+  (x : V ⊕ Window.Site) (p : Drain.Controller Unit Y) (i j d : Nat)
+  (a :
+    Meter.Depth.short (Window.device f) (Meter.Clock.eye f) d Window.idController (Window.Report.start P L x (p [])) i
+      j) :
+  Meter.Depth.short (Window.Report.combined f P L) (Meter.Clock.eye f) d p x i j
+Window.Report.strip {K V Y : Type} (f : Nat → K) (P : Y → Drain.Machine.Belief V) (L : Y → V → List Nat)
+  {x : V ⊕ Window.Site} {p : Drain.Controller Unit Y} {i j : Nat}
+  (a : (Window.Report.combined f P L).Safe (Meter.Clock.eye f) p x i j) (q : ¬(Window.Report.combined f P L).quiet x) :
+  (Window.device f).Safe (Meter.Clock.eye f) Window.idController (Window.Report.start P L x (p [])) i j
+Window.Report.relax {K W A O : Type} (f : Nat → K) (M : Meter.Device K W A O) {b h : Nat} {p : Drain.Controller O A}
+  {x : W} {i j : Nat} (w : Meter.Depth.short M (Meter.Clock.eye f) b p x i j) (m : b ≤ h) :
+  Meter.Depth.short M (Meter.Clock.eye f) h p x i j
+Window.Report.baseline {K V Y : Type} (f : Nat → K) (P : Y → Drain.Machine.Belief V) (n : Nat) (L : Y → V → List Nat)
+  (lim : ∀ (y : Y) (s : V), (L y s).length ≤ n) : Window.Report.oldWins f P n (Window.Report.combined f P L) Sum.inl
+Window.Report.lower {K V Y : Type} (f : Nat → K) (P Q : Y → Drain.Machine.Belief V) (n : Nat)
+  (a : Window.Report.narrow f P Q n) : Window.Report.uniform f P Q n
+Window.Report.criterion {K V Y : Type} (f : Nat → K) (P Q : Y → Drain.Machine.Belief V) (n : Nat) :
+  Window.Report.universal f P Q n ↔ Window.Report.uniform f P Q n
+Window.Report.deterministicEnough {K V Y : Type} (f : Nat → K) (P Q : Y → Drain.Machine.Belief V) (n : Nat) :
+  Window.Report.narrow f P Q n ↔ Window.Report.universal f P Q n
+Window.Fan.large {n : Nat} (i : Fin n) : n + 1 < Window.Fan.timer i
+Window.Fan.oldCode (n : Nat) : Window.Fan.pulse n (n + 1) = true
+Window.Fan.newCode {n : Nat} (i : Fin n) : Window.Fan.pulse n (Window.Fan.timer i) = true
+Window.Fan.oldStep {n d : Nat} (a : 0 < d) (k : d ≤ n) : Window.Fan.pulse n (n + 1 - d) = false
+Window.Fan.newStep {n : Nat} (i : Fin n) {d : Nat} (a : 0 < d) (k : d ≤ n) :
+  Window.Fan.pulse n (Window.Fan.timer i - d) = true ↔ d = ↑i + 1
+Window.Fan.passOld {n : Nat} (R : Nat → Prop) (l : ∃ d, 0 < d ∧ d ≤ n ∧ R d) :
+  Window.Fan.passes n (Window.Fan.detector n R) Window.Fan.Mode.beginAt
+Window.Fan.fails {n : Nat} (i : Fin n) {R : Nat → Prop} (k : R (↑i + 1)) :
+  Window.Fan.rejects (Window.Fan.detector n R) Window.Fan.Mode.beginAt i
+Window.Fan.one {n : Nat} (pos : 0 < n) :
+  Window.Fan.passes n (Window.Fan.detector n fun x => True) Window.Fan.Mode.beginAt ∧
+    ∀ (i : Fin n), Window.Fan.rejects (Window.Fan.detector n fun x => True) Window.Fan.Mode.beginAt i
+Window.Fan.individual {n : Nat} (i : Fin n) :
+  let m := Window.Fan.detector n fun d => d = ↑i + 1;
+  m.unique ∧ Window.Fan.passes n m Window.Fan.Mode.beginAt ∧ Window.Fan.rejects m Window.Fan.Mode.beginAt i
+Window.Fan.lastAction {n : Nat} {W A O : Type} {M : Meter.Device Bool W A O} {s : W} {p : Drain.Controller O A}
+  {t h u : Nat} (w : M.Safe (Meter.Clock.eye (Window.Fan.pulse n)) p s t h)
+  (k : Meter.Depth.short M (Meter.Clock.eye (Window.Fan.pulse n)) 1 p s t h) (l : t ≤ u)
+  (e : Window.Fan.pulse n t = Window.Fan.pulse n u) : M.Safe (Meter.Clock.eye (Window.Fan.pulse n)) p s u h
+Window.Fan.oneEdge {n : Nat} {W A O : Type} {M : Meter.Device Bool W A O} {s : W} {p : Drain.Controller O A} {z : O}
+  {x : W} {d c : Nat} (i : Fin n) (a : M.Safe (Meter.Clock.eye (Window.Fan.pulse n)) p s (n + 1) 0)
+  (k : Meter.Depth.short M (Meter.Clock.eye (Window.Fan.pulse n)) 2 p s (n + 1) 0) (y : M.fire s true (p []) z x d c)
+  (on : ¬M.quiet s) (miss : d ≠ ↑i + 1) :
+  M.Safe (Meter.Clock.eye (Window.Fan.pulse n)) (Drain.Machine.tail p z) x (Window.Fan.timer i - d) (0 - c)
+Window.Fan.mustRead {n : Nat} {W A O : Type} {M : Meter.Device Bool W A O} {s : W} {p : Drain.Controller O A}
+  (i : Fin n) (a : M.Safe (Meter.Clock.eye (Window.Fan.pulse n)) p s (n + 1) 0)
+  (k : Meter.Depth.short M (Meter.Clock.eye (Window.Fan.pulse n)) 2 p s (n + 1) 0) (bad : Window.Fan.rejects M s i) :
+  ∃ z x c, M.fire s true (p []) z x (↑i + 1) c
+Window.Fan.atMostOne {n : Nat} {W A O : Type} {M : Meter.Device Bool W A O} {s : W} (a : M.unique)
+  (b : Window.Fan.passes n M s) {i j : Fin n} (x : Window.Fan.rejects M s i) (y : Window.Fan.rejects M s j) : i = j
+Window.Fan.minimum {n : Nat} {J : Type} : (∃ tests, Window.Fan.Complete tests) ↔ ∃ f, ∀ (i j : Fin n), f i = f j → i = j
+Window.transcript {K W A O : Type} (f : Nat → K) (M : Meter.Device K W A O) (a : M.unique) (k : Nat)
+  (p : Drain.Controller O A) (s : W) (u h : Nat) (q : M.Safe (Meter.Clock.eye f) p s u h)
+  (b : Meter.Depth.short M (Meter.Clock.eye f) (k + 1) p s u h) :
+  ∃ L, L.length ≤ k ∧ ∀ (t j : Nat), u ≤ t → h ≤ j → Window.indist f u t L → M.Safe (Meter.Clock.eye f) p s t j
+Window.singlePool {K : Type} (f : Nat → K) {u h t j : Nat} (T : u ≤ t) (H : h ≤ j) (a : 0 < u) (L : List Nat) :
+  Window.Valid f (Window.ref u h) t j (0 :: L) ↔ Window.indist f u t L
+Window.compiled {K : Type} (f : Nat → K) (L : List Nat) (u h : Nat) (pos : 0 < u) :
+  ∃ s,
+    (Window.device f).Safe (Meter.Clock.eye f) Window.idController s u h ∧
+      Meter.Depth.short (Window.device f) (Meter.Clock.eye f) (L.length + 1) Window.idController s u h ∧
+        ∀ (t j : Nat), u ≤ t → h ≤ j → (∃ p, (Window.device f).Safe (Meter.Clock.eye f) p s t j) → Window.indist f u t L
+Window.Fan.offset {n : Nat} (i : Fin n) (L : List Nat) :
+  Window.indist (Window.Fan.pulse n) (n + 1) (Window.Fan.timer i) L ↔ ¬↑i + 1 ∈ L
+Window.Fan.collect {n k : Nat} (l : List (Window.Fan.Trial n k)) :
+  ∃ L, L.length ≤ l.length * k ∧ ∀ (i : Fin n), (∃ a, a ∈ l ∧ Window.Fan.test a i) → ↑i + 1 ∈ L
+Window.Fan.batches {n k : Nat} (m j : Nat) :
+  ∃ l, l.length ≤ m ∧ ∀ (i : Fin n), j ≤ ↑i → ↑i < j + m * k → ∃ a, a ∈ l ∧ Window.Fan.test a i
+Window.Fan.exactCost (n k m : Nat) : Window.Fan.suite n k m ↔ n ≤ m * k
+Window.Fan.concrete :
+  Window.Fan.suite 100 4 25 ∧
+    ¬Window.Fan.suite 100 4 24 ∧ Window.Fan.suite 100 1 100 ∧ ¬Window.Fan.suite 100 1 99 ∧ Window.Fan.suite 100 100 1
+Window.Portfolio.fullProbe {K : Type} (f : Nat → K) (u h : Nat) (L : List Nat) (pos : 0 < u) :
+  ∃ s,
+    (Window.device f).Safe (Meter.Clock.eye f) Window.idController s u h ∧
+      Meter.Depth.short (Window.device f) (Meter.Clock.eye f) (L.length + 1) Window.idController s u h ∧
+        ∀ (t j : Nat), (∃ p, (Window.device f).Safe (Meter.Clock.eye f) p s t j) → u ≤ t ∧ h ≤ j ∧ Window.indist f u t L
+Window.Portfolio.merge {K : Type} (f : Nat → K) (u t : Nat) (a b : List Nat) :
+  Window.indist f u t (a ++ b) ↔ Window.indist f u t a ∧ Window.indist f u t b
+Window.Portfolio.exactSum {K : Type} (f : Nat → K) (u h : Nat) (pos : 0 < u) (P : Meter.Pool) (k : Nat)
+  (ks : List Nat) : Window.Portfolio.can f u h (k :: ks) P ↔ Window.Portfolio.covers f u h P (k + ks.sum)
+Window.Portfolio.coalesce {K : Type} (f : Nat → K) (u h : Nat) (pos : 0 < u) (P : Meter.Pool) (k : Nat)
+  (ks : List Nat) : Window.Portfolio.can f u h (k :: ks) P ↔ Window.Portfolio.can f u h [k + ks.sum] P
+Window.Reset.exactPeak (n k : Nat) : ¬Window.inherits Meter.Clock.lastBit (Window.Reset.pool n) (n + 2) 0 k ↔ n ≤ k
+Window.Reset.noPooling (n : Nat) :
+  (∀ (k : Nat), k < n → Window.inherits Meter.Clock.lastBit (Window.Reset.pool n) (n + 2) 0 k) ∧
+    ¬Window.inherits Meter.Clock.lastBit (Window.Reset.pool n) (n + 2) 0 n
+Window.Cap.earliest {K : Type} (f : Nat → K) (t : Nat) :
+  ∃ e, ∀ (u j : Nat), Window.Cap.miss f t u j → e u ≤ j ∧ Window.Cap.miss f t u (e u)
+Window.Cap.compress {K : Type} (f : Nat → K) (C : Meter.Pool) (t h : Nat) (R : List Nat) (all : Window.Cap.contains C R)
+  (L : List Nat) (bad : Window.blocks f C t h L) : ∃ B, B.length ≤ R.length ∧ Window.blocks f C t h B
+Window.Cap.saturate {K : Type} (f : Nat → K) (C : Meter.Pool) (t h : Nat) (R : List Nat)
+  (all : Window.Cap.contains C R) : Window.inherits f C t h R.length ↔ ∀ (k : Nat), Window.inherits f C t h k
+Window.Cap.tight (n : Nat) :
+  ∃ R,
+    R.length = n ∧
+      Window.Cap.contains (Window.Reset.pool n) R ∧
+        ∀ (k : Nat), ¬Window.inherits Meter.Clock.lastBit (Window.Reset.pool n) (n + 2) 0 k ↔ R.length ≤ k
+Window.Cap.full {K : Type} (f : Nat → K) (C : Meter.Pool) (t h : Nat) (a : Window.inherits f C t h (t - 1)) :
+  Meter.Good (Meter.Clock.eye f) C t h
+Window.Cap.every {K : Type} (f : Nat → K) (C : Meter.Pool) (t h : Nat) (a : Meter.Good (Meter.Clock.eye f) C t h)
+  (k : Nat) : Window.inherits f C t h k
+Window.Cap.finiteCut {K : Type} (f : Nat → K) (C : Meter.Pool) (t h : Nat) (R : List Nat)
+  (all : Window.Cap.contains C R) :
+  Window.inherits f C t h (min R.length (t - 1)) ↔ Meter.Good (Meter.Clock.eye f) C t h
+Window.Cap.trimBad {K : Type} (f : Nat → K) (C : Meter.Pool) (t h : Nat) (R : List Nat)
+  (all : ∀ (u a : Nat), C u a → u ≠ t → u ∈ R) (L : List Nat) (bad : Window.blocks f C t h L) :
+  ∃ B, B.length ≤ R.length ∧ Window.blocks f C t h B
+Window.Cap.shrink {K : Type} (f : Nat → K) (C : Meter.Pool) (t h r : Nat) (R : List Nat) (a : R.length ≤ r)
+  (all : Window.Cap.contains C R) (L : List Nat) (b : Window.blocks f C t h L) :
+  ∃ B, B.length ≤ Window.Cap.bound t r ∧ Window.blocks f C t h B
+Window.Cap.upper {K : Type} (f : Nat → K) (C : Meter.Pool) (t h r : Nat) (R : List Nat) (a : R.length ≤ r)
+  (all : Window.Cap.contains C R) :
+  Window.inherits f C t h (Window.Cap.bound t r) ↔ Meter.Good (Meter.Clock.eye f) C t h
+Window.Cap.size (t r : Nat) : ∃ R, R.length ≤ r ∧ Window.Cap.contains (Window.Cap.extremal t r) R
+Window.Cap.diagonal (t r i : Nat) (b : i < Window.Cap.bound t r) :
+  ∃ v, Window.pair (Window.Cap.extremal t r) t 0 (i + 2) v
+Window.Cap.lower (t r k : Nat) :
+  ¬Window.inherits Meter.Clock.lastBit (Window.Cap.extremal t r) t 0 k ↔ Window.Cap.bound t r ≤ k
+Window.Cap.worstCase (t r k : Nat) :
+  (∀ (K : Type) (f : Nat → K) (C : Meter.Pool) (R : List Nat) (h : Nat),
+      R.length ≤ r → Window.Cap.contains C R → (Window.inherits f C t h k ↔ Meter.Good (Meter.Clock.eye f) C t h)) ↔
+    Window.Cap.bound t r ≤ k
+Window.Schedule.bad {n : Nat} (i : Fin n) :
+  ¬Meter.Good (Meter.Clock.eye (Window.Fan.pulse n)) (Window.ref (n + 1) 0) (Window.Fan.timer i) 0
+Window.Schedule.total (n k : Nat) (ks : List Nat) : Window.Schedule.uniform n (k :: ks) ↔ n ≤ k + ks.sum
+Window.Schedule.peak (n r : Nat) (ks : List Nat) : Window.Schedule.pointwise n r ks ↔ ∃ k, k ∈ ks ∧ min r n ≤ k
+Window.Schedule.mem (b : Nat → Nat) (s k : Nat) : k ∈ Window.Schedule.initial b s ↔ ∃ i, i ≤ s ∧ b i = k
+Window.Schedule.aggregate (b : Nat → Nat) :
+  Window.Schedule.allSingle b ↔ ∀ (n : Nat), ∃ s, n ≤ b 0 + (Window.Schedule.more b s).sum
+Window.Schedule.peaks (b : Nat → Nat) : Window.Schedule.allPools b ↔ ∀ (n : Nat), ∃ i, n ≤ b i
+Window.Schedule.dominates (b : Nat → Nat) (a : Window.Schedule.allPools b) : Window.Schedule.allSingle b
+Window.Schedule.separation : (Window.Schedule.allSingle fun x => 1) ∧ ¬Window.Schedule.allPools fun x => 1
+Window.Common.single {K : Type} (f : Nat → K) (u h : Nat) (ks : List Nat) (P : Meter.Pool) :
+  Window.Common.suite f (Window.ref u h) ks P ↔ Window.Portfolio.can f u h ks P
+Window.Common.escape {K : Type} (f : Nat → K) (C : Meter.Pool) (ks : List Nat) (P : Meter.Pool) (t h : Nat)
+  (u : Window.Common.suite f C ks P) (v : P t h) : ∃ k, k ∈ ks ∧ ¬Window.inherits f C t h k
+Window.Common.probe {K : Type} (f : Nat → K) (C : Meter.Pool) (n k : Nat) (b : n ≤ k)
+  (a : ∀ (i j : Nat), C i j → i ≤ n + 1) :
+  ∃ s,
+    (∀ (i j : Nat),
+        C i j →
+          (Window.device f).Safe (Meter.Clock.eye f) Window.idController s i j ∧
+            Meter.Depth.short (Window.device f) (Meter.Clock.eye f) (k + 1) Window.idController s i j) ∧
+      ∀ (t h : Nat), (∃ p, (Window.device f).Safe (Meter.Clock.eye f) p s t h) → Meter.Good (Meter.Clock.eye f) C t h
+Window.Common.build {K : Type} (f : Nat → K) (C : Meter.Pool) (ks : List Nat) (P : Meter.Pool) (n : Nat)
+  (a : ∀ (i j : Nat), C i j → i ≤ n + 1) (v : ∀ (t j : Nat), P t j → ¬Meter.Good (Meter.Clock.eye f) C t j)
+  (enough : (∀ (t j : Nat), P t j → False) ∨ ∃ k, k ∈ ks ∧ n ≤ k) : Window.Common.suite f C ks P
+Window.Common.totalLaw (n k : Nat) (ks : List Nat) :
+  Window.Common.standard (k :: ks) (Window.Common.fixed n) ↔ n ≤ k + ks.sum
+Window.Common.peakLaw (n : Nat) (ks : List Nat) :
+  Window.Common.standard ks (Window.Common.pooled n) ↔ ∃ k, k ∈ ks ∧ n ≤ k
+Window.Common.anchoredPeak (n k : Nat) (ks : List Nat) :
+  Window.Common.standard (k :: ks) (Window.Common.anchored n) ↔ ∃ i, i ∈ k :: ks ∧ n ≤ i
+Window.Common.matched (n k : Nat) (ks : List Nat) :
+  Window.Common.standard (k :: ks) (Window.Common.fixed n) ∧
+      ¬Window.Common.standard (k :: ks) (Window.Common.anchored n) ↔
+    n ≤ k + ks.sum ∧ ∀ (i : Nat), i ∈ k :: ks → i < n
+Window.Common.streams (b : Nat → Nat) :
+  ((∀ (n : Nat), ∃ s, Window.Common.standard (Window.Schedule.initial b s) (Window.Common.fixed n)) ↔
+      Window.Schedule.allSingle b) ∧
+    ((∀ (n : Nat), ∃ s, Window.Common.standard (Window.Schedule.initial b s) (Window.Common.anchored n)) ↔
+      Window.Schedule.allPools b)
+Window.Common.witness :
+  (∀ (n : Nat), ∃ s, Window.Common.standard (Window.Schedule.initial (fun x => 1) s) (Window.Common.fixed n)) ∧
+    ¬∀ (n : Nat), ∃ s, Window.Common.standard (Window.Schedule.initial (fun x => 1) s) (Window.Common.anchored n)
+Window.Coupled.tick {n : Nat} (p : 0 < n) {x : Nat} (h : x ≤ n + 1) : Window.Coupled.read n x = decide (x = 1)
+Window.Coupled.code {n : Nat} (i : Fin n) {d : Nat} (l : d ≤ n) :
+  Window.Coupled.read n (Window.Fan.timer i - d) =
+    if d = ↑i + 1 then !decide (n + 1 - d = 1) else decide (n + 1 - d = 1)
+Window.Coupled.diff {n : Nat} (i : Fin n) {d : Nat} (l : d ≤ n) :
+  Window.Coupled.read n (n + 1 - d) = Window.Coupled.read n (Window.Fan.timer i - d) ↔ d ≠ ↑i + 1
+Window.Coupled.mask {n : Nat} (i : Fin n) (L : List Nat) :
+  Window.indist (Window.Coupled.read n) (n + 1) (Window.Fan.timer i) L ↔ ¬↑i + 1 ∈ L
+Window.Coupled.blackout {n : Nat} (p : 0 < n) {d : Nat} (r : d ≤ n) :
+  Window.Coupled.read n (Window.Fan.timer ⟨n - 1, ⋯⟩ - d) = false
+Window.Coupled.genuine {n : Nat} (i : Fin n) :
+  ¬Meter.Good (Meter.Clock.eye (Window.Coupled.read n)) (Window.Coupled.old n) (Window.Fan.timer i) 0
+Window.Coupled.forces {n : Nat} (p : 0 < n) (k : Nat)
+  (w : ¬Window.inherits (Window.Coupled.read n) (Window.Coupled.old n) (Window.Fan.timer ⟨n - 1, ⋯⟩) 0 k) : n ≤ k
+Window.Coupled.fixedBad {n : Nat} (i : Fin n) :
+  ¬Meter.Good (Meter.Clock.eye (Window.Coupled.read n)) (Window.ref (n + 1) 0) (Window.Fan.timer i) 0
+Window.Coupled.sumFixed (n k : Nat) (ks : List Nat) :
+  Window.Common.suite (Window.Coupled.read n) (Window.ref (n + 1) 0) (k :: ks) (Window.Schedule.targets n) ↔
+    n ≤ k + ks.sum
+Window.Coupled.peakOld {n : Nat} (p : 0 < n) (ks : List Nat) :
+  Window.Common.suite (Window.Coupled.read n) (Window.Coupled.old n) ks (Window.Schedule.targets n) ↔
+    ∃ i, i ∈ ks ∧ n ≤ i
+Window.Coupled.controlled {n : Nat} (p : 0 < n) (k : Nat) (ks : List Nat) :
+  Window.Common.suite (Window.Coupled.read n) (Window.ref (n + 1) 0) (k :: ks) (Window.Schedule.targets n) ∧
+      ¬Window.Common.suite (Window.Coupled.read n) (Window.Coupled.old n) (k :: ks) (Window.Schedule.targets n) ↔
+    n ≤ k + ks.sum ∧ ∀ (i : Nat), i ∈ k :: ks → i < n
+Window.Coupled.five :
+  Window.Common.suite (Window.Coupled.read 5) (Window.ref 6 0) [2, 1, 2] (Window.Schedule.targets 5) ∧
+    ¬Window.Common.suite (Window.Coupled.read 5) (Window.Coupled.old 5) [2, 1, 2] (Window.Schedule.targets 5) ∧
+      Window.Common.suite (Window.Coupled.read 5) (Window.Coupled.old 5) [5] (Window.Schedule.targets 5)
+Window.Cross.coordinate {n : Nat} (p : 0 < n) {u j : Nat} (a : 2 ≤ u) (b : u ≤ n + 1) :
+  ¬Window.agrees (Window.Coupled.read n) u (n + 1) (Window.Fan.timer ⟨n - 1, ⋯⟩) j ↔ j = u - 1
+Window.Cross.complete {n : Nat} (p : 0 < n) (L : List (Fin n)) : Window.Cross.joined p L ↔ Window.Cross.allSeen L
+Window.Cross.present {n : Nat} (i : Fin n) : i ∈ List.finRange n
+Window.Cross.has {n : Nat} (x : Window.Cross.Bits n) (i : Fin n) : i ∈ Window.Cross.code x ↔ x i = true
+Window.Cross.decode {n : Nat} (p : 0 < n) (x : Window.Cross.Bits n) (i : Fin n) :
+  Window.Cross.joined p (Window.Cross.code x ++ Window.Cross.suffix i) ↔ x i = true
+Window.Cross.lower {n : Nat} {S : Type} (p : 0 < n) (M : Window.Cross.Monitor n S) (a : Window.Cross.exactOn p M) :
+  ∃ f, ∀ (x y : Window.Cross.Bits n), f x = f y → x = y
+Window.Cross.invariant {n : Nat} (L : List (Fin n)) (x : Window.Cross.Bits n) (i : Fin n) :
+  List.foldl Window.Cross.setBit x L i = true ↔ i ∈ L ∨ x i = true
+Window.Cross.upper {n : Nat} (p : 0 < n) : Window.Cross.exactOn p (Window.Cross.monitor n)
+Window.Residue.future {K : Type} (f : Nat → K) (C : Meter.Pool) (t h : Nat) (L R : List (Fin t)) :
+  ¬Window.Residue.test f C t h (L ++ R) ↔ Window.Residue.residual f C t h L fun i => ¬i ∈ R
+Window.Residue.iffSame {K : Type} (f : Nat → K) (C : Meter.Pool) (t h : Nat) (L R : List (Fin t)) :
+  Window.Residue.residual f C t h L = Window.Residue.residual f C t h R ↔
+    ∀ (B : List (Fin t)), Window.Residue.test f C t h (L ++ B) ↔ Window.Residue.test f C t h (R ++ B)
+Window.Residue.correct {K : Type} (f : Nat → K) (C : Meter.Pool) (t h : Nat) (s : Window.Residue.State f C t h) :
+  Window.Residue.residual f C t h (Window.Residue.reprL f C t h s) = s.val
+Window.Residue.nextEq {K : Type} (f : Nat → K) (C : Meter.Pool) (t h : Nat) {L R : List (Fin t)}
+  (a : Window.Residue.residual f C t h L = Window.Residue.residual f C t h R) (i : Fin t) :
+  Window.Residue.residual f C t h (L ++ [i]) = Window.Residue.residual f C t h (R ++ [i])
+Window.Residue.run {K : Type} (f : Nat → K) (C : Meter.Pool) (t h : Nat) (L : List (Fin t))
+  (s : Window.Residue.State f C t h) (R : List (Fin t)) (a : s.val = Window.Residue.residual f C t h R) :
+  (List.foldl (Window.Residue.machine f C t h).step s L).val = Window.Residue.residual f C t h (R ++ L)
+Window.Residue.enough {K : Type} (f : Nat → K) (C : Meter.Pool) (t h : Nat) :
+  Window.Residue.accurate f C t h (Window.Residue.machine f C t h)
+Window.Residue.necessary {K : Type} (f : Nat → K) (C : Meter.Pool) (t h : Nat) {S : Type} (M : Window.Cross.Monitor t S)
+  (a : Window.Residue.accurate f C t h M) : ∃ e, ∀ (x y : Window.Residue.State f C t h), e x = e y → x = y

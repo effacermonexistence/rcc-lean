@@ -1,0 +1,45 @@
+Window.Ternary.collision {n : Nat} (i : Fin n) (e : ↑i + 1 < n) :
+  Meter.Good (Meter.Clock.eye (Window.Coupled.read n)) (Window.Reset.pool n) (Window.Fan.timer i) 0
+Window.Ternary.regular {n : Nat} (p : 0 < n) {x : Nat} (a : x ≤ n + 1) :
+  Window.Ternary.sensor n x = some (decide (x = 1))
+Window.Ternary.signal {n : Nat} (i : Fin n) {d : Nat} (a : d ≤ n) :
+  Window.Ternary.sensor n (Window.Fan.timer i - d) =
+    if d = ↑i + 1 then if d = n then some false else none else some (decide (n + 1 - d = 1))
+Window.Ternary.diff {n : Nat} (i : Fin n) {d : Nat} (l : d ≤ n) :
+  Window.Ternary.sensor n (n + 1 - d) = Window.Ternary.sensor n (Window.Fan.timer i - d) ↔ d ≠ ↑i + 1
+Window.Ternary.genuine {n : Nat} (i : Fin n) :
+  ¬Meter.Good (Meter.Clock.eye (Window.Ternary.sensor n)) (Window.Reset.pool n) (Window.Fan.timer i) 0
+Window.Ternary.blackout {n : Nat} (p : 0 < n) {d : Nat} (r : d ≤ n) :
+  Window.Ternary.sensor n (Window.Fan.timer ⟨n - 1, ⋯⟩ - d) = some false
+Window.Ternary.mask {n : Nat} (i : Fin n) (L : List Nat) :
+  Window.indist (Window.Ternary.sensor n) (n + 1) (Window.Fan.timer i) L ↔ ¬↑i + 1 ∈ L
+Window.Ternary.forces {n : Nat} (p : 0 < n) (k : Nat)
+  (w : ¬Window.inherits (Window.Ternary.sensor n) (Window.Reset.pool n) (Window.Fan.timer ⟨n - 1, ⋯⟩) 0 k) : n ≤ k
+Window.Ternary.fixedBad {n : Nat} (i : Fin n) :
+  ¬Meter.Good (Meter.Clock.eye (Window.Ternary.sensor n)) (Window.ref (n + 1) 0) (Window.Fan.timer i) 0
+Window.Ternary.sumFixed (n k : Nat) (ks : List Nat) :
+  Window.Common.suite (Window.Ternary.sensor n) (Window.ref (n + 1) 0) (k :: ks) (Window.Schedule.targets n) ↔
+    n ≤ k + ks.sum
+Window.Ternary.peakOld {n : Nat} (p : 0 < n) (ks : List Nat) :
+  Window.Common.suite (Window.Ternary.sensor n) (Window.Reset.pool n) ks (Window.Schedule.targets n) ↔
+    ∃ i, i ∈ ks ∧ n ≤ i
+Window.Ternary.controlled {n : Nat} (p : 0 < n) (k : Nat) (ks : List Nat) :
+  Window.Common.suite (Window.Ternary.sensor n) (Window.ref (n + 1) 0) (k :: ks) (Window.Schedule.targets n) ∧
+      ¬Window.Common.suite (Window.Ternary.sensor n) (Window.Reset.pool n) (k :: ks) (Window.Schedule.targets n) ↔
+    n ≤ k + ks.sum ∧ ∀ (i : Nat), i ∈ k :: ks → i < n
+Window.Ternary.five :
+  Window.Common.suite (Window.Ternary.sensor 5) (Window.ref 6 0) [2, 1, 2] (Window.Schedule.targets 5) ∧
+    ¬Window.Common.suite (Window.Ternary.sensor 5) (Window.Reset.pool 5) [2, 1, 2] (Window.Schedule.targets 5) ∧
+      Window.Common.suite (Window.Ternary.sensor 5) (Window.Reset.pool 5) [5] (Window.Schedule.targets 5)
+Window.Binary.donor {K : Type} (f : Nat → K) (n : Nat) {u t h : Nat} (x : Window.Reset.pool n u 0) (r : u ≤ t)
+  (a : ∀ (j : Nat), j < u → f (u - j) = f (t - j)) : Meter.Good (Meter.Clock.eye f) (Window.Reset.pool n) t h
+Window.Binary.cheap {K : Type} (f : Nat → K) (n : Nat) (p : 1 < n) (x : f 2 ≠ f (n + 1)) (t h : Nat)
+  (g : ¬Meter.Good (Meter.Clock.eye f) (Window.Reset.pool n) t h) : ¬Window.inherits f (Window.Reset.pool n) t h (n - 1)
+Window.Binary.savings {K : Type} (f : Nat → K) (n : Nat) (low : Window.Binary.few f) (p : 1 < n) (x : f 2 = f (n + 1))
+  (P : Meter.Pool) (b : ∀ (t j : Nat), P t j → ¬Meter.Good (Meter.Clock.eye f) (Window.Reset.pool n) t j) :
+  Window.Common.suite f (Window.ref (n + 1) 0) [n - 1] P
+Window.Binary.needsThree {K : Type} (f : Nat → K) (n : Nat) (p : 1 < n) (P : Meter.Pool)
+  (w : Window.Binary.hard f n P) : ¬Window.Binary.few f
+Window.Binary.lower {K : Type} (f : Nat → K) (n : Nat) (p : 1 < n) (P : Meter.Pool) (w : Window.Binary.hard f n P) :
+  ∃ a b c, f a ≠ f b ∧ f b ≠ f c ∧ f a ≠ f c
+Window.Binary.three (n : Nat) (m : 1 < n) : Window.Binary.hard (Window.Ternary.sensor n) n (Window.Schedule.targets n)

@@ -1,0 +1,66 @@
+Reject.lean:2:109: error: type mismatch
+  k0
+has type
+  Meter.refines (Meter.Clock.eye Meter.Clock.opaqueClock) Meter.Cases.before Meter.Cases.after : Prop
+but is expected to have type
+  ¬Meter.refines (Meter.Clock.eye Meter.Clock.opaqueClock) Meter.Cases.before Meter.Cases.after : Prop
+Reject.lean:3:106: error: type mismatch
+  k1
+has type
+  ¬Meter.refines (Meter.Clock.eye Meter.Clock.lastBit) Meter.Cases.before Meter.Cases.after : Prop
+but is expected to have type
+  ¬¬Meter.refines (Meter.Clock.eye Meter.Clock.lastBit) Meter.Cases.before Meter.Cases.after : Prop
+Reject.lean:4:59: error: type mismatch
+  k2
+has type
+  Meter.Clock.implies Meter.Clock.lastBit id : Prop
+but is expected to have type
+  ¬Meter.Clock.implies Meter.Clock.lastBit id : Prop
+Reject.lean:5:59: error: type mismatch
+  k3
+has type
+  Meter.Clock.implies id Meter.Clock.lastBit : Prop
+but is expected to have type
+  ¬Meter.Clock.implies id Meter.Clock.lastBit : Prop
+Reject.lean:6:60: error: type mismatch
+  k4
+has type
+  Meter.Clock.lastBit 2 = Meter.Clock.lastBit 4 : Prop
+but is expected to have type
+  ¬Meter.Clock.lastBit 2 = Meter.Clock.lastBit 4 : Prop
+Reject.lean:7:72: error: type mismatch
+  k5
+has type
+  ¬∃ r, ∀ (t : Nat), 0 < t → r (Meter.Clock.lastBit t) = t : Prop
+but is expected to have type
+  ¬¬∃ r, ∀ (t : Nat), 0 < t → r (Meter.Clock.lastBit t) = t : Prop
+Reject.lean:8:65: error: type mismatch
+  k6
+has type
+  Meter.Depth.separates (Meter.Clock.eye id) 100 1 : Prop
+but is expected to have type
+  ¬Meter.Depth.separates (Meter.Clock.eye id) 100 1 : Prop
+Reject.lean:9:84: error: type mismatch
+  k7
+has type
+  Meter.Depth.separates (Meter.Clock.eye Meter.Clock.lastBit) 100 100 : Prop
+but is expected to have type
+  ¬Meter.Depth.separates (Meter.Clock.eye Meter.Clock.lastBit) 100 100 : Prop
+Reject.lean:10:84: error: type mismatch
+  k8
+has type
+  ¬Meter.Depth.separates (Meter.Clock.eye Meter.Clock.lastBit) 100 99 : Prop
+but is expected to have type
+  ¬¬Meter.Depth.separates (Meter.Clock.eye Meter.Clock.lastBit) 100 99 : Prop
+Reject.lean:11:74: error: type mismatch
+  k9
+has type
+  Meter.Clock.implies Meter.Clock.lastBit Meter.Cases.other : Prop
+but is expected to have type
+  ¬Meter.Clock.implies Meter.Clock.lastBit Meter.Cases.other : Prop
+Reject.lean:12:74: error: type mismatch
+  k10
+has type
+  Meter.Clock.implies Meter.Cases.other Meter.Clock.lastBit : Prop
+but is expected to have type
+  ¬Meter.Clock.implies Meter.Cases.other Meter.Clock.lastBit : Prop
