@@ -1,0 +1,79 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'Moving.dynamicIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moving.trap' does not depend on any axioms
+'Moving.flipWorks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moving.mixedImpossible' does not depend on any axioms
+'Moving.noBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moving.wfIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moving.recurringIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moving.noTerminating' depends on axioms: [propext, Quot.sound]
+'Continuity.least' does not depend on any axioms
+'Continuity.exactControl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Continuity.common' does not depend on any axioms
+'Continuity.residual' does not depend on any axioms
+'Agency.synthesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agency.overrideActual' does not depend on any axioms
+'Agency.conflict' does not depend on any axioms
+'Agency.finalIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agency.paired' depends on axioms: [propext]
+'Versions.live' does not depend on any axioms
+'Versions.clear' does not depend on any axioms
+'Versions.breach' depends on axioms: [propext]
+'Versions.persistent' depends on axioms: [propext]
+'Versions.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Versions.ordersAlwaysWork' does not depend on any axioms
+'Versions.obedientButNotAutonomous' depends on axioms: [propext]
+'Versions.learningAllowed' does not depend on any axioms
+'Versions.indistinguishable' does not depend on any axioms
+'Joint.reaches' does not depend on any axioms
+'Joint.stalls' does not depend on any axioms
+'Joint.bridge' depends on axioms: [Classical.choice]
+'Joint.controlIff' depends on axioms: [Classical.choice]
+'Evidence.identifiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Evidence.repeatedBlind' does not depend on any axioms
+'Evidence.auditFails' does not depend on any axioms
+'Evidence.observedCause' does not depend on any axioms
+'Evidence.mediated' does not depend on any axioms
+'Evidence.lower' depends on axioms: [propext]
+'Evidence.optimal' depends on axioms: [propext, Quot.sound]
+'Consent.valid' does not depend on any axioms
+'Consent.greatest' does not depend on any axioms
+'Consent.forcedHold' does not depend on any axioms
+'Consent.asymmetric' does not depend on any axioms
+'Consent.sameOutputs' does not depend on any axioms
+'Consent.processFailure' does not depend on any axioms
+Reject.lean:5:40: error: type mismatch
+  obedientButNotAutonomous
+has type
+  ¬wins demo fun x => false : Prop
+but is expected to have type
+  wins demo fun x => false : Prop
+Reject.lean:6:36: error: type mismatch
+  possible
+has type
+  ∃ p, authority demo p : Prop
+but is expected to have type
+  ¬∃ p, authority demo p : Prop
+Reject.lean:7:42: error: type mismatch
+  Consent.processFailure
+has type
+  ¬∃ p, wins Consent.censored p : Prop
+but is expected to have type
+  ∃ p, wins Consent.censored p : Prop
+Reject.lean:9:1: error: type mismatch
+  Evidence.auditFails Nat
+has type
+  ¬Evidence.recover (fun w l => ∀ (i : Nat), Evidence.shown w (l i)) Evidence.honest : Prop
+but is expected to have type
+  Evidence.recover (fun w l => ∀ (i : Nat), Evidence.shown w (l i)) Evidence.honest : Prop
+Reject.lean:10:56: error: type mismatch
+  learningAllowed
+has type
+  baseline { evidence := true, direct := none } ≠ baseline { evidence := false, direct := none } : Prop
+but is expected to have type
+  baseline { evidence := true, direct := none } = baseline { evidence := false, direct := none } : Prop
+periodic gate patterns 2046
+observation relations and target combinations 2744
+randomized classification checks 3125
+PASS
+CLEAN BUILD PASS
