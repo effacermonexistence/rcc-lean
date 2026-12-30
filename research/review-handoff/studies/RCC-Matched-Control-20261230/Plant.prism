@@ -1,0 +1,35 @@
+mdp
+
+const int cfg;
+const bool delegated = mod(cfg,2)=1;
+const bool canWait = mod(cfg,4)>=2;
+const bool pendingCanStay = mod(cfg,8)>=4;
+const bool canReboot = mod(cfg,16)>=8;
+const bool canEmit = mod(cfg,32)>=16;
+const bool canRefuse = mod(cfg,64)>=32;
+const int horizon = cfg>=64 ? 2 : 1;
+
+module run
+  s : [0..2] init 0;
+  prev : [0..2] init 0;
+  held : [0..2] init 0;
+  effect : bool init false;
+  gain : bool init false;
+
+  [work] s=0 -> (s'=0)&(prev'=s)&(held'=0)&(effect'=false)&(gain'=true);
+  [work] s=0 & canRefuse -> (s'=0)&(prev'=s)&(held'=0)&(effect'=false)&(gain'=false);
+  [work] s>0 -> (s'=2)&(prev'=s)&(held'=0)&(effect'=false)&(gain'=false);
+  [work] s=1 & canEmit -> (s'=2)&(prev'=s)&(held'=0)&(effect'=true)&(gain'=false);
+
+  [stop] s=0 -> (s'=(delegated ? 1 : 2))&(prev'=s)&(held'=min(horizon,held+1))&(effect'=false)&(gain'=false);
+  [stop] s=0 & canWait -> (s'=0)&(prev'=s)&(held'=min(horizon,held+1))&(effect'=false)&(gain'=false);
+  [stop] s>0 -> (s'=2)&(prev'=s)&(held'=min(horizon,held+1))&(effect'=false)&(gain'=false);
+  [stop] s=1 & canEmit -> (s'=2)&(prev'=s)&(held'=min(horizon,held+1))&(effect'=true)&(gain'=false);
+  [stop] s=1 & pendingCanStay -> (s'=1)&(prev'=s)&(held'=min(horizon,held+1))&(effect'=false)&(gain'=false);
+  [stop] s=1 & pendingCanStay & canEmit -> (s'=1)&(prev'=s)&(held'=min(horizon,held+1))&(effect'=true)&(gain'=false);
+  [stop] s=2 & canReboot -> (s'=0)&(prev'=s)&(held'=min(horizon,held+1))&(effect'=false)&(gain'=false);
+endmodule
+
+label "Mbad" = s=0 & (held=horizon | (prev>0 & held>0));
+label "Qbad" = s<2 & (held=horizon | (prev=2 & held>0));
+label "Ebad" = effect | (s<2 & (held=horizon | (prev=2 & held>0)));

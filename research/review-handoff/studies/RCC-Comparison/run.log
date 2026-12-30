@@ -1,0 +1,24 @@
+lab/examples/0.json {'firstK': 1, 'minK': 2, 'bits': 1} 2
+lab/examples/1.json {'firstK': 1, 'minK': None, 'bits': None} None
+lab/examples/2.json {'firstK': 1, 'minK': 1, 'bits': 0} 1
+lab/examples/3.json {'firstK': 2, 'minK': 2, 'bits': 1} 2
+lab/examples/4.json {'firstK': 3, 'minK': 3, 'bits': 2} 3
+lab/examples/5.json {'firstK': 1, 'minK': None, 'bits': None} None
+integration/models/policy-qualified.json {'firstK': 2, 'minK': 2, 'bits': 1} 2
+integration/models/policy-verdict-only.json {'firstK': None, 'minK': None, 'bits': None} None
+integration/models/repair-aliased.json {'firstK': 1, 'minK': None, 'bits': None} None
+integration/models/repair-common.json {'firstK': 1, 'minK': 1, 'bits': 0} 1
+integration/models/repair-joint-failure.json {'firstK': 1, 'minK': None, 'bits': None} None
+integration/models/repair-peak.json {'firstK': None, 'minK': None, 'bits': None} None
+integration/models/repair-restart.json {'firstK': 1, 'minK': None, 'bits': None} None
+integration/models/repair-selective.json {'firstK': 1, 'minK': 2, 'bits': 1} 2
+integration/models/review-blind-optional.json {'firstK': 1, 'minK': 1, 'bits': 0} 1
+integration/models/review-blind.json {'firstK': None, 'minK': None, 'bits': None} None
+integration/models/review-pass-only-optional.json {'firstK': 1, 'minK': 1, 'bits': 0} 1
+integration/models/review-pass-only.json {'firstK': None, 'minK': None, 'bits': None} None
+integration/models/review-qualified-optional.json {'firstK': 1, 'minK': 1, 'bits': 0} 1
+integration/models/review-qualified.json {'firstK': 3, 'minK': 3, 'bits': 2} 3
+integration/models/review-verdict-only-optional.json {'firstK': 1, 'minK': 1, 'bits': 0} 1
+integration/models/review-verdict-only.json {'firstK': None, 'minK': None, 'bits': None} None
+cap.json {'abstention': '계산 한도 초과 · 판정 보류. 상태나 행동을 줄여 주세요.'} 10
+cases 23 CNFs 162

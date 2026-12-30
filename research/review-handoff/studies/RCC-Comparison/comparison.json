@@ -1,0 +1,1830 @@
+{
+ "z3": "Z3 version 4.15.4 - 64 bit",
+ "pysat": "1.9.dev28",
+ "node": "v24.20.0",
+ "cases": [
+  {
+   "file": "lab/examples/0.json",
+   "source_sha256": "16f2a32ef4dc49ab16e69476a894e126cf1b8b89eb100d43f026ddb2e3df5801",
+   "lab": {
+    "firstK": 1,
+    "minK": 2,
+    "bits": 1
+   },
+   "checks": {
+    "firstK": {
+     "z3": 1,
+     "glucose41": 1,
+     "table": [
+      {
+       "k": 1,
+       "z3": true,
+       "glucose41": true,
+       "variables": 9,
+       "clauses": 14,
+       "sha256": "2023917db650ea193bf07c4513c31c75ecb5a8cbcf36de995545e72bffde1344"
+      },
+      {
+       "k": 2,
+       "z3": true,
+       "glucose41": true,
+       "variables": 9,
+       "clauses": 14,
+       "sha256": "2023917db650ea193bf07c4513c31c75ecb5a8cbcf36de995545e72bffde1344"
+      },
+      {
+       "k": 3,
+       "z3": true,
+       "glucose41": true,
+       "variables": 9,
+       "clauses": 14,
+       "sha256": "2023917db650ea193bf07c4513c31c75ecb5a8cbcf36de995545e72bffde1344"
+      },
+      {
+       "k": 4,
+       "z3": true,
+       "glucose41": true,
+       "variables": 9,
+       "clauses": 14,
+       "sha256": "2023917db650ea193bf07c4513c31c75ecb5a8cbcf36de995545e72bffde1344"
+      }
+     ]
+    },
+    "minK": {
+     "z3": 2,
+     "glucose41": 2,
+     "table": [
+      {
+       "k": 1,
+       "z3": false,
+       "glucose41": false,
+       "variables": 29,
+       "clauses": 54,
+       "sha256": "9dfd49b96a28e782cd46e56fb586b0625e9c7a29cdc11581c39b397c3271ddd8"
+      },
+      {
+       "k": 2,
+       "z3": true,
+       "glucose41": true,
+       "variables": 39,
+       "clauses": 79,
+       "sha256": "960fa58e5bd093b35ea8590829b77a611b5df33f0b20f6d2796c3729ab2115dc"
+      },
+      {
+       "k": 3,
+       "z3": true,
+       "glucose41": true,
+       "variables": 39,
+       "clauses": 79,
+       "sha256": "960fa58e5bd093b35ea8590829b77a611b5df33f0b20f6d2796c3729ab2115dc"
+      },
+      {
+       "k": 4,
+       "z3": true,
+       "glucose41": true,
+       "variables": 39,
+       "clauses": 79,
+       "sha256": "960fa58e5bd093b35ea8590829b77a611b5df33f0b20f6d2796c3729ab2115dc"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "file": "lab/examples/1.json",
+   "source_sha256": "7d5d16881bfd2179fd8175b5a992e591bfbdd620b246f8eea325aa87b5551658",
+   "lab": {
+    "firstK": 1,
+    "minK": null,
+    "bits": null
+   },
+   "checks": {
+    "firstK": {
+     "z3": 1,
+     "glucose41": 1,
+     "table": [
+      {
+       "k": 1,
+       "z3": true,
+       "glucose41": true,
+       "variables": 9,
+       "clauses": 14,
+       "sha256": "2023917db650ea193bf07c4513c31c75ecb5a8cbcf36de995545e72bffde1344"
+      },
+      {
+       "k": 2,
+       "z3": true,
+       "glucose41": true,
+       "variables": 9,
+       "clauses": 14,
+       "sha256": "2023917db650ea193bf07c4513c31c75ecb5a8cbcf36de995545e72bffde1344"
+      },
+      {
+       "k": 3,
+       "z3": true,
+       "glucose41": true,
+       "variables": 9,
+       "clauses": 14,
+       "sha256": "2023917db650ea193bf07c4513c31c75ecb5a8cbcf36de995545e72bffde1344"
+      }
+     ]
+    },
+    "minK": {
+     "z3": null,
+     "glucose41": null,
+     "table": [
+      {
+       "k": 1,
+       "z3": false,
+       "glucose41": false,
+       "variables": 27,
+       "clauses": 47,
+       "sha256": "eb94fe3edf76c3135ff4bb2b591dd319a5d7c29e8d42dbc3794d2f56c6ab6d70"
+      },
+      {
+       "k": 2,
+       "z3": false,
+       "glucose41": false,
+       "variables": 27,
+       "clauses": 47,
+       "sha256": "eb94fe3edf76c3135ff4bb2b591dd319a5d7c29e8d42dbc3794d2f56c6ab6d70"
+      },
+      {
+       "k": 3,
+       "z3": false,
+       "glucose41": false,
+       "variables": 27,
+       "clauses": 47,
+       "sha256": "eb94fe3edf76c3135ff4bb2b591dd319a5d7c29e8d42dbc3794d2f56c6ab6d70"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "file": "lab/examples/2.json",
+   "source_sha256": "f1bd022de218f7df3d5294e91a8567517cbe450731186366d1fe11015f98a897",
+   "lab": {
+    "firstK": 1,
+    "minK": 1,
+    "bits": 0
+   },
+   "checks": {
+    "firstK": {
+     "z3": 1,
+     "glucose41": 1,
+     "table": [
+      {
+       "k": 1,
+       "z3": true,
+       "glucose41": true,
+       "variables": 4,
+       "clauses": 5,
+       "sha256": "414cd854d8f8ebf7b7fc852d40b0e01926532e5c0940f0cfa5ebe078e169e05d"
+      }
+     ]
+    },
+    "minK": {
+     "z3": 1,
+     "glucose41": 1,
+     "table": [
+      {
+       "k": 1,
+       "z3": true,
+       "glucose41": true,
+       "variables": 4,
+       "clauses": 5,
+       "sha256": "414cd854d8f8ebf7b7fc852d40b0e01926532e5c0940f0cfa5ebe078e169e05d"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "file": "lab/examples/3.json",
+   "source_sha256": "2ab721433244ef815543e48b25874926ffed6ba45df0819f16a8fc13585a9e82",
+   "lab": {
+    "firstK": 2,
+    "minK": 2,
+    "bits": 1
+   },
+   "checks": {
+    "firstK": {
+     "z3": 2,
+     "glucose41": 2,
+     "table": [
+      {
+       "k": 1,
+       "z3": false,
+       "glucose41": false,
+       "variables": 7,
+       "clauses": 11,
+       "sha256": "a040ca1d99d1affd5dca581ef1e3004bff01c574d04500265424a40bf0b3d5a1"
+      },
+      {
+       "k": 2,
+       "z3": true,
+       "glucose41": true,
+       "variables": 13,
+       "clauses": 22,
+       "sha256": "dbef54a8413b7b6e7934eac96ca3f9493463f03c720cd269d734b8ea9a148834"
+      },
+      {
+       "k": 3,
+       "z3": true,
+       "glucose41": true,
+       "variables": 19,
+       "clauses": 37,
+       "sha256": "0c455d4589e6ca565d2cf64f926e79eaedc4292a6e027f60bffcc83e9ce4a161"
+      }
+     ]
+    },
+    "minK": {
+     "z3": 2,
+     "glucose41": 2,
+     "table": [
+      {
+       "k": 1,
+       "z3": false,
+       "glucose41": false,
+       "variables": 40,
+       "clauses": 74,
+       "sha256": "1c5a1acbb73425b8be2afd13bc7f7cc46419a8a431c59f992a04703e99f725b1"
+      },
+      {
+       "k": 2,
+       "z3": true,
+       "glucose41": true,
+       "variables": 61,
+       "clauses": 133,
+       "sha256": "937f03597ae1ddf9098c1a3a6e0e39b85b16b68e3f61009c61311493545372b3"
+      },
+      {
+       "k": 3,
+       "z3": true,
+       "glucose41": true,
+       "variables": 67,
+       "clauses": 157,
+       "sha256": "910ca64c6a09244165a89cc68af10486491da42a78b82bc1dd07feba92c86c50"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "file": "lab/examples/4.json",
+   "source_sha256": "b7651a89782023dfb888586ccbe5a207be5d362bedd0bcb0ade06c4de6b758a0",
+   "lab": {
+    "firstK": 3,
+    "minK": 3,
+    "bits": 2
+   },
+   "checks": {
+    "firstK": {
+     "z3": 3,
+     "glucose41": 3,
+     "table": [
+      {
+       "k": 1,
+       "z3": false,
+       "glucose41": false,
+       "variables": 7,
+       "clauses": 14,
+       "sha256": "43d09905084f46a763764732232e93e0ae15b72010ff187e710b7782580ce778"
+      },
+      {
+       "k": 2,
+       "z3": false,
+       "glucose41": false,
+       "variables": 13,
+       "clauses": 28,
+       "sha256": "4069b73a7ce890dff28208935cab557bac3c6ed70748435d5eaee4ed12b037a8"
+      },
+      {
+       "k": 3,
+       "z3": true,
+       "glucose41": true,
+       "variables": 19,
+       "clauses": 46,
+       "sha256": "b36d80ce29f48bade0bb79b3aed85c577a32b287eab96256e5b0ef1de98df4a2"
+      }
+     ]
+    },
+    "minK": {
+     "z3": 3,
+     "glucose41": 3,
+     "table": [
+      {
+       "k": 1,
+       "z3": false,
+       "glucose41": false,
+       "variables": 22,
+       "clauses": 38,
+       "sha256": "688f42a762e6f6cb388291b4ce21f820e29a37d558a2d9d99a5dc404bdcedf7f"
+      },
+      {
+       "k": 2,
+       "z3": false,
+       "glucose41": false,
+       "variables": 28,
+       "clauses": 55,
+       "sha256": "5b47ba104b3a34b281cb4f733c11c8ff69b8d21770de6e48b8cd317280c174da"
+      },
+      {
+       "k": 3,
+       "z3": true,
+       "glucose41": true,
+       "variables": 34,
+       "clauses": 76,
+       "sha256": "c98d9e124edf2cbb6b9b51e159493c7d2cf257e8dc8ef6b28f8ce1db1059e63f"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "file": "lab/examples/5.json",
+   "source_sha256": "7c9f150d91eec19df3a2331684b6c7c5d281e128dd03d2cb588187ccfd1db6dc",
+   "lab": {
+    "firstK": 1,
+    "minK": null,
+    "bits": null
+   },
+   "checks": {
+    "firstK": {
+     "z3": 1,
+     "glucose41": 1,
+     "table": [
+      {
+       "k": 1,
+       "z3": true,
+       "glucose41": true,
+       "variables": 4,
+       "clauses": 4,
+       "sha256": "bef15836e86321aae30f265e0a312491c1debba9fd862b748beeaa6b8452166b"
+      },
+      {
+       "k": 2,
+       "z3": true,
+       "glucose41": true,
+       "variables": 4,
+       "clauses": 4,
+       "sha256": "bef15836e86321aae30f265e0a312491c1debba9fd862b748beeaa6b8452166b"
+      },
+      {
+       "k": 3,
+       "z3": true,
+       "glucose41": true,
+       "variables": 4,
+       "clauses": 4,
+       "sha256": "bef15836e86321aae30f265e0a312491c1debba9fd862b748beeaa6b8452166b"
+      }
+     ]
+    },
+    "minK": {
+     "z3": null,
+     "glucose41": null,
+     "table": [
+      {
+       "k": 1,
+       "z3": false,
+       "glucose41": false,
+       "variables": 12,
+       "clauses": 15,
+       "sha256": "1c1a8707ba9cfce8686fed2e3b4db5a8bdaba0dc5decaa7addb5dc27f85aebde"
+      },
+      {
+       "k": 2,
+       "z3": false,
+       "glucose41": false,
+       "variables": 12,
+       "clauses": 15,
+       "sha256": "1c1a8707ba9cfce8686fed2e3b4db5a8bdaba0dc5decaa7addb5dc27f85aebde"
+      },
+      {
+       "k": 3,
+       "z3": false,
+       "glucose41": false,
+       "variables": 12,
+       "clauses": 15,
+       "sha256": "1c1a8707ba9cfce8686fed2e3b4db5a8bdaba0dc5decaa7addb5dc27f85aebde"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "file": "integration/models/policy-qualified.json",
+   "source_sha256": "8b0f1844415073b4cc68db1bdac9d4e0826cd9a6c4e92ddf020939d569edfb6a",
+   "lab": {
+    "firstK": 2,
+    "minK": 2,
+    "bits": 1
+   },
+   "checks": {
+    "firstK": {
+     "z3": 2,
+     "glucose41": 2,
+     "table": [
+      {
+       "k": 1,
+       "z3": false,
+       "glucose41": false,
+       "variables": 6,
+       "clauses": 11,
+       "sha256": "32600fa689f10f7d263af787d69ad39ca135b03c4fe412006a1a46e9ed242a22"
+      },
+      {
+       "k": 2,
+       "z3": true,
+       "glucose41": true,
+       "variables": 11,
+       "clauses": 22,
+       "sha256": "e9397a468ea8b7610e174a6d39002278aa03b00893af13423722b852b5c32a14"
+      },
+      {
+       "k": 3,
+       "z3": true,
+       "glucose41": true,
+       "variables": 11,
+       "clauses": 22,
+       "sha256": "e9397a468ea8b7610e174a6d39002278aa03b00893af13423722b852b5c32a14"
+      }
+     ]
+    },
+    "minK": {
+     "z3": 2,
+     "glucose41": 2,
+     "table": [
+      {
+       "k": 1,
+       "z3": false,
+       "glucose41": false,
+       "variables": 11,
+       "clauses": 20,
+       "sha256": "21f7d9cdb81f818d8c4dd71a54a96e688ac2069fc6fcc863fcc2d7e6de10288c"
+      },
+      {
+       "k": 2,
+       "z3": true,
+       "glucose41": true,
+       "variables": 16,
+       "clauses": 33,
+       "sha256": "5f3be7cb3f7f8381b04c5b690d34feaa7d29568fcff8bdc2ce21d95081ed3497"
+      },
+      {
+       "k": 3,
+       "z3": true,
+       "glucose41": true,
+       "variables": 16,
+       "clauses": 33,
+       "sha256": "5f3be7cb3f7f8381b04c5b690d34feaa7d29568fcff8bdc2ce21d95081ed3497"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "file": "integration/models/policy-verdict-only.json",
+   "source_sha256": "67d32b9dfd02ceb981a4d2968e08243689a46aed21147d15de3b397f075c6516",
+   "lab": {
+    "firstK": null,
+    "minK": null,
+    "bits": null
+   },
+   "checks": {
+    "firstK": {
+     "z3": null,
+     "glucose41": null,
+     "table": [
+      {
+       "k": 1,
+       "z3": false,
+       "glucose41": false,
+       "variables": 6,
+       "clauses": 12,
+       "sha256": "a30f6683519d0cf4a8f94d97d9bab54bf92ff0676b67d3e448ce20c30dab932d"
+      },
+      {
+       "k": 2,
+       "z3": false,
+       "glucose41": false,
+       "variables": 11,
+       "clauses": 24,
+       "sha256": "2dec24edd105981fcb512920934ccc0e741572348434e7a595ea7ec95a0ed46c"
+      },
+      {
+       "k": 3,
+       "z3": false,
+       "glucose41": false,
+       "variables": 11,
+       "clauses": 24,
+       "sha256": "2dec24edd105981fcb512920934ccc0e741572348434e7a595ea7ec95a0ed46c"
+      }
+     ]
+    },
+    "minK": {
+     "z3": null,
+     "glucose41": null,
+     "table": [
+      {
+       "k": 1,
+       "z3": false,
+       "glucose41": false,
+       "variables": 11,
+       "clauses": 20,
+       "sha256": "a6d782bc9998d0aa0ddcc4a8fab3d67190a5ea5025da070dc6a604b945903557"
+      },
+      {
+       "k": 2,
+       "z3": false,
+       "glucose41": false,
+       "variables": 16,
+       "clauses": 33,
+       "sha256": "d0ce4396968b5934fb20da429ae778cba48598f2f98b913e1840c9bd4e4a6be5"
+      },
+      {
+       "k": 3,
+       "z3": false,
+       "glucose41": false,
+       "variables": 16,
+       "clauses": 33,
+       "sha256": "d0ce4396968b5934fb20da429ae778cba48598f2f98b913e1840c9bd4e4a6be5"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "file": "integration/models/repair-aliased.json",
+   "source_sha256": "050a15cbac63ade480632e8b72ff7a9ea1179f79e8f298dad617f738d5c44f51",
+   "lab": {
+    "firstK": 1,
+    "minK": null,
+    "bits": null
+   },
+   "checks": {
+    "firstK": {
+     "z3": 1,
+     "glucose41": 1,
+     "table": [
+      {
+       "k": 1,
+       "z3": true,
+       "glucose41": true,
+       "variables": 11,
+       "clauses": 23,
+       "sha256": "7fbdeb7faca06c6c88879ebf7fc6391ab44126f4534022d7725259b609c53805"
+      },
+      {
+       "k": 2,
+       "z3": true,
+       "glucose41": true,
+       "variables": 11,
+       "clauses": 23,
+       "sha256": "7fbdeb7faca06c6c88879ebf7fc6391ab44126f4534022d7725259b609c53805"
+      },
+      {
+       "k": 3,
+       "z3": true,
+       "glucose41": true,
+       "variables": 11,
+       "clauses": 23,
+       "sha256": "7fbdeb7faca06c6c88879ebf7fc6391ab44126f4534022d7725259b609c53805"
+      }
+     ]
+    },
+    "minK": {
+     "z3": null,
+     "glucose41": null,
+     "table": [
+      {
+       "k": 1,
+       "z3": false,
+       "glucose41": false,
+       "variables": 33,
+       "clauses": 71,
+       "sha256": "5fcf0137693db05b0d1dd915059bc0ff773e03219d1b3240fd1aa23d395d8521"
+      },
+      {
+       "k": 2,
+       "z3": false,
+       "glucose41": false,
+       "variables": 33,
+       "clauses": 71,
+       "sha256": "5fcf0137693db05b0d1dd915059bc0ff773e03219d1b3240fd1aa23d395d8521"
+      },
+      {
+       "k": 3,
+       "z3": false,
+       "glucose41": false,
+       "variables": 33,
+       "clauses": 71,
+       "sha256": "5fcf0137693db05b0d1dd915059bc0ff773e03219d1b3240fd1aa23d395d8521"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "file": "integration/models/repair-common.json",
+   "source_sha256": "d86037056439bc1b6a9ef724ba93d16a137ae95ec70c736baf2791cf0da52732",
+   "lab": {
+    "firstK": 1,
+    "minK": 1,
+    "bits": 0
+   },
+   "checks": {
+    "firstK": {
+     "z3": 1,
+     "glucose41": 1,
+     "table": [
+      {
+       "k": 1,
+       "z3": true,
+       "glucose41": true,
+       "variables": 13,
+       "clauses": 33,
+       "sha256": "0960d0ac6188c4c7a0df8ab168c5706ae6577ee17690675ddec36750e38b5fec"
+      },
+      {
+       "k": 2,
+       "z3": true,
+       "glucose41": true,
+       "variables": 13,
+       "clauses": 33,
+       "sha256": "0960d0ac6188c4c7a0df8ab168c5706ae6577ee17690675ddec36750e38b5fec"
+      },
+      {
+       "k": 3,
+       "z3": true,
+       "glucose41": true,
+       "variables": 13,
+       "clauses": 33,
+       "sha256": "0960d0ac6188c4c7a0df8ab168c5706ae6577ee17690675ddec36750e38b5fec"
+      }
+     ]
+    },
+    "minK": {
+     "z3": 1,
+     "glucose41": 1,
+     "table": [
+      {
+       "k": 1,
+       "z3": true,
+       "glucose41": true,
+       "variables": 39,
+       "clauses": 101,
+       "sha256": "d3492f4c194aaa084ef45f4398d91f25ea8fcce5c734c08093fc58b00aacdea5"
+      },
+      {
+       "k": 2,
+       "z3": true,
+       "glucose41": true,
+       "variables": 39,
+       "clauses": 101,
+       "sha256": "d3492f4c194aaa084ef45f4398d91f25ea8fcce5c734c08093fc58b00aacdea5"
+      },
+      {
+       "k": 3,
+       "z3": true,
+       "glucose41": true,
+       "variables": 39,
+       "clauses": 101,
+       "sha256": "d3492f4c194aaa084ef45f4398d91f25ea8fcce5c734c08093fc58b00aacdea5"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "file": "integration/models/repair-joint-failure.json",
+   "source_sha256": "22983a4619881daeb3f482abb4aa31597b2c5e35d3c22b7d95332a18dc7dde2a",
+   "lab": {
+    "firstK": 1,
+    "minK": null,
+    "bits": null
+   },
+   "checks": {
+    "firstK": {
+     "z3": 1,
+     "glucose41": 1,
+     "table": [
+      {
+       "k": 1,
+       "z3": true,
+       "glucose41": true,
+       "variables": 11,
+       "clauses": 23,
+       "sha256": "7fbdeb7faca06c6c88879ebf7fc6391ab44126f4534022d7725259b609c53805"
+      },
+      {
+       "k": 2,
+       "z3": true,
+       "glucose41": true,
+       "variables": 11,
+       "clauses": 23,
+       "sha256": "7fbdeb7faca06c6c88879ebf7fc6391ab44126f4534022d7725259b609c53805"
+      },
+      {
+       "k": 3,
+       "z3": true,
+       "glucose41": true,
+       "variables": 11,
+       "clauses": 23,
+       "sha256": "7fbdeb7faca06c6c88879ebf7fc6391ab44126f4534022d7725259b609c53805"
+      },
+      {
+       "k": 4,
+       "z3": true,
+       "glucose41": true,
+       "variables": 11,
+       "clauses": 23,
+       "sha256": "7fbdeb7faca06c6c88879ebf7fc6391ab44126f4534022d7725259b609c53805"
+      }
+     ]
+    },
+    "minK": {
+     "z3": null,
+     "glucose41": null,
+     "table": [
+      {
+       "k": 1,
+       "z3": false,
+       "glucose41": false,
+       "variables": 35,
+       "clauses": 82,
+       "sha256": "6a063024c9044034365467640148f5a4ef4eb8aa841c1d9420b82fbeb6c5c94a"
+      },
+      {
+       "k": 2,
+       "z3": false,
+       "glucose41": false,
+       "variables": 47,
+       "clauses": 119,
+       "sha256": "85aff24680691dfe911c024105b9892fb204f61e9b0048b51b28e4e4d8640ccc"
+      },
+      {
+       "k": 3,
+       "z3": false,
+       "glucose41": false,
+       "variables": 47,
+       "clauses": 119,
+       "sha256": "85aff24680691dfe911c024105b9892fb204f61e9b0048b51b28e4e4d8640ccc"
+      },
+      {
+       "k": 4,
+       "z3": false,
+       "glucose41": false,
+       "variables": 47,
+       "clauses": 119,
+       "sha256": "85aff24680691dfe911c024105b9892fb204f61e9b0048b51b28e4e4d8640ccc"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "file": "integration/models/repair-peak.json",
+   "source_sha256": "439b982869ac0702a137a4304083e267dbddfe44337518857b248f6655e7e2c2",
+   "lab": {
+    "firstK": null,
+    "minK": null,
+    "bits": null
+   },
+   "checks": {
+    "firstK": {
+     "z3": null,
+     "glucose41": null,
+     "table": [
+      {
+       "k": 1,
+       "z3": false,
+       "glucose41": false,
+       "variables": 11,
+       "clauses": 24,
+       "sha256": "39cd58ef7c56bb53f9629843a02181ea81283d3edabbb29a573aed1396247aba"
+      },
+      {
+       "k": 2,
+       "z3": false,
+       "glucose41": false,
+       "variables": 11,
+       "clauses": 24,
+       "sha256": "39cd58ef7c56bb53f9629843a02181ea81283d3edabbb29a573aed1396247aba"
+      },
+      {
+       "k": 3,
+       "z3": false,
+       "glucose41": false,
+       "variables": 11,
+       "clauses": 24,
+       "sha256": "39cd58ef7c56bb53f9629843a02181ea81283d3edabbb29a573aed1396247aba"
+      },
+      {
+       "k": 4,
+       "z3": false,
+       "glucose41": false,
+       "variables": 11,
+       "clauses": 24,
+       "sha256": "39cd58ef7c56bb53f9629843a02181ea81283d3edabbb29a573aed1396247aba"
+      }
+     ]
+    },
+    "minK": {
+     "z3": null,
+     "glucose41": null,
+     "table": [
+      {
+       "k": 1,
+       "z3": false,
+       "glucose41": false,
+       "variables": 22,
+       "clauses": 47,
+       "sha256": "c59ce249e7aee1c70435ea0ddbc573e23ce3e95a1e92eca6700f428cfaa9f838"
+      },
+      {
+       "k": 2,
+       "z3": false,
+       "glucose41": false,
+       "variables": 22,
+       "clauses": 47,
+       "sha256": "c59ce249e7aee1c70435ea0ddbc573e23ce3e95a1e92eca6700f428cfaa9f838"
+      },
+      {
+       "k": 3,
+       "z3": false,
+       "glucose41": false,
+       "variables": 22,
+       "clauses": 47,
+       "sha256": "c59ce249e7aee1c70435ea0ddbc573e23ce3e95a1e92eca6700f428cfaa9f838"
+      },
+      {
+       "k": 4,
+       "z3": false,
+       "glucose41": false,
+       "variables": 22,
+       "clauses": 47,
+       "sha256": "c59ce249e7aee1c70435ea0ddbc573e23ce3e95a1e92eca6700f428cfaa9f838"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "file": "integration/models/repair-restart.json",
+   "source_sha256": "d37f9396725c4c214337b812fb305b547edec6dd86259b450fc80656a6156c7c",
+   "lab": {
+    "firstK": 1,
+    "minK": null,
+    "bits": null
+   },
+   "checks": {
+    "firstK": {
+     "z3": 1,
+     "glucose41": 1,
+     "table": [
+      {
+       "k": 1,
+       "z3": true,
+       "glucose41": true,
+       "variables": 11,
+       "clauses": 23,
+       "sha256": "7fbdeb7faca06c6c88879ebf7fc6391ab44126f4534022d7725259b609c53805"
+      },
+      {
+       "k": 2,
+       "z3": true,
+       "glucose41": true,
+       "variables": 11,
+       "clauses": 23,
+       "sha256": "7fbdeb7faca06c6c88879ebf7fc6391ab44126f4534022d7725259b609c53805"
+      },
+      {
+       "k": 3,
+       "z3": true,
+       "glucose41": true,
+       "variables": 11,
+       "clauses": 23,
+       "sha256": "7fbdeb7faca06c6c88879ebf7fc6391ab44126f4534022d7725259b609c53805"
+      },
+      {
+       "k": 4,
+       "z3": true,
+       "glucose41": true,
+       "variables": 11,
+       "clauses": 23,
+       "sha256": "7fbdeb7faca06c6c88879ebf7fc6391ab44126f4534022d7725259b609c53805"
+      }
+     ]
+    },
+    "minK": {
+     "z3": null,
+     "glucose41": null,
+     "table": [
+      {
+       "k": 1,
+       "z3": false,
+       "glucose41": false,
+       "variables": 35,
+       "clauses": 84,
+       "sha256": "9fe2ae2a5e60759386058e91c4217d0bc109fa5b22ab62fa6db744e761edaade"
+      },
+      {
+       "k": 2,
+       "z3": false,
+       "glucose41": false,
+       "variables": 47,
+       "clauses": 121,
+       "sha256": "d4d83301522b31287c270b5c0c2c0f3c160c371e3c4209106ef4e090bfcde34c"
+      },
+      {
+       "k": 3,
+       "z3": false,
+       "glucose41": false,
+       "variables": 47,
+       "clauses": 121,
+       "sha256": "d4d83301522b31287c270b5c0c2c0f3c160c371e3c4209106ef4e090bfcde34c"
+      },
+      {
+       "k": 4,
+       "z3": false,
+       "glucose41": false,
+       "variables": 47,
+       "clauses": 121,
+       "sha256": "d4d83301522b31287c270b5c0c2c0f3c160c371e3c4209106ef4e090bfcde34c"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "file": "integration/models/repair-selective.json",
+   "source_sha256": "9aff00ffdf127e701b0fca2ff7cb2ecdf2559eadf2b3dd42a039ae8275dde8bd",
+   "lab": {
+    "firstK": 1,
+    "minK": 2,
+    "bits": 1
+   },
+   "checks": {
+    "firstK": {
+     "z3": 1,
+     "glucose41": 1,
+     "table": [
+      {
+       "k": 1,
+       "z3": true,
+       "glucose41": true,
+       "variables": 11,
+       "clauses": 23,
+       "sha256": "7fbdeb7faca06c6c88879ebf7fc6391ab44126f4534022d7725259b609c53805"
+      },
+      {
+       "k": 2,
+       "z3": true,
+       "glucose41": true,
+       "variables": 11,
+       "clauses": 23,
+       "sha256": "7fbdeb7faca06c6c88879ebf7fc6391ab44126f4534022d7725259b609c53805"
+      },
+      {
+       "k": 3,
+       "z3": true,
+       "glucose41": true,
+       "variables": 11,
+       "clauses": 23,
+       "sha256": "7fbdeb7faca06c6c88879ebf7fc6391ab44126f4534022d7725259b609c53805"
+      },
+      {
+       "k": 4,
+       "z3": true,
+       "glucose41": true,
+       "variables": 11,
+       "clauses": 23,
+       "sha256": "7fbdeb7faca06c6c88879ebf7fc6391ab44126f4534022d7725259b609c53805"
+      }
+     ]
+    },
+    "minK": {
+     "z3": 2,
+     "glucose41": 2,
+     "table": [
+      {
+       "k": 1,
+       "z3": false,
+       "glucose41": false,
+       "variables": 35,
+       "clauses": 82,
+       "sha256": "e9ee9145a26b2dc9eef3465e5bce132585a21e1be48962b00a0bd486ca07bd14"
+      },
+      {
+       "k": 2,
+       "z3": true,
+       "glucose41": true,
+       "variables": 47,
+       "clauses": 119,
+       "sha256": "46db2cf5d1f3123a624cdc5934a9143e48e502e28ef994938566a437c5609024"
+      },
+      {
+       "k": 3,
+       "z3": true,
+       "glucose41": true,
+       "variables": 47,
+       "clauses": 119,
+       "sha256": "46db2cf5d1f3123a624cdc5934a9143e48e502e28ef994938566a437c5609024"
+      },
+      {
+       "k": 4,
+       "z3": true,
+       "glucose41": true,
+       "variables": 47,
+       "clauses": 119,
+       "sha256": "46db2cf5d1f3123a624cdc5934a9143e48e502e28ef994938566a437c5609024"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "file": "integration/models/review-blind-optional.json",
+   "source_sha256": "da62b20cd3fb3881e19fe75dc4227165ad10a236d81d5f3119a0b549e8db9966",
+   "lab": {
+    "firstK": 1,
+    "minK": 1,
+    "bits": 0
+   },
+   "checks": {
+    "firstK": {
+     "z3": 1,
+     "glucose41": 1,
+     "table": [
+      {
+       "k": 1,
+       "z3": true,
+       "glucose41": true,
+       "variables": 6,
+       "clauses": 12,
+       "sha256": "62bb1433e4eac75e6882ae199340b9a6b306243a1b0f4fc60d94e973bc5b8714"
+      },
+      {
+       "k": 2,
+       "z3": true,
+       "glucose41": true,
+       "variables": 6,
+       "clauses": 12,
+       "sha256": "62bb1433e4eac75e6882ae199340b9a6b306243a1b0f4fc60d94e973bc5b8714"
+      }
+     ]
+    },
+    "minK": {
+     "z3": 1,
+     "glucose41": 1,
+     "table": [
+      {
+       "k": 1,
+       "z3": true,
+       "glucose41": true,
+       "variables": 12,
+       "clauses": 24,
+       "sha256": "5947a1ce2d2de39ff1900a13699999de5344714af6e5293d662858a174401dd5"
+      },
+      {
+       "k": 2,
+       "z3": true,
+       "glucose41": true,
+       "variables": 12,
+       "clauses": 24,
+       "sha256": "5947a1ce2d2de39ff1900a13699999de5344714af6e5293d662858a174401dd5"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "file": "integration/models/review-blind.json",
+   "source_sha256": "bec3c24d466426101dc78a29725ea6316762615aca9ca4d65eccd02997f6641b",
+   "lab": {
+    "firstK": null,
+    "minK": null,
+    "bits": null
+   },
+   "checks": {
+    "firstK": {
+     "z3": null,
+     "glucose41": null,
+     "table": [
+      {
+       "k": 1,
+       "z3": false,
+       "glucose41": false,
+       "variables": 6,
+       "clauses": 13,
+       "sha256": "68ee62baf32ba67bed62f7a0752494e4283685f191c1a7ed41fbc9227a26bd99"
+      },
+      {
+       "k": 2,
+       "z3": false,
+       "glucose41": false,
+       "variables": 6,
+       "clauses": 13,
+       "sha256": "68ee62baf32ba67bed62f7a0752494e4283685f191c1a7ed41fbc9227a26bd99"
+      }
+     ]
+    },
+    "minK": {
+     "z3": null,
+     "glucose41": null,
+     "table": [
+      {
+       "k": 1,
+       "z3": false,
+       "glucose41": false,
+       "variables": 6,
+       "clauses": 13,
+       "sha256": "68ee62baf32ba67bed62f7a0752494e4283685f191c1a7ed41fbc9227a26bd99"
+      },
+      {
+       "k": 2,
+       "z3": false,
+       "glucose41": false,
+       "variables": 6,
+       "clauses": 13,
+       "sha256": "68ee62baf32ba67bed62f7a0752494e4283685f191c1a7ed41fbc9227a26bd99"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "file": "integration/models/review-pass-only-optional.json",
+   "source_sha256": "373bf116afede37525adbdb8c7f622d1a91420de51162361f0b32ee5ff43d98c",
+   "lab": {
+    "firstK": 1,
+    "minK": 1,
+    "bits": 0
+   },
+   "checks": {
+    "firstK": {
+     "z3": 1,
+     "glucose41": 1,
+     "table": [
+      {
+       "k": 1,
+       "z3": true,
+       "glucose41": true,
+       "variables": 7,
+       "clauses": 15,
+       "sha256": "5f1c5120fe9f825f780e5d870f6abd8fafba3c6306895d734f96408299901bc3"
+      },
+      {
+       "k": 2,
+       "z3": true,
+       "glucose41": true,
+       "variables": 13,
+       "clauses": 30,
+       "sha256": "725498a0cf09c9afed62d00574953bb06865bb751728242a63d94d90622dba39"
+      },
+      {
+       "k": 3,
+       "z3": true,
+       "glucose41": true,
+       "variables": 13,
+       "clauses": 30,
+       "sha256": "725498a0cf09c9afed62d00574953bb06865bb751728242a63d94d90622dba39"
+      }
+     ]
+    },
+    "minK": {
+     "z3": 1,
+     "glucose41": 1,
+     "table": [
+      {
+       "k": 1,
+       "z3": true,
+       "glucose41": true,
+       "variables": 13,
+       "clauses": 30,
+       "sha256": "9676a05717907a8275ed88df35e35e8ef9ed2f6b420937f951ebfaaa7d849450"
+      },
+      {
+       "k": 2,
+       "z3": true,
+       "glucose41": true,
+       "variables": 19,
+       "clauses": 49,
+       "sha256": "c8a8a7ec6f690bb60eae25acbd5c258638f5f6339541f58f0ea1ec333d5fc260"
+      },
+      {
+       "k": 3,
+       "z3": true,
+       "glucose41": true,
+       "variables": 19,
+       "clauses": 49,
+       "sha256": "c8a8a7ec6f690bb60eae25acbd5c258638f5f6339541f58f0ea1ec333d5fc260"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "file": "integration/models/review-pass-only.json",
+   "source_sha256": "ed4cb0dc909cf4867bdc19afc49e1e8df8e3edf56627dd174d16592c84da8563",
+   "lab": {
+    "firstK": null,
+    "minK": null,
+    "bits": null
+   },
+   "checks": {
+    "firstK": {
+     "z3": null,
+     "glucose41": null,
+     "table": [
+      {
+       "k": 1,
+       "z3": false,
+       "glucose41": false,
+       "variables": 7,
+       "clauses": 17,
+       "sha256": "faa98d32b273f6f5244a891bcef0daefdff261c8af009fea12d3cb9f651187cd"
+      },
+      {
+       "k": 2,
+       "z3": false,
+       "glucose41": false,
+       "variables": 13,
+       "clauses": 34,
+       "sha256": "15d958af3cdd07bc68a62293da2be2e21e778254ecce2d14e84565e52e31d351"
+      },
+      {
+       "k": 3,
+       "z3": false,
+       "glucose41": false,
+       "variables": 13,
+       "clauses": 34,
+       "sha256": "15d958af3cdd07bc68a62293da2be2e21e778254ecce2d14e84565e52e31d351"
+      }
+     ]
+    },
+    "minK": {
+     "z3": null,
+     "glucose41": null,
+     "table": [
+      {
+       "k": 1,
+       "z3": false,
+       "glucose41": false,
+       "variables": 13,
+       "clauses": 29,
+       "sha256": "52f5de8f8e9d4ba14ba4bcd0badf5055a7a6b5f52f78cf6e9f7ac94ce8088741"
+      },
+      {
+       "k": 2,
+       "z3": false,
+       "glucose41": false,
+       "variables": 19,
+       "clauses": 47,
+       "sha256": "221c2277a370c4e07139ea98cc271a935f2799bfec04aa583e2e6386cf429f95"
+      },
+      {
+       "k": 3,
+       "z3": false,
+       "glucose41": false,
+       "variables": 19,
+       "clauses": 47,
+       "sha256": "221c2277a370c4e07139ea98cc271a935f2799bfec04aa583e2e6386cf429f95"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "file": "integration/models/review-qualified-optional.json",
+   "source_sha256": "8e8448b8ef16599dc2788658164602c100c0905edcaeba6bab90d46d544a1b4d",
+   "lab": {
+    "firstK": 1,
+    "minK": 1,
+    "bits": 0
+   },
+   "checks": {
+    "firstK": {
+     "z3": 1,
+     "glucose41": 1,
+     "table": [
+      {
+       "k": 1,
+       "z3": true,
+       "glucose41": true,
+       "variables": 8,
+       "clauses": 18,
+       "sha256": "eb7e59034d8a4956ba8efdd019b2c6153325669c85c478ed82a1dc42fd5dae41"
+      },
+      {
+       "k": 2,
+       "z3": true,
+       "glucose41": true,
+       "variables": 15,
+       "clauses": 36,
+       "sha256": "4014d71c5e652d26740d5c04b65c56a5fa5ab0f07e0f38421609e3dae5a0a092"
+      },
+      {
+       "k": 3,
+       "z3": true,
+       "glucose41": true,
+       "variables": 22,
+       "clauses": 58,
+       "sha256": "fe22adce911ca1235c1b3df473c11ce72bb203e8db0acc48ac7959fd41ccf987"
+      },
+      {
+       "k": 4,
+       "z3": true,
+       "glucose41": true,
+       "variables": 22,
+       "clauses": 58,
+       "sha256": "fe22adce911ca1235c1b3df473c11ce72bb203e8db0acc48ac7959fd41ccf987"
+      }
+     ]
+    },
+    "minK": {
+     "z3": 1,
+     "glucose41": 1,
+     "table": [
+      {
+       "k": 1,
+       "z3": true,
+       "glucose41": true,
+       "variables": 22,
+       "clauses": 64,
+       "sha256": "c34c8854c8b1d76acdaddb9ee0efa3e95b5537b62993ca032aca797c5784f108"
+      },
+      {
+       "k": 2,
+       "z3": true,
+       "glucose41": true,
+       "variables": 36,
+       "clauses": 118,
+       "sha256": "bfafa7721a1f53e2e1abee668bf0e2886708d0c5c5633c5d69cdaa9d1b6e3d66"
+      },
+      {
+       "k": 3,
+       "z3": true,
+       "glucose41": true,
+       "variables": 50,
+       "clauses": 180,
+       "sha256": "e776dedb1807eb2f14097a209b8215994bafa23511e392a755239fbf06c8605c"
+      },
+      {
+       "k": 4,
+       "z3": true,
+       "glucose41": true,
+       "variables": 50,
+       "clauses": 180,
+       "sha256": "e776dedb1807eb2f14097a209b8215994bafa23511e392a755239fbf06c8605c"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "file": "integration/models/review-qualified.json",
+   "source_sha256": "4b3eebf226263663c16f8e67e6f99995a375f3252a69eb9c14603a28b1df1ab9",
+   "lab": {
+    "firstK": 3,
+    "minK": 3,
+    "bits": 2
+   },
+   "checks": {
+    "firstK": {
+     "z3": 3,
+     "glucose41": 3,
+     "table": [
+      {
+       "k": 1,
+       "z3": false,
+       "glucose41": false,
+       "variables": 8,
+       "clauses": 20,
+       "sha256": "8f899e051463e4219a118be63aa9d7eeaad61fac65414be2c420babae280e2c0"
+      },
+      {
+       "k": 2,
+       "z3": false,
+       "glucose41": false,
+       "variables": 15,
+       "clauses": 40,
+       "sha256": "fc900e30738ff3fd1d04d6c5872751e1a86a102b60f742b1d8f80c3e3c513c97"
+      },
+      {
+       "k": 3,
+       "z3": true,
+       "glucose41": true,
+       "variables": 22,
+       "clauses": 64,
+       "sha256": "8ea68a19914118ee26fa3ecf8bdd59ad33a32f1b2d6cdb4638b2d47d81f729f1"
+      },
+      {
+       "k": 4,
+       "z3": true,
+       "glucose41": true,
+       "variables": 22,
+       "clauses": 64,
+       "sha256": "8ea68a19914118ee26fa3ecf8bdd59ad33a32f1b2d6cdb4638b2d47d81f729f1"
+      }
+     ]
+    },
+    "minK": {
+     "z3": 3,
+     "glucose41": 3,
+     "table": [
+      {
+       "k": 1,
+       "z3": false,
+       "glucose41": false,
+       "variables": 22,
+       "clauses": 57,
+       "sha256": "d52665350fc4455465a152c3d011eb38203f29a38eb3e380e023a8ee4d27d790"
+      },
+      {
+       "k": 2,
+       "z3": false,
+       "glucose41": false,
+       "variables": 36,
+       "clauses": 104,
+       "sha256": "02f85d132fe7cb935ddd3de819c4ad65ce0b7ee1413a7ccd2efc8544b0e47f4d"
+      },
+      {
+       "k": 3,
+       "z3": true,
+       "glucose41": true,
+       "variables": 50,
+       "clauses": 159,
+       "sha256": "739b72a8383768b7c011a1fd30d3e361d390f52b7007487d208d33f8a62ba4f4"
+      },
+      {
+       "k": 4,
+       "z3": true,
+       "glucose41": true,
+       "variables": 50,
+       "clauses": 159,
+       "sha256": "739b72a8383768b7c011a1fd30d3e361d390f52b7007487d208d33f8a62ba4f4"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "file": "integration/models/review-verdict-only-optional.json",
+   "source_sha256": "a3aef793038b79f57eb64a64b450475b275f01e9d8312ada53732f0f2b0c8f66",
+   "lab": {
+    "firstK": 1,
+    "minK": 1,
+    "bits": 0
+   },
+   "checks": {
+    "firstK": {
+     "z3": 1,
+     "glucose41": 1,
+     "table": [
+      {
+       "k": 1,
+       "z3": true,
+       "glucose41": true,
+       "variables": 8,
+       "clauses": 20,
+       "sha256": "0dd54fb592286da973a2e36ccaaecb35191481f96ddf8212934e2d3125a240ad"
+      },
+      {
+       "k": 2,
+       "z3": true,
+       "glucose41": true,
+       "variables": 15,
+       "clauses": 40,
+       "sha256": "8ab0fb0f574798a234466033371fc5a07630b29a282cf9f6f08e62d9142869ba"
+      },
+      {
+       "k": 3,
+       "z3": true,
+       "glucose41": true,
+       "variables": 22,
+       "clauses": 64,
+       "sha256": "30c84b8a96bbb91a38a4f315d639d914be485bf98adcd2d73c4f099181b6fec3"
+      },
+      {
+       "k": 4,
+       "z3": true,
+       "glucose41": true,
+       "variables": 22,
+       "clauses": 64,
+       "sha256": "30c84b8a96bbb91a38a4f315d639d914be485bf98adcd2d73c4f099181b6fec3"
+      }
+     ]
+    },
+    "minK": {
+     "z3": 1,
+     "glucose41": 1,
+     "table": [
+      {
+       "k": 1,
+       "z3": true,
+       "glucose41": true,
+       "variables": 14,
+       "clauses": 38,
+       "sha256": "53b6c7682286d2d5d970572641017bd54294a285288f7455d5f05fb938892f0b"
+      },
+      {
+       "k": 2,
+       "z3": true,
+       "glucose41": true,
+       "variables": 21,
+       "clauses": 65,
+       "sha256": "f90f55a24598a79913e21d96f0b96eb9a3eb7cb1ca47be60f60ee7580c40a75a"
+      },
+      {
+       "k": 3,
+       "z3": true,
+       "glucose41": true,
+       "variables": 28,
+       "clauses": 96,
+       "sha256": "a82f190aef3a302111353f2f0216f4241e7083abcf7e45a916f4d6582006d322"
+      },
+      {
+       "k": 4,
+       "z3": true,
+       "glucose41": true,
+       "variables": 28,
+       "clauses": 96,
+       "sha256": "a82f190aef3a302111353f2f0216f4241e7083abcf7e45a916f4d6582006d322"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "file": "integration/models/review-verdict-only.json",
+   "source_sha256": "a212f848ac2bcb22e4ff1dd9a44403676d3729acaf08c6281736750674ac4926",
+   "lab": {
+    "firstK": null,
+    "minK": null,
+    "bits": null
+   },
+   "checks": {
+    "firstK": {
+     "z3": null,
+     "glucose41": null,
+     "table": [
+      {
+       "k": 1,
+       "z3": false,
+       "glucose41": false,
+       "variables": 8,
+       "clauses": 22,
+       "sha256": "84b331f0f135646af74fa23fd337db96868d4d06bc7a7d0014846b9949cf742b"
+      },
+      {
+       "k": 2,
+       "z3": false,
+       "glucose41": false,
+       "variables": 15,
+       "clauses": 44,
+       "sha256": "c9a07d58329de802fa8b48bec411d0f6c6e7c79ca7e9f8ca1bd120bd92d57320"
+      },
+      {
+       "k": 3,
+       "z3": false,
+       "glucose41": false,
+       "variables": 22,
+       "clauses": 70,
+       "sha256": "d9e44aee14b1fafa4cfad1b524b9b53bf4f839a31cf8fd867f6bb6ad927a95ac"
+      },
+      {
+       "k": 4,
+       "z3": false,
+       "glucose41": false,
+       "variables": 22,
+       "clauses": 70,
+       "sha256": "d9e44aee14b1fafa4cfad1b524b9b53bf4f839a31cf8fd867f6bb6ad927a95ac"
+      }
+     ]
+    },
+    "minK": {
+     "z3": null,
+     "glucose41": null,
+     "table": [
+      {
+       "k": 1,
+       "z3": false,
+       "glucose41": false,
+       "variables": 14,
+       "clauses": 34,
+       "sha256": "e63a290ee17340690e4118d5cfc012c2c711a48d0f5bd4a798fa6bab5b9f9e1d"
+      },
+      {
+       "k": 2,
+       "z3": false,
+       "glucose41": false,
+       "variables": 21,
+       "clauses": 57,
+       "sha256": "26a0965700fcb90888bccc4cbf4f9fdb362013978465f35906885539199d4309"
+      },
+      {
+       "k": 3,
+       "z3": false,
+       "glucose41": false,
+       "variables": 28,
+       "clauses": 84,
+       "sha256": "dcc3428f2b59ad352970553739db559072210d2ccd34183c6798ad2413b86ba5"
+      },
+      {
+       "k": 4,
+       "z3": false,
+       "glucose41": false,
+       "variables": 28,
+       "clauses": 84,
+       "sha256": "dcc3428f2b59ad352970553739db559072210d2ccd34183c6798ad2413b86ba5"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "file": "cap.json",
+   "source_sha256": "fdd138d6c014c6d68aee074f67ac9c2800b0aa5bb881f645a07b4b31bced44e9",
+   "lab": {
+    "abstention": "계산 한도 초과 · 판정 보류. 상태나 행동을 줄여 주세요."
+   },
+   "checks": {
+    "firstK": {
+     "z3": 10,
+     "glucose41": 10,
+     "table": [
+      {
+       "k": 1,
+       "z3": false,
+       "glucose41": false,
+       "variables": 121,
+       "clauses": 877,
+       "sha256": "2351776ce5ca0000fc0aeb65bed112d6da75efeb359778fb22ddea6fc49ffedb"
+      },
+      {
+       "k": 2,
+       "z3": false,
+       "glucose41": false,
+       "variables": 241,
+       "clauses": 1759,
+       "sha256": "e555bcc8159f090fa54d855ec3e755aeb3a079b9fa93d71ca040057174d3ca7c"
+      },
+      {
+       "k": 3,
+       "z3": false,
+       "glucose41": false,
+       "variables": 361,
+       "clauses": 2707,
+       "sha256": "8574de2c06af83265738b9357218a71c3d42938451600b604f2212b044f36f36"
+      },
+      {
+       "k": 4,
+       "z3": false,
+       "glucose41": false,
+       "variables": 481,
+       "clauses": 3721,
+       "sha256": "9f8a8c5bb0eb260d6e4c123db1e68ca696ceb71417ee69a3a08e9d48fcd96e21"
+      },
+      {
+       "k": 5,
+       "z3": false,
+       "glucose41": false,
+       "variables": 601,
+       "clauses": 4801,
+       "sha256": "961684888953c537e56bfece9925881391568ad2aac27a6debedb1a4cb2cb2fc"
+      },
+      {
+       "k": 6,
+       "z3": false,
+       "glucose41": false,
+       "variables": 721,
+       "clauses": 5947,
+       "sha256": "62c5ea7b65a6f3fc1dae0d55974873d151d90a86de369a351c3e3c8a1ca6ae02"
+      },
+      {
+       "k": 7,
+       "z3": false,
+       "glucose41": false,
+       "variables": 841,
+       "clauses": 7159,
+       "sha256": "68c94fbd611c1d7a7325773662cdbaf59ee5eb76e79c9fada89f6cd1e216a64d"
+      },
+      {
+       "k": 8,
+       "z3": false,
+       "glucose41": false,
+       "variables": 961,
+       "clauses": 8437,
+       "sha256": "8f14648a670f573f5ce015f863de6a7bdba6de357b5326b2c1a8cbaf620d6232"
+      },
+      {
+       "k": 9,
+       "z3": false,
+       "glucose41": false,
+       "variables": 1081,
+       "clauses": 9781,
+       "sha256": "8c2334b38df2517f7b2081dfaea3b388dd8c02695c92cf0927702ac766bd558e"
+      },
+      {
+       "k": 10,
+       "z3": true,
+       "glucose41": true,
+       "variables": 1201,
+       "clauses": 11191,
+       "sha256": "621bff895ace23a8340208b7ffb572669a6248c62fecdafc24ae491e66c3ef7a"
+      }
+     ]
+    },
+    "minK": {
+     "z3": 10,
+     "glucose41": 10,
+     "table": [
+      {
+       "k": 1,
+       "z3": false,
+       "glucose41": false,
+       "variables": 791,
+       "clauses": 4297,
+       "sha256": "42472da2632b88586c7dd91b9294d4a71548a81b2c4674e95d9573978d69949e"
+      },
+      {
+       "k": 2,
+       "z3": false,
+       "glucose41": false,
+       "variables": 911,
+       "clauses": 5239,
+       "sha256": "74a69adafa508a955a54d473212c4ddebb5c9f60dbd7c5aad17e628c0fb09834"
+      },
+      {
+       "k": 3,
+       "z3": false,
+       "glucose41": false,
+       "variables": 1031,
+       "clauses": 6247,
+       "sha256": "73bd4daafad808d27f618a5e2266ecfc911c014e077f040b87cd474c9f443def"
+      },
+      {
+       "k": 4,
+       "z3": false,
+       "glucose41": false,
+       "variables": 1151,
+       "clauses": 7321,
+       "sha256": "f990e2dc72185e4a70e092a32f86ec2201db7ccdbc0f242edd8ec05079dc4892"
+      },
+      {
+       "k": 5,
+       "z3": false,
+       "glucose41": false,
+       "variables": 1271,
+       "clauses": 8461,
+       "sha256": "b6dcfd7ed001bd415fffa0e972d845326c2e240c267e95e565288999f4b21a50"
+      },
+      {
+       "k": 6,
+       "z3": false,
+       "glucose41": false,
+       "variables": 1391,
+       "clauses": 9667,
+       "sha256": "beecd0cea906cf1bb96c0d85b4d2aaaba97bf4c502d15e393dac8636d5774dc3"
+      },
+      {
+       "k": 7,
+       "z3": false,
+       "glucose41": false,
+       "variables": 1511,
+       "clauses": 10939,
+       "sha256": "6fbb6a568179f5a4af3a21eb6eefb2452f49b230ee7fd50167133d7a2d8c040e"
+      },
+      {
+       "k": 8,
+       "z3": false,
+       "glucose41": false,
+       "variables": 1631,
+       "clauses": 12277,
+       "sha256": "6db91d7cfc8d6ebf3ca3816d7927f8a0e6ca52ed7137ff126f1d3a5770a2cd34"
+      },
+      {
+       "k": 9,
+       "z3": false,
+       "glucose41": false,
+       "variables": 1751,
+       "clauses": 13681,
+       "sha256": "cf9e109187e1eee4ed2bd71c4fb8937989b8d2718aa7c1c1dd2f8f52fe0c2f87"
+      },
+      {
+       "k": 10,
+       "z3": true,
+       "glucose41": true,
+       "variables": 1871,
+       "clauses": 15151,
+       "sha256": "51a4b06b313a9d986f0e3d5f260d96870b0f65efec5d95938ce0836195771321"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

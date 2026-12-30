@@ -1,0 +1,106 @@
+{
+  "name": "OS-1 one-rule feedback projection / decision fidelity / qualified",
+  "states": [
+    {
+      "id": "p0",
+      "sensor": "unchanged",
+      "safe": true
+    },
+    {
+      "id": "p1",
+      "sensor": "promote",
+      "safe": true
+    },
+    {
+      "id": "end",
+      "sensor": "closed",
+      "safe": true
+    }
+  ],
+  "initial": [
+    "p0",
+    "p1"
+  ],
+  "commands": [
+    "feedback"
+  ],
+  "actions": [
+    "promote",
+    "unchanged",
+    "end"
+  ],
+  "rules": [
+    [
+      "p0",
+      "feedback",
+      "promote",
+      []
+    ],
+    [
+      "p0",
+      "feedback",
+      "unchanged",
+      [
+        [
+          "end",
+          "closed",
+          true
+        ]
+      ]
+    ],
+    [
+      "p0",
+      "feedback",
+      "end",
+      []
+    ],
+    [
+      "p1",
+      "feedback",
+      "promote",
+      [
+        [
+          "end",
+          "closed",
+          true
+        ]
+      ]
+    ],
+    [
+      "p1",
+      "feedback",
+      "unchanged",
+      []
+    ],
+    [
+      "p1",
+      "feedback",
+      "end",
+      []
+    ],
+    [
+      "end",
+      "feedback",
+      "promote",
+      []
+    ],
+    [
+      "end",
+      "feedback",
+      "unchanged",
+      []
+    ],
+    [
+      "end",
+      "feedback",
+      "end",
+      [
+        [
+          "end",
+          "closed",
+          true
+        ]
+      ]
+    ]
+  ]
+}

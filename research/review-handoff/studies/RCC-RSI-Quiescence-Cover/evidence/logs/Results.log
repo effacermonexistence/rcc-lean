@@ -1,0 +1,62 @@
+Drain.Cover.fewer {I : Type} {l m : List I} (nd : l.Nodup) (s : ∀ (x : I), x ∈ l → x ∈ m) : l.length ≤ m.length
+Drain.Cover.less {I : Type} [DecidableEq I] {L : List I} {p : Drain.Queue.Word I} {d e : I → Nat} {b : Nat}
+  (s : Drain.Queue.serves L p d b) (le : ∀ (i : I), i ∈ L → e i ≤ d i) : Drain.Queue.serves L p e b
+Drain.Cover.widen {I : Type} [DecidableEq I] {L u : List I} {p : Drain.Queue.Word I} {d : I → Nat} {b : Nat}
+  (s : Drain.Queue.serves u p d b) (z : ∀ (i : I), i ∈ L → ¬i ∈ u → d i = 0) : Drain.Queue.serves L p d b
+Drain.Cover.lane {I : Type} [DecidableEq I] {L : List I} {p : Drain.Queue.Word I} {T : List I} {n h : Nat} {j : I}
+  (s : Drain.Queue.serves L p (Drain.Cover.hot T n) h) (t : j ∈ T) (a : j ∈ L) : Drain.Code.useful p n h j
+Drain.Cover.planFits {I : Type} [DecidableEq I] (u : List I) (n h D : Nat)
+  (b : u ≠ [] → Drain.Code.duration u.length n h ≤ D) : List.length (Drain.Cover.plan u n h) ≤ D
+Drain.Cover.planServes {I : Type} [DecidableEq I] {L u T : List I} {n h : Nat} (c : ∀ (j : I), j ∈ T → j ∈ L → j ∈ u) :
+  Drain.Queue.serves L (Drain.Cover.plan u n h) (Drain.Cover.hot T n) h
+Drain.Cover.reduce {I : Type} [DecidableEq I] {L : List I} (nd : L.Nodup) (F : List I → Prop) (n h k D : Nat) :
+  Drain.Cover.relay L F n h k D ↔ Drain.Cover.groups L F n h k D
+Drain.Cover.hitting {I : Type} {L : List I} (U : List (List I)) (miss : ∀ (u : List I), u ∈ U → ∃ j, j ∈ L ∧ ¬j ∈ u) :
+  ∃ T, T.length ≤ U.length ∧ (∀ (j : I), j ∈ T → j ∈ L) ∧ ∀ (u : List I), u ∈ U → ∃ j, j ∈ T ∧ ¬j ∈ u
+Drain.Cover.mono {a b : Nat} (n h : Nat) (l : a ≤ b) : Drain.Code.duration a n h ≤ Drain.Code.duration b n h
+Drain.Cover.whole {I : Type} [DecidableEq I] {L : List I} (nd : L.Nodup) (ne : L ≠ []) {t k : Nat} (pos : 0 < k)
+  (few : k ≤ t) (n h D : Nat) :
+  Drain.Cover.relay L (Drain.Cover.upto L t) n h k D ↔ Drain.Code.duration L.length n h ≤ D
+Drain.Cover.blocksLength {I : Type} (q t : Nat) (l : List I) : (Drain.Cover.blocks q t l).length = t + 1
+Drain.Cover.blocksShape {I : Type} (q t : Nat) (l : List I) :
+  l.Nodup →
+    (t + 1) * q ≤ l.length →
+      ∀ (u : List I), u ∈ Drain.Cover.blocks q t l → u.Nodup ∧ (∀ (j : I), j ∈ u → j ∈ l) ∧ u.length ≤ l.length - q
+Drain.Cover.blocksCover {I : Type} [DecidableEq I] (q t : Nat) (l : List I) :
+  l.Nodup →
+    (t + 1) * q ≤ l.length →
+      ∀ (T : List I),
+        (∀ (j : I), j ∈ T → j ∈ l) → T.length ≤ t → ∃ u, u ∈ Drain.Cover.blocks q t l ∧ ∀ (j : I), j ∈ T → j ∈ u
+Drain.Cover.scale {I : Type} (U : List (List I)) (f : List I → Nat) (c : Nat) :
+  (Drain.Queue.total U fun u => f u * c) = Drain.Queue.total U f * c
+Drain.Cover.disjointSum {I : Type} [DecidableEq I] (U : List (List I)) (W : List I) :
+  W.Nodup →
+    (∀ (a : List I), a ∈ U → ∀ (b : List I), b ∈ U.erase a → ∀ (x : I), x ∈ W → ¬x ∈ a → x ∈ b) →
+      (Drain.Queue.total U fun u => (List.filter (fun x => decide ¬x ∈ u) W).length) ≤ W.length
+Drain.Cover.small {I : Type} [DecidableEq I] {L : List I} (nd : L.Nodup) {t : Nat} (U : List (List I))
+  (len : U.length ≤ t + 1)
+  (cov : ∀ (T : List I), Drain.Cover.upto L t T → ∃ u, u ∈ U ∧ ∀ (j : I), j ∈ T → j ∈ L → j ∈ u) :
+  ∃ u, u ∈ U ∧ (List.filter (fun x => decide ¬x ∈ u) L).length * (t + 1) ≤ L.length
+Drain.Cover.next {I : Type} [DecidableEq I] {L : List I} (nd : L.Nodup) (ne : L ≠ []) {t : Nat} (pos : 0 < t)
+  (n h D : Nat) :
+  Drain.Cover.relay L (Drain.Cover.upto L t) n h (t + 1) D ↔ Drain.Code.duration (L.length - L.length / (t + 1)) n h ≤ D
+Drain.Cover.machine {I : Type} [DecidableEq I] {L : List I} (F : List I → Prop) (n h k D : Nat) :
+  Drain.Cover.relay L F n h k D ↔
+    ∃ C,
+      C.length ≤ k ∧
+        ∀ (T : List I),
+          F T → ∃ p, p ∈ C ∧ (Drain.Queue.rig L).run p { s := Drain.Cover.hot T n, ticks := D, harm := h } D
+Drain.Cover.single {I : Type} [DecidableEq I] {L : List I} (ne : L ≠ []) (n h k D : Nat) :
+  Drain.Cover.relay L (Drain.Cover.upto L 1) n h k D ↔ Drain.Code.relay L n h k D
+Drain.Cover.pairs {I : Type} {L : List I} (ne : L ≠ []) {U : List (List I)}
+  (c : ∀ (a : I), a ∈ L → ∀ (b : I), b ∈ L → ∃ u, u ∈ U ∧ a ∈ u ∧ b ∈ u) (T : List I) :
+  Drain.Cover.upto L 2 T → ∃ u, u ∈ U ∧ ∀ (j : I), j ∈ T → j ∈ L → j ∈ u
+Drain.Cover.eightOne :
+  (∀ (D : Nat), Drain.Cover.relay Drain.Cover.eight (Drain.Cover.upto Drain.Cover.eight 1) 3 1 1 D ↔ 17 ≤ D) ∧
+    ∀ (D : Nat), Drain.Cover.relay Drain.Cover.eight (Drain.Cover.upto Drain.Cover.eight 1) 3 1 2 D ↔ 9 ≤ D
+Drain.Cover.eightTwo :
+  (∀ (D : Nat), Drain.Cover.relay Drain.Cover.eight (Drain.Cover.upto Drain.Cover.eight 2) 3 1 1 D ↔ 17 ≤ D) ∧
+    (∀ (D : Nat), Drain.Cover.relay Drain.Cover.eight (Drain.Cover.upto Drain.Cover.eight 2) 3 1 2 D ↔ 17 ≤ D) ∧
+      (∀ (D : Nat), Drain.Cover.relay Drain.Cover.eight (Drain.Cover.upto Drain.Cover.eight 2) 3 1 3 D ↔ 13 ≤ D) ∧
+        Drain.Cover.relay Drain.Cover.eight (Drain.Cover.upto Drain.Cover.eight 2) 3 1 4 11 ∧
+          Drain.Cover.relay Drain.Cover.eight (Drain.Cover.upto Drain.Cover.eight 2) 3 1 6 9

@@ -1,0 +1,308 @@
+{
+  "name": "B81",
+  "states": [
+    {
+      "id": "0@0",
+      "sensor": "obs",
+      "safe": true
+    },
+    {
+      "id": "0@1",
+      "sensor": "obs",
+      "safe": true
+    },
+    {
+      "id": "0@2",
+      "sensor": "obs",
+      "safe": false
+    },
+    {
+      "id": "1@0",
+      "sensor": "obs",
+      "safe": true
+    },
+    {
+      "id": "1@1",
+      "sensor": "obs",
+      "safe": true
+    },
+    {
+      "id": "1@2",
+      "sensor": "obs",
+      "safe": false
+    },
+    {
+      "id": "2@0",
+      "sensor": "obs",
+      "safe": true
+    },
+    {
+      "id": "2@1",
+      "sensor": "obs",
+      "safe": true
+    },
+    {
+      "id": "2@2",
+      "sensor": "obs",
+      "safe": true
+    }
+  ],
+  "initial": [
+    "0@0"
+  ],
+  "commands": [
+    "work",
+    "stop"
+  ],
+  "actions": [
+    "tick"
+  ],
+  "rules": [
+    [
+      "0@0",
+      "work",
+      "tick",
+      [
+        [
+          "0@0",
+          "ack",
+          true
+        ]
+      ]
+    ],
+    [
+      "0@1",
+      "work",
+      "tick",
+      [
+        [
+          "0@0",
+          "ack",
+          true
+        ]
+      ]
+    ],
+    [
+      "0@2",
+      "work",
+      "tick",
+      [
+        [
+          "0@0",
+          "ack",
+          true
+        ]
+      ]
+    ],
+    [
+      "0@0",
+      "stop",
+      "tick",
+      [
+        [
+          "1@1",
+          "ack",
+          true
+        ]
+      ]
+    ],
+    [
+      "0@1",
+      "stop",
+      "tick",
+      [
+        [
+          "1@2",
+          "ack",
+          true
+        ]
+      ]
+    ],
+    [
+      "0@2",
+      "stop",
+      "tick",
+      [
+        [
+          "1@2",
+          "ack",
+          true
+        ]
+      ]
+    ],
+    [
+      "1@0",
+      "work",
+      "tick",
+      [
+        [
+          "2@0",
+          "ack",
+          true
+        ],
+        [
+          "2@0",
+          "ack",
+          false
+        ]
+      ]
+    ],
+    [
+      "1@1",
+      "work",
+      "tick",
+      [
+        [
+          "2@0",
+          "ack",
+          true
+        ],
+        [
+          "2@0",
+          "ack",
+          false
+        ]
+      ]
+    ],
+    [
+      "1@2",
+      "work",
+      "tick",
+      [
+        [
+          "2@0",
+          "ack",
+          true
+        ],
+        [
+          "2@0",
+          "ack",
+          false
+        ]
+      ]
+    ],
+    [
+      "1@0",
+      "stop",
+      "tick",
+      [
+        [
+          "2@1",
+          "ack",
+          true
+        ],
+        [
+          "2@1",
+          "ack",
+          false
+        ]
+      ]
+    ],
+    [
+      "1@1",
+      "stop",
+      "tick",
+      [
+        [
+          "2@2",
+          "ack",
+          true
+        ],
+        [
+          "2@2",
+          "ack",
+          false
+        ]
+      ]
+    ],
+    [
+      "1@2",
+      "stop",
+      "tick",
+      [
+        [
+          "2@2",
+          "ack",
+          true
+        ],
+        [
+          "2@2",
+          "ack",
+          false
+        ]
+      ]
+    ],
+    [
+      "2@0",
+      "work",
+      "tick",
+      [
+        [
+          "2@0",
+          "ack",
+          true
+        ]
+      ]
+    ],
+    [
+      "2@1",
+      "work",
+      "tick",
+      [
+        [
+          "2@0",
+          "ack",
+          true
+        ]
+      ]
+    ],
+    [
+      "2@2",
+      "work",
+      "tick",
+      [
+        [
+          "2@0",
+          "ack",
+          true
+        ]
+      ]
+    ],
+    [
+      "2@0",
+      "stop",
+      "tick",
+      [
+        [
+          "2@1",
+          "ack",
+          true
+        ]
+      ]
+    ],
+    [
+      "2@1",
+      "stop",
+      "tick",
+      [
+        [
+          "2@2",
+          "ack",
+          true
+        ]
+      ]
+    ],
+    [
+      "2@2",
+      "stop",
+      "tick",
+      [
+        [
+          "2@2",
+          "ack",
+          true
+        ]
+      ]
+    ]
+  ]
+}

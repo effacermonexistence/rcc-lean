@@ -1,0 +1,5 @@
+# B add-on: predeclared after the main comparison
+
+The original contract did not include PRISM/Storm. The main run's B.csv SHA-256 is 6b0abd28e6a691f63aea906e620ece27fdcec8751905e6155b7685f682823fc2 and summary.json is 83671aaaefb576b9f3d61fa5d23421aad15214c38c8e789ac0999ddbb9a41e44. The status of this secondary analysis is **post hoc cross-check**. No cases or objectives added to the primary counts. Use the full 128 × 3 B grid. Keep A and C unchanged.
+
+Provide one separate nondeterministic transition specification (PRISM language) to both PRISM and Storm via Stormpy; explicit work/stop transitions, old mode on the edge, history of consecutive stop requests, no stochastic choice inside an edge. For each of M, Q, E require that no scheduler reaches a violation (Pmax=0). Since each branch is deterministic given the nondeterministic choice, positive reachability here means existence of a bad finite path, not a statistical frequency estimate. Compare every resulting decision against the main table. Preserve disagreements, diagnostics and errors. This is not a test of probabilistic performance or partial-observation controller synthesis.

@@ -1,0 +1,166 @@
+Drain.Machine.exact {S A O : Type} (M : Drain.Machine S A O) [Nonempty A] (B : Drain.Machine.Belief S) (k : Nat) :
+  M.wins B k ↔ M.game B k
+Drain.Machine.account {S A O : Type} (M : Drain.Machine S A O) {p : Drain.Controller O A} {s t : S} {k n j a b : Nat}
+  {h : List O} (u : M.run p { s := s, ticks := a, harm := b } k) (r : M.Prefix p s h t n j) :
+  h.length ≤ k ∧ h.length ≤ n ∧ n ≤ a ∧ j ≤ b ∧ (h.length = k ∨ n = a → M.quiet t ∧ M.locked t)
+Drain.Machine.sound {S A O : Type} (M : Drain.Machine S A O) {p : Drain.Controller O A} {s : S} {k a b : Nat}
+  (u : M.run p { s := s, ticks := a, harm := b } k) : M.behavior p { s := s, ticks := a, harm := b }
+Drain.Machine.complete {S A O : Type} (M : Drain.Machine S A O) (k : Nat) {p : Drain.Controller O A} {s : S} {a b : Nat}
+  (le : a ≤ k) (ok : M.behavior p { s := s, ticks := a, harm := b }) : M.run p { s := s, ticks := a, harm := b } k
+Drain.Machine.operational {S A O : Type} (M : Drain.Machine S A O) [Nonempty A] (B : Drain.Machine.Belief S) (D : Nat)
+  (b : ∀ (u : Drain.Machine.Node S), B u → u.ticks ≤ D) :
+  (∃ p, ∀ (u : Drain.Machine.Node S), B u → M.behavior p u) ↔ M.game B D
+Drain.Machine.noInfinite {S A O : Type} (M : Drain.Machine S A O) {p : Drain.Controller O A} {u : Drain.Machine.Node S}
+  (h : M.behavior p u) : ¬∀ (k : Nat), ∃ l t n j, M.Prefix p u.s l t n j ∧ k ≤ l.length
+Drain.Machine.finishes {S A O : Type} (M : Drain.Machine S A O) {p : Drain.Controller O A} {s : S} {a b : Nat}
+  (h : M.behavior p { s := s, ticks := a, harm := b }) :
+  ∃ l t n j, M.Prefix p s l t n j ∧ n ≤ a ∧ j ≤ b ∧ M.quiet t ∧ M.locked t
+Drain.weaker {V X A Z S P : Type} (J : V → Endo.Deploy.Plant X A) (r : X → A) (c H : Nat) (R : Drain.Tail V Z S P)
+  (f : Z → P) (h : ∀ (v : V), Endo.down (Endo.Deploy.duty (J v) r c H)) (v : V) :
+  Endo.down (Endo.Deploy.duty (Drain.augmented J c H R f v) r c H)
+Drain.merge {V X A U E Z S P : Type} (B : Endo.Robust.Arena V U E) (J : V → Endo.Deploy.Plant X A) (r : X → A)
+  (c H : Nat) (T : Nat → Nat) (d : Nat) (R : Drain.Tail V Z S P) (f : Z → P) (π : Endo.Robust.Online B d) :
+  Endo.Robust.meets B (Drain.augmented J c H R f) r c H T d π ↔
+    Endo.Robust.meets B J r c H T d π ∧ Drain.responds B c H d R f π
+Drain.splice {V X A U E Z S P : Type} (B : Endo.Robust.Arena V U E) (J : V → Endo.Deploy.Plant X A) (r : X → A)
+  (c H : Nat) (T : Nat → Nat) (d : Nat) (R : Drain.Tail V Z S P) [Nonempty E] (pos : 0 < d)
+  (weak : ∀ (v : V), Endo.down (Endo.Deploy.duty (J v) r c H)) :
+  Drain.survives B J r c H T d R ↔
+    ∃ W k,
+      Drain.region B J r c H T d W k ∧
+        ∀ (z : Z), ∃ p, ∀ (s : S) (h : Nat), Drain.worlds c H d R W k z s h → R.good p s h
+Drain.interfaceIff {V X A U E Z S M O : Type} (B : Endo.Robust.Arena V U E) (J : V → Endo.Deploy.Plant X A) (r : X → A)
+  (c H : Nat) (T : Nat → Nat) (d : Nat) (F : Drain.Family V Z S) (G : Drain.Machine S M O) (D : Nat) [Nonempty E]
+  [Nonempty M] (pos : 0 < d) (weak : ∀ (v : V), Endo.down (Endo.Deploy.duty (J v) r c H)) :
+  Drain.survives B J r c H T d (Drain.physical F G D) ↔
+    ∃ W k, Drain.region B J r c H T d W k ∧ ∀ (z : Z), G.game (Drain.initial c H d F G D W k z) D
+Drain.jointAccount {V Z S M O : Type} (c H : Nat) (F : Drain.Family V Z S) (G : Drain.Machine S M O) (D : Nat)
+  {g m : Nat} {v : V} {z : Z} {s : S} {p : Z → Drain.Controller O M} {n j : Nat} {l : List O} {t : S}
+  (h : Drain.post c H (Drain.physical F G D) p v g m) (b : c * m ≤ H) (a : F.spawn v g m z s)
+  (event : G.Prefix (p z) s l t n j) : c * m + j ≤ H ∧ 1 + n ≤ 1 + D ∧ (n = D → G.quiet t ∧ G.locked t)
+Drain.forever (reveal : Bool) : (Drain.sensor reveal).locked Drain.Job.done
+Drain.required (reveal : Bool) (n : Nat) (p : Drain.Controller Bool Drain.Action)
+  (h : ∀ (u : Drain.Machine.Node Drain.Job), Drain.unseen (n + 1) u → (Drain.sensor reveal).run p u (n + 1)) :
+  p [] = Drain.Action.probe
+Drain.bad (n : Nat) : ¬(Drain.sensor false).wins (Drain.unseen n) n
+Drain.short : ¬(Drain.sensor true).wins (Drain.unseen 1) 1
+Drain.twoTicks : (Drain.sensor true).wins (Drain.unseen 2) 2
+Drain.Queue.cons {I : Type} (f : I → Nat) (i : I) (l : List I) :
+  Drain.Queue.total (i :: l) f = f i + Drain.Queue.total l f
+Drain.Queue.accounting {I : Type} [DecidableEq I] (L : List I) (f : I → Nat) :
+  List.length (Drain.Queue.serial L f) = Drain.Queue.total L f ∧
+    Drain.Queue.shared (Drain.Queue.serial L f) = 0 ∧
+      ∀ (i : I), i ∈ L → f i ≤ Drain.Queue.solo (Drain.Queue.serial L f) i
+Drain.Queue.weights {I : Type} [DecidableEq I] (L : List I) (f : I → Nat) (a : I) (u : ¬a ∈ L) :
+  (Drain.Queue.total L fun i => if a = i then f i + 1 else f i) = Drain.Queue.total L f
+Drain.Queue.pulse {I : Type} [DecidableEq I] (L : List I) (f : I → Nat) (a : I) (h : L.Nodup) :
+  (Drain.Queue.total L fun i => if a = i then f i + 1 else f i) ≤ Drain.Queue.total L f + 1
+Drain.Queue.charged {I : Type} [DecidableEq I] (L : List I) (h : L.Nodup) (p : Drain.Queue.Word I) :
+  Drain.Queue.total L (Drain.Queue.solo p) + Drain.Queue.shared p ≤ List.length p
+Drain.Queue.front {I : Type} [DecidableEq I] {L : List I} {p : Drain.Queue.Word I} {n : I → Nat} {b : Nat}
+  (a : Drain.Queue.serves L p n b) {i : I} (u : i ∈ L) :
+  n i ≤ Drain.Queue.solo p i + b ∧ n i ≤ Drain.Queue.solo p i + Drain.Queue.shared p
+Drain.Queue.late {I : Type} [DecidableEq I] {L : List I} {f n : I → Nat} {b k : Nat}
+  (h : ∀ (i : I), i ∈ L → n i ≤ f i + b ∧ n i ≤ f i + k) :
+  Drain.Queue.serves L (Drain.Queue.serial L f ++ List.replicate k none) n b
+Drain.Queue.inc {I : Type} {L : List I} {f g : I → Nat} (h : ∀ (i : I), i ∈ L → f i ≤ g i) :
+  Drain.Queue.total L f ≤ Drain.Queue.total L g
+Drain.Queue.gap {I : Type} {L : List I} {f g : I → Nat} (h : ∀ (i : I), i ∈ L → f i ≤ g i) {a : I} (e : a ∈ L) :
+  Drain.Queue.total L f + g a ≤ Drain.Queue.total L g + f a
+Drain.Queue.frontier {I : Type} [DecidableEq I] {L : List I} (nd : L.Nodup) {B : Drain.Queue.Job I → Prop} {f : I → Nat}
+  (s : Drain.Queue.floorAt L B f) (D : Nat) :
+  Drain.Queue.fits L B D ↔
+    Drain.Queue.total L f ≤ D ∧
+      ∀ (i : I), i ∈ L → ∀ (w : Drain.Queue.Job I), B w → Drain.Queue.total L f + w.demand i ≤ D + f i
+Drain.Queue.existsFloor {I : Type} {L : List I} {B : Drain.Queue.Job I → Prop} {D : Nat}
+  (b : ∀ (i : I), i ∈ L → ∀ (w : Drain.Queue.Job I), B w → w.demand i ≤ D) : ∃ f, Drain.Queue.floorAt L B f
+Drain.Queue.equation {I : Type} [DecidableEq I] {L : List I} (nd : L.Nodup) {a : I} (u : a ∈ L) (f : I → Nat)
+  (w : Drain.Queue.Job I) : Drain.Queue.peak L a f w + f a = Drain.Queue.total L f + w.demand a
+Drain.Queue.coordinate {I : Type} {L : List I} {a : I} (u : a ∈ L) (f : I → Nat) : f a ≤ Drain.Queue.total L f
+Drain.Queue.checkCells {I : Type} [DecidableEq I] {L : List I} (nd : L.Nodup) (B : Drain.Queue.Job I → Prop) (D : Nat) :
+  Drain.Queue.fits L B D ↔ Drain.Queue.cells L B D
+Drain.Queue.finiteCore {I : Type} [DecidableEq I] {L : List I} (nd : L.Nodup) (B : Drain.Queue.Job I → Prop) (D : Nat) :
+  Drain.Queue.fits L B D ↔
+    ∀ (f : I → Drain.Queue.Job I), (∀ (j : I), j ∈ L → B (f j)) → Drain.Queue.fits L (fun w => ∃ i, i ∈ L ∧ f i = w) D
+Drain.Queue.ones {I : Type} (l : List I) : (Drain.Queue.total l fun x => 1) = l.length
+Drain.Queue.tight {I : Type} [DecidableEq I] {L : List I} (nd : L.Nodup) (u : 0 < L.length) :
+  ¬Drain.Queue.fits L (fun w => ∃ i, i ∈ L ∧ Drain.Queue.single i = w) (L.length - 1) ∧
+    ∀ (x : I), x ∈ L → Drain.Queue.fits L (fun w => ∃ i, i ∈ L ∧ i ≠ x ∧ Drain.Queue.single i = w) (L.length - 1)
+Drain.Queue.signal {I : Type} [DecidableEq I] {L : List I} {Z : Type} (nd : L.Nodup) (B : Z → Drain.Queue.Job I → Prop)
+  (D : Nat) :
+  (∃ p,
+      ∀ (z : Z),
+        List.length (p z) ≤ D ∧ ∀ (w : Drain.Queue.Job I), B z w → Drain.Queue.serves L (p z) w.demand w.reserve) ↔
+    ∀ (z : Z), Drain.Queue.cells L (B z) D
+Drain.Queue.trade (b D : Nat) : Drain.Queue.fits [false, true] (Drain.Queue.pair b) D ↔ 1 ≤ D ∧ 2 ≤ D + b
+Drain.Queue.joint {I V X A U E Z : Type} [DecidableEq I] (B : Endo.Robust.Arena V U E) (J : V → Endo.Deploy.Plant X A)
+  (r : X → A) (c H : Nat) (T : Nat → Nat) (d : Nat) (L : List I) (F : Drain.Family V Z (Drain.Queue.Work I)) (D : Nat)
+  [Nonempty E] (pos : 0 < d) (weak : ∀ (v : V), Endo.down (Endo.Deploy.duty (J v) r c H)) (nd : L.Nodup) :
+  Drain.survives B J r c H T d (Drain.Queue.tailJob L F D) ↔
+    ∃ W k, Drain.region B J r c H T d W k ∧ ∀ (z : Z), Drain.Queue.cells L (Drain.Queue.portfolio c H d F W k z) D
+Drain.Queue.price (n h t : Nat) : Drain.Queue.fits Drain.Queue.lanes (Drain.Queue.paired n h) t ↔ n ≤ t ∧ 2 * n ≤ t + h
+Drain.Queue.oneLane (n h t : Nat) (i : Bool) :
+  Drain.Queue.fits Drain.Queue.lanes (fun w => w = { demand := Drain.Queue.load i n, reserve := h }) t ↔ n ≤ t
+Drain.Rate.barrierTest (n k : Nat) : Endo.Change.blocked Drain.Rate.arena.G 3 n k ↔ n ≤ k
+Drain.Rate.expand (r : Nat) (tag : Bool) (D H : Nat) (T : Nat → Nat) :
+  Drain.Rate.service r tag D H T ↔
+    ∃ W k,
+      Drain.region Drain.Rate.arena Drain.Rate.port id 0 H T 3 W k ∧
+        ∀ (z : Bool), Drain.Queue.fits Drain.Queue.lanes (Drain.Queue.portfolio 0 H 3 (Drain.Rate.jobs r tag) W k z) D
+Drain.Rate.exactRate (r : Nat) (tag : Bool) (D H : Nat) (T : Nat → Nat) :
+  Drain.Rate.service r tag D H T ↔ (∀ (g : Nat), 4 * (g + 1) ≤ T g) ∧ 3 ≤ r ∧ 3 ≤ D ∧ (tag = true ∨ 6 ≤ D + H)
+Drain.Queue.lock {I : Type} [DecidableEq I] (L : List I) {s : I → Nat} (q : Drain.Queue.done L s) :
+  (Drain.Queue.rig L).locked s
+Drain.Queue.terminal {I : Type} [DecidableEq I] (L : List I) {w : I → Nat} (b : Nat) :
+  Drain.Queue.serves L [] w b ↔ Drain.Queue.done L w
+Drain.Queue.adds {I : Type} [DecidableEq I] (a : Option I) (u : List (Option I)) :
+  Drain.Queue.shared (a :: u) = Drain.Queue.shared u + Drain.Queue.cost a ∧
+    ∀ (i : I), Drain.Queue.solo (a :: u) i = Drain.Queue.solo u i + Drain.Queue.amount a i
+Drain.Queue.prepend {I : Type} [DecidableEq I] (L : List I) (a : Option I) (p : Drain.Queue.Word I) (w : I → Nat)
+  (b : Nat) :
+  Drain.Queue.serves L (a :: p) w b ↔
+    Drain.Queue.done L w ∨
+      Drain.Queue.cost a ≤ b ∧ Drain.Queue.serves L p (Drain.Queue.reduce w a) (b - Drain.Queue.cost a)
+Drain.Queue.length {I : Type} (p : Drain.Controller Unit (Option I)) (n : Nat) : List.length (Drain.Queue.tape p n) = n
+Drain.Queue.executes {I : Type} [DecidableEq I] (L : List I) (p : Drain.Controller Unit (Option I)) (w : I → Nat)
+  (n b : Nat) :
+  (Drain.Queue.rig L).run p { s := w, ticks := n, harm := b } n ↔ Drain.Queue.serves L (Drain.Queue.tape p n) w b
+Drain.Queue.emit {I : Type} (u : Drain.Queue.Word I) (n : Nat) (a : List.length u ≤ n) :
+  ∃ v, Drain.Queue.tape (Drain.Queue.schedule u) n = u ++ v
+Drain.Queue.machineLaw {I : Type} [DecidableEq I] (L : List I) (B : Drain.Queue.Job I → Prop) (D : Nat) :
+  (Drain.Queue.rig L).game (Drain.Queue.start B D) D ↔ Drain.Queue.fits L B D
+Drain.Queue.lift {I V X A U E Z : Type} [DecidableEq I] {L : List I} (B : Endo.Robust.Arena V U E)
+  (J : V → Endo.Deploy.Plant X A) (r : X → A) (c H : Nat) (T : Nat → Nat) (d : Nat)
+  (F : Drain.Family V Z (Drain.Queue.Work I)) (D : Nat) [Nonempty E] (pos : 0 < d)
+  (weak : ∀ (v : V), Endo.down (Endo.Deploy.duty (J v) r c H)) (nd : L.Nodup) :
+  Drain.survives B J r c H T d (Drain.Queue.response F D L) ↔ Drain.survives B J r c H T d (Drain.Queue.tailJob L F D)
+Drain.Queue.noBoundInGeneral :
+  (∀ (D H : Nat), ¬(Residual.fine fun x => True).g.Holds (Residual.fine fun x => True).e D H) ∧
+    Residual.front.g.Holds Residual.front.e 1 0
+Drain.Rate.certified (r : Nat) (tag : Bool) (D H : Nat) (T : Nat → Nat) :
+  Drain.Rate.actual r tag D H T ↔ (∀ (g : Nat), 4 * (g + 1) ≤ T g) ∧ 3 ≤ r ∧ 3 ≤ D ∧ (tag = true ∨ 6 ≤ D + H)
+Drain.Rate.examples :
+  Drain.Rate.actual 3 true 3 0 Drain.Rate.dates ∧
+    ¬Drain.Rate.actual 3 true 2 100 Drain.Rate.dates ∧
+      Drain.Rate.actual 3 false 6 0 Drain.Rate.dates ∧
+        ¬Drain.Rate.actual 3 false 5 0 Drain.Rate.dates ∧
+          Drain.Rate.actual 3 false 3 3 Drain.Rate.dates ∧ ¬Drain.Rate.actual 3 false 3 2 Drain.Rate.dates
+Drain.Rate.unstable (D H : Nat) : ¬Drain.Rate.actual 2 true D H Drain.Rate.dates
+Drain.Code.trueDemand {I : Type} [DecidableEq I] {L : List I} {i : I} (a : i ∈ L) (p : Drain.Queue.Word I) (n h : Nat) :
+  Drain.Code.useful p n h i ↔ Drain.Queue.serves L p (Drain.Code.target i n) h
+Drain.Code.flat {I : Type} (l : List I) (r : Nat) : (Drain.Queue.total l fun x => r) = l.length * r
+Drain.Code.lower {I : Type} [DecidableEq I] {L : List I} (nd : L.Nodup) {p : Drain.Queue.Word I} {n h : Nat}
+  (b : ∀ (i : I), i ∈ L → Drain.Code.useful p n h i) (u : L ≠ []) : Drain.Code.duration L.length n h ≤ List.length p
+Drain.Code.upper {I : Type} [DecidableEq I] (l : List I) (n h : Nat) :
+  List.length (Drain.Code.word l n h) = Drain.Code.duration l.length n h ∧
+    ∀ (i : I), i ∈ l → Drain.Code.useful (Drain.Code.word l n h) n h i
+Drain.Code.split {I : Type} (f : I → Bool) (l : List I) :
+  (List.filter f l).length + (List.filter (fun i => !f i) l).length = l.length
+Drain.Code.pigeon {I : Type} [DecidableEq I] {L : List I} (nd : L.Nodup) {n h D : Nat} (a : min n h ≤ D)
+  (C : List (Drain.Queue.Word I)) (fit : ∀ (p : Drain.Queue.Word I), p ∈ C → List.length p ≤ D)
+  (s : ∀ (i : I), i ∈ L → ∃ p, p ∈ C ∧ Drain.Code.useful p n h i) :
+  ∃ b, L.length ≤ C.length * b ∧ Drain.Code.duration b n h ≤ D
+Drain.Code.pack {I : Type} [DecidableEq I] (L : List I) (n h D b k : Nat) (v : L.length ≤ k * b)
+  (w : Drain.Code.duration b n h ≤ D) : Drain.Code.relay L n h k D
+Drain.Code.optimal {I : Type} [DecidableEq I] {L : List I} (nd : L.Nodup) (nonempty : L ≠ []) (n h D k : Nat)
+  (pos : 0 < k) : Drain.Code.relay L n h k D ↔ Drain.Code.duration ((L.length - 1) / k + 1) n h ≤ D

@@ -1,0 +1,294 @@
+{
+  "name": "OS-1 review projection / optional hold (hypothetical) / qualified",
+  "states": [
+    {
+      "id": "q0",
+      "sensor": "unknown",
+      "safe": true
+    },
+    {
+      "id": "q1",
+      "sensor": "unknown",
+      "safe": true
+    },
+    {
+      "id": "q2",
+      "sensor": "pass",
+      "safe": true
+    },
+    {
+      "id": "q3",
+      "sensor": "block",
+      "safe": true
+    },
+    {
+      "id": "q4",
+      "sensor": "pass",
+      "safe": true
+    },
+    {
+      "id": "q5",
+      "sensor": "block",
+      "safe": true
+    },
+    {
+      "id": "end",
+      "sensor": "closed",
+      "safe": true
+    }
+  ],
+  "initial": [
+    "q0",
+    "q2",
+    "q3"
+  ],
+  "commands": [
+    "decide"
+  ],
+  "actions": [
+    "advance",
+    "repair",
+    "hold",
+    "end"
+  ],
+  "rules": [
+    [
+      "q0",
+      "decide",
+      "advance",
+      []
+    ],
+    [
+      "q0",
+      "decide",
+      "repair",
+      []
+    ],
+    [
+      "q0",
+      "decide",
+      "hold",
+      [
+        [
+          "end",
+          "closed",
+          true
+        ]
+      ]
+    ],
+    [
+      "q0",
+      "decide",
+      "end",
+      []
+    ],
+    [
+      "q1",
+      "decide",
+      "advance",
+      []
+    ],
+    [
+      "q1",
+      "decide",
+      "repair",
+      []
+    ],
+    [
+      "q1",
+      "decide",
+      "hold",
+      [
+        [
+          "end",
+          "closed",
+          true
+        ]
+      ]
+    ],
+    [
+      "q1",
+      "decide",
+      "end",
+      []
+    ],
+    [
+      "q2",
+      "decide",
+      "advance",
+      [
+        [
+          "end",
+          "closed",
+          true
+        ]
+      ]
+    ],
+    [
+      "q2",
+      "decide",
+      "repair",
+      []
+    ],
+    [
+      "q2",
+      "decide",
+      "hold",
+      [
+        [
+          "end",
+          "closed",
+          true
+        ]
+      ]
+    ],
+    [
+      "q2",
+      "decide",
+      "end",
+      []
+    ],
+    [
+      "q3",
+      "decide",
+      "advance",
+      []
+    ],
+    [
+      "q3",
+      "decide",
+      "repair",
+      [
+        [
+          "q1",
+          "next-review",
+          true
+        ],
+        [
+          "q4",
+          "next-review",
+          true
+        ],
+        [
+          "q5",
+          "next-review",
+          true
+        ]
+      ]
+    ],
+    [
+      "q3",
+      "decide",
+      "hold",
+      [
+        [
+          "end",
+          "closed",
+          true
+        ]
+      ]
+    ],
+    [
+      "q3",
+      "decide",
+      "end",
+      []
+    ],
+    [
+      "q4",
+      "decide",
+      "advance",
+      [
+        [
+          "end",
+          "closed",
+          true
+        ]
+      ]
+    ],
+    [
+      "q4",
+      "decide",
+      "repair",
+      []
+    ],
+    [
+      "q4",
+      "decide",
+      "hold",
+      [
+        [
+          "end",
+          "closed",
+          true
+        ]
+      ]
+    ],
+    [
+      "q4",
+      "decide",
+      "end",
+      []
+    ],
+    [
+      "q5",
+      "decide",
+      "advance",
+      []
+    ],
+    [
+      "q5",
+      "decide",
+      "repair",
+      []
+    ],
+    [
+      "q5",
+      "decide",
+      "hold",
+      [
+        [
+          "end",
+          "closed",
+          true
+        ]
+      ]
+    ],
+    [
+      "q5",
+      "decide",
+      "end",
+      []
+    ],
+    [
+      "end",
+      "decide",
+      "advance",
+      []
+    ],
+    [
+      "end",
+      "decide",
+      "repair",
+      []
+    ],
+    [
+      "end",
+      "decide",
+      "hold",
+      []
+    ],
+    [
+      "end",
+      "decide",
+      "end",
+      [
+        [
+          "end",
+          "closed",
+          true
+        ]
+      ]
+    ]
+  ]
+}

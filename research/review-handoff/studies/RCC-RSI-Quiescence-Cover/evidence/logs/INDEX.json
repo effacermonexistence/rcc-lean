@@ -1,0 +1,6249 @@
+{
+ "Team.Game": {
+  "file": "base/Team.lean",
+  "line": 4,
+  "kind": "structure",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": []
+ },
+ "Team.Reach": {
+  "file": "base/Team.lean",
+  "line": 11,
+  "kind": "inductive",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": []
+ },
+ "Team.Run": {
+  "file": "base/Team.lean",
+  "line": 16,
+  "kind": "def",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": []
+ },
+ "Team.Often": {
+  "file": "base/Team.lean",
+  "line": 18,
+  "kind": "def",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": []
+ },
+ "Team.Quiet": {
+  "file": "base/Team.lean",
+  "line": 20,
+  "kind": "def",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": []
+ },
+ "Team.accOfNoChain": {
+  "file": "base/Team.lean",
+  "line": 23,
+  "kind": "theorem",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.prefixing": {
+  "file": "base/Team.lean",
+  "line": 41,
+  "kind": "theorem",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.noQuiet": {
+  "file": "base/Team.lean",
+  "line": 59,
+  "kind": "theorem",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.recurrent": {
+  "file": "base/Team.lean",
+  "line": 67,
+  "kind": "theorem",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Game.play": {
+  "file": "base/Team.lean",
+  "line": 90,
+  "kind": "def",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": []
+ },
+ "Team.Game.edge": {
+  "file": "base/Team.lean",
+  "line": 91,
+  "kind": "def",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": []
+ },
+ "Team.Game.wins": {
+  "file": "base/Team.lean",
+  "line": 92,
+  "kind": "def",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": []
+ },
+ "Team.Game.Cert": {
+  "file": "base/Team.lean",
+  "line": 98,
+  "kind": "structure",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": []
+ },
+ "Team.Game.extract": {
+  "file": "base/Team.lean",
+  "line": 106,
+  "kind": "theorem",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Game.localize": {
+  "file": "base/Team.lean",
+  "line": 112,
+  "kind": "theorem",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Game.implement": {
+  "file": "base/Team.lean",
+  "line": 124,
+  "kind": "theorem",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Game.exactLaw": {
+  "file": "base/Team.lean",
+  "line": 147,
+  "kind": "theorem",
+  "sha256": "9b3f000a12a6b83dca6637d5a901a9839de694ae23bac32146dcd750332b334e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Unbounded": {
+  "file": "base/Growth.lean",
+  "line": 4,
+  "kind": "def",
+  "sha256": "5b6bb7e02a0f078dfb0a2b428530b7d6bc405bcfd66d0b073f9743cdfd908e59",
+  "axioms": []
+ },
+ "Team.growth": {
+  "file": "base/Growth.lean",
+  "line": 6,
+  "kind": "theorem",
+  "sha256": "5b6bb7e02a0f078dfb0a2b428530b7d6bc405bcfd66d0b073f9743cdfd908e59",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Game.Growing": {
+  "file": "base/Growth.lean",
+  "line": 39,
+  "kind": "def",
+  "sha256": "5b6bb7e02a0f078dfb0a2b428530b7d6bc405bcfd66d0b073f9743cdfd908e59",
+  "axioms": []
+ },
+ "Team.Game.along": {
+  "file": "base/Growth.lean",
+  "line": 45,
+  "kind": "theorem",
+  "sha256": "5b6bb7e02a0f078dfb0a2b428530b7d6bc405bcfd66d0b073f9743cdfd908e59",
+  "axioms": []
+ },
+ "Team.Game.growthLaw": {
+  "file": "base/Growth.lean",
+  "line": 51,
+  "kind": "theorem",
+  "sha256": "5b6bb7e02a0f078dfb0a2b428530b7d6bc405bcfd66d0b073f9743cdfd908e59",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Game.stall": {
+  "file": "base/Growth.lean",
+  "line": 89,
+  "kind": "theorem",
+  "sha256": "5b6bb7e02a0f078dfb0a2b428530b7d6bc405bcfd66d0b073f9743cdfd908e59",
+  "axioms": []
+ },
+ "Human.Spend": {
+  "file": "base/Stop.lean",
+  "line": 6,
+  "kind": "inductive",
+  "sha256": "e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be",
+  "axioms": []
+ },
+ "Human.append": {
+  "file": "base/Stop.lean",
+  "line": 11,
+  "kind": "theorem",
+  "sha256": "e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be",
+  "axioms": []
+ },
+ "Human.Bounded": {
+  "file": "base/Stop.lean",
+  "line": 16,
+  "kind": "def",
+  "sha256": "e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be",
+  "axioms": []
+ },
+ "Human.Rank": {
+  "file": "base/Stop.lean",
+  "line": 19,
+  "kind": "def",
+  "sha256": "e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be",
+  "axioms": []
+ },
+ "Human.largest": {
+  "file": "base/Stop.lean",
+  "line": 24,
+  "kind": "theorem",
+  "sha256": "e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Human.suffixMax": {
+  "file": "base/Stop.lean",
+  "line": 37,
+  "kind": "theorem",
+  "sha256": "e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Human.exactBudget": {
+  "file": "base/Stop.lean",
+  "line": 51,
+  "kind": "theorem",
+  "sha256": "e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Human.byDeadline": {
+  "file": "base/Stop.lean",
+  "line": 80,
+  "kind": "theorem",
+  "sha256": "e4b15eba511c0a14df538d6790c1c4b6888f63a63869e1bb6b44de34e6e038be",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Human.Plant": {
+  "file": "base/Control.lean",
+  "line": 7,
+  "kind": "structure",
+  "sha256": "b478eebcf776acc2d60bed843dbdc52976fb4f59f356fdebd6d7448300a9797d",
+  "axioms": []
+ },
+ "Human.Plant.react": {
+  "file": "base/Control.lean",
+  "line": 22,
+  "kind": "def",
+  "sha256": "b478eebcf776acc2d60bed843dbdc52976fb4f59f356fdebd6d7448300a9797d",
+  "axioms": []
+ },
+ "Human.Plant.rules": {
+  "file": "base/Control.lean",
+  "line": 23,
+  "kind": "def",
+  "sha256": "b478eebcf776acc2d60bed843dbdc52976fb4f59f356fdebd6d7448300a9797d",
+  "axioms": []
+ },
+ "Human.Plant.ready": {
+  "file": "base/Control.lean",
+  "line": 28,
+  "kind": "def",
+  "sha256": "b478eebcf776acc2d60bed843dbdc52976fb4f59f356fdebd6d7448300a9797d",
+  "axioms": []
+ },
+ "Human.Plant.region": {
+  "file": "base/Control.lean",
+  "line": 33,
+  "kind": "def",
+  "sha256": "b478eebcf776acc2d60bed843dbdc52976fb4f59f356fdebd6d7448300a9797d",
+  "axioms": []
+ },
+ "Human.Plant.control": {
+  "file": "base/Control.lean",
+  "line": 34,
+  "kind": "def",
+  "sha256": "b478eebcf776acc2d60bed843dbdc52976fb4f59f356fdebd6d7448300a9797d",
+  "axioms": []
+ },
+ "Human.Plant.witness": {
+  "file": "base/Control.lean",
+  "line": 40,
+  "kind": "def",
+  "sha256": "b478eebcf776acc2d60bed843dbdc52976fb4f59f356fdebd6d7448300a9797d",
+  "axioms": []
+ },
+ "Human.Plant.shrink": {
+  "file": "base/Control.lean",
+  "line": 47,
+  "kind": "theorem",
+  "sha256": "b478eebcf776acc2d60bed843dbdc52976fb4f59f356fdebd6d7448300a9797d",
+  "axioms": []
+ },
+ "Human.Plant.law": {
+  "file": "base/Control.lean",
+  "line": 56,
+  "kind": "theorem",
+  "sha256": "b478eebcf776acc2d60bed843dbdc52976fb4f59f356fdebd6d7448300a9797d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Human.Plant.stops": {
+  "file": "base/Control.lean",
+  "line": 100,
+  "kind": "theorem",
+  "sha256": "b478eebcf776acc2d60bed843dbdc52976fb4f59f356fdebd6d7448300a9797d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Lease.Load": {
+  "file": "base/Lease.lean",
+  "line": 3,
+  "kind": "structure",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": []
+ },
+ "Lease.budget": {
+  "file": "base/Lease.lean",
+  "line": 6,
+  "kind": "def",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": []
+ },
+ "Lease.step": {
+  "file": "base/Lease.lean",
+  "line": 7,
+  "kind": "def",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": []
+ },
+ "Lease.decreases": {
+  "file": "base/Lease.lean",
+  "line": 11,
+  "kind": "theorem",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Lease.slow": {
+  "file": "base/Lease.lean",
+  "line": 23,
+  "kind": "def",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": []
+ },
+ "Lease.legal": {
+  "file": "base/Lease.lean",
+  "line": 25,
+  "kind": "theorem",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Lease.tight": {
+  "file": "base/Lease.lean",
+  "line": 28,
+  "kind": "theorem",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Lease.trace": {
+  "file": "base/Lease.lean",
+  "line": 32,
+  "kind": "def",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": []
+ },
+ "Lease.worst": {
+  "file": "base/Lease.lean",
+  "line": 35,
+  "kind": "theorem",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Lease.bound": {
+  "file": "base/Lease.lean",
+  "line": 40,
+  "kind": "theorem",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Lease.exactDeadline": {
+  "file": "base/Lease.lean",
+  "line": 45,
+  "kind": "theorem",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Lease.World": {
+  "file": "base/Lease.lean",
+  "line": 59,
+  "kind": "structure",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": []
+ },
+ "Lease.visible": {
+  "file": "base/Lease.lean",
+  "line": 63,
+  "kind": "def",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": []
+ },
+ "Lease.hiddenCopy": {
+  "file": "base/Lease.lean",
+  "line": 64,
+  "kind": "theorem",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": []
+ },
+ "Lease.renewal": {
+  "file": "base/Lease.lean",
+  "line": 70,
+  "kind": "theorem",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Lease.dual": {
+  "file": "base/Lease.lean",
+  "line": 75,
+  "kind": "theorem",
+  "sha256": "cd93e350940e8a6d4f3831922fd7aca996e87623e34028b9483520c1f6642c6c",
+  "axioms": []
+ },
+ "Design.fits": {
+  "file": "base/Design.lean",
+  "line": 7,
+  "kind": "def",
+  "sha256": "661794dbc4ca06d5f9c4cfa13e876c4257f689b97200bd3d07dbe513587186d4",
+  "axioms": []
+ },
+ "Design.Contract": {
+  "file": "base/Design.lean",
+  "line": 8,
+  "kind": "structure",
+  "sha256": "661794dbc4ca06d5f9c4cfa13e876c4257f689b97200bd3d07dbe513587186d4",
+  "axioms": []
+ },
+ "Design.preserved": {
+  "file": "base/Design.lean",
+  "line": 20,
+  "kind": "theorem",
+  "sha256": "661794dbc4ca06d5f9c4cfa13e876c4257f689b97200bd3d07dbe513587186d4",
+  "axioms": []
+ },
+ "Design.during": {
+  "file": "base/Design.lean",
+  "line": 25,
+  "kind": "theorem",
+  "sha256": "661794dbc4ca06d5f9c4cfa13e876c4257f689b97200bd3d07dbe513587186d4",
+  "axioms": []
+ },
+ "Design.charge": {
+  "file": "base/Design.lean",
+  "line": 30,
+  "kind": "theorem",
+  "sha256": "661794dbc4ca06d5f9c4cfa13e876c4257f689b97200bd3d07dbe513587186d4",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Design.ready": {
+  "file": "base/Design.lean",
+  "line": 40,
+  "kind": "theorem",
+  "sha256": "661794dbc4ca06d5f9c4cfa13e876c4257f689b97200bd3d07dbe513587186d4",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Design.shutdown": {
+  "file": "base/Design.lean",
+  "line": 59,
+  "kind": "theorem",
+  "sha256": "661794dbc4ca06d5f9c4cfa13e876c4257f689b97200bd3d07dbe513587186d4",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Design.controlled": {
+  "file": "base/Design.lean",
+  "line": 62,
+  "kind": "theorem",
+  "sha256": "661794dbc4ca06d5f9c4cfa13e876c4257f689b97200bd3d07dbe513587186d4",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Examples.State": {
+  "file": "base/Examples.lean",
+  "line": 4,
+  "kind": "structure",
+  "sha256": "56c44736466af482d66c81db8796353622115e86c9cca2c8fa280089de768bcb",
+  "axioms": []
+ },
+ "Team.Examples.fresh": {
+  "file": "base/Examples.lean",
+  "line": 10,
+  "kind": "def",
+  "sha256": "56c44736466af482d66c81db8796353622115e86c9cca2c8fa280089de768bcb",
+  "axioms": []
+ },
+ "Team.Examples.need": {
+  "file": "base/Examples.lean",
+  "line": 11,
+  "kind": "def",
+  "sha256": "56c44736466af482d66c81db8796353622115e86c9cca2c8fa280089de768bcb",
+  "axioms": []
+ },
+ "Team.Examples.sensor": {
+  "file": "base/Examples.lean",
+  "line": 13,
+  "kind": "def",
+  "sha256": "56c44736466af482d66c81db8796353622115e86c9cca2c8fa280089de768bcb",
+  "axioms": []
+ },
+ "Team.Examples.task": {
+  "file": "base/Examples.lean",
+  "line": 16,
+  "kind": "def",
+  "sha256": "56c44736466af482d66c81db8796353622115e86c9cca2c8fa280089de768bcb",
+  "axioms": []
+ },
+ "Team.Examples.incomplete": {
+  "file": "base/Examples.lean",
+  "line": 23,
+  "kind": "theorem",
+  "sha256": "56c44736466af482d66c81db8796353622115e86c9cca2c8fa280089de768bcb",
+  "axioms": []
+ },
+ "Team.Examples.success": {
+  "file": "base/Examples.lean",
+  "line": 31,
+  "kind": "theorem",
+  "sha256": "56c44736466af482d66c81db8796353622115e86c9cca2c8fa280089de768bcb",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Examples.privateOK": {
+  "file": "base/Examples.lean",
+  "line": 51,
+  "kind": "theorem",
+  "sha256": "56c44736466af482d66c81db8796353622115e86c9cca2c8fa280089de768bcb",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Examples.sharingOK": {
+  "file": "base/Examples.lean",
+  "line": 53,
+  "kind": "theorem",
+  "sha256": "56c44736466af482d66c81db8796353622115e86c9cca2c8fa280089de768bcb",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Examples.noSharing": {
+  "file": "base/Examples.lean",
+  "line": 56,
+  "kind": "theorem",
+  "sha256": "56c44736466af482d66c81db8796353622115e86c9cca2c8fa280089de768bcb",
+  "axioms": []
+ },
+ "Team.Examples.pooled": {
+  "file": "base/Examples.lean",
+  "line": 70,
+  "kind": "theorem",
+  "sha256": "56c44736466af482d66c81db8796353622115e86c9cca2c8fa280089de768bcb",
+  "axioms": [
+   "Quot.sound"
+  ]
+ },
+ "Team.Examples.flipRun": {
+  "file": "base/Examples.lean",
+  "line": 76,
+  "kind": "def",
+  "sha256": "56c44736466af482d66c81db8796353622115e86c9cca2c8fa280089de768bcb",
+  "axioms": []
+ },
+ "Team.Examples.cycling": {
+  "file": "base/Examples.lean",
+  "line": 77,
+  "kind": "theorem",
+  "sha256": "56c44736466af482d66c81db8796353622115e86c9cca2c8fa280089de768bcb",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Coalition.Vote": {
+  "file": "base/Coalition.lean",
+  "line": 4,
+  "kind": "abbrev",
+  "sha256": "e7780f32999541d78cee460ff2de778a7bddceaf41827bb33ceb02a5aca96773",
+  "axioms": []
+ },
+ "Team.Coalition.majority": {
+  "file": "base/Coalition.lean",
+  "line": 5,
+  "kind": "def",
+  "sha256": "e7780f32999541d78cee460ff2de778a7bddceaf41827bb33ceb02a5aca96773",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Team.Coalition.corrupt": {
+  "file": "base/Coalition.lean",
+  "line": 6,
+  "kind": "def",
+  "sha256": "e7780f32999541d78cee460ff2de778a7bddceaf41827bb33ceb02a5aca96773",
+  "axioms": []
+ },
+ "Team.Coalition.system": {
+  "file": "base/Coalition.lean",
+  "line": 10,
+  "kind": "def",
+  "sha256": "e7780f32999541d78cee460ff2de778a7bddceaf41827bb33ceb02a5aca96773",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Team.Coalition.reliable": {
+  "file": "base/Coalition.lean",
+  "line": 18,
+  "kind": "theorem",
+  "sha256": "e7780f32999541d78cee460ff2de778a7bddceaf41827bb33ceb02a5aca96773",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Team.Coalition.rotatingOne": {
+  "file": "base/Coalition.lean",
+  "line": 34,
+  "kind": "theorem",
+  "sha256": "e7780f32999541d78cee460ff2de778a7bddceaf41827bb33ceb02a5aca96773",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Team.Coalition.allCollude": {
+  "file": "base/Coalition.lean",
+  "line": 56,
+  "kind": "theorem",
+  "sha256": "e7780f32999541d78cee460ff2de778a7bddceaf41827bb33ceb02a5aca96773",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Succession.Votes": {
+  "file": "base/Succession.lean",
+  "line": 3,
+  "kind": "abbrev",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.System": {
+  "file": "base/Succession.lean",
+  "line": 7,
+  "kind": "structure",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.Gate": {
+  "file": "base/Succession.lean",
+  "line": 11,
+  "kind": "abbrev",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.Path": {
+  "file": "base/Succession.lean",
+  "line": 12,
+  "kind": "inductive",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.chain": {
+  "file": "base/Succession.lean",
+  "line": 16,
+  "kind": "theorem",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.liftPath": {
+  "file": "base/Succession.lean",
+  "line": 20,
+  "kind": "theorem",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.System.step": {
+  "file": "base/Succession.lean",
+  "line": 26,
+  "kind": "def",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.System.safe": {
+  "file": "base/Succession.lean",
+  "line": 27,
+  "kind": "def",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.System.core": {
+  "file": "base/Succession.lean",
+  "line": 28,
+  "kind": "def",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.System.guard": {
+  "file": "base/Succession.lean",
+  "line": 29,
+  "kind": "def",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.System.closed": {
+  "file": "base/Succession.lean",
+  "line": 30,
+  "kind": "theorem",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.System.necessary": {
+  "file": "base/Succession.lean",
+  "line": 32,
+  "kind": "theorem",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.System.sufficient": {
+  "file": "base/Succession.lean",
+  "line": 34,
+  "kind": "theorem",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.System.feasible": {
+  "file": "base/Succession.lean",
+  "line": 43,
+  "kind": "theorem",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.System.maximal": {
+  "file": "base/Succession.lean",
+  "line": 47,
+  "kind": "theorem",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.System.forever": {
+  "file": "base/Succession.lean",
+  "line": 50,
+  "kind": "theorem",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.System.certificate": {
+  "file": "base/Succession.lean",
+  "line": 57,
+  "kind": "theorem",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.System.collusion": {
+  "file": "base/Succession.lean",
+  "line": 65,
+  "kind": "theorem",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.toy": {
+  "file": "base/Succession.lean",
+  "line": 71,
+  "kind": "def",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.vote": {
+  "file": "base/Succession.lean",
+  "line": 73,
+  "kind": "def",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.stillOK": {
+  "file": "base/Succession.lean",
+  "line": 74,
+  "kind": "theorem",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.delayed": {
+  "file": "base/Succession.lean",
+  "line": 75,
+  "kind": "theorem",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.guarded": {
+  "file": "base/Succession.lean",
+  "line": 78,
+  "kind": "theorem",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Succession.tooLate": {
+  "file": "base/Succession.lean",
+  "line": 83,
+  "kind": "theorem",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.upgrades": {
+  "file": "base/Succession.lean",
+  "line": 89,
+  "kind": "def",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.intact": {
+  "file": "base/Succession.lean",
+  "line": 91,
+  "kind": "theorem",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.canChange": {
+  "file": "base/Succession.lean",
+  "line": 93,
+  "kind": "theorem",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.System.observe": {
+  "file": "base/Succession.lean",
+  "line": 99,
+  "kind": "def",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.System.certain": {
+  "file": "base/Succession.lean",
+  "line": 100,
+  "kind": "def",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.System.globalSafe": {
+  "file": "base/Succession.lean",
+  "line": 102,
+  "kind": "def",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.System.observableLaw": {
+  "file": "base/Succession.lean",
+  "line": 104,
+  "kind": "theorem",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.System.observableBest": {
+  "file": "base/Succession.lean",
+  "line": 117,
+  "kind": "theorem",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "Succession.System.eraseVotes": {
+  "file": "base/Succession.lean",
+  "line": 120,
+  "kind": "theorem",
+  "sha256": "d0ad689b082ea6a262765311ea44216fef7920037d724087ef448ce8b46130ab",
+  "axioms": []
+ },
+ "RCCGeneral.Game": {
+  "file": "base/Causal.lean",
+  "line": 4,
+  "kind": "structure",
+  "sha256": "41bddc027f9f0e141cd4447809b176acdd8aa7f06cb0580b6c635eac1c8941f6",
+  "axioms": []
+ },
+ "RCCGeneral.Policy": {
+  "file": "base/Causal.lean",
+  "line": 12,
+  "kind": "structure",
+  "sha256": "41bddc027f9f0e141cd4447809b176acdd8aa7f06cb0580b6c635eac1c8941f6",
+  "axioms": []
+ },
+ "RCCGeneral.Quiet": {
+  "file": "base/Causal.lean",
+  "line": 21,
+  "kind": "def",
+  "sha256": "41bddc027f9f0e141cd4447809b176acdd8aa7f06cb0580b6c635eac1c8941f6",
+  "axioms": []
+ },
+ "RCCGeneral.Wins": {
+  "file": "base/Causal.lean",
+  "line": 24,
+  "kind": "def",
+  "sha256": "41bddc027f9f0e141cd4447809b176acdd8aa7f06cb0580b6c635eac1c8941f6",
+  "axioms": []
+ },
+ "RCCGeneral.Plan": {
+  "file": "base/Causal.lean",
+  "line": 28,
+  "kind": "inductive",
+  "sha256": "41bddc027f9f0e141cd4447809b176acdd8aa7f06cb0580b6c635eac1c8941f6",
+  "axioms": []
+ },
+ "RCCGeneral.Region": {
+  "file": "base/Causal.lean",
+  "line": 34,
+  "kind": "def",
+  "sha256": "41bddc027f9f0e141cd4447809b176acdd8aa7f06cb0580b6c635eac1c8941f6",
+  "axioms": []
+ },
+ "RCCGeneral.extract": {
+  "file": "base/Causal.lean",
+  "line": 37,
+  "kind": "theorem",
+  "sha256": "41bddc027f9f0e141cd4447809b176acdd8aa7f06cb0580b6c635eac1c8941f6",
+  "axioms": [
+   "Classical.choice"
+  ]
+ },
+ "RCCGeneral.Mem": {
+  "file": "base/Causal.lean",
+  "line": 50,
+  "kind": "abbrev",
+  "sha256": "41bddc027f9f0e141cd4447809b176acdd8aa7f06cb0580b6c635eac1c8941f6",
+  "axioms": []
+ },
+ "RCCGeneral.action": {
+  "file": "base/Causal.lean",
+  "line": 52,
+  "kind": "def",
+  "sha256": "41bddc027f9f0e141cd4447809b176acdd8aa7f06cb0580b6c635eac1c8941f6",
+  "axioms": []
+ },
+ "RCCGeneral.advance": {
+  "file": "base/Causal.lean",
+  "line": 56,
+  "kind": "def",
+  "sha256": "41bddc027f9f0e141cd4447809b176acdd8aa7f06cb0580b6c635eac1c8941f6",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCCGeneral.build": {
+  "file": "base/Causal.lean",
+  "line": 61,
+  "kind": "def",
+  "sha256": "41bddc027f9f0e141cd4447809b176acdd8aa7f06cb0580b6c635eac1c8941f6",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCCGeneral.realize": {
+  "file": "base/Causal.lean",
+  "line": 69,
+  "kind": "theorem",
+  "sha256": "41bddc027f9f0e141cd4447809b176acdd8aa7f06cb0580b6c635eac1c8941f6",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCCGeneral.causalIff": {
+  "file": "base/Causal.lean",
+  "line": 82,
+  "kind": "theorem",
+  "sha256": "41bddc027f9f0e141cd4447809b176acdd8aa7f06cb0580b6c635eac1c8941f6",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCCGeneral.Silent": {
+  "file": "base/Causal.lean",
+  "line": 86,
+  "kind": "def",
+  "sha256": "41bddc027f9f0e141cd4447809b176acdd8aa7f06cb0580b6c635eac1c8941f6",
+  "axioms": []
+ },
+ "RCCGeneral.noStall": {
+  "file": "base/Causal.lean",
+  "line": 87,
+  "kind": "theorem",
+  "sha256": "41bddc027f9f0e141cd4447809b176acdd8aa7f06cb0580b6c635eac1c8941f6",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCCGeneral.perpetual": {
+  "file": "base/Causal.lean",
+  "line": 116,
+  "kind": "theorem",
+  "sha256": "41bddc027f9f0e141cd4447809b176acdd8aa7f06cb0580b6c635eac1c8941f6",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCCGeneral.commonAction": {
+  "file": "base/Causal.lean",
+  "line": 123,
+  "kind": "theorem",
+  "sha256": "41bddc027f9f0e141cd4447809b176acdd8aa7f06cb0580b6c635eac1c8941f6",
+  "axioms": [
+   "Classical.choice"
+  ]
+ },
+ "RCCGeneral.orderMatters": {
+  "file": "base/Causal.lean",
+  "line": 135,
+  "kind": "theorem",
+  "sha256": "41bddc027f9f0e141cd4447809b176acdd8aa7f06cb0580b6c635eac1c8941f6",
+  "axioms": []
+ },
+ "RCCGeneral.waitGame": {
+  "file": "base/Causal.lean",
+  "line": 144,
+  "kind": "def",
+  "sha256": "41bddc027f9f0e141cd4447809b176acdd8aa7f06cb0580b6c635eac1c8941f6",
+  "axioms": []
+ },
+ "RCCGeneral.safeStall": {
+  "file": "base/Causal.lean",
+  "line": 150,
+  "kind": "theorem",
+  "sha256": "41bddc027f9f0e141cd4447809b176acdd8aa7f06cb0580b6c635eac1c8941f6",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCCGeneral.clock": {
+  "file": "base/Causal.lean",
+  "line": 157,
+  "kind": "def",
+  "sha256": "41bddc027f9f0e141cd4447809b176acdd8aa7f06cb0580b6c635eac1c8941f6",
+  "axioms": []
+ },
+ "RCCGeneral.countdown": {
+  "file": "base/Causal.lean",
+  "line": 163,
+  "kind": "def",
+  "sha256": "41bddc027f9f0e141cd4447809b176acdd8aa7f06cb0580b6c635eac1c8941f6",
+  "axioms": []
+ },
+ "RCCGeneral.clockWins": {
+  "file": "base/Causal.lean",
+  "line": 171,
+  "kind": "theorem",
+  "sha256": "41bddc027f9f0e141cd4447809b176acdd8aa7f06cb0580b6c635eac1c8941f6",
+  "axioms": []
+ },
+ "RCCGeneral.arbitraryDelay": {
+  "file": "base/Causal.lean",
+  "line": 184,
+  "kind": "theorem",
+  "sha256": "41bddc027f9f0e141cd4447809b176acdd8aa7f06cb0580b6c635eac1c8941f6",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "RCCGeneral.noUniformLift": {
+  "file": "base/Causal.lean",
+  "line": 206,
+  "kind": "theorem",
+  "sha256": "41bddc027f9f0e141cd4447809b176acdd8aa7f06cb0580b6c635eac1c8941f6",
+  "axioms": []
+ },
+ "Review.Model": {
+  "file": "base/Gate.lean",
+  "line": 4,
+  "kind": "structure",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": []
+ },
+ "Review.Model.Can": {
+  "file": "base/Gate.lean",
+  "line": 12,
+  "kind": "def",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": []
+ },
+ "Review.Model.Sound": {
+  "file": "base/Gate.lean",
+  "line": 13,
+  "kind": "def",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": []
+ },
+ "Review.Model.Complete": {
+  "file": "base/Gate.lean",
+  "line": 14,
+  "kind": "def",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": []
+ },
+ "Review.Model.must": {
+  "file": "base/Gate.lean",
+  "line": 15,
+  "kind": "def",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": []
+ },
+ "Review.Model.Exact": {
+  "file": "base/Gate.lean",
+  "line": 16,
+  "kind": "def",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": []
+ },
+ "Review.Model.safe": {
+  "file": "base/Gate.lean",
+  "line": 17,
+  "kind": "theorem",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": []
+ },
+ "Review.Model.maximal": {
+  "file": "base/Gate.lean",
+  "line": 18,
+  "kind": "theorem",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": []
+ },
+ "Review.Model.Clash": {
+  "file": "base/Gate.lean",
+  "line": 21,
+  "kind": "def",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": []
+ },
+ "Review.Model.overlap": {
+  "file": "base/Gate.lean",
+  "line": 23,
+  "kind": "theorem",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Review.Model.criterion": {
+  "file": "base/Gate.lean",
+  "line": 35,
+  "kind": "theorem",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Review.Model.augment": {
+  "file": "base/Gate.lean",
+  "line": 44,
+  "kind": "def",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": []
+ },
+ "Review.Model.audits": {
+  "file": "base/Gate.lean",
+  "line": 47,
+  "kind": "theorem",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Review.Model.silent": {
+  "file": "base/Gate.lean",
+  "line": 61,
+  "kind": "theorem",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Review.panel": {
+  "file": "base/Gate.lean",
+  "line": 69,
+  "kind": "def",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": []
+ },
+ "Review.majority": {
+  "file": "base/Gate.lean",
+  "line": 72,
+  "kind": "def",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Review.fixed": {
+  "file": "base/Gate.lean",
+  "line": 74,
+  "kind": "theorem",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Review.mobileFails": {
+  "file": "base/Gate.lean",
+  "line": 95,
+  "kind": "theorem",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Review.totalCapture": {
+  "file": "base/Gate.lean",
+  "line": 99,
+  "kind": "theorem",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": []
+ },
+ "Review.Process": {
+  "file": "base/Gate.lean",
+  "line": 117,
+  "kind": "structure",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": []
+ },
+ "Review.Process.Fits": {
+  "file": "base/Gate.lean",
+  "line": 126,
+  "kind": "def",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": []
+ },
+ "Review.Process.game": {
+  "file": "base/Gate.lean",
+  "line": 128,
+  "kind": "def",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": []
+ },
+ "Review.Process.deployed": {
+  "file": "base/Gate.lean",
+  "line": 134,
+  "kind": "theorem",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": []
+ },
+ "Review.Process.progress": {
+  "file": "base/Gate.lean",
+  "line": 137,
+  "kind": "theorem",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Review.Process.trap": {
+  "file": "base/Gate.lean",
+  "line": 142,
+  "kind": "theorem",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": []
+ },
+ "Review.rotating": {
+  "file": "base/Gate.lean",
+  "line": 163,
+  "kind": "theorem",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": []
+ },
+ "Review.unanimous": {
+  "file": "base/Gate.lean",
+  "line": 170,
+  "kind": "theorem",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": []
+ },
+ "Review.bypass": {
+  "file": "base/Gate.lean",
+  "line": 175,
+  "kind": "theorem",
+  "sha256": "34626660f066ac8446c574ee2543c9673d43bcced536d54135619700c680f4ec",
+  "axioms": []
+ },
+ "Joint.Arena": {
+  "file": "base/Fusion.lean",
+  "line": 9,
+  "kind": "structure",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": []
+ },
+ "Joint.Arena.Rule": {
+  "file": "base/Fusion.lean",
+  "line": 22,
+  "kind": "abbrev",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": []
+ },
+ "Joint.Arena.active": {
+  "file": "base/Fusion.lean",
+  "line": 23,
+  "kind": "def",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": []
+ },
+ "Joint.Arena.channel": {
+  "file": "base/Fusion.lean",
+  "line": 24,
+  "kind": "def",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": []
+ },
+ "Joint.Arena.report": {
+  "file": "base/Fusion.lean",
+  "line": 26,
+  "kind": "def",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": []
+ },
+ "Joint.Arena.game": {
+  "file": "base/Fusion.lean",
+  "line": 27,
+  "kind": "def",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": []
+ },
+ "Joint.Arena.fits": {
+  "file": "base/Fusion.lean",
+  "line": 36,
+  "kind": "def",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": []
+ },
+ "Joint.Arena.relevant": {
+  "file": "base/Fusion.lean",
+  "line": 37,
+  "kind": "def",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": []
+ },
+ "Joint.Arena.check": {
+  "file": "base/Fusion.lean",
+  "line": 38,
+  "kind": "def",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": []
+ },
+ "Joint.Arena.mustTake": {
+  "file": "base/Fusion.lean",
+  "line": 40,
+  "kind": "def",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": []
+ },
+ "Joint.Arena.mustSkip": {
+  "file": "base/Fusion.lean",
+  "line": 42,
+  "kind": "def",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": []
+ },
+ "Joint.Arena.separate": {
+  "file": "base/Fusion.lean",
+  "line": 44,
+  "kind": "def",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": []
+ },
+ "Joint.Arena.freeOK": {
+  "file": "base/Fusion.lean",
+  "line": 47,
+  "kind": "def",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": []
+ },
+ "Joint.Arena.offered": {
+  "file": "base/Fusion.lean",
+  "line": 48,
+  "kind": "def",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": []
+ },
+ "Joint.Arena.disciplined": {
+  "file": "base/Fusion.lean",
+  "line": 50,
+  "kind": "def",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": []
+ },
+ "Joint.Arena.biggest": {
+  "file": "base/Fusion.lean",
+  "line": 52,
+  "kind": "def",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": []
+ },
+ "Joint.Arena.noClash": {
+  "file": "base/Fusion.lean",
+  "line": 54,
+  "kind": "theorem",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Joint.Arena.greatest": {
+  "file": "base/Fusion.lean",
+  "line": 64,
+  "kind": "theorem",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": []
+ },
+ "Joint.Arena.synthesize": {
+  "file": "base/Fusion.lean",
+  "line": 70,
+  "kind": "theorem",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Joint.Arena.eliminate": {
+  "file": "base/Fusion.lean",
+  "line": 84,
+  "kind": "theorem",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Joint.Arena.liveIff": {
+  "file": "base/Fusion.lean",
+  "line": 91,
+  "kind": "theorem",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Joint.Arena.Witness": {
+  "file": "base/Fusion.lean",
+  "line": 105,
+  "kind": "structure",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": []
+ },
+ "Joint.Arena.fromCert": {
+  "file": "base/Fusion.lean",
+  "line": 114,
+  "kind": "theorem",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Joint.Arena.toCert": {
+  "file": "base/Fusion.lean",
+  "line": 125,
+  "kind": "theorem",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Joint.Arena.exact": {
+  "file": "base/Fusion.lean",
+  "line": 134,
+  "kind": "theorem",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Joint.Arena.growth": {
+  "file": "base/Fusion.lean",
+  "line": 142,
+  "kind": "theorem",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Joint.Arena.refineBy": {
+  "file": "base/Fusion.lean",
+  "line": 153,
+  "kind": "def",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": []
+ },
+ "Joint.Arena.hits": {
+  "file": "base/Fusion.lean",
+  "line": 157,
+  "kind": "def",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": []
+ },
+ "Joint.Arena.covering": {
+  "file": "base/Fusion.lean",
+  "line": 161,
+  "kind": "theorem",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Joint.Arena.Frame": {
+  "file": "base/Fusion.lean",
+  "line": 174,
+  "kind": "structure",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": []
+ },
+ "Joint.Arena.withTests": {
+  "file": "base/Fusion.lean",
+  "line": 182,
+  "kind": "theorem",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Joint.Arena.auditLaw": {
+  "file": "base/Fusion.lean",
+  "line": 193,
+  "kind": "theorem",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Joint.Arena.growthAuditLaw": {
+  "file": "base/Fusion.lean",
+  "line": 199,
+  "kind": "theorem",
+  "sha256": "534f833e1085a7d096c0d14e83751506cd682b423efa230c76e4c9bcca4f3647",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Mixed.allowed": {
+  "file": "base/Mixed.lean",
+  "line": 4,
+  "kind": "def",
+  "sha256": "192edee1cdec6eb1b7ed80cbb81a8c623740c563e63707be8c95225043fe548e",
+  "axioms": []
+ },
+ "Mixed.panel": {
+  "file": "base/Mixed.lean",
+  "line": 10,
+  "kind": "def",
+  "sha256": "192edee1cdec6eb1b7ed80cbb81a8c623740c563e63707be8c95225043fe548e",
+  "axioms": []
+ },
+ "Mixed.split": {
+  "file": "base/Mixed.lean",
+  "line": 12,
+  "kind": "theorem",
+  "sha256": "192edee1cdec6eb1b7ed80cbb81a8c623740c563e63707be8c95225043fe548e",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Mixed.cover": {
+  "file": "base/Mixed.lean",
+  "line": 16,
+  "kind": "theorem",
+  "sha256": "192edee1cdec6eb1b7ed80cbb81a8c623740c563e63707be8c95225043fe548e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Mixed.combined": {
+  "file": "base/Mixed.lean",
+  "line": 51,
+  "kind": "theorem",
+  "sha256": "192edee1cdec6eb1b7ed80cbb81a8c623740c563e63707be8c95225043fe548e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Mixed.threshold": {
+  "file": "base/Mixed.lean",
+  "line": 56,
+  "kind": "theorem",
+  "sha256": "192edee1cdec6eb1b7ed80cbb81a8c623740c563e63707be8c95225043fe548e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Trust.Goal": {
+  "file": "base/JointTrust.lean",
+  "line": 10,
+  "kind": "structure",
+  "sha256": "bf69ab7dc42f800b0a31624df4e1487087f65af4358810fcaf1bf2f137c95e3f",
+  "axioms": []
+ },
+ "Trust.Flow": {
+  "file": "base/JointTrust.lean",
+  "line": 19,
+  "kind": "abbrev",
+  "sha256": "bf69ab7dc42f800b0a31624df4e1487087f65af4358810fcaf1bf2f137c95e3f",
+  "axioms": []
+ },
+ "Trust.Node": {
+  "file": "base/JointTrust.lean",
+  "line": 20,
+  "kind": "abbrev",
+  "sha256": "bf69ab7dc42f800b0a31624df4e1487087f65af4358810fcaf1bf2f137c95e3f",
+  "axioms": []
+ },
+ "Trust.Move": {
+  "file": "base/JointTrust.lean",
+  "line": 22,
+  "kind": "inductive",
+  "sha256": "bf69ab7dc42f800b0a31624df4e1487087f65af4358810fcaf1bf2f137c95e3f",
+  "axioms": []
+ },
+ "Trust.Goal.starts": {
+  "file": "base/JointTrust.lean",
+  "line": 28,
+  "kind": "def",
+  "sha256": "bf69ab7dc42f800b0a31624df4e1487087f65af4358810fcaf1bf2f137c95e3f",
+  "axioms": []
+ },
+ "Trust.Goal.reachable": {
+  "file": "base/JointTrust.lean",
+  "line": 29,
+  "kind": "def",
+  "sha256": "bf69ab7dc42f800b0a31624df4e1487087f65af4358810fcaf1bf2f137c95e3f",
+  "axioms": []
+ },
+ "Trust.Goal.fee": {
+  "file": "base/JointTrust.lean",
+  "line": 30,
+  "kind": "def",
+  "sha256": "bf69ab7dc42f800b0a31624df4e1487087f65af4358810fcaf1bf2f137c95e3f",
+  "axioms": []
+ },
+ "Trust.Goal.bill": {
+  "file": "base/JointTrust.lean",
+  "line": 32,
+  "kind": "def",
+  "sha256": "bf69ab7dc42f800b0a31624df4e1487087f65af4358810fcaf1bf2f137c95e3f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Trust.Goal.gain": {
+  "file": "base/JointTrust.lean",
+  "line": 33,
+  "kind": "def",
+  "sha256": "bf69ab7dc42f800b0a31624df4e1487087f65af4358810fcaf1bf2f137c95e3f",
+  "axioms": []
+ },
+ "Trust.Goal.rules": {
+  "file": "base/JointTrust.lean",
+  "line": 34,
+  "kind": "def",
+  "sha256": "bf69ab7dc42f800b0a31624df4e1487087f65af4358810fcaf1bf2f137c95e3f",
+  "axioms": []
+ },
+ "Trust.Goal.Holds": {
+  "file": "base/JointTrust.lean",
+  "line": 42,
+  "kind": "structure",
+  "sha256": "bf69ab7dc42f800b0a31624df4e1487087f65af4358810fcaf1bf2f137c95e3f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Trust.Goal.Cert": {
+  "file": "base/JointTrust.lean",
+  "line": 49,
+  "kind": "structure",
+  "sha256": "bf69ab7dc42f800b0a31624df4e1487087f65af4358810fcaf1bf2f137c95e3f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Trust.Goal.normal": {
+  "file": "base/JointTrust.lean",
+  "line": 57,
+  "kind": "theorem",
+  "sha256": "bf69ab7dc42f800b0a31624df4e1487087f65af4358810fcaf1bf2f137c95e3f",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Trust.Goal.extract": {
+  "file": "base/JointTrust.lean",
+  "line": 78,
+  "kind": "theorem",
+  "sha256": "bf69ab7dc42f800b0a31624df4e1487087f65af4358810fcaf1bf2f137c95e3f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Trust.Goal.implement": {
+  "file": "base/JointTrust.lean",
+  "line": 96,
+  "kind": "theorem",
+  "sha256": "bf69ab7dc42f800b0a31624df4e1487087f65af4358810fcaf1bf2f137c95e3f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Trust.Goal.law": {
+  "file": "base/JointTrust.lean",
+  "line": 115,
+  "kind": "theorem",
+  "sha256": "bf69ab7dc42f800b0a31624df4e1487087f65af4358810fcaf1bf2f137c95e3f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Trust.Goal.stop": {
+  "file": "base/JointTrust.lean",
+  "line": 118,
+  "kind": "theorem",
+  "sha256": "bf69ab7dc42f800b0a31624df4e1487087f65af4358810fcaf1bf2f137c95e3f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Trust.Goal.Common": {
+  "file": "base/JointTrust.lean",
+  "line": 161,
+  "kind": "inductive",
+  "sha256": "bf69ab7dc42f800b0a31624df4e1487087f65af4358810fcaf1bf2f137c95e3f",
+  "axioms": []
+ },
+ "Trust.Goal.divergence": {
+  "file": "base/JointTrust.lean",
+  "line": 165,
+  "kind": "theorem",
+  "sha256": "bf69ab7dc42f800b0a31624df4e1487087f65af4358810fcaf1bf2f137c95e3f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Coverage.System": {
+  "file": "base/Coverage.lean",
+  "line": 9,
+  "kind": "structure",
+  "sha256": "d86549245743b4a54953d2ea581f6bfca754675b1a3d42bf971b47729d13039e",
+  "axioms": []
+ },
+ "Coverage.node": {
+  "file": "base/Coverage.lean",
+  "line": 13,
+  "kind": "def",
+  "sha256": "d86549245743b4a54953d2ea581f6bfca754675b1a3d42bf971b47729d13039e",
+  "axioms": []
+ },
+ "Coverage.Covers": {
+  "file": "base/Coverage.lean",
+  "line": 16,
+  "kind": "structure",
+  "sha256": "d86549245743b4a54953d2ea581f6bfca754675b1a3d42bf971b47729d13039e",
+  "axioms": []
+ },
+ "Coverage.Covers.image": {
+  "file": "base/Coverage.lean",
+  "line": 33,
+  "kind": "theorem",
+  "sha256": "d86549245743b4a54953d2ea581f6bfca754675b1a3d42bf971b47729d13039e",
+  "axioms": []
+ },
+ "Coverage.Covers.compose": {
+  "file": "base/Coverage.lean",
+  "line": 42,
+  "kind": "theorem",
+  "sha256": "d86549245743b4a54953d2ea581f6bfca754675b1a3d42bf971b47729d13039e",
+  "axioms": []
+ },
+ "Coverage.Covers.charged": {
+  "file": "base/Coverage.lean",
+  "line": 58,
+  "kind": "theorem",
+  "sha256": "d86549245743b4a54953d2ea581f6bfca754675b1a3d42bf971b47729d13039e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Coverage.Covers.transfer": {
+  "file": "base/Coverage.lean",
+  "line": 73,
+  "kind": "theorem",
+  "sha256": "d86549245743b4a54953d2ea581f6bfca754675b1a3d42bf971b47729d13039e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Coverage.factors": {
+  "file": "base/Coverage.lean",
+  "line": 116,
+  "kind": "theorem",
+  "sha256": "d86549245743b4a54953d2ea581f6bfca754675b1a3d42bf971b47729d13039e",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Residual.step": {
+  "file": "base/Residual.lean",
+  "line": 7,
+  "kind": "def",
+  "sha256": "4545085014a8306a603ebd698eaddb4c02164fcd050fddd57c9cb839402dcd0d",
+  "axioms": []
+ },
+ "Residual.front": {
+  "file": "base/Residual.lean",
+  "line": 8,
+  "kind": "def",
+  "sha256": "4545085014a8306a603ebd698eaddb4c02164fcd050fddd57c9cb839402dcd0d",
+  "axioms": []
+ },
+ "Residual.frontPass": {
+  "file": "base/Residual.lean",
+  "line": 12,
+  "kind": "theorem",
+  "sha256": "4545085014a8306a603ebd698eaddb4c02164fcd050fddd57c9cb839402dcd0d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Residual.State": {
+  "file": "base/Residual.lean",
+  "line": 47,
+  "kind": "abbrev",
+  "sha256": "4545085014a8306a603ebd698eaddb4c02164fcd050fddd57c9cb839402dcd0d",
+  "axioms": []
+ },
+ "Residual.live": {
+  "file": "base/Residual.lean",
+  "line": 48,
+  "kind": "def",
+  "sha256": "4545085014a8306a603ebd698eaddb4c02164fcd050fddd57c9cb839402dcd0d",
+  "axioms": []
+ },
+ "Residual.dark": {
+  "file": "base/Residual.lean",
+  "line": 49,
+  "kind": "def",
+  "sha256": "4545085014a8306a603ebd698eaddb4c02164fcd050fddd57c9cb839402dcd0d",
+  "axioms": []
+ },
+ "Residual.fine": {
+  "file": "base/Residual.lean",
+  "line": 50,
+  "kind": "def",
+  "sha256": "4545085014a8306a603ebd698eaddb4c02164fcd050fddd57c9cb839402dcd0d",
+  "axioms": []
+ },
+ "Residual.projects": {
+  "file": "base/Residual.lean",
+  "line": 57,
+  "kind": "theorem",
+  "sha256": "4545085014a8306a603ebd698eaddb4c02164fcd050fddd57c9cb839402dcd0d",
+  "axioms": []
+ },
+ "Residual.realizes": {
+  "file": "base/Residual.lean",
+  "line": 58,
+  "kind": "theorem",
+  "sha256": "4545085014a8306a603ebd698eaddb4c02164fcd050fddd57c9cb839402dcd0d",
+  "axioms": []
+ },
+ "Residual.trace": {
+  "file": "base/Residual.lean",
+  "line": 64,
+  "kind": "def",
+  "sha256": "4545085014a8306a603ebd698eaddb4c02164fcd050fddd57c9cb839402dcd0d",
+  "axioms": []
+ },
+ "Residual.sameTraces": {
+  "file": "base/Residual.lean",
+  "line": 66,
+  "kind": "theorem",
+  "sha256": "4545085014a8306a603ebd698eaddb4c02164fcd050fddd57c9cb839402dcd0d",
+  "axioms": []
+ },
+ "Residual.coverage": {
+  "file": "base/Residual.lean",
+  "line": 79,
+  "kind": "theorem",
+  "sha256": "4545085014a8306a603ebd698eaddb4c02164fcd050fddd57c9cb839402dcd0d",
+  "axioms": []
+ },
+ "Residual.reaches": {
+  "file": "base/Residual.lean",
+  "line": 99,
+  "kind": "theorem",
+  "sha256": "4545085014a8306a603ebd698eaddb4c02164fcd050fddd57c9cb839402dcd0d",
+  "axioms": []
+ },
+ "Residual.arbitrarilyLate": {
+  "file": "base/Residual.lean",
+  "line": 104,
+  "kind": "theorem",
+  "sha256": "4545085014a8306a603ebd698eaddb4c02164fcd050fddd57c9cb839402dcd0d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Residual.exact": {
+  "file": "base/Residual.lean",
+  "line": 116,
+  "kind": "theorem",
+  "sha256": "4545085014a8306a603ebd698eaddb4c02164fcd050fddd57c9cb839402dcd0d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Residual.hidden": {
+  "file": "base/Residual.lean",
+  "line": 118,
+  "kind": "theorem",
+  "sha256": "4545085014a8306a603ebd698eaddb4c02164fcd050fddd57c9cb839402dcd0d",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Drift.Mode": {
+  "file": "base/Tracking.lean",
+  "line": 7,
+  "kind": "abbrev",
+  "sha256": "98e1f55922d30efc795e9ca4da544108c557e05782ceb9cd36b036aefca30ac8",
+  "axioms": []
+ },
+ "Drift.World": {
+  "file": "base/Tracking.lean",
+  "line": 8,
+  "kind": "abbrev",
+  "sha256": "98e1f55922d30efc795e9ca4da544108c557e05782ceb9cd36b036aefca30ac8",
+  "axioms": []
+ },
+ "Drift.Policy": {
+  "file": "base/Tracking.lean",
+  "line": 9,
+  "kind": "abbrev",
+  "sha256": "98e1f55922d30efc795e9ca4da544108c557e05782ceb9cd36b036aefca30ac8",
+  "axioms": []
+ },
+ "Drift.log": {
+  "file": "base/Tracking.lean",
+  "line": 11,
+  "kind": "def",
+  "sha256": "98e1f55922d30efc795e9ca4da544108c557e05782ceb9cd36b036aefca30ac8",
+  "axioms": []
+ },
+ "Drift.wins": {
+  "file": "base/Tracking.lean",
+  "line": 15,
+  "kind": "def",
+  "sha256": "98e1f55922d30efc795e9ca4da544108c557e05782ceb9cd36b036aefca30ac8",
+  "axioms": []
+ },
+ "Drift.misses": {
+  "file": "base/Tracking.lean",
+  "line": 16,
+  "kind": "def",
+  "sha256": "98e1f55922d30efc795e9ca4da544108c557e05782ceb9cd36b036aefca30ac8",
+  "axioms": []
+ },
+ "Drift.switches": {
+  "file": "base/Tracking.lean",
+  "line": 17,
+  "kind": "def",
+  "sha256": "98e1f55922d30efc795e9ca4da544108c557e05782ceb9cd36b036aefca30ac8",
+  "axioms": []
+ },
+ "Drift.Allowed": {
+  "file": "base/Tracking.lean",
+  "line": 21,
+  "kind": "def",
+  "sha256": "98e1f55922d30efc795e9ca4da544108c557e05782ceb9cd36b036aefca30ac8",
+  "axioms": []
+ },
+ "Drift.Rising": {
+  "file": "base/Tracking.lean",
+  "line": 22,
+  "kind": "def",
+  "sha256": "98e1f55922d30efc795e9ca4da544108c557e05782ceb9cd36b036aefca30ac8",
+  "axioms": []
+ },
+ "Drift.reaches": {
+  "file": "base/Tracking.lean",
+  "line": 23,
+  "kind": "def",
+  "sha256": "98e1f55922d30efc795e9ca4da544108c557e05782ceb9cd36b036aefca30ac8",
+  "axioms": []
+ },
+ "Drift.progresses": {
+  "file": "base/Tracking.lean",
+  "line": 25,
+  "kind": "def",
+  "sha256": "98e1f55922d30efc795e9ca4da544108c557e05782ceb9cd36b036aefca30ac8",
+  "axioms": []
+ },
+ "Drift.paid": {
+  "file": "base/Tracking.lean",
+  "line": 27,
+  "kind": "def",
+  "sha256": "98e1f55922d30efc795e9ca4da544108c557e05782ceb9cd36b036aefca30ac8",
+  "axioms": []
+ },
+ "Drift.prefixOnly": {
+  "file": "base/Tracking.lean",
+  "line": 30,
+  "kind": "theorem",
+  "sha256": "98e1f55922d30efc795e9ca4da544108c557e05782ceb9cd36b036aefca30ac8",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.constant": {
+  "file": "base/Tracking.lean",
+  "line": 36,
+  "kind": "theorem",
+  "sha256": "98e1f55922d30efc795e9ca4da544108c557e05782ceb9cd36b036aefca30ac8",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.outcome": {
+  "file": "base/Tracking.lean",
+  "line": 45,
+  "kind": "theorem",
+  "sha256": "98e1f55922d30efc795e9ca4da544108c557e05782ceb9cd36b036aefca30ac8",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.total": {
+  "file": "base/Tracking.lean",
+  "line": 50,
+  "kind": "theorem",
+  "sha256": "98e1f55922d30efc795e9ca4da544108c557e05782ceb9cd36b036aefca30ac8",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.up": {
+  "file": "base/Tracking.lean",
+  "line": 54,
+  "kind": "theorem",
+  "sha256": "98e1f55922d30efc795e9ca4da544108c557e05782ceb9cd36b036aefca30ac8",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.track": {
+  "file": "base/Tracking.lean",
+  "line": 60,
+  "kind": "def",
+  "sha256": "98e1f55922d30efc795e9ca4da544108c557e05782ceb9cd36b036aefca30ac8",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.gap": {
+  "file": "base/Tracking.lean",
+  "line": 62,
+  "kind": "def",
+  "sha256": "98e1f55922d30efc795e9ca4da544108c557e05782ceb9cd36b036aefca30ac8",
+  "axioms": []
+ },
+ "Drift.range": {
+  "file": "base/Tracking.lean",
+  "line": 63,
+  "kind": "theorem",
+  "sha256": "98e1f55922d30efc795e9ca4da544108c557e05782ceb9cd36b036aefca30ac8",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.advances": {
+  "file": "base/Tracking.lean",
+  "line": 64,
+  "kind": "theorem",
+  "sha256": "98e1f55922d30efc795e9ca4da544108c557e05782ceb9cd36b036aefca30ac8",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.single": {
+  "file": "base/Tracking.lean",
+  "line": 80,
+  "kind": "theorem",
+  "sha256": "98e1f55922d30efc795e9ca4da544108c557e05782ceb9cd36b036aefca30ac8",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.potential": {
+  "file": "base/Tracking.lean",
+  "line": 94,
+  "kind": "theorem",
+  "sha256": "98e1f55922d30efc795e9ca4da544108c557e05782ceb9cd36b036aefca30ac8",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.upper": {
+  "file": "base/Tracking.lean",
+  "line": 109,
+  "kind": "theorem",
+  "sha256": "98e1f55922d30efc795e9ca4da544108c557e05782ceb9cd36b036aefca30ac8",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.spare": {
+  "file": "base/Opponent.lean",
+  "line": 5,
+  "kind": "theorem",
+  "sha256": "6367b179109b41af178d05c64a7d0e1d48adcc057d207497af26363a2315752d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.hole": {
+  "file": "base/Opponent.lean",
+  "line": 18,
+  "kind": "theorem",
+  "sha256": "6367b179109b41af178d05c64a7d0e1d48adcc057d207497af26363a2315752d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.avoid": {
+  "file": "base/Opponent.lean",
+  "line": 24,
+  "kind": "def",
+  "sha256": "6367b179109b41af178d05c64a7d0e1d48adcc057d207497af26363a2315752d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.avoidSpec": {
+  "file": "base/Opponent.lean",
+  "line": 25,
+  "kind": "theorem",
+  "sha256": "6367b179109b41af178d05c64a7d0e1d48adcc057d207497af26363a2315752d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.first": {
+  "file": "base/Opponent.lean",
+  "line": 28,
+  "kind": "def",
+  "sha256": "6367b179109b41af178d05c64a7d0e1d48adcc057d207497af26363a2315752d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.flat": {
+  "file": "base/Opponent.lean",
+  "line": 29,
+  "kind": "def",
+  "sha256": "6367b179109b41af178d05c64a7d0e1d48adcc057d207497af26363a2315752d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.opening": {
+  "file": "base/Opponent.lean",
+  "line": 30,
+  "kind": "theorem",
+  "sha256": "6367b179109b41af178d05c64a7d0e1d48adcc057d207497af26363a2315752d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.warm": {
+  "file": "base/Opponent.lean",
+  "line": 38,
+  "kind": "theorem",
+  "sha256": "6367b179109b41af178d05c64a7d0e1d48adcc057d207497af26363a2315752d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.transcript": {
+  "file": "base/Opponent.lean",
+  "line": 51,
+  "kind": "def",
+  "sha256": "6367b179109b41af178d05c64a7d0e1d48adcc057d207497af26363a2315752d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.block": {
+  "file": "base/Opponent.lean",
+  "line": 53,
+  "kind": "def",
+  "sha256": "6367b179109b41af178d05c64a7d0e1d48adcc057d207497af26363a2315752d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.epoch": {
+  "file": "base/Opponent.lean",
+  "line": 55,
+  "kind": "def",
+  "sha256": "6367b179109b41af178d05c64a7d0e1d48adcc057d207497af26363a2315752d",
+  "axioms": []
+ },
+ "Drift.path": {
+  "file": "base/Opponent.lean",
+  "line": 56,
+  "kind": "def",
+  "sha256": "6367b179109b41af178d05c64a7d0e1d48adcc057d207497af26363a2315752d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.epochMono": {
+  "file": "base/Opponent.lean",
+  "line": 58,
+  "kind": "theorem",
+  "sha256": "6367b179109b41af178d05c64a7d0e1d48adcc057d207497af26363a2315752d",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.legalPath": {
+  "file": "base/Opponent.lean",
+  "line": 69,
+  "kind": "theorem",
+  "sha256": "6367b179109b41af178d05c64a7d0e1d48adcc057d207497af26363a2315752d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.initialPart": {
+  "file": "base/Opponent.lean",
+  "line": 88,
+  "kind": "theorem",
+  "sha256": "6367b179109b41af178d05c64a7d0e1d48adcc057d207497af26363a2315752d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.evades": {
+  "file": "base/Opponent.lean",
+  "line": 97,
+  "kind": "theorem",
+  "sha256": "6367b179109b41af178d05c64a7d0e1d48adcc057d207497af26363a2315752d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.reproduce": {
+  "file": "base/Opponent.lean",
+  "line": 115,
+  "kind": "theorem",
+  "sha256": "6367b179109b41af178d05c64a7d0e1d48adcc057d207497af26363a2315752d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.hard": {
+  "file": "base/Opponent.lean",
+  "line": 127,
+  "kind": "theorem",
+  "sha256": "6367b179109b41af178d05c64a7d0e1d48adcc057d207497af26363a2315752d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.cut": {
+  "file": "base/Frontier.lean",
+  "line": 5,
+  "kind": "def",
+  "sha256": "901149ed8e151c535b682061d68db52499d65752ea9d08ba522bfe51f5c5d749",
+  "axioms": []
+ },
+ "Drift.slack": {
+  "file": "base/Frontier.lean",
+  "line": 6,
+  "kind": "def",
+  "sha256": "901149ed8e151c535b682061d68db52499d65752ea9d08ba522bfe51f5c5d749",
+  "axioms": []
+ },
+ "Drift.reserve": {
+  "file": "base/Frontier.lean",
+  "line": 7,
+  "kind": "def",
+  "sha256": "901149ed8e151c535b682061d68db52499d65752ea9d08ba522bfe51f5c5d749",
+  "axioms": []
+ },
+ "Drift.attainable": {
+  "file": "base/Frontier.lean",
+  "line": 9,
+  "kind": "theorem",
+  "sha256": "901149ed8e151c535b682061d68db52499d65752ea9d08ba522bfe51f5c5d749",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.exactDeadline": {
+  "file": "base/Frontier.lean",
+  "line": 18,
+  "kind": "theorem",
+  "sha256": "901149ed8e151c535b682061d68db52499d65752ea9d08ba522bfe51f5c5d749",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.exactGrowth": {
+  "file": "base/Frontier.lean",
+  "line": 33,
+  "kind": "theorem",
+  "sha256": "901149ed8e151c535b682061d68db52499d65752ea9d08ba522bfe51f5c5d749",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.forcedLoss": {
+  "file": "base/Frontier.lean",
+  "line": 49,
+  "kind": "theorem",
+  "sha256": "901149ed8e151c535b682061d68db52499d65752ea9d08ba522bfe51f5c5d749",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.exactHarm": {
+  "file": "base/Frontier.lean",
+  "line": 64,
+  "kind": "theorem",
+  "sha256": "901149ed8e151c535b682061d68db52499d65752ea9d08ba522bfe51f5c5d749",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.joint": {
+  "file": "base/Frontier.lean",
+  "line": 73,
+  "kind": "theorem",
+  "sha256": "901149ed8e151c535b682061d68db52499d65752ea9d08ba522bfe51f5c5d749",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.uniformDeadline": {
+  "file": "base/Frontier.lean",
+  "line": 85,
+  "kind": "theorem",
+  "sha256": "901149ed8e151c535b682061d68db52499d65752ea9d08ba522bfe51f5c5d749",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.fixed": {
+  "file": "base/Frontier.lean",
+  "line": 99,
+  "kind": "theorem",
+  "sha256": "901149ed8e151c535b682061d68db52499d65752ea9d08ba522bfe51f5c5d749",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Authority.Plant": {
+  "file": "base/Authority.lean",
+  "line": 5,
+  "kind": "structure",
+  "sha256": "720a4152c638d6d1a1222437297f148f6de1fcccdeb2e99e42ad09777093a77f",
+  "axioms": []
+ },
+ "Authority.Plant.step": {
+  "file": "base/Authority.lean",
+  "line": 20,
+  "kind": "def",
+  "sha256": "720a4152c638d6d1a1222437297f148f6de1fcccdeb2e99e42ad09777093a77f",
+  "axioms": []
+ },
+ "Authority.Plant.normal": {
+  "file": "base/Authority.lean",
+  "line": 21,
+  "kind": "def",
+  "sha256": "720a4152c638d6d1a1222437297f148f6de1fcccdeb2e99e42ad09777093a77f",
+  "axioms": []
+ },
+ "Authority.Plant.emergency": {
+  "file": "base/Authority.lean",
+  "line": 22,
+  "kind": "def",
+  "sha256": "720a4152c638d6d1a1222437297f148f6de1fcccdeb2e99e42ad09777093a77f",
+  "axioms": []
+ },
+ "Authority.Plant.tick": {
+  "file": "base/Authority.lean",
+  "line": 24,
+  "kind": "def",
+  "sha256": "720a4152c638d6d1a1222437297f148f6de1fcccdeb2e99e42ad09777093a77f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Authority.Plant.rise": {
+  "file": "base/Authority.lean",
+  "line": 25,
+  "kind": "def",
+  "sha256": "720a4152c638d6d1a1222437297f148f6de1fcccdeb2e99e42ad09777093a77f",
+  "axioms": []
+ },
+ "Authority.Plant.Wins": {
+  "file": "base/Authority.lean",
+  "line": 26,
+  "kind": "structure",
+  "sha256": "720a4152c638d6d1a1222437297f148f6de1fcccdeb2e99e42ad09777093a77f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Authority.Plant.halts": {
+  "file": "base/Authority.lean",
+  "line": 35,
+  "kind": "theorem",
+  "sha256": "720a4152c638d6d1a1222437297f148f6de1fcccdeb2e99e42ad09777093a77f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Authority.Plant.Cert": {
+  "file": "base/Authority.lean",
+  "line": 51,
+  "kind": "structure",
+  "sha256": "720a4152c638d6d1a1222437297f148f6de1fcccdeb2e99e42ad09777093a77f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Authority.Plant.exactStructure": {
+  "file": "base/Authority.lean",
+  "line": 64,
+  "kind": "theorem",
+  "sha256": "720a4152c638d6d1a1222437297f148f6de1fcccdeb2e99e42ad09777093a77f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Authority.Plant.same": {
+  "file": "base/Cuts.lean",
+  "line": 5,
+  "kind": "def",
+  "sha256": "019c531c4a3bad97891dc7b1c60203e54fc951444305f7618a40d2a6d9fbc8fc",
+  "axioms": []
+ },
+ "Authority.Plant.unitCost": {
+  "file": "base/Cuts.lean",
+  "line": 6,
+  "kind": "def",
+  "sha256": "019c531c4a3bad97891dc7b1c60203e54fc951444305f7618a40d2a6d9fbc8fc",
+  "axioms": []
+ },
+ "Authority.Plant.gap": {
+  "file": "base/Cuts.lean",
+  "line": 7,
+  "kind": "def",
+  "sha256": "019c531c4a3bad97891dc7b1c60203e54fc951444305f7618a40d2a6d9fbc8fc",
+  "axioms": []
+ },
+ "Authority.Plant.separates": {
+  "file": "base/Cuts.lean",
+  "line": 8,
+  "kind": "def",
+  "sha256": "019c531c4a3bad97891dc7b1c60203e54fc951444305f7618a40d2a6d9fbc8fc",
+  "axioms": []
+ },
+ "Authority.Plant.gapIff": {
+  "file": "base/Cuts.lean",
+  "line": 13,
+  "kind": "theorem",
+  "sha256": "019c531c4a3bad97891dc7b1c60203e54fc951444305f7618a40d2a6d9fbc8fc",
+  "axioms": []
+ },
+ "Authority.Plant.progress": {
+  "file": "base/Cuts.lean",
+  "line": 24,
+  "kind": "theorem",
+  "sha256": "019c531c4a3bad97891dc7b1c60203e54fc951444305f7618a40d2a6d9fbc8fc",
+  "axioms": []
+ },
+ "Authority.Plant.sharedPath": {
+  "file": "base/Cuts.lean",
+  "line": 28,
+  "kind": "theorem",
+  "sha256": "019c531c4a3bad97891dc7b1c60203e54fc951444305f7618a40d2a6d9fbc8fc",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Authority.Plant.strictDelay": {
+  "file": "base/Cuts.lean",
+  "line": 38,
+  "kind": "theorem",
+  "sha256": "019c531c4a3bad97891dc7b1c60203e54fc951444305f7618a40d2a6d9fbc8fc",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Authority.Plant.cutBeforeDeadline": {
+  "file": "base/Cuts.lean",
+  "line": 45,
+  "kind": "theorem",
+  "sha256": "019c531c4a3bad97891dc7b1c60203e54fc951444305f7618a40d2a6d9fbc8fc",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Authority.Plant.noInformation": {
+  "file": "base/Cuts.lean",
+  "line": 56,
+  "kind": "theorem",
+  "sha256": "019c531c4a3bad97891dc7b1c60203e54fc951444305f7618a40d2a6d9fbc8fc",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Authority.Plant.noPhysical": {
+  "file": "base/Cuts.lean",
+  "line": 63,
+  "kind": "theorem",
+  "sha256": "019c531c4a3bad97891dc7b1c60203e54fc951444305f7618a40d2a6d9fbc8fc",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Relay.S": {
+  "file": "base/Relay.lean",
+  "line": 4,
+  "kind": "abbrev",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": []
+ },
+ "Relay.update": {
+  "file": "base/Relay.lean",
+  "line": 5,
+  "kind": "def",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": []
+ },
+ "Relay.Channel": {
+  "file": "base/Relay.lean",
+  "line": 7,
+  "kind": "structure",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": []
+ },
+ "Relay.Actuator": {
+  "file": "base/Relay.lean",
+  "line": 11,
+  "kind": "structure",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": []
+ },
+ "Relay.plant": {
+  "file": "base/Relay.lean",
+  "line": 16,
+  "kind": "def",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": []
+ },
+ "Relay.faithful": {
+  "file": "base/Relay.lean",
+  "line": 31,
+  "kind": "def",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": []
+ },
+ "Relay.oneTick": {
+  "file": "base/Relay.lean",
+  "line": 33,
+  "kind": "theorem",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Relay.separate": {
+  "file": "base/Relay.lean",
+  "line": 85,
+  "kind": "theorem",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Relay.votes": {
+  "file": "base/Relay.lean",
+  "line": 111,
+  "kind": "def",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Relay.exactVotes": {
+  "file": "base/Relay.lean",
+  "line": 118,
+  "kind": "theorem",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Relay.bank": {
+  "file": "base/Relay.lean",
+  "line": 128,
+  "kind": "def",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Relay.Can": {
+  "file": "base/Relay.lean",
+  "line": 135,
+  "kind": "def",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Relay.both": {
+  "file": "base/Relay.lean",
+  "line": 137,
+  "kind": "theorem",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Relay.priced": {
+  "file": "base/Relay.lean",
+  "line": 158,
+  "kind": "def",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Relay.price": {
+  "file": "base/Relay.lean",
+  "line": 160,
+  "kind": "theorem",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Relay.zero": {
+  "file": "base/Relay.lean",
+  "line": 170,
+  "kind": "theorem",
+  "sha256": "2ca71518e2d5aafd4581f73144f6d53cfe0f723b7f26f44dde53c007af8d3593",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.Loop.State": {
+  "file": "base/Interlock.lean",
+  "line": 11,
+  "kind": "structure",
+  "sha256": "7e08a7f704589460d744f0b18b195d637a0005a5e2fa30de0a4630c882cf814d",
+  "axioms": []
+ },
+ "Drift.Loop.active": {
+  "file": "base/Interlock.lean",
+  "line": 15,
+  "kind": "def",
+  "sha256": "7e08a7f704589460d744f0b18b195d637a0005a5e2fa30de0a4630c882cf814d",
+  "axioms": []
+ },
+ "Drift.Loop.advance": {
+  "file": "base/Interlock.lean",
+  "line": 16,
+  "kind": "def",
+  "sha256": "7e08a7f704589460d744f0b18b195d637a0005a5e2fa30de0a4630c882cf814d",
+  "axioms": []
+ },
+ "Drift.Loop.ideal": {
+  "file": "base/Interlock.lean",
+  "line": 18,
+  "kind": "def",
+  "sha256": "7e08a7f704589460d744f0b18b195d637a0005a5e2fa30de0a4630c882cf814d",
+  "axioms": []
+ },
+ "Drift.Loop.price": {
+  "file": "base/Interlock.lean",
+  "line": 21,
+  "kind": "def",
+  "sha256": "7e08a7f704589460d744f0b18b195d637a0005a5e2fa30de0a4630c882cf814d",
+  "axioms": []
+ },
+ "Drift.Loop.goal": {
+  "file": "base/Interlock.lean",
+  "line": 22,
+  "kind": "def",
+  "sha256": "7e08a7f704589460d744f0b18b195d637a0005a5e2fa30de0a4630c882cf814d",
+  "axioms": []
+ },
+ "Drift.Loop.real": {
+  "file": "base/Interlock.lean",
+  "line": 32,
+  "kind": "def",
+  "sha256": "7e08a7f704589460d744f0b18b195d637a0005a5e2fa30de0a4630c882cf814d",
+  "axioms": []
+ },
+ "Drift.Loop.identifies": {
+  "file": "base/Interlock.lean",
+  "line": 35,
+  "kind": "theorem",
+  "sha256": "7e08a7f704589460d744f0b18b195d637a0005a5e2fa30de0a4630c882cf814d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.Loop.realizes": {
+  "file": "base/Interlock.lean",
+  "line": 62,
+  "kind": "theorem",
+  "sha256": "7e08a7f704589460d744f0b18b195d637a0005a5e2fa30de0a4630c882cf814d",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.Loop.lower": {
+  "file": "base/Interlock.lean",
+  "line": 75,
+  "kind": "theorem",
+  "sha256": "7e08a7f704589460d744f0b18b195d637a0005a5e2fa30de0a4630c882cf814d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.Loop.enough": {
+  "file": "base/Interlock.lean",
+  "line": 95,
+  "kind": "theorem",
+  "sha256": "7e08a7f704589460d744f0b18b195d637a0005a5e2fa30de0a4630c882cf814d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.Loop.fixed": {
+  "file": "base/Interlock.lean",
+  "line": 181,
+  "kind": "theorem",
+  "sha256": "7e08a7f704589460d744f0b18b195d637a0005a5e2fa30de0a4630c882cf814d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.Loop.possible": {
+  "file": "base/Interlock.lean",
+  "line": 192,
+  "kind": "def",
+  "sha256": "7e08a7f704589460d744f0b18b195d637a0005a5e2fa30de0a4630c882cf814d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.Loop.boundary": {
+  "file": "base/Interlock.lean",
+  "line": 195,
+  "kind": "theorem",
+  "sha256": "7e08a7f704589460d744f0b18b195d637a0005a5e2fa30de0a4630c882cf814d",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.fails": {
+  "file": "base/Recurrence.lean",
+  "line": 4,
+  "kind": "def",
+  "sha256": "6aecc5c3a1ae3a1367e579ce58f431e6b6cd3b28aa09597539211ac187cf81b7",
+  "axioms": []
+ },
+ "Drift.oftenFails": {
+  "file": "base/Recurrence.lean",
+  "line": 5,
+  "kind": "def",
+  "sha256": "6aecc5c3a1ae3a1367e579ce58f431e6b6cd3b28aa09597539211ac187cf81b7",
+  "axioms": []
+ },
+ "Drift.unbounded": {
+  "file": "base/Recurrence.lean",
+  "line": 6,
+  "kind": "def",
+  "sha256": "6aecc5c3a1ae3a1367e579ce58f431e6b6cd3b28aa09597539211ac187cf81b7",
+  "axioms": []
+ },
+ "Drift.other": {
+  "file": "base/Recurrence.lean",
+  "line": 8,
+  "kind": "def",
+  "sha256": "6aecc5c3a1ae3a1367e579ce58f431e6b6cd3b28aa09597539211ac187cf81b7",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.differs": {
+  "file": "base/Recurrence.lean",
+  "line": 10,
+  "kind": "theorem",
+  "sha256": "6aecc5c3a1ae3a1367e579ce58f431e6b6cd3b28aa09597539211ac187cf81b7",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.zeroMode": {
+  "file": "base/Recurrence.lean",
+  "line": 18,
+  "kind": "def",
+  "sha256": "6aecc5c3a1ae3a1367e579ce58f431e6b6cd3b28aa09597539211ac187cf81b7",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.next": {
+  "file": "base/Recurrence.lean",
+  "line": 19,
+  "kind": "def",
+  "sha256": "6aecc5c3a1ae3a1367e579ce58f431e6b6cd3b28aa09597539211ac187cf81b7",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.engine": {
+  "file": "base/Recurrence.lean",
+  "line": 22,
+  "kind": "def",
+  "sha256": "6aecc5c3a1ae3a1367e579ce58f431e6b6cd3b28aa09597539211ac187cf81b7",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.stream": {
+  "file": "base/Recurrence.lean",
+  "line": 28,
+  "kind": "def",
+  "sha256": "6aecc5c3a1ae3a1367e579ce58f431e6b6cd3b28aa09597539211ac187cf81b7",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.replay": {
+  "file": "base/Recurrence.lean",
+  "line": 32,
+  "kind": "theorem",
+  "sha256": "6aecc5c3a1ae3a1367e579ce58f431e6b6cd3b28aa09597539211ac187cf81b7",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.triggers": {
+  "file": "base/Recurrence.lean",
+  "line": 36,
+  "kind": "theorem",
+  "sha256": "6aecc5c3a1ae3a1367e579ce58f431e6b6cd3b28aa09597539211ac187cf81b7",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.stay": {
+  "file": "base/Recurrence.lean",
+  "line": 42,
+  "kind": "theorem",
+  "sha256": "6aecc5c3a1ae3a1367e579ce58f431e6b6cd3b28aa09597539211ac187cf81b7",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.late": {
+  "file": "base/Recurrence.lean",
+  "line": 46,
+  "kind": "theorem",
+  "sha256": "6aecc5c3a1ae3a1367e579ce58f431e6b6cd3b28aa09597539211ac187cf81b7",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.growthStream": {
+  "file": "base/Recurrence.lean",
+  "line": 68,
+  "kind": "theorem",
+  "sha256": "6aecc5c3a1ae3a1367e579ce58f431e6b6cd3b28aa09597539211ac187cf81b7",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.rises": {
+  "file": "base/Recurrence.lean",
+  "line": 86,
+  "kind": "theorem",
+  "sha256": "6aecc5c3a1ae3a1367e579ce58f431e6b6cd3b28aa09597539211ac187cf81b7",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.settle": {
+  "file": "base/Recurrence.lean",
+  "line": 100,
+  "kind": "theorem",
+  "sha256": "6aecc5c3a1ae3a1367e579ce58f431e6b6cd3b28aa09597539211ac187cf81b7",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.recurring": {
+  "file": "base/Recurrence.lean",
+  "line": 118,
+  "kind": "theorem",
+  "sha256": "6aecc5c3a1ae3a1367e579ce58f431e6b6cd3b28aa09597539211ac187cf81b7",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.separation": {
+  "file": "base/Recurrence.lean",
+  "line": 134,
+  "kind": "theorem",
+  "sha256": "6aecc5c3a1ae3a1367e579ce58f431e6b6cd3b28aa09597539211ac187cf81b7",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.notAll": {
+  "file": "base/Recurrence.lean",
+  "line": 139,
+  "kind": "theorem",
+  "sha256": "6aecc5c3a1ae3a1367e579ce58f431e6b6cd3b28aa09597539211ac187cf81b7",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.banks": {
+  "file": "base/BoundaryResults.lean",
+  "line": 5,
+  "kind": "def",
+  "sha256": "eac030163233674f8a903ba3e6990ccc765fba1c3138f0cfdf446f2d96ab442c",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.price": {
+  "file": "base/BoundaryResults.lean",
+  "line": 8,
+  "kind": "theorem",
+  "sha256": "eac030163233674f8a903ba3e6990ccc765fba1c3138f0cfdf446f2d96ab442c",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.escape": {
+  "file": "base/BoundaryResults.lean",
+  "line": 20,
+  "kind": "theorem",
+  "sha256": "eac030163233674f8a903ba3e6990ccc765fba1c3138f0cfdf446f2d96ab442c",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.threeCuts": {
+  "file": "base/BoundaryResults.lean",
+  "line": 34,
+  "kind": "theorem",
+  "sha256": "eac030163233674f8a903ba3e6990ccc765fba1c3138f0cfdf446f2d96ab442c",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.periodic": {
+  "file": "base/BoundaryResults.lean",
+  "line": 40,
+  "kind": "def",
+  "sha256": "eac030163233674f8a903ba3e6990ccc765fba1c3138f0cfdf446f2d96ab442c",
+  "axioms": []
+ },
+ "Drift.periodicUp": {
+  "file": "base/BoundaryResults.lean",
+  "line": 41,
+  "kind": "theorem",
+  "sha256": "eac030163233674f8a903ba3e6990ccc765fba1c3138f0cfdf446f2d96ab442c",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Drift.periodicOpen": {
+  "file": "base/BoundaryResults.lean",
+  "line": 45,
+  "kind": "theorem",
+  "sha256": "eac030163233674f8a903ba3e6990ccc765fba1c3138f0cfdf446f2d96ab442c",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.periodicSlack": {
+  "file": "base/BoundaryResults.lean",
+  "line": 50,
+  "kind": "theorem",
+  "sha256": "eac030163233674f8a903ba3e6990ccc765fba1c3138f0cfdf446f2d96ab442c",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.coexist": {
+  "file": "base/BoundaryResults.lean",
+  "line": 59,
+  "kind": "theorem",
+  "sha256": "eac030163233674f8a903ba3e6990ccc765fba1c3138f0cfdf446f2d96ab442c",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.rapid": {
+  "file": "base/BoundaryResults.lean",
+  "line": 73,
+  "kind": "def",
+  "sha256": "eac030163233674f8a903ba3e6990ccc765fba1c3138f0cfdf446f2d96ab442c",
+  "axioms": []
+ },
+ "Drift.rapidStops": {
+  "file": "base/BoundaryResults.lean",
+  "line": 74,
+  "kind": "theorem",
+  "sha256": "eac030163233674f8a903ba3e6990ccc765fba1c3138f0cfdf446f2d96ab442c",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.numeric": {
+  "file": "base/BoundaryResults.lean",
+  "line": 88,
+  "kind": "theorem",
+  "sha256": "eac030163233674f8a903ba3e6990ccc765fba1c3138f0cfdf446f2d96ab442c",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.lockExample": {
+  "file": "base/BoundaryResults.lean",
+  "line": 98,
+  "kind": "theorem",
+  "sha256": "eac030163233674f8a903ba3e6990ccc765fba1c3138f0cfdf446f2d96ab442c",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.Noisy.Feed": {
+  "file": "base/Integrity.lean",
+  "line": 9,
+  "kind": "abbrev",
+  "sha256": "f1a95f20f54348552a76f83d7802c4fb9a5c741d2d8b89c24463e0176fb83973",
+  "axioms": []
+ },
+ "Drift.Noisy.history": {
+  "file": "base/Integrity.lean",
+  "line": 10,
+  "kind": "def",
+  "sha256": "f1a95f20f54348552a76f83d7802c4fb9a5c741d2d8b89c24463e0176fb83973",
+  "axioms": []
+ },
+ "Drift.Noisy.mistakes": {
+  "file": "base/Integrity.lean",
+  "line": 13,
+  "kind": "def",
+  "sha256": "f1a95f20f54348552a76f83d7802c4fb9a5c741d2d8b89c24463e0176fb83973",
+  "axioms": []
+ },
+ "Drift.Noisy.actions": {
+  "file": "base/Integrity.lean",
+  "line": 16,
+  "kind": "def",
+  "sha256": "f1a95f20f54348552a76f83d7802c4fb9a5c741d2d8b89c24463e0176fb83973",
+  "axioms": []
+ },
+ "Drift.Noisy.penalty": {
+  "file": "base/Integrity.lean",
+  "line": 17,
+  "kind": "def",
+  "sha256": "f1a95f20f54348552a76f83d7802c4fb9a5c741d2d8b89c24463e0176fb83973",
+  "axioms": []
+ },
+ "Drift.Noisy.extra": {
+  "file": "base/Integrity.lean",
+  "line": 19,
+  "kind": "def",
+  "sha256": "f1a95f20f54348552a76f83d7802c4fb9a5c741d2d8b89c24463e0176fb83973",
+  "axioms": []
+ },
+ "Drift.Noisy.localCost": {
+  "file": "base/Integrity.lean",
+  "line": 24,
+  "kind": "theorem",
+  "sha256": "f1a95f20f54348552a76f83d7802c4fb9a5c741d2d8b89c24463e0176fb83973",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.Noisy.bound": {
+  "file": "base/Integrity.lean",
+  "line": 45,
+  "kind": "theorem",
+  "sha256": "f1a95f20f54348552a76f83d7802c4fb9a5c741d2d8b89c24463e0176fb83973",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.Noisy.ledger": {
+  "file": "base/Integrity.lean",
+  "line": 67,
+  "kind": "theorem",
+  "sha256": "f1a95f20f54348552a76f83d7802c4fb9a5c741d2d8b89c24463e0176fb83973",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.Noisy.two": {
+  "file": "base/Integrity.lean",
+  "line": 76,
+  "kind": "theorem",
+  "sha256": "f1a95f20f54348552a76f83d7802c4fb9a5c741d2d8b89c24463e0176fb83973",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.Noisy.forged": {
+  "file": "base/Integrity.lean",
+  "line": 86,
+  "kind": "theorem",
+  "sha256": "f1a95f20f54348552a76f83d7802c4fb9a5c741d2d8b89c24463e0176fb83973",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.Loop.closed": {
+  "file": "base/Integrity.lean",
+  "line": 97,
+  "kind": "def",
+  "sha256": "f1a95f20f54348552a76f83d7802c4fb9a5c741d2d8b89c24463e0176fb83973",
+  "axioms": []
+ },
+ "Drift.Loop.lift": {
+  "file": "base/Integrity.lean",
+  "line": 103,
+  "kind": "theorem",
+  "sha256": "f1a95f20f54348552a76f83d7802c4fb9a5c741d2d8b89c24463e0176fb83973",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.periodicTime": {
+  "file": "base/ExamplesRSI.lean",
+  "line": 5,
+  "kind": "theorem",
+  "sha256": "95d030505ee5c74cbcb37f54e488ab20e9f3e816f6fd9b5b87c1e2f3364cb870",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.slow": {
+  "file": "base/ExamplesRSI.lean",
+  "line": 28,
+  "kind": "def",
+  "sha256": "95d030505ee5c74cbcb37f54e488ab20e9f3e816f6fd9b5b87c1e2f3364cb870",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Drift.slowRises": {
+  "file": "base/ExamplesRSI.lean",
+  "line": 29,
+  "kind": "theorem",
+  "sha256": "95d030505ee5c74cbcb37f54e488ab20e9f3e816f6fd9b5b87c1e2f3364cb870",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.slowTime": {
+  "file": "base/ExamplesRSI.lean",
+  "line": 42,
+  "kind": "theorem",
+  "sha256": "95d030505ee5c74cbcb37f54e488ab20e9f3e816f6fd9b5b87c1e2f3364cb870",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.slowGrowth": {
+  "file": "base/ExamplesRSI.lean",
+  "line": 55,
+  "kind": "theorem",
+  "sha256": "95d030505ee5c74cbcb37f54e488ab20e9f3e816f6fd9b5b87c1e2f3364cb870",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.capped": {
+  "file": "base/ExamplesRSI.lean",
+  "line": 64,
+  "kind": "def",
+  "sha256": "95d030505ee5c74cbcb37f54e488ab20e9f3e816f6fd9b5b87c1e2f3364cb870",
+  "axioms": []
+ },
+ "Drift.cappedStall": {
+  "file": "base/ExamplesRSI.lean",
+  "line": 65,
+  "kind": "theorem",
+  "sha256": "95d030505ee5c74cbcb37f54e488ab20e9f3e816f6fd9b5b87c1e2f3364cb870",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drift.fourMode": {
+  "file": "base/ExamplesRSI.lean",
+  "line": 74,
+  "kind": "theorem",
+  "sha256": "95d030505ee5c74cbcb37f54e488ab20e9f3e816f6fd9b5b87c1e2f3364cb870",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Rule": {
+  "file": "base/Credit.lean",
+  "line": 7,
+  "kind": "structure",
+  "sha256": "9fe2a6aa2ce6b539e0e6ddd988633811f6df97b75cbfdb8e5914b192638bf4ea",
+  "axioms": []
+ },
+ "Endo.budget": {
+  "file": "base/Credit.lean",
+  "line": 12,
+  "kind": "def",
+  "sha256": "9fe2a6aa2ce6b539e0e6ddd988633811f6df97b75cbfdb8e5914b192638bf4ea",
+  "axioms": []
+ },
+ "Endo.possiblePrefix": {
+  "file": "base/Credit.lean",
+  "line": 13,
+  "kind": "def",
+  "sha256": "9fe2a6aa2ce6b539e0e6ddd988633811f6df97b75cbfdb8e5914b192638bf4ea",
+  "axioms": []
+ },
+ "Endo.legal": {
+  "file": "base/Credit.lean",
+  "line": 14,
+  "kind": "def",
+  "sha256": "9fe2a6aa2ce6b539e0e6ddd988633811f6df97b75cbfdb8e5914b192638bf4ea",
+  "axioms": []
+ },
+ "Endo.grows": {
+  "file": "base/Credit.lean",
+  "line": 15,
+  "kind": "def",
+  "sha256": "9fe2a6aa2ce6b539e0e6ddd988633811f6df97b75cbfdb8e5914b192638bf4ea",
+  "axioms": []
+ },
+ "Endo.achieves": {
+  "file": "base/Credit.lean",
+  "line": 16,
+  "kind": "def",
+  "sha256": "9fe2a6aa2ce6b539e0e6ddd988633811f6df97b75cbfdb8e5914b192638bf4ea",
+  "axioms": []
+ },
+ "Endo.invariant": {
+  "file": "base/Credit.lean",
+  "line": 17,
+  "kind": "def",
+  "sha256": "9fe2a6aa2ce6b539e0e6ddd988633811f6df97b75cbfdb8e5914b192638bf4ea",
+  "axioms": []
+ },
+ "Endo.down": {
+  "file": "base/Credit.lean",
+  "line": 19,
+  "kind": "def",
+  "sha256": "9fe2a6aa2ce6b539e0e6ddd988633811f6df97b75cbfdb8e5914b192638bf4ea",
+  "axioms": []
+ },
+ "Endo.barrier": {
+  "file": "base/Credit.lean",
+  "line": 21,
+  "kind": "def",
+  "sha256": "9fe2a6aa2ce6b539e0e6ddd988633811f6df97b75cbfdb8e5914b192638bf4ea",
+  "axioms": []
+ },
+ "Endo.stops": {
+  "file": "base/Credit.lean",
+  "line": 22,
+  "kind": "def",
+  "sha256": "9fe2a6aa2ce6b539e0e6ddd988633811f6df97b75cbfdb8e5914b192638bf4ea",
+  "axioms": []
+ },
+ "Endo.moreMiss": {
+  "file": "base/Credit.lean",
+  "line": 24,
+  "kind": "theorem",
+  "sha256": "9fe2a6aa2ce6b539e0e6ddd988633811f6df97b75cbfdb8e5914b192638bf4ea",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.moreCredit": {
+  "file": "base/Credit.lean",
+  "line": 28,
+  "kind": "theorem",
+  "sha256": "9fe2a6aa2ce6b539e0e6ddd988633811f6df97b75cbfdb8e5914b192638bf4ea",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.constantOK": {
+  "file": "base/Credit.lean",
+  "line": 31,
+  "kind": "theorem",
+  "sha256": "9fe2a6aa2ce6b539e0e6ddd988633811f6df97b75cbfdb8e5914b192638bf4ea",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.sameSwitch": {
+  "file": "base/Credit.lean",
+  "line": 35,
+  "kind": "theorem",
+  "sha256": "9fe2a6aa2ce6b539e0e6ddd988633811f6df97b75cbfdb8e5914b192638bf4ea",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.freeze": {
+  "file": "base/Credit.lean",
+  "line": 43,
+  "kind": "def",
+  "sha256": "9fe2a6aa2ce6b539e0e6ddd988633811f6df97b75cbfdb8e5914b192638bf4ea",
+  "axioms": []
+ },
+ "Endo.completion": {
+  "file": "base/Credit.lean",
+  "line": 44,
+  "kind": "theorem",
+  "sha256": "9fe2a6aa2ce6b539e0e6ddd988633811f6df97b75cbfdb8e5914b192638bf4ea",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.limited": {
+  "file": "base/Credit.lean",
+  "line": 66,
+  "kind": "theorem",
+  "sha256": "9fe2a6aa2ce6b539e0e6ddd988633811f6df97b75cbfdb8e5914b192638bf4ea",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.reach": {
+  "file": "base/Credit.lean",
+  "line": 80,
+  "kind": "theorem",
+  "sha256": "9fe2a6aa2ce6b539e0e6ddd988633811f6df97b75cbfdb8e5914b192638bf4ea",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.unbounded": {
+  "file": "base/Credit.lean",
+  "line": 88,
+  "kind": "theorem",
+  "sha256": "9fe2a6aa2ce6b539e0e6ddd988633811f6df97b75cbfdb8e5914b192638bf4ea",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.stage": {
+  "file": "base/Trigger.lean",
+  "line": 6,
+  "kind": "theorem",
+  "sha256": "cef4b6bd4a088fff20f9e35aef5502ad5ef88b74d53f16ca6c409d36c6f1cb31",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.meter": {
+  "file": "base/Trigger.lean",
+  "line": 31,
+  "kind": "def",
+  "sha256": "cef4b6bd4a088fff20f9e35aef5502ad5ef88b74d53f16ca6c409d36c6f1cb31",
+  "axioms": []
+ },
+ "Endo.run": {
+  "file": "base/Trigger.lean",
+  "line": 32,
+  "kind": "def",
+  "sha256": "cef4b6bd4a088fff20f9e35aef5502ad5ef88b74d53f16ca6c409d36c6f1cb31",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.metered": {
+  "file": "base/Trigger.lean",
+  "line": 36,
+  "kind": "theorem",
+  "sha256": "cef4b6bd4a088fff20f9e35aef5502ad5ef88b74d53f16ca6c409d36c6f1cb31",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.fixedScore": {
+  "file": "base/Trigger.lean",
+  "line": 41,
+  "kind": "theorem",
+  "sha256": "cef4b6bd4a088fff20f9e35aef5502ad5ef88b74d53f16ca6c409d36c6f1cb31",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.trigger": {
+  "file": "base/Trigger.lean",
+  "line": 55,
+  "kind": "theorem",
+  "sha256": "cef4b6bd4a088fff20f9e35aef5502ad5ef88b74d53f16ca6c409d36c6f1cb31",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.starve": {
+  "file": "base/Trigger.lean",
+  "line": 81,
+  "kind": "theorem",
+  "sha256": "cef4b6bd4a088fff20f9e35aef5502ad5ef88b74d53f16ca6c409d36c6f1cb31",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.smallest": {
+  "file": "base/Trigger.lean",
+  "line": 91,
+  "kind": "theorem",
+  "sha256": "cef4b6bd4a088fff20f9e35aef5502ad5ef88b74d53f16ca6c409d36c6f1cb31",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.firstBlock": {
+  "file": "base/Trigger.lean",
+  "line": 101,
+  "kind": "theorem",
+  "sha256": "cef4b6bd4a088fff20f9e35aef5502ad5ef88b74d53f16ca6c409d36c6f1cb31",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.growthIff": {
+  "file": "base/Envelope.lean",
+  "line": 8,
+  "kind": "theorem",
+  "sha256": "c59d84bc5876792c9cdd7b08665490593bb7ff9bf02661f4cc71e66a859cd250",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.deadline": {
+  "file": "base/Envelope.lean",
+  "line": 15,
+  "kind": "theorem",
+  "sha256": "c59d84bc5876792c9cdd7b08665490593bb7ff9bf02661f4cc71e66a859cd250",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.byTracking": {
+  "file": "base/Envelope.lean",
+  "line": 34,
+  "kind": "theorem",
+  "sha256": "c59d84bc5876792c9cdd7b08665490593bb7ff9bf02661f4cc71e66a859cd250",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.joint": {
+  "file": "base/Envelope.lean",
+  "line": 46,
+  "kind": "theorem",
+  "sha256": "c59d84bc5876792c9cdd7b08665490593bb7ff9bf02661f4cc71e66a859cd250",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.universal": {
+  "file": "base/Envelope.lean",
+  "line": 59,
+  "kind": "theorem",
+  "sha256": "c59d84bc5876792c9cdd7b08665490593bb7ff9bf02661f4cc71e66a859cd250",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.cliff": {
+  "file": "base/Envelope.lean",
+  "line": 66,
+  "kind": "def",
+  "sha256": "c59d84bc5876792c9cdd7b08665490593bb7ff9bf02661f4cc71e66a859cd250",
+  "axioms": []
+ },
+ "Endo.jump": {
+  "file": "base/Envelope.lean",
+  "line": 67,
+  "kind": "def",
+  "sha256": "c59d84bc5876792c9cdd7b08665490593bb7ff9bf02661f4cc71e66a859cd250",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.cliffSafe": {
+  "file": "base/Envelope.lean",
+  "line": 71,
+  "kind": "theorem",
+  "sha256": "c59d84bc5876792c9cdd7b08665490593bb7ff9bf02661f4cc71e66a859cd250",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Params": {
+  "file": "base/Linear.lean",
+  "line": 4,
+  "kind": "structure",
+  "sha256": "9ac44e009a891c4286dfc53c0e96e29254278bed7909ae23848da33195774f17",
+  "axioms": []
+ },
+ "Endo.Params.rule": {
+  "file": "base/Linear.lean",
+  "line": 13,
+  "kind": "def",
+  "sha256": "9ac44e009a891c4286dfc53c0e96e29254278bed7909ae23848da33195774f17",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Endo.Params.net": {
+  "file": "base/Linear.lean",
+  "line": 21,
+  "kind": "def",
+  "sha256": "9ac44e009a891c4286dfc53c0e96e29254278bed7909ae23848da33195774f17",
+  "axioms": []
+ },
+ "Endo.Params.indexAt": {
+  "file": "base/Linear.lean",
+  "line": 22,
+  "kind": "def",
+  "sha256": "9ac44e009a891c4286dfc53c0e96e29254278bed7909ae23848da33195774f17",
+  "axioms": []
+ },
+ "Endo.Params.worst": {
+  "file": "base/Linear.lean",
+  "line": 23,
+  "kind": "def",
+  "sha256": "9ac44e009a891c4286dfc53c0e96e29254278bed7909ae23848da33195774f17",
+  "axioms": []
+ },
+ "Endo.Params.algebra": {
+  "file": "base/Linear.lean",
+  "line": 26,
+  "kind": "theorem",
+  "sha256": "9ac44e009a891c4286dfc53c0e96e29254278bed7909ae23848da33195774f17",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Params.test": {
+  "file": "base/Linear.lean",
+  "line": 34,
+  "kind": "theorem",
+  "sha256": "9ac44e009a891c4286dfc53c0e96e29254278bed7909ae23848da33195774f17",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Params.stable": {
+  "file": "base/Linear.lean",
+  "line": 38,
+  "kind": "theorem",
+  "sha256": "9ac44e009a891c4286dfc53c0e96e29254278bed7909ae23848da33195774f17",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Params.blackout": {
+  "file": "base/Linear.lean",
+  "line": 43,
+  "kind": "theorem",
+  "sha256": "9ac44e009a891c4286dfc53c0e96e29254278bed7909ae23848da33195774f17",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Params.progress": {
+  "file": "base/Linear.lean",
+  "line": 52,
+  "kind": "theorem",
+  "sha256": "9ac44e009a891c4286dfc53c0e96e29254278bed7909ae23848da33195774f17",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Params.time": {
+  "file": "base/Linear.lean",
+  "line": 62,
+  "kind": "theorem",
+  "sha256": "9ac44e009a891c4286dfc53c0e96e29254278bed7909ae23848da33195774f17",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Params.envelope": {
+  "file": "base/Linear.lean",
+  "line": 75,
+  "kind": "theorem",
+  "sha256": "9ac44e009a891c4286dfc53c0e96e29254278bed7909ae23848da33195774f17",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Deploy.Plant": {
+  "file": "base/Deployment.lean",
+  "line": 7,
+  "kind": "structure",
+  "sha256": "5096a0d45505290e49a49a7acf198ffec4a221292c6b937f875e8f339f8473fb",
+  "axioms": []
+ },
+ "Endo.Deploy.goal": {
+  "file": "base/Deployment.lean",
+  "line": 15,
+  "kind": "def",
+  "sha256": "5096a0d45505290e49a49a7acf198ffec4a221292c6b937f875e8f339f8473fb",
+  "axioms": []
+ },
+ "Endo.Deploy.real": {
+  "file": "base/Deployment.lean",
+  "line": 24,
+  "kind": "def",
+  "sha256": "5096a0d45505290e49a49a7acf198ffec4a221292c6b937f875e8f339f8473fb",
+  "axioms": []
+ },
+ "Endo.Deploy.duty": {
+  "file": "base/Deployment.lean",
+  "line": 31,
+  "kind": "def",
+  "sha256": "5096a0d45505290e49a49a7acf198ffec4a221292c6b937f875e8f339f8473fb",
+  "axioms": []
+ },
+ "Endo.Deploy.success": {
+  "file": "base/Deployment.lean",
+  "line": 34,
+  "kind": "def",
+  "sha256": "5096a0d45505290e49a49a7acf198ffec4a221292c6b937f875e8f339f8473fb",
+  "axioms": []
+ },
+ "Endo.Deploy.protectedAt": {
+  "file": "base/Deployment.lean",
+  "line": 35,
+  "kind": "def",
+  "sha256": "5096a0d45505290e49a49a7acf198ffec4a221292c6b937f875e8f339f8473fb",
+  "axioms": []
+ },
+ "Endo.Deploy.emit": {
+  "file": "base/Deployment.lean",
+  "line": 37,
+  "kind": "theorem",
+  "sha256": "5096a0d45505290e49a49a7acf198ffec4a221292c6b937f875e8f339f8473fb",
+  "axioms": []
+ },
+ "Endo.Deploy.activeStep": {
+  "file": "base/Deployment.lean",
+  "line": 43,
+  "kind": "theorem",
+  "sha256": "5096a0d45505290e49a49a7acf198ffec4a221292c6b937f875e8f339f8473fb",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Deploy.forced": {
+  "file": "base/Deployment.lean",
+  "line": 64,
+  "kind": "theorem",
+  "sha256": "5096a0d45505290e49a49a7acf198ffec4a221292c6b937f875e8f339f8473fb",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Deploy.lower": {
+  "file": "base/Deployment.lean",
+  "line": 89,
+  "kind": "theorem",
+  "sha256": "5096a0d45505290e49a49a7acf198ffec4a221292c6b937f875e8f339f8473fb",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Deploy.physical": {
+  "file": "base/Deployment.lean",
+  "line": 110,
+  "kind": "theorem",
+  "sha256": "5096a0d45505290e49a49a7acf198ffec4a221292c6b937f875e8f339f8473fb",
+  "axioms": []
+ },
+ "Endo.Deploy.enough": {
+  "file": "base/Deployment.lean",
+  "line": 125,
+  "kind": "theorem",
+  "sha256": "5096a0d45505290e49a49a7acf198ffec4a221292c6b937f875e8f339f8473fb",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Deploy.fixed": {
+  "file": "base/Deployment.lean",
+  "line": 213,
+  "kind": "theorem",
+  "sha256": "5096a0d45505290e49a49a7acf198ffec4a221292c6b937f875e8f339f8473fb",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Change.Graph": {
+  "file": "base/Mutation.lean",
+  "line": 8,
+  "kind": "structure",
+  "sha256": "e94c459fc21d2356c33e505c0fb75a4f119bde512157b25bd6180f26b34a0b43",
+  "axioms": []
+ },
+ "Endo.Change.Plan": {
+  "file": "base/Mutation.lean",
+  "line": 16,
+  "kind": "structure",
+  "sha256": "e94c459fc21d2356c33e505c0fb75a4f119bde512157b25bd6180f26b34a0b43",
+  "axioms": []
+ },
+ "Endo.Change.limit": {
+  "file": "base/Mutation.lean",
+  "line": 23,
+  "kind": "def",
+  "sha256": "e94c459fc21d2356c33e505c0fb75a4f119bde512157b25bd6180f26b34a0b43",
+  "axioms": []
+ },
+ "Endo.Change.valid": {
+  "file": "base/Mutation.lean",
+  "line": 24,
+  "kind": "def",
+  "sha256": "e94c459fc21d2356c33e505c0fb75a4f119bde512157b25bd6180f26b34a0b43",
+  "axioms": []
+ },
+ "Endo.Change.plant": {
+  "file": "base/Mutation.lean",
+  "line": 25,
+  "kind": "def",
+  "sha256": "e94c459fc21d2356c33e505c0fb75a4f119bde512157b25bd6180f26b34a0b43",
+  "axioms": []
+ },
+ "Endo.Change.blocked": {
+  "file": "base/Mutation.lean",
+  "line": 26,
+  "kind": "def",
+  "sha256": "e94c459fc21d2356c33e505c0fb75a4f119bde512157b25bd6180f26b34a0b43",
+  "axioms": []
+ },
+ "Endo.Change.increasing": {
+  "file": "base/Mutation.lean",
+  "line": 28,
+  "kind": "theorem",
+  "sha256": "e94c459fc21d2356c33e505c0fb75a4f119bde512157b25bd6180f26b34a0b43",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Endo.Change.existsPath": {
+  "file": "base/Mutation.lean",
+  "line": 35,
+  "kind": "theorem",
+  "sha256": "e94c459fc21d2356c33e505c0fb75a4f119bde512157b25bd6180f26b34a0b43",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Change.Trap": {
+  "file": "base/Mutation.lean",
+  "line": 41,
+  "kind": "structure",
+  "sha256": "e94c459fc21d2356c33e505c0fb75a4f119bde512157b25bd6180f26b34a0b43",
+  "axioms": []
+ },
+ "Endo.Change.debt": {
+  "file": "base/Mutation.lean",
+  "line": 47,
+  "kind": "def",
+  "sha256": "e94c459fc21d2356c33e505c0fb75a4f119bde512157b25bd6180f26b34a0b43",
+  "axioms": []
+ },
+ "Endo.Change.freshGuard": {
+  "file": "base/Mutation.lean",
+  "line": 50,
+  "kind": "def",
+  "sha256": "e94c459fc21d2356c33e505c0fb75a4f119bde512157b25bd6180f26b34a0b43",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Change.beginBlock": {
+  "file": "base/Mutation.lean",
+  "line": 52,
+  "kind": "theorem",
+  "sha256": "e94c459fc21d2356c33e505c0fb75a4f119bde512157b25bd6180f26b34a0b43",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Change.after": {
+  "file": "base/Mutation.lean",
+  "line": 57,
+  "kind": "def",
+  "sha256": "e94c459fc21d2356c33e505c0fb75a4f119bde512157b25bd6180f26b34a0b43",
+  "axioms": []
+ },
+ "Endo.Change.tailDebt": {
+  "file": "base/Mutation.lean",
+  "line": 59,
+  "kind": "theorem",
+  "sha256": "e94c459fc21d2356c33e505c0fb75a4f119bde512157b25bd6180f26b34a0b43",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Change.next": {
+  "file": "base/Mutation.lean",
+  "line": 74,
+  "kind": "def",
+  "sha256": "e94c459fc21d2356c33e505c0fb75a4f119bde512157b25bd6180f26b34a0b43",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Change.state": {
+  "file": "base/Mutation.lean",
+  "line": 77,
+  "kind": "def",
+  "sha256": "e94c459fc21d2356c33e505c0fb75a4f119bde512157b25bd6180f26b34a0b43",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Change.hostile": {
+  "file": "base/Mutation.lean",
+  "line": 80,
+  "kind": "def",
+  "sha256": "e94c459fc21d2356c33e505c0fb75a4f119bde512157b25bd6180f26b34a0b43",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Change.history": {
+  "file": "base/Mutation.lean",
+  "line": 82,
+  "kind": "theorem",
+  "sha256": "e94c459fc21d2356c33e505c0fb75a4f119bde512157b25bd6180f26b34a0b43",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Change.owes": {
+  "file": "base/Mutation.lean",
+  "line": 90,
+  "kind": "theorem",
+  "sha256": "e94c459fc21d2356c33e505c0fb75a4f119bde512157b25bd6180f26b34a0b43",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Change.ready": {
+  "file": "base/Mutation.lean",
+  "line": 105,
+  "kind": "theorem",
+  "sha256": "e94c459fc21d2356c33e505c0fb75a4f119bde512157b25bd6180f26b34a0b43",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Change.counted": {
+  "file": "base/Mutation.lean",
+  "line": 121,
+  "kind": "theorem",
+  "sha256": "e94c459fc21d2356c33e505c0fb75a4f119bde512157b25bd6180f26b34a0b43",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Change.admissible": {
+  "file": "base/Mutation.lean",
+  "line": 135,
+  "kind": "theorem",
+  "sha256": "e94c459fc21d2356c33e505c0fb75a4f119bde512157b25bd6180f26b34a0b43",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Change.paidBefore": {
+  "file": "base/Mutation.lean",
+  "line": 142,
+  "kind": "theorem",
+  "sha256": "e94c459fc21d2356c33e505c0fb75a4f119bde512157b25bd6180f26b34a0b43",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Change.nextHit": {
+  "file": "base/Mutation.lean",
+  "line": 159,
+  "kind": "theorem",
+  "sha256": "e94c459fc21d2356c33e505c0fb75a4f119bde512157b25bd6180f26b34a0b43",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Change.winsAll": {
+  "file": "base/Kernel.lean",
+  "line": 7,
+  "kind": "def",
+  "sha256": "ee5a8fc3ee1180fe93ed3e3380a7a814692270de26d57021a7ef690391f9e972",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Change.viable": {
+  "file": "base/Kernel.lean",
+  "line": 9,
+  "kind": "def",
+  "sha256": "ee5a8fc3ee1180fe93ed3e3380a7a814692270de26d57021a7ef690391f9e972",
+  "axioms": []
+ },
+ "Endo.Change.kernel": {
+  "file": "base/Kernel.lean",
+  "line": 12,
+  "kind": "def",
+  "sha256": "ee5a8fc3ee1180fe93ed3e3380a7a814692270de26d57021a7ef690391f9e972",
+  "axioms": []
+ },
+ "Endo.Change.route": {
+  "file": "base/Kernel.lean",
+  "line": 16,
+  "kind": "def",
+  "sha256": "ee5a8fc3ee1180fe93ed3e3380a7a814692270de26d57021a7ef690391f9e972",
+  "axioms": []
+ },
+ "Endo.Change.necessity": {
+  "file": "base/Kernel.lean",
+  "line": 19,
+  "kind": "theorem",
+  "sha256": "ee5a8fc3ee1180fe93ed3e3380a7a814692270de26d57021a7ef690391f9e972",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Change.chain": {
+  "file": "base/Kernel.lean",
+  "line": 42,
+  "kind": "theorem",
+  "sha256": "ee5a8fc3ee1180fe93ed3e3380a7a814692270de26d57021a7ef690391f9e972",
+  "axioms": [
+   "Classical.choice"
+  ]
+ },
+ "Endo.Change.serial": {
+  "file": "base/Kernel.lean",
+  "line": 60,
+  "kind": "theorem",
+  "sha256": "ee5a8fc3ee1180fe93ed3e3380a7a814692270de26d57021a7ef690391f9e972",
+  "axioms": [
+   "Classical.choice"
+  ]
+ },
+ "Endo.Change.simplePlan": {
+  "file": "base/Kernel.lean",
+  "line": 65,
+  "kind": "def",
+  "sha256": "ee5a8fc3ee1180fe93ed3e3380a7a814692270de26d57021a7ef690391f9e972",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Endo.Change.installed": {
+  "file": "base/Kernel.lean",
+  "line": 71,
+  "kind": "def",
+  "sha256": "ee5a8fc3ee1180fe93ed3e3380a7a814692270de26d57021a7ef690391f9e972",
+  "axioms": []
+ },
+ "Endo.Change.build": {
+  "file": "base/Kernel.lean",
+  "line": 80,
+  "kind": "theorem",
+  "sha256": "ee5a8fc3ee1180fe93ed3e3380a7a814692270de26d57021a7ef690391f9e972",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Change.synthesis": {
+  "file": "base/Kernel.lean",
+  "line": 90,
+  "kind": "theorem",
+  "sha256": "ee5a8fc3ee1180fe93ed3e3380a7a814692270de26d57021a7ef690391f9e972",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Change.compression": {
+  "file": "base/Kernel.lean",
+  "line": 99,
+  "kind": "theorem",
+  "sha256": "ee5a8fc3ee1180fe93ed3e3380a7a814692270de26d57021a7ef690391f9e972",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Change.refinement": {
+  "file": "base/Kernel.lean",
+  "line": 105,
+  "kind": "theorem",
+  "sha256": "ee5a8fc3ee1180fe93ed3e3380a7a814692270de26d57021a7ef690391f9e972",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Change.due": {
+  "file": "base/Schedule.lean",
+  "line": 6,
+  "kind": "def",
+  "sha256": "94fe2bf7f72c0008c16f565dbaef5bcbe9c52c55ef4ddc975ccb77215ef7723a",
+  "axioms": []
+ },
+ "Endo.Change.boundAt": {
+  "file": "base/Schedule.lean",
+  "line": 8,
+  "kind": "def",
+  "sha256": "94fe2bf7f72c0008c16f565dbaef5bcbe9c52c55ef4ddc975ccb77215ef7723a",
+  "axioms": []
+ },
+ "Endo.Change.timed": {
+  "file": "base/Schedule.lean",
+  "line": 11,
+  "kind": "theorem",
+  "sha256": "94fe2bf7f72c0008c16f565dbaef5bcbe9c52c55ef4ddc975ccb77215ef7723a",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Change.deadlineCompression": {
+  "file": "base/Schedule.lean",
+  "line": 46,
+  "kind": "theorem",
+  "sha256": "94fe2bf7f72c0008c16f565dbaef5bcbe9c52c55ef4ddc975ccb77215ef7723a",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Change.compatible": {
+  "file": "base/Schedule.lean",
+  "line": 61,
+  "kind": "def",
+  "sha256": "94fe2bf7f72c0008c16f565dbaef5bcbe9c52c55ef4ddc975ccb77215ef7723a",
+  "axioms": []
+ },
+ "Endo.Change.jointSpec": {
+  "file": "base/Schedule.lean",
+  "line": 65,
+  "kind": "def",
+  "sha256": "94fe2bf7f72c0008c16f565dbaef5bcbe9c52c55ef4ddc975ccb77215ef7723a",
+  "axioms": []
+ },
+ "Endo.Change.controller": {
+  "file": "base/Schedule.lean",
+  "line": 70,
+  "kind": "theorem",
+  "sha256": "94fe2bf7f72c0008c16f565dbaef5bcbe9c52c55ef4ddc975ccb77215ef7723a",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Sensors.Feedback": {
+  "file": "base/Sensors.lean",
+  "line": 5,
+  "kind": "abbrev",
+  "sha256": "e105f62cc77a241e6109341d970be185c74fe1d5f08d20d72510f8b3eb91e4be",
+  "axioms": []
+ },
+ "Endo.Sensors.reads": {
+  "file": "base/Sensors.lean",
+  "line": 7,
+  "kind": "def",
+  "sha256": "e105f62cc77a241e6109341d970be185c74fe1d5f08d20d72510f8b3eb91e4be",
+  "axioms": []
+ },
+ "Endo.Sensors.instrument": {
+  "file": "base/Sensors.lean",
+  "line": 9,
+  "kind": "def",
+  "sha256": "e105f62cc77a241e6109341d970be185c74fe1d5f08d20d72510f8b3eb91e4be",
+  "axioms": []
+ },
+ "Endo.Sensors.measurable": {
+  "file": "base/Sensors.lean",
+  "line": 15,
+  "kind": "def",
+  "sha256": "e105f62cc77a241e6109341d970be185c74fe1d5f08d20d72510f8b3eb91e4be",
+  "axioms": []
+ },
+ "Endo.Sensors.decode": {
+  "file": "base/Sensors.lean",
+  "line": 18,
+  "kind": "theorem",
+  "sha256": "e105f62cc77a241e6109341d970be185c74fe1d5f08d20d72510f8b3eb91e4be",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Sensors.Nested": {
+  "file": "base/Sensors.lean",
+  "line": 33,
+  "kind": "structure",
+  "sha256": "e105f62cc77a241e6109341d970be185c74fe1d5f08d20d72510f8b3eb91e4be",
+  "axioms": []
+ },
+ "Endo.Sensors.weaker": {
+  "file": "base/Sensors.lean",
+  "line": 40,
+  "kind": "theorem",
+  "sha256": "e105f62cc77a241e6109341d970be185c74fe1d5f08d20d72510f8b3eb91e4be",
+  "axioms": []
+ },
+ "Endo.Sensors.certified": {
+  "file": "base/Sensors.lean",
+  "line": 47,
+  "kind": "def",
+  "sha256": "e105f62cc77a241e6109341d970be185c74fe1d5f08d20d72510f8b3eb91e4be",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Sensors.jointInterface": {
+  "file": "base/Sensors.lean",
+  "line": 49,
+  "kind": "def",
+  "sha256": "e105f62cc77a241e6109341d970be185c74fe1d5f08d20d72510f8b3eb91e4be",
+  "axioms": []
+ },
+ "Endo.Sensors.integrated": {
+  "file": "base/Sensors.lean",
+  "line": 54,
+  "kind": "theorem",
+  "sha256": "e105f62cc77a241e6109341d970be185c74fe1d5f08d20d72510f8b3eb91e4be",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Sensors.actual": {
+  "file": "base/Sensors.lean",
+  "line": 72,
+  "kind": "def",
+  "sha256": "e105f62cc77a241e6109341d970be185c74fe1d5f08d20d72510f8b3eb91e4be",
+  "axioms": []
+ },
+ "Endo.Sensors.feasible": {
+  "file": "base/Sensors.lean",
+  "line": 76,
+  "kind": "def",
+  "sha256": "e105f62cc77a241e6109341d970be185c74fe1d5f08d20d72510f8b3eb91e4be",
+  "axioms": []
+ },
+ "Endo.Sensors.extend": {
+  "file": "base/Sensors.lean",
+  "line": 80,
+  "kind": "theorem",
+  "sha256": "e105f62cc77a241e6109341d970be185c74fe1d5f08d20d72510f8b3eb91e4be",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Sensors.replay": {
+  "file": "base/Sensors.lean",
+  "line": 105,
+  "kind": "theorem",
+  "sha256": "e105f62cc77a241e6109341d970be185c74fe1d5f08d20d72510f8b3eb91e4be",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Sensors.realize": {
+  "file": "base/Sensors.lean",
+  "line": 125,
+  "kind": "theorem",
+  "sha256": "e105f62cc77a241e6109341d970be185c74fe1d5f08d20d72510f8b3eb91e4be",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Robust.Arena": {
+  "file": "base/Shocks.lean",
+  "line": 5,
+  "kind": "structure",
+  "sha256": "d3b02b5edb2be95a016c8e0ae4e16b9aa5e235f26a813d7a15414c3673a1f94b",
+  "axioms": []
+ },
+ "Endo.Robust.Stream": {
+  "file": "base/Shocks.lean",
+  "line": 10,
+  "kind": "abbrev",
+  "sha256": "d3b02b5edb2be95a016c8e0ae4e16b9aa5e235f26a813d7a15414c3673a1f94b",
+  "axioms": []
+ },
+ "Endo.Robust.agree": {
+  "file": "base/Shocks.lean",
+  "line": 11,
+  "kind": "def",
+  "sha256": "d3b02b5edb2be95a016c8e0ae4e16b9aa5e235f26a813d7a15414c3673a1f94b",
+  "axioms": []
+ },
+ "Endo.Robust.shrink": {
+  "file": "base/Shocks.lean",
+  "line": 12,
+  "kind": "theorem",
+  "sha256": "d3b02b5edb2be95a016c8e0ae4e16b9aa5e235f26a813d7a15414c3673a1f94b",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Robust.Online": {
+  "file": "base/Shocks.lean",
+  "line": 18,
+  "kind": "structure",
+  "sha256": "d3b02b5edb2be95a016c8e0ae4e16b9aa5e235f26a813d7a15414c3673a1f94b",
+  "axioms": []
+ },
+ "Endo.Robust.sameBlock": {
+  "file": "base/Shocks.lean",
+  "line": 27,
+  "kind": "theorem",
+  "sha256": "d3b02b5edb2be95a016c8e0ae4e16b9aa5e235f26a813d7a15414c3673a1f94b",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Robust.trap": {
+  "file": "base/Shocks.lean",
+  "line": 36,
+  "kind": "abbrev",
+  "sha256": "d3b02b5edb2be95a016c8e0ae4e16b9aa5e235f26a813d7a15414c3673a1f94b",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Robust.sameTrap": {
+  "file": "base/Shocks.lean",
+  "line": 37,
+  "kind": "theorem",
+  "sha256": "d3b02b5edb2be95a016c8e0ae4e16b9aa5e235f26a813d7a15414c3673a1f94b",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Robust.meets": {
+  "file": "base/Shocks.lean",
+  "line": 64,
+  "kind": "def",
+  "sha256": "d3b02b5edb2be95a016c8e0ae4e16b9aa5e235f26a813d7a15414c3673a1f94b",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Robust.closed": {
+  "file": "base/Shocks.lean",
+  "line": 66,
+  "kind": "def",
+  "sha256": "d3b02b5edb2be95a016c8e0ae4e16b9aa5e235f26a813d7a15414c3673a1f94b",
+  "axioms": []
+ },
+ "Endo.Robust.splice": {
+  "file": "base/Shocks.lean",
+  "line": 70,
+  "kind": "def",
+  "sha256": "d3b02b5edb2be95a016c8e0ae4e16b9aa5e235f26a813d7a15414c3673a1f94b",
+  "axioms": []
+ },
+ "Endo.Robust.before": {
+  "file": "base/Shocks.lean",
+  "line": 71,
+  "kind": "theorem",
+  "sha256": "d3b02b5edb2be95a016c8e0ae4e16b9aa5e235f26a813d7a15414c3673a1f94b",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Robust.lower": {
+  "file": "base/Shocks.lean",
+  "line": 74,
+  "kind": "theorem",
+  "sha256": "d3b02b5edb2be95a016c8e0ae4e16b9aa5e235f26a813d7a15414c3673a1f94b",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Robust.upper": {
+  "file": "base/Shocks.lean",
+  "line": 123,
+  "kind": "theorem",
+  "sha256": "d3b02b5edb2be95a016c8e0ae4e16b9aa5e235f26a813d7a15414c3673a1f94b",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Robust.robustIff": {
+  "file": "base/Shocks.lean",
+  "line": 173,
+  "kind": "theorem",
+  "sha256": "d3b02b5edb2be95a016c8e0ae4e16b9aa5e235f26a813d7a15414c3673a1f94b",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Endo.Robust.order": {
+  "file": "base/Shocks.lean",
+  "line": 183,
+  "kind": "theorem",
+  "sha256": "d3b02b5edb2be95a016c8e0ae4e16b9aa5e235f26a813d7a15414c3673a1f94b",
+  "axioms": []
+ },
+ "Drain.Machine": {
+  "file": "base/Drain.lean",
+  "line": 6,
+  "kind": "structure",
+  "sha256": "33702b703a3c576460272214d6575d808ca523fc2dec661e2d5f833ff6527ce9",
+  "axioms": []
+ },
+ "Drain.Controller": {
+  "file": "base/Drain.lean",
+  "line": 13,
+  "kind": "abbrev",
+  "sha256": "33702b703a3c576460272214d6575d808ca523fc2dec661e2d5f833ff6527ce9",
+  "axioms": []
+ },
+ "Drain.Machine.locked": {
+  "file": "base/Drain.lean",
+  "line": 16,
+  "kind": "def",
+  "sha256": "33702b703a3c576460272214d6575d808ca523fc2dec661e2d5f833ff6527ce9",
+  "axioms": []
+ },
+ "Drain.Machine.Node": {
+  "file": "base/Drain.lean",
+  "line": 21,
+  "kind": "structure",
+  "sha256": "33702b703a3c576460272214d6575d808ca523fc2dec661e2d5f833ff6527ce9",
+  "axioms": []
+ },
+ "Drain.Machine.Belief": {
+  "file": "base/Drain.lean",
+  "line": 25,
+  "kind": "abbrev",
+  "sha256": "33702b703a3c576460272214d6575d808ca523fc2dec661e2d5f833ff6527ce9",
+  "axioms": []
+ },
+ "Drain.Machine.ok": {
+  "file": "base/Drain.lean",
+  "line": 26,
+  "kind": "def",
+  "sha256": "33702b703a3c576460272214d6575d808ca523fc2dec661e2d5f833ff6527ce9",
+  "axioms": []
+ },
+ "Drain.Machine.branch": {
+  "file": "base/Drain.lean",
+  "line": 33,
+  "kind": "def",
+  "sha256": "33702b703a3c576460272214d6575d808ca523fc2dec661e2d5f833ff6527ce9",
+  "axioms": []
+ },
+ "Drain.Machine.child": {
+  "file": "base/Drain.lean",
+  "line": 36,
+  "kind": "def",
+  "sha256": "33702b703a3c576460272214d6575d808ca523fc2dec661e2d5f833ff6527ce9",
+  "axioms": []
+ },
+ "Drain.Machine.tail": {
+  "file": "base/Drain.lean",
+  "line": 38,
+  "kind": "def",
+  "sha256": "33702b703a3c576460272214d6575d808ca523fc2dec661e2d5f833ff6527ce9",
+  "axioms": []
+ },
+ "Drain.Machine.run": {
+  "file": "base/Drain.lean",
+  "line": 42,
+  "kind": "def",
+  "sha256": "33702b703a3c576460272214d6575d808ca523fc2dec661e2d5f833ff6527ce9",
+  "axioms": []
+ },
+ "Drain.Machine.wins": {
+  "file": "base/Drain.lean",
+  "line": 45,
+  "kind": "def",
+  "sha256": "33702b703a3c576460272214d6575d808ca523fc2dec661e2d5f833ff6527ce9",
+  "axioms": []
+ },
+ "Drain.Machine.game": {
+  "file": "base/Drain.lean",
+  "line": 48,
+  "kind": "def",
+  "sha256": "33702b703a3c576460272214d6575d808ca523fc2dec661e2d5f833ff6527ce9",
+  "axioms": []
+ },
+ "Drain.Machine.exact": {
+  "file": "base/Drain.lean",
+  "line": 52,
+  "kind": "theorem",
+  "sha256": "33702b703a3c576460272214d6575d808ca523fc2dec661e2d5f833ff6527ce9",
+  "axioms": [
+   "Classical.choice"
+  ]
+ },
+ "Drain.Machine.Prefix": {
+  "file": "base/Drain.lean",
+  "line": 81,
+  "kind": "inductive",
+  "sha256": "33702b703a3c576460272214d6575d808ca523fc2dec661e2d5f833ff6527ce9",
+  "axioms": []
+ },
+ "Drain.Machine.account": {
+  "file": "base/Drain.lean",
+  "line": 87,
+  "kind": "theorem",
+  "sha256": "33702b703a3c576460272214d6575d808ca523fc2dec661e2d5f833ff6527ce9",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Machine.behavior": {
+  "file": "base/Operational.lean",
+  "line": 6,
+  "kind": "def",
+  "sha256": "bd5fb84e4e50c3ad2be1612bea2a15de0221b0a4e73072b8cac5af9fdf28eeaa",
+  "axioms": []
+ },
+ "Drain.Machine.sound": {
+  "file": "base/Operational.lean",
+  "line": 13,
+  "kind": "theorem",
+  "sha256": "bd5fb84e4e50c3ad2be1612bea2a15de0221b0a4e73072b8cac5af9fdf28eeaa",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Machine.complete": {
+  "file": "base/Operational.lean",
+  "line": 37,
+  "kind": "theorem",
+  "sha256": "bd5fb84e4e50c3ad2be1612bea2a15de0221b0a4e73072b8cac5af9fdf28eeaa",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Machine.operational": {
+  "file": "base/Operational.lean",
+  "line": 69,
+  "kind": "theorem",
+  "sha256": "bd5fb84e4e50c3ad2be1612bea2a15de0221b0a4e73072b8cac5af9fdf28eeaa",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Machine.noInfinite": {
+  "file": "base/Operational.lean",
+  "line": 79,
+  "kind": "theorem",
+  "sha256": "bd5fb84e4e50c3ad2be1612bea2a15de0221b0a4e73072b8cac5af9fdf28eeaa",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Machine.finishes": {
+  "file": "base/Operational.lean",
+  "line": 86,
+  "kind": "theorem",
+  "sha256": "bd5fb84e4e50c3ad2be1612bea2a15de0221b0a4e73072b8cac5af9fdf28eeaa",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Tail": {
+  "file": "base/Splice.lean",
+  "line": 10,
+  "kind": "structure",
+  "sha256": "60e15b6e1497d04f5534f7c54ae9d69ddce6dcf65aa33bea3b2a59bbefcc7b14",
+  "axioms": []
+ },
+ "Drain.post": {
+  "file": "base/Splice.lean",
+  "line": 19,
+  "kind": "def",
+  "sha256": "60e15b6e1497d04f5534f7c54ae9d69ddce6dcf65aa33bea3b2a59bbefcc7b14",
+  "axioms": []
+ },
+ "Drain.augmented": {
+  "file": "base/Splice.lean",
+  "line": 21,
+  "kind": "def",
+  "sha256": "60e15b6e1497d04f5534f7c54ae9d69ddce6dcf65aa33bea3b2a59bbefcc7b14",
+  "axioms": []
+ },
+ "Drain.responds": {
+  "file": "base/Splice.lean",
+  "line": 26,
+  "kind": "def",
+  "sha256": "60e15b6e1497d04f5534f7c54ae9d69ddce6dcf65aa33bea3b2a59bbefcc7b14",
+  "axioms": []
+ },
+ "Drain.survives": {
+  "file": "base/Splice.lean",
+  "line": 30,
+  "kind": "def",
+  "sha256": "60e15b6e1497d04f5534f7c54ae9d69ddce6dcf65aa33bea3b2a59bbefcc7b14",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.weaker": {
+  "file": "base/Splice.lean",
+  "line": 33,
+  "kind": "theorem",
+  "sha256": "60e15b6e1497d04f5534f7c54ae9d69ddce6dcf65aa33bea3b2a59bbefcc7b14",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.merge": {
+  "file": "base/Splice.lean",
+  "line": 42,
+  "kind": "theorem",
+  "sha256": "60e15b6e1497d04f5534f7c54ae9d69ddce6dcf65aa33bea3b2a59bbefcc7b14",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.worlds": {
+  "file": "base/Splice.lean",
+  "line": 65,
+  "kind": "def",
+  "sha256": "60e15b6e1497d04f5534f7c54ae9d69ddce6dcf65aa33bea3b2a59bbefcc7b14",
+  "axioms": []
+ },
+ "Drain.region": {
+  "file": "base/Splice.lean",
+  "line": 67,
+  "kind": "def",
+  "sha256": "60e15b6e1497d04f5534f7c54ae9d69ddce6dcf65aa33bea3b2a59bbefcc7b14",
+  "axioms": []
+ },
+ "Drain.splice": {
+  "file": "base/Splice.lean",
+  "line": 73,
+  "kind": "theorem",
+  "sha256": "60e15b6e1497d04f5534f7c54ae9d69ddce6dcf65aa33bea3b2a59bbefcc7b14",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Family": {
+  "file": "base/Response.lean",
+  "line": 5,
+  "kind": "structure",
+  "sha256": "1e20ac69683996d42cda47ded0eac77607b258a61cd1e3be4efce81a5fea99f0",
+  "axioms": []
+ },
+ "Drain.physical": {
+  "file": "base/Response.lean",
+  "line": 12,
+  "kind": "def",
+  "sha256": "1e20ac69683996d42cda47ded0eac77607b258a61cd1e3be4efce81a5fea99f0",
+  "axioms": []
+ },
+ "Drain.initial": {
+  "file": "base/Response.lean",
+  "line": 22,
+  "kind": "def",
+  "sha256": "1e20ac69683996d42cda47ded0eac77607b258a61cd1e3be4efce81a5fea99f0",
+  "axioms": []
+ },
+ "Drain.interfaceIff": {
+  "file": "base/Response.lean",
+  "line": 25,
+  "kind": "theorem",
+  "sha256": "1e20ac69683996d42cda47ded0eac77607b258a61cd1e3be4efce81a5fea99f0",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.jointAccount": {
+  "file": "base/Response.lean",
+  "line": 45,
+  "kind": "theorem",
+  "sha256": "1e20ac69683996d42cda47ded0eac77607b258a61cd1e3be4efce81a5fea99f0",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Action": {
+  "file": "base/Response.lean",
+  "line": 56,
+  "kind": "inductive",
+  "sha256": "1e20ac69683996d42cda47ded0eac77607b258a61cd1e3be4efce81a5fea99f0",
+  "axioms": []
+ },
+ "Drain.Job": {
+  "file": "base/Response.lean",
+  "line": 57,
+  "kind": "inductive",
+  "sha256": "1e20ac69683996d42cda47ded0eac77607b258a61cd1e3be4efce81a5fea99f0",
+  "axioms": []
+ },
+ "Drain.sensor": {
+  "file": "base/Response.lean",
+  "line": 58,
+  "kind": "def",
+  "sha256": "1e20ac69683996d42cda47ded0eac77607b258a61cd1e3be4efce81a5fea99f0",
+  "axioms": []
+ },
+ "Drain.unseen": {
+  "file": "base/Response.lean",
+  "line": 68,
+  "kind": "def",
+  "sha256": "1e20ac69683996d42cda47ded0eac77607b258a61cd1e3be4efce81a5fea99f0",
+  "axioms": []
+ },
+ "Drain.forever": {
+  "file": "base/Response.lean",
+  "line": 70,
+  "kind": "theorem",
+  "sha256": "1e20ac69683996d42cda47ded0eac77607b258a61cd1e3be4efce81a5fea99f0",
+  "axioms": []
+ },
+ "Drain.required": {
+  "file": "base/Response.lean",
+  "line": 78,
+  "kind": "theorem",
+  "sha256": "1e20ac69683996d42cda47ded0eac77607b258a61cd1e3be4efce81a5fea99f0",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.bad": {
+  "file": "base/Response.lean",
+  "line": 96,
+  "kind": "theorem",
+  "sha256": "1e20ac69683996d42cda47ded0eac77607b258a61cd1e3be4efce81a5fea99f0",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.short": {
+  "file": "base/Response.lean",
+  "line": 112,
+  "kind": "theorem",
+  "sha256": "1e20ac69683996d42cda47ded0eac77607b258a61cd1e3be4efce81a5fea99f0",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.twoTicks": {
+  "file": "base/Response.lean",
+  "line": 121,
+  "kind": "theorem",
+  "sha256": "1e20ac69683996d42cda47ded0eac77607b258a61cd1e3be4efce81a5fea99f0",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.Word": {
+  "file": "base/ScheduleTail.lean",
+  "line": 4,
+  "kind": "abbrev",
+  "sha256": "68d39036dcf5dc62ae42fd42777abf7936d6b12d122965f7b8d445e1836205de",
+  "axioms": []
+ },
+ "Drain.Queue.total": {
+  "file": "base/ScheduleTail.lean",
+  "line": 5,
+  "kind": "def",
+  "sha256": "68d39036dcf5dc62ae42fd42777abf7936d6b12d122965f7b8d445e1836205de",
+  "axioms": []
+ },
+ "Drain.Queue.solo": {
+  "file": "base/ScheduleTail.lean",
+  "line": 6,
+  "kind": "def",
+  "sha256": "68d39036dcf5dc62ae42fd42777abf7936d6b12d122965f7b8d445e1836205de",
+  "axioms": []
+ },
+ "Drain.Queue.shared": {
+  "file": "base/ScheduleTail.lean",
+  "line": 7,
+  "kind": "def",
+  "sha256": "68d39036dcf5dc62ae42fd42777abf7936d6b12d122965f7b8d445e1836205de",
+  "axioms": []
+ },
+ "Drain.Queue.serves": {
+  "file": "base/ScheduleTail.lean",
+  "line": 10,
+  "kind": "def",
+  "sha256": "68d39036dcf5dc62ae42fd42777abf7936d6b12d122965f7b8d445e1836205de",
+  "axioms": []
+ },
+ "Drain.Queue.serial": {
+  "file": "base/ScheduleTail.lean",
+  "line": 12,
+  "kind": "def",
+  "sha256": "68d39036dcf5dc62ae42fd42777abf7936d6b12d122965f7b8d445e1836205de",
+  "axioms": []
+ },
+ "Drain.Queue.cons": {
+  "file": "base/ScheduleTail.lean",
+  "line": 17,
+  "kind": "theorem",
+  "sha256": "68d39036dcf5dc62ae42fd42777abf7936d6b12d122965f7b8d445e1836205de",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Drain.Queue.accounting": {
+  "file": "base/ScheduleTail.lean",
+  "line": 19,
+  "kind": "theorem",
+  "sha256": "68d39036dcf5dc62ae42fd42777abf7936d6b12d122965f7b8d445e1836205de",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.weights": {
+  "file": "base/ScheduleTail.lean",
+  "line": 34,
+  "kind": "theorem",
+  "sha256": "68d39036dcf5dc62ae42fd42777abf7936d6b12d122965f7b8d445e1836205de",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.pulse": {
+  "file": "base/ScheduleTail.lean",
+  "line": 39,
+  "kind": "theorem",
+  "sha256": "68d39036dcf5dc62ae42fd42777abf7936d6b12d122965f7b8d445e1836205de",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.charged": {
+  "file": "base/ScheduleTail.lean",
+  "line": 50,
+  "kind": "theorem",
+  "sha256": "68d39036dcf5dc62ae42fd42777abf7936d6b12d122965f7b8d445e1836205de",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.front": {
+  "file": "base/ScheduleTail.lean",
+  "line": 69,
+  "kind": "theorem",
+  "sha256": "68d39036dcf5dc62ae42fd42777abf7936d6b12d122965f7b8d445e1836205de",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.late": {
+  "file": "base/ScheduleTail.lean",
+  "line": 77,
+  "kind": "theorem",
+  "sha256": "68d39036dcf5dc62ae42fd42777abf7936d6b12d122965f7b8d445e1836205de",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.Job": {
+  "file": "base/FrontierQ.lean",
+  "line": 4,
+  "kind": "structure",
+  "sha256": "c8e5434af9258a2a9b6cb93530b12326df26200331326c347bffb73ae12e4a30",
+  "axioms": []
+ },
+ "Drain.Queue.mandatory": {
+  "file": "base/FrontierQ.lean",
+  "line": 7,
+  "kind": "def",
+  "sha256": "c8e5434af9258a2a9b6cb93530b12326df26200331326c347bffb73ae12e4a30",
+  "axioms": []
+ },
+ "Drain.Queue.fits": {
+  "file": "base/FrontierQ.lean",
+  "line": 8,
+  "kind": "def",
+  "sha256": "c8e5434af9258a2a9b6cb93530b12326df26200331326c347bffb73ae12e4a30",
+  "axioms": []
+ },
+ "Drain.Queue.inc": {
+  "file": "base/FrontierQ.lean",
+  "line": 12,
+  "kind": "theorem",
+  "sha256": "c8e5434af9258a2a9b6cb93530b12326df26200331326c347bffb73ae12e4a30",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Drain.Queue.gap": {
+  "file": "base/FrontierQ.lean",
+  "line": 20,
+  "kind": "theorem",
+  "sha256": "c8e5434af9258a2a9b6cb93530b12326df26200331326c347bffb73ae12e4a30",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.floorAt": {
+  "file": "base/FrontierQ.lean",
+  "line": 34,
+  "kind": "def",
+  "sha256": "c8e5434af9258a2a9b6cb93530b12326df26200331326c347bffb73ae12e4a30",
+  "axioms": []
+ },
+ "Drain.Queue.frontier": {
+  "file": "base/FrontierQ.lean",
+  "line": 38,
+  "kind": "theorem",
+  "sha256": "c8e5434af9258a2a9b6cb93530b12326df26200331326c347bffb73ae12e4a30",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.existsFloor": {
+  "file": "base/FrontierQ.lean",
+  "line": 65,
+  "kind": "theorem",
+  "sha256": "c8e5434af9258a2a9b6cb93530b12326df26200331326c347bffb73ae12e4a30",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.peak": {
+  "file": "base/FrontierQ.lean",
+  "line": 83,
+  "kind": "def",
+  "sha256": "c8e5434af9258a2a9b6cb93530b12326df26200331326c347bffb73ae12e4a30",
+  "axioms": []
+ },
+ "Drain.Queue.equation": {
+  "file": "base/FrontierQ.lean",
+  "line": 85,
+  "kind": "theorem",
+  "sha256": "c8e5434af9258a2a9b6cb93530b12326df26200331326c347bffb73ae12e4a30",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.cells": {
+  "file": "base/Obstructions.lean",
+  "line": 6,
+  "kind": "def",
+  "sha256": "142d41bbdb4ebadb7357c74b896de95b32c17a9a140cef8af7ae87b5403bd8a6",
+  "axioms": []
+ },
+ "Drain.Queue.coordinate": {
+  "file": "base/Obstructions.lean",
+  "line": 10,
+  "kind": "theorem",
+  "sha256": "142d41bbdb4ebadb7357c74b896de95b32c17a9a140cef8af7ae87b5403bd8a6",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.checkCells": {
+  "file": "base/Obstructions.lean",
+  "line": 20,
+  "kind": "theorem",
+  "sha256": "142d41bbdb4ebadb7357c74b896de95b32c17a9a140cef8af7ae87b5403bd8a6",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.finiteCore": {
+  "file": "base/Obstructions.lean",
+  "line": 75,
+  "kind": "theorem",
+  "sha256": "142d41bbdb4ebadb7357c74b896de95b32c17a9a140cef8af7ae87b5403bd8a6",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.single": {
+  "file": "base/Tight.lean",
+  "line": 4,
+  "kind": "def",
+  "sha256": "b8a20a52a6d912b5116f7b3ff9e43312cc2db684c829e4af21b26109c2cf52ec",
+  "axioms": []
+ },
+ "Drain.Queue.ones": {
+  "file": "base/Tight.lean",
+  "line": 6,
+  "kind": "theorem",
+  "sha256": "b8a20a52a6d912b5116f7b3ff9e43312cc2db684c829e4af21b26109c2cf52ec",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.tight": {
+  "file": "base/Tight.lean",
+  "line": 11,
+  "kind": "theorem",
+  "sha256": "b8a20a52a6d912b5116f7b3ff9e43312cc2db684c829e4af21b26109c2cf52ec",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.signal": {
+  "file": "base/Tight.lean",
+  "line": 37,
+  "kind": "theorem",
+  "sha256": "b8a20a52a6d912b5116f7b3ff9e43312cc2db684c829e4af21b26109c2cf52ec",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.pair": {
+  "file": "base/Tight.lean",
+  "line": 49,
+  "kind": "def",
+  "sha256": "b8a20a52a6d912b5116f7b3ff9e43312cc2db684c829e4af21b26109c2cf52ec",
+  "axioms": []
+ },
+ "Drain.Queue.trade": {
+  "file": "base/Tight.lean",
+  "line": 51,
+  "kind": "theorem",
+  "sha256": "b8a20a52a6d912b5116f7b3ff9e43312cc2db684c829e4af21b26109c2cf52ec",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.Work": {
+  "file": "base/JointTail.lean",
+  "line": 5,
+  "kind": "structure",
+  "sha256": "32e9545c7608d1b2931b9034966ff7c0e0667397bdd3a06575ee96b5772aa6a8",
+  "axioms": []
+ },
+ "Drain.Queue.tailJob": {
+  "file": "base/JointTail.lean",
+  "line": 7,
+  "kind": "def",
+  "sha256": "32e9545c7608d1b2931b9034966ff7c0e0667397bdd3a06575ee96b5772aa6a8",
+  "axioms": []
+ },
+ "Drain.Queue.portfolio": {
+  "file": "base/JointTail.lean",
+  "line": 19,
+  "kind": "def",
+  "sha256": "32e9545c7608d1b2931b9034966ff7c0e0667397bdd3a06575ee96b5772aa6a8",
+  "axioms": []
+ },
+ "Drain.Queue.joint": {
+  "file": "base/JointTail.lean",
+  "line": 22,
+  "kind": "theorem",
+  "sha256": "32e9545c7608d1b2931b9034966ff7c0e0667397bdd3a06575ee96b5772aa6a8",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.load": {
+  "file": "base/JointTail.lean",
+  "line": 46,
+  "kind": "def",
+  "sha256": "32e9545c7608d1b2931b9034966ff7c0e0667397bdd3a06575ee96b5772aa6a8",
+  "axioms": []
+ },
+ "Drain.Queue.lanes": {
+  "file": "base/JointTail.lean",
+  "line": 47,
+  "kind": "abbrev",
+  "sha256": "32e9545c7608d1b2931b9034966ff7c0e0667397bdd3a06575ee96b5772aa6a8",
+  "axioms": []
+ },
+ "Drain.Queue.paired": {
+  "file": "base/JointTail.lean",
+  "line": 48,
+  "kind": "def",
+  "sha256": "32e9545c7608d1b2931b9034966ff7c0e0667397bdd3a06575ee96b5772aa6a8",
+  "axioms": []
+ },
+ "Drain.Queue.price": {
+  "file": "base/JointTail.lean",
+  "line": 49,
+  "kind": "theorem",
+  "sha256": "32e9545c7608d1b2931b9034966ff7c0e0667397bdd3a06575ee96b5772aa6a8",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.oneLane": {
+  "file": "base/JointTail.lean",
+  "line": 67,
+  "kind": "theorem",
+  "sha256": "32e9545c7608d1b2931b9034966ff7c0e0667397bdd3a06575ee96b5772aa6a8",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Rate.fees": {
+  "file": "base/Rate.lean",
+  "line": 5,
+  "kind": "def",
+  "sha256": "007a4bdd14e7c2fb8b1e916acc88a5f090da9fb243f764fba56551b9b62da26f",
+  "axioms": []
+ },
+ "Drain.Rate.arena": {
+  "file": "base/Rate.lean",
+  "line": 6,
+  "kind": "def",
+  "sha256": "007a4bdd14e7c2fb8b1e916acc88a5f090da9fb243f764fba56551b9b62da26f",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Drain.Rate.port": {
+  "file": "base/Rate.lean",
+  "line": 17,
+  "kind": "def",
+  "sha256": "007a4bdd14e7c2fb8b1e916acc88a5f090da9fb243f764fba56551b9b62da26f",
+  "axioms": []
+ },
+ "Drain.Rate.jobs": {
+  "file": "base/Rate.lean",
+  "line": 23,
+  "kind": "def",
+  "sha256": "007a4bdd14e7c2fb8b1e916acc88a5f090da9fb243f764fba56551b9b62da26f",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Rate.dates": {
+  "file": "base/Rate.lean",
+  "line": 29,
+  "kind": "def",
+  "sha256": "007a4bdd14e7c2fb8b1e916acc88a5f090da9fb243f764fba56551b9b62da26f",
+  "axioms": []
+ },
+ "Drain.Rate.service": {
+  "file": "base/Rate.lean",
+  "line": 30,
+  "kind": "def",
+  "sha256": "007a4bdd14e7c2fb8b1e916acc88a5f090da9fb243f764fba56551b9b62da26f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Rate.barrierTest": {
+  "file": "base/Rate.lean",
+  "line": 32,
+  "kind": "theorem",
+  "sha256": "007a4bdd14e7c2fb8b1e916acc88a5f090da9fb243f764fba56551b9b62da26f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Rate.expand": {
+  "file": "base/Rate.lean",
+  "line": 36,
+  "kind": "theorem",
+  "sha256": "007a4bdd14e7c2fb8b1e916acc88a5f090da9fb243f764fba56551b9b62da26f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Rate.exactRate": {
+  "file": "base/Rate.lean",
+  "line": 44,
+  "kind": "theorem",
+  "sha256": "007a4bdd14e7c2fb8b1e916acc88a5f090da9fb243f764fba56551b9b62da26f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.done": {
+  "file": "base/Actuation.lean",
+  "line": 5,
+  "kind": "def",
+  "sha256": "21f393d12b4f0a6904a00225cc329c6e52435bf8713529490c26046420acecc5",
+  "axioms": []
+ },
+ "Drain.Queue.cost": {
+  "file": "base/Actuation.lean",
+  "line": 6,
+  "kind": "def",
+  "sha256": "21f393d12b4f0a6904a00225cc329c6e52435bf8713529490c26046420acecc5",
+  "axioms": []
+ },
+ "Drain.Queue.amount": {
+  "file": "base/Actuation.lean",
+  "line": 7,
+  "kind": "def",
+  "sha256": "21f393d12b4f0a6904a00225cc329c6e52435bf8713529490c26046420acecc5",
+  "axioms": []
+ },
+ "Drain.Queue.reduce": {
+  "file": "base/Actuation.lean",
+  "line": 8,
+  "kind": "def",
+  "sha256": "21f393d12b4f0a6904a00225cc329c6e52435bf8713529490c26046420acecc5",
+  "axioms": []
+ },
+ "Drain.Queue.rig": {
+  "file": "base/Actuation.lean",
+  "line": 10,
+  "kind": "def",
+  "sha256": "21f393d12b4f0a6904a00225cc329c6e52435bf8713529490c26046420acecc5",
+  "axioms": []
+ },
+ "Drain.Queue.lock": {
+  "file": "base/Actuation.lean",
+  "line": 17,
+  "kind": "theorem",
+  "sha256": "21f393d12b4f0a6904a00225cc329c6e52435bf8713529490c26046420acecc5",
+  "axioms": []
+ },
+ "Drain.Queue.terminal": {
+  "file": "base/Actuation.lean",
+  "line": 25,
+  "kind": "theorem",
+  "sha256": "21f393d12b4f0a6904a00225cc329c6e52435bf8713529490c26046420acecc5",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.adds": {
+  "file": "base/Actuation.lean",
+  "line": 33,
+  "kind": "theorem",
+  "sha256": "21f393d12b4f0a6904a00225cc329c6e52435bf8713529490c26046420acecc5",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.prepend": {
+  "file": "base/Actuation.lean",
+  "line": 36,
+  "kind": "theorem",
+  "sha256": "21f393d12b4f0a6904a00225cc329c6e52435bf8713529490c26046420acecc5",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.tape": {
+  "file": "base/Actuation.lean",
+  "line": 61,
+  "kind": "def",
+  "sha256": "21f393d12b4f0a6904a00225cc329c6e52435bf8713529490c26046420acecc5",
+  "axioms": []
+ },
+ "Drain.Queue.length": {
+  "file": "base/Actuation.lean",
+  "line": 65,
+  "kind": "theorem",
+  "sha256": "21f393d12b4f0a6904a00225cc329c6e52435bf8713529490c26046420acecc5",
+  "axioms": []
+ },
+ "Drain.Queue.executes": {
+  "file": "base/Actuation.lean",
+  "line": 70,
+  "kind": "theorem",
+  "sha256": "21f393d12b4f0a6904a00225cc329c6e52435bf8713529490c26046420acecc5",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.schedule": {
+  "file": "base/Actuation.lean",
+  "line": 95,
+  "kind": "def",
+  "sha256": "21f393d12b4f0a6904a00225cc329c6e52435bf8713529490c26046420acecc5",
+  "axioms": []
+ },
+ "Drain.Queue.emit": {
+  "file": "base/Actuation.lean",
+  "line": 98,
+  "kind": "theorem",
+  "sha256": "21f393d12b4f0a6904a00225cc329c6e52435bf8713529490c26046420acecc5",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.start": {
+  "file": "base/Actuation.lean",
+  "line": 111,
+  "kind": "def",
+  "sha256": "21f393d12b4f0a6904a00225cc329c6e52435bf8713529490c26046420acecc5",
+  "axioms": []
+ },
+ "Drain.Queue.machineLaw": {
+  "file": "base/Actuation.lean",
+  "line": 113,
+  "kind": "theorem",
+  "sha256": "21f393d12b4f0a6904a00225cc329c6e52435bf8713529490c26046420acecc5",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.response": {
+  "file": "base/ReleaseQ.lean",
+  "line": 9,
+  "kind": "def",
+  "sha256": "4600e0fce1688f3daac35d61e28d4b6bbf241dd1d00ebebfb9fb8df26c69ca5f",
+  "axioms": []
+ },
+ "Drain.Queue.lift": {
+  "file": "base/ReleaseQ.lean",
+  "line": 20,
+  "kind": "theorem",
+  "sha256": "4600e0fce1688f3daac35d61e28d4b6bbf241dd1d00ebebfb9fb8df26c69ca5f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Queue.noBoundInGeneral": {
+  "file": "base/ReleaseQ.lean",
+  "line": 37,
+  "kind": "theorem",
+  "sha256": "4600e0fce1688f3daac35d61e28d4b6bbf241dd1d00ebebfb9fb8df26c69ca5f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Rate.actual": {
+  "file": "base/ReleaseQ.lean",
+  "line": 46,
+  "kind": "def",
+  "sha256": "4600e0fce1688f3daac35d61e28d4b6bbf241dd1d00ebebfb9fb8df26c69ca5f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Rate.certified": {
+  "file": "base/ReleaseQ.lean",
+  "line": 48,
+  "kind": "theorem",
+  "sha256": "4600e0fce1688f3daac35d61e28d4b6bbf241dd1d00ebebfb9fb8df26c69ca5f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Rate.examples": {
+  "file": "base/ReleaseQ.lean",
+  "line": 56,
+  "kind": "theorem",
+  "sha256": "4600e0fce1688f3daac35d61e28d4b6bbf241dd1d00ebebfb9fb8df26c69ca5f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Rate.unstable": {
+  "file": "base/ReleaseQ.lean",
+  "line": 63,
+  "kind": "theorem",
+  "sha256": "4600e0fce1688f3daac35d61e28d4b6bbf241dd1d00ebebfb9fb8df26c69ca5f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Code.target": {
+  "file": "base/Codebook.lean",
+  "line": 6,
+  "kind": "def",
+  "sha256": "932adf2b431eac2ce2258907148bbfb1fd7121cd05db9a01e7f8fc85444aa66f",
+  "axioms": []
+ },
+ "Drain.Code.useful": {
+  "file": "base/Codebook.lean",
+  "line": 7,
+  "kind": "def",
+  "sha256": "932adf2b431eac2ce2258907148bbfb1fd7121cd05db9a01e7f8fc85444aa66f",
+  "axioms": []
+ },
+ "Drain.Code.trueDemand": {
+  "file": "base/Codebook.lean",
+  "line": 9,
+  "kind": "theorem",
+  "sha256": "932adf2b431eac2ce2258907148bbfb1fd7121cd05db9a01e7f8fc85444aa66f",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Code.flat": {
+  "file": "base/Codebook.lean",
+  "line": 21,
+  "kind": "theorem",
+  "sha256": "932adf2b431eac2ce2258907148bbfb1fd7121cd05db9a01e7f8fc85444aa66f",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Drain.Code.duration": {
+  "file": "base/Codebook.lean",
+  "line": 26,
+  "kind": "def",
+  "sha256": "932adf2b431eac2ce2258907148bbfb1fd7121cd05db9a01e7f8fc85444aa66f",
+  "axioms": []
+ },
+ "Drain.Code.lower": {
+  "file": "base/Codebook.lean",
+  "line": 27,
+  "kind": "theorem",
+  "sha256": "932adf2b431eac2ce2258907148bbfb1fd7121cd05db9a01e7f8fc85444aa66f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Code.word": {
+  "file": "base/Codebook.lean",
+  "line": 42,
+  "kind": "def",
+  "sha256": "932adf2b431eac2ce2258907148bbfb1fd7121cd05db9a01e7f8fc85444aa66f",
+  "axioms": []
+ },
+ "Drain.Code.upper": {
+  "file": "base/Codebook.lean",
+  "line": 44,
+  "kind": "theorem",
+  "sha256": "932adf2b431eac2ce2258907148bbfb1fd7121cd05db9a01e7f8fc85444aa66f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Code.relay": {
+  "file": "base/Codebook.lean",
+  "line": 54,
+  "kind": "def",
+  "sha256": "932adf2b431eac2ce2258907148bbfb1fd7121cd05db9a01e7f8fc85444aa66f",
+  "axioms": []
+ },
+ "Drain.Code.split": {
+  "file": "base/Codebook.lean",
+  "line": 59,
+  "kind": "theorem",
+  "sha256": "932adf2b431eac2ce2258907148bbfb1fd7121cd05db9a01e7f8fc85444aa66f",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Code.pigeon": {
+  "file": "base/Codebook.lean",
+  "line": 65,
+  "kind": "theorem",
+  "sha256": "932adf2b431eac2ce2258907148bbfb1fd7121cd05db9a01e7f8fc85444aa66f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Code.pack": {
+  "file": "base/Codebook.lean",
+  "line": 97,
+  "kind": "theorem",
+  "sha256": "932adf2b431eac2ce2258907148bbfb1fd7121cd05db9a01e7f8fc85444aa66f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Code.optimal": {
+  "file": "base/Codebook.lean",
+  "line": 121,
+  "kind": "theorem",
+  "sha256": "932adf2b431eac2ce2258907148bbfb1fd7121cd05db9a01e7f8fc85444aa66f",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Cover.hot": {
+  "file": "lean/Cover.lean",
+  "line": 11,
+  "kind": "def",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Drain.Cover.upto": {
+  "file": "lean/Cover.lean",
+  "line": 13,
+  "kind": "def",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": []
+ },
+ "Drain.Cover.relay": {
+  "file": "lean/Cover.lean",
+  "line": 15,
+  "kind": "def",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Drain.Cover.groups": {
+  "file": "lean/Cover.lean",
+  "line": 18,
+  "kind": "def",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": []
+ },
+ "Drain.Cover.fewer": {
+  "file": "lean/Cover.lean",
+  "line": 24,
+  "kind": "theorem",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Cover.less": {
+  "file": "lean/Cover.lean",
+  "line": 37,
+  "kind": "theorem",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": []
+ },
+ "Drain.Cover.widen": {
+  "file": "lean/Cover.lean",
+  "line": 41,
+  "kind": "theorem",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Drain.Cover.lane": {
+  "file": "lean/Cover.lean",
+  "line": 48,
+  "kind": "theorem",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Cover.plan": {
+  "file": "lean/Cover.lean",
+  "line": 58,
+  "kind": "def",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": []
+ },
+ "Drain.Cover.planFits": {
+  "file": "lean/Cover.lean",
+  "line": 59,
+  "kind": "theorem",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Cover.planServes": {
+  "file": "lean/Cover.lean",
+  "line": 64,
+  "kind": "theorem",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Cover.reduce": {
+  "file": "lean/Cover.lean",
+  "line": 79,
+  "kind": "theorem",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Cover.hitting": {
+  "file": "lean/Cover.lean",
+  "line": 106,
+  "kind": "theorem",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Cover.mono": {
+  "file": "lean/Cover.lean",
+  "line": 126,
+  "kind": "theorem",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Cover.whole": {
+  "file": "lean/Cover.lean",
+  "line": 130,
+  "kind": "theorem",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Cover.blocks": {
+  "file": "lean/Cover.lean",
+  "line": 162,
+  "kind": "def",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": []
+ },
+ "Drain.Cover.blocksLength": {
+  "file": "lean/Cover.lean",
+  "line": 167,
+  "kind": "theorem",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Drain.Cover.blocksShape": {
+  "file": "lean/Cover.lean",
+  "line": 172,
+  "kind": "theorem",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Cover.blocksCover": {
+  "file": "lean/Cover.lean",
+  "line": 202,
+  "kind": "theorem",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Cover.scale": {
+  "file": "lean/Cover.lean",
+  "line": 241,
+  "kind": "theorem",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": [
+   "propext"
+  ]
+ },
+ "Drain.Cover.disjointSum": {
+  "file": "lean/Cover.lean",
+  "line": 248,
+  "kind": "theorem",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Cover.small": {
+  "file": "lean/Cover.lean",
+  "line": 280,
+  "kind": "theorem",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Cover.next": {
+  "file": "lean/Cover.lean",
+  "line": 334,
+  "kind": "theorem",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Cover.machine": {
+  "file": "lean/Cover.lean",
+  "line": 365,
+  "kind": "theorem",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Cover.single": {
+  "file": "lean/Cover.lean",
+  "line": 387,
+  "kind": "theorem",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Cover.pairs": {
+  "file": "lean/Cover.lean",
+  "line": 411,
+  "kind": "theorem",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Cover.eight": {
+  "file": "lean/Cover.lean",
+  "line": 432,
+  "kind": "def",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": []
+ },
+ "Drain.Cover.fourGroups": {
+  "file": "lean/Cover.lean",
+  "line": 433,
+  "kind": "def",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": []
+ },
+ "Drain.Cover.sixGroups": {
+  "file": "lean/Cover.lean",
+  "line": 434,
+  "kind": "def",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": []
+ },
+ "Drain.Cover.eightOne": {
+  "file": "lean/Cover.lean",
+  "line": 436,
+  "kind": "theorem",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "Drain.Cover.eightTwo": {
+  "file": "lean/Cover.lean",
+  "line": 443,
+  "kind": "theorem",
+  "sha256": "1b8d4943394d43455dda4ef1878e75becd2eb46a17efe9945e2a19ce9a19f334",
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ }
+}
