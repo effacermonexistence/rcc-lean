@@ -1,0 +1,69 @@
+{
+ "marginByBudget": {
+  "0": {
+   "1": "all_listed"
+  }
+ },
+ "name": "given",
+ "resources": {},
+ "audits": {},
+ "levels": [
+  {
+   "baseMenuConflicts": [],
+   "level": 0,
+   "updateDelta": {
+    "1": null
+   },
+   "fullRecoveryRanks": {},
+   "unrecoverableEvenWithFullObservation": null,
+   "frontier": [
+    {
+     "roots": [],
+     "cost": 0,
+     "symbols": 1,
+     "bits": 0,
+     "policy": {
+      "x": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "STOP"
+         ],
+         "menu": [
+          "stop"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        }
+       ],
+       "closure": [
+        [],
+        [
+         "lock"
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "minCost": {
+    "1": 0
+   },
+   "stateCosts": {
+    "x": {
+     "1": 0
+    }
+   },
+   "remainingWithPerfectObservation": [
+    "x"
+   ],
+   "elimination": {},
+   "recovery": []
+  }
+ ],
+ "firstImpossible": null,
+ "firstIrrecoverable": null
+}

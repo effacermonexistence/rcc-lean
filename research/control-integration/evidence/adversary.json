@@ -1,0 +1,74 @@
+{
+ "attack": {
+  "cycle_direct_if_human_can_force_STOP": {
+   "off": [
+    "off"
+   ],
+   "old": [
+    "off"
+   ],
+   "new": [
+    "off"
+   ]
+  },
+  "level4_repair_unavailable": 4,
+  "recovery_out_of_scope_state_accepted": true,
+  "declared_binding_cost": {
+   "row1": [
+    1,
+    4,
+    11,
+    null,
+    null
+   ],
+   "row2": [
+    1,
+    1,
+    8,
+    null,
+    null
+   ],
+   "sensor1": [
+    1,
+    4,
+    11,
+    null,
+    null
+   ],
+   "sensor2": [
+    1,
+    4,
+    11,
+    null,
+    null
+   ],
+   "blind1": [
+    1,
+    4,
+    11,
+    null,
+    null
+   ],
+   "blind2": [
+    1,
+    4,
+    11,
+    null,
+    null
+   ]
+  },
+  "separable_unbound_baseline_cost": 4,
+  "separable_requested_label_cost": null,
+  "correlated_extra_fault_plan": null,
+  "baseline_ablation": "direct stop versus exclusive repair",
+  "cheapest_test_alone": "would miss the higher cost obligation",
+  "minimum_positive_tests": 2,
+  "authorizable_tail_before": true,
+  "undeclared_effect_after_exposure": false
+ },
+ "causal": {
+  "checked": 1600,
+  "feasible": 316,
+  "rejected": 1284
+ }
+}

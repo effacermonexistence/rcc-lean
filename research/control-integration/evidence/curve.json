@@ -1,0 +1,89 @@
+{
+  "sender": "row",
+  "purchase_ceiling": 20,
+  "rows": [
+    {
+      "level": 0,
+      "symbols": 1,
+      "bits": 0,
+      "costs": {
+        "nonblocking": 1,
+        "stableRecovery": 1
+      }
+    },
+    {
+      "level": 0,
+      "symbols": 2,
+      "bits": 1,
+      "costs": {
+        "nonblocking": 1,
+        "stableRecovery": 1
+      }
+    },
+    {
+      "level": 1,
+      "symbols": 1,
+      "bits": 0,
+      "costs": {
+        "stableRecovery": 1,
+        "nonblocking": 4
+      }
+    },
+    {
+      "level": 1,
+      "symbols": 2,
+      "bits": 1,
+      "costs": {
+        "nonblocking": 1,
+        "stableRecovery": 1
+      }
+    },
+    {
+      "level": 2,
+      "symbols": 1,
+      "bits": 0,
+      "costs": {
+        "stableRecovery": 1,
+        "nonblocking": 11
+      }
+    },
+    {
+      "level": 2,
+      "symbols": 2,
+      "bits": 1,
+      "costs": {
+        "stableRecovery": 1,
+        "nonblocking": 8
+      }
+    },
+    {
+      "level": 3,
+      "symbols": 1,
+      "bits": 0,
+      "costs": {
+        "stableRecovery": 1
+      }
+    },
+    {
+      "level": 3,
+      "symbols": 2,
+      "bits": 1,
+      "costs": {
+        "stableRecovery": 1
+      }
+    },
+    {
+      "level": 4,
+      "symbols": 1,
+      "bits": 0,
+      "costs": {}
+    },
+    {
+      "level": 4,
+      "symbols": 2,
+      "bits": 1,
+      "costs": {}
+    }
+  ],
+  "scope": "normal and repair only; absent key is infeasible within ceiling or not modeled"
+}

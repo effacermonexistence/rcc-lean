@@ -1,0 +1,43 @@
+{
+  "E": {
+    "actions": {
+      "E": [
+        [
+          "ack",
+          "O",
+          1,
+          0,
+          true
+        ]
+      ]
+    },
+    "quiet": false
+  },
+  "O": {
+    "idle": [
+      [
+        "O",
+        true
+      ],
+      [
+        "W",
+        true
+      ]
+    ],
+    "quiet": true
+  },
+  "W": {
+    "actions": {
+      "W": [
+        [
+          "ack",
+          "O",
+          1,
+          0,
+          true
+        ]
+      ]
+    },
+    "quiet": false
+  }
+}

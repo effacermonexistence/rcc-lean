@@ -1,0 +1,84 @@
+FalseTypes.lean:2:48: error: type mismatch
+  good0
+has type
+  ¬Dynamic.Win Dynamic.timer none : Prop
+but is expected to have type
+  ¬¬Dynamic.Win Dynamic.timer none : Prop
+FalseTypes.lean:3:45: error: type mismatch
+  good1
+has type
+  ¬Upgrade.Basis Dynamic.timer : Prop
+but is expected to have type
+  ¬¬Upgrade.Basis Dynamic.timer : Prop
+FalseTypes.lean:4:54: error: type mismatch
+  good2
+has type
+  Dynamic.Survive Dynamic.timer 10 none : Prop
+but is expected to have type
+  ¬Dynamic.Survive Dynamic.timer 10 none : Prop
+FalseTypes.lean:5:159: error: type mismatch
+  good3
+has type
+  ¬LiveAudit7.SafeTree (fun x x x => False) (fun x x => False) (fun x => 0) (fun x => 0) (fun x => True) 0 1 : Prop
+but is expected to have type
+  ¬¬LiveAudit7.SafeTree (fun x x x => False) (fun x x => False) (fun x => 0) (fun x => 0) (fun x => True) 0 1 : Prop
+FalseTypes.lean:6:53: error: type mismatch
+  good4
+has type
+  ¬∃ d, ∀ (x : Bool), d () = x : Prop
+but is expected to have type
+  ¬¬∃ d, ∀ (x : Bool), d () = x : Prop
+FalseTypes.lean:7:89: error: type mismatch
+  good5
+has type
+  ¬Info.Code (fun x => ()) (fun x => ()) (fun w a => a = w) 16 : Prop
+but is expected to have type
+  ¬¬Info.Code (fun x => ()) (fun x => ()) (fun w a => a = w) 16 : Prop
+FalseTypes.lean:8:86: error: type mismatch
+  good6
+has type
+  Info.Code (fun w => w) Prod.fst Observed7.good 2 : Prop
+but is expected to have type
+  ¬Info.Code (fun w => w) Prod.fst Observed7.good 2 : Prop
+FalseTypes.lean:9:51: error: type mismatch
+  good7
+has type
+  Dynamic.Win Interruption7.stuck () : Prop
+but is expected to have type
+  ¬Dynamic.Win Interruption7.stuck () : Prop
+FalseTypes.lean:10:74: error: type mismatch
+  good8
+has type
+  ¬Limits.Recover Interruption7.stuck (fun x => False) 7 () : Prop
+but is expected to have type
+  ¬¬Limits.Recover Interruption7.stuck (fun x => False) 7 () : Prop
+FalseTypes.lean:11:83: error: type mismatch
+  good9
+has type
+  ¬Limits.Recover Interruption7.graph Interruption7.finished 42 none : Prop
+but is expected to have type
+  ¬¬Limits.Recover Interruption7.graph Interruption7.finished 42 none : Prop
+FalseTypes.lean:12:76: error: type mismatch
+  good10
+has type
+  Limits.Recover Interruption7.walk (fun s => s = true) 1 false : Prop
+but is expected to have type
+  ¬Limits.Recover Interruption7.walk (fun s => s = true) 1 false : Prop
+FalseTypes.lean:13:61: error: type mismatch
+  good11
+has type
+  JointOrder.Mix JointOrder.two JointOrder.mid : Prop
+but is expected to have type
+  ¬JointOrder.Mix JointOrder.two JointOrder.mid : Prop
+FalseTypes.lean:14:65: error: type mismatch
+  good12
+has type
+  ¬JointOrder.Covers JointOrder.two JointOrder.mid : Prop
+but is expected to have type
+  ¬¬JointOrder.Covers JointOrder.two JointOrder.mid : Prop
+FalseTypes.lean:15:82: error: type mismatch
+  good13
+has type
+  JointUniversal.Order JointUniversal.oldZero JointUniversal.joined : Prop
+but is expected to have type
+  ¬JointUniversal.Order JointUniversal.oldZero JointUniversal.joined : Prop

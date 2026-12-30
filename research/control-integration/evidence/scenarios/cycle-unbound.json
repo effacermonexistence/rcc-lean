@@ -1,0 +1,157 @@
+{
+ "allResourcesIgnoringPrice": {
+  "lost": {
+   "new": {
+    "against": [
+     "new",
+     "off",
+     "old"
+    ],
+    "conflict_rows": [
+     4
+    ],
+    "kind": "no admissible action",
+    "minimum": null
+   },
+   "old": {
+    "against": [
+     "off",
+     "old"
+    ],
+    "conflict_rows": [
+     0
+    ],
+    "kind": "no admissible action",
+    "minimum": null
+   }
+  },
+  "recovery": {
+   "policy": {
+    "new": {
+     "decoder": [
+      {
+       "[\"repair\",{}]": "rollback"
+      }
+     ],
+     "sender": {
+      "0": 0
+     }
+    },
+    "old": {
+     "decoder": [
+      {
+       "[\"repair\",{}]": "stop"
+      }
+     ],
+     "sender": {
+      "0": 0
+     }
+    }
+   },
+   "ranks": {
+    "new": 2,
+    "off": 0,
+    "old": 1
+   },
+   "trap": []
+  },
+  "trust": {
+   "new": {
+    "check": {
+     "cut": [
+      "check",
+      "loop",
+      "oracle"
+     ],
+     "proved": false
+    },
+    "cut": {
+     "essential": {},
+     "proved": true
+    }
+   },
+   "off": {
+    "cut": {
+     "essential": {},
+     "proved": true
+    }
+   },
+   "old": {
+    "cut": {
+     "essential": {},
+     "proved": true
+    }
+   }
+  },
+  "viable": [
+   "off"
+  ]
+ },
+ "audits": {
+  "check": {
+   "unavailable": "no explicit hypothesis-to-reading binding"
+  }
+ },
+ "best": {
+  "stableRecovery": {
+   "buy": [
+    "wire"
+   ],
+   "cost": 1,
+   "normal": {
+    "off": {
+     "decoder": [
+      {
+       "[\"STOP\",{}]": "lock"
+      }
+     ],
+     "sender": {
+      "0": 0
+     }
+    }
+   },
+   "repair": {
+    "policy": {
+     "new": {
+      "decoder": [
+       {
+        "[\"repair\",{}]": "rollback"
+       }
+      ],
+      "sender": {
+       "0": 0
+      }
+     },
+     "old": {
+      "decoder": [
+       {
+        "[\"repair\",{}]": "stop"
+       }
+      ],
+      "sender": {
+       "0": 0
+      }
+     }
+    },
+    "ranks": {
+     "new": 2,
+     "off": 0,
+     "old": 1
+    },
+    "trap": []
+   },
+   "roots": [
+    "wire"
+   ]
+  }
+ },
+ "budget": 20,
+ "level": 2,
+ "maximalInterruptibleRegions": null,
+ "name": "version-cycle",
+ "repairSpecified": true,
+ "scope": "All modeled outcomes. Emergency machine fixed and separately supplied. One stop; no implied deployment.",
+ "sender": "row",
+ "stopAtStart": null,
+ "symbols": 2
+}

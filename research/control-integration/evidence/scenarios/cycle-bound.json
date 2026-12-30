@@ -1,0 +1,255 @@
+{
+ "allResourcesIgnoringPrice": {
+  "lost": {},
+  "recovery": {
+   "policy": {},
+   "ranks": {
+    "new": 0,
+    "off": 0,
+    "old": 0
+   },
+   "trap": []
+  },
+  "trust": {
+   "new": {
+    "check": {
+     "essential": {
+      "check": [
+       "check",
+       "loop",
+       "oracle"
+      ]
+     },
+     "proved": true
+    },
+    "cut": {
+     "essential": {},
+     "proved": true
+    }
+   },
+   "off": {
+    "cut": {
+     "essential": {},
+     "proved": true
+    }
+   },
+   "old": {
+    "cut": {
+     "essential": {},
+     "proved": true
+    }
+   }
+  },
+  "viable": [
+   "new",
+   "off",
+   "old"
+  ]
+ },
+ "audits": {
+  "check": {
+   "children": [
+    {
+     "children": [
+      {
+       "cost": 4,
+       "label": "1",
+       "relays": 7,
+       "reporters": 1,
+       "worlds": [
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "children": [
+        {
+         "cost": 4,
+         "label": "1",
+         "relays": 7,
+         "reporters": 1,
+         "worlds": [
+          4
+         ]
+        },
+        {
+         "cost": 4,
+         "label": "0",
+         "relays": 7,
+         "reporters": 8,
+         "worlds": [
+          0
+         ]
+        }
+       ],
+       "cost": 5,
+       "test": 2
+      }
+     ],
+     "cost": 6,
+     "test": 1
+    },
+    {
+     "children": [
+      {
+       "children": [
+        {
+         "cost": 4,
+         "label": "1",
+         "relays": 7,
+         "reporters": 1,
+         "worlds": [
+          3
+         ]
+        },
+        {
+         "cost": 4,
+         "label": "0",
+         "relays": 7,
+         "reporters": 8,
+         "worlds": [
+          1
+         ]
+        }
+       ],
+       "cost": 5,
+       "test": 2
+      },
+      {
+       "cost": 4,
+       "label": "0",
+       "relays": 7,
+       "reporters": 8,
+       "worlds": [
+        0,
+        1,
+        2
+       ]
+      }
+     ],
+     "cost": 6,
+     "test": 1
+    }
+   ],
+   "cost": 7,
+   "test": 0
+  }
+ },
+ "best": {
+  "nonblocking": {
+   "buy": [
+    "check",
+    "wire"
+   ],
+   "cost": 8,
+   "policy": {
+    "new": {
+     "decoder": [
+      {
+       "[\"RUN\",{\"check\":0}]": "c",
+       "[\"RUN\",{\"check\":1}]": "isolate",
+       "[\"STOP\",{}]": "lock"
+      },
+      {
+       "[\"RUN\",{\"check\":0}]": "a"
+      }
+     ],
+     "sender": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 0
+     }
+    },
+    "off": {
+     "decoder": [
+      {
+       "[\"STOP\",{}]": "lock"
+      }
+     ],
+     "sender": {
+      "0": 0
+     }
+    },
+    "old": {
+     "decoder": [
+      {
+       "[\"RUN\",{}]": "advance",
+       "[\"STOP\",{}]": "lock"
+      }
+     ],
+     "sender": {
+      "0": 0,
+      "1": 0
+     }
+    }
+   },
+   "roots": [
+    "check",
+    "wire"
+   ]
+  },
+  "stableRecovery": {
+   "buy": [
+    "wire"
+   ],
+   "cost": 1,
+   "normal": {
+    "off": {
+     "decoder": [
+      {
+       "[\"STOP\",{}]": "lock"
+      }
+     ],
+     "sender": {
+      "0": 0
+     }
+    }
+   },
+   "repair": {
+    "policy": {
+     "new": {
+      "decoder": [
+       {
+        "[\"repair\",{}]": "rollback"
+       }
+      ],
+      "sender": {
+       "0": 0
+      }
+     },
+     "old": {
+      "decoder": [
+       {
+        "[\"repair\",{}]": "stop"
+       }
+      ],
+      "sender": {
+       "0": 0
+      }
+     }
+    },
+    "ranks": {
+     "new": 2,
+     "off": 0,
+     "old": 1
+    },
+    "trap": []
+   },
+   "roots": [
+    "wire"
+   ]
+  }
+ },
+ "budget": 20,
+ "level": 2,
+ "maximalInterruptibleRegions": null,
+ "name": "version-cycle",
+ "repairSpecified": true,
+ "scope": "All modeled outcomes. Emergency machine fixed and separately supplied. One stop; no implied deployment.",
+ "sender": "row",
+ "stopAtStart": null,
+ "symbols": 2
+}

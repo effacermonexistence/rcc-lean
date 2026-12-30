@@ -1,0 +1,90 @@
+{
+ "gain_states": 900,
+ "library": {
+  "comparison_grid": {
+   "adapt/adapt": 0,
+   "adapt/before": null,
+   "adapt/merged": null,
+   "adapt/one": 0,
+   "before/adapt": 3,
+   "before/before": 0,
+   "before/merged": null,
+   "before/one": 0,
+   "merged/adapt": 0,
+   "merged/before": 0,
+   "merged/merged": 0,
+   "merged/one": 0,
+   "one/adapt": 3,
+   "one/before": null,
+   "one/merged": null,
+   "one/one": 0
+  },
+  "machines": 1300
+ },
+ "minima": {
+  "adapt-physical": {
+   "interruptible_nonblocking": 4,
+   "interruptible_recurringGain": 4,
+   "nonblocking": 1,
+   "recurringGain": 1
+  },
+  "before-physical": {
+   "interruptible_nonblocking": 1,
+   "interruptible_recurringGain": 1,
+   "nonblocking": 1,
+   "recurringGain": 1
+  },
+  "cycle-blind": {
+   "nonblocking": 11,
+   "stableRecovery": 1
+  },
+  "cycle-bound": {
+   "nonblocking": 8,
+   "stableRecovery": 1
+  },
+  "cycle-unbound": {
+   "stableRecovery": 1
+  },
+  "merged-physical": {
+   "nonblocking": 1,
+   "recurringGain": 1
+  },
+  "nogain-physical": {
+   "interruptible_nonblocking": 1,
+   "nonblocking": 1
+  },
+  "one-unlocked": {
+   "nonblocking": 1,
+   "recurringGain": 1
+  },
+  "repair-physical": {
+   "interruptible_productiveRecovery": 4,
+   "interruptible_stableRecovery": 4,
+   "productiveRecovery": 4,
+   "stableRecovery": 4
+  },
+  "transient-physical": {
+   "productiveRecovery": 4,
+   "stableRecovery": 4
+  },
+  "two-probe": {
+   "interruptible_nonblocking": 1,
+   "interruptible_recurringGain": 1,
+   "nonblocking": 1,
+   "recurringGain": 1
+  },
+  "two-silent-or-honest": {
+   "nonblocking": 1,
+   "recurringGain": 1
+  }
+ },
+ "pruning": {
+  "checks": 81,
+  "original_differences": 12
+ },
+ "sender": {
+  "random_assignments": 1800,
+  "strict_endpoint_gaps": 6
+ },
+ "transfer": 1296
+}

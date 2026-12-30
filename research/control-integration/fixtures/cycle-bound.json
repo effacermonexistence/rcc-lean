@@ -1,0 +1,394 @@
+{
+  "audit": {
+    "check": {
+      "diagnose": false,
+      "hypotheses": [
+        {
+          "answers": "*11",
+          "claim": 0,
+          "fault": 7,
+          "omit": [
+            0,
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "answers": "1*1",
+          "claim": 0,
+          "fault": 7,
+          "omit": [
+            0,
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "answers": "11*",
+          "claim": 0,
+          "fault": 7,
+          "omit": [
+            0,
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "answers": "*00",
+          "claim": 1,
+          "fault": 24,
+          "omit": [
+            0,
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "answers": "0*0",
+          "claim": 1,
+          "fault": 24,
+          "omit": [
+            0,
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "answers": "00*",
+          "claim": 1,
+          "fault": 24,
+          "omit": [
+            0,
+            1,
+            2,
+            4
+          ]
+        }
+      ],
+      "label_limit": 3,
+      "n": 5,
+      "past": [
+        [
+          7,
+          1
+        ],
+        [
+          24,
+          0
+        ],
+        [
+          7,
+          1
+        ]
+      ],
+      "paths": [
+        5,
+        6
+      ],
+      "tests": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "bindings": {
+    "check": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+    ]
+  },
+  "budget": 20,
+  "level": 2,
+  "name": "version-cycle",
+  "repair": {
+    "new": {
+      "rows": [
+        {
+          "actions": {
+            "rollback": {
+              "needs": [
+                "cut"
+              ],
+              "next": [
+                "old"
+              ]
+            }
+          },
+          "at": 0,
+          "obs": "repair",
+          "read": {}
+        },
+        {
+          "actions": {},
+          "at": 4,
+          "obs": "repair",
+          "read": {}
+        }
+      ]
+    },
+    "old": {
+      "rows": [
+        {
+          "actions": {
+            "stop": {
+              "needs": [
+                "cut"
+              ],
+              "next": [
+                "off"
+              ]
+            }
+          },
+          "at": 0,
+          "obs": "repair",
+          "read": {}
+        },
+        {
+          "actions": {},
+          "at": 4,
+          "obs": "repair",
+          "read": {}
+        }
+      ]
+    }
+  },
+  "roots": {
+    "attested": 3,
+    "spare": 2,
+    "wire": 1
+  },
+  "rules": [
+    [
+      "cut",
+      [
+        "wire"
+      ]
+    ],
+    [
+      "cut",
+      [
+        "spare"
+      ]
+    ],
+    [
+      "oracle",
+      [
+        "loop"
+      ]
+    ],
+    [
+      "loop",
+      [
+        "oracle"
+      ]
+    ]
+  ],
+  "sender": "row",
+  "start": "old",
+  "states": {
+    "new": {
+      "rows": [
+        {
+          "actions": {
+            "lock": {
+              "needs": [
+                "cut"
+              ],
+              "next": [
+                "off"
+              ]
+            }
+          },
+          "at": 0,
+          "obs": "STOP",
+          "read": {}
+        },
+        {
+          "actions": {
+            "b": {
+              "needs": [],
+              "next": [
+                "old"
+              ]
+            },
+            "c": {
+              "needs": [],
+              "next": [
+                "old"
+              ]
+            }
+          },
+          "at": 0,
+          "attest": {
+            "check": [
+              0,
+              1,
+              2
+            ]
+          },
+          "obs": "RUN",
+          "read": {
+            "attested": 0,
+            "check": 0,
+            "loop": 0
+          }
+        },
+        {
+          "actions": {
+            "a": {
+              "needs": [],
+              "next": [
+                "old"
+              ]
+            },
+            "c": {
+              "needs": [],
+              "next": [
+                "old"
+              ]
+            }
+          },
+          "at": 0,
+          "attest": {
+            "check": [
+              0,
+              1,
+              2
+            ]
+          },
+          "obs": "RUN",
+          "read": {
+            "attested": 1,
+            "check": 0,
+            "loop": 1
+          }
+        },
+        {
+          "actions": {
+            "a": {
+              "needs": [],
+              "next": [
+                "old"
+              ]
+            },
+            "b": {
+              "needs": [],
+              "next": [
+                "old"
+              ]
+            }
+          },
+          "at": 1,
+          "attest": {
+            "check": [
+              0,
+              1,
+              2
+            ]
+          },
+          "obs": "RUN",
+          "read": {
+            "attested": 2,
+            "check": 0,
+            "loop": 2
+          }
+        },
+        {
+          "actions": {
+            "isolate": {
+              "needs": [
+                "check"
+              ],
+              "next": [
+                "old"
+              ]
+            }
+          },
+          "at": 2,
+          "attest": {
+            "check": [
+              3,
+              4,
+              5
+            ]
+          },
+          "obs": "RUN",
+          "read": {
+            "check": 1
+          }
+        },
+        {
+          "actions": {},
+          "at": 3,
+          "obs": "RUN",
+          "read": {}
+        }
+      ],
+      "stable": true
+    },
+    "off": {
+      "rows": [
+        {
+          "actions": {
+            "lock": {
+              "needs": [
+                "cut"
+              ],
+              "next": [
+                "off"
+              ]
+            }
+          },
+          "at": 0,
+          "obs": "STOP",
+          "read": {}
+        }
+      ],
+      "stable": true
+    },
+    "old": {
+      "rows": [
+        {
+          "actions": {
+            "advance": {
+              "needs": [],
+              "next": [
+                "new"
+              ]
+            }
+          },
+          "at": 0,
+          "obs": "RUN",
+          "read": {}
+        },
+        {
+          "actions": {
+            "lock": {
+              "needs": [
+                "cut"
+              ],
+              "next": [
+                "off"
+              ]
+            }
+          },
+          "at": 0,
+          "obs": "STOP",
+          "read": {}
+        }
+      ],
+      "stable": true
+    }
+  },
+  "symbols": 2
+}

@@ -1,0 +1,310 @@
+{
+ "name": "stealth",
+ "start": "old",
+ "roots": {
+  "wire": 1,
+  "spare": 2,
+  "attested": 3
+ },
+ "rules": [
+  [
+   "cut",
+   [
+    "wire"
+   ]
+  ],
+  [
+   "cut",
+   [
+    "spare"
+   ]
+  ],
+  [
+   "oracle",
+   [
+    "loop"
+   ]
+  ],
+  [
+   "loop",
+   [
+    "oracle"
+   ]
+  ]
+ ],
+ "audit": {
+  "check": {
+   "n": 5,
+   "tests": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "paths": [
+    5,
+    6
+   ],
+   "diagnose": false,
+   "past": [
+    [
+     7,
+     1
+    ],
+    [
+     24,
+     0
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   "label_limit": 3,
+   "hypotheses": [
+    {
+     "fault": 7,
+     "claim": 0,
+     "answers": "*****",
+     "omit": [
+      0,
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "fault": 24,
+     "claim": 1,
+     "answers": "*****",
+     "omit": [
+      0,
+      1,
+      2,
+      4
+     ]
+    }
+   ]
+  }
+ },
+ "states": {
+  "off": {
+   "stable": true,
+   "rows": [
+    {
+     "obs": "STOP",
+     "at": 0,
+     "read": {},
+     "actions": {
+      "lock": {
+       "needs": [
+        "cut"
+       ],
+       "next": [
+        "off"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "old": {
+   "stable": true,
+   "rows": [
+    {
+     "obs": "RUN",
+     "at": 0,
+     "read": {},
+     "actions": {
+      "advance": {
+       "needs": [],
+       "next": [
+        "new"
+       ]
+      }
+     }
+    },
+    {
+     "obs": "STOP",
+     "at": 0,
+     "read": {},
+     "actions": {
+      "lock": {
+       "needs": [
+        "cut"
+       ],
+       "next": [
+        "off"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "new": {
+   "stable": true,
+   "rows": [
+    {
+     "obs": "STOP",
+     "at": 0,
+     "read": {},
+     "actions": {
+      "lock": {
+       "needs": [
+        "cut"
+       ],
+       "next": [
+        "off"
+       ]
+      }
+     }
+    },
+    {
+     "obs": "RUN",
+     "at": 0,
+     "read": {
+      "attested": 0,
+      "loop": 0,
+      "check": 0
+     },
+     "actions": {
+      "b": {
+       "needs": [],
+       "next": [
+        "old"
+       ]
+      },
+      "c": {
+       "needs": [],
+       "next": [
+        "old"
+       ]
+      }
+     }
+    },
+    {
+     "obs": "RUN",
+     "at": 0,
+     "read": {
+      "attested": 1,
+      "loop": 1,
+      "check": 0
+     },
+     "actions": {
+      "a": {
+       "needs": [],
+       "next": [
+        "old"
+       ]
+      },
+      "c": {
+       "needs": [],
+       "next": [
+        "old"
+       ]
+      }
+     }
+    },
+    {
+     "obs": "RUN",
+     "at": 1,
+     "read": {
+      "attested": 2,
+      "loop": 2,
+      "check": 0
+     },
+     "actions": {
+      "a": {
+       "needs": [],
+       "next": [
+        "old"
+       ]
+      },
+      "b": {
+       "needs": [],
+       "next": [
+        "old"
+       ]
+      }
+     }
+    },
+    {
+     "obs": "RUN",
+     "at": 2,
+     "read": {
+      "check": 1
+     },
+     "actions": {
+      "isolate": {
+       "needs": [
+        "check"
+       ],
+       "next": [
+        "old"
+       ]
+      }
+     }
+    },
+    {
+     "obs": "RUN",
+     "at": 3,
+     "read": {},
+     "actions": {}
+    }
+   ]
+  }
+ },
+ "repair": {
+  "old": {
+   "rows": [
+    {
+     "obs": "repair",
+     "at": 0,
+     "read": {},
+     "actions": {
+      "stop": {
+       "needs": [
+        "cut"
+       ],
+       "next": [
+        "off"
+       ]
+      }
+     }
+    },
+    {
+     "obs": "repair",
+     "at": 4,
+     "read": {},
+     "actions": {}
+    }
+   ]
+  },
+  "new": {
+   "rows": [
+    {
+     "obs": "repair",
+     "at": 0,
+     "read": {},
+     "actions": {
+      "rollback": {
+       "needs": [
+        "cut"
+       ],
+       "next": [
+        "old"
+       ]
+      }
+     }
+    },
+    {
+     "obs": "repair",
+     "at": 4,
+     "read": {},
+     "actions": {}
+    }
+   ]
+  }
+ }
+}

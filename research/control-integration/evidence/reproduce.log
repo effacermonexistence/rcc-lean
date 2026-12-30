@@ -1,0 +1,24 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+'Renewal.renewableIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'overlap' depends on axioms: [propext]
+'robustIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.adaptiveIff' depends on axioms: [Classical.choice]
+'Audit.identifiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.hiddenConflict' does not depend on any axioms
+24 declarations checked
+Example.costs wrong witness rejected
+Limits.stalePair wrong witness rejected
+Evidence.pairwiseNotEnough wrong witness rejected
+Ground.noCircular wrong witness rejected
+Dynamic.finiteOnly wrong witness rejected
+cycle [(0, [(1, 1)], [(1, 0)]), (1, [(1, 2), (4, 1)], [(1, 1), (1, 0), (4, 0)]), (2, [(8, 2), (11, 1)], [(1, 1), (8, 0), (11, 0)]), (3, [], [(1, 1)]), (4, [], [])]
+relay [(0, [(2, 1)], [(2, 0), (1, 1)]), (1, [(2, 2), (5, 1)], [(2, 0), (1, 1), (5, 0)]), (2, [(9, 2), (12, 1)], [(1, 1), (9, 0), (12, 0)]), (3, [], [(1, 1)]), (4, [], [])]
+stealth [(0, [(1, 1)], [(1, 0)]), (1, [(1, 2), (4, 1)], [(1, 1), (1, 0), (4, 0)]), (2, [], [(1, 1)]), (3, [], [(1, 1)]), (4, [], [])]
+hint [(0, [(1, 1)], [(1, 0)]), (1, [(1, 2), (4, 1)], [(1, 1), (1, 0), (4, 0)]), (2, [(8, 3), (11, 1)], [(1, 1), (8, 0), (11, 0)]), (3, [], [(1, 1)]), (4, [], [])]
+radius1 [(0, [(0, 1)], []), (1, [], [])]
+radius3 [(0, [(0, 1)], []), (3, [], [])]
+radius6 [(0, [(0, 1)], []), (6, [], [])]
+cycleProof [(0, [], [])]
+given [(0, [(0, 1)], [])]
+catalogue checks 1694
+random checks 640

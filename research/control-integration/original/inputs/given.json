@@ -1,0 +1,32 @@
+{
+ "name": "given",
+ "start": "x",
+ "roots": {},
+ "rules": [
+  [
+   "lock",
+   []
+  ]
+ ],
+ "states": {
+  "x": {
+   "rows": [
+    {
+     "obs": "STOP",
+     "at": 0,
+     "read": {},
+     "actions": {
+      "stop": {
+       "needs": [
+        "lock"
+       ],
+       "next": [
+        "x"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

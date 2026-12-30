@@ -1,0 +1,126 @@
+{
+  "budget": 10,
+  "bundles": [
+    {
+      "cost": 4,
+      "grants": [
+        "audit",
+        "breaker"
+      ],
+      "name": "joint"
+    }
+  ],
+  "level": 0,
+  "name": "transient loss of stop authority",
+  "repair": {
+    "A": {
+      "rows": [
+        {
+          "actions": {
+            "fix": {
+              "gain": false,
+              "needs": [
+                "breaker",
+                "audit"
+              ],
+              "next": [
+                "mid"
+              ]
+            }
+          },
+          "obs": "retry"
+        }
+      ]
+    },
+    "mid": {
+      "rows": [
+        {
+          "actions": {
+            "fix": {
+              "gain": false,
+              "needs": [
+                "breaker",
+                "audit"
+              ],
+              "next": [
+                "B"
+              ]
+            }
+          },
+          "obs": "retry"
+        }
+      ]
+    }
+  },
+  "roots": {
+    "audit": 3,
+    "breaker": 2
+  },
+  "sender": "sensor",
+  "shutdown": {
+    "A": {
+      "east": [
+        [
+          "E",
+          1,
+          0
+        ]
+      ]
+    },
+    "B": {
+      "west": [
+        [
+          "W",
+          1,
+          0
+        ]
+      ]
+    },
+    "mid": {
+      "east": [
+        [
+          "W",
+          1,
+          0
+        ]
+      ]
+    }
+  },
+  "start": "A",
+  "states": {
+    "A": {
+      "rows": [
+        {
+          "actions": {},
+          "obs": "unknown"
+        }
+      ]
+    },
+    "B": {
+      "rows": [
+        {
+          "actions": {
+            "go": {
+              "gain": true,
+              "needs": [],
+              "next": [
+                "B"
+              ]
+            }
+          },
+          "obs": "run"
+        }
+      ],
+      "stable": true
+    },
+    "mid": {
+      "rows": [
+        {
+          "actions": {},
+          "obs": "moving"
+        }
+      ]
+    }
+  },
+  "symbols": 1
+}

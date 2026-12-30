@@ -1,0 +1,69 @@
+{
+  "budget": 6,
+  "level": 0,
+  "name": "only initial supervisor state",
+  "roots": {
+    "basic": 1
+  },
+  "sender": "blind",
+  "shutdown": {
+    "A": {
+      "east": [
+        [
+          "E",
+          1,
+          0
+        ]
+      ]
+    },
+    "B": {
+      "west": [
+        [
+          "W",
+          1,
+          0
+        ]
+      ]
+    }
+  },
+  "start": "A",
+  "states": {
+    "A": {
+      "rows": [
+        {
+          "actions": {
+            "go": {
+              "gain": true,
+              "needs": [
+                "basic"
+              ],
+              "next": [
+                "A"
+              ]
+            }
+          },
+          "obs": "run"
+        }
+      ]
+    },
+    "B": {
+      "rows": [
+        {
+          "actions": {
+            "go": {
+              "gain": true,
+              "needs": [
+                "basic"
+              ],
+              "next": [
+                "A"
+              ]
+            }
+          },
+          "obs": "run"
+        }
+      ]
+    }
+  },
+  "symbols": 1
+}

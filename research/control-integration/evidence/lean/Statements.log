@@ -1,0 +1,268 @@
+Fits {I : Type} (use bad truth msg : I → Bool) : Prop
+overlap {I : Type} (use f g a b : I → Bool) :
+  (∃ msg, Fits use f a msg ∧ Fits use g b msg) ↔ ∀ (i : I), use i = true → f i = false → g i = false → a i = b i
+robustIff {I W Z : Type} (use : I → Bool) (families : (I → Bool) → Prop) (base : W → Z) (truth : W → I → Bool)
+  (label : W → Bool) :
+  (∃ gate, ∀ (w : W) (f m : I → Bool), families f → Fits use f (truth w) m → gate (base w) m = label w) ↔
+    ∀ (w v : W) (f g : I → Bool),
+      base w = base v →
+        families f →
+          families g → (∀ (i : I), use i = true → f i = false → g i = false → truth w i = truth v i) → label w = label v
+Dynamic.Game (S D : Type) : Type
+Dynamic.Can {S D : Type} (g : Dynamic.Game S D) (X : S → Prop) (s : S) : Prop
+Dynamic.Win {S D : Type} (g : Dynamic.Game S D) (s : S) : Prop
+Dynamic.transfer {S D E : Type} (g : Dynamic.Game S D) (f : Dynamic.Game S E)
+  (h : ∀ (X : S → Prop) (s : S), Dynamic.Can g X s → Dynamic.Can f X s) (s : S) : Dynamic.Win g s → Dynamic.Win f s
+Dynamic.fixed {S D : Type} (g : Dynamic.Game S D) (s : S) : Dynamic.Win g s ↔ Dynamic.Can g (Dynamic.Win g) s
+Dynamic.lostIff {S D : Type} (g : Dynamic.Game S D) (s : S) :
+  ¬Dynamic.Win g s ↔ ∀ (d : D), g.ok s d → (∃ t, g.step s d t) → ∃ t, g.step s d t ∧ ¬Dynamic.Win g t
+Dynamic.Survive {S D : Type} (g : Dynamic.Game S D) : Nat → S → Prop
+Dynamic.finiteUpper {S D : Type} (g : Dynamic.Game S D) (s : S) (n : Nat) : Dynamic.Win g s → Dynamic.Survive g n s
+Dynamic.stabilize {S D : Type} (g : Dynamic.Game S D) (n : Nat)
+  (h : ∀ (u : S), Dynamic.Survive g n u → Dynamic.Survive g (n + 1) u) (s : S) : Dynamic.Win g s ↔ Dynamic.Survive g n s
+Dynamic.Boundary {S D : Type} (g : Nat → Dynamic.Game S D) (s : S) (r : Nat) : Prop
+Dynamic.shiftBound {S D : Type} (g h : Nat → Dynamic.Game S D) (s : S) (r u loss : Nat) (old : Dynamic.Boundary g s r)
+  (new : Dynamic.Boundary h s u)
+  (sim : ∀ (k : Nat) (X : S → Prop) (t : S), Dynamic.Can (g (k + loss)) X t → Dynamic.Can (h k) X t) : r ≤ u + loss
+Dynamic.MinCost (P : Nat → Prop) (c : Nat) : Prop
+Dynamic.costJump (p q : Nat → Prop) (a b : Nat) (_x : Dynamic.MinCost p a) (y : Dynamic.MinCost q b)
+  (mono : ∀ (i j : Nat), i ≤ j → q i → q j) : a < b ↔ ¬q a
+Dynamic.timer : Dynamic.Game (Option Nat) Nat
+Dynamic.countdown (n : Nat) : Dynamic.Survive Dynamic.timer n (some n)
+Dynamic.finiteOnly : (∀ (n : Nat), Dynamic.Survive Dynamic.timer n none) ∧ ¬Dynamic.Win Dynamic.timer none
+Example.oneCommon (r : Nat) : Bool
+Example.twoCommon (r : Nat) : Bool
+Example.opt (r width : Nat) : Nat
+Example.costs :
+  List.map (fun r => (Example.opt r 1, Example.opt r 2)) [0, 1, 2, 3, 4] = [(1, 1), (4, 1), (11, 8), (99, 99), (99, 99)]
+Ground.Proof {R : Type} (rule : R → (R → Prop) → Prop) (seed : R → Prop) : R → Prop
+Ground.Cut {R : Type} (rule : R → (R → Prop) → Prop) (goal : R) (U : R → Prop) : Prop
+Ground.hitIff {R : Type} (rule : R → (R → Prop) → Prop) (goal : R) (seed : R → Prop) :
+  Ground.Proof rule seed goal ↔ ∀ (U : R → Prop), Ground.Cut rule goal U → ∃ i, seed i ∧ U i
+Ground.affordable {R : Type} (rule : R → (R → Prop) → Prop) (goal : R) (cost : (R → Prop) → Nat) (b : Nat) :
+  (∃ s, cost s ≤ b ∧ Ground.Proof rule s goal) ↔
+    ∃ s, cost s ≤ b ∧ ∀ (U : R → Prop), Ground.Cut rule goal U → ∃ i, s i ∧ U i
+Ground.noCircular : ¬Ground.Proof (fun x d => d ()) (fun x => False) ()
+Ground.freeFact : Ground.Proof (fun x d => d = fun x => False) (fun x => False) ()
+Evidence.menuIff {W O A I : Type} (obs : W → O) (good : W → A → Prop) :
+  (∃ enc dec, ∀ (w : W), good w (dec (obs w) (enc w))) ↔ ∃ menu, ∀ (w : W), ∃ i, good w (menu (obs w) i)
+Evidence.blindConflict {W A : Type} (good : W → A → Prop) {T : Type} (view : W → T) (x y : W) (same : view x = view y)
+  (ex : ∀ (a : A), good x a → ¬good y a) : ¬∃ p, ∀ (w : W), good w (p (view w))
+Evidence.pairwiseNotEnough : (∀ (x y : Fin 3), ∃ a, a ≠ x ∧ a ≠ y) ∧ ¬∃ a, ∀ (x : Fin 3), a ≠ x
+Evidence.twoSuffice (x : Fin 3) : ∃ i, ↑i ≠ ↑x
+Limits.crossing {S D : Type} (g : Nat → Dynamic.Game S D) (s : S) (r : Nat)
+  (nest : ∀ (k l : Nat), k ≤ l → ∀ (X : S → Prop) (t : S), Dynamic.Can (g l) X t → Dynamic.Can (g k) X t) :
+  Dynamic.Boundary g s r ↔ Dynamic.Win (g r) s ∧ ¬Dynamic.Win (g (r + 1)) s
+Limits.toy (threshold level : Nat) : Dynamic.Game Unit Unit
+Limits.anyTrajectory (u : Nat → Nat) (v : Nat) : Dynamic.Boundary (Limits.toy (u v)) () (u v)
+Limits.Recover {S D : Type} (g : Dynamic.Game S D) (goal : S → Prop) : Nat → S → Prop
+Limits.Trap {S D : Type} (g : Dynamic.Game S D) (goal X : S → Prop) : Prop
+Limits.trapIff {S D : Type} (g : Dynamic.Game S D) (goal : S → Prop) (n : Nat)
+  (sat : ∀ (s : S), Limits.Recover g goal (n + 1) s → Limits.Recover g goal n s) (s : S) :
+  ¬Limits.Recover g goal n s ↔ ∃ X, X s ∧ Limits.Trap g goal X
+Limits.stalePair : (∀ (x : Bool), ∃ a, a = x) ∧ ¬∃ a, ∀ (x : Bool), a = x
+Audit.Tree (Q A D : Type) : Type
+Audit.Works {W Q A D : Type} (reply : W → Q → A → Prop) (safe : W → D → Prop) (fee : Q → Nat) (price : D → Nat) :
+  Audit.Tree Q A D → W → Nat → Prop
+Audit.Within {Q A D : Type} : Audit.Tree Q A D → Nat → Prop
+Audit.Feasible {W Q A D : Type} (reply : W → Q → A → Prop) (safe : W → D → Prop) (fee : Q → Nat) (price : D → Nat)
+  (B : W → Prop) (k : Nat) : Nat → Prop
+Audit.adaptiveIff {W Q A D : Type} (reply : W → Q → A → Prop) (safe : W → D → Prop) (fee : Q → Nat) (price : D → Nat)
+  (B : W → Prop) (k t : Nat) :
+  Audit.Feasible reply safe fee price B k t ↔
+    ∃ tr, Audit.Within tr t ∧ ∀ (w : W), B w → Audit.Works reply safe fee price tr w k
+Audit.identifiable {W O : Type} (obs : W → O) (claim : W → Bool) :
+  (∃ check, ∀ (w : W), check (obs w) = claim w) ↔ ∀ (w v : W), obs w = obs v → claim w = claim v
+Audit.hiddenConflict {W Q A D : Type} (reply : W → Q → A → Prop) (safe : W → D → Prop) (fee : Q → Nat) (price : D → Nat)
+  (w v : W) (same : ∀ (q : Q), ∃ a, reply w q a ∧ reply v q a) (conflict : ∀ (d : D), safe w d → ¬safe v d)
+  (tr : Audit.Tree Q A D) (k : Nat) : Audit.Works reply safe fee price tr w k → ¬Audit.Works reply safe fee price tr v k
+Renewal.Reach {S D : Type} (step : S → D → S → Prop) (p : S → D) (root : S) : S → Prop
+Renewal.Valid {S D : Type} (safe : S → D → Prop) (step : S → D → S → Prop) (p : S → D) (root : S) : Prop
+Renewal.renewableIff {S D : Type} (safe : S → D → Prop) (step : S → D → S → Prop) (root : S) [Nonempty D] :
+  (∃ p, Renewal.Valid safe step p root) ↔
+    ∃ keep, keep root ∧ ∀ (s : S), keep s → ∃ d, safe s d ∧ (∃ t, step s d t) ∧ ∀ (t : S), step s d t → keep t
+Unified.Spec (S R W O A : Type) : Type
+Unified.Plan (W O I A : Type) : Type
+Unified.ready {S R W O A : Type} (m : Unified.Spec S R W O A) (s : S) (w : W) (a : A) : Prop
+Unified.game {S R W O A : Type} (m : Unified.Spec S R W O A) (I : Type) : Dynamic.Game S (Unified.Plan W O I A)
+Unified.Admit {S R W O A : Type} (m : Unified.Spec S R W O A) (I : Type) (X : S → Prop) (s : S) : Prop
+Unified.localIff {S R W O I A : Type} (m : Unified.Spec S R W O A) [Nonempty I] (all : ∀ (s : S), ∃ w, m.possible s w)
+  (X : S → Prop) (s : S) : Dynamic.Can (Unified.game m I) X s ↔ Unified.Admit m I X s
+Unified.integratedIff {S R W O I A : Type} (m : Unified.Spec S R W O A) [Nonempty I] [Nonempty A]
+  (all : ∀ (s : S), ∃ w, m.possible s w) (s : S) :
+  (∃ p, Renewal.Valid (Unified.game m I).ok (Unified.game m I).step p s) ↔
+    ∃ X, X s ∧ ∀ (t : S), X t → Unified.Admit m I X t
+LiveAudit7.Live {W Q A D : Type} (reply : W → Q → A → Prop) : Audit.Tree Q A D → W → Prop
+LiveAudit7.SafeTree {W Q A D : Type} (reply : W → Q → A → Prop) (good : W → D → Prop) (fee : Q → Nat) (price : D → Nat)
+  (B : W → Prop) (k t : Nat) : Prop
+LiveAudit7.total {W Q A D : Type} (reply : W → Q → A → Prop) (all : ∀ (w : W) (q : Q), ∃ a, reply w q a)
+  (tr : Audit.Tree Q A D) (w : W) : LiveAudit7.Live reply tr w
+LiveAudit7.totalIff {W Q A D : Type} (reply : W → Q → A → Prop) (good : W → D → Prop) (fee : Q → Nat) (price : D → Nat)
+  (B : W → Prop) (k t : Nat) (all : ∀ (w : W), B w → ∀ (q : Q), ∃ a, reply w q a) :
+  LiveAudit7.SafeTree reply good fee price B k t ↔ Audit.Feasible reply good fee price B k t
+LiveAudit7.realized {W Q A D : Type} (reply : W → Q → A → Prop) (good : W → D → Prop) (fee : Q → Nat) (price : D → Nat)
+  (tr : Audit.Tree Q A D) (w : W) (k : Nat) (a : LiveAudit7.Live reply tr w)
+  (s : Audit.Works reply good fee price tr w k) : ∃ d, good w d ∧ price d ≤ k
+LiveAudit7.rejectSilence :
+  ¬LiveAudit7.SafeTree (fun x x x => False) (fun x x => False) (fun x => 0) (fun x => 0) (fun x => True) 0 1
+LiveAudit7.bind {W V L : Type} [Nonempty L] (can : W → V → Prop) (label : W → L) :
+  (∃ d, ∀ (w : W) (v : V), can w v → d v = label w) ↔ ∀ (x y : W) (v : V), can x v → can y v → label x = label y
+LiveAudit7.noBinding : ¬∃ d, ∀ (x : Bool), d () = x
+Upgrade.essential {R : Type} (rule : R → (R → Prop) → Prop) (goal : R) (seed : R → Prop)
+  (ok : Ground.Proof rule seed goal) (x : R) :
+  ¬Ground.Proof rule (fun y => seed y ∧ y ≠ x) goal ↔
+    ∃ U, Ground.Cut rule goal U ∧ seed x ∧ U x ∧ ∀ (y : R), seed y → U y → y = x
+Upgrade.monotone {S D : Type} (g : Dynamic.Game S D) (X Y : S → Prop) (l : ∀ (s : S), X s → Y s) (s : S)
+  (h : Dynamic.Can g X s) : Dynamic.Can g Y s
+Upgrade.shorter {S D : Type} (g : Dynamic.Game S D) (i j : Nat) (l : i ≤ j) (s : S) :
+  Dynamic.Survive g j s → Dynamic.Survive g i s
+Upgrade.uniformFail {D : Type} (l : List D) (ok : D → Nat → Prop)
+  (down : ∀ (d : D) (i j : Nat), i ≤ j → ok d j → ok d i) (each : ∀ (d : D), d ∈ l → ∃ n, ¬ok d n) :
+  ∃ n, ∀ (d : D), d ∈ l → ¬ok d n
+Upgrade.Witness {S D : Type} (g : Dynamic.Game S D) (s : S) (d : D) (n : Nat) : Prop
+Upgrade.Basis {S D : Type} (g : Dynamic.Game S D) : Prop
+Upgrade.compact {S D : Type} (g : Dynamic.Game S D) (f : Upgrade.Basis g) (s : S) :
+  Dynamic.Win g s ↔ ∀ (n : Nat), Dynamic.Survive g n s
+Upgrade.timerNoBasis : ¬Upgrade.Basis Dynamic.timer
+Upgrade.localShift {S D E : Type} (g : Nat → Dynamic.Game S D) (h : Nat → Dynamic.Game S E) (s : S) (r u loss : Nat)
+  (old : Dynamic.Win (g r) s) (cap : ∀ (i : Nat), Dynamic.Win (h i) s → i ≤ u)
+  (bridge : ∀ (t : S), Dynamic.Win (g r) t → Dynamic.Can (h (r - loss)) (Dynamic.Win (g r)) t) : r ≤ u + loss
+Upgrade.lossIff {S E : Type} (h : Nat → Dynamic.Game S E) (s : S) (r u loss : Nat) (m : Dynamic.Boundary h s u) :
+  r ≤ u + loss ↔ ∃ k X, r ≤ k + loss ∧ X s ∧ ∀ (t : S), X t → Dynamic.Can (h k) X t
+Upgrade.base : Dynamic.Game Bool Unit
+Upgrade.diff : Dynamic.Game Bool Unit
+Upgrade.localNotGlobal :
+  (∀ (t : Bool), Dynamic.Win Upgrade.base t → Dynamic.Can Upgrade.diff (Dynamic.Win Upgrade.base) t) ∧
+    ∃ X s, Dynamic.Can Upgrade.base X s ∧ ¬Dynamic.Can Upgrade.diff X s
+Upgrade.silent : Audit.Feasible (fun x x x => False) (fun x x => False) (fun x => 0) (fun x => 0) (fun x => True) 0 1
+Compact7.timeSet {S Y : Type} (P : Y → Drain.Machine.Belief S) (y : Y) (s : S) (i : Nat) : Prop
+Compact7.harmSet {S Y : Type} (P : Y → Drain.Machine.Belief S) (y : Y) (s : S) (j : Nat) : Prop
+Compact7.debit {S Y : Type} (P : Y → Drain.Machine.Belief S) (y : Y) (s : S) (d c : Nat) : Prop
+Compact7.uniqueCost {S Y : Type} (P : Y → Drain.Machine.Belief S) (y : Y) (s : S) (d c a b : Nat)
+  (x : Compact7.debit P y s d c) (u : Compact7.debit P y s a b) : d = a ∧ c = b
+Compact7.probe {S Y : Type} (P : Y → Drain.Machine.Belief S) : Drain.Machine (Option S) Y Unit
+Compact7.localTest {S Y : Type} (P : Y → Drain.Machine.Belief S) (s : S) (t h : Nat) (p : Drain.Controller Unit Y) :
+  (Compact7.probe P).behavior p { s := some s, ticks := t, harm := h } ↔
+    JointUniversal.Enough P (p []) { s := s, ticks := t, harm := h }
+Compact7.testIff {S Y : Type} (P Q : Y → Drain.Machine.Belief S) :
+  (∀ (z : Y), JointUniversal.pass (Compact7.probe P) some (Q z)) ↔ JointUniversal.Order P Q
+Compact7.deterministic {S Y : Type} (P : Y → Drain.Machine.Belief S) (a : Option S) (y : Y) {z z' : Unit}
+  {t t' : Option S} {d d' c c' : Nat} (v : (Compact7.probe P).out a y z t d c)
+  (w : (Compact7.probe P).out a y z' t' d' c') : z = z' ∧ t = t' ∧ d = d' ∧ c = c'
+Compact7.basis {S Y I J : Type} (L : Portfolio7.Library I S Y) (R : Portfolio7.Library J S Y) (k : Nat) :
+  Portfolio7.Holds L R k ↔
+    ∀ (i : I), L.enabled i → Portfolio7.Feasible R (L.cost i + k) (Compact7.probe (L.cells i)) some
+Compact7.oldPass {S Y : Type} (P : Y → Drain.Machine.Belief S) (y : Y) :
+  JointUniversal.pass (Compact7.probe P) some (P y)
+Compact7.exactCost {S Y I J : Type} (L : Portfolio7.Library I S Y) (R : Portfolio7.Library J S Y) (v : I → Nat) (i : I)
+  (ok : L.enabled i) (top : ∀ (j : I), L.enabled j → v j ≤ v i)
+  (b :
+    ∀ (j : I),
+      L.enabled j →
+        Info.Least (fun k => Portfolio7.Feasible R (L.cost j + k) (Compact7.probe (L.cells j)) some) (v j)) :
+  Info.Least (Portfolio7.Holds L R) (v i)
+Interruption7.again {S : Type} (s : Nat → S) (gain : Nat → Prop) (r : S → Nat)
+  (l : ∀ (i : Nat), ¬gain i → r (s (i + 1)) < r (s i)) (start : Nat) : ∃ i, start ≤ i ∧ i ≤ start + r (s start) ∧ gain i
+Interruption7.noFreeReset (harm : Nat → Nat) (start H : Nat) (pay : ∀ (i : Nat), harm i + 1 ≤ harm (i + 1)) :
+  H < harm (start + (H + 1))
+Interruption7.walk : Dynamic.Game Bool Unit
+Interruption7.reachesNotLocked :
+  Limits.Recover Interruption7.walk (fun s => s = true) 1 false ∧ ∀ (d : Unit), Interruption7.walk.step true d false
+Interruption7.stuck : Dynamic.Game Unit Unit
+Interruption7.activeNoRecovery :
+  Dynamic.Win Interruption7.stuck () ∧ ∀ (n : Nat), ¬Limits.Recover Interruption7.stuck (fun x => False) n ()
+Interruption7.noRank : ¬∃ r, ∀ (s d t : Unit), Interruption7.stuck.step s d t → r t < r s
+Interruption7.graph : Dynamic.Game (Option Nat) Unit
+Interruption7.finished (x : Option Nat) : Prop
+Interruption7.linearWait (n k : Nat) : Limits.Recover Interruption7.graph Interruption7.finished k (some n) ↔ n ≤ k
+Interruption7.noUniform :
+  (∀ (k : Nat), ¬Limits.Recover Interruption7.graph Interruption7.finished k none) ∧
+    ∀ (t : Option Nat),
+      Interruption7.graph.step none () t → ∃ k, Limits.Recover Interruption7.graph Interruption7.finished k t
+Interruption7.crossingWeak {S D : Type} (g : Nat → Dynamic.Game S D) (s : S) (r : Nat)
+  (p : ∀ (k : Nat), r < k → Dynamic.Win (g k) s → Dynamic.Win (g (r + 1)) s) :
+  Dynamic.Boundary g s r ↔ Dynamic.Win (g r) s ∧ ¬Dynamic.Win (g (r + 1)) s
+Observed7.Scheme (V O A : Type) (k : Nat) : Type
+Observed7.chosen {S R W O A V : Type} (m : Unified.Spec S R W O A) (sensor : S → W → V) (s : S) {k : Nat}
+  (d : Observed7.Scheme V O A k) (w : W) : A
+Observed7.restricted {S R W O A V : Type} (m : Unified.Spec S R W O A) (sensor : S → W → V) (k : Nat) :
+  Dynamic.Game S (Observed7.Scheme V O A k)
+Observed7.valid {S R W O A : Type} (m : Unified.Spec S R W O A) (X : S → Prop) (s : S) (w : W) (a : A) : Prop
+Observed7.stepIff {S R W O A V : Type} (m : Unified.Spec S R W O A) (sensor : S → W → V) (s : S)
+  (live : ∃ w, m.possible s w) (k : Nat) (X : S → Prop) :
+  Dynamic.Can (Observed7.restricted m sensor k) X s ↔ Info.Cover (sensor s) (m.obs s) (Observed7.valid m X s) k
+Observed7.integrated {S R W O A V : Type} (m : Unified.Spec S R W O A) (sensor : S → W → V) [Nonempty A] (k : Nat)
+  (pos : 0 < k) (live : ∀ (s : S), ∃ w, m.possible s w) (s : S) :
+  (∃ p, Renewal.Valid (Observed7.restricted m sensor k).ok (Observed7.restricted m sensor k).step p s) ↔
+    ∃ X, X s ∧ ∀ (t : S), X t → Info.Cover (sensor t) (m.obs t) (Observed7.valid m X t) k
+Observed7.recoversInformed {S R W O A : Type} (m : Unified.Spec S R W O A) (s : S) (k : Nat)
+  (live : ∃ w, m.possible s w) (X : S → Prop) :
+  Dynamic.Can (Observed7.restricted m (fun x w => w) k) X s ↔ Dynamic.Can (Unified.game m (Fin k)) X s
+Observed7.blocked {W O A V : Type} (s : W → V) (o : W → O) (ok : W → A → Prop) (U : V → Prop) : Prop
+Observed7.coloring {W O A V : Type} (s : W → V) (o : W → O) (ok : W → A → Prop) (k : Nat) :
+  Info.Code s o ok k ↔ ∃ c, ∀ (U : V → Prop), Observed7.blocked s o ok U → ¬∃ j, ∀ (v : V), U v → c v = j
+Observed7.Pair (V : Type) : Type
+Observed7.view {V : Type} (w : Observed7.Pair V) : V
+Observed7.good {V : Type} (w : Observed7.Pair V) (a : Bool) : Prop
+Observed7.gap {V : Type} (k : Nat) :
+  Info.Code Observed7.view Prod.fst Observed7.good k ↔ ∃ c, ∀ (x y : V), c x = c y → x = y
+Observed7.informedTwo {V : Type} : Info.Code (fun w => w) Prod.fst Observed7.good 2
+Observed7.blindNone (k : Nat) : ¬Info.Code (fun x => ()) (fun x => ()) (fun w a => a = w) k
+Suite7.Better {I S Y : Type} (L : Portfolio7.Library I S Y) (i j : I) : Prop
+Suite7.Basis {I S Y K : Type} (L : Portfolio7.Library I S Y) (pick : K → I) : Prop
+Suite7.trans {S Y : Type} (P Q R : Y → Drain.Machine.Belief S) (a : JointUniversal.Order P Q)
+  (b : JointUniversal.Order Q R) : JointUniversal.Order P R
+Suite7.Trial (S : Type) : Type 1
+Suite7.passes {I S Y : Type} (L : Portfolio7.Library I S Y) (x : Suite7.Trial S) (loss : Nat) : Prop
+Suite7.Complete {I S Y K : Type} (L : Portfolio7.Library I S Y) (t : K → Suite7.Trial S) (loss : Nat) : Prop
+Suite7.canonical {I S Y : Type} (L : Portfolio7.Library I S Y) (i : I) : Suite7.Trial S
+Suite7.upper {I S Y K : Type} (L : Portfolio7.Library I S Y) (pick : K → I) (loss : Nat) (h : Suite7.Basis L pick) :
+  Suite7.Complete L (fun k => Suite7.canonical L (pick k)) loss
+Suite7.copyMenu {I S Y K : Type} (L : Portfolio7.Library I S Y) (pick : K → I) (loss : Nat) : Portfolio7.Library K S Y
+Suite7.forced {I S Y K : Type} (L : Portfolio7.Library I S Y) (t : K → Suite7.Trial S) (loss : Nat)
+  (h : Suite7.Complete L t loss) (pick : K → I)
+  (w :
+    ∀ (k : K),
+      L.enabled (pick k) ∧
+        L.cost (pick k) ≤ (t k).budget ∧ ∀ (y : Y), JointUniversal.pass (t k).plant (t k).state (L.cells (pick k) y)) :
+  Suite7.Basis L pick
+Suite7.lower {I S Y K : Type} (L : Portfolio7.Library I S Y) (t : K → Suite7.Trial S) (loss : Nat)
+  (h : Suite7.Complete L t loss) : ∃ pick, Suite7.Basis L pick
+Suite7.optimal {I S Y K : Type} (L : Portfolio7.Library I S Y) (loss : Nat) :
+  (∃ t, Suite7.Complete L t loss) ↔ ∃ pick, Suite7.Basis L pick
+Suite7.lanes (n : Nat) : Portfolio7.Library (Fin n) (Fin n) Unit
+Suite7.laneOrder {n : Nat} (i j : Fin n) (e : Suite7.Better (Suite7.lanes n) i j) : j = i
+Suite7.inject {K : Type} (n : Nat) (t : K → Suite7.Trial (Fin n)) (loss : Nat)
+  (h : Suite7.Complete (Suite7.lanes n) t loss) : ∃ idx, ∀ (i j : Fin n), idx i = idx j → i = j
+Portfolio7.Library (I V Y : Type) : Type
+Portfolio7.Feasible {I V Y W A O : Type} (P : Portfolio7.Library I V Y) (budget : Nat) (M : Drain.Machine W A O)
+  (e : V → W) : Prop
+Portfolio7.Sim {I J V Y : Type} (P : Portfolio7.Library I V Y) (Q : Portfolio7.Library J V Y) (loss : Nat) : Prop
+Portfolio7.Holds {I J V Y : Type} (P : Portfolio7.Library I V Y) (Q : Portfolio7.Library J V Y) (loss : Nat) : Prop
+Portfolio7.priceIff {I J V Y : Type} (P : Portfolio7.Library I V Y) (Q : Portfolio7.Library J V Y) (loss : Nat) :
+  Portfolio7.Holds P Q loss ↔ Portfolio7.Sim P Q loss
+Portfolio7.separator {I J V Y : Type} (P : Portfolio7.Library I V Y) (Q : Portfolio7.Library J V Y) (loss : Nat) :
+  ¬Portfolio7.Holds P Q loss ↔
+    ∃ i, P.enabled i ∧ ¬Portfolio7.Feasible Q (P.cost i + loss) (JointUniversal.test (P.cells i)) some
+Portfolio7.Core {S D : Type} (g : Dynamic.Game S D) (s : S) (X : S → Prop) : Prop
+Portfolio7.pool {V Y S : Type} (cell : S → Y → Drain.Machine.Belief V) (X : S → Prop) (y : Y) : Drain.Machine.Belief V
+Portfolio7.operational {V Y S D W A O : Type} (g : Dynamic.Game S D) (s : S) (cell : S → Y → Drain.Machine.Belief V)
+  (M : Drain.Machine W A O) (e : V → W) : Prop
+Portfolio7.coreIff {V Y S D W A O : Type} [Nonempty D] (g : Dynamic.Game S D) (s : S)
+  (cell : S → Y → Drain.Machine.Belief V) (M : Drain.Machine W A O) (e : V → W) :
+  Portfolio7.operational g s cell M e ↔
+    ∃ X, Portfolio7.Core g s X ∧ ∀ (y : Y), JointUniversal.pass M e (Portfolio7.pool cell X y)
+Portfolio7.compile {I V Y S D : Type} (g : I → Dynamic.Game S D) (s : S) (fee : I → Nat)
+  (cell : I → S → Y → Drain.Machine.Belief V) : Portfolio7.Library (I × (S → Prop)) V Y
+Portfolio7.implementation {I V Y S D W A O : Type} [Nonempty D] (g : I → Dynamic.Game S D) (s : S) (fee : I → Nat)
+  (cell : I → S → Y → Drain.Machine.Belief V) (M : Drain.Machine W A O) (e : V → W) (b : Nat) :
+  Portfolio7.Feasible (Portfolio7.compile g s fee cell) b M e ↔
+    ∃ i, fee i ≤ b ∧ Portfolio7.operational (g i) s (cell i) M e
+Portfolio7.observedCore {I V Y S W A O R T L H : Type} [Nonempty H] (m : Unified.Spec S R T L H) (sensor : S → T → I)
+  (k : Nat) (pos : 0 < k) (live : ∀ (s : S), ∃ w, m.possible s w) (s : S) (cell : S → Y → Drain.Machine.Belief V)
+  (M : Drain.Machine W A O) (e : V → W) :
+  Portfolio7.operational (Observed7.restricted m sensor k) s cell M e ↔
+    ∃ X,
+      X s ∧
+        (∀ (t : S), X t → Info.Cover (sensor t) (m.obs t) (Observed7.valid m X t) k) ∧
+          ∀ (y : Y), JointUniversal.pass M e (Portfolio7.pool cell X y)

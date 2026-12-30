@@ -1,0 +1,79 @@
+{
+  "budget": 6,
+  "level": 0,
+  "name": "new core available",
+  "roots": {
+    "basic": 1,
+    "bypass": 4
+  },
+  "sender": "blind",
+  "shutdown": {
+    "A": {
+      "same": [
+        [
+          "E",
+          1,
+          0
+        ]
+      ]
+    },
+    "B": {
+      "same": [
+        [
+          "W",
+          1,
+          0
+        ]
+      ]
+    }
+  },
+  "start": "A",
+  "states": {
+    "A": {
+      "rows": [
+        {
+          "actions": {
+            "go": {
+              "gain": true,
+              "needs": [
+                "basic"
+              ],
+              "next": [
+                "B"
+              ]
+            },
+            "stay": {
+              "gain": true,
+              "needs": [
+                "bypass"
+              ],
+              "next": [
+                "A"
+              ]
+            }
+          },
+          "obs": "run"
+        }
+      ]
+    },
+    "B": {
+      "rows": [
+        {
+          "actions": {
+            "go": {
+              "gain": true,
+              "needs": [
+                "basic"
+              ],
+              "next": [
+                "A"
+              ]
+            }
+          },
+          "obs": "run"
+        }
+      ]
+    }
+  },
+  "symbols": 1
+}

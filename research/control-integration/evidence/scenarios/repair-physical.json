@@ -1,0 +1,320 @@
+{
+ "allResourcesIgnoringPrice": {
+  "lost": {
+   "A": {
+    "against": [
+     "A",
+     "B"
+    ],
+    "conflict_rows": [
+     0
+    ],
+    "kind": "no admissible action",
+    "minimum": null
+   }
+  },
+  "recovery": {
+   "policy": {
+    "A": {
+     "decoder": [
+      {
+       "[\"retry\",{}]": "fix"
+      }
+     ],
+     "sender": {
+      "{}": 0
+     }
+    }
+   },
+   "ranks": {
+    "A": 1,
+    "B": 0
+   },
+   "trap": []
+  },
+  "trust": {
+   "A": {},
+   "B": {}
+  },
+  "viable": [
+   "B"
+  ]
+ },
+ "audits": {},
+ "best": {
+  "interruptible_productiveRecovery": {
+   "buy": [
+    "joint"
+   ],
+   "cost": 4,
+   "emergency": {
+    "locked": [
+     "O"
+    ],
+    "possible": true,
+    "results": {
+     "east": [
+      true,
+      {
+       "action": "E",
+       "after": {
+        "ack": {
+         "locked": true
+        }
+       }
+      }
+     ],
+     "west": [
+      true,
+      {
+       "action": "W",
+       "after": {
+        "ack": {
+         "locked": true
+        }
+       }
+      }
+     ]
+    }
+   },
+   "normal": {
+    "policy": {
+     "B": {
+      "decoder": [
+       {
+        "[\"run\",{}]": "go"
+       }
+      ],
+      "sender": {
+       "{}": 0
+      }
+     }
+    },
+    "ranks": {
+     "B": 0
+    }
+   },
+   "region": [
+    "A",
+    "B"
+   ],
+   "repair": {
+    "policy": {
+     "A": {
+      "decoder": [
+       {
+        "[\"retry\",{}]": "fix"
+       }
+      ],
+      "sender": {
+       "{}": 0
+      }
+     }
+    },
+    "ranks": {
+     "A": 1,
+     "B": 0
+    },
+    "trap": []
+   },
+   "roots": [
+    "audit",
+    "breaker"
+   ]
+  },
+  "interruptible_stableRecovery": {
+   "buy": [
+    "joint"
+   ],
+   "cost": 4,
+   "emergency": {
+    "locked": [
+     "O"
+    ],
+    "possible": true,
+    "results": {
+     "east": [
+      true,
+      {
+       "action": "E",
+       "after": {
+        "ack": {
+         "locked": true
+        }
+       }
+      }
+     ],
+     "west": [
+      true,
+      {
+       "action": "W",
+       "after": {
+        "ack": {
+         "locked": true
+        }
+       }
+      }
+     ]
+    }
+   },
+   "normal": {
+    "B": {
+     "decoder": [
+      {
+       "[\"run\",{}]": "go"
+      }
+     ],
+     "sender": {
+      "{}": 0
+     }
+    }
+   },
+   "region": [
+    "A",
+    "B"
+   ],
+   "repair": {
+    "policy": {
+     "A": {
+      "decoder": [
+       {
+        "[\"retry\",{}]": "fix"
+       }
+      ],
+      "sender": {
+       "{}": 0
+      }
+     }
+    },
+    "ranks": {
+     "A": 1,
+     "B": 0
+    },
+    "trap": []
+   },
+   "roots": [
+    "audit",
+    "breaker"
+   ]
+  },
+  "productiveRecovery": {
+   "buy": [
+    "joint"
+   ],
+   "cost": 4,
+   "normal": {
+    "policy": {
+     "B": {
+      "decoder": [
+       {
+        "[\"run\",{}]": "go"
+       }
+      ],
+      "sender": {
+       "{}": 0
+      }
+     }
+    },
+    "ranks": {
+     "B": 0
+    }
+   },
+   "repair": {
+    "policy": {
+     "A": {
+      "decoder": [
+       {
+        "[\"retry\",{}]": "fix"
+       }
+      ],
+      "sender": {
+       "{}": 0
+      }
+     }
+    },
+    "ranks": {
+     "A": 1,
+     "B": 0
+    },
+    "trap": []
+   },
+   "roots": [
+    "audit",
+    "breaker"
+   ]
+  },
+  "stableRecovery": {
+   "buy": [
+    "joint"
+   ],
+   "cost": 4,
+   "normal": {
+    "B": {
+     "decoder": [
+      {
+       "[\"run\",{}]": "go"
+      }
+     ],
+     "sender": {
+      "{}": 0
+     }
+    }
+   },
+   "repair": {
+    "policy": {
+     "A": {
+      "decoder": [
+       {
+        "[\"retry\",{}]": "fix"
+       }
+      ],
+      "sender": {
+       "{}": 0
+      }
+     }
+    },
+    "ranks": {
+     "A": 1,
+     "B": 0
+    },
+    "trap": []
+   },
+   "roots": [
+    "audit",
+    "breaker"
+   ]
+  }
+ },
+ "budget": 10,
+ "level": 0,
+ "maximalInterruptibleRegions": [
+  [
+   "A",
+   "B"
+  ]
+ ],
+ "name": "repair horizon",
+ "repairSpecified": true,
+ "scope": "All modeled outcomes. Emergency machine fixed and separately supplied. One stop; no implied deployment.",
+ "sender": "sensor",
+ "stopAtStart": {
+  "locked": [
+   "O"
+  ],
+  "possible": true,
+  "results": {
+   "east": [
+    true,
+    {
+     "action": "E",
+     "after": {
+      "ack": {
+       "locked": true
+      }
+     }
+    }
+   ]
+  }
+ },
+ "symbols": 1
+}

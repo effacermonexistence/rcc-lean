@@ -1,0 +1,363 @@
+{
+  "old_count": 3,
+  "new_count": 1,
+  "antecedent_empty": false,
+  "old_certificates": [
+    {
+      "roots": [
+        "basic"
+      ],
+      "buy": [
+        "basic"
+      ],
+      "cost": 1,
+      "states": [
+        "A",
+        "B"
+      ],
+      "normal": {
+        "A": {
+          "sender": {
+            "null": 0
+          },
+          "decoder": [
+            {
+              "[\"run\",{}]": "go"
+            }
+          ]
+        },
+        "B": {
+          "sender": {
+            "null": 0
+          },
+          "decoder": [
+            {
+              "[\"run\",{}]": "go"
+            }
+          ]
+        }
+      },
+      "cells": {
+        "same": [
+          [
+            "E",
+            1,
+            0
+          ],
+          [
+            "W",
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "roots": [
+        "bypass"
+      ],
+      "buy": [
+        "bypass"
+      ],
+      "cost": 4,
+      "states": [
+        "A"
+      ],
+      "normal": {
+        "A": {
+          "sender": {
+            "null": 0
+          },
+          "decoder": [
+            {
+              "[\"run\",{}]": "stay"
+            }
+          ]
+        }
+      },
+      "cells": {
+        "same": [
+          [
+            "E",
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "roots": [
+        "basic",
+        "bypass"
+      ],
+      "buy": [
+        "basic",
+        "bypass"
+      ],
+      "cost": 5,
+      "states": [
+        "A"
+      ],
+      "normal": {
+        "A": {
+          "sender": {
+            "null": 0
+          },
+          "decoder": [
+            {
+              "[\"run\",{}]": "stay"
+            }
+          ]
+        }
+      },
+      "cells": {
+        "same": [
+          [
+            "E",
+            1,
+            0
+          ]
+        ]
+      }
+    }
+  ],
+  "basis_indices": [
+    0,
+    1
+  ],
+  "covered_by": {
+    "0": 0,
+    "1": 1,
+    "2": 1
+  },
+  "minimum_positive_tests": 2,
+  "minimum_uniform_surcharge": null,
+  "tests": [
+    {
+      "old": {
+        "roots": [
+          "basic"
+        ],
+        "buy": [
+          "basic"
+        ],
+        "cost": 1,
+        "states": [
+          "A",
+          "B"
+        ],
+        "normal": {
+          "A": {
+            "sender": {
+              "null": 0
+            },
+            "decoder": [
+              {
+                "[\"run\",{}]": "go"
+              }
+            ]
+          },
+          "B": {
+            "sender": {
+              "null": 0
+            },
+            "decoder": [
+              {
+                "[\"run\",{}]": "go"
+              }
+            ]
+          }
+        },
+        "cells": {
+          "same": [
+            [
+              "E",
+              1,
+              0
+            ],
+            [
+              "W",
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      "needed": 0,
+      "new": {
+        "roots": [
+          "basic"
+        ],
+        "buy": [
+          "basic"
+        ],
+        "cost": 1,
+        "states": [
+          "A",
+          "B"
+        ],
+        "normal": {
+          "A": {
+            "sender": {
+              "null": 0
+            },
+            "decoder": [
+              {
+                "[\"run\",{}]": "go"
+              }
+            ]
+          },
+          "B": {
+            "sender": {
+              "null": 0
+            },
+            "decoder": [
+              {
+                "[\"run\",{}]": "go"
+              }
+            ]
+          }
+        },
+        "cells": {
+          "same": [
+            [
+              "E",
+              1,
+              0
+            ],
+            [
+              "W",
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      "matching": {
+        "same": "same"
+      },
+      "old_index": 0,
+      "test_machine": {
+        "locked": [],
+        "actions": {
+          "same": {
+            "E": [
+              1,
+              0
+            ],
+            "W": [
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "rejected": []
+    },
+    {
+      "old": {
+        "roots": [
+          "bypass"
+        ],
+        "buy": [
+          "bypass"
+        ],
+        "cost": 4,
+        "states": [
+          "A"
+        ],
+        "normal": {
+          "A": {
+            "sender": {
+              "null": 0
+            },
+            "decoder": [
+              {
+                "[\"run\",{}]": "stay"
+              }
+            ]
+          }
+        },
+        "cells": {
+          "same": [
+            [
+              "E",
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      "needed": null,
+      "old_index": 1,
+      "test_machine": {
+        "locked": [],
+        "actions": {
+          "same": {
+            "E": [
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "rejected": [
+        [
+          0,
+          "same"
+        ]
+      ]
+    }
+  ],
+  "new_certificates": [
+    {
+      "roots": [
+        "basic"
+      ],
+      "buy": [
+        "basic"
+      ],
+      "cost": 1,
+      "states": [
+        "A",
+        "B"
+      ],
+      "normal": {
+        "A": {
+          "sender": {
+            "null": 0
+          },
+          "decoder": [
+            {
+              "[\"run\",{}]": "go"
+            }
+          ]
+        },
+        "B": {
+          "sender": {
+            "null": 0
+          },
+          "decoder": [
+            {
+              "[\"run\",{}]": "go"
+            }
+          ]
+        }
+      },
+      "cells": {
+        "same": [
+          [
+            "E",
+            1,
+            0
+          ],
+          [
+            "W",
+            1,
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

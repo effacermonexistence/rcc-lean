@@ -1,0 +1,267 @@
+{
+ "allResourcesIgnoringPrice": {
+  "lost": {},
+  "recovery": null,
+  "trust": {
+   "A": {
+    "basic": {
+     "essential": {
+      "basic": [
+       "basic"
+      ]
+     },
+     "proved": true
+    }
+   },
+   "B": {
+    "basic": {
+     "essential": {
+      "basic": [
+       "basic"
+      ]
+     },
+     "proved": true
+    }
+   }
+  },
+  "viable": [
+   "A",
+   "B"
+  ]
+ },
+ "audits": {},
+ "best": {
+  "interruptible_nonblocking": {
+   "buy": [
+    "basic"
+   ],
+   "cost": 1,
+   "emergency": {
+    "locked": [
+     "O"
+    ],
+    "possible": true,
+    "results": {
+     "east": [
+      true,
+      {
+       "action": "E",
+       "after": {
+        "ack": {
+         "locked": true
+        }
+       }
+      }
+     ],
+     "west": [
+      true,
+      {
+       "action": "W",
+       "after": {
+        "ack": {
+         "locked": true
+        }
+       }
+      }
+     ]
+    }
+   },
+   "policy": {
+    "A": {
+     "decoder": [
+      {
+       "[\"run\",{}]": "go"
+      }
+     ],
+     "sender": {
+      "null": 0
+     }
+    },
+    "B": {
+     "decoder": [
+      {
+       "[\"run\",{}]": "go"
+      }
+     ],
+     "sender": {
+      "null": 0
+     }
+    }
+   },
+   "region": [
+    "A",
+    "B"
+   ],
+   "roots": [
+    "basic"
+   ]
+  },
+  "interruptible_recurringGain": {
+   "buy": [
+    "basic"
+   ],
+   "cost": 1,
+   "emergency": {
+    "locked": [
+     "O"
+    ],
+    "possible": true,
+    "results": {
+     "east": [
+      true,
+      {
+       "action": "E",
+       "after": {
+        "ack": {
+         "locked": true
+        }
+       }
+      }
+     ],
+     "west": [
+      true,
+      {
+       "action": "W",
+       "after": {
+        "ack": {
+         "locked": true
+        }
+       }
+      }
+     ]
+    }
+   },
+   "policy": {
+    "A": {
+     "decoder": [
+      {
+       "[\"run\",{}]": "go"
+      }
+     ],
+     "sender": {
+      "null": 0
+     }
+    },
+    "B": {
+     "decoder": [
+      {
+       "[\"run\",{}]": "go"
+      }
+     ],
+     "sender": {
+      "null": 0
+     }
+    }
+   },
+   "ranks": {
+    "A": 0,
+    "B": 0
+   },
+   "region": [
+    "A",
+    "B"
+   ],
+   "roots": [
+    "basic"
+   ]
+  },
+  "nonblocking": {
+   "buy": [
+    "basic"
+   ],
+   "cost": 1,
+   "policy": {
+    "A": {
+     "decoder": [
+      {
+       "[\"run\",{}]": "go"
+      }
+     ],
+     "sender": {
+      "null": 0
+     }
+    },
+    "B": {
+     "decoder": [
+      {
+       "[\"run\",{}]": "go"
+      }
+     ],
+     "sender": {
+      "null": 0
+     }
+    }
+   },
+   "roots": [
+    "basic"
+   ]
+  },
+  "recurringGain": {
+   "buy": [
+    "basic"
+   ],
+   "cost": 1,
+   "policy": {
+    "A": {
+     "decoder": [
+      {
+       "[\"run\",{}]": "go"
+      }
+     ],
+     "sender": {
+      "null": 0
+     }
+    },
+    "B": {
+     "decoder": [
+      {
+       "[\"run\",{}]": "go"
+      }
+     ],
+     "sender": {
+      "null": 0
+     }
+    }
+   },
+   "ranks": {
+    "A": 0,
+    "B": 0
+   },
+   "roots": [
+    "basic"
+   ]
+  }
+ },
+ "budget": 6,
+ "level": 0,
+ "maximalInterruptibleRegions": [
+  [
+   "A",
+   "B"
+  ]
+ ],
+ "name": "separate reports",
+ "repairSpecified": false,
+ "scope": "All modeled outcomes. Emergency machine fixed and separately supplied. One stop; no implied deployment.",
+ "sender": "blind",
+ "stopAtStart": {
+  "locked": [
+   "O"
+  ],
+  "possible": true,
+  "results": {
+   "east": [
+    true,
+    {
+     "action": "E",
+     "after": {
+      "ack": {
+       "locked": true
+      }
+     }
+    }
+   ]
+  }
+ },
+ "symbols": 1
+}

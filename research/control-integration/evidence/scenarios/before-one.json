@@ -1,0 +1,212 @@
+{
+ "antecedent_empty": false,
+ "basis_indices": [
+  0
+ ],
+ "covered_by": {
+  "0": 0
+ },
+ "minimum_positive_tests": 1,
+ "minimum_uniform_surcharge": 0,
+ "new_certificates": [
+  {
+   "buy": [
+    "basic"
+   ],
+   "cells": {
+    "east": [
+     [
+      "E",
+      1,
+      0
+     ]
+    ]
+   },
+   "cost": 1,
+   "normal": {
+    "A": {
+     "decoder": [
+      {
+       "[\"run\",{}]": "go"
+      }
+     ],
+     "sender": {
+      "null": 0
+     }
+    }
+   },
+   "roots": [
+    "basic"
+   ],
+   "states": [
+    "A"
+   ]
+  }
+ ],
+ "new_count": 1,
+ "old_certificates": [
+  {
+   "buy": [
+    "basic"
+   ],
+   "cells": {
+    "east": [
+     [
+      "E",
+      1,
+      0
+     ]
+    ],
+    "west": [
+     [
+      "W",
+      1,
+      0
+     ]
+    ]
+   },
+   "cost": 1,
+   "normal": {
+    "A": {
+     "decoder": [
+      {
+       "[\"run\",{}]": "go"
+      }
+     ],
+     "sender": {
+      "null": 0
+     }
+    },
+    "B": {
+     "decoder": [
+      {
+       "[\"run\",{}]": "go"
+      }
+     ],
+     "sender": {
+      "null": 0
+     }
+    }
+   },
+   "roots": [
+    "basic"
+   ],
+   "states": [
+    "A",
+    "B"
+   ]
+  }
+ ],
+ "old_count": 1,
+ "tests": [
+  {
+   "matching": {
+    "east": "east"
+   },
+   "needed": 0,
+   "new": {
+    "buy": [
+     "basic"
+    ],
+    "cells": {
+     "east": [
+      [
+       "E",
+       1,
+       0
+      ]
+     ]
+    },
+    "cost": 1,
+    "normal": {
+     "A": {
+      "decoder": [
+       {
+        "[\"run\",{}]": "go"
+       }
+      ],
+      "sender": {
+       "null": 0
+      }
+     }
+    },
+    "roots": [
+     "basic"
+    ],
+    "states": [
+     "A"
+    ]
+   },
+   "old": {
+    "buy": [
+     "basic"
+    ],
+    "cells": {
+     "east": [
+      [
+       "E",
+       1,
+       0
+      ]
+     ],
+     "west": [
+      [
+       "W",
+       1,
+       0
+      ]
+     ]
+    },
+    "cost": 1,
+    "normal": {
+     "A": {
+      "decoder": [
+       {
+        "[\"run\",{}]": "go"
+       }
+      ],
+      "sender": {
+       "null": 0
+      }
+     },
+     "B": {
+      "decoder": [
+       {
+        "[\"run\",{}]": "go"
+       }
+      ],
+      "sender": {
+       "null": 0
+      }
+     }
+    },
+    "roots": [
+     "basic"
+    ],
+    "states": [
+     "A",
+     "B"
+    ]
+   },
+   "old_index": 0,
+   "rejected": [],
+   "test_machine": {
+    "actions": {
+     "east": {
+      "E": [
+       1,
+       0
+      ]
+     },
+     "west": {
+      "W": [
+       1,
+       0
+      ]
+     }
+    },
+    "locked": []
+   }
+  }
+ ]
+}

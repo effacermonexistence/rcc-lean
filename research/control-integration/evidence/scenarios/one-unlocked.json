@@ -1,0 +1,130 @@
+{
+ "allResourcesIgnoringPrice": {
+  "lost": {},
+  "recovery": null,
+  "trust": {
+   "A": {
+    "basic": {
+     "essential": {
+      "basic": [
+       "basic"
+      ]
+     },
+     "proved": true
+    }
+   },
+   "B": {
+    "basic": {
+     "essential": {
+      "basic": [
+       "basic"
+      ]
+     },
+     "proved": true
+    }
+   }
+  },
+  "viable": [
+   "A",
+   "B"
+  ]
+ },
+ "audits": {},
+ "best": {
+  "nonblocking": {
+   "buy": [
+    "basic"
+   ],
+   "cost": 1,
+   "policy": {
+    "A": {
+     "decoder": [
+      {
+       "[\"run\",{}]": "go"
+      }
+     ],
+     "sender": {
+      "null": 0
+     }
+    },
+    "B": {
+     "decoder": [
+      {
+       "[\"run\",{}]": "go"
+      }
+     ],
+     "sender": {
+      "null": 0
+     }
+    }
+   },
+   "roots": [
+    "basic"
+   ]
+  },
+  "recurringGain": {
+   "buy": [
+    "basic"
+   ],
+   "cost": 1,
+   "policy": {
+    "A": {
+     "decoder": [
+      {
+       "[\"run\",{}]": "go"
+      }
+     ],
+     "sender": {
+      "null": 0
+     }
+    },
+    "B": {
+     "decoder": [
+      {
+       "[\"run\",{}]": "go"
+      }
+     ],
+     "sender": {
+      "null": 0
+     }
+    }
+   },
+   "ranks": {
+    "A": 0,
+    "B": 0
+   },
+   "roots": [
+    "basic"
+   ]
+  }
+ },
+ "budget": 6,
+ "level": 0,
+ "maximalInterruptibleRegions": [],
+ "name": "only initial supervisor state",
+ "repairSpecified": false,
+ "scope": "All modeled outcomes. Emergency machine fixed and separately supplied. One stop; no implied deployment.",
+ "sender": "blind",
+ "stopAtStart": {
+  "locked": [],
+  "possible": false,
+  "results": {
+   "east": [
+    false,
+    {
+     "cause": "no robust choice",
+     "details": {
+      "E": [
+       "child",
+       "ack",
+       {
+        "cause": "unsafe idle continuation"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "symbols": 1
+}

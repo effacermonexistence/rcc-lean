@@ -1,0 +1,77 @@
+{
+ "brute": 2,
+ "corrected": {
+  "children": [
+   {
+    "cost": 1,
+    "label": null,
+    "relays": 0,
+    "reporters": 4,
+    "worlds": [
+     0,
+     1
+    ]
+   },
+   {
+    "cost": 1,
+    "label": null,
+    "relays": 0,
+    "reporters": 1,
+    "worlds": [
+     2
+    ]
+   }
+  ],
+  "cost": 2,
+  "test": 0
+ },
+ "grid": {
+  "checks": 81,
+  "original_differences": 12
+ },
+ "input": {
+  "diagnose": false,
+  "hypotheses": [
+   {
+    "answers": "0",
+    "claim": 0,
+    "fault": 1,
+    "omit": [
+     0
+    ]
+   },
+   {
+    "answers": "0",
+    "claim": 0,
+    "fault": 2,
+    "omit": [
+     0
+    ]
+   },
+   {
+    "answers": "1",
+    "claim": 0,
+    "fault": 4,
+    "omit": [
+     0
+    ]
+   }
+  ],
+  "label_limit": 0,
+  "n": 3,
+  "past": [],
+  "paths": [],
+  "tests": [
+   1
+  ]
+ },
+ "legacy": {
+  "B": [
+   0,
+   1,
+   2
+  ],
+  "cost": 3,
+  "mask": 7
+ }
+}

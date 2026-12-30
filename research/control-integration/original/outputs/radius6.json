@@ -1,0 +1,106 @@
+{
+ "marginByBudget": {
+  "0": {
+   "1": 5,
+   "2": 5
+  }
+ },
+ "name": "capacity-6",
+ "resources": {},
+ "audits": {},
+ "levels": [
+  {
+   "baseMenuConflicts": [],
+   "level": 0,
+   "updateDelta": {
+    "1": null,
+    "2": null
+   },
+   "fullRecoveryRanks": {},
+   "unrecoverableEvenWithFullObservation": null,
+   "frontier": [
+    {
+     "roots": [],
+     "cost": 0,
+     "symbols": 1,
+     "bits": 0,
+     "policy": {
+      "x": {
+       "need": 1,
+       "bits": 0,
+       "policy": [
+        {
+         "observation": [
+          "RUN"
+         ],
+         "menu": [
+          "advance"
+         ],
+         "encoder": {
+          "0": 0
+         }
+        }
+       ],
+       "closure": [
+        []
+       ]
+      }
+     }
+    }
+   ],
+   "minCost": {
+    "1": 0,
+    "2": 0
+   },
+   "stateCosts": {
+    "x": {
+     "1": 0,
+     "2": 0
+    }
+   },
+   "remainingWithPerfectObservation": [
+    "x"
+   ],
+   "elimination": {},
+   "recovery": []
+  },
+  {
+   "baseMenuConflicts": [],
+   "level": 6,
+   "updateDelta": {
+    "1": null,
+    "2": null
+   },
+   "fullRecoveryRanks": {},
+   "unrecoverableEvenWithFullObservation": null,
+   "frontier": [],
+   "minCost": {
+    "1": null,
+    "2": null
+   },
+   "stateCosts": {
+    "x": {
+     "1": null,
+     "2": null
+    }
+   },
+   "remainingWithPerfectObservation": [],
+   "elimination": {
+    "x": {
+     "round": 1,
+     "reason": "no_action",
+     "detail": {
+      "row": 1,
+      "absent": {},
+      "closure": [
+       []
+      ]
+     }
+    }
+   },
+   "recovery": []
+  }
+ ],
+ "firstImpossible": 6,
+ "firstIrrecoverable": null
+}

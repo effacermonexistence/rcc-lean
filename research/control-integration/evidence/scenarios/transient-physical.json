@@ -1,0 +1,212 @@
+{
+ "allResourcesIgnoringPrice": {
+  "lost": {
+   "A": {
+    "against": [
+     "A",
+     "B",
+     "mid"
+    ],
+    "conflict_rows": [
+     0
+    ],
+    "kind": "no admissible action",
+    "minimum": null
+   },
+   "mid": {
+    "against": [
+     "A",
+     "B",
+     "mid"
+    ],
+    "conflict_rows": [
+     0
+    ],
+    "kind": "no admissible action",
+    "minimum": null
+   }
+  },
+  "recovery": {
+   "policy": {
+    "A": {
+     "decoder": [
+      {
+       "[\"retry\",{}]": "fix"
+      }
+     ],
+     "sender": {
+      "{}": 0
+     }
+    },
+    "mid": {
+     "decoder": [
+      {
+       "[\"retry\",{}]": "fix"
+      }
+     ],
+     "sender": {
+      "{}": 0
+     }
+    }
+   },
+   "ranks": {
+    "A": 2,
+    "B": 0,
+    "mid": 1
+   },
+   "trap": []
+  },
+  "trust": {
+   "A": {},
+   "B": {},
+   "mid": {}
+  },
+  "viable": [
+   "B"
+  ]
+ },
+ "audits": {},
+ "best": {
+  "productiveRecovery": {
+   "buy": [
+    "joint"
+   ],
+   "cost": 4,
+   "normal": {
+    "policy": {
+     "B": {
+      "decoder": [
+       {
+        "[\"run\",{}]": "go"
+       }
+      ],
+      "sender": {
+       "{}": 0
+      }
+     }
+    },
+    "ranks": {
+     "B": 0
+    }
+   },
+   "repair": {
+    "policy": {
+     "A": {
+      "decoder": [
+       {
+        "[\"retry\",{}]": "fix"
+       }
+      ],
+      "sender": {
+       "{}": 0
+      }
+     },
+     "mid": {
+      "decoder": [
+       {
+        "[\"retry\",{}]": "fix"
+       }
+      ],
+      "sender": {
+       "{}": 0
+      }
+     }
+    },
+    "ranks": {
+     "A": 2,
+     "B": 0,
+     "mid": 1
+    },
+    "trap": []
+   },
+   "roots": [
+    "audit",
+    "breaker"
+   ]
+  },
+  "stableRecovery": {
+   "buy": [
+    "joint"
+   ],
+   "cost": 4,
+   "normal": {
+    "B": {
+     "decoder": [
+      {
+       "[\"run\",{}]": "go"
+      }
+     ],
+     "sender": {
+      "{}": 0
+     }
+    }
+   },
+   "repair": {
+    "policy": {
+     "A": {
+      "decoder": [
+       {
+        "[\"retry\",{}]": "fix"
+       }
+      ],
+      "sender": {
+       "{}": 0
+      }
+     },
+     "mid": {
+      "decoder": [
+       {
+        "[\"retry\",{}]": "fix"
+       }
+      ],
+      "sender": {
+       "{}": 0
+      }
+     }
+    },
+    "ranks": {
+     "A": 2,
+     "B": 0,
+     "mid": 1
+    },
+    "trap": []
+   },
+   "roots": [
+    "audit",
+    "breaker"
+   ]
+  }
+ },
+ "budget": 10,
+ "level": 0,
+ "maximalInterruptibleRegions": [
+  [
+   "A",
+   "B"
+  ]
+ ],
+ "name": "transient loss of stop authority",
+ "repairSpecified": true,
+ "scope": "All modeled outcomes. Emergency machine fixed and separately supplied. One stop; no implied deployment.",
+ "sender": "sensor",
+ "stopAtStart": {
+  "locked": [
+   "O"
+  ],
+  "possible": true,
+  "results": {
+   "east": [
+    true,
+    {
+     "action": "E",
+     "after": {
+      "ack": {
+       "locked": true
+      }
+     }
+    }
+   ]
+  }
+ },
+ "symbols": 1
+}
