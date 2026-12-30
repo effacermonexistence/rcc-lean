@@ -1,0 +1,48 @@
+RCC | Independent verification and falsification request
+Ben Bae · Lua (AI collaborator) · Omar AGI
+
+Please independently review the research below. No previous conversation is needed.
+Do not publish, push, change the originals, use credentials, or call paid models.
+Answer in Korean. Use exact source locations and distinguish your own checks from archived claims.
+
+IMMUTABLE RESEARCH SNAPSHOT
+Repository: https://github.com/effacermonexistence/rcc-lean
+Evidence commit: d60e4f81112b58984aad91e654ab13f3e167c337
+Read first: https://github.com/effacermonexistence/rcc-lean/tree/d60e4f81112b58984aad91e654ab13f3e167c337/research/review-handoff
+Korean overview: https://raw.githubusercontent.com/effacermonexistence/rcc-lean/d60e4f81112b58984aad91e654ab13f3e167c337/research/review-handoff/README.ko.md
+Catalog: https://raw.githubusercontent.com/effacermonexistence/rcc-lean/d60e4f81112b58984aad91e654ab13f3e167c337/research/review-handoff/catalog.json
+One ZIP: https://raw.githubusercontent.com/effacermonexistence/rcc-lean/d60e4f81112b58984aad91e654ab13f3e167c337/research/review-handoff/RCC-Review-Pack.zip
+SHA-256: b1e70b4bb600316c7480a96dbc0761c4444ffa9e754018bd7995b0f3c00a704a
+Bytes: 17716550
+
+ACCESS AND REPLAY
+1. Download the pinned ZIP, compare SHA-256 and inspect the paths before extracting. The outer package has 21 unchanged research archives and one public derivative. The ten prior numbered releases are indexed separately. Do not sum overlapping module or theorem counts.
+2. Inspect the scripts before execution. In an isolated directory run the outer verify_collection.py with the path to the ZIP. The integrity checker is not a Lean compiler. Extract each inner archive separately. If ZIP access is unavailable, use the raw links below for a source review and say exactly what could not be verified.
+3. Start with archives/RCC-Action-Dependent-Control-20261230.zip.
+   SHA-256: 3fd8b464f8296988a8f4a36ba6020daef2669af85d29c99fd3155c0d4771cedb
+   Standalone ZIP: https://raw.githubusercontent.com/effacermonexistence/rcc-lean/d60e4f81112b58984aad91e654ab13f3e167c337/research/action-dependent-control/RCC-Action-Dependent-Control-20261230.zip
+   Korean report: https://raw.githubusercontent.com/effacermonexistence/rcc-lean/d60e4f81112b58984aad91e654ab13f3e167c337/research/action-dependent-control/RCC-Action-Dependent-Control-20261230/REPORT.ko.md
+   Lean and evidence: https://github.com/effacermonexistence/rcc-lean/tree/d60e4f81112b58984aad91e654ab13f3e167c337/research/action-dependent-control/RCC-Action-Dependent-Control-20261230
+4. If execution is available, use the actual Lean 4.19.0 distribution on PATH and Python 3.12. In the inner study directory run:
+   python3 -B verify.py /path/to/a/new/nonexistent/check-directory
+   Compare the generated INDEX.json with verification/INDEX.json. Inspect axiom dependencies and expected type-rejection failures. Re-run transfer.py --check, alignment_check.py and rate/check_rate.py. Report any cross-platform mismatch without altering proof sources or controls.
+   Local reference, not your result: 65 modules, 398 inherited + 79 added = 477 theorems/lemmas, 892 explicit declarations, 35 expected rejections.
+
+PRIMARY QUESTIONS
+A. Inspect proof/Universal.lean, ResidualJoint.lean and Refinement.lean. Does JointUniversal.universal characterize the preservation of policy existence for every admissible continuation? Check the order of quantifiers, fixed state mapping, the zero-time exception, positivity of active durations, and the restriction that dynamics cannot read the resource accounts. Test oneTest. Find a minimal counterexample when a premise is removed. A failed transfer test means some continuation separates the interfaces, not necessarily that the deployed system is unsafe. Compare the Python implementation with the theorem rather than assuming correspondence.
+B. In proof/Switch.lean and Alignment.lean, check exchangeFails, arbitraryGap, robust and separated. Separate failures of a stronger statement from failures of the original fixed-tree theorem. Test the three-versus-four and four-versus-five examples, including the information support and distribution assumptions.
+C. Inspect proof/Bridge.lean, RateJoint.lean and Slope.lean. Challenge the all-interval condition, the transient repair peak, the exact-rate example {0,1,2,3,5}, and the increment bounds 2 versus 3. Do not equate exact constant rates with minimum guaranteed rates. Distinguish representation by a deliberately chosen verifier from an empirical claim.
+D. Read the Quiescence, Quiescence-Cover and Revelation studies. Identify what survives changing the number of live lanes, timely access, reliability or information cost. Attempt reductions to existing literature. Lack of a hit is not evidence of priority.
+
+SOLVER COMPARISONS AND THE UNTESTED QUESTION
+Raw primary results: https://raw.githubusercontent.com/effacermonexistence/rcc-lean/d60e4f81112b58984aad91e654ab13f3e167c337/research/review-handoff/studies/RCC-Matched-Control-20261230/results/summary.json
+Six-way shutdown comparison: https://raw.githubusercontent.com/effacermonexistence/rcc-lean/d60e4f81112b58984aad91e654ab13f3e167c337/research/review-handoff/studies/RCC-Matched-Control-20261230/supplement/B-all.csv
+Discovery results: https://raw.githubusercontent.com/effacermonexistence/rcc-lean/d60e4f81112b58984aad91e654ab13f3e167c337/research/review-handoff/studies/RCC-Condition-Discovery-Public/scores/evaluation.csv
+Check the earlier 22-case match and the Lab abstention on a separate work-limit case. For the matched study, 1,152 configuration–condition pairs include the 384 shutdown pairs, not 1,536. Z3 and Glucose share a CNF encoding. PRISM/Storm were a post hoc cross-check. The progress control tests different objectives. The discovery study uses a supplied grammar and reference behavior. Its field-deletion arm is aggregate-only.
+These earlier comparisons did NOT test the new universal transfer theorem head-to-head. If feasible, independently encode the same finite transfer decision in Z3 and a bounded separating example in TLA+/TLC. Fix all quantifiers and observation/resource assumptions. Distinguish bounded model checks from a proof over every continuation. Report any mismatch, abstention or unsupported comparison. Do not infer superiority from a different specification.
+
+RETURN
+1. First, state which files and checks you actually accessed or ran.
+2. For each main claim: exact theorem, assumptions, strongest attack, verdict, evidence location and what would change your verdict.
+3. Separate verified results, prior mathematics, reductions, special cases, genuine unresolved contributions and real-world assumptions.
+4. Give the strongest surviving result, the most consequential weakness and the next decisive test. No prestige or novelty claims without evidence.

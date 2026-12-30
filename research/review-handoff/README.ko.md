@@ -2,7 +2,7 @@
 
 **Ben Bae · Lua (AI collaborator) · Omar AGI**
 
-[English](README.md) · [연구 패키지 22개 묶음](RCC-Review-Pack.zip?raw=true) · [SHA-256](RCC-Review-Pack.zip.sha256) · [자료별 링크](CATALOG.md)
+[English](README.md) · [연구 패키지 22개 묶음](RCC-Review-Pack.zip?raw=true) · [SHA-256](RCC-Review-Pack.zip.sha256) · [자료별 링크](CATALOG.md) · [GPT에 전달할 검토 요청문](GPT-HANDOFF.txt)
 
 두 서버 중 한 곳에서 작업이 계속되고 있다. 남은 시간에 한 대만 멈출 수 있다. 업데이트 전에는 “동쪽 실행 중”이라고 알려줬는데, 지금은 “작업 1건 남음”이라고만 표시한다. 버튼은 그대로인데 어느 쪽을 눌러야 할지 알 수 없다. 반대로 한 번에 두 서버를 멈출 수 있다면 위치 정보가 없어도 된다.
 

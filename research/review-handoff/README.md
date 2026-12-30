@@ -2,7 +2,7 @@
 
 **Ben Bae · Lua (AI collaborator) · Omar AGI**
 
-Independent review collection · [한국어](README.ko.md) · [Download all 22 studies](RCC-Review-Pack.zip?raw=true) · [SHA-256](RCC-Review-Pack.zip.sha256) · [Catalog](CATALOG.md)
+Independent review collection · [한국어](README.ko.md) · [Download all 22 studies](RCC-Review-Pack.zip?raw=true) · [SHA-256](RCC-Review-Pack.zip.sha256) · [Catalog](CATALOG.md) · [Independent review prompt](GPT-HANDOFF.txt)
 
 An operator has time to stop one worker. Before an update the report names the worker running the last job. After the update it only says “one job pending.” The same buttons still work, but the operator no longer knows which button to press. If one action could stop both workers in time, losing the name would no longer matter.
 

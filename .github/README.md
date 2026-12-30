@@ -2,7 +2,7 @@
 
 **Ben Bae · Lua (AI collaborator) · Omar AGI**
 
-[**All 22 studies**](../research/review-handoff/README.md) · [**한국어 연구 안내**](../research/review-handoff/README.ko.md) · [**Download the review pack**](../research/review-handoff/RCC-Review-Pack.zip?raw=true)
+[**All 22 studies**](../research/review-handoff/README.md) · [**한국어 연구 안내**](../research/review-handoff/README.ko.md) · [**Download the review pack**](../research/review-handoff/RCC-Review-Pack.zip?raw=true) · [Review prompt](../research/review-handoff/GPT-HANDOFF.txt)
 
 A system stops accepting work. A job it already sent to a worker is still running. Before an update, the operator could see **which worker** had the job. After the update, the screen just says **“one job pending.”**
 
