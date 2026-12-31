@@ -1,0 +1,16 @@
+Same-host macOS arm64 extracted replay | RCC-Executor-Succession.zip | 4dd88c44f13acab438c40afdeb4ec272bf02f679af23ac25f1d30fed088d40a4
+python3 -Bu verify.py
+Thu Dec 31 19:43:20 UTC 2026
+Inventory PASS 54
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Lean checks: 206 including 98 added; 365 explicit; 44 expected rejections
+Reference automata: {'raw': 562, 'pairs': 85860, 'accepted': 2831, 'equivalent': 1096, 'common': 6242, 'rejected': 83029, 'equal_count_unsafe': 11027, 'overlap_conflicts': 69863, 'safe_handoff_but_unsafe_overlap': 2531, 'safe_overlap_no_successor_rights': 300, 'one_tick_accepted': 1025, 'two_tick_accepted': 491}
+Independent language and overlap checks matched.
+Viewer payload verified.
+Inventory PASS 54
+PASS: conditional model only. No field certification.
+Thu Dec 31 19:43:39 UTC 2026
+
+node check-viewer.cjs
+PASS 1090 CSS px: 1024 decisions; 7 presets; no preset overflow
+PASS 375 CSS px: 1024 decisions; 7 presets; no preset overflow

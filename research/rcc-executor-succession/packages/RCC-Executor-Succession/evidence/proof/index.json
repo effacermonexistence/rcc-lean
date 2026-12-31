@@ -1,0 +1,3290 @@
+{
+  "Arrival.Travel": {
+    "axioms": [],
+    "kind": "structure",
+    "line": 4,
+    "new": false,
+    "source": "Arrival.lean"
+  },
+  "Arrival.align": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "def",
+    "line": 61,
+    "new": false,
+    "source": "Arrival.lean"
+  },
+  "Arrival.aligned": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 70,
+    "new": false,
+    "source": "Arrival.lean"
+  },
+  "Arrival.before": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 39,
+    "new": false,
+    "source": "Arrival.lean"
+  },
+  "Arrival.boundWindow": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 83,
+    "new": false,
+    "source": "Arrival.lean"
+  },
+  "Arrival.compare": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 30,
+    "new": false,
+    "source": "Arrival.lean"
+  },
+  "Arrival.concat": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 23,
+    "new": false,
+    "source": "Arrival.lean"
+  },
+  "Arrival.counted": {
+    "axioms": [],
+    "kind": "def",
+    "line": 13,
+    "new": false,
+    "source": "Arrival.lean"
+  },
+  "Arrival.earliest": {
+    "axioms": [],
+    "kind": "def",
+    "line": 20,
+    "new": false,
+    "source": "Arrival.lean"
+  },
+  "Arrival.exactAny": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 99,
+    "new": false,
+    "source": "Arrival.lean"
+  },
+  "Arrival.exactFIFO": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 92,
+    "new": false,
+    "source": "Arrival.lean"
+  },
+  "Arrival.extent": {
+    "axioms": [],
+    "kind": "def",
+    "line": 21,
+    "new": false,
+    "source": "Arrival.lean"
+  },
+  "Arrival.fifo": {
+    "axioms": [],
+    "kind": "def",
+    "line": 66,
+    "new": false,
+    "source": "Arrival.lean"
+  },
+  "Arrival.impact": {
+    "axioms": [],
+    "kind": "def",
+    "line": 18,
+    "new": false,
+    "source": "Arrival.lean"
+  },
+  "Arrival.inside": {
+    "axioms": [],
+    "kind": "def",
+    "line": 10,
+    "new": false,
+    "source": "Arrival.lean"
+  },
+  "Arrival.limit": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 55,
+    "new": false,
+    "source": "Arrival.lean"
+  },
+  "Arrival.maximal": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 87,
+    "new": false,
+    "source": "Arrival.lean"
+  },
+  "Arrival.ordered": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 67,
+    "new": false,
+    "source": "Arrival.lean"
+  },
+  "Arrival.risk": {
+    "axioms": [],
+    "kind": "def",
+    "line": 81,
+    "new": false,
+    "source": "Arrival.lean"
+  },
+  "Arrival.sliding": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 108,
+    "new": false,
+    "source": "Arrival.lean"
+  },
+  "Arrival.trim": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 48,
+    "new": false,
+    "source": "Arrival.lean"
+  },
+  "Conservative.agree": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 81,
+    "new": true,
+    "source": "Conservative.lean"
+  },
+  "Conservative.bitLt": {
+    "axioms": [],
+    "kind": "theorem",
+    "line": 30,
+    "new": true,
+    "source": "Conservative.lean"
+  },
+  "Conservative.bits": {
+    "axioms": [],
+    "kind": "def",
+    "line": 8,
+    "new": true,
+    "source": "Conservative.lean"
+  },
+  "Conservative.code": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "def",
+    "line": 21,
+    "new": true,
+    "source": "Conservative.lean"
+  },
+  "Conservative.codeRange": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 32,
+    "new": true,
+    "source": "Conservative.lean"
+  },
+  "Conservative.construct": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "def",
+    "line": 24,
+    "new": true,
+    "source": "Conservative.lean"
+  },
+  "Conservative.inverse": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 63,
+    "new": true,
+    "source": "Conservative.lean"
+  },
+  "Conservative.limited": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "theorem",
+    "line": 27,
+    "new": true,
+    "source": "Conservative.lean"
+  },
+  "Conservative.minimum": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 94,
+    "new": true,
+    "source": "Conservative.lean"
+  },
+  "Conservative.plusWord": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 36,
+    "new": true,
+    "source": "Conservative.lean"
+  },
+  "Conservative.recover": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 46,
+    "new": true,
+    "source": "Conservative.lean"
+  },
+  "Conservative.safe": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 12,
+    "new": true,
+    "source": "Conservative.lean"
+  },
+  "Conservative.shadow": {
+    "axioms": [],
+    "kind": "def",
+    "line": 9,
+    "new": true,
+    "source": "Conservative.lean"
+  },
+  "Conservative.sufficientCode": {
+    "axioms": [],
+    "kind": "def",
+    "line": 91,
+    "new": true,
+    "source": "Conservative.lean"
+  },
+  "Counterviews.cannotCompress": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 14,
+    "new": false,
+    "source": "Counterviews.lean"
+  },
+  "Counterviews.copying": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 34,
+    "new": false,
+    "source": "Counterviews.lean"
+  },
+  "Counterviews.exampleTime": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 57,
+    "new": false,
+    "source": "Counterviews.lean"
+  },
+  "Counterviews.hidden": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 30,
+    "new": false,
+    "source": "Counterviews.lean"
+  },
+  "Counterviews.information": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 10,
+    "new": false,
+    "source": "Counterviews.lean"
+  },
+  "Counterviews.noRows": {
+    "axioms": [],
+    "kind": "def",
+    "line": 6,
+    "new": false,
+    "source": "Counterviews.lean"
+  },
+  "Counterviews.notOne": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 20,
+    "new": false,
+    "source": "Counterviews.lean"
+  },
+  "Counterviews.samePool": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 40,
+    "new": false,
+    "source": "Counterviews.lean"
+  },
+  "Counterviews.serviceGap": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 45,
+    "new": false,
+    "source": "Counterviews.lean"
+  },
+  "Counterviews.swap": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 26,
+    "new": false,
+    "source": "Counterviews.lean"
+  },
+  "Counterviews.turnoverGap": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 50,
+    "new": false,
+    "source": "Counterviews.lean"
+  },
+  "Counterviews.view": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "def",
+    "line": 7,
+    "new": false,
+    "source": "Counterviews.lean"
+  },
+  "Counterviews.yesRows": {
+    "axioms": [],
+    "kind": "def",
+    "line": 5,
+    "new": false,
+    "source": "Counterviews.lean"
+  },
+  "Drain.Law": {
+    "axioms": [],
+    "kind": "structure",
+    "line": 6,
+    "new": false,
+    "source": "Drain.lean"
+  },
+  "Drain.Run": {
+    "axioms": [],
+    "kind": "structure",
+    "line": 13,
+    "new": false,
+    "source": "Drain.lean"
+  },
+  "Drain.attainable": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 99,
+    "new": false,
+    "source": "Drain.lean"
+  },
+  "Drain.bound": {
+    "axioms": [],
+    "kind": "theorem",
+    "line": 35,
+    "new": false,
+    "source": "Drain.lean"
+  },
+  "Drain.ceiling": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 103,
+    "new": false,
+    "source": "Drain.lean"
+  },
+  "Drain.draw": {
+    "axioms": [],
+    "kind": "def",
+    "line": 71,
+    "new": false,
+    "source": "Drain.lean"
+  },
+  "Drain.exact": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 107,
+    "new": false,
+    "source": "Drain.lean"
+  },
+  "Drain.fill": {
+    "axioms": [],
+    "kind": "def",
+    "line": 72,
+    "new": false,
+    "source": "Drain.lean"
+  },
+  "Drain.greedy": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "def",
+    "line": 75,
+    "new": false,
+    "source": "Drain.lean"
+  },
+  "Drain.idle": {
+    "axioms": [],
+    "kind": "def",
+    "line": 25,
+    "new": false,
+    "source": "Drain.lean"
+  },
+  "Drain.marginal": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 43,
+    "new": false,
+    "source": "Drain.lean"
+  },
+  "Drain.peak": {
+    "axioms": [],
+    "kind": "def",
+    "line": 29,
+    "new": false,
+    "source": "Drain.lean"
+  },
+  "Drain.quietIff": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 113,
+    "new": false,
+    "source": "Drain.lean"
+  },
+  "Drain.realizes": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 90,
+    "new": false,
+    "source": "Drain.lean"
+  },
+  "Drain.span": {
+    "axioms": [],
+    "kind": "def",
+    "line": 21,
+    "new": false,
+    "source": "Drain.lean"
+  },
+  "Drain.spend": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 54,
+    "new": false,
+    "source": "Drain.lean"
+  },
+  "Drain.upper": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 62,
+    "new": false,
+    "source": "Drain.lean"
+  },
+  "Drain.waits": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 83,
+    "new": false,
+    "source": "Drain.lean"
+  },
+  "Drain.worst": {
+    "axioms": [],
+    "kind": "def",
+    "line": 98,
+    "new": false,
+    "source": "Drain.lean"
+  },
+  "Futures.canonical": {
+    "axioms": [],
+    "kind": "def",
+    "line": 92,
+    "new": true,
+    "source": "Futures.lean"
+  },
+  "Futures.exact": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 88,
+    "new": true,
+    "source": "Futures.lean"
+  },
+  "Futures.isolate": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 16,
+    "new": true,
+    "source": "Futures.lean"
+  },
+  "Futures.keepDebt": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 38,
+    "new": true,
+    "source": "Futures.lean"
+  },
+  "Futures.necessary": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 74,
+    "new": true,
+    "source": "Futures.lean"
+  },
+  "Futures.now": {
+    "axioms": [],
+    "kind": "theorem",
+    "line": 6,
+    "new": true,
+    "source": "Futures.lean"
+  },
+  "Futures.quotient": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 103,
+    "new": true,
+    "source": "Futures.lean"
+  },
+  "Futures.same": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 98,
+    "new": true,
+    "source": "Futures.lean"
+  },
+  "Futures.tail": {
+    "axioms": [],
+    "kind": "theorem",
+    "line": 9,
+    "new": true,
+    "source": "Futures.lean"
+  },
+  "Futures.timing": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 52,
+    "new": true,
+    "source": "Futures.lean"
+  },
+  "HiddenChanges.canonical": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 58,
+    "new": false,
+    "source": "HiddenChanges.lean"
+  },
+  "HiddenChanges.ceiling": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 71,
+    "new": false,
+    "source": "HiddenChanges.lean"
+  },
+  "HiddenChanges.check": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "def",
+    "line": 10,
+    "new": false,
+    "source": "HiddenChanges.lean"
+  },
+  "HiddenChanges.each": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 125,
+    "new": false,
+    "source": "HiddenChanges.lean"
+  },
+  "HiddenChanges.evaluator": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 16,
+    "new": false,
+    "source": "HiddenChanges.lean"
+  },
+  "HiddenChanges.exact": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 55,
+    "new": false,
+    "source": "HiddenChanges.lean"
+  },
+  "HiddenChanges.explain": {
+    "axioms": [],
+    "kind": "def",
+    "line": 7,
+    "new": false,
+    "source": "HiddenChanges.lean"
+  },
+  "HiddenChanges.frontier": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 98,
+    "new": false,
+    "source": "HiddenChanges.lean"
+  },
+  "HiddenChanges.nesting": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 65,
+    "new": false,
+    "source": "HiddenChanges.lean"
+  },
+  "HiddenChanges.permit": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "def",
+    "line": 53,
+    "new": false,
+    "source": "HiddenChanges.lean"
+  },
+  "HiddenChanges.service": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "def",
+    "line": 92,
+    "new": false,
+    "source": "HiddenChanges.lean"
+  },
+  "HiddenChanges.shape": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 79,
+    "new": false,
+    "source": "HiddenChanges.lean"
+  },
+  "HiddenChanges.strict": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 145,
+    "new": false,
+    "source": "HiddenChanges.lean"
+  },
+  "Integrated.attributed": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "def",
+    "line": 24,
+    "new": false,
+    "source": "Integrated.lean"
+  },
+  "Integrated.burstGrant": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 38,
+    "new": false,
+    "source": "Integrated.lean"
+  },
+  "Integrated.cutoff": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 75,
+    "new": false,
+    "source": "Integrated.lean"
+  },
+  "Integrated.guarantee": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 29,
+    "new": false,
+    "source": "Integrated.lean"
+  },
+  "Integrated.infer": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 13,
+    "new": false,
+    "source": "Integrated.lean"
+  },
+  "Integrated.joint": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 90,
+    "new": false,
+    "source": "Integrated.lean"
+  },
+  "Integrated.link": {
+    "axioms": [],
+    "kind": "def",
+    "line": 10,
+    "new": false,
+    "source": "Integrated.lean"
+  },
+  "Integrated.protects": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "def",
+    "line": 68,
+    "new": false,
+    "source": "Integrated.lean"
+  },
+  "Integrated.queue": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 108,
+    "new": false,
+    "source": "Integrated.lean"
+  },
+  "Integrated.tight": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 46,
+    "new": false,
+    "source": "Integrated.lean"
+  },
+  "Merge.active": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "theorem",
+    "line": 29,
+    "new": true,
+    "source": "Merge.lean"
+  },
+  "Merge.choice": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 72,
+    "new": true,
+    "source": "Merge.lean"
+  },
+  "Merge.combine": {
+    "axioms": [],
+    "kind": "def",
+    "line": 15,
+    "new": true,
+    "source": "Merge.lean"
+  },
+  "Merge.compare": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 19,
+    "new": true,
+    "source": "Merge.lean"
+  },
+  "Merge.compatible": {
+    "axioms": [],
+    "kind": "def",
+    "line": 7,
+    "new": true,
+    "source": "Merge.lean"
+  },
+  "Merge.countInsufficient": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 81,
+    "new": true,
+    "source": "Merge.lean"
+  },
+  "Merge.deadline": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "theorem",
+    "line": 64,
+    "new": true,
+    "source": "Merge.lean"
+  },
+  "Merge.glb": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 24,
+    "new": true,
+    "source": "Merge.lean"
+  },
+  "Merge.greatest": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 42,
+    "new": true,
+    "source": "Merge.lean"
+  },
+  "Merge.iffCommon": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 51,
+    "new": true,
+    "source": "Merge.lean"
+  },
+  "Merge.left": {
+    "axioms": [],
+    "kind": "def",
+    "line": 70,
+    "new": true,
+    "source": "Merge.lean"
+  },
+  "Merge.lower": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 32,
+    "new": true,
+    "source": "Merge.lean"
+  },
+  "Merge.meet": {
+    "axioms": [],
+    "kind": "def",
+    "line": 10,
+    "new": true,
+    "source": "Merge.lean"
+  },
+  "Merge.right": {
+    "axioms": [],
+    "kind": "def",
+    "line": 71,
+    "new": true,
+    "source": "Merge.lean"
+  },
+  "Merge.swap": {
+    "axioms": [],
+    "kind": "def",
+    "line": 80,
+    "new": true,
+    "source": "Merge.lean"
+  },
+  "Mobile.Log": {
+    "axioms": [],
+    "kind": "abbrev",
+    "line": 7,
+    "new": false,
+    "source": "Mobile.lean"
+  },
+  "Mobile.Row": {
+    "axioms": [],
+    "kind": "abbrev",
+    "line": 6,
+    "new": false,
+    "source": "Mobile.lean"
+  },
+  "Mobile.allow": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "def",
+    "line": 120,
+    "new": false,
+    "source": "Mobile.lean"
+  },
+  "Mobile.countSize": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 47,
+    "new": false,
+    "source": "Mobile.lean"
+  },
+  "Mobile.exact": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 121,
+    "new": false,
+    "source": "Mobile.lean"
+  },
+  "Mobile.executable": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 98,
+    "new": false,
+    "source": "Mobile.lean"
+  },
+  "Mobile.filtered": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 85,
+    "new": false,
+    "source": "Mobile.lean"
+  },
+  "Mobile.fits": {
+    "axioms": [],
+    "kind": "def",
+    "line": 58,
+    "new": false,
+    "source": "Mobile.lean"
+  },
+  "Mobile.ids": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "def",
+    "line": 9,
+    "new": false,
+    "source": "Mobile.lean"
+  },
+  "Mobile.maximal": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 125,
+    "new": false,
+    "source": "Mobile.lean"
+  },
+  "Mobile.member": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 13,
+    "new": false,
+    "source": "Mobile.lean"
+  },
+  "Mobile.once": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 24,
+    "new": false,
+    "source": "Mobile.lean"
+  },
+  "Mobile.outside": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "def",
+    "line": 62,
+    "new": false,
+    "source": "Mobile.lean"
+  },
+  "Mobile.possible": {
+    "axioms": [],
+    "kind": "def",
+    "line": 60,
+    "new": false,
+    "source": "Mobile.lean"
+  },
+  "Mobile.rejectable": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "def",
+    "line": 94,
+    "new": false,
+    "source": "Mobile.lean"
+  },
+  "Mobile.residual": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 64,
+    "new": false,
+    "source": "Mobile.lean"
+  },
+  "Mobile.shorter": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 29,
+    "new": false,
+    "source": "Mobile.lean"
+  },
+  "Mobile.size": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "def",
+    "line": 44,
+    "new": false,
+    "source": "Mobile.lean"
+  },
+  "Mobile.sizeBound": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 45,
+    "new": false,
+    "source": "Mobile.lean"
+  },
+  "Mobile.standard": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 49,
+    "new": false,
+    "source": "Mobile.lean"
+  },
+  "Mobile.subsets": {
+    "axioms": [],
+    "kind": "def",
+    "line": 81,
+    "new": false,
+    "source": "Mobile.lean"
+  },
+  "OnlineWindow.Proposal": {
+    "axioms": [],
+    "kind": "abbrev",
+    "line": 32,
+    "new": false,
+    "source": "OnlineWindow.lean"
+  },
+  "OnlineWindow.Source": {
+    "axioms": [],
+    "kind": "abbrev",
+    "line": 7,
+    "new": false,
+    "source": "OnlineWindow.lean"
+  },
+  "OnlineWindow.block": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 36,
+    "new": false,
+    "source": "OnlineWindow.lean"
+  },
+  "OnlineWindow.collected": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 19,
+    "new": false,
+    "source": "OnlineWindow.lean"
+  },
+  "OnlineWindow.comesFrom": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "def",
+    "line": 47,
+    "new": false,
+    "source": "OnlineWindow.lean"
+  },
+  "OnlineWindow.deadline": {
+    "axioms": [],
+    "kind": "def",
+    "line": 17,
+    "new": false,
+    "source": "OnlineWindow.lean"
+  },
+  "OnlineWindow.delayIndistinguishable": {
+    "axioms": [],
+    "kind": "theorem",
+    "line": 98,
+    "new": false,
+    "source": "OnlineWindow.lean"
+  },
+  "OnlineWindow.fresh": {
+    "axioms": [],
+    "kind": "def",
+    "line": 8,
+    "new": false,
+    "source": "OnlineWindow.lean"
+  },
+  "OnlineWindow.full": {
+    "axioms": [],
+    "kind": "def",
+    "line": 62,
+    "new": false,
+    "source": "OnlineWindow.lean"
+  },
+  "OnlineWindow.lostStop": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 91,
+    "new": false,
+    "source": "OnlineWindow.lean"
+  },
+  "OnlineWindow.passes": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "def",
+    "line": 33,
+    "new": false,
+    "source": "OnlineWindow.lean"
+  },
+  "OnlineWindow.progress": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 111,
+    "new": false,
+    "source": "OnlineWindow.lean"
+  },
+  "OnlineWindow.restricted": {
+    "axioms": [],
+    "kind": "def",
+    "line": 13,
+    "new": false,
+    "source": "OnlineWindow.lean"
+  },
+  "OnlineWindow.served": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "def",
+    "line": 107,
+    "new": false,
+    "source": "OnlineWindow.lean"
+  },
+  "OnlineWindow.sunk": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "theorem",
+    "line": 124,
+    "new": false,
+    "source": "OnlineWindow.lean"
+  },
+  "OnlineWindow.terminal": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 50,
+    "new": false,
+    "source": "OnlineWindow.lean"
+  },
+  "OnlineWindow.tight": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 69,
+    "new": false,
+    "source": "OnlineWindow.lean"
+  },
+  "OnlineWindow.useful": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 63,
+    "new": false,
+    "source": "OnlineWindow.lean"
+  },
+  "Overlap.backwards": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "theorem",
+    "line": 10,
+    "new": true,
+    "source": "Overlap.lean"
+  },
+  "Overlap.conflictFree": {
+    "axioms": [],
+    "kind": "def",
+    "line": 52,
+    "new": true,
+    "source": "Overlap.lean"
+  },
+  "Overlap.copied": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "theorem",
+    "line": 79,
+    "new": true,
+    "source": "Overlap.lean"
+  },
+  "Overlap.exact": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "theorem",
+    "line": 55,
+    "new": true,
+    "source": "Overlap.lean"
+  },
+  "Overlap.noLiveOverlap": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 67,
+    "new": true,
+    "source": "Overlap.lean"
+  },
+  "Overlap.once": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "theorem",
+    "line": 41,
+    "new": true,
+    "source": "Overlap.lean"
+  },
+  "Overlap.possible": {
+    "axioms": [],
+    "kind": "def",
+    "line": 7,
+    "new": true,
+    "source": "Overlap.lean"
+  },
+  "Overlap.reach": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "theorem",
+    "line": 28,
+    "new": true,
+    "source": "Overlap.lean"
+  },
+  "Overlap.resource": {
+    "axioms": [],
+    "kind": "def",
+    "line": 6,
+    "new": true,
+    "source": "Overlap.lean"
+  },
+  "Pause.after": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 17,
+    "new": true,
+    "source": "Pause.lean"
+  },
+  "Pause.age": {
+    "axioms": [],
+    "kind": "def",
+    "line": 10,
+    "new": true,
+    "source": "Pause.lean"
+  },
+  "Pause.chain": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "theorem",
+    "line": 72,
+    "new": true,
+    "source": "Pause.lean"
+  },
+  "Pause.enough": {
+    "axioms": [],
+    "kind": "def",
+    "line": 13,
+    "new": true,
+    "source": "Pause.lean"
+  },
+  "Pause.exact": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 56,
+    "new": true,
+    "source": "Pause.lean"
+  },
+  "Pause.existsNext": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 66,
+    "new": true,
+    "source": "Pause.lean"
+  },
+  "Pause.monotone": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 92,
+    "new": true,
+    "source": "Pause.lean"
+  },
+  "Pause.noReset": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 83,
+    "new": true,
+    "source": "Pause.lean"
+  },
+  "Pause.older": {
+    "axioms": [],
+    "kind": "def",
+    "line": 4,
+    "new": true,
+    "source": "Pause.lean"
+  },
+  "Pause.preserves": {
+    "axioms": [],
+    "kind": "def",
+    "line": 53,
+    "new": true,
+    "source": "Pause.lean"
+  },
+  "Perpetual.Move": {
+    "axioms": [],
+    "kind": "inductive",
+    "line": 26,
+    "new": true,
+    "source": "Perpetual.lean"
+  },
+  "Perpetual.Node": {
+    "axioms": [],
+    "kind": "inductive",
+    "line": 9,
+    "new": true,
+    "source": "Perpetual.lean"
+  },
+  "Perpetual.authentic": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 97,
+    "new": true,
+    "source": "Perpetual.lean"
+  },
+  "Perpetual.base": {
+    "axioms": [],
+    "kind": "def",
+    "line": 16,
+    "new": true,
+    "source": "Perpetual.lean"
+  },
+  "Perpetual.completed": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 52,
+    "new": true,
+    "source": "Perpetual.lean"
+  },
+  "Perpetual.conforms": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 58,
+    "new": true,
+    "source": "Perpetual.lean"
+  },
+  "Perpetual.decodes": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 37,
+    "new": true,
+    "source": "Perpetual.lean"
+  },
+  "Perpetual.encode": {
+    "axioms": [],
+    "kind": "def",
+    "line": 18,
+    "new": true,
+    "source": "Perpetual.lean"
+  },
+  "Perpetual.fresh": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 85,
+    "new": true,
+    "source": "Perpetual.lean"
+  },
+  "Perpetual.mayStop": {
+    "axioms": [],
+    "kind": "theorem",
+    "line": 122,
+    "new": true,
+    "source": "Perpetual.lean"
+  },
+  "Perpetual.mono": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 40,
+    "new": true,
+    "source": "Perpetual.lean"
+  },
+  "Perpetual.ordinary": {
+    "axioms": [],
+    "kind": "def",
+    "line": 83,
+    "new": true,
+    "source": "Perpetual.lean"
+  },
+  "Perpetual.pending": {
+    "axioms": [],
+    "kind": "def",
+    "line": 17,
+    "new": true,
+    "source": "Perpetual.lean"
+  },
+  "Perpetual.plant": {
+    "axioms": [],
+    "kind": "def",
+    "line": 35,
+    "new": true,
+    "source": "Perpetual.lean"
+  },
+  "Perpetual.productive": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 115,
+    "new": true,
+    "source": "Perpetual.lean"
+  },
+  "Perpetual.see": {
+    "axioms": [],
+    "kind": "def",
+    "line": 19,
+    "new": true,
+    "source": "Perpetual.lean"
+  },
+  "Perpetual.stream": {
+    "axioms": [],
+    "kind": "theorem",
+    "line": 103,
+    "new": true,
+    "source": "Perpetual.lean"
+  },
+  "Perpetual.unchanged": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "theorem",
+    "line": 49,
+    "new": true,
+    "source": "Perpetual.lean"
+  },
+  "Sink.After": {
+    "axioms": [],
+    "kind": "inductive",
+    "line": 38,
+    "new": false,
+    "source": "Sink.lean"
+  },
+  "Sink.State": {
+    "axioms": [],
+    "kind": "structure",
+    "line": 8,
+    "new": false,
+    "source": "Sink.lean"
+  },
+  "Sink.ackIff": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 57,
+    "new": false,
+    "source": "Sink.lean"
+  },
+  "Sink.authorize": {
+    "axioms": [],
+    "kind": "def",
+    "line": 15,
+    "new": false,
+    "source": "Sink.lean"
+  },
+  "Sink.batch": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 97,
+    "new": false,
+    "source": "Sink.lean"
+  },
+  "Sink.capacity": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 85,
+    "new": false,
+    "source": "Sink.lean"
+  },
+  "Sink.commit": {
+    "axioms": [],
+    "kind": "def",
+    "line": 18,
+    "new": false,
+    "source": "Sink.lean"
+  },
+  "Sink.drained": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 79,
+    "new": false,
+    "source": "Sink.lean"
+  },
+  "Sink.emitted": {
+    "axioms": [],
+    "kind": "def",
+    "line": 25,
+    "new": false,
+    "source": "Sink.lean"
+  },
+  "Sink.finish": {
+    "axioms": [],
+    "kind": "def",
+    "line": 22,
+    "new": false,
+    "source": "Sink.lean"
+  },
+  "Sink.fixed": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "theorem",
+    "line": 45,
+    "new": false,
+    "source": "Sink.lean"
+  },
+  "Sink.fixture": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "def",
+    "line": 96,
+    "new": false,
+    "source": "Sink.lean"
+  },
+  "Sink.idleForever": {
+    "axioms": [],
+    "kind": "theorem",
+    "line": 104,
+    "new": false,
+    "source": "Sink.lean"
+  },
+  "Sink.noResidual": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "theorem",
+    "line": 33,
+    "new": false,
+    "source": "Sink.lean"
+  },
+  "Sink.order": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "theorem",
+    "line": 28,
+    "new": false,
+    "source": "Sink.lean"
+  },
+  "Sink.outstanding": {
+    "axioms": [],
+    "kind": "theorem",
+    "line": 91,
+    "new": false,
+    "source": "Sink.lean"
+  },
+  "Sink.veto": {
+    "axioms": [],
+    "kind": "def",
+    "line": 21,
+    "new": false,
+    "source": "Sink.lean"
+  },
+  "Succession.Machine": {
+    "axioms": [],
+    "kind": "structure",
+    "line": 10,
+    "new": true,
+    "source": "Succession.lean"
+  },
+  "Succession.Path": {
+    "axioms": [],
+    "kind": "inductive",
+    "line": 37,
+    "new": true,
+    "source": "Succession.lean"
+  },
+  "Succession.deadlocked": {
+    "axioms": [],
+    "kind": "theorem",
+    "line": 107,
+    "new": true,
+    "source": "Succession.lean"
+  },
+  "Succession.directFailure": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 95,
+    "new": true,
+    "source": "Succession.lean"
+  },
+  "Succession.latched": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "theorem",
+    "line": 76,
+    "new": true,
+    "source": "Succession.lean"
+  },
+  "Succession.localOK": {
+    "axioms": [],
+    "kind": "def",
+    "line": 17,
+    "new": true,
+    "source": "Succession.lean"
+  },
+  "Succession.oneStep": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 22,
+    "new": true,
+    "source": "Succession.lean"
+  },
+  "Succession.respects": {
+    "axioms": [],
+    "kind": "def",
+    "line": 41,
+    "new": true,
+    "source": "Succession.lean"
+  },
+  "Succession.silent": {
+    "axioms": [],
+    "kind": "def",
+    "line": 105,
+    "new": true,
+    "source": "Succession.lean"
+  },
+  "Succession.substitutable": {
+    "axioms": [],
+    "kind": "def",
+    "line": 46,
+    "new": true,
+    "source": "Succession.lean"
+  },
+  "Succession.substitution": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 50,
+    "new": true,
+    "source": "Succession.lean"
+  },
+  "Succession.traceSafe": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 65,
+    "new": true,
+    "source": "Succession.lean"
+  },
+  "Succession.unbounded": {
+    "axioms": [],
+    "kind": "def",
+    "line": 92,
+    "new": true,
+    "source": "Succession.lean"
+  },
+  "Succession.word": {
+    "axioms": [],
+    "kind": "def",
+    "line": 14,
+    "new": true,
+    "source": "Succession.lean"
+  },
+  "Switching.aligned": {
+    "axioms": [],
+    "kind": "def",
+    "line": 11,
+    "new": false,
+    "source": "Switching.lean"
+  },
+  "Switching.decision": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "def",
+    "line": 16,
+    "new": false,
+    "source": "Switching.lean"
+  },
+  "Switching.delayedOrigin": {
+    "axioms": [],
+    "kind": "def",
+    "line": 80,
+    "new": false,
+    "source": "Switching.lean"
+  },
+  "Switching.detached": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 103,
+    "new": false,
+    "source": "Switching.lean"
+  },
+  "Switching.endToEnd": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 37,
+    "new": false,
+    "source": "Switching.lean"
+  },
+  "Switching.judgedBy": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "def",
+    "line": 21,
+    "new": false,
+    "source": "Switching.lean"
+  },
+  "Switching.live": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 63,
+    "new": false,
+    "source": "Switching.lean"
+  },
+  "Switching.receiptTimeFails": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 83,
+    "new": false,
+    "source": "Switching.lean"
+  },
+  "Switching.recorded": {
+    "axioms": [],
+    "kind": "def",
+    "line": 9,
+    "new": false,
+    "source": "Switching.lean"
+  },
+  "Switching.refused": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 26,
+    "new": false,
+    "source": "Switching.lean"
+  },
+  "Switching.sharp": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 48,
+    "new": false,
+    "source": "Switching.lean"
+  },
+  "Tail.burst": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 66,
+    "new": false,
+    "source": "Tail.lean"
+  },
+  "Tail.decreasing": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 22,
+    "new": false,
+    "source": "Tail.lean"
+  },
+  "Tail.linear": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 38,
+    "new": false,
+    "source": "Tail.lean"
+  },
+  "Tail.noFeed": {
+    "axioms": [],
+    "kind": "def",
+    "line": 21,
+    "new": false,
+    "source": "Tail.lean"
+  },
+  "Tail.noInput": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 45,
+    "new": false,
+    "source": "Tail.lean"
+  },
+  "Tail.passive": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "def",
+    "line": 14,
+    "new": false,
+    "source": "Tail.lean"
+  },
+  "Tail.pulse": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 49,
+    "new": false,
+    "source": "Tail.lean"
+  },
+  "Tail.remaining": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 32,
+    "new": false,
+    "source": "Tail.lean"
+  },
+  "Tail.silence": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 98,
+    "new": false,
+    "source": "Tail.lean"
+  },
+  "Tail.stockLaw": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "def",
+    "line": 7,
+    "new": false,
+    "source": "Tail.lean"
+  },
+  "Tail.tailBudget": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 80,
+    "new": false,
+    "source": "Tail.lean"
+  },
+  "Terminal.Cmd": {
+    "axioms": [],
+    "kind": "inductive",
+    "line": 16,
+    "new": true,
+    "source": "Terminal.lean"
+  },
+  "Terminal.Slot": {
+    "axioms": [],
+    "kind": "inductive",
+    "line": 6,
+    "new": true,
+    "source": "Terminal.lean"
+  },
+  "Terminal.State": {
+    "axioms": [],
+    "kind": "structure",
+    "line": 12,
+    "new": true,
+    "source": "Terminal.lean"
+  },
+  "Terminal.capable": {
+    "axioms": [],
+    "kind": "def",
+    "line": 31,
+    "new": true,
+    "source": "Terminal.lean"
+  },
+  "Terminal.carry": {
+    "axioms": [],
+    "kind": "def",
+    "line": 70,
+    "new": true,
+    "source": "Terminal.lean"
+  },
+  "Terminal.debt": {
+    "axioms": [],
+    "kind": "def",
+    "line": 27,
+    "new": true,
+    "source": "Terminal.lean"
+  },
+  "Terminal.down": {
+    "axioms": [],
+    "kind": "def",
+    "line": 41,
+    "new": true,
+    "source": "Terminal.lean"
+  },
+  "Terminal.downOK": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 95,
+    "new": true,
+    "source": "Terminal.lean"
+  },
+  "Terminal.dueIff": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "theorem",
+    "line": 75,
+    "new": true,
+    "source": "Terminal.lean"
+  },
+  "Terminal.equivalent": {
+    "axioms": [],
+    "kind": "def",
+    "line": 61,
+    "new": true,
+    "source": "Terminal.lean"
+  },
+  "Terminal.legal": {
+    "axioms": [],
+    "kind": "def",
+    "line": 56,
+    "new": true,
+    "source": "Terminal.lean"
+  },
+  "Terminal.matchSlot": {
+    "axioms": [],
+    "kind": "def",
+    "line": 64,
+    "new": true,
+    "source": "Terminal.lean"
+  },
+  "Terminal.permits": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "theorem",
+    "line": 79,
+    "new": true,
+    "source": "Terminal.lean"
+  },
+  "Terminal.refines": {
+    "axioms": [],
+    "kind": "def",
+    "line": 60,
+    "new": true,
+    "source": "Terminal.lean"
+  },
+  "Terminal.refl": {
+    "axioms": [],
+    "kind": "theorem",
+    "line": 132,
+    "new": true,
+    "source": "Terminal.lean"
+  },
+  "Terminal.rewriteBoth": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "theorem",
+    "line": 98,
+    "new": true,
+    "source": "Terminal.lean"
+  },
+  "Terminal.step": {
+    "axioms": [],
+    "kind": "def",
+    "line": 49,
+    "new": true,
+    "source": "Terminal.lean"
+  },
+  "Terminal.sufficient": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 124,
+    "new": true,
+    "source": "Terminal.lean"
+  },
+  "Terminal.together": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 111,
+    "new": true,
+    "source": "Terminal.lean"
+  },
+  "Terminal.trans": {
+    "axioms": [],
+    "kind": "theorem",
+    "line": 133,
+    "new": true,
+    "source": "Terminal.lean"
+  },
+  "Terminal.valid": {
+    "axioms": [],
+    "kind": "def",
+    "line": 33,
+    "new": true,
+    "source": "Terminal.lean"
+  },
+  "Terminal.write": {
+    "axioms": [],
+    "kind": "def",
+    "line": 46,
+    "new": true,
+    "source": "Terminal.lean"
+  },
+  "TimedSwap.History": {
+    "axioms": [],
+    "kind": "inductive",
+    "line": 32,
+    "new": true,
+    "source": "TimedSwap.lean"
+  },
+  "TimedSwap.Policy": {
+    "axioms": [],
+    "kind": "structure",
+    "line": 9,
+    "new": true,
+    "source": "TimedSwap.lean"
+  },
+  "TimedSwap.RawReach": {
+    "axioms": [],
+    "kind": "inductive",
+    "line": 138,
+    "new": true,
+    "source": "TimedSwap.lean"
+  },
+  "TimedSwap.advance": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 53,
+    "new": true,
+    "source": "TimedSwap.lean"
+  },
+  "TimedSwap.attributed": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 100,
+    "new": true,
+    "source": "TimedSwap.lean"
+  },
+  "TimedSwap.authorizes": {
+    "axioms": [],
+    "kind": "def",
+    "line": 143,
+    "new": true,
+    "source": "TimedSwap.lean"
+  },
+  "TimedSwap.backed": {
+    "axioms": [],
+    "kind": "def",
+    "line": 18,
+    "new": true,
+    "source": "TimedSwap.lean"
+  },
+  "TimedSwap.certify": {
+    "axioms": [],
+    "kind": "theorem",
+    "line": 148,
+    "new": true,
+    "source": "TimedSwap.lean"
+  },
+  "TimedSwap.cost": {
+    "axioms": [],
+    "kind": "def",
+    "line": 26,
+    "new": true,
+    "source": "TimedSwap.lean"
+  },
+  "TimedSwap.freshStart": {
+    "axioms": [],
+    "kind": "theorem",
+    "line": 131,
+    "new": true,
+    "source": "TimedSwap.lean"
+  },
+  "TimedSwap.issued": {
+    "axioms": [],
+    "kind": "def",
+    "line": 22,
+    "new": true,
+    "source": "TimedSwap.lean"
+  },
+  "TimedSwap.lineage": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 85,
+    "new": true,
+    "source": "TimedSwap.lean"
+  },
+  "TimedSwap.origin": {
+    "axioms": [],
+    "kind": "def",
+    "line": 37,
+    "new": true,
+    "source": "TimedSwap.lean"
+  },
+  "TimedSwap.possibleOutput": {
+    "axioms": [],
+    "kind": "def",
+    "line": 97,
+    "new": true,
+    "source": "TimedSwap.lean"
+  },
+  "TimedSwap.preserve": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 41,
+    "new": true,
+    "source": "TimedSwap.lean"
+  },
+  "TimedSwap.rawStop": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 162,
+    "new": true,
+    "source": "TimedSwap.lean"
+  },
+  "TimedSwap.reset": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "theorem",
+    "line": 124,
+    "new": true,
+    "source": "TimedSwap.lean"
+  },
+  "TimedSwap.single": {
+    "axioms": [],
+    "kind": "def",
+    "line": 123,
+    "new": true,
+    "source": "TimedSwap.lean"
+  },
+  "TimedSwap.stop": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 113,
+    "new": true,
+    "source": "TimedSwap.lean"
+  },
+  "TransferCheck.agreement": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 64,
+    "new": true,
+    "source": "TransferCheck.lean"
+  },
+  "TransferCheck.allowance": {
+    "axioms": [],
+    "kind": "def",
+    "line": 14,
+    "new": true,
+    "source": "TransferCheck.lean"
+  },
+  "TransferCheck.audit": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 54,
+    "new": true,
+    "source": "TransferCheck.lean"
+  },
+  "TransferCheck.bits": {
+    "axioms": [],
+    "kind": "theorem",
+    "line": 87,
+    "new": true,
+    "source": "TransferCheck.lean"
+  },
+  "TransferCheck.check": {
+    "axioms": [],
+    "kind": "def",
+    "line": 31,
+    "new": true,
+    "source": "TransferCheck.lean"
+  },
+  "TransferCheck.common": {
+    "axioms": [],
+    "kind": "def",
+    "line": 40,
+    "new": true,
+    "source": "TransferCheck.lean"
+  },
+  "TransferCheck.deadlines": {
+    "axioms": [],
+    "kind": "theorem",
+    "line": 79,
+    "new": true,
+    "source": "TransferCheck.lean"
+  },
+  "TransferCheck.delay": {
+    "axioms": [],
+    "kind": "def",
+    "line": 36,
+    "new": true,
+    "source": "TransferCheck.lean"
+  },
+  "TransferCheck.dropped": {
+    "axioms": [],
+    "kind": "theorem",
+    "line": 83,
+    "new": true,
+    "source": "TransferCheck.lean"
+  },
+  "TransferCheck.gone": {
+    "axioms": [],
+    "kind": "def",
+    "line": 77,
+    "new": true,
+    "source": "TransferCheck.lean"
+  },
+  "TransferCheck.grants": {
+    "axioms": [],
+    "kind": "def",
+    "line": 27,
+    "new": true,
+    "source": "TransferCheck.lean"
+  },
+  "TransferCheck.grantsSpec": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "theorem",
+    "line": 28,
+    "new": true,
+    "source": "TransferCheck.lean"
+  },
+  "TransferCheck.kind": {
+    "axioms": [],
+    "kind": "def",
+    "line": 4,
+    "new": true,
+    "source": "TransferCheck.lean"
+  },
+  "TransferCheck.kindSpec": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "theorem",
+    "line": 20,
+    "new": true,
+    "source": "TransferCheck.lean"
+  },
+  "TransferCheck.logical": {
+    "axioms": [],
+    "kind": "theorem",
+    "line": 44,
+    "new": true,
+    "source": "TransferCheck.lean"
+  },
+  "TransferCheck.now": {
+    "axioms": [],
+    "kind": "def",
+    "line": 76,
+    "new": true,
+    "source": "TransferCheck.lean"
+  },
+  "TransferCheck.oldTicket": {
+    "axioms": [],
+    "kind": "def",
+    "line": 74,
+    "new": true,
+    "source": "TransferCheck.lean"
+  },
+  "TransferCheck.pairing": {
+    "axioms": [],
+    "kind": "def",
+    "line": 8,
+    "new": true,
+    "source": "TransferCheck.lean"
+  },
+  "TransferCheck.pairingSpec": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "theorem",
+    "line": 18,
+    "new": true,
+    "source": "TransferCheck.lean"
+  },
+  "TransferCheck.reflects": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 47,
+    "new": true,
+    "source": "TransferCheck.lean"
+  },
+  "TransferCheck.repriced": {
+    "axioms": [],
+    "kind": "def",
+    "line": 75,
+    "new": true,
+    "source": "TransferCheck.lean"
+  },
+  "TransferCheck.timeSpec": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 22,
+    "new": true,
+    "source": "TransferCheck.lean"
+  },
+  "TransferCheck.timing": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 58,
+    "new": true,
+    "source": "TransferCheck.lean"
+  },
+  "Turnover.View": {
+    "axioms": [],
+    "kind": "abbrev",
+    "line": 8,
+    "new": false,
+    "source": "Turnover.lean"
+  },
+  "Turnover.allNames": {
+    "axioms": [],
+    "kind": "def",
+    "line": 18,
+    "new": false,
+    "source": "Turnover.lean"
+  },
+  "Turnover.arrange": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 49,
+    "new": false,
+    "source": "Turnover.lean"
+  },
+  "Turnover.budget": {
+    "axioms": [],
+    "kind": "def",
+    "line": 19,
+    "new": false,
+    "source": "Turnover.lean"
+  },
+  "Turnover.cost": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 26,
+    "new": false,
+    "source": "Turnover.lean"
+  },
+  "Turnover.exact": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 12,
+    "new": false,
+    "source": "Turnover.lean"
+  },
+  "Turnover.fill": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 64,
+    "new": false,
+    "source": "Turnover.lean"
+  },
+  "Turnover.frontier": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 92,
+    "new": false,
+    "source": "Turnover.lean"
+  },
+  "Turnover.grant": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "def",
+    "line": 10,
+    "new": false,
+    "source": "Turnover.lean"
+  },
+  "Turnover.hiddenReset": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 133,
+    "new": false,
+    "source": "Turnover.lean"
+  },
+  "Turnover.objective": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "def",
+    "line": 85,
+    "new": false,
+    "source": "Turnover.lean"
+  },
+  "Turnover.plausible": {
+    "axioms": [],
+    "kind": "def",
+    "line": 9,
+    "new": false,
+    "source": "Turnover.lean"
+  },
+  "Turnover.robust": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "def",
+    "line": 117,
+    "new": false,
+    "source": "Turnover.lean"
+  },
+  "Turnover.singleton": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 120,
+    "new": false,
+    "source": "Turnover.lean"
+  },
+  "Turnover.slots": {
+    "axioms": [],
+    "kind": "def",
+    "line": 17,
+    "new": false,
+    "source": "Turnover.lean"
+  },
+  "Turnover.splitNames": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "theorem",
+    "line": 22,
+    "new": false,
+    "source": "Turnover.lean"
+  },
+  "Turnover.upper": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 31,
+    "new": false,
+    "source": "Turnover.lean"
+  },
+  "WindowBudget.burst": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "def",
+    "line": 118,
+    "new": false,
+    "source": "Capacity.lean"
+  },
+  "WindowBudget.burstIff": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 129,
+    "new": false,
+    "source": "Capacity.lean"
+  },
+  "WindowBudget.ceiling": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 21,
+    "new": false,
+    "source": "Capacity.lean"
+  },
+  "WindowBudget.gather": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 5,
+    "new": false,
+    "source": "Capacity.lean"
+  },
+  "WindowBudget.oneRow": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 122,
+    "new": false,
+    "source": "Capacity.lean"
+  },
+  "WindowBudget.pooledIff": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 76,
+    "new": false,
+    "source": "Capacity.lean"
+  },
+  "WindowBudget.serviceIff": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 96,
+    "new": false,
+    "source": "Capacity.lean"
+  },
+  "WindowBudget.sharp": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 53,
+    "new": false,
+    "source": "Capacity.lean"
+  },
+  "WindowBudget.solves": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "def",
+    "line": 92,
+    "new": false,
+    "source": "Capacity.lean"
+  },
+  "WindowBudget.spread": {
+    "axioms": [],
+    "kind": "def",
+    "line": 28,
+    "new": false,
+    "source": "Capacity.lean"
+  },
+  "WindowBudget.spreadOK": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 32,
+    "new": false,
+    "source": "Capacity.lean"
+  },
+  "WindowBudget.thresholdSafe": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "def",
+    "line": 73,
+    "new": false,
+    "source": "Capacity.lean"
+  },
+  "WindowBudget.valid": {
+    "axioms": [],
+    "kind": "def",
+    "line": 88,
+    "new": false,
+    "source": "Capacity.lean"
+  },
+  "WordBudget.Ledger": {
+    "axioms": [],
+    "kind": "abbrev",
+    "line": 80,
+    "new": true,
+    "source": "WordBudget.lean"
+  },
+  "WordBudget.back": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 70,
+    "new": true,
+    "source": "WordBudget.lean"
+  },
+  "WordBudget.bounded": {
+    "axioms": [],
+    "kind": "def",
+    "line": 81,
+    "new": true,
+    "source": "WordBudget.lean"
+  },
+  "WordBudget.chunk": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "def",
+    "line": 87,
+    "new": true,
+    "source": "WordBudget.lean"
+  },
+  "WordBudget.decode": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 104,
+    "new": true,
+    "source": "WordBudget.lean"
+  },
+  "WordBudget.faithful": {
+    "axioms": [],
+    "kind": "def",
+    "line": 150,
+    "new": true,
+    "source": "WordBudget.lean"
+  },
+  "WordBudget.finiteSlot": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 27,
+    "new": true,
+    "source": "WordBudget.lean"
+  },
+  "WordBudget.fits": {
+    "axioms": [],
+    "kind": "def",
+    "line": 14,
+    "new": true,
+    "source": "WordBudget.lean"
+  },
+  "WordBudget.full": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "theorem",
+    "line": 143,
+    "new": true,
+    "source": "WordBudget.lean"
+  },
+  "WordBudget.inRange": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 92,
+    "new": true,
+    "source": "WordBudget.lean"
+  },
+  "WordBudget.load": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "def",
+    "line": 89,
+    "new": true,
+    "source": "WordBudget.lean"
+  },
+  "WordBudget.loaded": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 99,
+    "new": true,
+    "source": "WordBudget.lean"
+  },
+  "WordBudget.minimum": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 154,
+    "new": true,
+    "source": "WordBudget.lean"
+  },
+  "WordBudget.number": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 22,
+    "new": true,
+    "source": "WordBudget.lean"
+  },
+  "WordBudget.pack": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "def",
+    "line": 33,
+    "new": true,
+    "source": "WordBudget.lean"
+  },
+  "WordBudget.radix": {
+    "axioms": [],
+    "kind": "def",
+    "line": 5,
+    "new": true,
+    "source": "WordBudget.lean"
+  },
+  "WordBudget.read": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "def",
+    "line": 36,
+    "new": true,
+    "source": "WordBudget.lean"
+  },
+  "WordBudget.readSmall": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "theorem",
+    "line": 51,
+    "new": true,
+    "source": "WordBudget.lean"
+  },
+  "WordBudget.rerank": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 123,
+    "new": true,
+    "source": "WordBudget.lean"
+  },
+  "WordBudget.round": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 58,
+    "new": true,
+    "source": "WordBudget.lean"
+  },
+  "WordBudget.save": {
+    "axioms": [
+      "propext"
+    ],
+    "kind": "def",
+    "line": 83,
+    "new": true,
+    "source": "WordBudget.lean"
+  },
+  "WordBudget.small": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 18,
+    "new": true,
+    "source": "WordBudget.lean"
+  },
+  "WordBudget.smallWord": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 40,
+    "new": true,
+    "source": "WordBudget.lean"
+  },
+  "WordBudget.unchanged": {
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kind": "theorem",
+    "line": 136,
+    "new": true,
+    "source": "WordBudget.lean"
+  },
+  "WordBudget.unpack": {
+    "axioms": [],
+    "kind": "def",
+    "line": 11,
+    "new": true,
+    "source": "WordBudget.lean"
+  },
+  "WordBudget.val": {
+    "axioms": [],
+    "kind": "def",
+    "line": 6,
+    "new": true,
+    "source": "WordBudget.lean"
+  },
+  "WordBudget.words": {
+    "axioms": [],
+    "kind": "def",
+    "line": 82,
+    "new": true,
+    "source": "WordBudget.lean"
+  }
+}

@@ -1,0 +1,46 @@
+import Conservative
+open TransferCheck Terminal Slot WordBudget Counterviews
+example : check oldTicket repriced=true := by decide +kernel
+example : delay 1 oldTicket oldTicket=true := by decide +kernel
+example : delay 1 oldTicket now=false := by decide +kernel
+example : delay 2 oldTicket now=true := by decide +kernel
+example : check oldTicket gone=true := by decide +kernel
+example : common oldTicket gone=true := by decide +kernel
+example : common oldTicket repriced=false := by decide +kernel
+example : check gone now=true := by decide +kernel
+example : check gone ⟨false,fun _ => free⟩=true := by decide +kernel
+example : check gone ⟨true,fun _ => spent⟩=true := by decide +kernel
+example : check ⟨true,fun _ => spent⟩ gone=true := by decide +kernel
+example : check (n:=1) ⟨true,fun _ => free⟩ ⟨true,fun _ => spent⟩=false := by decide +kernel
+example : (Merge.combine Merge.left Merge.right).atId true=due 2 := by decide +kernel
+example : (Merge.combine Merge.left Merge.right).atId false=free := by decide +kernel
+example : words 2 3=250 := by decide +kernel
+example : words 2 3=188 := by decide +kernel
+example : Conservative.bits 3=8 := by decide +kernel
+example : Conservative.bits 3=189 := by decide +kernel
+example : save 2 oldTicket = save 2 repriced := by decide +kernel
+example : Conservative.code oldTicket ≠ Conservative.code repriced := by decide +kernel
+example : Conservative.code oldTicket = Conservative.code gone := by decide +kernel
+example : check oldTicket oldTicket=false := by decide +kernel
+example : check now oldTicket=true := by decide +kernel
+example : check repriced oldTicket=false := by decide +kernel
+example : Mobile.allow 0 1 [[0],[1]]=true := by decide +kernel
+example : Mobile.allow 0 1 [[1,0]]=false := by decide +kernel
+example : Mobile.allow 0 1 [[0,0,0]]=true := by decide +kernel
+example : Mobile.allow 1 1 yesRows=false := by decide +kernel
+example : Mobile.allow 1 1 noRows=true := by decide +kernel
+example : view yesRows≠view noRows := by decide +kernel
+example : Turnover.grant 1 1 [[[0,1],[2,3]]]=false := by decide +kernel
+example : Turnover.grant 1 1 [[[0,1]],[[2,3]]]=true := by decide +kernel
+example : HiddenChanges.permit 1 1 2 [[0,1],[2,3],[0,1]]=false := by decide +kernel
+example : HiddenChanges.permit 1 1 3 [[0,1],[2,3],[0,1]]=true := by decide +kernel
+example : HiddenChanges.permit 1 1 2 [[0,1],[0,1],[2,3]]=true := by decide +kernel
+example : HiddenChanges.permit 1 1 1 [[0],[2],[3]]=true := by decide +kernel
+example : HiddenChanges.permit 1 1 3 [[0,1,2],[],[]]=false := by decide +kernel
+example : HiddenChanges.permit 0 0 1 [[],[]]=true := by decide +kernel
+example : OnlineWindow.deadline 12 4 + 2 = 16 := by decide +kernel
+example : OnlineWindow.deadline 12 4 + 2 = 18 := by decide +kernel
+example : OnlineWindow.passes 0 1 (fun _ _ => true) 0 [[0],[1]]=true := by decide +kernel
+example : OnlineWindow.passes 0 1 (fun _ _ => false) 0 [[0,1]]=true := by decide +kernel
+example : Sink.emitted (Sink.veto ⟨0,1,0,false⟩) 0=0 := by decide +kernel
+example : Sink.emitted (Sink.veto ⟨0,0,2,false⟩) 1≠0 := by decide +kernel

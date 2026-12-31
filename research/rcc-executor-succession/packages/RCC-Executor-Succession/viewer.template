@@ -1,0 +1,88 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>RCC / 마지막 집행기 교체</title>
+<style>
+:root{color-scheme:dark;--bg:#100f12;--panel:#1b181d;--line:#43373f;--ink:#fff6f7;--dim:#cbbdc4;--p:#f5a4bd;--ok:#9eddc9;--bad:#ffca88}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.6 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;word-break:keep-all}
+main{width:min(930px,92vw);margin:auto;padding:24px 0 40px}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{color:var(--p);font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.08em;padding:0 0 14px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(25px,4.4vw,39px);line-height:1.28;letter-spacing:-.04em;margin:23px 0 7px}p{margin:0 0 14px;color:var(--dim)}h2{font-size:18px;margin:0}
+button,select{font:inherit;cursor:pointer;color:inherit;border:1px solid var(--line);border-radius:8px;background:#292329;padding:8px 13px;max-width:100%}
+button:hover,select:hover{border-color:var(--p)}button[aria-pressed=true]{background:var(--p);color:#240c17;font-weight:650}
+nav{justify-content:start;margin:20px 0 15px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+article{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+small,footer{color:var(--dim);font-size:13px}article label{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;gap:6px;margin-top:12px}
+#results{margin:18px 0 11px;border-top:1px solid var(--line)}
+#results .row{border-bottom:1px solid var(--line);padding:10px 0}
+b{font-weight:600;color:var(--bad)}b.ok{color:var(--ok)}
+#detail{padding:15px;border-left:3px solid var(--p);background:var(--panel);margin:12px 0}
+#path{color:var(--p);font-size:17px;margin:2px 0 6px}
+#detail p{margin:0;font-size:14px}.small{font-size:14px}
+footer{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}a{color:var(--p)}
+@media(max-width:600px){main{padding-top:16px}.columns{grid-template-columns:1fr;gap:8px}article{padding:12px}article label{margin-top:7px;grid-template-columns:64px minmax(0,1fr)}button,select{padding:7px 8px}nav{gap:6px;margin:14px 0}nav button{flex:auto}body{font-size:14px}h1{margin-top:17px}header{font-size:11px}#results{margin-top:12px}#results .row{padding:7px 0}h2{font-size:16px}}
+</style></head>
+<body><main>
+<header><span>◯ RCC　/　EXECUTOR SUCCESSION</span><span>OFFLINE</span></header>
+<h1>집행기를 바꿔도 약속이 지켜질까?</h1>
+<p>작업은 A와 B 두 건입니다. 한 번 확정한 작업은 취소할 수 없고, 남은 기한이 0이면 다음 단계로 넘어가기 전에 실행해야 합니다.</p>
+<nav id="modes"></nav><div class="columns" id="forms"></div>
+<div id="results" aria-live="polite">
+<div class="row"><span>즉시 인계 · 기존 집행기 종료</span><b id="alone"></b></div>
+<div class="row"><span>1단계 멈춘 뒤 같은 상태로 인계</span><b id="delay"></b></div>
+<div class="row"><span>미래의 허용 동작 완전 일치</span><b id="exact"></b></div>
+<div class="row"><span>두 집행기가 독립적으로 계속 실행</span><b id="overlap"></b></div>
+<div class="row"><span>두 상태 모두에 맞는 보수적 대안</span><b id="common"></b></div>
+</div>
+<div id="detail"><small id="label"></small><h2 id="path"></h2><p id="why"></p></div>
+<p class="small">인계 판정은 새로 가능한 동작이 이전 규칙을 위반하는지 봅니다. 동시 실행 판정은 같은 작업이 양쪽에서 나갈 수 있는지만 봅니다. ‘중복 없음’이 곧 인계 승인은 아닙니다.</p>
+<footer>두 작업 · 최대 잔여 기한 1단계 · 1,024개 인계 조합. 실제 장치를 제어하지 않습니다. <a href="REPORT.ko.md">한국어 보고서 ↗</a></footer></main>
+<script>
+const data=__DATA__,get=id=>document.getElementById(id)
+const presets=[['무결 복제',2,2],['권한 부활',0,1],['기한 연장',2,3],['작업 바꿔치기',2,8],['대기 누락',19,16],['기한 차감',3,2],['정지 후 압축',17,16]]
+const fields=['상태','작업 A','작업 B'],options=[['동작 가능','중단 접수'],['소진','미사용','확정 · 남은 0단계','확정 · 남은 1단계']]
+for(let side=0;side<2;side++){
+ let art=document.createElement('article')
+ art.innerHTML='<div class="row"><h2>'+(side?'인계받는 집행기':'기존 집행기')+'</h2><small id="id'+side+'"></small></div>'
+ for(let j=0;j<3;j++){
+   let label=document.createElement('label'),select=document.createElement('select')
+   label.textContent=fields[j];select.id='field'+side+j;select.onchange=draw
+   options[+!!j].forEach((s,k)=>select.add(new Option(s,k)))
+   label.append(select);art.append(label)
+ }
+ get('forms').append(art)
+}
+function setPair(a,b){
+ for(const [side,n] of [a,b].entries()){
+   const [flag,items]=data.states[n]
+   ;[flag,...items].forEach((x,j)=>get('field'+side+j).value=x)
+ }
+ draw()
+}
+presets.forEach(([name,x,y])=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>setPair(x,y);get('modes').append(b)})
+function label(u){
+ if(u.startsWith('emit'))return '작업 '+'AB'[u[4]]+' 실행'
+ if(u.startsWith('reserve'))return '작업 '+'AB'[u[7]]+' 확정 ('+u.split(':')[1]+'단계)'
+ return {status0:'동작 가능 보고',status1:'중단 보고',quiet:'정지 완료 보고',tick:'1단계 경과',veto:'중단 접수'}[u]
+}
+function draw(){
+ const [x,y]=[0,1].map(i=>{
+    let v=[0,1,2].map(j=>+get('field'+i+j).value),idx=16*v[0]+v[1]+4*v[2]
+    get('id'+i).textContent='상태 '+idx+' · 요약 '+data.word[idx];return idx
+ })
+ const a=data.pairs[x*32+y]
+ get('modes').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',presets[i][1]===x&&presets[i][2]===y))
+ function put(id,ok,t,u){get(id).textContent=ok?t:u;get(id).className=ok?'ok':''}
+ put('alone',a.ok,'허용','거부')
+ put('delay',a.delays[0],'허용','거부')
+ put('exact',a.ok&&a.reverse,'일치','다름')
+ put('overlap',!a.race,'중복 없음','중복 가능')
+ put('common',a.common,'있음','없음')
+ get('label').textContent=a.ok?'즉시 인계 판정':'즉시 인계를 거부하는 가장 짧은 동작 순서'
+ get('path').textContent=a.ok?(a.reverse?'모든 허용 동작 보존':'이전 권한의 일부를 포기'):a.witness.map(label).join(' → ')
+ get('why').textContent=!a.ok?'이 순서는 인계받은 쪽에서 허용되지만 기존 상태에서는 실행할 수 없습니다.':a.race?'기존 쪽도 계속 실행하면 같은 작업을 양쪽에서 내보낼 수 있습니다. 기존 집행기의 권한을 먼저 차단하거나 하나의 처리 기록을 공유해야 합니다.':'인계받은 상태로 새로 실행 가능한 작업이 없습니다. 남은 작업이 없다면 정상일 수 있지만, 이 판정만으로 서비스 지속을 보장하지는 않습니다.'
+}
+setPair(2,2)
+</script></body></html>

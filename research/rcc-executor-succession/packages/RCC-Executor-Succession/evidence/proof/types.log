@@ -1,0 +1,190 @@
+Terminal.dueIff {x y : Terminal.Slot} (m : Terminal.matchSlot x y) : Terminal.debt x ↔ Terminal.debt y
+Terminal.permits {I : Type} {s t : Terminal.State I} (h : Terminal.carry s t) (c : Terminal.Cmd I)
+  (v : Terminal.valid t c) : Terminal.valid s c
+Terminal.downOK {x y : Terminal.Slot} (m : Terminal.matchSlot x y) :
+  Terminal.matchSlot (Terminal.down x) (Terminal.down y)
+Terminal.rewriteBoth {I : Type} [DecidableEq I] {s t : Terminal.State I} (h : Terminal.carry s t) (i : I)
+  (k : Terminal.Slot) (blocked : k ≠ Terminal.Slot.free) : Terminal.carry (Terminal.write s i k) (Terminal.write t i k)
+Terminal.together {I : Type} [DecidableEq I] {s t : Terminal.State I} (h : Terminal.carry s t) (c : Terminal.Cmd I) :
+  Terminal.carry (Terminal.step s c) (Terminal.step t c)
+Terminal.sufficient {I : Type} [DecidableEq I] {s t : Terminal.State I} (h : Terminal.carry s t) : Terminal.refines s t
+Terminal.refl {I : Type} [DecidableEq I] (s : Terminal.State I) : Terminal.refines s s
+Terminal.trans {I : Type} [DecidableEq I] {a b c : Terminal.State I} (f : Terminal.refines a b)
+  (g : Terminal.refines b c) : Terminal.refines a c
+Futures.now {I : Type} [DecidableEq I] {s t : Terminal.State I} (f : Terminal.refines s t) (c : Terminal.Cmd I)
+  (ok : Terminal.valid t c) : Terminal.valid s c
+Futures.tail {I : Type} [DecidableEq I] {s t : Terminal.State I} (f : Terminal.refines s t) (c : Terminal.Cmd I)
+  (ok : Terminal.valid t c) : Terminal.refines (Terminal.step s c) (Terminal.step t c)
+Futures.isolate {I : Type} [DecidableEq I] {s t : Terminal.State I} (f : Terminal.refines s t) (i : I) (pool : List I) :
+  ∃ a b,
+    Terminal.refines a b ∧
+      a.atId i = s.atId i ∧ b.atId i = t.atId i ∧ ∀ (j : I), j ∈ pool → j ≠ i → ¬Terminal.debt (b.atId j)
+Futures.keepDebt {I : Type} [DecidableEq I] {s t : Terminal.State I} (f : Terminal.refines s t) (i : I)
+  (all : ∀ (j : I), j ≠ i → ¬Terminal.debt (t.atId j)) : Terminal.debt (s.atId i) → Terminal.debt (t.atId i)
+Futures.timing {I : Type} [DecidableEq I] {s t : Terminal.State I} (f : Terminal.refines s t) (i : I)
+  (all : ∀ (j : I), j ≠ i → ¬Terminal.debt (t.atId j)) (a b : Nat) (u : s.atId i = Terminal.Slot.due a)
+  (v : t.atId i = Terminal.Slot.due b) : b ≤ a
+Futures.necessary {I : Type} [DecidableEq I] (pool : List I) (full : ∀ (i : I), i ∈ pool) {s t : Terminal.State I}
+  (f : Terminal.refines s t) : Terminal.carry s t
+Futures.exact {I : Type} [DecidableEq I] (pool : List I) (full : ∀ (i : I), i ∈ pool) (s t : Terminal.State I) :
+  Terminal.refines s t ↔ Terminal.carry s t
+Futures.same {I : Type} [DecidableEq I] (s : Terminal.State I) : Terminal.equivalent s (Futures.canonical s)
+Futures.quotient {I : Type} [DecidableEq I] (pool : List I) (full : ∀ (i : I), i ∈ pool) (s t : Terminal.State I) :
+  Terminal.equivalent s t ↔ Futures.canonical s = Futures.canonical t
+Merge.compare {x y : Terminal.Slot} (e : Terminal.debt x ↔ Terminal.debt y) :
+  Terminal.matchSlot x (Merge.meet x y) ∧ Terminal.matchSlot y (Merge.meet x y)
+Merge.glb {x y z : Terminal.Slot} (a : Terminal.matchSlot x z) (b : Terminal.matchSlot y z) :
+  Terminal.matchSlot (Merge.meet x y) z
+Merge.active (x y : Terminal.Slot) :
+  Merge.meet x y = Terminal.Slot.free ↔ x = Terminal.Slot.free ∧ y = Terminal.Slot.free
+Merge.lower {I : Type} [DecidableEq I] {s t : Terminal.State I} (h : Merge.compatible s t) :
+  Terminal.refines s (Merge.combine s t) ∧ Terminal.refines t (Merge.combine s t)
+Merge.greatest {I : Type} [DecidableEq I] (pool : List I) (full : ∀ (i : I), i ∈ pool) {s t u : Terminal.State I}
+  (left : Terminal.refines s u) (right : Terminal.refines t u) : Terminal.refines (Merge.combine s t) u
+Merge.iffCommon {I : Type} [DecidableEq I] (pool : List I) (full : ∀ (i : I), i ∈ pool) (s t : Terminal.State I) :
+  (∃ u, Terminal.refines s u ∧ Terminal.refines t u) ↔ Merge.compatible s t
+Merge.deadline {I : Type} {s t : Terminal.State I} {i : I} {d e : Nat} (a : s.atId i = Terminal.Slot.due d)
+  (b : t.atId i = Terminal.Slot.due e) : (Merge.combine s t).atId i = Terminal.Slot.due (min d e)
+Merge.choice :
+  Terminal.refines Merge.left (Merge.combine Merge.left Merge.right) ∧
+    Terminal.refines Merge.right (Merge.combine Merge.left Merge.right) ∧
+      Terminal.valid Merge.left (Terminal.Cmd.reserve false 2) ∧
+        ¬Terminal.valid (Merge.combine Merge.left Merge.right) (Terminal.Cmd.reserve false 2) ∧
+          (Merge.combine Merge.left Merge.right).atId true = Terminal.Slot.due 1
+Merge.countInsufficient : ¬∃ u, Terminal.refines Merge.left u ∧ Terminal.refines Merge.swap u
+WordBudget.small (s : Bool) (h : Nat) (a : Terminal.Slot) (ok : WordBudget.fits h a) :
+  WordBudget.val s a < WordBudget.radix s h
+WordBudget.number (s : Bool) (i : Nat) : WordBudget.val s (WordBudget.unpack s i) = i
+WordBudget.finiteSlot (s : Bool) (h i : Nat) (ok : i < WordBudget.radix s h) : WordBudget.fits h (WordBudget.unpack s i)
+WordBudget.smallWord (b n : Nat) (f : Fin n → Nat) (ok : ∀ (i : Fin n), f i < b) : WordBudget.pack b n f < b ^ n
+WordBudget.readSmall (b n x : Nat) (p : 0 < b) (i : Fin n) : WordBudget.read b n x i < b
+WordBudget.round (b n : Nat) (p : 0 < b) (f : Fin n → Nat) (ok : ∀ (i : Fin n), f i < b) :
+  WordBudget.read b n (WordBudget.pack b n f) = f
+WordBudget.back (b n x : Nat) (p : 0 < b) (ok : x < b ^ n) : WordBudget.pack b n (WordBudget.read b n x) = x
+WordBudget.inRange {n h : Nat} {s : WordBudget.Ledger n} (g : WordBudget.bounded h s) :
+  WordBudget.save h s < WordBudget.words h n
+WordBudget.loaded (h n x : Nat) : WordBudget.bounded h (WordBudget.load h n x)
+WordBudget.decode {h n : Nat} (s : WordBudget.Ledger n) (g : WordBudget.bounded h s) :
+  WordBudget.load h n (WordBudget.save h s) = Futures.canonical s
+WordBudget.rerank (h n i : Nat) (ok : i < WordBudget.words h n) : WordBudget.save h (WordBudget.load h n i) = i
+WordBudget.unchanged {n : Nat} (s : WordBudget.Ledger n) (h : Nat) :
+  WordBudget.save h (Futures.canonical s) = WordBudget.save h s
+WordBudget.full (n : Nat) (i : Fin n) : i ∈ List.finRange n
+WordBudget.minimum (n h m : Nat) : (∃ enc, WordBudget.faithful n h m enc) ↔ WordBudget.words h n ≤ m
+Succession.oneStep {I : Type} [DecidableEq I] (pool : List I) (all : ∀ (i : I), i ∈ pool) (s t : Terminal.State I)
+  (a : Option (Terminal.Cmd I)) :
+  Succession.localOK s a t ↔
+    ∀ (w : List (Terminal.Cmd I)), Terminal.legal t w → Terminal.legal s (Succession.word a ++ w)
+Succession.substitution {I X : Type} [DecidableEq I] (pool : List I) (all : ∀ (i : I), i ∈ pool)
+  (m : Succession.Machine X I) : Succession.respects m ↔ Succession.substitutable m
+Succession.traceSafe {I X : Type} [DecidableEq I] {m : Succession.Machine X I} (ok : Succession.respects m) {x y : X}
+  {w : List (Terminal.Cmd I)} (p : Succession.Path m x w y) : Terminal.legal (m.view x) w
+Succession.latched {I X : Type} [DecidableEq I] {m : Succession.Machine X I} (ok : Succession.respects m) {x y : X}
+  {w : List (Terminal.Cmd I)} (p : Succession.Path m x w y) (closed : (m.view x).stopped = true) :
+  (m.view y).stopped = true
+Succession.directFailure :
+  (∃ w, Succession.Path Succession.unbounded () w () ∧ ¬Terminal.legal (Succession.unbounded.view ()) w) ∧
+    ¬Succession.respects Succession.unbounded
+Succession.deadlocked :
+  (∀ (x y : Bool) (w : List (Terminal.Cmd Unit)),
+      Succession.Path Succession.silent x w y → Terminal.legal (Succession.silent.view x) w) ∧
+    ¬Succession.respects Succession.silent
+TimedSwap.preserve {I V : Type} {p : TimedSwap.Policy I V} {s u : Terminal.State I} {t : Nat}
+  (h : TimedSwap.origin p t s) (c : Terminal.carry s u) : TimedSwap.origin p t u
+TimedSwap.advance {I V : Type} [DecidableEq I] {p : TimedSwap.Policy I V} {s : Terminal.State I} {t : Nat}
+  (a : Terminal.Cmd I) (h : TimedSwap.origin p t s) (ok : Terminal.valid s a) (e : TimedSwap.issued p t (some a)) :
+  TimedSwap.origin p (t + TimedSwap.cost (some a)) (Terminal.step s a)
+TimedSwap.lineage {X I V : Type} [DecidableEq I] {p : TimedSwap.Policy I V} {m : Succession.Machine X I} {x y : X}
+  {t : Nat} (ok : Succession.respects m) (start : TimedSwap.origin p 0 (m.view x))
+  (path : TimedSwap.History m p x t y) : TimedSwap.origin p t (m.view y)
+TimedSwap.attributed {X I V : Type} [DecidableEq I] {p : TimedSwap.Policy I V} {m : Succession.Machine X I} {x : X}
+  (ok : Succession.respects m) (init : TimedSwap.origin p 0 (m.view x)) (i : I) :
+  Integrated.attributed (p.src i) p.b p.f p.k (p.w + p.skew) p.lag (fun x x => true) (TimedSwap.possibleOutput m p x i)
+TimedSwap.stop {X I V : Type} [DecidableEq I] {p : TimedSwap.Policy I V} {m : Succession.Machine X I} {x : X}
+  (ok : Succession.respects m) (init : TimedSwap.origin p 0 (m.view x)) (R B : Nat)
+  (issuerStop : ∀ (i : I), Switching.recorded (p.src i) (R + B) p.b p.f) (i : I) (t : Nat)
+  (late : R + B + (p.w + p.skew) - 1 + p.lag ≤ t) : ¬TimedSwap.possibleOutput m p x i t
+TimedSwap.reset :
+  Terminal.valid (TimedSwap.single 1) Terminal.Cmd.tick ∧
+    Terminal.step (TimedSwap.single 1) Terminal.Cmd.tick = TimedSwap.single 0 ∧
+      ¬Terminal.carry (TimedSwap.single 0) (TimedSwap.single 1) ∧
+        Terminal.valid (TimedSwap.single 0) (Terminal.Cmd.emit ())
+TimedSwap.freshStart {I V : Type} (p : TimedSwap.Policy I V) (s : Terminal.State I)
+  (none : ∀ (i : I), ¬Terminal.debt (s.atId i)) : TimedSwap.origin p 0 s
+TimedSwap.certify {X I V : Type} {p : TimedSwap.Policy I V} {m : Succession.Machine X I} {root x : X} {t : Nat}
+  (controls : TimedSwap.authorizes m p root) (path : TimedSwap.RawReach m root t x) : TimedSwap.History m p root t x
+TimedSwap.rawStop {X I V : Type} [DecidableEq I] {p : TimedSwap.Policy I V} {m : Succession.Machine X I} {root x y : X}
+  (ok : Succession.respects m) (controls : TimedSwap.authorizes m p root) (init : TimedSwap.origin p 0 (m.view root))
+  (R B : Nat) (issuers : ∀ (i : I), Switching.recorded (p.src i) (R + B) p.b p.f) (i : I) (t : Nat)
+  (late : R + B + (p.w + p.skew) - 1 + p.lag ≤ t) (reach : TimedSwap.RawReach m root t x) :
+  ¬m.edge x (some (Terminal.Cmd.emit i)) y
+Perpetual.decodes (j : Nat) : Perpetual.see (Perpetual.Node.finalizer (Perpetual.encode j)) = Perpetual.pending j 1
+Perpetual.mono (j : Nat) : Terminal.carry (Perpetual.pending j 2) (Perpetual.pending j 1)
+Perpetual.unchanged (s : Terminal.State Nat) : Terminal.carry s s
+Perpetual.completed (j : Nat) : Terminal.step (Perpetual.pending j 1) (Terminal.Cmd.emit j) = Perpetual.base (j + 1)
+Perpetual.conforms : Succession.respects Perpetual.plant
+Perpetual.fresh (t i : Nat) : TimedSwap.backed Perpetual.ordinary t i
+Perpetual.authentic : TimedSwap.authorizes Perpetual.plant Perpetual.ordinary (Perpetual.Node.ready 0)
+Perpetual.stream (t : Nat) : TimedSwap.RawReach Perpetual.plant (Perpetual.Node.ready 0) t (Perpetual.Node.ready t)
+Perpetual.productive (t : Nat) :
+  TimedSwap.possibleOutput Perpetual.plant Perpetual.ordinary (Perpetual.Node.ready 0) t t
+Perpetual.mayStop (t : Nat) : TimedSwap.RawReach Perpetual.plant (Perpetual.Node.ready 0) t Perpetual.Node.shut
+Overlap.backwards {I : Type} [DecidableEq I] (s : Terminal.State I) (c : Terminal.Cmd I) (ok : Terminal.valid s c)
+  (i : I) : Overlap.resource (Terminal.step s c) i → Overlap.resource s i
+Overlap.reach {I : Type} [DecidableEq I] (s : Terminal.State I) (i : I) : Overlap.possible s i ↔ Overlap.resource s i
+Overlap.once {I : Type} [DecidableEq I] (s : Terminal.State I) (i : I) (u v : List (Terminal.Cmd I))
+  (ok : Terminal.legal s (u ++ Terminal.Cmd.emit i :: v)) : ¬Terminal.Cmd.emit i ∈ v
+Overlap.exact {I : Type} [DecidableEq I] (a b : Terminal.State I) :
+  Overlap.conflictFree a b ↔ ∀ (i : I), Overlap.resource a i → ¬Overlap.resource b i
+Overlap.noLiveOverlap {I : Type} [DecidableEq I] (pool : List I) (full : ∀ (i : I), i ∈ pool) (s t : Terminal.State I)
+  (safe : Terminal.refines s t) : Overlap.conflictFree s t ↔ ∀ (i : I), ¬Overlap.resource t i
+Overlap.copied :
+  let s := { stopped := true, atId := fun x => Terminal.Slot.due 0 };
+  Terminal.refines s s ∧ ¬Overlap.conflictFree s s
+Pause.after {I : Type} [DecidableEq I] (r : Nat) (s : Terminal.State I) (w : List (Terminal.Cmd I)) :
+  Terminal.legal s (List.replicate r Terminal.Cmd.tick ++ w) ↔ Pause.enough r s ∧ Terminal.legal (Pause.age r s) w
+Pause.exact {I : Type} [DecidableEq I] (pool : List I) (full : ∀ (i : I), i ∈ pool) (s t : Terminal.State I) (r : Nat) :
+  Pause.preserves s t r ↔ Pause.enough r s ∧ Terminal.carry (Pause.age r s) t
+Pause.existsNext {I : Type} [DecidableEq I] (r : Nat) (s : Terminal.State I) :
+  (∃ t, Pause.preserves s t r) ↔ Pause.enough r s
+Pause.chain {I : Type} [DecidableEq I] {r q : Nat} {s t u : Terminal.State I} (h : Pause.preserves s t r)
+  (k : Pause.preserves t u q) : Pause.preserves s u (r + q)
+Pause.noReset {I : Type} [DecidableEq I] {r : Nat} {s t : Terminal.State I} (pool : List I) (full : ∀ (i : I), i ∈ pool)
+  (ok : Pause.preserves s t r) (i : I) (d e : Nat) (a : s.atId i = Terminal.Slot.due d)
+  (b : t.atId i = Terminal.Slot.due e) : r + e ≤ d
+Pause.monotone {I : Type} [DecidableEq I] (pool : List I) (full : ∀ (i : I), i ∈ pool) (s t : Terminal.State I)
+  (r q : Nat) (le : q ≤ r) (h : Pause.preserves s t r) : Pause.preserves s t q
+TransferCheck.pairingSpec (a b : Terminal.Slot) : TransferCheck.pairing a b = true ↔ Terminal.matchSlot a b
+TransferCheck.kindSpec (a : Terminal.Slot) : TransferCheck.kind a = true ↔ Terminal.debt a
+TransferCheck.timeSpec (r : Nat) (a : Terminal.Slot) :
+  TransferCheck.allowance r a = true ↔ ∀ (d : Nat), a = Terminal.Slot.due d → r ≤ d
+TransferCheck.grantsSpec {n : Nat} (s : WordBudget.Ledger n) (i : Fin n) :
+  TransferCheck.grants s i = true ↔ Terminal.capable s i
+TransferCheck.logical (a b : Bool) : (!a || b) = true ↔ a = true → b = true
+TransferCheck.reflects {n : Nat} (x y : WordBudget.Ledger n) : TransferCheck.check x y = true ↔ Terminal.carry x y
+TransferCheck.audit {n : Nat} (x y : WordBudget.Ledger n) : TransferCheck.check x y = true ↔ Terminal.refines x y
+TransferCheck.timing {n : Nat} (r : Nat) (x y : WordBudget.Ledger n) :
+  TransferCheck.delay r x y = true ↔ Pause.preserves x y r
+TransferCheck.agreement {n : Nat} (x y : WordBudget.Ledger n) :
+  TransferCheck.common x y = true ↔ ∃ t, Terminal.refines x t ∧ Terminal.refines y t
+TransferCheck.deadlines :
+  TransferCheck.check TransferCheck.oldTicket TransferCheck.repriced = false ∧
+    TransferCheck.delay 1 TransferCheck.oldTicket TransferCheck.oldTicket = false ∧
+      TransferCheck.delay 1 TransferCheck.oldTicket TransferCheck.now = true ∧
+        TransferCheck.delay 2 TransferCheck.oldTicket TransferCheck.now = false
+TransferCheck.dropped :
+  TransferCheck.check TransferCheck.oldTicket TransferCheck.gone = false ∧
+    TransferCheck.common TransferCheck.oldTicket TransferCheck.gone = false ∧
+      TransferCheck.common TransferCheck.oldTicket TransferCheck.repriced = true
+TransferCheck.bits : WordBudget.words 2 3 = 189 ∧ WordBudget.words 1 2 = 25 ∧ WordBudget.words 0 1 = 5
+Conservative.safe {n : Nat} (x : WordBudget.Ledger n) : Terminal.refines x (Conservative.shadow x)
+Conservative.limited (h n i : Nat) : WordBudget.bounded h (Conservative.construct n i)
+Conservative.bitLt (z : Bool) : z.toNat < 2
+Conservative.codeRange {n : Nat} (x : WordBudget.Ledger n) : Conservative.code x < Conservative.bits n
+Conservative.plusWord (n i : Nat) : WordBudget.read 2 n (2 ^ n + i) = WordBudget.read 2 n i
+Conservative.recover {n : Nat} (x : WordBudget.Ledger n) :
+  Conservative.construct n (Conservative.code x) = Conservative.shadow x
+Conservative.inverse (n i : Nat) (limit : i < Conservative.bits n) : Conservative.code (Conservative.construct n i) = i
+Conservative.agree {n : Nat} {x y : WordBudget.Ledger n} (h : Merge.compatible x y) :
+  Conservative.code x = Conservative.code y
+Conservative.minimum (n h m : Nat) : (∃ enc dec, Conservative.sufficientCode n h m enc dec) ↔ Conservative.bits n ≤ m
