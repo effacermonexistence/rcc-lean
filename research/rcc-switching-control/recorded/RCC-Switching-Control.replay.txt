@@ -1,0 +1,16 @@
+Same-host macOS arm64 extracted replay | RCC-Switching-Control.zip | 9aaf18f30ac03e974dea1bbaf6edc27f5e6d4156564ecbaa865597adfc0c08ca
+python3 -Bu verify.py
+Thu Dec 31 18:50:57 UTC 2026
+Inventory PASS 43
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Lean checks: 108 including 69 added; 184 explicit; 20 expected rejections
+Recomputed 4096 windows, 64 small windows, 7290 service cases and 576 deadlines
+Scenario count 7 | all separate reference tables matched
+Viewer payload verified.
+Inventory PASS 43
+PASS: conditional model only. No field certification.
+Thu Dec 31 18:51:20 UTC 2026
+
+node check-viewer.cjs
+PASS 1090 CSS px: data 4096 sampled toggles, 3 presets and 7 schedules / no overflow
+PASS 375 CSS px: data 4096 sampled toggles, 3 presets and 7 schedules / no overflow

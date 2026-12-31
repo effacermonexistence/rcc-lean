@@ -1,0 +1,60 @@
+Reject.lean:3:48: error: tactic 'decide' proved that the proposition
+  Mobile.allow 0 1 [[0], [1]] = true
+is false
+Reject.lean:4:47: error: tactic 'decide' proved that the proposition
+  Mobile.allow 0 1 [[1, 0]] = false
+is false
+Reject.lean:5:48: error: tactic 'decide' proved that the proposition
+  Mobile.allow 0 1 [[0, 0, 0]] = true
+is false
+Reject.lean:6:47: error: tactic 'decide' proved that the proposition
+  Mobile.allow 1 1 yesRows = false
+is false
+Reject.lean:7:45: error: tactic 'decide' proved that the proposition
+  Mobile.allow 1 1 noRows = true
+is false
+Reject.lean:8:41: error: tactic 'decide' proved that the proposition
+  view yesRows ≠ view noRows
+is false
+Reject.lean:9:57: error: tactic 'decide' proved that the proposition
+  Turnover.grant 1 1 [[[0, 1], [2, 3]]] = false
+is false
+Reject.lean:10:58: error: tactic 'decide' proved that the proposition
+  Turnover.grant 1 1 [[[0, 1]], [[2, 3]]] = true
+is false
+Reject.lean:11:69: error: tactic 'decide' proved that the proposition
+  HiddenChanges.permit 1 1 2 [[0, 1], [2, 3], [0, 1]] = false
+is false
+Reject.lean:12:68: error: tactic 'decide' proved that the proposition
+  HiddenChanges.permit 1 1 3 [[0, 1], [2, 3], [0, 1]] = true
+is false
+Reject.lean:13:68: error: tactic 'decide' proved that the proposition
+  HiddenChanges.permit 1 1 2 [[0, 1], [0, 1], [2, 3]] = true
+is false
+Reject.lean:14:62: error: tactic 'decide' proved that the proposition
+  HiddenChanges.permit 1 1 1 [[0], [2], [3]] = true
+is false
+Reject.lean:15:65: error: tactic 'decide' proved that the proposition
+  HiddenChanges.permit 1 1 3 [[0, 1, 2], [], []] = false
+is false
+Reject.lean:16:56: error: tactic 'decide' proved that the proposition
+  HiddenChanges.permit 0 0 1 [[], []] = true
+is false
+Reject.lean:17:52: error: tactic 'decide' proved that the proposition
+  OnlineWindow.deadline 12 4 + 2 = 16
+is false
+Reject.lean:18:52: error: tactic 'decide' proved that the proposition
+  OnlineWindow.deadline 12 4 + 2 = 18
+is false
+Reject.lean:19:75: error: tactic 'decide' proved that the proposition
+  OnlineWindow.passes 0 1 (fun x x => true) 0 [[0], [1]] = true
+is false
+Reject.lean:20:74: error: tactic 'decide' proved that the proposition
+  OnlineWindow.passes 0 1 (fun x x => false) 0 [[0, 1]] = true
+is false
+Reject.lean:21:59: error: tactic 'decide' proved that the proposition
+  Sink.emitted (Sink.veto { published := 0, pending := 1, staged := 0, retired := false }) 0 = 0
+is false
+Reject.lean:22:59: error: tactic 'decide' proved that the proposition
+  Sink.emitted (Sink.veto { published := 0, pending := 0, staged := 2, retired := false }) 1 ≠ 0
+is false

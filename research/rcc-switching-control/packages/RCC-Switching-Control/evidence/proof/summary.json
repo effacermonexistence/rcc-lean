@@ -1,0 +1,117 @@
+{
+  "logs": {
+    "decisions": {
+      "000": 1127,
+      "100": 198,
+      "110": 6,
+      "111": 2765
+    },
+    "disagreements": 0,
+    "groups": [
+      {
+        "clear": 2969,
+        "explainable": 1127,
+        "max_segments": 1,
+        "naive_false_accepts": 804
+      },
+      {
+        "clear": 2771,
+        "explainable": 1325,
+        "max_segments": 2,
+        "naive_false_accepts": 1002
+      },
+      {
+        "clear": 2765,
+        "explainable": 1331,
+        "max_segments": 3,
+        "naive_false_accepts": 1008
+      }
+    ],
+    "impact_of_cut_location": 120,
+    "two_epoch_explainable": 16,
+    "two_epoch_naive_false_accepts": 6,
+    "two_epoch_windows": 64,
+    "windows": 4096
+  },
+  "service": {
+    "both": 1889,
+    "burst_only": 1981,
+    "disagreements": 0,
+    "rows": 7290
+  },
+  "simulation": {
+    "detached": {
+      "late": [
+        28
+      ],
+      "normal": 10
+    },
+    "drop_all": {
+      "late": [],
+      "normal": 0
+    },
+    "held_commit": {
+      "late": [
+        30
+      ],
+      "normal": 10
+    },
+    "no_honest_cut": {
+      "late": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "normal": 10
+    },
+    "pooled": {
+      "late": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "normal": 10
+    },
+    "receipt_refresh": {
+      "late": [
+        26,
+        27,
+        28,
+        29
+      ],
+      "normal": 10
+    },
+    "recheck": {
+      "late": [],
+      "normal": 10
+    }
+  },
+  "time": {
+    "disagreements": 0,
+    "rows": 576
+  }
+}

@@ -1,0 +1,86 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>RCC · 승인 기록의 시간 경계</title>
+<style>
+:root{color-scheme:dark;--p:#f5a4bc;--s:#c7b8bf;--b:#44383f;--c:#9ee0cd;--w:#ffca87}
+*{box-sizing:border-box}body{background:#100f12;color:#fff7fa;font:15px/1.6 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;word-break:keep-all;margin:0}
+main{margin:auto;padding:28px 0;width:min(94%,920px)}header,nav,.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{color:var(--p);font:600 12px ui-monospace,monospace;letter-spacing:.07em;padding-bottom:14px;border-bottom:1px solid var(--b)}
+h1{font-size:clamp(24px,4.5vw,38px);letter-spacing:-.045em;margin:22px 0 4px;line-height:1.25}
+h2{font-size:19px;margin:0 0 6px}p{color:var(--s);margin:0 0 10px}nav{justify-content:start;margin:19px 0 16px}
+button,select{font:inherit;padding:8px 13px;cursor:pointer;background:#241e23;color:inherit;border-radius:8px;border:1px solid var(--b)}
+button:hover,select:hover{border-color:var(--p)}button[aria-pressed=true]{color:#220e17;background:var(--p);font-weight:650}
+section{border-top:1px solid var(--b);padding:18px 0 4px;margin-top:18px}
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:25px}
+#matrix{display:grid;grid-template-columns:60px repeat(4,1fr);text-align:center;gap:6px;align-items:center;font-variant-numeric:tabular-nums;margin-bottom:16px}
+#matrix button{height:43px}#matrix span{color:var(--s);font-size:13px}
+small,footer{font-size:13px;color:var(--s)}.stat{background:#1a171b;border:1px solid var(--b);border-radius:13px;padding:16px}
+.stat .row{margin:7px 0 9px;padding-bottom:10px;border-bottom:1px solid var(--b)}
+b{color:var(--w)}b.yes{color:var(--c)}label{font-size:14px;color:var(--s)}#why{font-size:14px;color:#f7eaf1;margin:0}#k{width:100%;margin:6px 0 12px}
+#rail{display:grid;grid-template-columns:repeat(32,1fr);gap:3px;margin:13px 0}
+#rail div{background:#282328;min-height:39px;line-height:39px;font-size:11px;text-align:center;color:var(--s);border-radius:4px}
+#rail div.on{background:var(--c);color:#121d18}#rail div.late{background:var(--w);color:#240e0a}
+#rail div:nth-child(11),#rail div:nth-child(18){box-shadow:inset 2px 0 var(--p)}
+#scenario{max-width:100%}a{color:var(--p)}footer{border-top:1px solid var(--b);padding-top:15px;margin-top:24px}
+@media(max-width:660px){.two{display:block}main{width:92%;padding-top:18px}body{font-size:14px}
+button{padding:8px}nav button{flex:1}nav{gap:5px}#rail{grid-template-columns:repeat(16,1fr)}
+#matrix{grid-template-columns:51px repeat(4,1fr);gap:5px}#k,#scenario{width:100%}.stat{padding:13px}header{font-size:11px}}
+</style></head><body><main>
+<header><span>◯ RCC　/　SWITCHING CONTROL</span><span>OFFLINE · SIM</span></header>
+<h1>같은 승인 수, 다른 결론</h1>
+<p>감독기 4대 중 한 구간 내내 1대, 매 시점마다 추가로 1대가 잘못 승인할 수 있습니다. 각 칸을 눌러 승인 이력을 바꿔 보세요.</p>
+<nav><button id="x">교차 이력</button><button id="y">반복 이력</button><button id="z">구성 변경</button></nav>
+<div class="two"><div><div id="matrix"></div>
+<label for="k">세 시점 동안 허용하는 고장 집단 변경 횟수</label>
+<select id="k"><option value="1">0회 · 고정</option><option value="2">최대 1회</option><option value="3">최대 2회 · 매번 변경 가능</option></select></div>
+<div class="stat" aria-live="polite"><small id="idx"></small>
+<div class="row"><span>누적 3명 규칙</span><b id="pool"></b></div>
+<div class="row"><span>이력 전체 검사</span><b id="gate"></b></div>
+<p id="why"></p></div></div>
+<small>통과는 이 고장 모형만으로 해당 승인 이력을 설명할 수 없다는 뜻입니다. 실제 작업의 안전이나 최종 실행 허가를 보증하지 않습니다.</small>
+<section><h2>중단 이후에도 출력이 남을까?</h2>
+<p>별도 예시: 감독기 3대, 매 시점 고장 1대. 10단계에 중단을 요청합니다. 정상 설계의 조건부 출력 금지선은 17단계입니다.</p>
+<select id="scenario" aria-label="가정 변경"></select>
+<div id="rail" aria-label="단계별 출력"></div>
+<p id="timing"></p><small>초록: 금지선 전 출력 · 주황: 금지선부터 발생한 출력 · 회색: 출력 없음. 숫자는 실제 초가 아닌 가상 단계입니다.</small></section>
+<footer>Lean으로 계산한 이력 4,096개와 Python의 시나리오 7개를 읽습니다. 실제 장비와 연결되지 않습니다. <a href="REPORT.ko.md">연구 보고서 ↗</a></footer>
+<script>
+const info=__DATA__,g=id=>document.getElementById(id)
+const presets={x:[[3,6,5],1],y:[[3,6,3],1],z:[[3,12,3],2]}
+let masks=[3,6,5];const grid=g('matrix')
+function text(t){let e=document.createElement('span');e.textContent=t;grid.append(e)}
+for(let a of ['발행','A','B','C','D'])text(a)
+for(let i=0;i<3;i++){
+ text('시점 '+(i+1))
+ for(let j=0;j<4;j++){
+  const b=document.createElement('button');b.setAttribute('aria-label','시점 '+(i+1)+' '+'ABCD'[j]+' 승인')
+  b.onclick=()=>{masks[i]^=1<<j;update()};grid.append(b)
+ }
+}
+function update(){
+ const k=+g('k').value,n=masks[0]*256+masks[1]*16+masks[2],row=info.table[n]
+ grid.querySelectorAll('button').forEach((b,i)=>{
+   let yes=!!(masks[i>>2]&(1<<(i%4)));b.setAttribute('aria-pressed',yes);b.textContent=yes?'승인':'–'
+ })
+ for(const [id,[x,v]] of Object.entries(presets))g(id).setAttribute('aria-pressed',x.join()===masks.join()&&v===k)
+ const ok=!!(row&(1<<(k-1))),simple=!!(row&8)
+ for(let [id,v] of [['gate',ok],['pool',simple]]){g(id).textContent=v?'통과':'보류';g(id).className=v?'yes':''}
+ g('idx').textContent='기록 '+(n+1)+' / 4,096'
+ g('why').textContent=ok?(row&4?'한 시점에 최소 3명이 승인해, 그 시점의 최대 고장 수를 넘었습니다.':row&2?'고장 집단을 한 번 바꾸더라도 이 기록을 만들 수 없습니다. 두 번 바꾸면 결론이 달라집니다.':'고정된 1대와 매번 바뀌는 1대만으로는 이 기록이 나오지 않습니다. 고장 집단 변경을 허용하면 결론이 달라집니다.'):(simple?'누적 승인자는 충분해 보여도, 잘못된 승인만으로 같은 이력이 가능합니다.':'주어진 고장 조건만으로 같은 이력을 설명할 수 있습니다.')
+}
+for(const [id,[x,v]] of Object.entries(presets))g(id).onclick=()=>{masks=x.slice();g('k').value=v;update()}
+g('k').onchange=update;update()
+const names=['발행 시각 기준 재검사','수신할 때 유효기간 갱신','발행 시점 무시하고 표 합산','정상 감독기까지 중단 신호 유실','모든 메시지 유실','확정 작업의 전달 지연 초과','승인 경로 밖 출력']
+names.forEach((t,i)=>g('scenario').add(new Option(t,i)))
+function timeline(){
+ const item=info.times[+g('scenario').value],late=item.effects.filter(i=>i>=17)
+ g('rail').replaceChildren()
+ for(let i=0;i<32;i++){
+  let e=document.createElement('div');e.textContent=i;e.className=item.effects.includes(i)?(i>=17?'late':'on'):''
+  e.title=i+'단계: '+(e.className?'출력':'없음');g('rail').append(e)
+ }
+ g('timing').textContent=late.length?'17단계 이후 첫 위반: '+late[0]+'단계 (17단계 포함)':item.effects.length?'관측 구간에서 마지막 출력은 '+Math.max(...item.effects)+'단계입니다.':'정상 작업까지 전부 막혔습니다. 유용한 서비스 조건을 만족하지 않습니다.'
+}
+g('scenario').onchange=timeline;timeline()
+</script></body></html>
