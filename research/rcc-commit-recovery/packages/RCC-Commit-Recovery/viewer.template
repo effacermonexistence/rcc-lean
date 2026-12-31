@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline'">
+<title>RCC | 재시도와 이행</title>
+<style>
+:root {color-scheme:dark;--rose:#f5a4bd;--text:#faf1f4;--soft:#c2b8bf;--line:#40323a;--good:#a9e6ce}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:#100f12;font:16px/1.6 system-ui,sans-serif;word-break:keep-all}
+main{max-width:1050px;margin:auto;padding:44px 32px 36px}header,footer,.tabs,.results{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,footer,small,.k{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.09em;color:var(--rose)}
+header span:first-child:before{content:"";display:inline-block;vertical-align:-3px;border:4px solid var(--rose);border-radius:100%;width:9px;height:9px;margin-right:10px}
+h1,h2,p{margin:0}h1{font-size:clamp(30px,4.4vw,54px);line-height:1.28;letter-spacing:-.055em;margin:38px 0 10px}h2{font-size:22px;letter-spacing:-.045em;margin:6px 0 16px}
+p,th,footer{color:var(--soft)}section,footer{border-top:1px solid var(--line);margin-top:32px;padding-top:24px}
+.tabs{justify-content:start;flex-wrap:wrap;margin:15px 0}button{border-radius:20px;background:transparent;border:1px solid #664856;color:var(--text);font:inherit;font-size:14px;padding:8px 16px;cursor:pointer}
+button[aria-pressed=true]{color:#261f27;background:var(--rose);border-color:var(--rose);font-weight:650}button:hover{border-color:var(--rose)}button:focus-visible{outline:2px solid white;outline-offset:3px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:10px 4px;text-align:center;border-bottom:1px solid var(--line);font-size:15px}th{font-weight:500}th:first-child{text-align:left}
+.results{margin:18px 0;align-items:stretch}article{background:#211c21;padding:16px;border:1px solid var(--line);border-radius:12px;flex:1}
+b{display:block;font:520 30px/1.55 system-ui,sans-serif;color:var(--text)}.ok{color:var(--good)}.bad{color:var(--rose)}
+article p,section>p{font-size:14px}footer{font-size:11px;flex-wrap:wrap;letter-spacing:.04em}
+@media(max-width:630px){main{padding:22px 17px}h1{margin-top:24px}h2{font-size:19px}header{letter-spacing:.03em;font-size:10px}.results,.tabs{gap:6px}
+article{padding:10px 8px}article p,small{font-size:12px}button{padding:8px 10px;font-size:13px}th,td{padding:8px 2px;font-size:13px}b{font-size:23px}.k{font-size:11px}}
+</style>
+<main>
+<header><span>RCC / COMMIT RECOVERY</span><span>OFFLINE LAB</span></header>
+<h1>승인 한 번, 실행은 몇 번?</h1>
+<p>한 작업을 승인하고 도중에 연결이 끊겼습니다. 다시 연결해 세 번 재시도하면 어떤 차이가 생길까요?</p>
+<section>
+<small>01 / SQLITE</small><h2>연결을 끊은 시점</h2>
+<div class="tabs" id="cut" role="group" aria-label="중단 지점"><button>쓰기 전</button><button>첫 작업 직후</button><button>최종 커밋 직전</button><button>최종 커밋 직후</button></div>
+<div class="results" id="db" aria-live="polite"></div>
+<p id="explain"></p>
+</section>
+<section>
+<small>02 / PARTIAL OBSERVATION</small><h2>같은 신호를 남긴 두 이력</h2>
+<p>처음에 A와 B를 모두 요청했습니다. 두 이력에서 신호는 똑같이 0 → 1로 바뀝니다.</p>
+<table><thead><tr><th>이력</th><th>1차 후 미결</th><th>2차 이행</th><th>최종 미결</th></tr></thead><tbody id="history"></tbody></table>
+<div class="tabs" id="policy" role="group" aria-label="미결 장부 갱신 방식"><button>합집합을 확정</button><button>부분집합 허용</button><button>이력 보존</button></div>
+<div aria-live="polite"><span class="k">최종 보류</span><b id="due"></b><p id="reason"></p></div>
+</section>
+<section>
+<small>03 / EVIDENCE PRICE</small><h2>유실 위치를 몇 가지로 구별해야 할까?</h2>
+<p>각 결과에서 거짓 보고는 최대 한 곳입니다. 여기에 신뢰를 잃을 수 있는 경로 수를 선택하세요.</p>
+<div class="tabs" id="loss" role="group" aria-label="추가 손실 예산"><button>최대 1곳</button><button>최대 2곳</button></div>
+<table><thead><tr><th>보고 경로</th><th>3개</th><th>4개</th><th>5개</th><th>6개</th><th>7개</th></tr></thead><tbody><tr id="cost"></tr></tbody></table>
+<p style="margin-top:14px">숫자는 추가 손실 위치에 대한 최소 표지 종류 수입니다. 1은 추가 정보가 필요 없다는 뜻입니다. ‘불가’는 위치를 전부 알려도 부족한 경우입니다. 유한 열거 결과입니다.</p>
+</section>
+<footer><span>Ben Bae · Lua (AI collaborator) · Omar AGI</span><span>저장된 모의 실험 기록 · 실장치 인증 아님</span></footer>
+</main>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id);
+function group(id,initial,draw){
+ const buttons=Array.from(el(id).children);
+ buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach((y,j)=>y.setAttribute("aria-pressed",j===i));draw(i)});
+ buttons[initial].click();
+}
+group("cut",1,i=>{
+ el("db").innerHTML=data.transaction.filter(x=>x.cut===i).map((x,j)=>{
+ const count=x.after_three_retries[0];
+ return '<article><small>'+['동시 커밋','실행 먼저','표시 먼저'][j]+'</small><b class="'+(count===1?'ok':'bad')+'">'+count+'회</b><p>'+['누락','정상','중복'][count]+' · 재시도 후</p></article>';
+ }).join("");
+ el("explain").textContent=["확정된 기록이 없어 첫 재시도가 실행합니다.","한쪽 기록만 확정되면 재시도가 중복 실행되거나 아예 생략됩니다.","마지막 쓰기는 커밋 전이라 사라집니다. 따로 저장했다면 첫 번째 기록은 남습니다.","두 기록이 이미 확정됐습니다. 응답을 받지 못해도 재시도는 효과를 더하지 않습니다."][i]+" 여기서 실행은 로컬 DB에 확정된 행입니다.";
+});
+const ids=a=>a.map(i=>"AB"[i]).join(", ")||"없음";
+const c=data.counterexample;
+el("history").innerHTML=c.branches.map((x,i)=>"<tr><th>"+(i+1)+"</th><td>"+ids(x.middle)+"</td><td>"+ids(x.paid2)+"</td><td>"+ids(x.after)+"</td></tr>").join("");
+group("policy",0,i=>{
+ el("due").textContent=ids([c.reused_upper,c.subset_upper,c.history_upper][i]);
+ el("due").className=i?"ok":"bad";
+ el("reason").textContent=["A와 B가 모두 미결이라고 단정해 이력 2를 버렸습니다. 실제로 남아 있을 수 있는 A가 누락됩니다.","가능한 미결 목록이 더 작아도 허용하면 A도 남습니다. 다른 예에서는 이력 보존보다 많이 남길 수 있습니다.","현재 상태와 미결 목록의 짝을 이력별로 유지합니다. 둘 다 보류한다는 뜻이지, 둘 다 재실행하라는 뜻은 아닙니다."][i]
+});
+group("loss",0,i=>{
+ el("cost").innerHTML="<th>최소 표지</th>"+data.palette.filter(x=>x.H===i+1).map(x=>"<td>"+(x.minimum??"불가")+"</td>").join("");
+});
+</script></html>

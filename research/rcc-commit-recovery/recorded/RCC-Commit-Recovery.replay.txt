@@ -1,0 +1,17 @@
+Same-host macOS arm64 extracted replay | RCC-Commit-Recovery.zip | ac33cdbca1ad34fdb442f1dfbd973f0727c7b40661db293cebd756b80d6fee2a
+python3 -Bu verify.py
+Thu Dec 31 21:33:06 UTC 2026
+Inventory PASS 98
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Upstream: 9 bridge + 19 effect declarations matched; retained input logs match excluding platform banner.
+Lean checks: 450 including 94 added; 836 explicit; 80 expected rejections
+Finite and SQLite checks: {'grid': {'panels': 576, 'decisions': 1152, 'tag_maps': 256, 'working_maps': 24, 'histories': 7776, 'other_sizes': [(3, 1, None), (4, 1, 4), (5, 1, 1), (6, 1, 1), (7, 1, 1), (3, 2, None), (4, 2, None), (5, 2, 10), (6, 2, 4), (7, 2, 1)], 'disagreements': 0}, 'observation': {'reused_upper': [1], 'history_upper': [0, 1]}, 'local_db': {'cases': 12, 'atomic': [1, 1, 1, 1], 'effect_first': [1, 2, 2, 1], 'mark_first': [1, 0, 0, 1]}}
+Channel, replay-key, belief and local transaction controls matched.
+Viewer payload verified.
+Inventory PASS 98
+PASS: conditional model only. No field certification.
+Thu Dec 31 21:34:19 UTC 2026
+
+node check-viewer.cjs
+PASS 1090 CSS px; all 12 transaction cells, 3 ledger views, 10 label counts and both paths; no overflow.
+PASS 375 CSS px; all 12 transaction cells, 3 ledger views, 10 label counts and both paths; no overflow.

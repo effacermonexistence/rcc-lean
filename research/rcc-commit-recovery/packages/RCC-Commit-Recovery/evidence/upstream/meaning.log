@@ -1,0 +1,52 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'Moving.dynamicIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moving.trap' does not depend on any axioms
+'Moving.flipWorks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moving.mixedImpossible' does not depend on any axioms
+'Moving.noBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Moving
+'Moving.wfIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moving.recurringIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moving.noTerminating' depends on axioms: [propext, Quot.sound]
+PASS Unbounded
+PASS UCB
+PASS Meaning
+PASS Origin
+PASS Migration
+PASS Progress
+PASS Attacks
+PASS Merge
+'Meaning.responseIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Meaning.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Meaning.stays' does not depend on any axioms
+'Meaning.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Meaning.trace' depends on axioms: [propext, Quot.sound]
+'Meaning.service' depends on axioms: [propext, Quot.sound]
+'Meaning.bridge' depends on axioms: [propext]
+'Meaning.lift' does not depend on any axioms
+'Migration.migration' does not depend on any axioms
+'Migration.distinguish' depends on axioms: [propext, Quot.sound]
+'Migration.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progress.record' depends on axioms: [propext, Quot.sound]
+'Progress.relabel' depends on axioms: [propext, Quot.sound]
+'Progress.swap' depends on axioms: [propext, Quot.sound]
+'Progress.stream' depends on axioms: [propext, Quot.sound]
+'Progress.transfer' does not depend on any axioms
+'Progress.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.caught' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Probe.apart' depends on axioms: [Classical.choice]
+'Probe.needs' depends on axioms: [Classical.choice]
+'Probe.upper' depends on axioms: [Classical.choice]
+'Probe.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Merge.fork' depends on axioms: [propext, Quot.sound]
+'Merge.lost' depends on axioms: [propext, Quot.sound]
+'Merge.repaired' depends on axioms: [propext, Quot.sound]
+New theorems checked: 26
+Expected proof failure with trivial (see proved negations) Meaning.responds Probe.erase Probe.forget
+Expected proof failure with trivial (see proved negations) Meaning.cover (Meaning.ledger Probe.erase) Bool
+Expected proof failure with trivial (see proved negations) ∃ l : Merge.S → Bool, ∃ d, Migration.commute Merge.p l d
+Expected proof failure with trivial (see proved negations) Progress.beats (fun _ => 0)
+Expected proof failure with trivial (see proved negations) Meaning.possible Probe.blind Bool
+Balance vs direct trace definition 87381 agreements
+Reachability and Moore minimization n=2..64: all n+3

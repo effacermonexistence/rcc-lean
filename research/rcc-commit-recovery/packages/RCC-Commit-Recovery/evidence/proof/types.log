@@ -1,0 +1,231 @@
+Repair.criterion {X R : Type} (obs : Repair.Sees X R) (old : X → Nat) :
+  (∃ retry, Repair.exactOnce obs old retry) ↔ (∀ (x : X) (r : R), obs x r → old x ≤ 1) ∧ Repair.clear obs old
+Repair.unique {X R : Type} {obs : Repair.Sees X R} {old : X → Nat} {p q : R → Bool} (a : Repair.exactOnce obs old p)
+  (b : Repair.exactOnce obs old q) (x : X) (r : R) (e : obs x r) : p r = q r
+Repair.greatest {X R : Type} (obs : Repair.Sees X R) (old : X → Nat) (limit : ∀ (x : X) (r : R), obs x r → old x ≤ 1)
+  (act : R → Bool) :
+  (∀ (x : X) (r : R), obs x r → old x + (act r).toNat ≤ 1) ↔ ∀ (r : R), act r = true → Repair.mustRetry obs old r
+Repair.paidInsufficient : ¬∃ retry, Repair.exactOnce (Repair.observe Repair.paid) Repair.eventual retry
+Repair.futureSuffices :
+  (∃ retry, Repair.exactOnce (Repair.observe Repair.eventual) Repair.eventual retry) ∧
+    ¬∃ read, ∀ (x : Repair.Phase), read (Repair.eventual x) = Repair.paid x
+Repair.repeated {X R : Type} (obs : Repair.Sees X R) (old : X → Nat) (x y : X) (r : R) (a : obs x r) (b : obs y r)
+  (diff : old x ≠ old y) (n : Nat) : ¬∃ retry, Repair.exactOnce (fun z v => ∀ (i : Fin n), obs z (v i)) old retry
+Repair.duplicate {X R : Type} (obs : Repair.Sees X R) (old : X → Nat) (x : X) (r : R) (a : obs x r) (over : 1 < old x) :
+  ¬∃ retry, Repair.exactOnce obs old retry
+EffectTransfer.settle {X I V Q K R : Type} {s : OldAuthority.Site X I V Q} {root : X} {issue : K → X → Prop}
+  {pay : K → X → Option (Terminal.Cmd I) → X → Prop} (obs : Effect.Sample s root issue pay → R → Prop)
+  (redo : (K → Prop) → R → K → Prop) :
+  EffectTransfer.restores obs redo ↔ Effect.tracks obs (EffectTransfer.guarded redo)
+EffectTransfer.exact {X I V Q K R : Type} {s : OldAuthority.Site X I V Q} {root : X} {issue : K → X → Prop}
+  {pay : K → X → Option (Terminal.Cmd I) → X → Prop} (obs : Effect.Sample s root issue pay → R → Prop) :
+  (∃ redo, EffectTransfer.restores obs redo) ↔ Effect.separates obs
+EffectTransfer.joint {X I V Q K R : Type} {s : OldAuthority.Site X I V Q} {root : X} {issue : K → X → Prop}
+  {pay : K → X → Option (Terminal.Cmd I) → X → Prop} [DecidableEq I] (obs : Effect.Sample s root issue pay → R → Prop)
+  (ev : OldAuthority.Evidence s) (seed : Charters.qualified (s.installed root)) :
+  (∃ redo,
+      EffectTransfer.restores obs redo ∧
+        ∀ (e : Effect.Sample s root issue pay), OldAuthority.mandated s e.pre.fst e.op e.dest ∧ ∃ r, obs e r) ↔
+    Effect.covered obs ∧ Effect.separates obs
+EffectTransfer.exactlyAmbiguous {X I V Q K R : Type} {s : OldAuthority.Site X I V Q} {root : X} {issue : K → X → Prop}
+  {pay : K → X → Option (Terminal.Cmd I) → X → Prop} (obs : Effect.Sample s root issue pay → R → Prop) :
+  Effect.separates obs ↔ ¬∃ l r k, EffectTransfer.uncertain obs l r k
+EffectTransfer.cannotRetry : ¬∃ redo, EffectTransfer.restores (fun e r => EffectTransfer.receiptView e = r) redo
+EffectTransfer.twins :
+  let e := TwinEffect.event true;
+  let obs := fun x r => TwinEffect.receipt x = r;
+  EffectTransfer.uncertain obs (Effect.live e) (TwinEffect.receipt e) () ∧ Effect.doneAt e ()
+Tagged.stays (i : Nat) (base : Mobile.Row) (h g : Turnover.View) :
+  i ∈ Tagged.surviving base h g ↔ i ∈ base ∧ ¬i ∈ Turnover.allNames h ∧ ¬i ∈ Turnover.allNames g
+Tagged.collide (c : Channels.Config) (h g : Turnover.View) :
+  (∃ p, Channels.fits c.base c.a h p True ∧ Channels.fits c.base c.b g p False) ↔
+    Mobile.size (Tagged.surviving c.base h g) ≤ c.a + c.b
+Tagged.criterion {Z : Type} (c : Channels.Config) (tag : Tagged.Side Z) : Tagged.distinct c tag ↔ ¬Tagged.conflict c tag
+Tagged.publicCase (c : Channels.Config) :
+  (Tagged.distinct c fun h z => h = z) ↔ c.a + c.b + FaultCuts.loss c.risk < Mobile.size c.base
+Tagged.hiddenCase (c : Channels.Config) :
+  (Tagged.distinct c fun x x => True) ↔ c.a + c.b + FaultCuts.loss c.risk + FaultCuts.loss c.risk < Mobile.size c.base
+Tagged.refineTag {Z Y : Type} (c : Channels.Config) (s : Tagged.Side Z) (f : Tagged.Side Y)
+  (stronger : ∀ (h g : Turnover.View) (y : Y), f h y → f g y → ∃ z, s h z ∧ s g z) (ok : Tagged.distinct c s) :
+  Tagged.distinct c f
+Tagged.covers {Z X I V Q : Type} {s : OldAuthority.Site X I V Q} {root : X} {issue : Unit → X → Prop}
+  {pay : Unit → X → Option (Terminal.Cmd I) → X → Prop} (c : Channels.Config) (tag : Tagged.Side Z)
+  (totalTag : ∀ (h : Turnover.View), FaultCuts.admissible c.risk h → ∃ z, tag h z) :
+  Effect.covered (Tagged.observed c tag)
+Tagged.separation {Z X I V Q : Type} {s : OldAuthority.Site X I V Q} {root : X} {issue : Unit → X → Prop}
+  {pay : Unit → X → Option (Terminal.Cmd I) → X → Prop} (c : Channels.Config) (tag : Tagged.Side Z)
+  (e f : Effect.Sample s root issue pay) (w : Channels.both e f) :
+  Effect.separates (Tagged.observed c tag) ↔ Tagged.distinct c tag
+Tagged.joint {Z X I V Q : Type} {s : OldAuthority.Site X I V Q} {root : X} {issue : Unit → X → Prop}
+  {pay : Unit → X → Option (Terminal.Cmd I) → X → Prop} [DecidableEq I] (c : Channels.Config) (tag : Tagged.Side Z)
+  (e f : Effect.Sample s root issue pay) (w : Channels.both e f)
+  (totalTag : ∀ (h : Turnover.View), FaultCuts.admissible c.risk h → ∃ z, tag h z) (ev : OldAuthority.Evidence s)
+  (seed : Charters.qualified (s.installed root)) :
+  (∃ redo,
+      EffectTransfer.restores (Tagged.observed c tag) redo ∧
+        ∀ (x : Effect.Sample s root issue pay),
+          OldAuthority.mandated s x.pre.fst x.op x.dest ∧ ∃ z, Tagged.observed c tag x z) ↔
+    Tagged.distinct c tag
+SidePrice.pairConflict (a b i j : Nat) (x : i < a + b + 2) (y : j < a + b + 2) (ne : i ≠ j) :
+  Mobile.size (Tagged.surviving (SidePrice.edge a b).base [[[i]]] [[[j]]]) ≤ a + b
+SidePrice.lower (a b m : Nat) (tag : Tagged.Side Nat) (ok : SidePrice.alphabet (SidePrice.edge a b) m tag) :
+  a + b + 2 ≤ m
+SidePrice.available (a b : Nat) (h : Turnover.View) (ok : FaultCuts.admissible (SidePrice.edge a b).risk h) :
+  ∃ d, d < a + b + 2 ∧ SidePrice.warn (a + b + 2) h d
+SidePrice.separates (a b : Nat) : Tagged.distinct (SidePrice.edge a b) (SidePrice.warn (a + b + 2))
+SidePrice.minimum (a b m : Nat) : (∃ tag, SidePrice.alphabet (SidePrice.edge a b) m tag) ↔ a + b + 2 ≤ m
+SidePrice.four :
+  (∃ tag, SidePrice.alphabet (SidePrice.edge 1 1) 4 tag) ∧ ¬∃ tag, SidePrice.alphabet (SidePrice.edge 1 1) 3 tag
+OneSink.start {K : Type} : OneSink.invariant (OneSink.initial K)
+OneSink.migrate {K : Type} {s t : OneSink.State K} (valid : OneSink.invariant s) (h : OneSink.transfer s t) :
+  OneSink.invariant t
+OneSink.keepIff {K : Type} (s t : OneSink.State K) (valid : OneSink.invariant s)
+  (past : ∀ (i : K), t.effects i = s.effects i) (closed : ∀ (i : K), s.retired i = true → t.retired i = true) :
+  OneSink.invariant t ↔ OneSink.transfer s t
+OneSink.exact {K : Type} [DecidableEq K] (s : OneSink.State K) :
+  OneSink.invariant s ↔
+    (∀ (i : K), s.effects i ≤ 1) ∧ ∀ (i : K), s.retired i = false → (OneSink.applyOnce s i).effects i = 1
+OneSink.attempt {K : Type} [DecidableEq K] (s : OneSink.State K) (ok : OneSink.invariant s) (k : K) :
+  OneSink.invariant (OneSink.applyOnce s k)
+OneSink.safe {K : Type} [DecidableEq K] {s t : OneSink.State K} (h : OneSink.Chain s t) (seed : OneSink.invariant s) :
+  OneSink.invariant t
+OneSink.nondecreasing {K : Type} [DecidableEq K] {s t : OneSink.State K} (h : OneSink.Chain s t) (i : K) :
+  s.effects i ≤ t.effects i
+OneSink.delivered {K : Type} [DecidableEq K] {x y : OneSink.State K} (i : K)
+  (prior : OneSink.Chain (OneSink.initial K) x) (live : x.retired i = false)
+  (after : OneSink.Chain (OneSink.applyOnce x i) y) : y.effects i = 1
+OneSink.closed {K : Type} [DecidableEq K] {x y : OneSink.State K} (i : K) (h : OneSink.Chain x y)
+  (v : x.retired i = true) : y.retired i = true ∧ y.effects i = x.effects i
+OneSink.noLater {K : Type} [DecidableEq K] {x y : OneSink.State K} (i : K) (h : OneSink.Chain x y)
+  (v : x.retired i = true) : OneSink.fire y i = false
+EndToEnd.action (x : EndToEnd.Trace) (t : Nat) : OneSink.Step (x.ledger t) (x.ledger (t + 1))
+EndToEnd.reach (x : EndToEnd.Trace) (t : Nat) : OneSink.Chain (OneSink.initial Nat) (x.ledger t)
+EndToEnd.bound (x : EndToEnd.Trace) (i t : Nat) : (x.ledger t).effects i ≤ 1
+EndToEnd.recurrence (x : EndToEnd.Trace) (i t : Nat) :
+  (x.ledger (t + 1)).effects i = 1 ↔ EndToEnd.active x i t ∨ (x.ledger t).effects i = 1
+EndToEnd.firstHit (x : EndToEnd.Trace) (i t : Nat) : (x.ledger t).effects i = 1 ↔ ∃ j, j < t ∧ EndToEnd.active x i j
+EndToEnd.eventual (x : EndToEnd.Trace) (i : Nat) :
+  (∃ t, ∀ (j : Nat), t ≤ j → (x.ledger j).effects i = 1) ↔ ∃ k, EndToEnd.active x i k
+EndToEnd.idle (x : EndToEnd.Trace) (i t : Nat) (skip : ¬EndToEnd.active x i t) :
+  (x.ledger (t + 1)).effects i = (x.ledger t).effects i
+EndToEnd.combined (s : Carousel.Schedule) (p : TimedSwap.Policy Nat Unit) (root : Carousel.Room) (x : EndToEnd.Trace)
+  (R B lag : Nat) (h : root.omissions ≤ 1) (zero : root.tick = 0) (seed : TimedSwap.origin p 0 root.ledger)
+  (issuer : ∀ (k : Nat), Switching.recorded (p.src k) (R + B) p.b p.f) (matched : EndToEnd.linked s p root x lag)
+  (i : Nat) :
+  (∀ (t : Nat), (x.ledger t).effects i ≤ 1) ∧
+    ((∃ t, ∀ (j : Nat), t ≤ j → (x.ledger j).effects i = 1) ↔ ∃ k, EndToEnd.active x i k) ∧
+      EndToEnd.quiet x i (R + B + (p.w + p.skew) - 1 + p.lag + lag)
+EndToEnd.fenced (x : EndToEnd.Trace) (i d : Nat) (cut : (x.ledger d).retired i = true) : EndToEnd.quiet x i d
+AmbiguousPrefix.total : Effect.covered AmbiguousPrefix.obs
+AmbiguousPrefix.stageOne (v : Bool) :
+  Effect.live (AmbiguousPrefix.first v) = AmbiguousPrefix.allDue ∧ AmbiguousPrefix.obs (AmbiguousPrefix.first v) false
+AmbiguousPrefix.stageTwo (v : Bool) :
+  AmbiguousPrefix.obs (AmbiguousPrefix.second v) true ∧
+    Effect.live (AmbiguousPrefix.second v) false ∧
+      (Effect.live (AmbiguousPrefix.second v) true ↔ v = false) ∧
+        (Effect.doneAt (AmbiguousPrefix.second v) false ↔ v = false)
+AmbiguousPrefix.keepAll : Effect.hold AmbiguousPrefix.obs AmbiguousPrefix.allDue false = AmbiguousPrefix.allDue
+AmbiguousPrefix.alternative :
+  Effect.live (AmbiguousPrefix.second false) = AmbiguousPrefix.allDue ∧
+    Effect.doneAt (AmbiguousPrefix.second false) false
+AmbiguousPrefix.erased : ¬Effect.hold AmbiguousPrefix.obs AmbiguousPrefix.allDue true false
+AmbiguousPrefix.unpaid : Effect.after (AmbiguousPrefix.second true) false
+AmbiguousPrefix.counterexample :
+  ∃ x d, Effect.Replay AmbiguousPrefix.obs (Effect.hold AmbiguousPrefix.obs) x d ∧ x.snd false ∧ ¬d false
+AmbiguousPrefix.missingPremise : ¬Effect.separates AmbiguousPrefix.obs
+AmbiguousPrefix.stillQualified :
+  OldAuthority.Evidence TwinEffect.lifted ∧ Charters.qualified (TwinEffect.lifted.installed TwinEffect.init)
+Belief.conservative {X I V Q K R : Type} {s : OldAuthority.Site X I V Q} {root : X} {issue : K → X → Prop}
+  {pay : K → X → Option (Terminal.Cmd I) → X → Prop} (obs : Effect.Sample s root issue pay → R → Prop) (log : List R)
+  (x : Migration.Hist X K) (p : Belief.Possible obs log x) (k : K) (h : x.snd k) : Belief.unionDue obs log k
+Belief.least {X I V Q K R : Type} {s : OldAuthority.Site X I V Q} {root : X} {issue : K → X → Prop}
+  {pay : K → X → Option (Terminal.Cmd I) → X → Prop} (obs : Effect.Sample s root issue pay → R → Prop)
+  (u : List R → K → Prop) :
+  (∀ (log : List R) (x : Migration.Hist X K), Belief.Possible obs log x → ∀ (k : K), x.snd k → u log k) ↔
+    ∀ (log : List R) (k : K), Belief.unionDue obs log k → u log k
+Belief.step {X I V Q K R : Type} {s : OldAuthority.Site X I V Q} {root : X} {issue : K → X → Prop}
+  {pay : K → X → Option (Terminal.Cmd I) → X → Prop} (obs : Effect.Sample s root issue pay → R → Prop) (r : R)
+  (l : List R) (k : K) : Belief.unionDue obs (r :: l) k ↔ ∃ e, Belief.Possible obs l e.pre ∧ obs e r ∧ Effect.after e k
+Belief.readout {X I V Q K R : Type} {s : OldAuthority.Site X I V Q} {root : X} {issue : K → X → Prop}
+  {pay : K → X → Option (Terminal.Cmd I) → X → Prop} (obs : Effect.Sample s root issue pay → R → Prop) :
+  (∃ f, ∀ (l : List R) (x : Migration.Hist X K), Belief.Possible obs l x → f l = x.snd) ↔
+    ∀ (l : List R) (x y : Migration.Hist X K), Belief.Possible obs l x → Belief.Possible obs l y → x.snd = y.snd
+Belief.realBranch (v : Bool) :
+  Belief.Possible AmbiguousPrefix.obs [true, false]
+    ((AmbiguousPrefix.second v).dest, Effect.after (AmbiguousPrefix.second v))
+Belief.repaired :
+  Belief.unionDue AmbiguousPrefix.obs [true, false] false ∧
+    ¬Effect.hold AmbiguousPrefix.obs (Effect.hold AmbiguousPrefix.obs AmbiguousPrefix.allDue false) true false
+Belief.noExact :
+  ¬∃ f,
+      ∀ (l : List Bool) (x : Migration.Hist (Carousel.Room × Bool) Bool),
+        Belief.Possible AmbiguousPrefix.obs l x → f l = x.snd
+ReplayMemory.round {n : Nat} (x : ReplayMemory.History n) : ReplayMemory.decode n (ReplayMemory.encode x) = x
+ReplayMemory.inverse (n k : Nat) (ok : k < 2 ^ n) : ReplayMemory.encode (ReplayMemory.decode n k) = k
+ReplayMemory.distinguish {n m : Nat} {f : ReplayMemory.History n → Nat} {g : Nat → Fin n → Bool}
+  (ok : ReplayMemory.implements n m f g) (a b : ReplayMemory.History n) (same : f a = f b) : a = b
+ReplayMemory.minimum (n m : Nat) : (∃ f g, ReplayMemory.implements n m f g) ↔ 2 ^ n ≤ m
+ReplayMemory.ordering :
+  (OneSink.applyOnce (ReplayMemory.torn true false) ()).effects () = 2 ∧
+    (OneSink.applyOnce (ReplayMemory.torn false true) ()).effects () = 0 ∧
+      (OneSink.applyOnce (ReplayMemory.torn true true) ()).effects () = 1 ∧
+        (OneSink.applyOnce (ReplayMemory.torn false false) ()).effects () = 1
+ReplayMemory.split :
+  let x := OneSink.initial Unit;
+  let y := OneSink.applyOnce x ();
+  y.effects () + y.effects () = 2 ∧ (OneSink.applyOnce y ()).effects () = 1
+ReplayMemory.retire :
+  OneSink.transfer (ReplayMemory.torn true true) ReplayMemory.retired ∧
+    (OneSink.applyOnce ReplayMemory.retired ()).effects () = 1 ∧
+      ¬OneSink.transfer ReplayMemory.retired (ReplayMemory.torn true false)
+ReplayMemory.afterRecovery :
+  let x := ReplayMemory.torn true true;
+  let y := ReplayMemory.torn true false;
+  ¬OneSink.transfer x y ∧ (OneSink.applyOnce y ()).effects () = 2
+RecoveryLab.price (m : Nat) : (∃ tag, RecoveryLab.works m tag) ↔ 4 ≤ m
+RecoveryLab.invisible (n : Nat) :
+  (∃ redo, EffectTransfer.restores (fun e => Channels.masked (TwinEffect.test n) e) redo) ↔ 5 ≤ n
+RecoveryLab.public (n : Nat) :
+  (∃ redo, EffectTransfer.restores (fun e => Channels.visible (TwinEffect.test n) e) redo) ↔ 4 ≤ n
+RecoveryLab.retireSafe (s : OneSink.State Bool) (k : Bool) : OneSink.transfer s (RecoveryLab.retireKey s k)
+RecoveryLab.next (s : OneSink.State Bool) (x : Nat) : OneSink.Step s (RecoveryLab.op x s)
+RecoveryLab.trace (code n : Nat) : OneSink.Chain (OneSink.initial Bool) (RecoveryLab.run code n)
+RecoveryLab.atMostOne (code n : Nat) (k : Bool) : (RecoveryLab.run code n).effects k ≤ 1
+Envelope.formula {X I V Q K R : Type} {s : OldAuthority.Site X I V Q} {root : X} {issue : K → X → Prop}
+  {pay : K → X → Option (Terminal.Cmd I) → X → Prop} (obs : Effect.Sample s root issue pay → R → Prop) (D : K → Prop)
+  (r : R) (k : K) : Envelope.lift obs D r k ↔ ∃ L, Envelope.sub L D ∧ Effect.hold obs L r k
+Envelope.optimal {X I V Q K R : Type} {s : OldAuthority.Site X I V Q} {root : X} {issue : K → X → Prop}
+  {pay : K → X → Option (Terminal.Cmd I) → X → Prop} (obs : Effect.Sample s root issue pay → R → Prop)
+  (u : (K → Prop) → R → K → Prop) :
+  Envelope.robust obs u ↔ ∀ (D : K → Prop) (r : R), Envelope.sub (Envelope.lift obs D r) (u D r)
+Envelope.sound {X I V Q K R : Type} {s : OldAuthority.Site X I V Q} {root : X} {issue : K → X → Prop}
+  {pay : K → X → Option (Terminal.Cmd I) → X → Prop} (obs : Effect.Sample s root issue pay → R → Prop) :
+  Envelope.robust obs (Envelope.lift obs)
+Envelope.monotone {X I V Q K R : Type} {s : OldAuthority.Site X I V Q} {root : X} {issue : K → X → Prop}
+  {pay : K → X → Option (Terminal.Cmd I) → X → Prop} (obs : Effect.Sample s root issue pay → R → Prop) :
+  Envelope.increasing (Envelope.lift obs)
+Envelope.allPrefixes {X I V Q K R : Type} {s : OldAuthority.Site X I V Q} {root : X} {issue : K → X → Prop}
+  {pay : K → X → Option (Terminal.Cmd I) → X → Prop} (obs : Effect.Sample s root issue pay → R → Prop)
+  (u : (K → Prop) → R → K → Prop) (ok : Envelope.robust obs u) (x : Migration.Hist X K) (d : K → Prop)
+  (trace : Effect.Replay obs u x d) : Envelope.sub x.snd d
+Envelope.exactIff {X I V Q K R : Type} {s : OldAuthority.Site X I V Q} {root : X} {issue : K → X → Prop}
+  {pay : K → X → Option (Terminal.Cmd I) → X → Prop} (obs : Effect.Sample s root issue pay → R → Prop) :
+  Effect.tracks obs (Envelope.lift obs) ↔ Envelope.ordered obs
+Envelope.joint {X I V Q K R : Type} {s : OldAuthority.Site X I V Q} {root : X} {issue : K → X → Prop}
+  {pay : K → X → Option (Terminal.Cmd I) → X → Prop} (obs : Effect.Sample s root issue pay → R → Prop) :
+  (∃ u, Envelope.robust obs u ∧ Effect.tracks obs u) ↔ Envelope.ordered obs
+Envelope.necessary {X I V Q K R : Type} {s : OldAuthority.Site X I V Q} {root : X} {issue : K → X → Prop}
+  {pay : K → X → Option (Terminal.Cmd I) → X → Prop} (obs : Effect.Sample s root issue pay → R → Prop)
+  (h : Envelope.ordered obs) : Effect.separates obs
+Envelope.keeps : Envelope.lift AmbiguousPrefix.obs AmbiguousPrefix.allDue true false
+Envelope.totalFine : Effect.covered Envelope.finer
+Envelope.separatesFine : Effect.separates Envelope.finer
+Envelope.notOrdered : ¬Envelope.ordered Envelope.finer
+Envelope.strict :
+  (∃ u, Effect.tracks Envelope.finer u) ∧ ¬∃ u, Envelope.robust Envelope.finer u ∧ Effect.tracks Envelope.finer u
+Envelope.totalBlind : Effect.covered Envelope.stageBlind
+Envelope.historyBetter :
+  Belief.Possible Envelope.stageBlind [true]
+      ((AmbiguousPrefix.first true).dest, Effect.after (AmbiguousPrefix.first true)) ∧
+    ¬Belief.unionDue Envelope.stageBlind [true] true ∧
+      Envelope.lift Envelope.stageBlind AmbiguousPrefix.allDue true true
