@@ -1,0 +1,16 @@
+Same-host macOS arm64 extracted replay | RCC-Field-Check.zip | 3bafac30a2dda330e0dc16a5291c113f441d2580f4f1a49d333973fc736d4a7c
+python3 -Bu verify.py
+python3 -Bu verify.py --fresh <new-output-directory>
+Thu Dec 31 18:24:23 UTC 2026
+Inventory PASS 31
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Lean PASS: 30 retained + 9 added, 68 explicit declarations; 12 expected rejections
+Capture replay PASS: 40 trials, 392 full-file samples, 10 mutations rejected.
+Inventory PASS 31
+Only the controlled file endpoint was tested. Electrical and installation verdict: HOLD.
+Inventory PASS 31
+panels 20 snapshots 196 compressed bytes 15089
+panels 20 snapshots 196 compressed bytes 15089
+Mac bench PASS: two new 20-case captures, reference matched. Not an electrical certificate.
+Inventory PASS 31
+Thu Dec 31 18:24:50 UTC 2026

@@ -1,0 +1,100 @@
+{
+  "deployed": false,
+  "field": "HOLD",
+  "groups": {
+    "joined": {
+      "per_trial_after_stop": null,
+      "per_trial_batches": [
+        [
+          2,
+          2,
+          1
+        ]
+      ],
+      "trials": 8
+    },
+    "late": {
+      "per_trial_after_stop": [
+        0,
+        2,
+        1
+      ],
+      "per_trial_batches": [
+        [
+          2,
+          2,
+          1
+        ]
+      ],
+      "trials": 8
+    },
+    "split": {
+      "per_trial_after_stop": null,
+      "per_trial_batches": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "trials": 8
+    },
+    "stop_joined": {
+      "per_trial_after_stop": [
+        2,
+        0,
+        0
+      ],
+      "per_trial_batches": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "trials": 8
+    },
+    "stop_second": {
+      "per_trial_after_stop": [
+        1,
+        0,
+        0
+      ],
+      "per_trial_batches": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "trials": 8
+    }
+  },
+  "images": 392,
+  "minimum_delayed_check_ns": 4064498833,
+  "minimum_observed_hold_ns": 235369042,
+  "negative_controls": {
+    "commit_after_latch": "order SUBMITTED 0",
+    "dropped_observation": "order stage",
+    "image_reuse": "image reference",
+    "late_release_changed": "held interval",
+    "missing_trial": "trial coverage",
+    "no_veto": "order send S",
+    "truncated_tail": "order delayed",
+    "unexpected_output": "observed bytes stop_joined observe",
+    "wrong_build": "capture source",
+    "wrong_scenario": "rotation"
+  },
+  "stopped": 24,
+  "trials": 40
+}

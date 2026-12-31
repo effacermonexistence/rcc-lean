@@ -1,0 +1,68 @@
+'Drain.Law' does not depend on any axioms
+'Drain.Run' does not depend on any axioms
+'Drain.span' does not depend on any axioms
+'Drain.idle' does not depend on any axioms
+'Drain.peak' does not depend on any axioms
+'Drain.bound' does not depend on any axioms
+'Drain.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drain.spend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drain.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drain.draw' does not depend on any axioms
+'Drain.fill' does not depend on any axioms
+'Drain.greedy' depends on axioms: [propext, Quot.sound]
+'Drain.waits' depends on axioms: [propext, Quot.sound]
+'Drain.realizes' depends on axioms: [propext, Quot.sound]
+'Drain.worst' does not depend on any axioms
+'Drain.attainable' depends on axioms: [propext, Quot.sound]
+'Drain.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drain.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drain.quietIff' depends on axioms: [propext, Quot.sound]
+'Arrival.Travel' does not depend on any axioms
+'Arrival.inside' does not depend on any axioms
+'Arrival.counted' does not depend on any axioms
+'Arrival.impact' does not depend on any axioms
+'Arrival.earliest' does not depend on any axioms
+'Arrival.extent' does not depend on any axioms
+'Arrival.concat' depends on axioms: [propext, Quot.sound]
+'Arrival.compare' depends on axioms: [propext, Quot.sound]
+'Arrival.before' depends on axioms: [propext, Quot.sound]
+'Arrival.trim' depends on axioms: [propext, Quot.sound]
+'Arrival.limit' depends on axioms: [propext, Quot.sound]
+'Arrival.align' depends on axioms: [propext, Quot.sound]
+'Arrival.fifo' does not depend on any axioms
+'Arrival.ordered' depends on axioms: [propext, Quot.sound]
+'Arrival.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrival.risk' does not depend on any axioms
+'Arrival.boundWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrival.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrival.exactFIFO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrival.exactAny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrival.sliding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.stockLaw' depends on axioms: [propext, Quot.sound]
+'Tail.passive' depends on axioms: [propext, Quot.sound]
+'Tail.noFeed' does not depend on any axioms
+'Tail.decreasing' depends on axioms: [propext, Quot.sound]
+'Tail.remaining' depends on axioms: [propext, Quot.sound]
+'Tail.linear' depends on axioms: [propext, Quot.sound]
+'Tail.noInput' depends on axioms: [propext, Quot.sound]
+'Tail.pulse' depends on axioms: [propext, Quot.sound]
+'Tail.burst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.tailBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.silence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sink.State' does not depend on any axioms
+'Sink.authorize' does not depend on any axioms
+'Sink.commit' does not depend on any axioms
+'Sink.veto' does not depend on any axioms
+'Sink.finish' does not depend on any axioms
+'Sink.emitted' does not depend on any axioms
+'Sink.order' depends on axioms: [propext]
+'Sink.noResidual' depends on axioms: [propext]
+'Sink.After' does not depend on any axioms
+'Sink.fixed' depends on axioms: [propext]
+'Sink.ackIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sink.drained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sink.capacity' depends on axioms: [propext, Quot.sound]
+'Sink.outstanding' does not depend on any axioms
+'Sink.fixture' depends on axioms: [propext, Quot.sound]
+'Sink.batch' depends on axioms: [propext, Quot.sound]
+'Sink.idleForever' does not depend on any axioms

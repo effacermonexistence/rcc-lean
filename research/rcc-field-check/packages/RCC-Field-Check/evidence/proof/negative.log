@@ -1,0 +1,36 @@
+Reject.lean:3:49: error: tactic 'decide' proved that the proposition
+  emitted (veto { published := 0, pending := 2, staged := 0, retired := false }) 2 = 0
+is false
+Reject.lean:4:49: error: tactic 'decide' proved that the proposition
+  emitted (veto { published := 0, pending := 0, staged := 2, retired := false }) 2 = 2
+is false
+Reject.lean:5:42: error: tactic 'decide' proved that the proposition
+  emitted { published := 0, pending := 1, staged := 1, retired := false } 1 = 1
+is false
+Reject.lean:6:42: error: tactic 'decide' proved that the proposition
+  emitted { published := 0, pending := 0, staged := 2, retired := false } 1 = 2
+is false
+Reject.lean:7:69: error: tactic 'decide' proved that the proposition
+  (finish (veto (commit { published := 0, pending := 0, staged := 2, retired := false } 1))).published = 0
+is false
+Reject.lean:8:69: error: tactic 'decide' proved that the proposition
+  (finish (veto (commit { published := 0, pending := 0, staged := 2, retired := false } 2))).published = 0
+is false
+Reject.lean:9:45: error: tactic 'decide' proved that the proposition
+  Arrival.risk fixture 1 1 1 = 1
+is false
+Reject.lean:10:45: error: tactic 'decide' proved that the proposition
+  Arrival.risk fixture 1 1 0 = 2
+is false
+Reject.lean:11:56: error: tactic 'decide' proved that the proposition
+  (finish (veto { published := 0, pending := 1, staged := 0, retired := false })).pending = 1
+is false
+Reject.lean:12:47: error: tactic 'decide' proved that the proposition
+  (veto { published := 0, pending := 1, staged := 0, retired := false }).pending = 0
+is false
+Reject.lean:13:50: error: tactic 'decide' proved that the proposition
+  (commit { published := 0, pending := 0, staged := 1, retired := true } 1).pending = 1
+is false
+Reject.lean:14:51: error: tactic 'decide' proved that the proposition
+  (commit { published := 0, pending := 0, staged := 1, retired := false } 1).pending = 0
+is false
