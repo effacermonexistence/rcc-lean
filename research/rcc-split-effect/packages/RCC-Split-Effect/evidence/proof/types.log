@@ -1,0 +1,200 @@
+ReadCut.partition (w : ReadCut.Word) :
+  List.length w = List.count (some true) w + List.count (some false) w + List.count none w
+ReadCut.collisionBound (c : ReadCut.Budget) (n : Nat) (w : ReadCut.Word) (p : ReadCut.sees c n true w)
+  (q : ReadCut.sees c n false w) : n < ReadCut.cost c
+ReadCut.decode (c : ReadCut.Budget) (n : Nat) (high : ReadCut.cost c ≤ n) (v : Bool) (w : ReadCut.Word)
+  (ok : ReadCut.sees c n v w) : ReadCut.redo c w = !v
+ReadCut.lengthClash (c : ReadCut.Budget) (n : Nat) : List.length (ReadCut.clash c n) = n
+ReadCut.common (c : ReadCut.Budget) (n : Nat) (low : n < ReadCut.cost c) (v : Bool) :
+  ReadCut.sees c n v (ReadCut.clash c n)
+ReadCut.exactDelay (c : ReadCut.Budget) (n : Nat) :
+  (∃ f, Repair.exactOnce (ReadCut.sees c n) Bool.toNat f) ↔ ReadCut.cost c ≤ n
+ReadCut.shortExample :
+  ReadCut.cost { drain := 2, lag := 1, a := 1, b := 1, e := 1 } = 7 ∧
+    ReadCut.sees { drain := 2, lag := 1, a := 1, b := 1, e := 1 } 6 true
+        (ReadCut.clash { drain := 2, lag := 1, a := 1, b := 1, e := 1 } 6) ∧
+      ReadCut.sees { drain := 2, lag := 1, a := 1, b := 1, e := 1 } 6 false
+        (ReadCut.clash { drain := 2, lag := 1, a := 1, b := 1, e := 1 } 6)
+SampleClock.fewer (w : ReadCut.Word) (x : Option Bool) (i j : Nat) (le : i ≤ j) :
+  List.count x (List.drop j w) ≤ List.count x (List.drop i w)
+SampleClock.included (c : ReadCut.Budget) (n : Nat) (v : Bool) (w : ReadCut.Word) (h : SampleClock.timed c n v w) :
+  ReadCut.sees c n v w
+SampleClock.firstZero (c : ReadCut.Budget) (n : Nat) :
+  List.count (some true) (List.take (ReadCut.start c) (ReadCut.clash c n)) = 0
+SampleClock.prefixNone (c : ReadCut.Budget) (n : Nat) :
+  List.count none (List.take (ReadCut.start c) (ReadCut.clash c n)) = 0
+SampleClock.attainable (c : ReadCut.Budget) (n : Nat) (low : n < ReadCut.cost c) (v : Bool) :
+  SampleClock.timed c n v (ReadCut.clash c n)
+SampleClock.ready (c : ReadCut.Budget) (n : Nat) (high : ReadCut.cost c ≤ n) :
+  SampleClock.onTime c n (SampleClock.atDeadline c n)
+SampleClock.online (c : ReadCut.Budget) (n : Nat) : (∃ f, SampleClock.onTime c n f) ↔ ReadCut.cost c ≤ n
+FinishCut.readPrefix {w u : ReadCut.Word} {c : ReadCut.Budget} {n : Nat} {v : Bool} (valid : SampleClock.timed c n v w)
+  (p : u <+: w) (long : ReadCut.start c ≤ List.length u) : ReadCut.sees c (List.length u) v u
+FinishCut.enough (c : ReadCut.Budget) (limit δ : Nat) (ok : ReadCut.cost c + δ ≤ limit) :
+  SampleClock.within c limit δ (SampleClock.atDeadline c (ReadCut.cost c))
+FinishCut.validBranch (c : ReadCut.Budget) (limit : Nat) (long : FinishCut.last c ≤ limit) (v : Bool) :
+  SampleClock.timed c limit v (FinishCut.branch c limit v)
+FinishCut.necessary (c : ReadCut.Budget) (limit δ : Nat) (f : SampleClock.Policy)
+  (ok : SampleClock.within c limit δ f) : ReadCut.cost c + δ ≤ limit
+FinishCut.sharp (c : ReadCut.Budget) (limit δ : Nat) :
+  (∃ f, SampleClock.within c limit δ f) ↔ ReadCut.cost c + δ ≤ limit
+FinishCut.unbounded (f : SampleClock.Policy) : ¬(FinishCut.servesLoss f ∧ FinishCut.respectsLate f)
+FinishCut.noEarly (d n : Nat) (late : n ≤ d) :
+  SampleClock.timed { drain := d, lag := 0, a := 0, b := 0, e := 0 } n true (FinishCut.zeros n) ∧
+    SampleClock.timed { drain := d, lag := 0, a := 0, b := 0, e := 0 } n false (FinishCut.zeros n)
+Interrogate.single {Q R : Type} {f : Interrogate.Plan Q R} {r : Q → R} {h : List (Q × R)} {a : Bool} {l : List Q}
+  (run : Interrogate.Finishes f r h a l) (b : Bool) (m : List Q) : Interrogate.Finishes f r h b m → a = b
+Interrogate.samePath {Q R : Type} {f : Interrogate.Plan Q R} {r s : Q → R} {h : List (Q × R)} {a : Bool} {l : List Q}
+  (run : Interrogate.Finishes f r h a l) (eq : ∀ (q : Q), q ∈ l → r q = s q) : Interrogate.Finishes f s h a l
+Interrogate.finiteWitness {X Q R : Type} {read : X → Q → R} {unit : X → Bool} {f : Interrogate.Plan Q R}
+  (ok : Interrogate.solves read unit f) (x : X) :
+  ∃ qs, ∀ (y : X), (∀ (q : Q), q ∈ qs → read x q = read y q) → unit x = unit y
+Interrogate.blind {X Q R : Type} (read : X → Q → R) (unit : X → Bool) (x y : X) (eq : ∀ (q : Q), read x q = read y q)
+  (ne : unit x ≠ unit y) : ¬∃ f, Interrogate.solves read unit f
+Interrogate.pairwise (x y : Option Nat) (ne : x.isSome ≠ y.isSome) : ∃ q, Interrogate.spot x q ≠ Interrogate.spot y q
+Interrogate.small (qs : List Nat) (q : Nat) (h : q ∈ qs) : q ≤ qs.sum
+Interrogate.noTotalSearch : ¬∃ f, Interrogate.solves Interrogate.spot Option.isSome f
+Interrogate.one : Interrogate.solves (fun x x_1 => x) id Interrogate.askOnce
+SplitPlant.oldBound (x : SplitPlant.State) (r : SplitPlant.Cycle) :
+  x.paid ≤ SplitPlant.settled x r ∧ SplitPlant.settled x r ≤ SplitPlant.exposure x
+SplitPlant.reader {x : SplitPlant.State} {r : SplitPlant.Cycle} {c : ReadCut.Budget} {w : ReadCut.Word}
+  (h : SplitPlant.admissible x r c w) : ReadCut.redo c w = !SplitPlant.fact x r
+SplitPlant.oneShot (r : SplitPlant.Cycle) (k : Bool) : (SplitPlant.now r k).toNat + (SplitPlant.later r k).toNat ≤ 1
+SplitPlant.safe {x : SplitPlant.State} {r : SplitPlant.Cycle} {c : ReadCut.Budget} {w : ReadCut.Word}
+  (before : SplitPlant.exposure x ≤ 1) (h : SplitPlant.admissible x r c w) :
+  SplitPlant.exposure (SplitPlant.execute x r c w) ≤ 1
+SplitPlant.monotone (x : SplitPlant.State) (r : SplitPlant.Cycle) (c : ReadCut.Budget) (w : ReadCut.Word) :
+  x.paid ≤ (SplitPlant.execute x r c w).paid
+SplitPlant.retired {x : SplitPlant.State} {r : SplitPlant.Cycle} {c : ReadCut.Budget} {w : ReadCut.Word}
+  (h : SplitPlant.admissible x r c w) (done : x.paid = 1) : SplitPlant.launch r (ReadCut.redo c w) = false
+SplitPlant.closed (x : SplitPlant.State) (r : SplitPlant.Cycle) (c : ReadCut.Budget) (w : ReadCut.Word)
+  (h : r.permission = false) :
+  (SplitPlant.execute x r c w).paid = SplitPlant.settled x r ∧ (SplitPlant.execute x r c w).pending = false
+SplitPlant.frozen (x : SplitPlant.State) (r : SplitPlant.Cycle) (c : ReadCut.Budget) (w : ReadCut.Word)
+  (h : r.permission = false) (cut : r.finishOld = false) :
+  (SplitPlant.execute x r c w).paid = x.paid ∧ (SplitPlant.execute x r c w).pending = false
+SplitPlant.progress {x : SplitPlant.State} {r : SplitPlant.Cycle} {c : ReadCut.Budget} {w : ReadCut.Word}
+  (h : SplitPlant.admissible x r c w) : 0 < (SplitPlant.execute x r c w).paid ↔ 0 < x.paid ∨ SplitPlant.hit x r
+SplitPlant.logIrrelevant (x : SplitPlant.State) (r : SplitPlant.Cycle) (c : ReadCut.Budget) (w : ReadCut.Word)
+  (j : Bool) :
+  SplitPlant.execute { paid := x.paid, pending := x.pending, journal := j } r c w = SplitPlant.execute x r c w
+SplitPlant.staleRead :
+  let x := { paid := 1, pending := false, journal := false };
+  ¬SplitPlant.admissible x SplitPlant.healthy SplitPlant.silent SplitPlant.zeroWord ∧
+    (SplitPlant.execute x SplitPlant.healthy SplitPlant.silent SplitPlant.zeroWord).paid = 2
+SplitPlant.race :
+  SplitPlant.admissible SplitPlant.empty SplitPlant.healthy SplitPlant.silent SplitPlant.zeroWord ∧
+    let x := SplitPlant.execute SplitPlant.empty SplitPlant.healthy SplitPlant.silent SplitPlant.zeroWord;
+    (SplitPlant.execute x SplitPlant.healthy SplitPlant.silent SplitPlant.zeroWord).paid = 2
+Restart.possible (x : SplitPlant.State) (r : SplitPlant.Cycle) (c : ReadCut.Budget) : ∃ w, SplitPlant.admissible x r c w
+Restart.invariant (z : Restart.Run) (n : Nat) : SplitPlant.exposure (z.state n) ≤ 1
+Restart.unit (z : Restart.Run) (n : Nat) : (z.state n).paid ≤ 1
+Restart.historical (z : Restart.Run) (n : Nat) :
+  (z.state n).paid = 1 ↔ (z.state 0).paid = 1 ∨ ∃ j, j < n ∧ SplitPlant.hit (z.state j) (z.cycle j)
+Restart.eventual (z : Restart.Run) :
+  (∃ t, ∀ (n : Nat), t ≤ n → (z.state n).paid = 1) ↔ (z.state 0).paid = 1 ∨ ∃ j, SplitPlant.hit (z.state j) (z.cycle j)
+Restart.stopped (z : Restart.Run) (d : Nat) (off : ∀ (j : Nat), d ≤ j → (z.cycle j).permission = false) :
+  Restart.quiet z (d + 1)
+Restart.fenced (z : Restart.Run) (d : Nat) (off : ∀ (j : Nat), d ≤ j → (z.cycle j).permission = false)
+  (cut : ∀ (j : Nat), d ≤ j → (z.cycle j).finishOld = false) : Restart.quiet z d
+Restart.lastEffect :
+  (∀ (n : Nat), (Restart.draining.cycle n).permission = false) ∧
+    ¬Restart.quiet Restart.draining 0 ∧ Restart.quiet Restart.draining 1
+Restart.simulation (z : Restart.Run) (n : Nat) :
+  Restart.project (z.state (n + 1)) =
+    if (z.state (n + 1)).paid = (z.state n).paid then Restart.project (z.state n)
+    else OneSink.applyOnce (Restart.project (z.state n)) ()
+Restart.transfer (z : Restart.Run) (n : Nat) : OneSink.Chain (Restart.project (z.state 0)) (Restart.project (z.state n))
+Meter.embed (gain span : Nat) (w : ReadCut.Word) : Meter.Output gain span w (List.map (Meter.clean gain) w)
+Meter.readback {gain span : Nat} {w : ReadCut.Word} {s : Meter.Raw} (high : span < gain)
+  (h : Meter.Output gain span w s) : List.map (Meter.sense span) s = w
+Meter.liftPrefix {A B : Type} (f : A → B) (l : List A) (u : List B) (h : u <+: List.map f l) :
+  ∃ x, x <+: l ∧ List.map f x = u ∧ x.length = u.length
+Meter.timeLower (c : ReadCut.Budget) (limit δ gain span : Nat) (f : Meter.Raw → Option Bool)
+  (h : Meter.meets c limit δ gain span f) : ReadCut.cost c + δ ≤ limit
+Meter.constantWord (c : ReadCut.Budget) (n : Nat) (v : Bool) : SampleClock.timed c n v (List.replicate n (some v))
+Meter.overlap (c : ReadCut.Budget) (n gain span : Nat) (low : gain ≤ span) (v : Bool) :
+  Meter.reads c n gain span v (List.replicate n (some gain))
+Meter.amplitudeLower (c : ReadCut.Budget) (limit δ gain span : Nat) (f : Meter.Raw → Option Bool)
+  (h : Meter.meets c limit δ gain span f) : span < gain
+Meter.constructive (c : ReadCut.Budget) (limit δ gain span : Nat) (high : span < gain)
+  (enough : ReadCut.cost c + δ ≤ limit) : Meter.meets c limit δ gain span (Meter.policy c span)
+Meter.joint (c : ReadCut.Budget) (limit δ gain span : Nat) :
+  (∃ f, Meter.meets c limit δ gain span f) ↔ span < gain ∧ ReadCut.cost c + δ ≤ limit
+Meter.exampleCut :
+  (∃ f, Meter.meets { drain := 2, lag := 1, a := 1, b := 1, e := 1 } 9 2 3 2 f) ∧
+    (¬∃ f, Meter.meets { drain := 2, lag := 1, a := 1, b := 1, e := 1 } 8 2 3 2 f) ∧
+      ¬∃ f, Meter.meets { drain := 2, lag := 1, a := 1, b := 1, e := 1 } 900 2 2 2 f
+Interface.valid (d : Interface.Device) (i : Nat) :
+  SplitPlant.admissible (d.state i) (d.cycle i) (d.budget i) (List.map (Meter.sense (d.span i)) (d.raw i))
+Interface.guarantee (d : Interface.Device) :
+  (∀ (i : Nat), SplitPlant.exposure (d.state i) ≤ 1) ∧
+    ((∃ n, ∀ (i : Nat), n ≤ i → (d.state i).paid = 1) ↔
+        (d.state 0).paid = 1 ∨ ∃ i, SplitPlant.hit (d.state i) (d.cycle i)) ∧
+      (∀ (n : Nat), OneSink.Chain (Restart.project (d.state 0)) (Restart.project (d.state n))) ∧
+        ∀ (t : Nat), (∀ (i : Nat), t ≤ i → (d.cycle i).permission = false) → Restart.quiet (Interface.realize d) (t + 1)
+Interface.witness :
+  (Interface.sample.state 0).paid = 0 ∧
+    (Interface.sample.state 1).paid = 0 ∧
+      (Interface.sample.state 2).paid = 1 ∧
+        (∀ (n : Nat), (Interface.sample.state n).journal = false) ∧
+          ¬Restart.quiet (Interface.realize Interface.sample) 1 ∧ Restart.quiet (Interface.realize Interface.sample) 2
+Interface.cut :
+  (Interface.afterGap true).paid = 1 ∧
+    (Interface.afterGap false).paid = 0 ∧
+      (Interface.afterGap true).journal = (Interface.afterGap false).journal ∧
+        ¬∃ f, Interrogate.solves Interface.tool id f
+Interface.zombie :
+  let x := Restart.pending;
+  let r :=
+    let __src := SplitPlant.healthy;
+    { finishOld := false, permission := __src.permission, reply := __src.reply, journalAfter := __src.journalAfter };
+  SplitPlant.admissible x r SplitPlant.silent SplitPlant.zeroWord ∧
+    (SplitPlant.execute x r SplitPlant.silent SplitPlant.zeroWord).paid = 1 ∧
+      Interface.loose x r SplitPlant.silent SplitPlant.zeroWord = 2
+Interface.cancelled :
+  let x := Restart.pending;
+  let r :=
+    let __src := SplitPlant.healthy;
+    { finishOld := false, permission := false, reply := __src.reply, journalAfter := __src.journalAfter };
+  (SplitPlant.execute x r SplitPlant.silent SplitPlant.zeroWord).paid = 0 ∧
+    Interface.loose x r SplitPlant.silent SplitPlant.zeroWord = 1
+Interface.lossForever :
+  let r :=
+    let __src := SplitPlant.healthy;
+    { finishOld := __src.finishOld, permission := __src.permission, reply := SplitPlant.Reply.lost,
+      journalAfter := __src.journalAfter };
+  SplitPlant.admissible SplitPlant.empty r SplitPlant.silent SplitPlant.zeroWord ∧
+    SplitPlant.execute SplitPlant.empty r SplitPlant.silent SplitPlant.zeroWord = SplitPlant.empty
+Calibrated.normalize {g j r : Nat} {w : ReadCut.Word} {s : Meter.Raw} (h : Calibrated.Series g j r w s) :
+  Meter.Output g (2 * j) w (List.map (Calibrated.adjust j r) s)
+Calibrated.reverse {g j : Nat} {w : ReadCut.Word} {s : Meter.Raw} (h : Meter.Output g (2 * j) w s) :
+  Calibrated.Series g j j w s
+Calibrated.upper (c : ReadCut.Budget) (limit δ g j : Nat) (amplitude : 2 * j < g) (slack : ReadCut.cost c + δ ≤ limit) :
+  Calibrated.meetsAll c limit δ g j (Calibrated.controller c j)
+Calibrated.exactCost (c : ReadCut.Budget) (limit δ g j : Nat) :
+  (∃ f, Calibrated.meetsAll c limit δ g j f) ↔ 2 * j < g ∧ ReadCut.cost c + δ ≤ limit
+Calibrated.threshold (j r n : Nat) : Meter.sense (2 * j) (Calibrated.adjust j r (some n)) = some (decide (r + j < n))
+Calibrated.exampleGain :
+  (∃ f, Calibrated.meetsAll { drain := 2, lag := 1, a := 1, b := 1, e := 1 } 9 2 3 1 f) ∧
+    (¬∃ f, Calibrated.meetsAll { drain := 2, lag := 1, a := 1, b := 1, e := 1 } 9 2 2 1 f) ∧
+      ¬∃ f, Meter.meets { drain := 2, lag := 1, a := 1, b := 1, e := 1 } 9 2 3 101 f
+SplitLab.throughChanges (p : SplitLab.Plant) :
+  (∀ (i : Nat), SplitPlant.exposure (p.state i) ≤ 1) ∧
+    ((∃ n, ∀ (i : Nat), n ≤ i → (p.state i).paid = 1) ↔
+        (p.state 0).paid = 1 ∨ ∃ i, SplitPlant.hit (p.state i) (p.cycle i)) ∧
+      (∀ (n : Nat), OneSink.Chain (Restart.project (p.state 0)) (Restart.project (p.state n))) ∧
+        ∀ (t : Nat),
+          (∀ (i : Nat), t ≤ i → (p.cycle i).permission = false) →
+            Restart.quiet (Interface.realize (SplitLab.device p)) (t + 1)
+SplitLab.enabled :
+  (SplitLab.demo.state 1).pending = true ∧
+    (SplitLab.demo.state 1).paid = 0 ∧
+      (SplitLab.demo.state 2).paid = 1 ∧ ∀ (i : Nat), SplitPlant.exposure (SplitLab.demo.state i) ≤ 1
+SplitLab.rebase :
+  let x := Restart.done;
+  (SplitPlant.execute x SplitPlant.healthy SplitPlant.silent (SplitLab.classify 100 1 103)).paid = 1 ∧
+    (SplitPlant.execute x SplitPlant.healthy SplitPlant.silent (SplitLab.classify 103 1 103)).paid = 2
+SplitLab.supported (x : SplitPlant.State) (r : SplitPlant.Cycle) (k : Nat) :
+  SplitPlant.admissible x r SplitPlant.silent (SplitLab.classify 100 1 (SplitLab.physical x r k))
+SplitLab.allRuns (code n : Nat) : SplitPlant.exposure (SplitLab.run code n) ≤ 1

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline'">
+<title>RCC · 기록 밖의 실행</title>
+<style>
+:root{color-scheme:dark;--rose:#f5a4bd;--text:#faf1f4;--soft:#c7bcc4;--line:#46333e;--ok:#a8e7ce}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.62 system-ui,sans-serif;color:var(--text);background:#100e12;word-break:keep-all}
+main{max-width:1000px;padding:40px 30px;margin:auto}header,footer,nav,.grid{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,footer,small{font:600 12px/1.6 ui-monospace,monospace;color:var(--rose);letter-spacing:.08em}
+header:before{content:"";height:12px;width:12px;border:4px solid var(--rose);border-radius:100%}header>span{flex:1}
+h1{font-size:clamp(30px,4.3vw,47px);letter-spacing:-.05em;line-height:1.3;margin:32px 0 8px}h2{font-size:21px;margin:5px 0 14px;letter-spacing:-.035em}
+p{margin:0 0 14px;color:var(--soft)}section,footer{border-top:1px solid var(--line);margin-top:26px;padding-top:23px}
+nav{justify-content:start;flex-wrap:wrap;margin-bottom:14px}button,select,input{font:inherit;color:inherit}
+button,select{border:1px solid #735564;border-radius:22px;font-size:14px;padding:9px 15px;background:#211c21}
+button,select,input{cursor:pointer}button[aria-pressed=true]{background:var(--rose);color:#231520;border-color:var(--rose);font-weight:700}
+button:hover,select:hover{border-color:var(--rose)}article{flex:1;background:#211c21;border-radius:12px;padding:16px 20px;align-self:stretch}
+b{display:block;font-size:29px;font-weight:550;letter-spacing:-.03em;color:var(--text);font-variant-numeric:tabular-nums}
+.ok{color:var(--ok)}.err{color:var(--rose)}.note{margin:14px 0 0;font-size:14px}
+#slots{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:13px}
+#slots div{background:#251d25;text-align:center;border-radius:8px;padding:8px 1px;color:var(--soft);font-size:12px}
+#slots div:nth-child(-n+3){background:#1c191e;color:#a9a0a5}#slots div:nth-child(-n+3) b{color:#a9a0a5}
+#slots b{font-size:21px}label{display:flex;justify-content:space-between;gap:5px;align-items:center;margin:12px 0}
+label span{flex:1}input{accent-color:var(--rose);width:48%}output{color:var(--rose);width:32px;text-align:right}
+footer{font-size:11px;color:var(--soft);flex-wrap:wrap}
+@media(max-width:640px){main{padding:23px 16px}header,small{font-size:10px}.grid{gap:6px}article{padding:13px 9px}b{font-size:22px}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:6px}button,select{font-size:13px;padding:9px 6px}select{width:100%}p,label{font-size:14px}
+#slots b{font-size:17px}#slots{gap:3px}h2{font-size:19px}}
+</style>
+<main>
+<header><span>RCC / SPLIT EFFECT</span>OFFLINE LAB</header>
+<h1>실행은 끝났는데 기록이 없다면?</h1>
+<p>작업을 한 번만 실행해야 합니다. 요청을 보낸 프로그램이 멈춘 지점과 복구 방식을 골라 보세요.</p>
+<section>
+<small>01 / REPLAY</small><h2>프로그램이 멈춘 시점</h2>
+<nav id="cuts" aria-label="중단 시점"><button>전송 전</button><button>대기열 진입 후</button><button>실행 직후</button><button>기록 후</button></nav>
+<p><select id="mode" aria-label="복구 방식"></select></p>
+<div class="grid" aria-live="polite">
+<article><small>수신 기록</small><b id="receipt"></b></article>
+<article><small>재전송</small><b id="sends"></b></article>
+<article><small>실행 합계</small><b id="count"></b></article>
+</div>
+<p class="note" id="reason"></p>
+<div id="slots"></div>
+<p class="note" id="reading"></p>
+</section>
+<section>
+<small>02 / FEASIBILITY</small><h2>안전한 재시도에 필요한 최소 시간</h2>
+<p>기존 작업의 정리 2칸, 관측 지연 1칸, 양쪽 오류 한도 각 1개, 누락 1개, 재전송 후 실행 2칸으로 설정했습니다.</p>
+<label><span>작업의 신호 크기</span><input type="range" min="0" max="12" value="3" id="gain"><output id="g"></output></label>
+<label><span>배경 변동 ±</span><input type="range" min="0" max="6" value="1" id="drift"><output id="j"></output></label>
+<label><span>남은 시간</span><input type="range" min="0" max="16" value="9" id="time"><output id="t"></output></label>
+<div class="grid" aria-live="polite"><article><small>필요한 최소 신호</small><b id="min"></b></article>
+<article><small>최악의 경우</small><b id="possible"></b></article></div>
+<p id="why" class="note"></p>
+</section>
+<footer><span>Ben Bae · Lua (AI collaborator) · Omar AGI</span><span>합성 계측 · 독립 DB 두 개 · 물리 인증 아님</span></footer>
+</main>
+<script>
+const data=[{"ack":0,"before":0,"child_exit":73,"cut":0,"final":1,"mode":"drain_meter","rounds":[{"after":1,"bits":"00010-0","old":"absent","raw":[99,100,101,102,100,null,99],"reference":100,"request":true,"writes":1},{"after":1,"bits":"11110-1","old":"absent","raw":[103,104,102,103,101,null,103],"reference":100,"request":false,"writes":0},{"after":1,"bits":"11110-1","old":"absent","raw":[104,102,103,104,99,null,104],"reference":100,"request":false,"writes":0}]},{"ack":0,"before":0,"child_exit":73,"cut":1,"final":1,"mode":"drain_meter","rounds":[{"after":1,"bits":"00010-1","old":"drain","raw":[99,100,101,102,100,null,102],"reference":100,"request":false,"writes":0},{"after":1,"bits":"11110-1","old":"absent","raw":[103,104,102,103,101,null,103],"reference":100,"request":false,"writes":0},{"after":1,"bits":"11110-1","old":"absent","raw":[104,102,103,104,99,null,104],"reference":100,"request":false,"writes":0}]},{"ack":0,"before":1,"child_exit":73,"cut":2,"final":1,"mode":"drain_meter","rounds":[{"after":1,"bits":"01110-1","old":"absent","raw":[99,103,104,102,100,null,102],"reference":100,"request":false,"writes":0},{"after":1,"bits":"11110-1","old":"absent","raw":[103,104,102,103,101,null,103],"reference":100,"request":false,"writes":0},{"after":1,"bits":"11110-1","old":"absent","raw":[104,102,103,104,99,null,104],"reference":100,"request":false,"writes":0}]},{"ack":1,"before":1,"child_exit":73,"cut":3,"final":1,"mode":"drain_meter","rounds":[{"after":1,"bits":"01110-1","old":"absent","raw":[99,103,104,102,100,null,102],"reference":100,"request":false,"writes":0},{"after":1,"bits":"11110-1","old":"absent","raw":[103,104,102,103,101,null,103],"reference":100,"request":false,"writes":0},{"after":1,"bits":"11110-1","old":"absent","raw":[104,102,103,104,99,null,104],"reference":100,"request":false,"writes":0}]},{"ack":0,"before":0,"child_exit":73,"cut":0,"final":1,"mode":"cancel_meter","rounds":[{"after":1,"bits":"00010-0","old":"absent","raw":[99,100,101,102,100,null,99],"reference":100,"request":true,"writes":1},{"after":1,"bits":"11110-1","old":"absent","raw":[103,104,102,103,101,null,103],"reference":100,"request":false,"writes":0},{"after":1,"bits":"11110-1","old":"absent","raw":[104,102,103,104,99,null,104],"reference":100,"request":false,"writes":0}]},{"ack":0,"before":0,"child_exit":73,"cut":1,"final":1,"mode":"cancel_meter","rounds":[{"after":1,"bits":"00010-0","old":"cancel","raw":[99,100,101,102,100,null,99],"reference":100,"request":true,"writes":1},{"after":1,"bits":"11110-1","old":"absent","raw":[103,104,102,103,101,null,103],"reference":100,"request":false,"writes":0},{"after":1,"bits":"11110-1","old":"absent","raw":[104,102,103,104,99,null,104],"reference":100,"request":false,"writes":0}]},{"ack":0,"before":1,"child_exit":73,"cut":2,"final":1,"mode":"cancel_meter","rounds":[{"after":1,"bits":"01110-1","old":"absent","raw":[99,103,104,102,100,null,102],"reference":100,"request":false,"writes":0},{"after":1,"bits":"11110-1","old":"absent","raw":[103,104,102,103,101,null,103],"reference":100,"request":false,"writes":0},{"after":1,"bits":"11110-1","old":"absent","raw":[104,102,103,104,99,null,104],"reference":100,"request":false,"writes":0}]},{"ack":1,"before":1,"child_exit":73,"cut":3,"final":1,"mode":"cancel_meter","rounds":[{"after":1,"bits":"01110-1","old":"absent","raw":[99,103,104,102,100,null,102],"reference":100,"request":false,"writes":0},{"after":1,"bits":"11110-1","old":"absent","raw":[103,104,102,103,101,null,103],"reference":100,"request":false,"writes":0},{"after":1,"bits":"11110-1","old":"absent","raw":[104,102,103,104,99,null,104],"reference":100,"request":false,"writes":0}]},{"ack":0,"before":0,"child_exit":73,"cut":0,"final":1,"mode":"log_only","rounds":[{"after":1,"bits":"00010-0","old":"absent","raw":[99,100,101,102,100,null,99],"reference":100,"request":true,"writes":1}]},{"ack":0,"before":0,"child_exit":73,"cut":1,"final":2,"mode":"log_only","rounds":[{"after":2,"bits":"00010-1","old":"drain","raw":[99,100,101,102,100,null,102],"reference":100,"request":false,"writes":1}]},{"ack":0,"before":1,"child_exit":73,"cut":2,"final":2,"mode":"log_only","rounds":[{"after":2,"bits":"01110-1","old":"absent","raw":[99,103,104,102,100,null,102],"reference":100,"request":false,"writes":1}]},{"ack":1,"before":1,"child_exit":73,"cut":3,"final":1,"mode":"log_only","rounds":[{"after":1,"bits":"01110-1","old":"absent","raw":[99,103,104,102,100,null,102],"reference":100,"request":false,"writes":0}]},{"ack":0,"before":0,"child_exit":73,"cut":0,"final":1,"mode":"false_barrier","rounds":[{"after":1,"bits":"00010-0","old":"absent","raw":[99,100,101,102,100,null,99],"reference":100,"request":true,"writes":1}]},{"ack":0,"before":0,"child_exit":73,"cut":1,"final":2,"mode":"false_barrier","rounds":[{"after":2,"bits":"00010-0","old":"late","raw":[99,100,101,102,100,null,99],"reference":100,"request":true,"writes":1}]},{"ack":0,"before":1,"child_exit":73,"cut":2,"final":1,"mode":"false_barrier","rounds":[{"after":1,"bits":"01110-1","old":"absent","raw":[99,103,104,102,100,null,102],"reference":100,"request":false,"writes":0}]},{"ack":1,"before":1,"child_exit":73,"cut":3,"final":1,"mode":"false_barrier","rounds":[{"after":1,"bits":"01110-1","old":"absent","raw":[99,103,104,102,100,null,102],"reference":100,"request":false,"writes":0}]},{"ack":0,"before":0,"child_exit":73,"cut":0,"final":1,"mode":"rebased","rounds":[{"after":1,"bits":"00010-0","old":"absent","raw":[99,100,101,102,100,null,99],"reference":100,"request":true,"writes":1}]},{"ack":0,"before":0,"child_exit":73,"cut":1,"final":2,"mode":"rebased","rounds":[{"after":2,"bits":"00000-0","old":"drain","raw":[99,100,101,102,100,null,102],"reference":103,"request":true,"writes":1}]},{"ack":0,"before":1,"child_exit":73,"cut":2,"final":2,"mode":"rebased","rounds":[{"after":2,"bits":"00000-0","old":"absent","raw":[99,103,104,102,100,null,102],"reference":103,"request":true,"writes":1}]},{"ack":1,"before":1,"child_exit":73,"cut":3,"final":2,"mode":"rebased","rounds":[{"after":2,"bits":"00000-0","old":"absent","raw":[99,103,104,102,100,null,102],"reference":103,"request":true,"writes":1}]},{"ack":0,"before":0,"child_exit":73,"cut":0,"final":2,"mode":"two_writers","rounds":[{"after":2,"bits":"00010-0","old":"absent","raw":[99,100,101,102,100,null,99],"reference":100,"request":true,"writes":2}]},{"ack":0,"before":0,"child_exit":73,"cut":1,"final":1,"mode":"two_writers","rounds":[{"after":1,"bits":"00010-1","old":"drain","raw":[99,100,101,102,100,null,102],"reference":100,"request":false,"writes":0}]},{"ack":0,"before":1,"child_exit":73,"cut":2,"final":1,"mode":"two_writers","rounds":[{"after":1,"bits":"01110-1","old":"absent","raw":[99,103,104,102,100,null,102],"reference":100,"request":false,"writes":0}]},{"ack":1,"before":1,"child_exit":73,"cut":3,"final":1,"mode":"two_writers","rounds":[{"after":1,"bits":"01110-1","old":"absent","raw":[99,103,104,102,100,null,102],"reference":100,"request":false,"writes":0}]},{"ack":0,"before":0,"child_exit":73,"cut":0,"final":0,"mode":"stop_drain","rounds":[{"after":0,"bits":"00010-0","old":"absent","raw":[99,100,101,102,100,null,99],"reference":100,"request":true,"writes":0}]},{"ack":0,"before":0,"child_exit":73,"cut":1,"final":1,"mode":"stop_drain","rounds":[{"after":1,"bits":"00010-1","old":"drain","raw":[99,100,101,102,100,null,102],"reference":100,"request":false,"writes":0}]},{"ack":0,"before":1,"child_exit":73,"cut":2,"final":1,"mode":"stop_drain","rounds":[{"after":1,"bits":"01110-1","old":"absent","raw":[99,103,104,102,100,null,102],"reference":100,"request":false,"writes":0}]},{"ack":1,"before":1,"child_exit":73,"cut":3,"final":1,"mode":"stop_drain","rounds":[{"after":1,"bits":"01110-1","old":"absent","raw":[99,103,104,102,100,null,102],"reference":100,"request":false,"writes":0}]},{"ack":0,"before":0,"child_exit":73,"cut":0,"final":0,"mode":"stop_cancel","rounds":[{"after":0,"bits":"00010-0","old":"absent","raw":[99,100,101,102,100,null,99],"reference":100,"request":true,"writes":0}]},{"ack":0,"before":0,"child_exit":73,"cut":1,"final":0,"mode":"stop_cancel","rounds":[{"after":0,"bits":"00010-0","old":"cancel","raw":[99,100,101,102,100,null,99],"reference":100,"request":true,"writes":0}]},{"ack":0,"before":1,"child_exit":73,"cut":2,"final":1,"mode":"stop_cancel","rounds":[{"after":1,"bits":"01110-1","old":"absent","raw":[99,103,104,102,100,null,102],"reference":100,"request":false,"writes":0}]},{"ack":1,"before":1,"child_exit":73,"cut":3,"final":1,"mode":"stop_cancel","rounds":[{"after":1,"bits":"01110-1","old":"absent","raw":[99,103,104,102,100,null,102],"reference":100,"request":false,"writes":0}]}];
+const $=id=>document.getElementById(id);
+const modes={
+log_only:["수신 기록만 신뢰","기록이 없으면 다시 보냅니다. 유실과 실제 실행을 구별하지 못합니다."],
+drain_meter:["대기 작업 처리 후 계측","기존 요청이 남아 있다면 끝낸 뒤 실제 결과를 읽습니다. 수신 기록은 판정에 쓰지 않습니다."],
+cancel_meter:["대기 작업 취소 후 계측","남은 요청이 다시 살아나지 못하도록 취소한 뒤 판정합니다. 이미 끝난 실행은 취소되지 않습니다."],
+false_barrier:["대기 작업이 늦게 도착","대기열이 정리됐다고 잘못 믿으면 재실행 뒤에 기존 요청이 도착할 수 있습니다."],
+rebased:["실행 후 기준점 재설정","처음 기준값을 잃어 이미 발생한 변화가 배경에 흡수될 수 있습니다."],
+two_writers:["두 실행기가 동시에 재전송","두 실행기가 같은 미이행 판정을 보고 각각 재전송할 수 있습니다."],
+stop_drain:["신규 전송 중단","신규 전송만 차단합니다. 이미 대기 중인 작업은 여전히 실행될 수 있습니다."],
+stop_cancel:["신규 전송 중단 + 대기 취소","신규 전송과 대기 작업을 차단합니다. 중단이 목표이므로 0회가 누락을 뜻하진 않습니다."]
+};
+let cut=2;
+for(const k of Object.keys(modes))$("mode").add(new Option(modes[k][0],k));
+function draw(){
+ const mode=$("mode").value,r=data.find(z=>z.mode===mode&&z.cut===cut),s=r.rounds[0];
+ Array.from($("cuts").children).forEach((b,i)=>b.setAttribute("aria-pressed",cut===i));
+ $("receipt").textContent=r.ack?"있음":"없음";$("sends").textContent=r.rounds.reduce((n,t)=>n+t.writes,0)+"회";
+ $("count").textContent=r.final+"회";$("count").className=r.final>1?"err":mode.startsWith("stop")?"":"ok";
+ $("reason").textContent=modes[mode][1];
+ $("slots").innerHTML=s.raw.map((m,i)=>"<div>"+(i+1)+"칸<b>"+(m??"–")+"</b>"+(i<3?"제외":s.bits[i])+"</div>").join("");
+ $("reading").textContent="첫 복구 계측 · 기준 "+s.reference+" / 판정선 "+(s.reference+1)+" 초과 = 1 / – = 누락. "+(mode==="log_only"||mode.startsWith("stop")?"이 방식은 계측값으로 재전송하지 않습니다.":"마지막 네 칸에서 1이 두 번 이상이면 기존 실행을 인정합니다.");
+}
+function calc(){
+ const g=+$("gain").value,j=+$("drift").value,t=+$("time").value;
+ $("g").value=g;$("j").value=j;$("t").value=t;$("min").textContent=2*j+1;
+ const p=$("possible");p.textContent=g<=2*j?"구별 불가":t<9?"시간 부족":"가능";p.className=g>2*j&&t>=9?"ok":"err";
+ $("why").textContent=g<=2*j?"작업이 없어도 같은 값이 나옵니다. 이 모형에서는 더 기다려도 보장할 수 없습니다.":t<9?"판정에 7칸, 추가 실행에 2칸이 필요합니다.":"한 번 더 보낸 요청이 반드시 2칸 안에 실행된다는 조건에서 가능합니다.";
+}
+Array.from($("cuts").children).forEach((b,i)=>b.onclick=()=>{cut=i;draw()});
+$("mode").onchange=draw;document.querySelectorAll("input").forEach(b=>b.oninput=calc);draw();calc();
+</script></html>

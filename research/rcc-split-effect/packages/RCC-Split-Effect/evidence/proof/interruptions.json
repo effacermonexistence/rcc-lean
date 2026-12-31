@@ -1,0 +1,1138 @@
+[
+  {
+    "ack": 0,
+    "before": 0,
+    "child_exit": 73,
+    "cut": 0,
+    "final": 1,
+    "mode": "drain_meter",
+    "rounds": [
+      {
+        "after": 1,
+        "bits": "00010-0",
+        "old": "absent",
+        "raw": [
+          99,
+          100,
+          101,
+          102,
+          100,
+          null,
+          99
+        ],
+        "reference": 100,
+        "request": true,
+        "writes": 1
+      },
+      {
+        "after": 1,
+        "bits": "11110-1",
+        "old": "absent",
+        "raw": [
+          103,
+          104,
+          102,
+          103,
+          101,
+          null,
+          103
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      },
+      {
+        "after": 1,
+        "bits": "11110-1",
+        "old": "absent",
+        "raw": [
+          104,
+          102,
+          103,
+          104,
+          99,
+          null,
+          104
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      }
+    ]
+  },
+  {
+    "ack": 0,
+    "before": 0,
+    "child_exit": 73,
+    "cut": 1,
+    "final": 1,
+    "mode": "drain_meter",
+    "rounds": [
+      {
+        "after": 1,
+        "bits": "00010-1",
+        "old": "drain",
+        "raw": [
+          99,
+          100,
+          101,
+          102,
+          100,
+          null,
+          102
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      },
+      {
+        "after": 1,
+        "bits": "11110-1",
+        "old": "absent",
+        "raw": [
+          103,
+          104,
+          102,
+          103,
+          101,
+          null,
+          103
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      },
+      {
+        "after": 1,
+        "bits": "11110-1",
+        "old": "absent",
+        "raw": [
+          104,
+          102,
+          103,
+          104,
+          99,
+          null,
+          104
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      }
+    ]
+  },
+  {
+    "ack": 0,
+    "before": 1,
+    "child_exit": 73,
+    "cut": 2,
+    "final": 1,
+    "mode": "drain_meter",
+    "rounds": [
+      {
+        "after": 1,
+        "bits": "01110-1",
+        "old": "absent",
+        "raw": [
+          99,
+          103,
+          104,
+          102,
+          100,
+          null,
+          102
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      },
+      {
+        "after": 1,
+        "bits": "11110-1",
+        "old": "absent",
+        "raw": [
+          103,
+          104,
+          102,
+          103,
+          101,
+          null,
+          103
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      },
+      {
+        "after": 1,
+        "bits": "11110-1",
+        "old": "absent",
+        "raw": [
+          104,
+          102,
+          103,
+          104,
+          99,
+          null,
+          104
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      }
+    ]
+  },
+  {
+    "ack": 1,
+    "before": 1,
+    "child_exit": 73,
+    "cut": 3,
+    "final": 1,
+    "mode": "drain_meter",
+    "rounds": [
+      {
+        "after": 1,
+        "bits": "01110-1",
+        "old": "absent",
+        "raw": [
+          99,
+          103,
+          104,
+          102,
+          100,
+          null,
+          102
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      },
+      {
+        "after": 1,
+        "bits": "11110-1",
+        "old": "absent",
+        "raw": [
+          103,
+          104,
+          102,
+          103,
+          101,
+          null,
+          103
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      },
+      {
+        "after": 1,
+        "bits": "11110-1",
+        "old": "absent",
+        "raw": [
+          104,
+          102,
+          103,
+          104,
+          99,
+          null,
+          104
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      }
+    ]
+  },
+  {
+    "ack": 0,
+    "before": 0,
+    "child_exit": 73,
+    "cut": 0,
+    "final": 1,
+    "mode": "cancel_meter",
+    "rounds": [
+      {
+        "after": 1,
+        "bits": "00010-0",
+        "old": "absent",
+        "raw": [
+          99,
+          100,
+          101,
+          102,
+          100,
+          null,
+          99
+        ],
+        "reference": 100,
+        "request": true,
+        "writes": 1
+      },
+      {
+        "after": 1,
+        "bits": "11110-1",
+        "old": "absent",
+        "raw": [
+          103,
+          104,
+          102,
+          103,
+          101,
+          null,
+          103
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      },
+      {
+        "after": 1,
+        "bits": "11110-1",
+        "old": "absent",
+        "raw": [
+          104,
+          102,
+          103,
+          104,
+          99,
+          null,
+          104
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      }
+    ]
+  },
+  {
+    "ack": 0,
+    "before": 0,
+    "child_exit": 73,
+    "cut": 1,
+    "final": 1,
+    "mode": "cancel_meter",
+    "rounds": [
+      {
+        "after": 1,
+        "bits": "00010-0",
+        "old": "cancel",
+        "raw": [
+          99,
+          100,
+          101,
+          102,
+          100,
+          null,
+          99
+        ],
+        "reference": 100,
+        "request": true,
+        "writes": 1
+      },
+      {
+        "after": 1,
+        "bits": "11110-1",
+        "old": "absent",
+        "raw": [
+          103,
+          104,
+          102,
+          103,
+          101,
+          null,
+          103
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      },
+      {
+        "after": 1,
+        "bits": "11110-1",
+        "old": "absent",
+        "raw": [
+          104,
+          102,
+          103,
+          104,
+          99,
+          null,
+          104
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      }
+    ]
+  },
+  {
+    "ack": 0,
+    "before": 1,
+    "child_exit": 73,
+    "cut": 2,
+    "final": 1,
+    "mode": "cancel_meter",
+    "rounds": [
+      {
+        "after": 1,
+        "bits": "01110-1",
+        "old": "absent",
+        "raw": [
+          99,
+          103,
+          104,
+          102,
+          100,
+          null,
+          102
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      },
+      {
+        "after": 1,
+        "bits": "11110-1",
+        "old": "absent",
+        "raw": [
+          103,
+          104,
+          102,
+          103,
+          101,
+          null,
+          103
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      },
+      {
+        "after": 1,
+        "bits": "11110-1",
+        "old": "absent",
+        "raw": [
+          104,
+          102,
+          103,
+          104,
+          99,
+          null,
+          104
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      }
+    ]
+  },
+  {
+    "ack": 1,
+    "before": 1,
+    "child_exit": 73,
+    "cut": 3,
+    "final": 1,
+    "mode": "cancel_meter",
+    "rounds": [
+      {
+        "after": 1,
+        "bits": "01110-1",
+        "old": "absent",
+        "raw": [
+          99,
+          103,
+          104,
+          102,
+          100,
+          null,
+          102
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      },
+      {
+        "after": 1,
+        "bits": "11110-1",
+        "old": "absent",
+        "raw": [
+          103,
+          104,
+          102,
+          103,
+          101,
+          null,
+          103
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      },
+      {
+        "after": 1,
+        "bits": "11110-1",
+        "old": "absent",
+        "raw": [
+          104,
+          102,
+          103,
+          104,
+          99,
+          null,
+          104
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      }
+    ]
+  },
+  {
+    "ack": 0,
+    "before": 0,
+    "child_exit": 73,
+    "cut": 0,
+    "final": 1,
+    "mode": "log_only",
+    "rounds": [
+      {
+        "after": 1,
+        "bits": "00010-0",
+        "old": "absent",
+        "raw": [
+          99,
+          100,
+          101,
+          102,
+          100,
+          null,
+          99
+        ],
+        "reference": 100,
+        "request": true,
+        "writes": 1
+      }
+    ]
+  },
+  {
+    "ack": 0,
+    "before": 0,
+    "child_exit": 73,
+    "cut": 1,
+    "final": 2,
+    "mode": "log_only",
+    "rounds": [
+      {
+        "after": 2,
+        "bits": "00010-1",
+        "old": "drain",
+        "raw": [
+          99,
+          100,
+          101,
+          102,
+          100,
+          null,
+          102
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 1
+      }
+    ]
+  },
+  {
+    "ack": 0,
+    "before": 1,
+    "child_exit": 73,
+    "cut": 2,
+    "final": 2,
+    "mode": "log_only",
+    "rounds": [
+      {
+        "after": 2,
+        "bits": "01110-1",
+        "old": "absent",
+        "raw": [
+          99,
+          103,
+          104,
+          102,
+          100,
+          null,
+          102
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 1
+      }
+    ]
+  },
+  {
+    "ack": 1,
+    "before": 1,
+    "child_exit": 73,
+    "cut": 3,
+    "final": 1,
+    "mode": "log_only",
+    "rounds": [
+      {
+        "after": 1,
+        "bits": "01110-1",
+        "old": "absent",
+        "raw": [
+          99,
+          103,
+          104,
+          102,
+          100,
+          null,
+          102
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      }
+    ]
+  },
+  {
+    "ack": 0,
+    "before": 0,
+    "child_exit": 73,
+    "cut": 0,
+    "final": 1,
+    "mode": "false_barrier",
+    "rounds": [
+      {
+        "after": 1,
+        "bits": "00010-0",
+        "old": "absent",
+        "raw": [
+          99,
+          100,
+          101,
+          102,
+          100,
+          null,
+          99
+        ],
+        "reference": 100,
+        "request": true,
+        "writes": 1
+      }
+    ]
+  },
+  {
+    "ack": 0,
+    "before": 0,
+    "child_exit": 73,
+    "cut": 1,
+    "final": 2,
+    "mode": "false_barrier",
+    "rounds": [
+      {
+        "after": 2,
+        "bits": "00010-0",
+        "old": "late",
+        "raw": [
+          99,
+          100,
+          101,
+          102,
+          100,
+          null,
+          99
+        ],
+        "reference": 100,
+        "request": true,
+        "writes": 1
+      }
+    ]
+  },
+  {
+    "ack": 0,
+    "before": 1,
+    "child_exit": 73,
+    "cut": 2,
+    "final": 1,
+    "mode": "false_barrier",
+    "rounds": [
+      {
+        "after": 1,
+        "bits": "01110-1",
+        "old": "absent",
+        "raw": [
+          99,
+          103,
+          104,
+          102,
+          100,
+          null,
+          102
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      }
+    ]
+  },
+  {
+    "ack": 1,
+    "before": 1,
+    "child_exit": 73,
+    "cut": 3,
+    "final": 1,
+    "mode": "false_barrier",
+    "rounds": [
+      {
+        "after": 1,
+        "bits": "01110-1",
+        "old": "absent",
+        "raw": [
+          99,
+          103,
+          104,
+          102,
+          100,
+          null,
+          102
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      }
+    ]
+  },
+  {
+    "ack": 0,
+    "before": 0,
+    "child_exit": 73,
+    "cut": 0,
+    "final": 1,
+    "mode": "rebased",
+    "rounds": [
+      {
+        "after": 1,
+        "bits": "00010-0",
+        "old": "absent",
+        "raw": [
+          99,
+          100,
+          101,
+          102,
+          100,
+          null,
+          99
+        ],
+        "reference": 100,
+        "request": true,
+        "writes": 1
+      }
+    ]
+  },
+  {
+    "ack": 0,
+    "before": 0,
+    "child_exit": 73,
+    "cut": 1,
+    "final": 2,
+    "mode": "rebased",
+    "rounds": [
+      {
+        "after": 2,
+        "bits": "00000-0",
+        "old": "drain",
+        "raw": [
+          99,
+          100,
+          101,
+          102,
+          100,
+          null,
+          102
+        ],
+        "reference": 103,
+        "request": true,
+        "writes": 1
+      }
+    ]
+  },
+  {
+    "ack": 0,
+    "before": 1,
+    "child_exit": 73,
+    "cut": 2,
+    "final": 2,
+    "mode": "rebased",
+    "rounds": [
+      {
+        "after": 2,
+        "bits": "00000-0",
+        "old": "absent",
+        "raw": [
+          99,
+          103,
+          104,
+          102,
+          100,
+          null,
+          102
+        ],
+        "reference": 103,
+        "request": true,
+        "writes": 1
+      }
+    ]
+  },
+  {
+    "ack": 1,
+    "before": 1,
+    "child_exit": 73,
+    "cut": 3,
+    "final": 2,
+    "mode": "rebased",
+    "rounds": [
+      {
+        "after": 2,
+        "bits": "00000-0",
+        "old": "absent",
+        "raw": [
+          99,
+          103,
+          104,
+          102,
+          100,
+          null,
+          102
+        ],
+        "reference": 103,
+        "request": true,
+        "writes": 1
+      }
+    ]
+  },
+  {
+    "ack": 0,
+    "before": 0,
+    "child_exit": 73,
+    "cut": 0,
+    "final": 2,
+    "mode": "two_writers",
+    "rounds": [
+      {
+        "after": 2,
+        "bits": "00010-0",
+        "old": "absent",
+        "raw": [
+          99,
+          100,
+          101,
+          102,
+          100,
+          null,
+          99
+        ],
+        "reference": 100,
+        "request": true,
+        "writes": 2
+      }
+    ]
+  },
+  {
+    "ack": 0,
+    "before": 0,
+    "child_exit": 73,
+    "cut": 1,
+    "final": 1,
+    "mode": "two_writers",
+    "rounds": [
+      {
+        "after": 1,
+        "bits": "00010-1",
+        "old": "drain",
+        "raw": [
+          99,
+          100,
+          101,
+          102,
+          100,
+          null,
+          102
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      }
+    ]
+  },
+  {
+    "ack": 0,
+    "before": 1,
+    "child_exit": 73,
+    "cut": 2,
+    "final": 1,
+    "mode": "two_writers",
+    "rounds": [
+      {
+        "after": 1,
+        "bits": "01110-1",
+        "old": "absent",
+        "raw": [
+          99,
+          103,
+          104,
+          102,
+          100,
+          null,
+          102
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      }
+    ]
+  },
+  {
+    "ack": 1,
+    "before": 1,
+    "child_exit": 73,
+    "cut": 3,
+    "final": 1,
+    "mode": "two_writers",
+    "rounds": [
+      {
+        "after": 1,
+        "bits": "01110-1",
+        "old": "absent",
+        "raw": [
+          99,
+          103,
+          104,
+          102,
+          100,
+          null,
+          102
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      }
+    ]
+  },
+  {
+    "ack": 0,
+    "before": 0,
+    "child_exit": 73,
+    "cut": 0,
+    "final": 0,
+    "mode": "stop_drain",
+    "rounds": [
+      {
+        "after": 0,
+        "bits": "00010-0",
+        "old": "absent",
+        "raw": [
+          99,
+          100,
+          101,
+          102,
+          100,
+          null,
+          99
+        ],
+        "reference": 100,
+        "request": true,
+        "writes": 0
+      }
+    ]
+  },
+  {
+    "ack": 0,
+    "before": 0,
+    "child_exit": 73,
+    "cut": 1,
+    "final": 1,
+    "mode": "stop_drain",
+    "rounds": [
+      {
+        "after": 1,
+        "bits": "00010-1",
+        "old": "drain",
+        "raw": [
+          99,
+          100,
+          101,
+          102,
+          100,
+          null,
+          102
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      }
+    ]
+  },
+  {
+    "ack": 0,
+    "before": 1,
+    "child_exit": 73,
+    "cut": 2,
+    "final": 1,
+    "mode": "stop_drain",
+    "rounds": [
+      {
+        "after": 1,
+        "bits": "01110-1",
+        "old": "absent",
+        "raw": [
+          99,
+          103,
+          104,
+          102,
+          100,
+          null,
+          102
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      }
+    ]
+  },
+  {
+    "ack": 1,
+    "before": 1,
+    "child_exit": 73,
+    "cut": 3,
+    "final": 1,
+    "mode": "stop_drain",
+    "rounds": [
+      {
+        "after": 1,
+        "bits": "01110-1",
+        "old": "absent",
+        "raw": [
+          99,
+          103,
+          104,
+          102,
+          100,
+          null,
+          102
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      }
+    ]
+  },
+  {
+    "ack": 0,
+    "before": 0,
+    "child_exit": 73,
+    "cut": 0,
+    "final": 0,
+    "mode": "stop_cancel",
+    "rounds": [
+      {
+        "after": 0,
+        "bits": "00010-0",
+        "old": "absent",
+        "raw": [
+          99,
+          100,
+          101,
+          102,
+          100,
+          null,
+          99
+        ],
+        "reference": 100,
+        "request": true,
+        "writes": 0
+      }
+    ]
+  },
+  {
+    "ack": 0,
+    "before": 0,
+    "child_exit": 73,
+    "cut": 1,
+    "final": 0,
+    "mode": "stop_cancel",
+    "rounds": [
+      {
+        "after": 0,
+        "bits": "00010-0",
+        "old": "cancel",
+        "raw": [
+          99,
+          100,
+          101,
+          102,
+          100,
+          null,
+          99
+        ],
+        "reference": 100,
+        "request": true,
+        "writes": 0
+      }
+    ]
+  },
+  {
+    "ack": 0,
+    "before": 1,
+    "child_exit": 73,
+    "cut": 2,
+    "final": 1,
+    "mode": "stop_cancel",
+    "rounds": [
+      {
+        "after": 1,
+        "bits": "01110-1",
+        "old": "absent",
+        "raw": [
+          99,
+          103,
+          104,
+          102,
+          100,
+          null,
+          102
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      }
+    ]
+  },
+  {
+    "ack": 1,
+    "before": 1,
+    "child_exit": 73,
+    "cut": 3,
+    "final": 1,
+    "mode": "stop_cancel",
+    "rounds": [
+      {
+        "after": 1,
+        "bits": "01110-1",
+        "old": "absent",
+        "raw": [
+          99,
+          103,
+          104,
+          102,
+          100,
+          null,
+          102
+        ],
+        "reference": 100,
+        "request": false,
+        "writes": 0
+      }
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+Same-host macOS arm64 extracted replay | RCC-Split-Effect.zip | 66dbfb82b0ff063d2afa0d2f81b22a1ae91d52d87bd186c8f751345ad6529004
+python3 -Bu verify.py
+Thu Dec 31 21:50:57 UTC 2026
+Inventory PASS 102
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Matched 55 parent modules, 836 inherited index entries and 80 inherited negative tests.
+Lean checks: 529 including 79 added; 994 explicit; 100 expected rejections
+Finite and SQLite checks: {'grid': {'price_rows': 19440, 'word_rows': 2187, 'histories': 13824, 'rows': 35451, 'six_slot_collisions': 6, 'paid_words': 152, 'lost_words': 57, 'unmodeled_words': 1978, 'disagreements': 0}, 'cuts': {'drain_meter': [1, 1, 1, 1], 'cancel_meter': [1, 1, 1, 1], 'log_only': [1, 2, 2, 1], 'false_barrier': [1, 2, 1, 1], 'rebased': [1, 2, 2, 2], 'two_writers': [2, 1, 1, 1], 'stop_drain': [0, 1, 1, 1], 'stop_cancel': [0, 0, 1, 1]}, 'local_processes': 32, 'rounds': 48}
+Observation languages, changing rounds and two-database process controls matched.
+Viewer payload verified.
+Inventory PASS 102
+PASS: conditional model only. No field certification.
+Thu Dec 31 21:51:36 UTC 2026
+
+node check-viewer.cjs
+PASS 1090 CSS px; 32 interruption cases without overflow; 1,547 deadline and signal settings
+PASS 375 CSS px; 32 interruption cases without overflow; 1,547 deadline and signal settings

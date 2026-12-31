@@ -1,0 +1,65 @@
+{
+  "cuts": {
+    "cancel_meter": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "drain_meter": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "false_barrier": [
+      1,
+      2,
+      1,
+      1
+    ],
+    "log_only": [
+      1,
+      2,
+      2,
+      1
+    ],
+    "rebased": [
+      1,
+      2,
+      2,
+      2
+    ],
+    "stop_cancel": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "stop_drain": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "two_writers": [
+      2,
+      1,
+      1,
+      1
+    ]
+  },
+  "grid": {
+    "disagreements": 0,
+    "histories": 13824,
+    "lost_words": 57,
+    "paid_words": 152,
+    "price_rows": 19440,
+    "rows": 35451,
+    "six_slot_collisions": 6,
+    "unmodeled_words": 1978,
+    "word_rows": 2187
+  },
+  "local_processes": 32,
+  "rounds": 48
+}
