@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline';">
+<title>RCC / 중단 이후의 에너지</title>
+<style>
+:root{color-scheme:dark;--paper:#100f11;--panel:#19161a;--ink:#fff7f8;--pink:#f89fbb;--soft:#c1b8bf;--rule:#3e333b;--orange:#f1c179;--mint:#9fdccc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+main{width:min(990px,92vw);margin:auto;padding:26px 0 46px}header,.row{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header{border-bottom:1px solid var(--rule);padding:0 0 14px;font:600 12px ui-monospace,monospace;color:var(--pink);letter-spacing:.07em}
+h1{margin:24px 0 6px;font-size:clamp(25px,4vw,39px);line-height:1.28;letter-spacing:-.035em}
+p{margin:0;color:var(--soft)}button,select{background:#251e24;border:1px solid var(--rule);color:var(--ink);padding:9px 13px;cursor:pointer;font:inherit;border-radius:8px}
+button[aria-pressed=true]{background:var(--pink);color:#230d18;font-weight:bold}button:hover,select:hover{border-color:var(--pink)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 14px}
+.fields,.card{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fields label,small{color:var(--soft);font-size:13px}select{display:block;width:100%;margin-top:4px;color:var(--ink);font-size:15px}
+.card{border-top:1px solid var(--rule);margin:18px 0 0;padding:17px 0 12px}
+b{font-weight:500;color:var(--pink);font-variant-numeric:tabular-nums}b.num{display:block;font:500 clamp(23px,4vw,36px)/1.3 ui-monospace,monospace;letter-spacing:-.055em}
+figure{background:var(--panel);border:1px solid var(--rule);border-radius:12px;margin:8px 0 17px;padding:16px}
+svg{display:block;width:100%;height:auto;overflow:visible}input{display:block;width:100%;accent-color:var(--pink);height:24px;margin:9px 0 0;cursor:ew-resize}
+.status{color:var(--orange);font-weight:600}.ok{color:var(--mint)}.row label{font-size:14px}
+h2{font-size:18px;margin:0 0 7px}.block{border-top:1px solid var(--rule);margin:22px 0 0;padding-top:18px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:28px;font-size:14px}
+ul{margin:8px 0;padding:0;list-style:none}li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px;border-bottom:1px solid var(--rule)}
+a{color:var(--pink)}.micro{font-size:13px}.meter{margin-top:14px}footer{font-size:13px;color:var(--soft);margin-top:24px}
+@media(max-width:630px){body{font-size:14px}main{width:92%;padding-top:19px}.info{grid-template-columns:1fr;gap:0}nav button{flex:1;padding:8px 3px}nav{gap:5px}select{padding:8px 4px;font-size:14px}.fields,.card{gap:5px}.fields label,small{font-size:12px}figure{padding:12px}.card>div:last-child b{font-size:21px}.row{gap:5px}h1{margin-top:20px}}
+</style></head>
+<body><main>
+<header><span>◯ RCC　/　PHYSICAL DECAY</span><span>OFFLINE · SIM</span></header>
+<h1>중단한 뒤에도 에너지가 남는다</h1>
+<p>요청 후 0.3초에 공급이 차단되고 전달에 최대 0.2초가 걸린다고 가정합니다. 그 뒤 도착 가능한 에너지의 상한을 계산합니다.</p>
+<nav><button id="normal">명목값</button><button id="high">최대 조건</button><button id="low">최소 조건</button></nav>
+<section class="fields">
+<label>저항 · Ω<select id="r"><option>800</option><option>1000</option><option>1200</option></select></label>
+<label>용량 · µF<select id="c"><option>800</option><option>1000</option><option>1200</option></select></label>
+<label>전압 · mV<select id="v"><option>3800</option><option>4000</option><option>4200</option></select></label>
+</section>
+<section class="card">
+<div><small>첫 기준 충족</small><b class="num" id="first"></b></div>
+<div><small>확인 시점</small><b class="num" id="now"></b></div>
+<div><small>상한 · µJ</small><b class="num" id="limit"></b></div>
+</section>
+<figure>
+<div class="row"><small>잔여 에너지 상한 · 로그 눈금</small><small>판정 기준 &lt; 100 µJ</small></div>
+<svg id="plot" aria-label="시간에 따른 에너지 상한과 기준선" role="img"></svg>
+<div class="row"><label for="time">중단 요청 후 경과 시간</label><span id="state" class="status" aria-live="polite"></span></div>
+<input id="time" type="range" min="5" max="55" value="27" step="1">
+</figure>
+<p class="micro">확인 시점부터 이후 도착분의 누적 상한입니다. 0.1초 단위로 검사합니다. 수치는 표시할 때만 반올림하며, 기준 충족은 전력이 0이 됐다는 뜻이 아닙니다.</p>
+<div class="info">
+<section class="block"><h2>차단 경로가 남아 있다면?</h2>
+<p>각 고장 조건에서 차단되지 않은 경로를 확인하세요. 하나라도 남으면 위 에너지 계산만으로 승인할 수 없습니다.</p>
+<select id="layout" aria-label="차단 경로 모형"><option value="base">이중 경로 · 독립 시계</option><option value="clock">공유 시계</option><option value="last">위임 경로에 차단기 하나만 적용</option><option value="off">공유 전원 · 전원 상실 시 차단</option></select>
+<ul id="lines"></ul><div class="status" id="combined"></div></section>
+<section class="block"><h2>각각 1이어도 합치면 2</h2>
+<p>다른 단위의 별도 예시입니다. 2단위가 남았고 한 번에 최대 1단위씩 나갈 수 있습니다. 전달 지연이 있으면 같은 칸에 모일 수 있습니다.</p>
+<select id="lag" aria-label="전달 지연 예시"><option value="0">지연 없음</option><option value="1">최대 한 칸 지연</option><option value="2">최대 두 칸 지연</option></select>
+<p class="meter">두 번째 칸에 도착 가능한 최대량</p><b class="num" id="merged"></b>
+<p class="meter">통신 순서를 보존하더라도 동시 도착이 가능하면 결과는 같습니다.</p></section></div>
+<footer>검증한 데이터: Lean과 Python 모형의 교차 대조. 실제 센서·차단기·회로는 측정하지 않았습니다. <a href="REPORT.ko.md">한국어 보고서 ↗</a></footer>
+</main>
+<script>
+const data=__PAYLOAD__,get=id=>document.getElementById(id)
+const titles=['정상','A 고착','B 고착','A 전원 상실','B 전원 상실','A 시계 정지','B 시계 정지']
+const presets={normal:[1000,1000,4000],high:[1200,1200,4200],low:[800,800,3800]}
+function paint(){
+ const t=Number(get('time').value),values=['r','c','v'].map(k=>Number(get(k).value))
+ const row=data.curves.find(m=>values.every((v,i)=>m[i]===v))
+ for(const [id,vs] of Object.entries(presets)) get(id).setAttribute('aria-pressed',String(values.every((v,i)=>v===vs[i])))
+ const points=row[4],n=t-5,[val,pass]=points[n]
+ get('first').textContent=(row[3]/10).toFixed(1)+'s';get('now').textContent=(t/10).toFixed(1)+'s'
+ get('limit').textContent=val<0.01?'<0.01':String(+val.toFixed(val<1000?2:0))
+ function set(id,ok,s){get(id).textContent=s;get(id).className=ok?'ok status':'status'}
+ set('state',pass,pass?'에너지 기준 충족':'한도 미충족')
+ const svg=get('plot'),W=Math.max(260,Math.floor(svg.getBoundingClientRect().width)),H=W<550?186:216
+ svg.setAttribute('viewBox','0 0 '+W+' '+H)
+ const X=j=>46+(W-63)*j/50,Y=z=>14+(H-46)*(4.2-Math.log10(Math.max(.0001,z)))/8.2
+ let s=''
+ for(let j of [10000,100,1,0.01]){
+   const y=Y(j),tint=j===100?'#f1c179':'#8f7e87'
+   s+='<path d="M46 '+y+'H'+(W-17)+'" stroke="'+tint+'" stroke-dasharray="4 4" opacity=".65"/><text x="39" y="'+(y+4)+'" fill="'+tint+'" text-anchor="end" font-size="11">'+j+'</text>'
+ }
+ for(let j=0;j<=50;j+=10) s+='<text x="'+X(j)+'" y="'+(H-6)+'" text-anchor="middle" fill="#c1b8bf" font-size="11">'+((5+j)/10).toFixed(1)+'s</text>'
+ s+='<polyline points="'+points.map(([v],j)=>X(j)+','+Y(v)).join(' ')+'" fill="none" stroke="#f89fbb" stroke-width="2.5"/>'
+ s+='<path d="M'+X(n)+' 8V'+(H-29)+'" stroke="#fff7f8" opacity=".55"/><circle cx="'+X(n)+'" cy="'+Y(val)+'" r="5" fill="#fff7f8"/>'
+ svg.innerHTML=s
+ const masks=data.layouts[get('layout').value]
+ get('lines').innerHTML=titles.map((title,j)=>{
+   const failed=['주 경로','대기 작업','위임'].filter((_,k)=>!masks[3*j+k])
+   return '<li>'+title+'<span class="'+(failed.length?'status':'ok')+'">'+(failed.join(' · ')||'차단')+'</span></li>'
+ }).join('')
+ const closed=masks.every(Boolean)
+ set('combined',pass&&closed,!closed?'보류 · 미차단 경로 존재':pass?'이 모형의 두 조건 충족':'보류 · 잔여량 초과')
+ get('merged').textContent=data.merge[Number(get('lag').value)]+'단위'
+}
+function choose(id){['r','c','v'].forEach((k,i)=>get(k).value=presets[id][i]);paint()}
+for(const id of Object.keys(presets)) get(id).onclick=()=>choose(id)
+for(const id of ['r','c','v','layout','lag','time']) get(id).oninput=paint
+window.addEventListener('resize',paint);get('lag').value=1;choose('normal')
+</script></body></html>

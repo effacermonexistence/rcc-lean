@@ -1,0 +1,170 @@
+Drain.bound (s : Drain.Law) (r : Drain.Run s) (t : Nat) : r.stock t ≤ Drain.idle s t
+Drain.marginal (s : Drain.Law) (t x y n : Nat) (h : x ≤ y) :
+  Drain.peak s t x n ≤ Drain.peak s t y n ∧ Drain.peak s t y n + x ≤ Drain.peak s t x n + y
+Drain.spend (s : Drain.Law) (t x a n : Nat) (fund : a ≤ x) (lim : a ≤ s.cap t) :
+  a + Drain.peak s (t + 1) (s.next t (x - a)) n ≤ Drain.peak s t x (n + 1)
+Drain.upper (s : Drain.Law) (r : Drain.Run s) (t n : Nat) : Drain.span r.use t n ≤ Drain.peak s t (r.stock t) n
+Drain.waits (s : Drain.Law) (start t : Nat) (le : t ≤ start) : Drain.fill s start t = Drain.idle s t
+Drain.realizes (s : Drain.Law) (start t n : Nat) (h : start ≤ t) :
+  Drain.span (Drain.greedy s start).use t n = Drain.peak s t (Drain.fill s start t) n
+Drain.attainable (s : Drain.Law) (t n : Nat) : Drain.span (Drain.greedy s t).use t n = Drain.worst s t n
+Drain.ceiling (s : Drain.Law) (r : Drain.Run s) (t n : Nat) : Drain.span r.use t n ≤ Drain.worst s t n
+Drain.exact (s : Drain.Law) (t n k : Nat) : (∀ (r : Drain.Run s), Drain.span r.use t n ≤ k) ↔ Drain.worst s t n ≤ k
+Drain.quietIff (s : Drain.Law) (d threshold : Nat) :
+  (∀ (r : Drain.Run s) (t : Nat), d ≤ t → r.use t < threshold) ↔
+    ∀ (t : Nat), d ≤ t → min (s.cap t) (Drain.idle s t) < threshold
+Arrival.concat (f : Nat → Nat) (t n m : Nat) : Drain.span f t (n + m) = Drain.span f t n + Drain.span f (t + n) m
+Arrival.compare (f g : Nat → Nat) (t n : Nat) (h : ∀ (i : Nat), t ≤ i → i < t + n → f i ≤ g i) :
+  Drain.span f t n ≤ Drain.span g t n
+Arrival.before {lag : Nat} (f : Nat → Nat) (a : Arrival.Travel lag) (s w t n : Nat) (h : t + n ≤ s - lag) :
+  Drain.span (Arrival.counted f a s w) t n = 0
+Arrival.trim {lag : Nat} (f : Nat → Nat) (a : Arrival.Travel lag) (s w : Nat) :
+  Arrival.impact f a s w = Drain.span (Arrival.counted f a s w) (Arrival.earliest s lag) (Arrival.extent s w lag)
+Arrival.limit {lag : Nat} (f : Nat → Nat) (a : Arrival.Travel lag) (s w : Nat) :
+  Arrival.impact f a s w ≤ Drain.span f (Arrival.earliest s lag) (Arrival.extent s w lag)
+Arrival.ordered (s lag : Nat) : Arrival.fifo (Arrival.align s lag)
+Arrival.aligned (f : Nat → Nat) (s w lag : Nat) (pos : 0 < w) :
+  Arrival.impact f (Arrival.align s lag) s w = Drain.span f (Arrival.earliest s lag) (Arrival.extent s w lag)
+Arrival.boundWindow {lag : Nat} (p : Drain.Law) (r : Drain.Run p) (a : Arrival.Travel lag) (s w : Nat) :
+  Arrival.impact r.use a s w ≤ Arrival.risk p s w lag
+Arrival.maximal (p : Drain.Law) (s w lag : Nat) (pos : 0 < w) :
+  Arrival.impact (Drain.greedy p (Arrival.earliest s lag)).use (Arrival.align s lag) s w = Arrival.risk p s w lag
+Arrival.exactFIFO (p : Drain.Law) (s w lag k : Nat) (pos : 0 < w) :
+  (∀ (r : Drain.Run p) (a : Arrival.Travel lag), Arrival.fifo a → Arrival.impact r.use a s w ≤ k) ↔
+    Arrival.risk p s w lag ≤ k
+Arrival.exactAny (p : Drain.Law) (s w lag k : Nat) (pos : 0 < w) :
+  (∀ (r : Drain.Run p) (a : Arrival.Travel lag), Arrival.impact r.use a s w ≤ k) ↔ Arrival.risk p s w lag ≤ k
+Arrival.sliding (p : Drain.Law) (d w lag k : Nat) (pos : 0 < w) :
+  (∀ (r : Drain.Run p) (a : Arrival.Travel lag) (s : Nat), d ≤ s → Arrival.impact r.use a s w ≤ k) ↔
+    ∀ (s : Nat), d ≤ s → Arrival.risk p s w lag ≤ k
+Tail.decreasing {p : Drain.Law} (b : Tail.noFeed p) (r : Drain.Run p) (t n : Nat) :
+  Drain.span r.use t n + r.stock (t + n) ≤ r.stock t
+Tail.remaining {lag : Nat} {p : Drain.Law} (b : Tail.noFeed p) (r : Drain.Run p) (a : Arrival.Travel lag) (s w : Nat) :
+  Arrival.impact r.use a s w ≤ Drain.idle p (s - lag)
+Tail.linear (e c r t : Nat) : Drain.idle (Tail.passive e c r) t = e - t * r
+Tail.noInput (e c r : Nat) : Tail.noFeed (Tail.passive e c r)
+Tail.pulse (e c r t h : Nat) :
+  (∀ (a : Drain.Run (Tail.passive e c r)) (i : Nat), t ≤ i → a.use i < h) ↔ min c (e - t * r) < h
+Tail.burst (e c r s w lag : Nat) (wide : e ≤ c) (pos : 0 < w) :
+  Arrival.risk (Tail.passive e c r) s w lag = e - (s - lag) * r
+Tail.tailBudget (e c r d lag k : Nat) (wide : e ≤ c) :
+  (∀ (a : Drain.Run (Tail.passive e c r)) (b : Arrival.Travel lag) (s : Nat),
+      d ≤ s → ∀ (w : Nat), Arrival.impact a.use b s w ≤ k) ↔
+    e ≤ k + (d - lag) * r
+Tail.silence (e c r d lag : Nat) :
+  (∀ (a : Drain.Run (Tail.passive e c r)) (b : Arrival.Travel lag) (s : Nat),
+      d ≤ s → ∀ (w : Nat), Arrival.impact a.use b s w = 0) ↔
+    c = 0 ∨ e ≤ (d - lag) * r
+Geometric.closed (g : Geometric.Law) (r : Geometric.Run g) (t : Nat) : r.energy t ≤ g.first * g.p ^ t
+Geometric.sumBound (g : Geometric.Law) (r : Geometric.Run g) (t n : Nat) :
+  Geometric.total g.q r.draw t n + r.energy (t + n) ≤ r.energy t * g.q ^ n
+Geometric.tail (g : Geometric.Law) (r : Geometric.Run g) (t n : Nat) :
+  Geometric.total g.q r.draw t n ≤ g.first * g.p ^ t * g.q ^ n
+Geometric.cutoff (g : Geometric.Law) (d h : Nat) : Geometric.below g d h ↔ g.first * g.p ^ d < h * g.q ^ d
+Geometric.alwaysPositive (g : Geometric.Law) (nonzero : 0 < g.first) (keeps : 0 < g.p) (d : Nat) : ∃ r, 0 < r.draw d
+Geometric.staysBelow (g : Geometric.Law) (d h t : Nat) (hit : Geometric.below g d h) (later : d ≤ t) :
+  Geometric.below g t h
+Geometric.compare (q : Nat) (u v : Nat → Nat) (t n : Nat) (h : ∀ (i : Nat), u i ≤ v i) :
+  Geometric.total q u t n ≤ Geometric.total q v t n
+Geometric.terminal (g : Geometric.Law) (d lag h : Nat) :
+  (∀ (r : Geometric.Run g) (a : Arrival.Travel lag) (n : Nat),
+      Geometric.total g.q (Geometric.gated g r d a) (d - lag) n < h * g.q ^ (d - lag + n)) ↔
+    g.first * g.p ^ (d - lag) < h * g.q ^ (d - lag)
+Geometric.tooEarly (lag d : Nat) (a : Arrival.Travel lag) (j : Nat) (before : j < d - lag) : a.atTime j < d
+DischargeBridge.isolated {P B F : Type} {board : Trip.Board P B F} {feed : Nat → Nat} {cut : Nat}
+  (cover : Trip.covered board cut) (site : DischargeBridge.fedBy board feed) (t : Nat) : cut ≤ t → feed t = 0
+DischargeBridge.capped {initial cap rate burn : Nat} {feed : Nat → Nat}
+  (r : Drain.Run (DischargeBridge.system initial cap rate burn feed)) (fits : initial ≤ cap) (t : Nat) : r.stock t ≤ cap
+DischargeBridge.sustained {P B F : Type} {initial cap rate burn cut : Nat} {feed : Nat → Nat} {board : Trip.Board P B F}
+  (cover : Trip.covered board cut) (site : DischargeBridge.fedBy board feed)
+  (r : Drain.Run (DischargeBridge.system initial cap rate burn feed)) (fits : initial ≤ cap) (drain lag : Nat)
+  (empties : cap ≤ drain * burn) (outcome : Nat → Prop)
+  (related : ∀ (t : Nat), outcome t → ∃ i, 0 < r.use i ∧ i ≤ t ∧ t ≤ i + lag) :
+  Finality.TimeSafe 0 (cut + drain + lag) outcome
+DischargeBridge.pays (loss start : Nat) : Transient.Bounded (DischargeBridge.edge loss) start start
+DischargeBridge.immediate (loss start : Nat) : CountTransfer.postStop (DischargeBridge.edge loss) start ↔ start = 0
+DischargeBridge.nontrivial : (∃ r, r.use 2 = 2) ∧ ∀ (r : Drain.Run (Tail.passive 6 2 2)) (i : Nat), 3 ≤ i → r.use i < 1
+DecayCases.coalesces :
+  (∀ (r : Drain.Run DecayCases.merge) (t : Nat), r.use t < 2) ∧
+    (∀ (r : Drain.Run DecayCases.merge) (a : Arrival.Travel 0), Arrival.impact r.use a 1 1 ≤ 1) ∧
+      ∃ r a, Arrival.fifo a ∧ Arrival.impact r.use a 1 1 = 2
+DecayCases.retained :
+  (∀ (r : Drain.Run (Tail.passive 1 1 0)) (n : Nat), Drain.span r.use 0 n ≤ 1) ∧ ∀ (d : Nat), ∃ r, r.use d = 1
+DecayCases.refeed (t : Nat) :
+  (∀ (i : Nat), i < t → Drain.idle (DecayCases.rebound t) i = 0) ∧
+    (Drain.greedy (DecayCases.rebound t) (t + 1)).use (t + 1) = 1
+DecayCases.amplification :
+  1 + DecayCases.double (1 - 1) < 0 + DecayCases.double (1 - 0) ∧
+    ¬∀ (x y : Nat), x ≤ y → DecayCases.double y + x ≤ DecayCases.double x + y
+DecayCases.suppresses :
+  DecayCases.inhibit 1 < DecayCases.inhibit 0 ∧ ¬∀ (x y : Nat), x ≤ y → DecayCases.inhibit x ≤ DecayCases.inhibit y
+DecayCases.coupling :
+  (∀ (b : Bool), Drain.span (DecayCases.separate b) 0 2 = 1) ∧
+    Drain.span (fun t => max (DecayCases.separate false t) (DecayCases.separate true t)) 0 2 = 2
+DecayCases.duplicate : 1 ≤ 1 ∧ ¬1 + 1 ≤ 1
+EnergyGate.condition (g : Geometric.Law) (c d lag h : Nat) :
+  EnergyGate.tailSafe g c d lag h ↔ g.first * g.p ^ (d - c - lag) < h * g.q ^ (d - c - lag)
+EnergyGate.combined {P B F : Type} (board : Trip.Board P B F) (c lag d : Nat) (g : Geometric.Law) (h : Nat)
+  (time : c + lag ≤ d) :
+  EnergyGate.routed board c lag d g h ↔ Trip.covered board c ∧ g.first * g.p ^ (d - c - lag) < h * g.q ^ (d - c - lag)
+EnergyGate.physical {P B F : Type} (board : Trip.Board P B F) (c lag d : Nat) (g : Geometric.Law) (h : Nat)
+  (safe : EnergyGate.routed board c lag d g h) (r : Geometric.Run g) (a : Arrival.Travel lag) (bad : Nat → Prop)
+  (cause :
+    ∀ (t : Nat),
+      bad t →
+        (∃ f p j, Trip.openPath board f p j ∧ j ≤ t ∧ t ≤ j + lag) ∨
+          ∃ n, h * g.q ^ (d - c - lag + n) ≤ Geometric.total g.q (Geometric.gated g r (d - c) a) (d - c - lag) n) :
+  Finality.TimeSafe 0 d bad
+EnergyGate.sufficient : EnergyGate.tailSafe EnergyGate.exampleStore 3 27 2 100
+EnergyGate.earlier : ¬EnergyGate.tailSafe EnergyGate.exampleStore 3 26 2 100
+EnergyGate.first (d : Nat) : EnergyGate.tailSafe EnergyGate.exampleStore 3 d 2 100 ↔ 27 ≤ d
+EnergyGate.neverZero (d : Nat) : ∃ r, 0 < r.draw d
+FaultJoin.full (s : Pair.Layout) (d : Nat) (post : 5 ≤ d) :
+  EnergyGate.routed (Pair.model s) 3 2 d EnergyGate.exampleStore 100 ↔
+    (s.backlog = Pair.Tail.both ∧
+        s.delegated = Pair.Tail.both ∧
+          s.a ≤ 3 ∧ s.b ≤ 3 ∧ s.separateClock = true ∧ (s.separatePower = true ∨ s.lossOff = true)) ∧
+      27 ≤ d
+FaultJoin.ok : EnergyGate.routed (Pair.model FaultJoin.layout) 3 2 27 EnergyGate.exampleStore 100
+FaultJoin.lostClock :
+  ¬EnergyGate.routed
+      (Pair.model
+        (let __src := FaultJoin.layout;
+        { separatePower := __src.separatePower, separateClock := false, lossOff := __src.lossOff,
+          backlog := __src.backlog, delegated := __src.delegated, a := __src.a, b := __src.b }))
+      3 2 27 EnergyGate.exampleStore 100
+FaultJoin.bypass :
+  ¬EnergyGate.routed
+      (Pair.model
+        (let __src := FaultJoin.layout;
+        { separatePower := __src.separatePower, separateClock := __src.separateClock, lossOff := __src.lossOff,
+          backlog := __src.backlog, delegated := Pair.Tail.last, a := __src.a, b := __src.b }))
+      3 2 27 EnergyGate.exampleStore 100
+FaultJoin.unsafeTime : ¬EnergyGate.routed (Pair.model FaultJoin.layout) 3 2 26 EnergyGate.exampleStore 100
+FaultJoin.sumFail : 8000 * 375 ^ 22 < 100 * 458 ^ 22 ∧ ¬(8000 + 8000) * 375 ^ 22 < 100 * 458 ^ 22
+FaultJoin.refineBound {a b p k q w h H : Nat} (level : a ≤ b) (ratio : p ≤ k) (margin : h ≤ H)
+  (safe : FaultJoin.test b k q w h = true) : FaultJoin.test a p q w H = true
+FaultJoin.boundaries :
+  FaultJoin.test 8000 375 458 21 100 = false ∧
+    FaultJoin.test 8000 375 458 22 100 = true ∧
+      FaultJoin.test 8000 5 6 24 100 = false ∧
+        FaultJoin.test 8000 5 6 25 100 = true ∧ FaultJoin.test 100 1 1 20 100 = false
+ParameterBox.compare (g u : Geometric.Law) (d h : Nat) (within : ParameterBox.contained g u)
+  (ok : Geometric.below u d h) : Geometric.below g d h
+ParameterBox.harder (g u : Geometric.Law) (c l C L d h : Nat) (within : ParameterBox.contained g u) (bc : c ≤ C)
+  (bl : l ≤ L) (ok : EnergyGate.tailSafe u C d L h) : EnergyGate.tailSafe g c d l h
+ParameterBox.rectangle (u : Geometric.Law) (C L d h : Nat) :
+  (∀ (g : Geometric.Law), ParameterBox.contained g u → ∀ (c l : Nat), c ≤ C → l ≤ L → EnergyGate.tailSafe g c d l h) ↔
+    EnergyGate.tailSafe u C d L h
+ParameterBox.boxIff (d : Nat) :
+  (∀ (g : Geometric.Law),
+      ParameterBox.contained g ParameterBox.corner → ∀ (c l : Nat), c ≤ 3 → l ≤ 2 → EnergyGate.tailSafe g c d l 100) ↔
+    39 ≤ d
+ParameterBox.boardIff (s : Pair.Layout) (d : Nat) (ok : 5 ≤ d) :
+  (∀ (g : Geometric.Law), ParameterBox.contained g ParameterBox.corner → EnergyGate.routed (Pair.model s) 3 2 d g 100) ↔
+    Trip.covered (Pair.model s) 3 ∧ 39 ≤ d
+ParameterBox.witness :
+  EnergyGate.tailSafe EnergyGate.exampleStore 3 27 2 100 ∧ ¬EnergyGate.tailSafe ParameterBox.corner 3 27 2 100
+ParameterBox.strictSubset :
+  ParameterBox.contained EnergyGate.exampleStore ParameterBox.corner ∧
+    27 < 39 ∧ EnergyGate.tailSafe EnergyGate.exampleStore 3 27 2 100

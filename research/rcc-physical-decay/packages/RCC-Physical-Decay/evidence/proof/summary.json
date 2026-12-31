@@ -1,0 +1,64 @@
+{
+  "field": "HOLD: finite simulation and conditional proofs; no physical device or clock testing",
+  "finite": {
+    "board": {
+      "by_mode": {
+        "3": 16,
+        "6": 16,
+        "7": 16
+      },
+      "disagreements": 0,
+      "layouts": 1800,
+      "passed": 48,
+      "world_route_checks": 37800
+    },
+    "delivery": {
+      "disagreements": 0,
+      "lag_positive": 23328,
+      "largest_underestimate": 5,
+      "rows": 34992,
+      "underestimated_if_lag_ignored": 6892
+    },
+    "retention": {
+      "above_nominal": 11,
+      "corners": 27,
+      "disagreements": 0,
+      "earliest": 18,
+      "latest": {
+        "C_uF": 1200,
+        "R_ohm": 1200,
+        "V_mV": 4200,
+        "certified_drain_slots": 34,
+        "denominator": 321641,
+        "ideal_drain_slots": 34,
+        "initial_uJ": "10584",
+        "numerator": 279936,
+        "total_slots": 39
+      },
+      "nominal": {
+        "C_uF": 1000,
+        "R_ohm": 1000,
+        "V_mV": 4000,
+        "certified_drain_slots": 22,
+        "denominator": 458,
+        "ideal_drain_slots": 22,
+        "initial_uJ": "8000",
+        "numerator": 375,
+        "total_slots": 27
+      },
+      "rows": 1377
+    }
+  },
+  "formal": {
+    "added_explicit": 117,
+    "dependency_sha": "bf60f819023bacf8275b34a6992d26adef3b90e76cd7865283230328def7dc7e",
+    "disallowed_dependencies": 0,
+    "explicit": 1424,
+    "negative_controls": 67,
+    "new_modules": 9,
+    "new_theorems": 74,
+    "proof_modules": 91,
+    "single_source_sha": "60e7dfa08dd1c92af972575fcc4b504a9b95f735a75785ab0e039a83f89c055e",
+    "theorems": 714
+  }
+}

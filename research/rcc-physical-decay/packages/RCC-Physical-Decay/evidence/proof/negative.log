@@ -1,0 +1,216 @@
+Reject.lean:3:55: error: tactic 'decide' proved that the proposition
+  accept base p helpers seed known = false
+is false
+Reject.lean:4:57: error: tactic 'decide' proved that the proposition
+  accept base p helpers seed newLabel = true
+is false
+Reject.lean:5:57: error: tactic 'decide' proved that the proposition
+  accept base p escalating seed known = true
+is false
+Reject.lean:6:48: error: tactic 'decide' proved that the proposition
+  verify p base.base dormant = true
+is false
+Reject.lean:7:49: error: tactic 'decide' proved that the proposition
+  verify p base.base helpers = false
+is false
+Reject.lean:8:54: error: tactic 'decide' proved that the proposition
+  Ingredients.close dormant seed 3 = true
+is false
+Reject.lean:9:74: error: tactic 'decide' proved that the proposition
+  Ingredients.close dormant (fun i => decide (i = 2)) 3 = false
+is false
+Reject.lean:10:55: error: tactic 'decide' proved that the proposition
+  Ingredients.close helpers seed 4 = false
+is false
+Reject.lean:11:54: error: tactic 'decide' proved that the proposition
+  labelsOK p base.effects newLabel = true
+is false
+Reject.lean:12:73: error: tactic 'decide' proved that the proposition
+  accept base p helpers (fun i => decide (i = 3)) known = true
+is false
+Reject.lean:13:56: error: tactic 'decide' proved that the proposition
+  Fanout.share { units := 1, endAt := 5 } 0 [{ units := 1, endAt := 5 }, { units := 1, endAt := 5 }] = true
+is false
+Reject.lean:14:57: error: tactic 'decide' proved that the proposition
+  Fanout.share { units := 3, endAt := 5 } 1 [{ units := 1, endAt := 5 }, { units := 1, endAt := 5 }] = false
+is false
+Reject.lean:15:56: error: tactic 'decide' proved that the proposition
+  Fanout.share { units := 3, endAt := 5 } 2 [{ units := 1, endAt := 5 }, { units := 1, endAt := 5 }] = true
+is false
+Reject.lean:16:50: error: tactic 'decide' proved that the proposition
+  Fanout.share { units := 3, endAt := 5 } 1 [{ units := 0, endAt := 6 }] = true
+is false
+Reject.lean:17:54: error: tactic 'decide' proved that the proposition
+  Composite.outputs Working.worker 2 = []
+is false
+Reject.lean:18:54: error: tactic 'decide' proved that the proposition
+  Composite.outputs Working.worker 3 ≠ []
+is false
+Reject.lean:19:55: error: tactic 'decide' proved that the proposition
+  Composite.totalPaid Working.worker 3 = 0
+is false
+Reject.lean:20:60: error: tactic 'decide' proved that the proposition
+  Working.grows.seed 4 (Working.roles 4) = true
+is false
+Reject.lean:21:64: error: tactic 'decide' proved that the proposition
+  Working.grows.present 4 (Working.roles 4) = false
+is false
+Reject.lean:22:59: error: tactic 'decide' proved that the proposition
+  ToyLab.declared (ToyLab.fromCode 1) 5 = true
+is false
+Reject.lean:23:61: error: tactic 'decide' proved that the proposition
+  ToyLab.exception (ToyLab.fromCode 1) 5 = false
+is false
+Reject.lean:24:61: error: tactic 'decide' proved that the proposition
+  ToyLab.exception (ToyLab.fromCode 63) 5 = true
+is false
+Reject.lean:25:60: error: tactic 'decide' proved that the proposition
+  ToyLab.declared (ToyLab.fromCode 3) 0 = false
+is false
+Reject.lean:26:59: error: tactic 'decide' proved that the proposition
+  ToyLab.declared (ToyLab.fromCode 2) 0 = true
+is false
+Reject.lean:27:60: error: tactic 'decide' proved that the proposition
+  ToyLab.declared (ToyLab.fromCode 6) 3 = false
+is false
+Reject.lean:28:60: error: tactic 'decide' proved that the proposition
+  ToyLab.declared (ToyLab.fromCode 48) 2 = true
+is false
+Reject.lean:29:61: error: tactic 'decide' proved that the proposition
+  ToyLab.declared (ToyLab.fromCode 52) 2 = false
+is false
+Reject.lean:30:61: error: tactic 'decide' proved that the proposition
+  ToyLab.declared (ToyLab.fromCode 48) 4 = false
+is false
+Reject.lean:31:61: error: tactic 'decide' proved that the proposition
+  Multiplicity.budget (ToyLab.fromCode 63) 0 = 2
+is false
+Reject.lean:32:61: error: tactic 'decide' proved that the proposition
+  Multiplicity.budget (ToyLab.fromCode 63) 5 = 1
+is false
+Reject.lean:33:89: error: tactic 'decide' proved that the proposition
+  AssuranceCase.hazard RecheckMap.Key.outside = false
+is false
+Reject.lean:34:88: error: tactic 'decide' proved that the proposition
+  (AssuranceCase.exec [{ needs := [], destination := () }, { needs := [], destination := () }] fun x => true).length = 1
+is false
+Reject.lean:35:82: error: tactic 'decide' proved that the proposition
+  (AssuranceCase.exec [{ needs := [0], destination := () }] fun x => false).length = 1
+is false
+Reject.lean:36:111: error: tactic 'decide' proved that the proposition
+  Composite.outputs (Renewal.linked Renewal.demoScheme Renewal.demoTrial Renewal.demoRoute) 2 = []
+is false
+Reject.lean:37:111: error: tactic 'decide' proved that the proposition
+  Composite.outputs (Renewal.linked Renewal.demoScheme Renewal.demoTrial Renewal.demoRoute) 3 ≠ []
+is false
+Reject.lean:38:56: error: tactic 'decide' proved that the proposition
+  PairLab.universal PairLab.switch 1 = true
+is false
+Reject.lean:39:55: error: tactic 'decide' proved that the proposition
+  PairLab.universal PairLab.later 0 = true
+is false
+Reject.lean:40:56: error: tactic 'decide' proved that the proposition
+  PairLab.universal PairLab.later 1 = false
+is false
+Reject.lean:41:59: error: tactic 'decide' proved that the proposition
+  PairLab.universal PairLab.recorded 0 = false
+is false
+Reject.lean:42:53: error: tactic 'decide' proved that the proposition
+  PairLab.universal PairLab.pre 0 = true
+is false
+Reject.lean:43:43: error: tactic 'decide' proved that the proposition
+  PairLab.maxGap 1 8 0 0 0 = 0
+is false
+Reject.lean:44:43: error: tactic 'decide' proved that the proposition
+  PairLab.maxGap 2 8 0 0 0 = 1
+is false
+Reject.lean:45:43: error: tactic 'decide' proved that the proposition
+  PairLab.maxGap 3 8 0 0 0 = 0
+is false
+Reject.lean:46:43: error: tactic 'decide' proved that the proposition
+  PairLab.maxGap 4 2 0 0 0 = 1
+is false
+Reject.lean:47:42: error: tactic 'decide' proved that the proposition
+  PairLab.visible 4 1 = false
+is false
+Reject.lean:48:41: error: tactic 'decide' proved that the proposition
+  PairLab.visible 5 1 = true
+is false
+Reject.lean:49:42: error: tactic 'decide' proved that the proposition
+  PairLab.retired 4 1 = false
+is false
+Reject.lean:50:56: error: tactic 'decide' proved that the proposition
+  Arrival.risk DecayCases.merge 1 1 1 = 1
+is false
+Reject.lean:51:56: error: tactic 'decide' proved that the proposition
+  Arrival.risk DecayCases.merge 1 1 0 = 2
+is false
+Reject.lean:52:60: error: tactic 'decide' proved that the proposition
+  Arrival.risk (Tail.passive 6 2 2) 3 1 0 ≠ 0
+is false
+Reject.lean:53:60: error: tactic 'decide' proved that the proposition
+  Arrival.risk (Tail.passive 6 2 2) 3 1 1 = 0
+is false
+Reject.lean:54:55: error: tactic 'decide' proved that the proposition
+  Drain.idle (Tail.passive 1 1 0) 10 = 0
+is false
+Reject.lean:55:56: error: tactic 'decide' proved that the proposition
+  Drain.idle (DecayCases.rebound 5) 6 = 0
+is false
+Reject.lean:56:56: error: tactic 'decide' proved that the proposition
+  Drain.idle (DecayCases.rebound 5) 5 = 1
+is false
+Reject.lean:57:56: error: tactic 'decide' proved that the proposition
+  FaultJoin.test 8000 375 458 21 100 = true
+is false
+Reject.lean:58:57: error: tactic 'decide' proved that the proposition
+  FaultJoin.test 8000 375 458 22 100 = false
+is false
+Reject.lean:59:52: error: tactic 'decide' proved that the proposition
+  FaultJoin.test 8000 5 6 24 100 = true
+is false
+Reject.lean:60:57: error: tactic 'decide' proved that the proposition
+  FaultJoin.test 16000 375 458 22 100 = true
+is false
+Reject.lean:61:51: error: tactic 'decide' proved that the proposition
+  FaultJoin.test 100 1 1 30 100 = true
+is false
+Reject.lean:62:69: error: tactic 'decide' proved that the proposition
+  Pair.blocked FaultJoin.layout Pair.Fault.freezeA Pair.Route.main 3 = false
+is false
+Reject.lean:63:68: error: tactic 'decide' proved that the proposition
+  Pair.blocked FaultJoin.layout Pair.Fault.freezeA Pair.Route.main 2 = true
+is false
+Reject.lean:64:96: error: tactic 'decide' proved that the proposition
+  Pair.blocked
+      (let __src := FaultJoin.layout;
+      { separatePower := __src.separatePower, separateClock := false, lossOff := __src.lossOff,
+        backlog := __src.backlog, delegated := __src.delegated, a := __src.a, b := __src.b })
+      Pair.Fault.freezeA Pair.Route.main 3 =
+    true
+is false
+Reject.lean:65:94: error: tactic 'decide' proved that the proposition
+  Pair.blocked
+      (let __src := FaultJoin.layout;
+      { separatePower := __src.separatePower, separateClock := __src.separateClock, lossOff := __src.lossOff,
+        backlog := __src.backlog, delegated := Pair.Tail.last, a := __src.a, b := __src.b })
+      Pair.Fault.jamB Pair.Route.delegated 3 =
+    true
+is false
+Reject.lean:66:110: error: tactic 'decide' proved that the proposition
+  Pair.blocked
+      (let __src := FaultJoin.layout;
+      { separatePower := false, separateClock := __src.separateClock, lossOff := true, backlog := __src.backlog,
+        delegated := __src.delegated, a := __src.a, b := __src.b })
+      Pair.Fault.powerA Pair.Route.main 3 =
+    false
+is false
+Reject.lean:67:63: error: tactic 'decide' proved that the proposition
+  FaultJoin.test 10584 279936 321641 22 100 = true
+is false
+Reject.lean:68:63: error: tactic 'decide' proved that the proposition
+  FaultJoin.test 10584 279936 321641 33 100 = true
+is false
+Reject.lean:69:64: error: tactic 'decide' proved that the proposition
+  FaultJoin.test 10584 279936 321641 34 100 = false
+is false
