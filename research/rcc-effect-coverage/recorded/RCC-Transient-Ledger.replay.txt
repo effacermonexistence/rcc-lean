@@ -1,0 +1,13 @@
+Same-host macOS arm64 extracted replay | RCC-Transient-Ledger.zip | 0c3b8fd0b5f9ef6035b3d4939fc979e664ed1be8e6de101638d094dd84c20bc6
+python3 -Bu verify.py --mac-lab
+Thu Dec 31 17:29:27 UTC 2026
+SHA-256 inventory PASS: 115
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Proof checks {'proof_modules': 82, 'new_modules': 7, 'theorems': 640, 'new_theorems': 54, 'explicit': 1307, 'added_explicit': 98, 'disallowed_dependencies': 0, 'dependency_sha': '20b8a45b589e9a9f5a0c87ec04c3ac95492798ea163783cf76eb4976f65a4868', 'single_source_sha': '25dbdc8928af4be1a9247ad13c1cb14cd04ce0c0be9ba1974ef39a798026a056', 'negative_controls': 47}
+Graph table: {'graphs': 625, 'zero': 256, 'one_needed': 64, 'unbounded': 305, 'disagreements': 0}
+Seven scenarios (events, credits, peak gap, after stop): [(0, 0, 0, 0), (16, 0, 16, 0), (16, 16, 0, 0), (16, 16, 1, 0), (1, 1, 0, 1), (0, 1, 0, 0), (0, 16, 0, 0)]
+Rejected altered copies: 8
+PASS: two fresh Mac runs; barriers, booking and final images matched.
+SHA-256 inventory PASS: 115
+PASS: specified graph model and trace only. Deployment HOLD.
+Thu Dec 31 17:33:14 UTC 2026

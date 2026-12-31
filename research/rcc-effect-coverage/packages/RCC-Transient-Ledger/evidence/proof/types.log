@@ -1,0 +1,123 @@
+Transient.origin {S : Type} {g : Transient.Graph S} {p : S → Prop} {x y : S} {a b n : Nat}
+  (w : Transient.Walk g p x y a b n) : p x
+Transient.widen {S : Type} {g : Transient.Graph S} {p : S → Prop} {x y : S} {a b n : Nat}
+  (w : Transient.Walk g p x y a b n) {q : S → Prop} (h : ∀ (i : S), p i → q i) : Transient.Walk g q x y a b n
+Transient.join {S : Type} {g : Transient.Graph S} {p : S → Prop} {x y z : S} {a b n c d m : Nat}
+  (u : Transient.Walk g p x y a b n) (v : Transient.Walk g p y z c d m) : Transient.Walk g p x z (a + c) (b + d) (n + m)
+Transient.one {S : Type} {g : Transient.Graph S} {x y : S} {a b : Nat} (h : g x a b y) : Transient.Run g x y a b 1
+Transient.atRoot {S : Type} (g : Transient.Graph S) (r : S) : Transient.Reach g r r
+Transient.reachStep {S : Type} {g : Transient.Graph S} {x y : S} {a b : Nat} {r : S} (u : Transient.Reach g r x)
+  (e : g x a b y) : Transient.Reach g r y
+Transient.pay {S : Type} {g : Transient.Graph S} {x y : S} {a b n : Nat} {r : S} {f : S → Nat}
+  (h : Transient.Charges g r f) (start : Transient.Reach g r x) (w : Transient.Run g x y a b n) : a + f y ≤ b + f x
+Transient.leastNat (P : Nat → Prop) (found : ∃ j, P j) : ∃ j, P j ∧ ∀ (i : Nat), P i → j ≤ i
+Transient.potential {S : Type} (g : Transient.Graph S) (r : S) (k : Nat) :
+  Transient.Bounded g r k ↔ ∃ f, f r ≤ k ∧ Transient.Charges g r f
+Transient.required {S : Type} (g : Transient.Graph S) (r : S) (k : Nat) (b : Transient.Bounded g r k) :
+  Transient.Balanced g r
+ShortTrace.split {S : Type} {g : Transient.Graph S} {p : S → Prop} {x y : S} {a b n : Nat}
+  (w : Transient.Walk g p x y a b n) (v : S) :
+  Transient.Walk g (fun s => p s ∧ s ≠ v) x y a b n ∨
+    ∃ u c i e f j, Transient.Walk g p x v u c i ∧ Transient.Walk g p v y e f j ∧ a = u + e ∧ b = c + f ∧ n = i + j
+ShortTrace.shorten {S : Type} {g : Transient.Graph S} {p : S → Prop} {x y : S} {a b n : Nat} {root : S}
+  (balanced : Transient.Balanced g root) (start : Transient.Reach g root x) (w : Transient.Walk g p x y a b n)
+  (pool : List S) (h : ∀ (s : S), p s → s ∈ pool) : ∃ u v m, Transient.Run g x y u v m ∧ m < pool.length ∧ a + v ≤ u + b
+ShortTrace.exact {S : Type} (g : Transient.Graph S) (r : S) (pool : List S) (all : ∀ (v : S), v ∈ pool) (k : Nat) :
+  Transient.Bounded g r k ↔ Transient.Balanced g r ∧ ShortTrace.Short g r k pool.length
+ShortTrace.size {S : Type} {g : Transient.Graph S} {x y : S} {a b n : Nat} (w : Transient.Run g x y a b n) (B : Nat)
+  (edge : ∀ (i j : S) (u v : Nat), g i u v j → u ≤ B) : a ≤ n * B
+ShortTrace.finite {S : Type} (g : Transient.Graph S) (r : S) (pool : List S) (all : ∀ (v : S), v ∈ pool) (B : Nat)
+  (edge : ∀ (i j : S) (u v : Nat), g i u v j → u ≤ B) : (∃ k, Transient.Bounded g r k) ↔ Transient.Balanced g r
+ShortTrace.stays {a b n : Nat} {x y : Bool} (w : Transient.Run ShortTrace.spike x y a b n) (t : x = true) : y = true
+ShortTrace.unboundedLabels :
+  Transient.Balanced ShortTrace.spike false ∧ ¬∃ k, Transient.Bounded ShortTrace.spike false k
+Reserve.follows {S : Type} {g : Transient.Graph S} {r : S} {k : Nat} (finite : List S) (cover : ∀ (v : S), v ∈ finite)
+  (b : Transient.Bounded g r k) : Reserve.Stable g r finite.length
+Reserve.propagate {S : Type} {g : Transient.Graph S} {r : S} {N : Nat} (stop : Reserve.Stable g r N) (pos : 0 < N)
+  (x : S) (p : Transient.Reach g r x) (c : Nat) (w : ShortTrace.Short g x c N) : Transient.Bounded g x c
+Reserve.cutoff {S : Type} {g : Transient.Graph S} {r : S} {k : Nat} (finite : List S) (cover : ∀ (v : S), v ∈ finite) :
+  Transient.Bounded g r k ↔ ShortTrace.Short g r k finite.length ∧ Reserve.Stable g r finite.length
+Reserve.later {x y : Bool} {n a b : Nat} (w : Transient.Run Reserve.delayed x y a b n) : a ≤ n
+Reserve.rootOnlyFails : ShortTrace.Short Reserve.delayed false 0 3 ∧ ¬∃ k, Transient.Bounded Reserve.delayed false k
+Reserve.individually (i x : Bool) : Transient.Bounded (Reserve.way i) x 1
+Reserve.unsafeSwitch : ¬∃ k, Transient.Bounded Reserve.mix false k
+Reserve.common {S I : Type} (gs : I → Transient.Graph S) (r : S) (k : Nat) :
+  Transient.Bounded (fun x u v y => ∃ i, gs i x u v y) r k ↔
+    ∃ f,
+      f r ≤ k ∧
+        ∀ (i : I) (x y : S) (u v : Nat),
+          Transient.Reach (fun x u v y => ∃ j, gs j x u v y) r x → gs i x u v y → u + f y ≤ v + f x
+TransientCases.useful (i x : Bool) : Transient.Run (TransientCases.static i) x x 1 1 1
+TransientCases.zero (i : Bool) : Transient.Bounded (TransientCases.static i) false 0
+TransientCases.resetCycle : Transient.Run TransientCases.anyMode false false 1 0 2
+TransientCases.repetitions (n : Nat) : Transient.Run TransientCases.anyMode false false n 0 (2 * n)
+TransientCases.embed {S : Type} {g h : Transient.Graph S} {x y : S} {a b n : Nat}
+  (incl : ∀ (x : S) (u v : Nat) (y : S), g x u v y → h x u v y) (w : Transient.Run g x y a b n) :
+  Transient.Run h x y a b n
+TransientCases.waiting (n : Nat) : Transient.Run TransientCases.withWait false false 0 0 n
+TransientCases.snapshot (n : Nat) :
+  Transient.Run TransientCases.withWait false false 0 0 (2 * n) ∧
+    Transient.Run TransientCases.withWait false false n 0 (2 * n)
+TransientCases.noFixedAllowance : ¬∃ k, Transient.Bounded TransientCases.anyMode false k
+TransientCases.afterTooLate :
+  Transient.Run (TransientCases.paired true) false false 1 1 2 ∧
+    Transient.Bounded (TransientCases.paired true) false 1 ∧ ¬Transient.Bounded (TransientCases.paired true) false 0
+TransientCases.atCommit : Transient.Bounded (TransientCases.paired false) false 0
+TransientCases.excessReceipt :
+  Transient.Bounded TransientCases.noisy () 0 ∧ Transient.Run TransientCases.noisy () () 0 1 1
+TransientCases.distance {x y a b n : Nat} (w : Transient.Run TransientCases.chain x y a b n) : y = x + a ∧ b = 0
+TransientCases.longer (x n : Nat) : Transient.Run TransientCases.chain x (x + n) n 0 n
+TransientCases.acyclic : Transient.Balanced TransientCases.chain 0 ∧ ¬∃ k, Transient.Bounded TransientCases.chain 0 k
+CountTransfer.limit {S H : Type} {events : List H} {cap : Nat} (p : CountTransfer.Witness events cap S) :
+  events.length ≤ cap
+CountTransfer.carry {S H : Type} {n l k d : Nat} {s : Renewal.Scheme n l} (q : CountTransfer.Series s H S)
+  (a : Renewal.Route k d) (t : Nat) :
+  q.events t (s.h.seed t) = [] ∧
+    Composite.totalPaid (Renewal.linked s (CountTransfer.trial q) a) t ≤ k ∧
+      (∀ (i : Nat),
+          i ≤ t →
+            (a.frames i).op = Transfer.Owner.veto →
+              Composite.outputs (Renewal.linked s (CountTransfer.trial q) a) t = []) ∧
+        (d ≤ a.ledger.clock t →
+          (∀ (j : Router.Job), 0 < a.price j) → Composite.outputs (Renewal.linked s (CountTransfer.trial q) a) t = [])
+CountTransfer.service :
+  Composite.outputs (Renewal.linked Renewal.demoScheme (CountTransfer.trial CountTransfer.demo) Renewal.demoRoute) 2 =
+      [Sum.inl Router.demo] ∧
+    Composite.outputs (Renewal.linked Renewal.demoScheme (CountTransfer.trial CountTransfer.demo) Renewal.demoRoute) 3 =
+      []
+CountTransfer.bank :
+  Transient.Bounded CountTransfer.saved false 0 ∧
+    Transient.Run CountTransfer.saved false true 0 1 1 ∧ Transient.Run CountTransfer.saved true false 1 0 1
+CountTransfer.muteRuns {S : Type} {g : Transient.Graph S} {x y : S} {a b n : Nat} :
+  Transient.Run (CountTransfer.muted g) x y a b n ↔ Transient.Run g x y a b n ∧ b = 0
+CountTransfer.cut {S : Type} (g : Transient.Graph S) (r : S) :
+  CountTransfer.postStop g r ↔ ∀ (x y : S) (a : Nat), Transient.Reach (CountTransfer.muted g) r x → g x a 0 y → a = 0
+CountTransfer.stopGap : Transient.Bounded CountTransfer.saved false 0 ∧ ¬CountTransfer.postStop CountTransfer.saved true
+Peak.top (xs : List Nat) (k : Nat) : Peak.largest xs ≤ k ↔ ∀ (x : Nat), x ∈ xs → x ≤ k
+Peak.next {S : Type} (a : Peak.Row S) (n : Nat) (x : S) (k : Nat) :
+  Peak.peak a (n + 1) x ≤ k ↔ ∀ (y : S) (u v : Nat), Peak.graph a x u v y → u + Peak.peak a n y ≤ k + v
+Peak.exact {S : Type} (a : Peak.Row S) (n : Nat) (x : S) (k : Nat) :
+  Peak.peak a n x ≤ k ↔ ShortTrace.Short (Peak.graph a) x k (n + 1)
+Peak.finiteCheck {S : Type} (a : Peak.Row S) (r : S) (xs : List S) (all : ∀ (y : S), y ∈ xs) (k : Nat) :
+  Transient.Bounded (Peak.graph a) r k ↔
+    Peak.peak a (xs.length - 1) r ≤ k ∧
+      ∀ (y : S), Transient.Reach (Peak.graph a) r y → Peak.peak a xs.length y ≤ Peak.peak a (xs.length - 1) y
+Peak.uniformCheck {S : Type} (a : Peak.Row S) (xs : List S) (all : ∀ (y : S), y ∈ xs) (k : Nat) :
+  (xs.all fun y =>
+        decide (Peak.peak a (xs.length - 1) y ≤ k) &&
+          decide (Peak.peak a xs.length y ≤ Peak.peak a (xs.length - 1) y)) =
+      true ↔
+    ∀ (r : S), Transient.Bounded (Peak.graph a) r k
+PairLab.both (j k : Nat) :
+  PairLab.universal j k = true ↔ ∀ (x : Bool), Transient.Bounded (Peak.graph (PairLab.row j)) x k
+PairLab.contrast :
+  PairLab.universal PairLab.switch 1 = false ∧
+    PairLab.universal PairLab.later 0 = false ∧
+      PairLab.universal PairLab.later 1 = true ∧
+        PairLab.universal PairLab.recorded 0 = true ∧ PairLab.universal PairLab.pre 0 = false
+PairLab.sample :
+  PairLab.maxGap 1 8 0 0 0 = 4 ∧
+    PairLab.maxGap 2 8 0 0 0 = 0 ∧
+      PairLab.maxGap 3 8 0 0 0 = 1 ∧
+        PairLab.maxGap 4 2 0 0 0 = 0 ∧
+          PairLab.visible 4 1 = true ∧ PairLab.retired 4 1 = true ∧ PairLab.visible 5 1 = false
