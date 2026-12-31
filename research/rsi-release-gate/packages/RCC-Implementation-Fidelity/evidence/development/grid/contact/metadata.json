@@ -1,0 +1,39 @@
+{
+  "start": "2026-12-31T00:20:16.819065+00:00",
+  "system": "Darwin",
+  "arch": "arm64",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "flags": [
+    "-std=c11",
+    "-O2",
+    "-D_DARWIN_C_SOURCE",
+    "-D_DEFAULT_SOURCE",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "sources": {
+    "lab/native.c": "5f3d6743a82053148fe2ebfe11d68abbca8681c47d9f279f907709911a551517",
+    "lab/capture.py": "5b10a1382793c8db180cf3190a604db378774d9e0e137f40545d9a1bdf093626"
+  },
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t26.6.1\nBuildVersion:\t\t25G76",
+  "model": "Mac17,3",
+  "exe": "b96e988b8542c98322be074c2560ff508ca62758e2fe8e89fade5547845a4bc8",
+  "rom": "8ffd92d7bebe3a2b6b74db5c84872f041e95ab3d958b778b0a298280644afa96",
+  "modes": [
+    "nominal",
+    "transient",
+    "queued",
+    "state",
+    "omission",
+    "recheck"
+  ],
+  "schedule": {
+    "grid": 4096,
+    "reachable": 10240,
+    "release": 9,
+    "loss": 13,
+    "credits": 8
+  },
+  "end": "2026-12-31T00:20:19.592509+00:00"
+}

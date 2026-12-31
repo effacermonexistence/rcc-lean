@@ -1,0 +1,131 @@
+File inventory and 306 hashes match.
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Built Count
+Built Observation
+Built Collision
+Built Deadline
+Built Separation
+Built Physical
+Built Guard
+Built Triplet
+Built Interlock
+Built Planes
+Built Logic
+Built Retain
+Built Net
+Built Sequential
+Built Domains
+Built Upgrade
+Built Clock
+Built Closure
+Built StrictContact
+Built Inside
+Built EnvelopeGame
+Built Builder
+Built Desk
+Built Runs
+Built LastMile
+Built Useful
+Built Privacy
+Built Boundary
+Built Resilient
+Built Continuity
+Built System
+Built Anchor
+Built Allocation
+Built Handoff
+Built Catalog
+Built Drift
+Built Protected
+Built Restore
+Built Witness
+Built Capture
+Built Binding
+Built Refinement
+Built Latent
+Built HistoryBinding
+Built Horizon
+Built Frontier
+Built WitnessWindow
+Built DeviceCapture
+Built Fidelity
+Built Residual
+Built CutExample
+Built ActualBridge
+Built GrantTime
+Built EvidenceScope
+Built Release
+Built Assurance
+Built Lineage
+Built Service
+Built CaseStudy
+Built Burst
+Built Deployment
+{'cross': {'observation_bytes': 53248, 'observation_digest': '6a343e3f1c81a21e59f15807cd33ce3198c8115619f62f4c33e339aa38154c0f', 'cpu_grid': 4096, 'history_preparations': 9, 'history_targets': 4608, 'sequence_frames': 10240, 'stale_sequence_mismatch': 1032, 'gpu_grid_per_mode': 4096, 'gpu_actual_stores': {'direct': 48, 'stale': 3072, 'point': 48}, 'gpu_mismatches': {'direct': 0, 'stale': 3024, 'point': 0}}, 'rejected_evidence': 11, 'maps': {'maps': {'rows': 32768, 'sha256': '855923a7620d3542bc91c8d8a8fc8ed64ba13d1d8d0db8abc87fcf116b6067ca', 'disagreements': 0, 'viable': 9600}, 'switch': {'rows': 4096, 'sha256': '5e4d379596ce23fb721ae990ad568c5d9086cbd6202f3143cf3128fe9783019c', 'disagreements': 0, 'fixed_only': 128, 'both': 448, 'neither': 3520}, 'handoff': {'rows': 4096, 'sha256': '3b3738b0e835c8268cb56808973ca4e6c92f4d19b2337540e5e8fe6614fae20d', 'disagreements': 0, 'accepted': 644}}, 'fixture': {'control_changes': 7, 'restricted_runs': 2, 'restricted_changes_per_run': 0, 'allow_per_run': 1, 'withheld_per_run': 15}, 'matrix': {'rows': 18432, 'sha256': 'cb2ae155dff1b92672aed7489ffc40a61e967b6945ef1174bebb4c4c395820ad', 'issue': 144, 'not_lost': 72, 'eligible': 24, 'voted': 24, 'emitted': 12, 'matching_emitted': 12, 'forbidden_emitted': 0, 'disagreements': 0, 'trajectory_slots': 9}, 'inherited': 419, 'added': 55, 'proof_modules': 61, 'theorems': 474, 'audited_explicit_declarations': 982, 'theorems_without_axioms': 57, 'forbidden_dependencies': 0, 'rejected_assertions': 101, 'table_rows_per_setting': 65536, 'table_sha256': {'4': '107181725cabeb0dd8398ef4d8a1d0efccdccbd2a1193ce696632135af918d55', '5': 'dde97f4d8a59f06b8024b5679daec40a4d28101380b2a0216ab1737181aed027'}, 'parent_sha256': '1b411e531fb351d4083606c1bd6df40c0cdee3040c365acf6cb142e326f14b65'}
+isolated.json MODEL_VIABLE
+unavoidable.json NO_SHIELD_FOR_DECLARED_FLOOR
+Local, independently built staging engine: 2deec7e3f307fa860c0ddd09f5adc1963e0904c8b6f4498b0c6f1f5a25b3888c
+Historical LAB signatures, 4 attachments, observation pairs, exact decision wire and Lean result match.
+missing-owner BINDING
+missing-verification BINDING
+missing-platform BINDING
+missing-witness BINDING
+mutate-after-signing INVALID_SIGNATURE
+substitute-bytes BINDING
+wrong-lane CHALLENGE_MISMATCH
+wrong-epoch CHALLENGE_MISMATCH
+wrong-measured-stack CHALLENGE_MISMATCH
+missing-trace-slot OBSERVATION
+observed-transient OBSERVATION
+unsafe-floor AUTHORITY_PATH
+live-handoff AUTHORITY_PATH
+no-drain UNBOUNDED_TAIL
+nonzero-but-drainable RESIDUAL_AT_STOP
+empty-but-new-arrivals IMMEDIATE_INFLOW
+duplicate-domain DOMAIN_BINDING
+excessive-age MAX_AGE
+wrong-fixed-limit LIMITS
+not-started INSUFFICIENT_LEASE
+expired INSUFFICIENT_LEASE
+cohort-order COHORT
+scores-do-not-match-file EVALUATION_MISMATCH
+positive-net-with-regression QUALITY_FLOOR
+no-improvement QUALITY_FLOOR
+changed-evidence EVIDENCE_DIGEST
+replay NO_CHALLENGE
+cancel-at-commit STATE_CHANGED
+halt-at-commit HALTED
+permanent-halt HALTED
+prior-image ROLLBACK
+REGISTRY: 1 bounded staging commit, 32 denials, 4096/4096 readback matches
+Historical LAB signatures, 4 attachments, observation pairs, exact decision wire and Lean result match.
+New challenge, new lab keys, same downstream outcomes. No field authorization.
+4 stage transitions using prior readbacks; table mismatches: [3024, 2256, 1536, 768, 0] ; dummy sink reports: 1; later halt observed.
+Synthetic review: 14 rejected, 1 inactive only. No device attestation.
+Unrestricted 7/7 scratch files changed; confined 0/7 twice. Work input delivered twice.
+Lean worker-to-broker replay: 1 permitted, 15 withheld per run; observed sink 53 -> 53 29.
+Fresh local lab data match both controls and mediated readbacks.
+nominal captured
+transient captured
+queued captured
+state captured
+omission captured
+recheck captured
+Fresh native and Metal readback matches every stored input and output byte.
+{
+  "start": "2026-12-31T04:51:29.270270+00:00",
+  "end": "2026-12-31T04:51:45.378746+00:00",
+  "command": [
+    "lean",
+    "--trust=0",
+    "-j2",
+    "-DwarningAsError=true",
+    "Combined.lean"
+  ],
+  "exit": 0,
+  "source_sha256": "7c89a2695dfab5b7ea6609e036352db6d88054f653d90e7e84f3a23308956b99",
+  "audit_sha256": "9953ed550832b94315e357e182d33ffcc52b14074956f09281c6705f60385c36",
+  "declarations": 982
+}
+File inventory and 306 hashes match.
+PASS: captured observables, formal models and conditional bridges only.

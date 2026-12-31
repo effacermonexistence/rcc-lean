@@ -1,0 +1,11 @@
+Anchor.lean:29:50: error: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+Anchor.lean:38:6: error: tactic 'contradiction' failed
+case mp.inl
+n : Nat
+l : Layout n
+h : ∀ (x : Fin n), l.source x = false ∨ red l x = false
+i : Fin n
+a : l.source i = true
+r : l.source i = false
+⊢ red l i = false

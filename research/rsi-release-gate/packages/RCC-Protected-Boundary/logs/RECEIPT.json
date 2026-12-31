@@ -1,0 +1,511 @@
+{
+  "start": "2026-12-31T00:04:03.000142+00:00",
+  "end": "2026-12-31T00:04:44.256423+00:00",
+  "lean": "Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Count.olean",
+        "Count.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Observation.olean",
+        "Observation.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Collision.olean",
+        "Collision.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Deadline.olean",
+        "Deadline.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Separation.olean",
+        "Separation.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Physical.olean",
+        "Physical.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Guard.olean",
+        "Guard.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Triplet.olean",
+        "Triplet.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Interlock.olean",
+        "Interlock.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Planes.olean",
+        "Planes.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Logic.olean",
+        "Logic.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Retain.olean",
+        "Retain.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Net.olean",
+        "Net.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Sequential.olean",
+        "Sequential.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Domains.olean",
+        "Domains.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Upgrade.olean",
+        "Upgrade.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Clock.olean",
+        "Clock.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Closure.olean",
+        "Closure.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "StrictContact.olean",
+        "StrictContact.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Inside.olean",
+        "Inside.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "EnvelopeGame.olean",
+        "EnvelopeGame.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Builder.olean",
+        "Builder.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Desk.olean",
+        "Desk.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Runs.olean",
+        "Runs.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "LastMile.olean",
+        "LastMile.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Useful.olean",
+        "Useful.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Privacy.olean",
+        "Privacy.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Boundary.olean",
+        "Boundary.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Resilient.olean",
+        "Resilient.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Continuity.olean",
+        "Continuity.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "System.olean",
+        "System.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Anchor.olean",
+        "Anchor.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Allocation.olean",
+        "Allocation.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Handoff.olean",
+        "Handoff.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Catalog.olean",
+        "Catalog.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Drift.olean",
+        "Drift.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Protected.olean",
+        "Protected.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Restore.olean",
+        "Restore.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Witness.olean",
+        "Witness.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "Dependencies.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "Types.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "Reject.lean"
+      ],
+      "returncode": 1,
+      "expected_rejection": true
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--run",
+        "Tables.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--run",
+        "Matrix.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--run",
+        "Maps.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--run",
+        "Apply.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    }
+  ]
+}

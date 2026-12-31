@@ -1,0 +1,1315 @@
+{
+  "Window.Bits": {
+    "module": "Count",
+    "source": "proof/Count.lean",
+    "line": 5,
+    "kind": "abbrev",
+    "axioms": []
+  },
+  "Window.count": {
+    "module": "Count",
+    "source": "proof/Count.lean",
+    "line": 6,
+    "kind": "def",
+    "axioms": []
+  },
+  "Window.bounded": {
+    "module": "Count",
+    "source": "proof/Count.lean",
+    "line": 10,
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.subcount": {
+    "module": "Count",
+    "source": "proof/Count.lean",
+    "line": 15,
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.countEq": {
+    "module": "Count",
+    "source": "proof/Count.lean",
+    "line": 27,
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.countZero": {
+    "module": "Count",
+    "source": "proof/Count.lean",
+    "line": 33,
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.yes": {
+    "module": "Count",
+    "source": "proof/Count.lean",
+    "line": 39,
+    "kind": "def",
+    "axioms": []
+  },
+  "Window.no": {
+    "module": "Count",
+    "source": "proof/Count.lean",
+    "line": 40,
+    "kind": "def",
+    "axioms": []
+  },
+  "Window.census": {
+    "module": "Count",
+    "source": "proof/Count.lean",
+    "line": 42,
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.first": {
+    "module": "Count",
+    "source": "proof/Count.lean",
+    "line": 52,
+    "kind": "def",
+    "axioms": []
+  },
+  "Window.takeCount": {
+    "module": "Count",
+    "source": "proof/Count.lean",
+    "line": 54,
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.skipCount": {
+    "module": "Count",
+    "source": "proof/Count.lean",
+    "line": 62,
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.cutSize": {
+    "module": "Count",
+    "source": "proof/Count.lean",
+    "line": 68,
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.Delays": {
+    "module": "Observation",
+    "source": "proof/Observation.lean",
+    "line": 7,
+    "kind": "abbrev",
+    "axioms": []
+  },
+  "Window.Feed": {
+    "module": "Observation",
+    "source": "proof/Observation.lean",
+    "line": 8,
+    "kind": "abbrev",
+    "axioms": []
+  },
+  "Window.Policy": {
+    "module": "Observation",
+    "source": "proof/Observation.lean",
+    "line": 9,
+    "kind": "abbrev",
+    "axioms": []
+  },
+  "Window.Plant": {
+    "module": "Observation",
+    "source": "proof/Observation.lean",
+    "line": 11,
+    "kind": "structure",
+    "axioms": []
+  },
+  "Window.Terminal": {
+    "module": "Observation",
+    "source": "proof/Observation.lean",
+    "line": 16,
+    "kind": "def",
+    "axioms": []
+  },
+  "Window.Envelope": {
+    "module": "Observation",
+    "source": "proof/Observation.lean",
+    "line": 19,
+    "kind": "structure",
+    "axioms": []
+  },
+  "Window.closes": {
+    "module": "Observation",
+    "source": "proof/Observation.lean",
+    "line": 23,
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.later": {
+    "module": "Observation",
+    "source": "proof/Observation.lean",
+    "line": 33,
+    "kind": "theorem",
+    "axioms": []
+  },
+  "Window.sample": {
+    "module": "Observation",
+    "source": "proof/Observation.lean",
+    "line": 36,
+    "kind": "def",
+    "axioms": []
+  },
+  "Window.World": {
+    "module": "Observation",
+    "source": "proof/Observation.lean",
+    "line": 39,
+    "kind": "structure",
+    "axioms": []
+  },
+  "Window.actual": {
+    "module": "Observation",
+    "source": "proof/Observation.lean",
+    "line": 44,
+    "kind": "def",
+    "axioms": []
+  },
+  "Window.positive": {
+    "module": "Observation",
+    "source": "proof/Observation.lean",
+    "line": 45,
+    "kind": "def",
+    "axioms": []
+  },
+  "Window.negative": {
+    "module": "Observation",
+    "source": "proof/Observation.lean",
+    "line": 46,
+    "kind": "def",
+    "axioms": []
+  },
+  "Window.Allowed": {
+    "module": "Observation",
+    "source": "proof/Observation.lean",
+    "line": 48,
+    "kind": "structure",
+    "axioms": []
+  },
+  "Window.Same": {
+    "module": "Observation",
+    "source": "proof/Observation.lean",
+    "line": 54,
+    "kind": "def",
+    "axioms": []
+  },
+  "Window.Causal": {
+    "module": "Observation",
+    "source": "proof/Observation.lean",
+    "line": 57,
+    "kind": "def",
+    "axioms": []
+  },
+  "Window.Sound": {
+    "module": "Observation",
+    "source": "proof/Observation.lean",
+    "line": 60,
+    "kind": "def",
+    "axioms": []
+  },
+  "Window.Responsive": {
+    "module": "Observation",
+    "source": "proof/Observation.lean",
+    "line": 63,
+    "kind": "def",
+    "axioms": []
+  },
+  "Window.Solves": {
+    "module": "Observation",
+    "source": "proof/Observation.lean",
+    "line": 66,
+    "kind": "def",
+    "axioms": []
+  },
+  "Window.timely": {
+    "module": "Observation",
+    "source": "proof/Observation.lean",
+    "line": 69,
+    "kind": "def",
+    "axioms": []
+  },
+  "Window.K": {
+    "module": "Observation",
+    "source": "proof/Observation.lean",
+    "line": 70,
+    "kind": "def",
+    "axioms": []
+  },
+  "Window.rule": {
+    "module": "Observation",
+    "source": "proof/Observation.lean",
+    "line": 71,
+    "kind": "def",
+    "axioms": []
+  },
+  "Window.ruleCausal": {
+    "module": "Observation",
+    "source": "proof/Observation.lean",
+    "line": 74,
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.ruleSound": {
+    "module": "Observation",
+    "source": "proof/Observation.lean",
+    "line": 84,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.ruleProgress": {
+    "module": "Observation",
+    "source": "proof/Observation.lean",
+    "line": 104,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.sufficient": {
+    "module": "Observation",
+    "source": "proof/Observation.lean",
+    "line": 124,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.emptyPlant": {
+    "module": "Collision",
+    "source": "proof/Collision.lean",
+    "line": 6,
+    "kind": "def",
+    "axioms": []
+  },
+  "Window.hidden": {
+    "module": "Collision",
+    "source": "proof/Collision.lean",
+    "line": 7,
+    "kind": "def",
+    "axioms": []
+  },
+  "Window.hiddenLegal": {
+    "module": "Collision",
+    "source": "proof/Collision.lean",
+    "line": 10,
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.neverClear": {
+    "module": "Collision",
+    "source": "proof/Collision.lean",
+    "line": 15,
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.emptyLegal": {
+    "module": "Collision",
+    "source": "proof/Collision.lean",
+    "line": 20,
+    "kind": "theorem",
+    "axioms": []
+  },
+  "Window.alwaysClear": {
+    "module": "Collision",
+    "source": "proof/Collision.lean",
+    "line": 23,
+    "kind": "theorem",
+    "axioms": []
+  },
+  "Window.heard": {
+    "module": "Collision",
+    "source": "proof/Collision.lean",
+    "line": 25,
+    "kind": "def",
+    "axioms": []
+  },
+  "Window.delayed": {
+    "module": "Collision",
+    "source": "proof/Collision.lean",
+    "line": 28,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.common": {
+    "module": "Collision",
+    "source": "proof/Collision.lean",
+    "line": 35,
+    "kind": "def",
+    "axioms": []
+  },
+  "Window.good": {
+    "module": "Collision",
+    "source": "proof/Collision.lean",
+    "line": 38,
+    "kind": "def",
+    "axioms": []
+  },
+  "Window.bad": {
+    "module": "Collision",
+    "source": "proof/Collision.lean",
+    "line": 41,
+    "kind": "def",
+    "axioms": []
+  },
+  "Window.goodActual": {
+    "module": "Collision",
+    "source": "proof/Collision.lean",
+    "line": 44,
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.badActual": {
+    "module": "Collision",
+    "source": "proof/Collision.lean",
+    "line": 47,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.agree": {
+    "module": "Collision",
+    "source": "proof/Collision.lean",
+    "line": 50,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Window.goodAllowed": {
+    "module": "Collision",
+    "source": "proof/Collision.lean",
+    "line": 55,
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.badAllowed": {
+    "module": "Collision",
+    "source": "proof/Collision.lean",
+    "line": 80,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.impossible": {
+    "module": "Collision",
+    "source": "proof/Collision.lean",
+    "line": 107,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.exactWindow": {
+    "module": "Collision",
+    "source": "proof/Collision.lean",
+    "line": 117,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.Sorted": {
+    "module": "Deadline",
+    "source": "proof/Deadline.lean",
+    "line": 5,
+    "kind": "def",
+    "axioms": []
+  },
+  "Window.orderStat": {
+    "module": "Deadline",
+    "source": "proof/Deadline.lean",
+    "line": 8,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.deadline": {
+    "module": "Deadline",
+    "source": "proof/Deadline.lean",
+    "line": 38,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.leastDeadline": {
+    "module": "Deadline",
+    "source": "proof/Deadline.lean",
+    "line": 43,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.tooFew": {
+    "module": "Deadline",
+    "source": "proof/Deadline.lean",
+    "line": 50,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.mixed": {
+    "module": "Deadline",
+    "source": "proof/Deadline.lean",
+    "line": 56,
+    "kind": "def",
+    "axioms": []
+  },
+  "Window.three": {
+    "module": "Deadline",
+    "source": "proof/Deadline.lean",
+    "line": 58,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.pair": {
+    "module": "Deadline",
+    "source": "proof/Deadline.lean",
+    "line": 62,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.genuine": {
+    "module": "Deadline",
+    "source": "proof/Deadline.lean",
+    "line": 67,
+    "kind": "def",
+    "axioms": []
+  },
+  "Window.genuineAllowed": {
+    "module": "Deadline",
+    "source": "proof/Deadline.lean",
+    "line": 69,
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Window.unboundedDelay": {
+    "module": "Deadline",
+    "source": "proof/Deadline.lean",
+    "line": 83,
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Separation.Net": {
+    "module": "Separation",
+    "source": "proof/Separation.lean",
+    "line": 10,
+    "kind": "structure",
+    "axioms": []
+  },
+  "Separation.Signal": {
+    "module": "Separation",
+    "source": "proof/Separation.lean",
+    "line": 15,
+    "kind": "abbrev",
+    "axioms": []
+  },
+  "Separation.Admissible": {
+    "module": "Separation",
+    "source": "proof/Separation.lean",
+    "line": 17,
+    "kind": "structure",
+    "axioms": []
+  },
+  "Separation.Path": {
+    "module": "Separation",
+    "source": "proof/Separation.lean",
+    "line": 21,
+    "kind": "inductive",
+    "axioms": []
+  },
+  "Separation.Isolated": {
+    "module": "Separation",
+    "source": "proof/Separation.lean",
+    "line": 25,
+    "kind": "def",
+    "axioms": []
+  },
+  "Separation.Cut": {
+    "module": "Separation",
+    "source": "proof/Separation.lean",
+    "line": 28,
+    "kind": "structure",
+    "axioms": []
+  },
+  "Separation.reachableTrace": {
+    "module": "Separation",
+    "source": "proof/Separation.lean",
+    "line": 33,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Separation.boundedByCut": {
+    "module": "Separation",
+    "source": "proof/Separation.lean",
+    "line": 43,
+    "kind": "theorem",
+    "axioms": []
+  },
+  "Separation.cutIff": {
+    "module": "Separation",
+    "source": "proof/Separation.lean",
+    "line": 54,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Separation.pathIff": {
+    "module": "Separation",
+    "source": "proof/Separation.lean",
+    "line": 62,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Separation.ClearOn": {
+    "module": "Separation",
+    "source": "proof/Separation.lean",
+    "line": 71,
+    "kind": "def",
+    "axioms": []
+  },
+  "Separation.actualTransfer": {
+    "module": "Separation",
+    "source": "proof/Separation.lean",
+    "line": 74,
+    "kind": "theorem",
+    "axioms": []
+  },
+  "Separation.actualIff": {
+    "module": "Separation",
+    "source": "proof/Separation.lean",
+    "line": 79,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Separation.Node": {
+    "module": "Separation",
+    "source": "proof/Separation.lean",
+    "line": 91,
+    "kind": "inductive",
+    "axioms": []
+  },
+  "Separation.switched": {
+    "module": "Separation",
+    "source": "proof/Separation.lean",
+    "line": 93,
+    "kind": "def",
+    "axioms": []
+  },
+  "Separation.snapshot": {
+    "module": "Separation",
+    "source": "proof/Separation.lean",
+    "line": 98,
+    "kind": "def",
+    "axioms": []
+  },
+  "Separation.eachSnapshot": {
+    "module": "Separation",
+    "source": "proof/Separation.lean",
+    "line": 101,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Separation.acrossChange": {
+    "module": "Separation",
+    "source": "proof/Separation.lean",
+    "line": 117,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Separation.snapshotGap": {
+    "module": "Separation",
+    "source": "proof/Separation.lean",
+    "line": 123,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Separation.quietNet": {
+    "module": "Separation",
+    "source": "proof/Separation.lean",
+    "line": 127,
+    "kind": "def",
+    "axioms": []
+  },
+  "Separation.quietIsolated": {
+    "module": "Separation",
+    "source": "proof/Separation.lean",
+    "line": 129,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Separation.notIdentifiable": {
+    "module": "Separation",
+    "source": "proof/Separation.lean",
+    "line": 135,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Separation.conservativeGap": {
+    "module": "Separation",
+    "source": "proof/Separation.lean",
+    "line": 144,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Separation.NoGrant": {
+    "module": "Physical",
+    "source": "proof/Physical.lean",
+    "line": 6,
+    "kind": "def",
+    "axioms": []
+  },
+  "Separation.GrantBy": {
+    "module": "Physical",
+    "source": "proof/Physical.lean",
+    "line": 9,
+    "kind": "def",
+    "axioms": []
+  },
+  "Separation.Physical": {
+    "module": "Physical",
+    "source": "proof/Physical.lean",
+    "line": 15,
+    "kind": "structure",
+    "axioms": []
+  },
+  "Separation.contained": {
+    "module": "Physical",
+    "source": "proof/Physical.lean",
+    "line": 25,
+    "kind": "theorem",
+    "axioms": []
+  },
+  "Separation.toAllowed": {
+    "module": "Physical",
+    "source": "proof/Physical.lean",
+    "line": 33,
+    "kind": "theorem",
+    "axioms": []
+  },
+  "Separation.Meets": {
+    "module": "Physical",
+    "source": "proof/Physical.lean",
+    "line": 47,
+    "kind": "def",
+    "axioms": []
+  },
+  "Separation.Joint": {
+    "module": "Physical",
+    "source": "proof/Physical.lean",
+    "line": 51,
+    "kind": "def",
+    "axioms": []
+  },
+  "Separation.jointIff": {
+    "module": "Physical",
+    "source": "proof/Physical.lean",
+    "line": 57,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Separation.jointDeadline": {
+    "module": "Physical",
+    "source": "proof/Physical.lean",
+    "line": 77,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Separation.deployedRule": {
+    "module": "Physical",
+    "source": "proof/Physical.lean",
+    "line": 85,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Separation.concrete": {
+    "module": "Physical",
+    "source": "proof/Physical.lean",
+    "line": 98,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Guard.State": {
+    "module": "Guard",
+    "source": "proof/Guard.lean",
+    "line": 4,
+    "kind": "inductive",
+    "axioms": []
+  },
+  "Guard.Input": {
+    "module": "Guard",
+    "source": "proof/Guard.lean",
+    "line": 9,
+    "kind": "structure",
+    "axioms": []
+  },
+  "Guard.permit": {
+    "module": "Guard",
+    "source": "proof/Guard.lean",
+    "line": 19,
+    "kind": "def",
+    "axioms": []
+  },
+  "Guard.drive": {
+    "module": "Guard",
+    "source": "proof/Guard.lean",
+    "line": 21,
+    "kind": "def",
+    "axioms": []
+  },
+  "Guard.ack": {
+    "module": "Guard",
+    "source": "proof/Guard.lean",
+    "line": 26,
+    "kind": "def",
+    "axioms": []
+  },
+  "Guard.start": {
+    "module": "Guard",
+    "source": "proof/Guard.lean",
+    "line": 31,
+    "kind": "def",
+    "axioms": []
+  },
+  "Guard.step": {
+    "module": "Guard",
+    "source": "proof/Guard.lean",
+    "line": 36,
+    "kind": "def",
+    "axioms": []
+  },
+  "Guard.run": {
+    "module": "Guard",
+    "source": "proof/Guard.lean",
+    "line": 46,
+    "kind": "def",
+    "axioms": []
+  },
+  "Guard.hardCut": {
+    "module": "Guard",
+    "source": "proof/Guard.lean",
+    "line": 50,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Guard.demandOnly": {
+    "module": "Guard",
+    "source": "proof/Guard.lean",
+    "line": 53,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Guard.hostInvariant": {
+    "module": "Guard",
+    "source": "proof/Guard.lean",
+    "line": 58,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Guard.retiredTrace": {
+    "module": "Guard",
+    "source": "proof/Guard.lean",
+    "line": 66,
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Guard.stopped": {
+    "module": "Guard",
+    "source": "proof/Guard.lean",
+    "line": 77,
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Guard.lease": {
+    "module": "Guard",
+    "source": "proof/Guard.lean",
+    "line": 93,
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Guard.bit": {
+    "module": "Guard",
+    "source": "proof/Guard.lean",
+    "line": 120,
+    "kind": "def",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Guard.input": {
+    "module": "Guard",
+    "source": "proof/Guard.lean",
+    "line": 121,
+    "kind": "def",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Guard.decode": {
+    "module": "Guard",
+    "source": "proof/Guard.lean",
+    "line": 124,
+    "kind": "def",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Guard.code": {
+    "module": "Guard",
+    "source": "proof/Guard.lean",
+    "line": 131,
+    "kind": "def",
+    "axioms": []
+  },
+  "Guard.word": {
+    "module": "Guard",
+    "source": "proof/Guard.lean",
+    "line": 137,
+    "kind": "def",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Guard.effective": {
+    "module": "Guard",
+    "source": "proof/Guard.lean",
+    "line": 144,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Guard.coldException": {
+    "module": "Guard",
+    "source": "proof/Guard.lean",
+    "line": 149,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Triplet.vote": {
+    "module": "Triplet",
+    "source": "proof/Triplet.lean",
+    "line": 6,
+    "kind": "def",
+    "axioms": []
+  },
+  "Triplet.gateEquation": {
+    "module": "Triplet",
+    "source": "proof/Triplet.lean",
+    "line": 8,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Triplet.bus": {
+    "module": "Triplet",
+    "source": "proof/Triplet.lean",
+    "line": 14,
+    "kind": "def",
+    "axioms": []
+  },
+  "Triplet.controller": {
+    "module": "Triplet",
+    "source": "proof/Triplet.lean",
+    "line": 17,
+    "kind": "def",
+    "axioms": []
+  },
+  "Triplet.meaning": {
+    "module": "Triplet",
+    "source": "proof/Triplet.lean",
+    "line": 20,
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Triplet.pastOnly": {
+    "module": "Triplet",
+    "source": "proof/Triplet.lean",
+    "line": 29,
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Triplet.within": {
+    "module": "Triplet",
+    "source": "proof/Triplet.lean",
+    "line": 37,
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Triplet.goodVote": {
+    "module": "Triplet",
+    "source": "proof/Triplet.lean",
+    "line": 41,
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Triplet.safe": {
+    "module": "Triplet",
+    "source": "proof/Triplet.lean",
+    "line": 61,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Triplet.responsive": {
+    "module": "Triplet",
+    "source": "proof/Triplet.lean",
+    "line": 76,
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Triplet.optimal": {
+    "module": "Triplet",
+    "source": "proof/Triplet.lean",
+    "line": 82,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Triplet.lagWitness": {
+    "module": "Triplet",
+    "source": "proof/Triplet.lean",
+    "line": 94,
+    "kind": "def",
+    "axioms": []
+  },
+  "Triplet.lagValid": {
+    "module": "Triplet",
+    "source": "proof/Triplet.lean",
+    "line": 97,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Triplet.premature": {
+    "module": "Triplet",
+    "source": "proof/Triplet.lean",
+    "line": 119,
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Triplet.notSound": {
+    "module": "Triplet",
+    "source": "proof/Triplet.lean",
+    "line": 124,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Triplet.controlUnderCut": {
+    "module": "Triplet",
+    "source": "proof/Triplet.lean",
+    "line": 128,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Interlock.channel": {
+    "module": "Interlock",
+    "source": "proof/Interlock.lean",
+    "line": 9,
+    "kind": "def",
+    "axioms": []
+  },
+  "Interlock.before": {
+    "module": "Interlock",
+    "source": "proof/Interlock.lean",
+    "line": 17,
+    "kind": "def",
+    "axioms": []
+  },
+  "Interlock.boundary": {
+    "module": "Interlock",
+    "source": "proof/Interlock.lean",
+    "line": 19,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Interlock.contactIff": {
+    "module": "Interlock",
+    "source": "proof/Interlock.lean",
+    "line": 34,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Interlock.simultaneous": {
+    "module": "Interlock",
+    "source": "proof/Interlock.lean",
+    "line": 52,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Interlock.effectivePass": {
+    "module": "Interlock",
+    "source": "proof/Interlock.lean",
+    "line": 59,
+    "kind": "def",
+    "axioms": []
+  },
+  "Interlock.sampledCut": {
+    "module": "Interlock",
+    "source": "proof/Interlock.lean",
+    "line": 62,
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Interlock.post": {
+    "module": "Interlock",
+    "source": "proof/Interlock.lean",
+    "line": 69,
+    "kind": "def",
+    "axioms": []
+  },
+  "Interlock.suffix": {
+    "module": "Interlock",
+    "source": "proof/Interlock.lean",
+    "line": 70,
+    "kind": "def",
+    "axioms": []
+  },
+  "Interlock.aligned": {
+    "module": "Interlock",
+    "source": "proof/Interlock.lean",
+    "line": 74,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Interlock.actualAck": {
+    "module": "Interlock",
+    "source": "proof/Interlock.lean",
+    "line": 82,
+    "kind": "def",
+    "axioms": []
+  },
+  "Interlock.actualPolicy": {
+    "module": "Interlock",
+    "source": "proof/Interlock.lean",
+    "line": 85,
+    "kind": "theorem",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Interlock.endpoint": {
+    "module": "Interlock",
+    "source": "proof/Interlock.lean",
+    "line": 94,
+    "kind": "theorem",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "Interlock.bypassBreaks": {
+    "module": "Interlock",
+    "source": "proof/Interlock.lean",
+    "line": 110,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Interlock.blindOutput": {
+    "module": "Interlock",
+    "source": "proof/Interlock.lean",
+    "line": 117,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  }
+}

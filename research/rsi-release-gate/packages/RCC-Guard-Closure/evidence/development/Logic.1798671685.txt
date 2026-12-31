@@ -1,0 +1,1706 @@
+Logic.lean:75:67: error: tactic 'generalize' failed, result is not type correct
+  ∀ (x_1 : Bool),
+    (view
+          (if false = true then
+            { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+              e := scalar.lo, h := scalar.lo }
+          else
+            if false = true then
+              if false = true then advance scalar w r false
+              else
+                if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d) = true then
+                  if i.a = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                  else
+                    if r.d = true then
+                      { m := scalar.lo, n := scalar.hi, c := scalar.inv r.c, d := scalar.land r.c r.d, a := scalar.lo,
+                        b := scalar.lo, e := scalar.lo, h := scalar.lo }
+                    else
+                      { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                        e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+            else
+              if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) false = true then
+                if x_1 = true then
+                  if false = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                  else
+                    { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.hi, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }) =
+        if false = true then idle
+        else
+          match view r with
+          | idle =>
+            if (false && !false && false) = true then
+              if x_1 = true then if false = true then active 3 else idle else primed
+            else idle
+          | primed =>
+            if (false && !false && false) = true then if x_1 = true then if True then active 3 else idle else primed
+            else idle
+          | active c =>
+            if (!(false && !false) || decide (c = 0) || decide (c = 1) && !i.a) = true then retired 0 false
+            else active (if i.a = true then 3 else c - 1)
+          | retired a prevQuiet => retired (if a < delay w then a + 1 else a) false) ∧
+      (scalar.land (scalar.land false (scalar.inv false))
+            (scalar.land (scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d))
+              i.m) =
+          match view r with
+          | active c => false && !false && decide (0 < c) && i.m
+          | x => false) ∧
+        scalar.land (scalar.land false false)
+            (scalar.land (scalar.inv false) (scalar.land (atAge scalar w r) (scalar.land r.h false))) =
+          match view r with
+          | retired a q => !false && decide (delay w ≤ a) && q && false
+          | x => false
+case false.false.false.false.false
+w h : Bool
+r i : Oct Bool
+x : Bool
+recA :
+  view (advance scalar w r (quiet scalar h i x)) =
+      retired (if age r < delay w then age r + 1 else age r) (quiet scalar h i x) ∧
+    atAge scalar w r = decide (delay w ≤ age r)
+z : i.h = false
+n : r.n = false
+m : r.m = false
+en : (i.n && i.c) = false
+q : quiet scalar h i x = false
+⊢ (view
+        (if false = true then
+          { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+            e := scalar.lo, h := scalar.lo }
+        else
+          if false = true then
+            if false = true then advance scalar w r false
+            else
+              if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d) = true then
+                if i.a = true then
+                  { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+                else
+                  if r.d = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.inv r.c, d := scalar.land r.c r.d, a := scalar.lo,
+                      b := scalar.lo, e := scalar.lo, h := scalar.lo }
+                  else
+                    { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }
+          else
+            if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) false = true then
+              if i.d = true then
+                if false = true then
+                  { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.hi, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }
+            else
+              { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                e := scalar.lo, h := scalar.lo }) =
+      if false = true then idle
+      else
+        match view r with
+        | idle =>
+          if (false && !false && false) = true then
+            if i.d = true then if false = true then active 3 else idle else primed
+          else idle
+        | primed =>
+          if (false && !false && false) = true then if i.d = true then if True then active 3 else idle else primed
+          else idle
+        | active c =>
+          if (!(false && !false) || decide (c = 0) || decide (c = 1) && !i.a) = true then retired 0 false
+          else active (if i.a = true then 3 else c - 1)
+        | retired a prevQuiet => retired (if a < delay w then a + 1 else a) false) ∧
+    (scalar.land (scalar.land false (scalar.inv false))
+          (scalar.land (scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d)) i.m) =
+        match view r with
+        | active c => false && !false && decide (0 < c) && i.m
+        | x => false) ∧
+      scalar.land (scalar.land false false)
+          (scalar.land (scalar.inv false) (scalar.land (atAge scalar w r) (scalar.land r.h false))) =
+        match view r with
+        | retired a q => !false && decide (delay w ≤ a) && q && false
+        | x => false
+Logic.lean:75:67: error: tactic 'generalize' failed, result is not type correct
+  ∀ (x_1 : Bool),
+    (view
+          (if false = true then
+            { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+              e := scalar.lo, h := scalar.lo }
+          else
+            if false = true then
+              if false = true then advance scalar w r true
+              else
+                if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d) = true then
+                  if i.a = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                  else
+                    if r.d = true then
+                      { m := scalar.lo, n := scalar.hi, c := scalar.inv r.c, d := scalar.land r.c r.d, a := scalar.lo,
+                        b := scalar.lo, e := scalar.lo, h := scalar.lo }
+                    else
+                      { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                        e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+            else
+              if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) true = true then
+                if x_1 = true then
+                  if false = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                  else
+                    { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.hi, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }) =
+        if false = true then idle
+        else
+          match view r with
+          | idle =>
+            if (false && !false && true) = true then
+              if x_1 = true then if false = true then active 3 else idle else primed
+            else idle
+          | primed =>
+            if (false && !false && true) = true then if x_1 = true then if True then active 3 else idle else primed
+            else idle
+          | active c =>
+            if (!(false && !false) || decide (c = 0) || decide (c = 1) && !i.a) = true then retired 0 false
+            else active (if i.a = true then 3 else c - 1)
+          | retired a prevQuiet => retired (if a < delay w then a + 1 else a) true) ∧
+      (scalar.land (scalar.land false (scalar.inv false))
+            (scalar.land (scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d))
+              i.m) =
+          match view r with
+          | active c => false && !false && decide (0 < c) && i.m
+          | x => false) ∧
+        scalar.land (scalar.land false false)
+            (scalar.land (scalar.inv false) (scalar.land (atAge scalar w r) (scalar.land r.h true))) =
+          match view r with
+          | retired a q => !false && decide (delay w ≤ a) && q && true
+          | x => false
+case false.false.false.false.true
+w h : Bool
+r i : Oct Bool
+x : Bool
+recA :
+  view (advance scalar w r (quiet scalar h i x)) =
+      retired (if age r < delay w then age r + 1 else age r) (quiet scalar h i x) ∧
+    atAge scalar w r = decide (delay w ≤ age r)
+z : i.h = false
+n : r.n = false
+m : r.m = false
+en : (i.n && i.c) = false
+q : quiet scalar h i x = true
+⊢ (view
+        (if false = true then
+          { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+            e := scalar.lo, h := scalar.lo }
+        else
+          if false = true then
+            if false = true then advance scalar w r true
+            else
+              if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d) = true then
+                if i.a = true then
+                  { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+                else
+                  if r.d = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.inv r.c, d := scalar.land r.c r.d, a := scalar.lo,
+                      b := scalar.lo, e := scalar.lo, h := scalar.lo }
+                  else
+                    { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }
+          else
+            if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) true = true then
+              if i.d = true then
+                if false = true then
+                  { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.hi, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }
+            else
+              { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                e := scalar.lo, h := scalar.lo }) =
+      if false = true then idle
+      else
+        match view r with
+        | idle =>
+          if (false && !false && true) = true then
+            if i.d = true then if false = true then active 3 else idle else primed
+          else idle
+        | primed =>
+          if (false && !false && true) = true then if i.d = true then if True then active 3 else idle else primed
+          else idle
+        | active c =>
+          if (!(false && !false) || decide (c = 0) || decide (c = 1) && !i.a) = true then retired 0 false
+          else active (if i.a = true then 3 else c - 1)
+        | retired a prevQuiet => retired (if a < delay w then a + 1 else a) true) ∧
+    (scalar.land (scalar.land false (scalar.inv false))
+          (scalar.land (scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d)) i.m) =
+        match view r with
+        | active c => false && !false && decide (0 < c) && i.m
+        | x => false) ∧
+      scalar.land (scalar.land false false)
+          (scalar.land (scalar.inv false) (scalar.land (atAge scalar w r) (scalar.land r.h true))) =
+        match view r with
+        | retired a q => !false && decide (delay w ≤ a) && q && true
+        | x => false
+Logic.lean:75:67: error: tactic 'generalize' failed, result is not type correct
+  ∀ (x_1 : Bool),
+    (view
+          (if false = true then
+            { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+              e := scalar.lo, h := scalar.lo }
+          else
+            if false = true then
+              if false = true then advance scalar w r false
+              else
+                if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d) = true then
+                  if i.a = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                  else
+                    if r.d = true then
+                      { m := scalar.lo, n := scalar.hi, c := scalar.inv r.c, d := scalar.land r.c r.d, a := scalar.lo,
+                        b := scalar.lo, e := scalar.lo, h := scalar.lo }
+                    else
+                      { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                        e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+            else
+              if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) false = true then
+                if x_1 = true then
+                  if false = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                  else
+                    { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.hi, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }) =
+        if false = true then idle
+        else
+          match view r with
+          | idle =>
+            if (true && !false && false) = true then
+              if x_1 = true then if false = true then active 3 else idle else primed
+            else idle
+          | primed =>
+            if (true && !false && false) = true then if x_1 = true then if True then active 3 else idle else primed
+            else idle
+          | active c =>
+            if (!(true && !false) || decide (c = 0) || decide (c = 1) && !i.a) = true then retired 0 false
+            else active (if i.a = true then 3 else c - 1)
+          | retired a prevQuiet => retired (if a < delay w then a + 1 else a) false) ∧
+      (scalar.land (scalar.land false (scalar.inv false))
+            (scalar.land (scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d))
+              i.m) =
+          match view r with
+          | active c => true && !false && decide (0 < c) && i.m
+          | x => false) ∧
+        scalar.land (scalar.land false false)
+            (scalar.land (scalar.inv false) (scalar.land (atAge scalar w r) (scalar.land r.h false))) =
+          match view r with
+          | retired a q => !false && decide (delay w ≤ a) && q && false
+          | x => false
+case false.false.false.true.false
+w h : Bool
+r i : Oct Bool
+x : Bool
+recA :
+  view (advance scalar w r (quiet scalar h i x)) =
+      retired (if age r < delay w then age r + 1 else age r) (quiet scalar h i x) ∧
+    atAge scalar w r = decide (delay w ≤ age r)
+z : i.h = false
+n : r.n = false
+m : r.m = false
+en : (i.n && i.c) = true
+q : quiet scalar h i x = false
+⊢ (view
+        (if false = true then
+          { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+            e := scalar.lo, h := scalar.lo }
+        else
+          if false = true then
+            if false = true then advance scalar w r false
+            else
+              if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d) = true then
+                if i.a = true then
+                  { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+                else
+                  if r.d = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.inv r.c, d := scalar.land r.c r.d, a := scalar.lo,
+                      b := scalar.lo, e := scalar.lo, h := scalar.lo }
+                  else
+                    { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }
+          else
+            if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) false = true then
+              if i.d = true then
+                if false = true then
+                  { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.hi, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }
+            else
+              { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                e := scalar.lo, h := scalar.lo }) =
+      if false = true then idle
+      else
+        match view r with
+        | idle =>
+          if (true && !false && false) = true then
+            if i.d = true then if false = true then active 3 else idle else primed
+          else idle
+        | primed =>
+          if (true && !false && false) = true then if i.d = true then if True then active 3 else idle else primed
+          else idle
+        | active c =>
+          if (!(true && !false) || decide (c = 0) || decide (c = 1) && !i.a) = true then retired 0 false
+          else active (if i.a = true then 3 else c - 1)
+        | retired a prevQuiet => retired (if a < delay w then a + 1 else a) false) ∧
+    (scalar.land (scalar.land false (scalar.inv false))
+          (scalar.land (scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d)) i.m) =
+        match view r with
+        | active c => true && !false && decide (0 < c) && i.m
+        | x => false) ∧
+      scalar.land (scalar.land false false)
+          (scalar.land (scalar.inv false) (scalar.land (atAge scalar w r) (scalar.land r.h false))) =
+        match view r with
+        | retired a q => !false && decide (delay w ≤ a) && q && false
+        | x => false
+Logic.lean:75:67: error: tactic 'generalize' failed, result is not type correct
+  ∀ (x_1 : Bool),
+    (view
+          (if false = true then
+            { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+              e := scalar.lo, h := scalar.lo }
+          else
+            if false = true then
+              if false = true then advance scalar w r true
+              else
+                if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d) = true then
+                  if i.a = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                  else
+                    if r.d = true then
+                      { m := scalar.lo, n := scalar.hi, c := scalar.inv r.c, d := scalar.land r.c r.d, a := scalar.lo,
+                        b := scalar.lo, e := scalar.lo, h := scalar.lo }
+                    else
+                      { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                        e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+            else
+              if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) true = true then
+                if x_1 = true then
+                  if false = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                  else
+                    { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.hi, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }) =
+        if false = true then idle
+        else
+          match view r with
+          | idle =>
+            if (true && !false && true) = true then
+              if x_1 = true then if false = true then active 3 else idle else primed
+            else idle
+          | primed =>
+            if (true && !false && true) = true then if x_1 = true then if True then active 3 else idle else primed
+            else idle
+          | active c =>
+            if (!(true && !false) || decide (c = 0) || decide (c = 1) && !i.a) = true then retired 0 false
+            else active (if i.a = true then 3 else c - 1)
+          | retired a prevQuiet => retired (if a < delay w then a + 1 else a) true) ∧
+      (scalar.land (scalar.land false (scalar.inv false))
+            (scalar.land (scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d))
+              i.m) =
+          match view r with
+          | active c => true && !false && decide (0 < c) && i.m
+          | x => false) ∧
+        scalar.land (scalar.land false false)
+            (scalar.land (scalar.inv false) (scalar.land (atAge scalar w r) (scalar.land r.h true))) =
+          match view r with
+          | retired a q => !false && decide (delay w ≤ a) && q && true
+          | x => false
+case false.false.false.true.true
+w h : Bool
+r i : Oct Bool
+x : Bool
+recA :
+  view (advance scalar w r (quiet scalar h i x)) =
+      retired (if age r < delay w then age r + 1 else age r) (quiet scalar h i x) ∧
+    atAge scalar w r = decide (delay w ≤ age r)
+z : i.h = false
+n : r.n = false
+m : r.m = false
+en : (i.n && i.c) = true
+q : quiet scalar h i x = true
+⊢ (view
+        (if false = true then
+          { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+            e := scalar.lo, h := scalar.lo }
+        else
+          if false = true then
+            if false = true then advance scalar w r true
+            else
+              if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d) = true then
+                if i.a = true then
+                  { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+                else
+                  if r.d = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.inv r.c, d := scalar.land r.c r.d, a := scalar.lo,
+                      b := scalar.lo, e := scalar.lo, h := scalar.lo }
+                  else
+                    { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }
+          else
+            if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) true = true then
+              if i.d = true then
+                if false = true then
+                  { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.hi, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }
+            else
+              { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                e := scalar.lo, h := scalar.lo }) =
+      if false = true then idle
+      else
+        match view r with
+        | idle =>
+          if (true && !false && true) = true then if i.d = true then if false = true then active 3 else idle else primed
+          else idle
+        | primed =>
+          if (true && !false && true) = true then if i.d = true then if True then active 3 else idle else primed
+          else idle
+        | active c =>
+          if (!(true && !false) || decide (c = 0) || decide (c = 1) && !i.a) = true then retired 0 false
+          else active (if i.a = true then 3 else c - 1)
+        | retired a prevQuiet => retired (if a < delay w then a + 1 else a) true) ∧
+    (scalar.land (scalar.land false (scalar.inv false))
+          (scalar.land (scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d)) i.m) =
+        match view r with
+        | active c => true && !false && decide (0 < c) && i.m
+        | x => false) ∧
+      scalar.land (scalar.land false false)
+          (scalar.land (scalar.inv false) (scalar.land (atAge scalar w r) (scalar.land r.h true))) =
+        match view r with
+        | retired a q => !false && decide (delay w ≤ a) && q && true
+        | x => false
+Logic.lean:77:67: error: tactic 'generalize' failed, result is not type correct
+  ∀ (x_1 : Bool),
+    (view
+          (if false = true then
+            { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+              e := scalar.lo, h := scalar.lo }
+          else
+            if false = true then
+              if true = true then advance scalar w r false
+              else
+                if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d) = true then
+                  if i.a = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                  else
+                    if r.d = true then
+                      { m := scalar.lo, n := scalar.hi, c := scalar.inv r.c, d := scalar.land r.c r.d, a := scalar.lo,
+                        b := scalar.lo, e := scalar.lo, h := scalar.lo }
+                    else
+                      { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                        e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+            else
+              if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) false = true then
+                if x_1 = true then
+                  if true = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                  else
+                    { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.hi, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }) =
+        if false = true then idle
+        else
+          match view r with
+          | idle =>
+            if (false && !false && false) = true then
+              if x_1 = true then if false = true then active 3 else idle else primed
+            else idle
+          | primed =>
+            if (false && !false && false) = true then if x_1 = true then if True then active 3 else idle else primed
+            else idle
+          | active c =>
+            if (!(false && !false) || decide (c = 0) || decide (c = 1) && !i.a) = true then retired 0 false
+            else active (if i.a = true then 3 else c - 1)
+          | retired a prevQuiet => retired (if a < delay w then a + 1 else a) false) ∧
+      (scalar.land (scalar.land false (scalar.inv true))
+            (scalar.land (scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d))
+              i.m) =
+          match view r with
+          | active c => false && !false && decide (0 < c) && i.m
+          | x => false) ∧
+        scalar.land (scalar.land false true)
+            (scalar.land (scalar.inv false) (scalar.land (atAge scalar w r) (scalar.land r.h false))) =
+          match view r with
+          | retired a q => !false && decide (delay w ≤ a) && q && false
+          | x => false
+case false.false.true.false.false
+w h : Bool
+r i : Oct Bool
+x : Bool
+recA :
+  view (advance scalar w r (quiet scalar h i x)) =
+      retired (if age r < delay w then age r + 1 else age r) (quiet scalar h i x) ∧
+    atAge scalar w r = decide (delay w ≤ age r)
+z : i.h = false
+n : r.n = false
+m : r.m = true
+en : (i.n && i.c) = false
+q : quiet scalar h i x = false
+⊢ (view
+        (if false = true then
+          { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+            e := scalar.lo, h := scalar.lo }
+        else
+          if false = true then
+            if true = true then advance scalar w r false
+            else
+              if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d) = true then
+                if i.a = true then
+                  { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+                else
+                  if r.d = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.inv r.c, d := scalar.land r.c r.d, a := scalar.lo,
+                      b := scalar.lo, e := scalar.lo, h := scalar.lo }
+                  else
+                    { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }
+          else
+            if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) false = true then
+              if i.d = true then
+                if true = true then
+                  { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.hi, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }
+            else
+              { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                e := scalar.lo, h := scalar.lo }) =
+      if false = true then idle
+      else
+        match view r with
+        | idle =>
+          if (false && !false && false) = true then
+            if i.d = true then if false = true then active 3 else idle else primed
+          else idle
+        | primed =>
+          if (false && !false && false) = true then if i.d = true then if True then active 3 else idle else primed
+          else idle
+        | active c =>
+          if (!(false && !false) || decide (c = 0) || decide (c = 1) && !i.a) = true then retired 0 false
+          else active (if i.a = true then 3 else c - 1)
+        | retired a prevQuiet => retired (if a < delay w then a + 1 else a) false) ∧
+    (scalar.land (scalar.land false (scalar.inv true))
+          (scalar.land (scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d)) i.m) =
+        match view r with
+        | active c => false && !false && decide (0 < c) && i.m
+        | x => false) ∧
+      scalar.land (scalar.land false true)
+          (scalar.land (scalar.inv false) (scalar.land (atAge scalar w r) (scalar.land r.h false))) =
+        match view r with
+        | retired a q => !false && decide (delay w ≤ a) && q && false
+        | x => false
+Logic.lean:77:67: error: tactic 'generalize' failed, result is not type correct
+  ∀ (x_1 : Bool),
+    (view
+          (if false = true then
+            { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+              e := scalar.lo, h := scalar.lo }
+          else
+            if false = true then
+              if true = true then advance scalar w r true
+              else
+                if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d) = true then
+                  if i.a = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                  else
+                    if r.d = true then
+                      { m := scalar.lo, n := scalar.hi, c := scalar.inv r.c, d := scalar.land r.c r.d, a := scalar.lo,
+                        b := scalar.lo, e := scalar.lo, h := scalar.lo }
+                    else
+                      { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                        e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+            else
+              if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) true = true then
+                if x_1 = true then
+                  if true = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                  else
+                    { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.hi, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }) =
+        if false = true then idle
+        else
+          match view r with
+          | idle =>
+            if (false && !false && true) = true then
+              if x_1 = true then if false = true then active 3 else idle else primed
+            else idle
+          | primed =>
+            if (false && !false && true) = true then if x_1 = true then if True then active 3 else idle else primed
+            else idle
+          | active c =>
+            if (!(false && !false) || decide (c = 0) || decide (c = 1) && !i.a) = true then retired 0 false
+            else active (if i.a = true then 3 else c - 1)
+          | retired a prevQuiet => retired (if a < delay w then a + 1 else a) true) ∧
+      (scalar.land (scalar.land false (scalar.inv true))
+            (scalar.land (scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d))
+              i.m) =
+          match view r with
+          | active c => false && !false && decide (0 < c) && i.m
+          | x => false) ∧
+        scalar.land (scalar.land false true)
+            (scalar.land (scalar.inv false) (scalar.land (atAge scalar w r) (scalar.land r.h true))) =
+          match view r with
+          | retired a q => !false && decide (delay w ≤ a) && q && true
+          | x => false
+case false.false.true.false.true
+w h : Bool
+r i : Oct Bool
+x : Bool
+recA :
+  view (advance scalar w r (quiet scalar h i x)) =
+      retired (if age r < delay w then age r + 1 else age r) (quiet scalar h i x) ∧
+    atAge scalar w r = decide (delay w ≤ age r)
+z : i.h = false
+n : r.n = false
+m : r.m = true
+en : (i.n && i.c) = false
+q : quiet scalar h i x = true
+⊢ (view
+        (if false = true then
+          { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+            e := scalar.lo, h := scalar.lo }
+        else
+          if false = true then
+            if true = true then advance scalar w r true
+            else
+              if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d) = true then
+                if i.a = true then
+                  { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+                else
+                  if r.d = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.inv r.c, d := scalar.land r.c r.d, a := scalar.lo,
+                      b := scalar.lo, e := scalar.lo, h := scalar.lo }
+                  else
+                    { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }
+          else
+            if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) true = true then
+              if i.d = true then
+                if true = true then
+                  { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.hi, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }
+            else
+              { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                e := scalar.lo, h := scalar.lo }) =
+      if false = true then idle
+      else
+        match view r with
+        | idle =>
+          if (false && !false && true) = true then
+            if i.d = true then if false = true then active 3 else idle else primed
+          else idle
+        | primed =>
+          if (false && !false && true) = true then if i.d = true then if True then active 3 else idle else primed
+          else idle
+        | active c =>
+          if (!(false && !false) || decide (c = 0) || decide (c = 1) && !i.a) = true then retired 0 false
+          else active (if i.a = true then 3 else c - 1)
+        | retired a prevQuiet => retired (if a < delay w then a + 1 else a) true) ∧
+    (scalar.land (scalar.land false (scalar.inv true))
+          (scalar.land (scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d)) i.m) =
+        match view r with
+        | active c => false && !false && decide (0 < c) && i.m
+        | x => false) ∧
+      scalar.land (scalar.land false true)
+          (scalar.land (scalar.inv false) (scalar.land (atAge scalar w r) (scalar.land r.h true))) =
+        match view r with
+        | retired a q => !false && decide (delay w ≤ a) && q && true
+        | x => false
+Logic.lean:77:67: error: tactic 'generalize' failed, result is not type correct
+  ∀ (x_1 : Bool),
+    (view
+          (if false = true then
+            { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+              e := scalar.lo, h := scalar.lo }
+          else
+            if false = true then
+              if true = true then advance scalar w r false
+              else
+                if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d) = true then
+                  if i.a = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                  else
+                    if r.d = true then
+                      { m := scalar.lo, n := scalar.hi, c := scalar.inv r.c, d := scalar.land r.c r.d, a := scalar.lo,
+                        b := scalar.lo, e := scalar.lo, h := scalar.lo }
+                    else
+                      { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                        e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+            else
+              if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) false = true then
+                if x_1 = true then
+                  if true = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                  else
+                    { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.hi, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }) =
+        if false = true then idle
+        else
+          match view r with
+          | idle =>
+            if (true && !false && false) = true then
+              if x_1 = true then if false = true then active 3 else idle else primed
+            else idle
+          | primed =>
+            if (true && !false && false) = true then if x_1 = true then if True then active 3 else idle else primed
+            else idle
+          | active c =>
+            if (!(true && !false) || decide (c = 0) || decide (c = 1) && !i.a) = true then retired 0 false
+            else active (if i.a = true then 3 else c - 1)
+          | retired a prevQuiet => retired (if a < delay w then a + 1 else a) false) ∧
+      (scalar.land (scalar.land false (scalar.inv true))
+            (scalar.land (scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d))
+              i.m) =
+          match view r with
+          | active c => true && !false && decide (0 < c) && i.m
+          | x => false) ∧
+        scalar.land (scalar.land false true)
+            (scalar.land (scalar.inv false) (scalar.land (atAge scalar w r) (scalar.land r.h false))) =
+          match view r with
+          | retired a q => !false && decide (delay w ≤ a) && q && false
+          | x => false
+case false.false.true.true.false
+w h : Bool
+r i : Oct Bool
+x : Bool
+recA :
+  view (advance scalar w r (quiet scalar h i x)) =
+      retired (if age r < delay w then age r + 1 else age r) (quiet scalar h i x) ∧
+    atAge scalar w r = decide (delay w ≤ age r)
+z : i.h = false
+n : r.n = false
+m : r.m = true
+en : (i.n && i.c) = true
+q : quiet scalar h i x = false
+⊢ (view
+        (if false = true then
+          { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+            e := scalar.lo, h := scalar.lo }
+        else
+          if false = true then
+            if true = true then advance scalar w r false
+            else
+              if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d) = true then
+                if i.a = true then
+                  { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+                else
+                  if r.d = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.inv r.c, d := scalar.land r.c r.d, a := scalar.lo,
+                      b := scalar.lo, e := scalar.lo, h := scalar.lo }
+                  else
+                    { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }
+          else
+            if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) false = true then
+              if i.d = true then
+                if true = true then
+                  { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.hi, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }
+            else
+              { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                e := scalar.lo, h := scalar.lo }) =
+      if false = true then idle
+      else
+        match view r with
+        | idle =>
+          if (true && !false && false) = true then
+            if i.d = true then if false = true then active 3 else idle else primed
+          else idle
+        | primed =>
+          if (true && !false && false) = true then if i.d = true then if True then active 3 else idle else primed
+          else idle
+        | active c =>
+          if (!(true && !false) || decide (c = 0) || decide (c = 1) && !i.a) = true then retired 0 false
+          else active (if i.a = true then 3 else c - 1)
+        | retired a prevQuiet => retired (if a < delay w then a + 1 else a) false) ∧
+    (scalar.land (scalar.land false (scalar.inv true))
+          (scalar.land (scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d)) i.m) =
+        match view r with
+        | active c => true && !false && decide (0 < c) && i.m
+        | x => false) ∧
+      scalar.land (scalar.land false true)
+          (scalar.land (scalar.inv false) (scalar.land (atAge scalar w r) (scalar.land r.h false))) =
+        match view r with
+        | retired a q => !false && decide (delay w ≤ a) && q && false
+        | x => false
+Logic.lean:77:67: error: tactic 'generalize' failed, result is not type correct
+  ∀ (x_1 : Bool),
+    (view
+          (if false = true then
+            { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+              e := scalar.lo, h := scalar.lo }
+          else
+            if false = true then
+              if true = true then advance scalar w r true
+              else
+                if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d) = true then
+                  if i.a = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                  else
+                    if r.d = true then
+                      { m := scalar.lo, n := scalar.hi, c := scalar.inv r.c, d := scalar.land r.c r.d, a := scalar.lo,
+                        b := scalar.lo, e := scalar.lo, h := scalar.lo }
+                    else
+                      { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                        e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+            else
+              if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) true = true then
+                if x_1 = true then
+                  if true = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                  else
+                    { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.hi, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }) =
+        if false = true then idle
+        else
+          match view r with
+          | idle =>
+            if (true && !false && true) = true then
+              if x_1 = true then if false = true then active 3 else idle else primed
+            else idle
+          | primed =>
+            if (true && !false && true) = true then if x_1 = true then if True then active 3 else idle else primed
+            else idle
+          | active c =>
+            if (!(true && !false) || decide (c = 0) || decide (c = 1) && !i.a) = true then retired 0 false
+            else active (if i.a = true then 3 else c - 1)
+          | retired a prevQuiet => retired (if a < delay w then a + 1 else a) true) ∧
+      (scalar.land (scalar.land false (scalar.inv true))
+            (scalar.land (scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d))
+              i.m) =
+          match view r with
+          | active c => true && !false && decide (0 < c) && i.m
+          | x => false) ∧
+        scalar.land (scalar.land false true)
+            (scalar.land (scalar.inv false) (scalar.land (atAge scalar w r) (scalar.land r.h true))) =
+          match view r with
+          | retired a q => !false && decide (delay w ≤ a) && q && true
+          | x => false
+case false.false.true.true.true
+w h : Bool
+r i : Oct Bool
+x : Bool
+recA :
+  view (advance scalar w r (quiet scalar h i x)) =
+      retired (if age r < delay w then age r + 1 else age r) (quiet scalar h i x) ∧
+    atAge scalar w r = decide (delay w ≤ age r)
+z : i.h = false
+n : r.n = false
+m : r.m = true
+en : (i.n && i.c) = true
+q : quiet scalar h i x = true
+⊢ (view
+        (if false = true then
+          { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+            e := scalar.lo, h := scalar.lo }
+        else
+          if false = true then
+            if true = true then advance scalar w r true
+            else
+              if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d) = true then
+                if i.a = true then
+                  { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+                else
+                  if r.d = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.inv r.c, d := scalar.land r.c r.d, a := scalar.lo,
+                      b := scalar.lo, e := scalar.lo, h := scalar.lo }
+                  else
+                    { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }
+          else
+            if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) true = true then
+              if i.d = true then
+                if true = true then
+                  { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.hi, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }
+            else
+              { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                e := scalar.lo, h := scalar.lo }) =
+      if false = true then idle
+      else
+        match view r with
+        | idle =>
+          if (true && !false && true) = true then if i.d = true then if false = true then active 3 else idle else primed
+          else idle
+        | primed =>
+          if (true && !false && true) = true then if i.d = true then if True then active 3 else idle else primed
+          else idle
+        | active c =>
+          if (!(true && !false) || decide (c = 0) || decide (c = 1) && !i.a) = true then retired 0 false
+          else active (if i.a = true then 3 else c - 1)
+        | retired a prevQuiet => retired (if a < delay w then a + 1 else a) true) ∧
+    (scalar.land (scalar.land false (scalar.inv true))
+          (scalar.land (scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor r.c r.d)) i.m) =
+        match view r with
+        | active c => true && !false && decide (0 < c) && i.m
+        | x => false) ∧
+      scalar.land (scalar.land false true)
+          (scalar.land (scalar.inv false) (scalar.land (atAge scalar w r) (scalar.land r.h true))) =
+        match view r with
+        | retired a q => !false && decide (delay w ≤ a) && q && true
+        | x => false
+Logic.lean:79:42: error: tactic 'generalize' failed, result is not type correct
+  ∀ (x_1 : Bool),
+    (view
+          (if false = true then
+            { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+              e := scalar.lo, h := scalar.lo }
+          else
+            if true = true then
+              if false = true then advance scalar w r (quiet scalar h i x)
+              else
+                if
+                    scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor false false) =
+                      true then
+                  if x_1 = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                  else
+                    if false = true then
+                      { m := scalar.lo, n := scalar.hi, c := scalar.inv false, d := scalar.land false false,
+                        a := scalar.lo, b := scalar.lo, e := scalar.lo, h := scalar.lo }
+                    else
+                      { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                        e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+            else
+              if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (quiet scalar h i x) = true then
+                if i.d = true then
+                  if false = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                  else
+                    { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.hi, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }) =
+        if false = true then idle
+        else
+          match view r with
+          | idle =>
+            if (i.n && i.c && !false && quiet scalar h i x) = true then
+              if i.d = true then if false = true then active 3 else idle else primed
+            else idle
+          | primed =>
+            if (i.n && i.c && !false && quiet scalar h i x) = true then
+              if i.d = true then if True then active 3 else idle else primed
+            else idle
+          | active c =>
+            if (!(i.n && i.c && !false) || decide (c = 0) || decide (c = 1) && !x_1) = true then retired 0 false
+            else active (if x_1 = true then 3 else c - 1)
+          | retired a prevQuiet => retired (if a < delay w then a + 1 else a) (quiet scalar h i x)) ∧
+      (scalar.land (scalar.land true (scalar.inv false))
+            (scalar.land (scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor false false))
+              i.m) =
+          match view r with
+          | active c => i.n && i.c && !false && decide (0 < c) && i.m
+          | x => false) ∧
+        scalar.land (scalar.land true false)
+            (scalar.land (scalar.inv false) (scalar.land (atAge scalar w r) (scalar.land r.h (quiet scalar h i x)))) =
+          match view r with
+          | retired a q => !false && decide (delay w ≤ a) && q && quiet scalar h i x
+          | x => false
+case false.true.false.false.false
+w h : Bool
+r i : Oct Bool
+x : Bool
+recA :
+  view (advance scalar w r (quiet scalar h i x)) =
+      retired (if age r < delay w then age r + 1 else age r) (quiet scalar h i x) ∧
+    atAge scalar w r = decide (delay w ≤ age r)
+z : i.h = false
+n : r.n = true
+m : r.m = false
+c : r.c = false
+d : r.d = false
+⊢ (view
+        (if false = true then
+          { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+            e := scalar.lo, h := scalar.lo }
+        else
+          if true = true then
+            if false = true then advance scalar w r (quiet scalar h i x)
+            else
+              if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor false false) = true then
+                if i.a = true then
+                  { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+                else
+                  if false = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.inv false, d := scalar.land false false,
+                      a := scalar.lo, b := scalar.lo, e := scalar.lo, h := scalar.lo }
+                  else
+                    { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }
+          else
+            if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (quiet scalar h i x) = true then
+              if i.d = true then
+                if false = true then
+                  { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.hi, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }
+            else
+              { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                e := scalar.lo, h := scalar.lo }) =
+      if false = true then idle
+      else
+        match view r with
+        | idle =>
+          if (i.n && i.c && !false && quiet scalar h i x) = true then
+            if i.d = true then if false = true then active 3 else idle else primed
+          else idle
+        | primed =>
+          if (i.n && i.c && !false && quiet scalar h i x) = true then
+            if i.d = true then if True then active 3 else idle else primed
+          else idle
+        | active c =>
+          if (!(i.n && i.c && !false) || decide (c = 0) || decide (c = 1) && !i.a) = true then retired 0 false
+          else active (if i.a = true then 3 else c - 1)
+        | retired a prevQuiet => retired (if a < delay w then a + 1 else a) (quiet scalar h i x)) ∧
+    (scalar.land (scalar.land true (scalar.inv false))
+          (scalar.land (scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor false false))
+            i.m) =
+        match view r with
+        | active c => i.n && i.c && !false && decide (0 < c) && i.m
+        | x => false) ∧
+      scalar.land (scalar.land true false)
+          (scalar.land (scalar.inv false) (scalar.land (atAge scalar w r) (scalar.land r.h (quiet scalar h i x)))) =
+        match view r with
+        | retired a q => !false && decide (delay w ≤ a) && q && quiet scalar h i x
+        | x => false
+Logic.lean:79:42: error: tactic 'generalize' failed, result is not type correct
+  ∀ (x_1 : Bool),
+    (view
+          (if false = true then
+            { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+              e := scalar.lo, h := scalar.lo }
+          else
+            if true = true then
+              if false = true then advance scalar w r (quiet scalar h i x)
+              else
+                if
+                    scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor false true) =
+                      true then
+                  if x_1 = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                  else
+                    if true = true then
+                      { m := scalar.lo, n := scalar.hi, c := scalar.inv false, d := scalar.land false true,
+                        a := scalar.lo, b := scalar.lo, e := scalar.lo, h := scalar.lo }
+                    else
+                      { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                        e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+            else
+              if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (quiet scalar h i x) = true then
+                if i.d = true then
+                  if false = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                  else
+                    { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.hi, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }) =
+        if false = true then idle
+        else
+          match view r with
+          | idle =>
+            if (i.n && i.c && !false && quiet scalar h i x) = true then
+              if i.d = true then if false = true then active 3 else idle else primed
+            else idle
+          | primed =>
+            if (i.n && i.c && !false && quiet scalar h i x) = true then
+              if i.d = true then if True then active 3 else idle else primed
+            else idle
+          | active c =>
+            if (!(i.n && i.c && !false) || decide (c = 0) || decide (c = 1) && !x_1) = true then retired 0 false
+            else active (if x_1 = true then 3 else c - 1)
+          | retired a prevQuiet => retired (if a < delay w then a + 1 else a) (quiet scalar h i x)) ∧
+      (scalar.land (scalar.land true (scalar.inv false))
+            (scalar.land (scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor false true))
+              i.m) =
+          match view r with
+          | active c => i.n && i.c && !false && decide (0 < c) && i.m
+          | x => false) ∧
+        scalar.land (scalar.land true false)
+            (scalar.land (scalar.inv false) (scalar.land (atAge scalar w r) (scalar.land r.h (quiet scalar h i x)))) =
+          match view r with
+          | retired a q => !false && decide (delay w ≤ a) && q && quiet scalar h i x
+          | x => false
+case false.true.false.false.true
+w h : Bool
+r i : Oct Bool
+x : Bool
+recA :
+  view (advance scalar w r (quiet scalar h i x)) =
+      retired (if age r < delay w then age r + 1 else age r) (quiet scalar h i x) ∧
+    atAge scalar w r = decide (delay w ≤ age r)
+z : i.h = false
+n : r.n = true
+m : r.m = false
+c : r.c = false
+d : r.d = true
+⊢ (view
+        (if false = true then
+          { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+            e := scalar.lo, h := scalar.lo }
+        else
+          if true = true then
+            if false = true then advance scalar w r (quiet scalar h i x)
+            else
+              if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor false true) = true then
+                if i.a = true then
+                  { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+                else
+                  if true = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.inv false, d := scalar.land false true,
+                      a := scalar.lo, b := scalar.lo, e := scalar.lo, h := scalar.lo }
+                  else
+                    { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }
+          else
+            if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (quiet scalar h i x) = true then
+              if i.d = true then
+                if false = true then
+                  { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.hi, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }
+            else
+              { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                e := scalar.lo, h := scalar.lo }) =
+      if false = true then idle
+      else
+        match view r with
+        | idle =>
+          if (i.n && i.c && !false && quiet scalar h i x) = true then
+            if i.d = true then if false = true then active 3 else idle else primed
+          else idle
+        | primed =>
+          if (i.n && i.c && !false && quiet scalar h i x) = true then
+            if i.d = true then if True then active 3 else idle else primed
+          else idle
+        | active c =>
+          if (!(i.n && i.c && !false) || decide (c = 0) || decide (c = 1) && !i.a) = true then retired 0 false
+          else active (if i.a = true then 3 else c - 1)
+        | retired a prevQuiet => retired (if a < delay w then a + 1 else a) (quiet scalar h i x)) ∧
+    (scalar.land (scalar.land true (scalar.inv false))
+          (scalar.land (scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor false true))
+            i.m) =
+        match view r with
+        | active c => i.n && i.c && !false && decide (0 < c) && i.m
+        | x => false) ∧
+      scalar.land (scalar.land true false)
+          (scalar.land (scalar.inv false) (scalar.land (atAge scalar w r) (scalar.land r.h (quiet scalar h i x)))) =
+        match view r with
+        | retired a q => !false && decide (delay w ≤ a) && q && quiet scalar h i x
+        | x => false
+Logic.lean:79:42: error: tactic 'generalize' failed, result is not type correct
+  ∀ (x_1 : Bool),
+    (view
+          (if false = true then
+            { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+              e := scalar.lo, h := scalar.lo }
+          else
+            if true = true then
+              if false = true then advance scalar w r (quiet scalar h i x)
+              else
+                if
+                    scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor true false) =
+                      true then
+                  if x_1 = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                  else
+                    if false = true then
+                      { m := scalar.lo, n := scalar.hi, c := scalar.inv true, d := scalar.land true false,
+                        a := scalar.lo, b := scalar.lo, e := scalar.lo, h := scalar.lo }
+                    else
+                      { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                        e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+            else
+              if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (quiet scalar h i x) = true then
+                if i.d = true then
+                  if false = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                  else
+                    { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.hi, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }) =
+        if false = true then idle
+        else
+          match view r with
+          | idle =>
+            if (i.n && i.c && !false && quiet scalar h i x) = true then
+              if i.d = true then if false = true then active 3 else idle else primed
+            else idle
+          | primed =>
+            if (i.n && i.c && !false && quiet scalar h i x) = true then
+              if i.d = true then if True then active 3 else idle else primed
+            else idle
+          | active c =>
+            if (!(i.n && i.c && !false) || decide (c = 0) || decide (c = 1) && !x_1) = true then retired 0 false
+            else active (if x_1 = true then 3 else c - 1)
+          | retired a prevQuiet => retired (if a < delay w then a + 1 else a) (quiet scalar h i x)) ∧
+      (scalar.land (scalar.land true (scalar.inv false))
+            (scalar.land (scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor true false))
+              i.m) =
+          match view r with
+          | active c => i.n && i.c && !false && decide (0 < c) && i.m
+          | x => false) ∧
+        scalar.land (scalar.land true false)
+            (scalar.land (scalar.inv false) (scalar.land (atAge scalar w r) (scalar.land r.h (quiet scalar h i x)))) =
+          match view r with
+          | retired a q => !false && decide (delay w ≤ a) && q && quiet scalar h i x
+          | x => false
+case false.true.false.true.false
+w h : Bool
+r i : Oct Bool
+x : Bool
+recA :
+  view (advance scalar w r (quiet scalar h i x)) =
+      retired (if age r < delay w then age r + 1 else age r) (quiet scalar h i x) ∧
+    atAge scalar w r = decide (delay w ≤ age r)
+z : i.h = false
+n : r.n = true
+m : r.m = false
+c : r.c = true
+d : r.d = false
+⊢ (view
+        (if false = true then
+          { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+            e := scalar.lo, h := scalar.lo }
+        else
+          if true = true then
+            if false = true then advance scalar w r (quiet scalar h i x)
+            else
+              if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor true false) = true then
+                if i.a = true then
+                  { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+                else
+                  if false = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.inv true, d := scalar.land true false, a := scalar.lo,
+                      b := scalar.lo, e := scalar.lo, h := scalar.lo }
+                  else
+                    { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }
+          else
+            if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (quiet scalar h i x) = true then
+              if i.d = true then
+                if false = true then
+                  { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.hi, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }
+            else
+              { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                e := scalar.lo, h := scalar.lo }) =
+      if false = true then idle
+      else
+        match view r with
+        | idle =>
+          if (i.n && i.c && !false && quiet scalar h i x) = true then
+            if i.d = true then if false = true then active 3 else idle else primed
+          else idle
+        | primed =>
+          if (i.n && i.c && !false && quiet scalar h i x) = true then
+            if i.d = true then if True then active 3 else idle else primed
+          else idle
+        | active c =>
+          if (!(i.n && i.c && !false) || decide (c = 0) || decide (c = 1) && !i.a) = true then retired 0 false
+          else active (if i.a = true then 3 else c - 1)
+        | retired a prevQuiet => retired (if a < delay w then a + 1 else a) (quiet scalar h i x)) ∧
+    (scalar.land (scalar.land true (scalar.inv false))
+          (scalar.land (scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor true false))
+            i.m) =
+        match view r with
+        | active c => i.n && i.c && !false && decide (0 < c) && i.m
+        | x => false) ∧
+      scalar.land (scalar.land true false)
+          (scalar.land (scalar.inv false) (scalar.land (atAge scalar w r) (scalar.land r.h (quiet scalar h i x)))) =
+        match view r with
+        | retired a q => !false && decide (delay w ≤ a) && q && quiet scalar h i x
+        | x => false
+Logic.lean:79:42: error: tactic 'generalize' failed, result is not type correct
+  ∀ (x_1 : Bool),
+    (view
+          (if false = true then
+            { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+              e := scalar.lo, h := scalar.lo }
+          else
+            if true = true then
+              if false = true then advance scalar w r (quiet scalar h i x)
+              else
+                if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor true true) = true then
+                  if x_1 = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                  else
+                    if true = true then
+                      { m := scalar.lo, n := scalar.hi, c := scalar.inv true, d := scalar.land true true,
+                        a := scalar.lo, b := scalar.lo, e := scalar.lo, h := scalar.lo }
+                    else
+                      { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                        e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+            else
+              if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (quiet scalar h i x) = true then
+                if i.d = true then
+                  if false = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                  else
+                    { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.hi, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }) =
+        if false = true then idle
+        else
+          match view r with
+          | idle =>
+            if (i.n && i.c && !false && quiet scalar h i x) = true then
+              if i.d = true then if false = true then active 3 else idle else primed
+            else idle
+          | primed =>
+            if (i.n && i.c && !false && quiet scalar h i x) = true then
+              if i.d = true then if True then active 3 else idle else primed
+            else idle
+          | active c =>
+            if (!(i.n && i.c && !false) || decide (c = 0) || decide (c = 1) && !x_1) = true then retired 0 false
+            else active (if x_1 = true then 3 else c - 1)
+          | retired a prevQuiet => retired (if a < delay w then a + 1 else a) (quiet scalar h i x)) ∧
+      (scalar.land (scalar.land true (scalar.inv false))
+            (scalar.land (scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor true true))
+              i.m) =
+          match view r with
+          | active c => i.n && i.c && !false && decide (0 < c) && i.m
+          | x => false) ∧
+        scalar.land (scalar.land true false)
+            (scalar.land (scalar.inv false) (scalar.land (atAge scalar w r) (scalar.land r.h (quiet scalar h i x)))) =
+          match view r with
+          | retired a q => !false && decide (delay w ≤ a) && q && quiet scalar h i x
+          | x => false
+case false.true.false.true.true
+w h : Bool
+r i : Oct Bool
+x : Bool
+recA :
+  view (advance scalar w r (quiet scalar h i x)) =
+      retired (if age r < delay w then age r + 1 else age r) (quiet scalar h i x) ∧
+    atAge scalar w r = decide (delay w ≤ age r)
+z : i.h = false
+n : r.n = true
+m : r.m = false
+c : r.c = true
+d : r.d = true
+⊢ (view
+        (if false = true then
+          { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+            e := scalar.lo, h := scalar.lo }
+        else
+          if true = true then
+            if false = true then advance scalar w r (quiet scalar h i x)
+            else
+              if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor true true) = true then
+                if i.a = true then
+                  { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+                else
+                  if true = true then
+                    { m := scalar.lo, n := scalar.hi, c := scalar.inv true, d := scalar.land true true, a := scalar.lo,
+                      b := scalar.lo, e := scalar.lo, h := scalar.lo }
+                  else
+                    { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                      e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.hi, n := scalar.hi, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }
+          else
+            if scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (quiet scalar h i x) = true then
+              if i.d = true then
+                if false = true then
+                  { m := scalar.lo, n := scalar.hi, c := scalar.hi, d := scalar.hi, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+                else
+                  { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                    e := scalar.lo, h := scalar.lo }
+              else
+                { m := scalar.hi, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                  e := scalar.lo, h := scalar.lo }
+            else
+              { m := scalar.lo, n := scalar.lo, c := scalar.lo, d := scalar.lo, a := scalar.lo, b := scalar.lo,
+                e := scalar.lo, h := scalar.lo }) =
+      if false = true then idle
+      else
+        match view r with
+        | idle =>
+          if (i.n && i.c && !false && quiet scalar h i x) = true then
+            if i.d = true then if false = true then active 3 else idle else primed
+          else idle
+        | primed =>
+          if (i.n && i.c && !false && quiet scalar h i x) = true then
+            if i.d = true then if True then active 3 else idle else primed
+          else idle
+        | active c =>
+          if (!(i.n && i.c && !false) || decide (c = 0) || decide (c = 1) && !i.a) = true then retired 0 false
+          else active (if i.a = true then 3 else c - 1)
+        | retired a prevQuiet => retired (if a < delay w then a + 1 else a) (quiet scalar h i x)) ∧
+    (scalar.land (scalar.land true (scalar.inv false))
+          (scalar.land (scalar.land (scalar.land (scalar.land i.n i.c) (scalar.inv false)) (scalar.lor true true))
+            i.m) =
+        match view r with
+        | active c => i.n && i.c && !false && decide (0 < c) && i.m
+        | x => false) ∧
+      scalar.land (scalar.land true false)
+          (scalar.land (scalar.inv false) (scalar.land (atAge scalar w r) (scalar.land r.h (quiet scalar h i x)))) =
+        match view r with
+        | retired a q => !false && decide (delay w ≤ a) && q && quiet scalar h i x
+        | x => false
+Logic.lean:81:4: error: unsolved goals
+case false.true.true
+w h : Bool
+r i : Oct Bool
+x : Bool
+z : i.h = false
+recA :
+  ((!r.a != if w = true then r.e && (r.a || r.b) else r.e).toNat +
+          2 * (r.b ^^ r.a && !if w = true then r.e && (r.a || r.b) else r.e).toNat +
+        4 * (r.e ^^ r.b && (r.a && !if w = true then r.e && (r.a || r.b) else r.e)).toNat =
+      if r.a.toNat + 2 * r.b.toNat + 4 * r.e.toNat < if w = true then 5 else 4 then
+        r.a.toNat + 2 * r.b.toNat + 4 * r.e.toNat + 1
+      else r.a.toNat + 2 * r.b.toNat + 4 * r.e.toNat) ∧
+    (if w = true then r.e && (r.a || r.b) else r.e) =
+      decide ((if w = true then 5 else 4) ≤ r.a.toNat + 2 * r.b.toNat + 4 * r.e.toNat)
+⊢ ((!r.a != decide ((if w = true then 5 else 4) ≤ r.a.toNat + 2 * r.b.toNat + 4 * r.e.toNat)).toNat +
+          2 * (r.b ^^ r.a && !decide ((if w = true then 5 else 4) ≤ r.a.toNat + 2 * r.b.toNat + 4 * r.e.toNat)).toNat +
+        4 *
+          (r.e ^^
+              r.b && (r.a && !decide ((if w = true then 5 else 4) ≤ r.a.toNat + 2 * r.b.toNat + 4 * r.e.toNat))).toNat =
+      if r.a.toNat + 2 * r.b.toNat + 4 * r.e.toNat < if w = true then 5 else 4 then
+        r.a.toNat + 2 * r.b.toNat + 4 * r.e.toNat + 1
+      else r.a.toNat + 2 * r.b.toNat + 4 * r.e.toNat) ∧
+    (decide ((if w = true then 5 else 4) ≤ r.a.toNat + 2 * r.b.toNat + 4 * r.e.toNat) &&
+        (r.h &&
+          quiet
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            h i x)) =
+      (decide ((if w = true then 5 else 4) ≤ r.a.toNat + 2 * r.b.toNat + 4 * r.e.toNat) && r.h &&
+        quiet
+          { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+            xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+          h i x)

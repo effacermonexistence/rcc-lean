@@ -1,0 +1,12 @@
+Builder.lean:88:24: error: unsolved goals
+t : Nat
+ih : Correct (series t) ∧ (series t).size = t + 1
+v : accepts (series t) (extend (series t)) = true
+⊢ (if
+          accepts (series t)
+              { size := t + 1 + 1,
+                cell := fun k => if k = t + 1 then (series t).cell t + t + t + 1 else (series t).cell k } =
+            true then
+        { size := t + 1 + 1, cell := fun k => if k = t + 1 then (series t).cell t + t + t + 1 else (series t).cell k }
+      else series t).size =
+    t + 1 + 1

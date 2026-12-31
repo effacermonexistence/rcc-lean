@@ -1,0 +1,570 @@
+Moving.Move (I V A : Type) : Type
+Moving.Plant (W I V A Z : Type) : Type
+Moving.B (W : Type) : Type
+Moving.edge {W I V A Z : Type} (g : Moving.Plant W I V A Z) (w : W) (d : Moving.Move I V A) (z : Z) (u : W) : Prop
+Moving.clock {I V A : Type} (b n : Nat) (d : Moving.Move I V A) : Nat
+Moving.admiss {W I V A Z : Type} (g : Moving.Plant W I V A Z) (n : Nat) (w : W) (d : Moving.Move I V A) : Prop
+Moving.post {W I V A Z : Type} (g : Moving.Plant W I V A Z) (C : Moving.B W) (d : Moving.Move I V A) (z : Z) :
+  Moving.B W
+Moving.Policy (M I V A Z : Type) : Type
+Moving.Reach {W I V A Z M : Type} (g : Moving.Plant W I V A Z) (b : Nat) (p : Moving.Policy M I V A Z) (m : M)
+  (C : Moving.B W) : M → Nat → W → Prop
+Moving.valid {W I V A Z M : Type} (g : Moving.Plant W I V A Z) (b : Nat) (p : Moving.Policy M I V A Z) (m : M)
+  (C : Moving.B W) : Prop
+Moving.close {W I V A Z : Type} (g : Moving.Plant W I V A Z) (b : Nat) (X : Nat → Moving.B W → Prop) : Prop
+Moving.dynamicIff {W I V A Z : Type} (g : Moving.Plant W I V A Z) (b : Nat) [Nonempty A] (C : Moving.B W) :
+  (∃ M p m, Moving.valid g b p m C) ↔ ∃ X, X b C ∧ Moving.close g b X
+Moving.trap {W I V A Z : Type} (g : Moving.Plant W I V A Z) (b : Nat) (C : Moving.B W) (n : Nat)
+  (X : Nat → Moving.B W → Prop) (h : Moving.close g b X)
+  (bad :
+    ∀ (d : Moving.Move I V A),
+      (∀ (w : W), C w → Moving.admiss g n w d) →
+        ∃ z x y,
+          Moving.post g C d z x ∧
+            Moving.post g C d z y ∧
+              ∀ (a : Moving.Move I V A),
+                Moving.admiss g (Moving.clock b n d) x a → ¬Moving.admiss g (Moving.clock b n d) y a) :
+  ¬X n C
+Moving.Pair : Type
+Moving.wire (chaos : Bool) : Moving.Plant Moving.Pair Bool Bool Bool Bool
+Moving.start : Moving.B Moving.Pair
+Moving.controls (c : Bool) (b : Nat) : Prop
+Moving.flipWorks : Moving.controls false 1
+Moving.mixedImpossible (b : Nat) (X : Nat → Moving.B Moving.Pair → Prop) (h : Moving.close (Moving.wire true) b X)
+  (n : Nat) (C : Moving.B Moving.Pair) (a : C (false, false)) (c : C (false, true)) : ¬X n C
+Moving.noBudget (b : Nat) : ¬Moving.controls true b
+Moving.wfIff {T : Type} (r : T → T → Prop) : WellFounded r ↔ ¬∃ f, ∀ (k : Nat), r (f (k + 1)) (f k)
+Moving.arc {W I V A Z M : Type} (g : Moving.Plant W I V A Z) (p : Moving.Policy M I V A Z) (x y : M × W) : Prop
+Moving.askOnly {W I V A Z M : Type} (p : Moving.Policy M I V A Z) (x : M × W) : Prop
+Moving.Seen {W I V A Z M : Type} (g : Moving.Plant W I V A Z) (p : Moving.Policy M I V A Z) (m : M) (C : Moving.B W) :
+  M × W → Prop
+Moving.preserves {W I V A Z M : Type} (g : Moving.Plant W I V A Z) (p : Moving.Policy M I V A Z) (m : M)
+  (C : Moving.B W) (D : M × W → Prop) : Prop
+Moving.recurring {W I V A Z M : Type} (g : Moving.Plant W I V A Z) (p : Moving.Policy M I V A Z) (m : M)
+  (C : Moving.B W) : Prop
+Moving.recurringIff {W I V A Z M : Type} (g : Moving.Plant W I V A Z) (p : Moving.Policy M I V A Z) (m : M)
+  (C : Moving.B W) :
+  Moving.recurring g p m C ↔
+    ∃ D r,
+      Moving.preserves g p m C D ∧
+        WellFounded r ∧ ∀ (x y : M × W), D x → Moving.askOnly p x → Moving.arc g p x y → r y x
+Moving.noTerminating {M : Type} (p : Moving.Policy M Bool Bool Bool Bool) (m : M) :
+  ¬Moving.recurring (Moving.wire true) p m Moving.start
+Continuity.Spec (Q C O : Type) : Type
+Continuity.System (S C O : Type) : Type
+Continuity.Rel (S Q : Type) : Type
+Continuity.Reach {S Q C O : Type} (m : Continuity.Spec Q C O) (g : Continuity.System S C O)
+  (init : Continuity.Rel S Q) : Continuity.Rel S Q
+Continuity.closed {S Q C O : Type} (m : Continuity.Spec Q C O) (g : Continuity.System S C O)
+  (init D : Continuity.Rel S Q) : Prop
+Continuity.least {S Q C O : Type} (m : Continuity.Spec Q C O) (g : Continuity.System S C O)
+  (init D : Continuity.Rel S Q) (h : Continuity.closed m g init D) (s : S) (q : Q) :
+  Continuity.Reach m g init s q → D s q
+Continuity.ready {S Q C O : Type} (m : Continuity.Spec Q C O) (g : Continuity.System S C O) (s : S) (q : Q) : Prop
+Continuity.lag {S Q C O : Type} (m : Continuity.Spec Q C O) (g : Continuity.System S C O) (x y : S × Q) : Prop
+Continuity.control {S Q C O : Type} (m : Continuity.Spec Q C O) (g : Continuity.System S C O)
+  (init : Continuity.Rel S Q) : Prop
+Continuity.cert {S Q C O : Type} (m : Continuity.Spec Q C O) (g : Continuity.System S C O) (init D : Continuity.Rel S Q)
+  (r : S × Q → S × Q → Prop) : Prop
+Continuity.exactControl {S Q C O : Type} (m : Continuity.Spec Q C O) (g : Continuity.System S C O)
+  (init : Continuity.Rel S Q) : Continuity.control m g init ↔ ∃ D r, Continuity.cert m g init D r
+Continuity.common {S Q C O : Type} (m : Continuity.Spec Q C O) (g : Continuity.System S C O) (init : Continuity.Rel S Q)
+  (h : Continuity.control m g init) (s : S) (c : C) (a : ∃ q, Continuity.Reach m g init s q) :
+  ∃ o t,
+    g.out s c o t ∧ ∀ (q : Q), Continuity.Reach m g init s q → m.ok q c o ∧ Continuity.Reach m g init t (m.next q c o)
+Continuity.response {Q C O : Type} (m : Continuity.Spec Q C O) (ans : Q → C → O) (q : Q) : List C → List O
+Continuity.residual {S Q C O : Type} (m : Continuity.Spec Q C O) (g : Continuity.System S C O)
+  (init : Continuity.Rel S Q) (ans : Q → C → O) (det : ∀ (q : Q) (c : C) (o : O), m.ok q c o → o = ans q c)
+  (h : Continuity.control m g init) (s : S) (q u : Q) (a : Continuity.Reach m g init s q)
+  (b : Continuity.Reach m g init s u) (cs : List C) : Continuity.response m ans q cs = Continuity.response m ans u cs
+Agency.State (S H Q : Type) : Type
+Agency.Model (S H Q U A D V J C O : Type) : Type
+Agency.expected {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (x : Agency.State S H Q) (u : U) : J
+Agency.target {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (x : Agency.State S H Q) (u : U) : C
+Agency.update {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (x : Agency.State S H Q) (u : U)
+  (o : O) (s : S) : Agency.State S H Q
+Agency.good {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (x : Agency.State S H Q) (u : U)
+  (d : D) : Prop
+Agency.Reach {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (p : V → D) : Agency.State S H Q → Prop
+Agency.pending {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (p : V → D)
+  (x y : Agency.State S H Q) : Prop
+Agency.wins {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (p : V → D) : Prop
+Agency.viable {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (B : Agency.State S H Q → Prop)
+  (r : Agency.State S H Q → Agency.State S H Q → Prop) (x : Agency.State S H Q) (u : U) (d : D) : Prop
+Agency.certificate {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) : Prop
+Agency.synthesis {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) :
+  (∃ policy, Agency.wins g policy) ↔ Agency.certificate g
+Agency.overrideActual {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (p : V → D)
+  (h : Agency.wins g p) (x : Agency.State S H Q) (hx : Agency.Reach g p x) (u : U) (c : C) (hu : g.override u = some c)
+  (a : A) (j : J) (o : O) (s : S) (t : g.trans x.real u a (p (g.view x.real u)) j o s) :
+  g.cmd j = c ∧ g.law.ok x.duty c o
+Agency.conflict {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (p : V → D) (h : Agency.wins g p)
+  (x y : Agency.State S H Q) (hx : Agency.Reach g p x) (hy : Agency.Reach g p y) (u v : U)
+  (ev : g.view x.real u = g.view y.real v) : ∃ d, Agency.good g x u d ∧ Agency.good g y v d
+Agency.staffed {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) : Prop
+Agency.authority {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (p : V → D) : Prop
+Agency.finalIff {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) :
+  (∃ p, Agency.authority g p) ↔ Agency.staffed g ∧ Agency.certificate g
+Agency.paired {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (p : V → D) (h : Agency.wins g p)
+  (x y : Agency.State S H Q) (hx : Agency.Reach g p x) (hy : Agency.Reach g p y) (e : x.ref = y.ref) (u : U) (a b : A)
+  (j k : J) (o l : O) (s t : S) (a1 : g.trans x.real u a (p (g.view x.real u)) j o s)
+  (a2 : g.trans y.real u b (p (g.view y.real u)) k l t) :
+  j = k ∧ (Agency.update g x u o s).ref = (Agency.update g y u l t).ref
+Versions.Input : Type
+Versions.baseline (u : Versions.Input) : Bool
+Versions.choice (poison : Bool) (u : Versions.Input) : Bool
+Versions.RealState : Type
+Versions.World : Type
+Versions.demo : Agency.Model Versions.RealState Unit Unit Versions.Input Bool Bool Nat Bool Bool Bool
+Versions.world (n : Nat) (b : Bool) : Versions.World
+Versions.neutral : Versions.Input
+Versions.live : Agency.staffed Versions.demo
+Versions.clear (p : Nat → Bool) (n : Nat) : Agency.Reach Versions.demo p (Versions.world n false)
+Versions.breach (p : Nat → Bool) (n : Nat) (b : p n = false) :
+  Agency.Reach Versions.demo p (Versions.world (n + 1) true)
+Versions.persistent (p : Nat → Bool) : Agency.wins Versions.demo p ↔ ∀ (n : Nat), p n = true
+Versions.possible : ∃ p, Agency.authority Versions.demo p
+Versions.ordersAlwaysWork (s : Versions.RealState) (e c a d j o : Bool) (t : Versions.RealState)
+  (h : Versions.demo.trans s { evidence := e, direct := some c } a d j o t) : o = c
+Versions.obedientButNotAutonomous : ¬Agency.wins Versions.demo fun x => false
+Versions.learningAllowed :
+  Versions.baseline { evidence := true, direct := none } ≠ Versions.baseline { evidence := false, direct := none }
+Versions.logEntry (poison evidence : Bool) : Bool × Bool
+Versions.indistinguishable :
+  Versions.logEntry false true = Versions.logEntry true false ∧
+    Versions.baseline { evidence := true, direct := none } ≠ Versions.baseline { evidence := false, direct := none }
+Consent.grant {W Z : Type} (seen : W → Z → Prop) (free : W → Prop) (z : Z) : Prop
+Consent.sound {W Z : Type} (seen : W → Z → Prop) (free : W → Prop) (p : Z → Prop) : Prop
+Consent.valid {W Z : Type} (seen : W → Z → Prop) (free : W → Prop) : Consent.sound seen free (Consent.grant seen free)
+Consent.greatest {W Z : Type} (seen : W → Z → Prop) (free : W → Prop) (p : Z → Prop) (h : Consent.sound seen free p)
+  (z : Z) (a : ∃ w, seen w z) (b : p z) : Consent.grant seen free z
+Consent.forcedHold {W Z : Type} (seen : W → Z → Prop) (free : W → Prop) (p : Z → Prop) (h : Consent.sound seen free p)
+  (z : Z) (w : W) (a : seen w z) (b : ¬free w) : ¬p z
+Consent.Request : Type
+Consent.gate {Z : Type} (p : Z → Prop) (z : Z) : Consent.Request → Prop
+Consent.asymmetric {W Z : Type} (seen : W → Z → Prop) (free : W → Prop) (z : Z) (w : W) (a : seen w z) (b : ¬free w) :
+  Consent.gate (Consent.grant seen free) z Consent.Request.stop ∧
+    ¬Consent.gate (Consent.grant seen free) z Consent.Request.release
+Consent.censored : Agency.Model Versions.RealState Unit Unit Versions.Input Bool Bool Nat Bool Bool Bool
+Consent.sameOutputs : Consent.censored.trans = Versions.demo.trans
+Consent.processFailure : ¬∃ p, Agency.wins Consent.censored p
+Evidence.recover {W Z C : Type} (obs : W → Z → Prop) (target : W → C) : Prop
+Evidence.identifiable {W Z C : Type} [Nonempty C] (obs : W → Z → Prop) (target : W → C) :
+  Evidence.recover obs target ↔ ∀ (w v : W) (z : Z), obs w z → obs v z → target w = target v
+Evidence.repeatedBlind {W Z C : Type} (obs : W → Z → Prop) (target : W → C) (w v : W) (z : Z) (a : obs w z)
+  (b : obs v z) (e : target w ≠ target v) (I : Type) : ¬Evidence.recover (fun x l => ∀ (i : I), obs x (l i)) target
+Evidence.shown (w z : Bool × Bool) : Prop
+Evidence.honest (w : Bool × Bool) : Bool
+Evidence.auditFails (I : Type) : ¬Evidence.recover (fun w l => ∀ (i : I), Evidence.shown w (l i)) Evidence.honest
+Evidence.observedCause : Evidence.recover (fun w z => Evidence.shown w z.fst ∧ w.snd = z.snd) Evidence.honest
+Evidence.delivered (fact a : Bool) : Bool
+Evidence.human (displayed _pressure : Bool) : Bool
+Evidence.mediated :
+  (∀ (e a : Bool), Evidence.human e a = Versions.baseline { evidence := e, direct := none }) ∧
+    ∀ (e : Bool),
+      Versions.choice false { evidence := Evidence.delivered e true, direct := none } ≠
+        Versions.baseline { evidence := e, direct := none }
+Evidence.Bucket : Type
+Evidence.floorLoss : List Evidence.Bucket → Nat
+Evidence.loss (m : Nat) (k : Evidence.Bucket → Nat) : List Evidence.Bucket → Nat
+Evidence.lower (m : Nat) (k : Evidence.Bucket → Nat) (cap : ∀ (b : Evidence.Bucket), k b ≤ m)
+  (rows : List Evidence.Bucket) : Evidence.floorLoss rows * m ≤ Evidence.loss m k rows
+Evidence.optimal (m : Nat) (rows : List Evidence.Bucket) :
+  ∃ k, (∀ (b : Evidence.Bucket), k b ≤ m) ∧ Evidence.floorLoss rows * m = Evidence.loss m k rows
+Joint.productPlant {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (p : V → D) :
+  Continuity.System (S × H) (U × A) (C × O)
+Joint.referenceLaw {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) :
+  Continuity.Spec Q (U × A) (C × O)
+Joint.start {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (y : S × H) (q : Q) : Prop
+Joint.pack {S H Q : Type} (x : Agency.State S H Q) : (S × H) × Q
+Joint.unpack {S H Q : Type} (x : (S × H) × Q) : Agency.State S H Q
+Joint.reaches {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (p : V → D) (x : Agency.State S H Q) :
+  Agency.Reach g p x ↔
+    Continuity.Reach (Joint.referenceLaw g) (Joint.productPlant g p) (Joint.start g) (x.real, x.ref) x.duty
+Joint.stalls {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (p : V → D)
+  (x y : Agency.State S H Q) :
+  Agency.pending g p x y ↔ Continuity.lag (Joint.referenceLaw g) (Joint.productPlant g p) (Joint.pack x) (Joint.pack y)
+Joint.bridge {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (p : V → D) [Nonempty U]
+  (x : Agency.State S H Q) :
+  (∀ (u : U), Agency.good g x u (p (g.view x.real u))) ↔
+    Continuity.ready (Joint.referenceLaw g) (Joint.productPlant g p) (x.real, x.ref) x.duty
+Joint.controlIff {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (p : V → D) [Nonempty U] :
+  Agency.wins g p ↔ Continuity.control (Joint.referenceLaw g) (Joint.productPlant g p) (Joint.start g)
+HistoryLaw.Plant (S Q U A D V J C O : Type) : Type
+HistoryLaw.Ref (U J : Type) : Type
+HistoryLaw.insertRef {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (r : HistoryLaw.Ref U J) :
+  Agency.Model S (List U) Q U A D V J C O
+HistoryLaw.choose {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (p : V → D)
+  (x : Agency.State S (List U) Q) (u : U) : D
+HistoryLaw.edge {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (p : V → D)
+  (x : Agency.State S (List U) Q) (u : U) (a : A) (j : J) (o : O) (s : S) : Prop
+HistoryLaw.post {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (x : Agency.State S (List U) Q)
+  (u : U) (j : J) (o : O) (s : S) : Agency.State S (List U) Q
+HistoryLaw.Here {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (p : V → D) :
+  Agency.State S (List U) Q → Prop
+HistoryLaw.actual {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (p : V → D)
+  (x : Agency.State S (List U) Q) (u : U) : Prop
+HistoryLaw.delay {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (p : V → D)
+  (x y : Agency.State S (List U) Q) : Prop
+HistoryLaw.physical {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (p : V → D) : Prop
+HistoryLaw.staffed {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) : Prop
+HistoryLaw.emits {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (p : V → D) (h : List U) (u : U)
+  (j : J) : Prop
+HistoryLaw.tracks {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (p : V → D)
+  (r : HistoryLaw.Ref U J) : Prop
+HistoryLaw.independent {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (p : V → D) : Prop
+HistoryLaw.fromWin {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (p : V → D)
+  (r : HistoryLaw.Ref U J) (w : Agency.wins (HistoryLaw.insertRef g r) p) (x : Agency.State S (List U) Q)
+  (h : HistoryLaw.Here g p x) : Agency.Reach (HistoryLaw.insertRef g r) p x
+HistoryLaw.fromTrack {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (p : V → D)
+  (r : HistoryLaw.Ref U J) (t : HistoryLaw.tracks g p r) (x : Agency.State S (List U) Q)
+  (h : Agency.Reach (HistoryLaw.insertRef g r) p x) : HistoryLaw.Here g p x
+HistoryLaw.align {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (p : V → D)
+  (r : HistoryLaw.Ref U J) (w : Agency.wins (HistoryLaw.insertRef g r) p) : HistoryLaw.tracks g p r
+HistoryLaw.strip {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (p : V → D)
+  (r : HistoryLaw.Ref U J) (w : Agency.wins (HistoryLaw.insertRef g r) p) : HistoryLaw.physical g p
+HistoryLaw.restore {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (p : V → D)
+  (r : HistoryLaw.Ref U J) [Nonempty A] (v : HistoryLaw.physical g p) (t : HistoryLaw.tracks g p r) :
+  Agency.wins (HistoryLaw.insertRef g r) p
+HistoryLaw.serves {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (p : V → D)
+  (r : HistoryLaw.Ref U J) : Prop
+HistoryLaw.removeGhost {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (p : V → D)
+  (r : HistoryLaw.Ref U J) :
+  HistoryLaw.serves g p r ↔ HistoryLaw.staffed g ∧ HistoryLaw.physical g p ∧ HistoryLaw.tracks g p r
+HistoryLaw.allPast {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (p : V → D)
+  (live : HistoryLaw.staffed g) (ok : HistoryLaw.physical g p) (l : List U) : ∃ x, HistoryLaw.Here g p x ∧ x.ref = l
+HistoryLaw.total {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (p : V → D)
+  (live : HistoryLaw.staffed g) (ok : HistoryLaw.physical g p) (h : List U) (u : U) : ∃ j, HistoryLaw.emits g p h u j
+HistoryLaw.unique {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (p : V → D)
+  {r s : HistoryLaw.Ref U J} (h : HistoryLaw.serves g p r) (k : HistoryLaw.serves g p s) : r = s
+HistoryLaw.rationalizable {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (p : V → D) :
+  (∃ r, HistoryLaw.serves g p r) ↔ HistoryLaw.staffed g ∧ HistoryLaw.physical g p ∧ HistoryLaw.independent g p
+HistoryLaw.calibrated {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (p : V → D)
+  (anchor : List U → U → J → Prop) : Prop
+HistoryLaw.fitting {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (p : V → D)
+  (anchor : List U → U → J → Prop) :
+  (∃ r, HistoryLaw.serves g p r ∧ ∀ (h : List U) (u : U), anchor h u (r h u)) ↔
+    HistoryLaw.staffed g ∧ HistoryLaw.physical g p ∧ HistoryLaw.independent g p ∧ HistoryLaw.calibrated g p anchor
+HistoryLaw.deploy {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) {W Z : Type}
+  (r : W → HistoryLaw.Ref U J) (obs : W → Z → Prop) : Prop
+HistoryLaw.deployIff {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) {W Z : Type} [Nonempty D]
+  (r : W → HistoryLaw.Ref U J) (obs : W → Z → Prop) (reports : ∀ (w : W), ∃ z, obs w z) :
+  HistoryLaw.deploy g r obs ↔
+    (∀ (w : W), ∃ p, HistoryLaw.serves g p (r w)) ∧ ∀ (x y : W) (z : Z), obs x z → obs y z → r x = r y
+HistoryLaw.toy : HistoryLaw.Plant Unit Unit (Option Bool) Unit Bool (Option Bool) Bool Bool Bool
+HistoryLaw.prefer (v : Bool) : HistoryLaw.Ref (Option Bool) Bool
+HistoryLaw.canFit (a : Bool) : HistoryLaw.serves HistoryLaw.toy (fun x => a) (HistoryLaw.prefer a)
+HistoryLaw.selfReference :
+  ((HistoryLaw.independent HistoryLaw.toy fun x => true) ∧
+      HistoryLaw.serves HistoryLaw.toy (fun x => true) (HistoryLaw.prefer true)) ∧
+    ¬HistoryLaw.serves HistoryLaw.toy (fun x => true) (HistoryLaw.prefer false) ∧
+      ¬HistoryLaw.deploy HistoryLaw.toy HistoryLaw.prefer fun x x => True
+HistoryLaw.irrelevantBit :
+  (HistoryLaw.deploy HistoryLaw.toy (fun w => HistoryLaw.prefer w.fst) fun w z => w.fst = z) ∧
+    ¬Evidence.recover (fun w z => w.fst = z) id
+Apparent.language {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (h : H) : List U → List J
+Apparent.noHiddenSplit {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (p : V → D) [Nonempty A]
+  (v : Agency.wins g p) (x y : Agency.State S H Q) (a : Agency.Reach g p x) (b : Agency.Reach g p y)
+  (eq : x.real = y.real) (l : List U) : Apparent.language g x.ref l = Apparent.language g y.ref l
+Apparent.masked : Agency.Model Bool Bool Unit (Option Bool) Unit Unit Unit Bool Bool Bool
+Apparent.maskedWin : Agency.wins Apparent.masked id
+Apparent.visibleNotReal :
+  Agency.authority Apparent.masked id ∧
+    Apparent.masked.view true none = Apparent.masked.view false none ∧
+      Agency.Reach Apparent.masked id { real := true, ref := true, duty := () } ∧
+        Agency.Reach Apparent.masked id { real := false, ref := false, duty := () } ∧
+          Apparent.language Apparent.masked true [none] ≠ Apparent.language Apparent.masked false [none]
+Apparent.fixedMotor (vacuous : Bool) : Agency.Model Unit Unit Unit Bool Unit Unit Unit Bool Bool Bool
+Apparent.standardDrift :
+  (Apparent.fixedMotor true).trans = (Apparent.fixedMotor false).trans ∧
+    Agency.authority (Apparent.fixedMotor true) id ∧ ¬∃ p, Agency.authority (Apparent.fixedMotor false) p
+Rights.respects {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O)
+  (allow : Agency.State S (List U) Q → U → J → Prop) (p : V → D) : Prop
+Rights.move {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O)
+  (allow : Agency.State S (List U) Q → U → J → Prop) (B : Agency.State S (List U) Q → Prop)
+  (r : Agency.State S (List U) Q → Agency.State S (List U) Q → Prop) (x : Agency.State S (List U) Q) (u : U) (d : D) :
+  Prop
+Rights.certificate {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O)
+  (allow : Agency.State S (List U) Q → U → J → Prop) : Prop
+Rights.synthesize {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O)
+  (allow : Agency.State S (List U) Q → U → J → Prop) : (∃ p, Rights.respects g allow p) ↔ Rights.certificate g allow
+Rights.exactSpecial {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (p : V → D)
+  (f : HistoryLaw.Ref U J) : Rights.respects g (fun x u j => j = f x.ref u) p ↔ HistoryLaw.serves g p f
+Rights.nonempty {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O)
+  (allow : Agency.State S (List U) Q → U → J → Prop) (p : V → D) (s : Rights.respects g allow p)
+  (x : Agency.State S (List U) Q) (h : HistoryLaw.Here g p x) (u : U) :
+  ∃ j, allow x u j ∧ ∀ (c : C), g.direct u = some c → g.cmd j = c
+Rights.interleave : (∀ (n : Nat), ¬(n % 2 = 0 ∧ (n + 1) % 2 = 0)) ∧ ∀ (k : Nat), ∃ n, k ≤ n ∧ n % 2 = 0
+Assurance.compatible {W P : Type} (ok : W → P → Prop) (A : W → Prop) : Prop
+Assurance.cover {W Z : Type} (F : (W → Prop) → Prop) (A : W → Prop) (signal : W → Z → Prop) : Prop
+Assurance.closedDown {W : Type} (F : (W → Prop) → Prop) : Prop
+Assurance.downward {W P : Type} (ok : W → P → Prop) : Assurance.closedDown (Assurance.compatible ok)
+Assurance.policy {W P Z : Type} (ok : W → P → Prop) (A : W → Prop) (obs : W → Z → Prop) :
+  Assurance.cover (Assurance.compatible ok) A obs ↔ ∃ k, ∀ (w : W) (z : Z), A w → obs w z → ok w (k z)
+Assurance.exclusion {W Z : Type} {F : (W → Prop) → Prop} (h : Assurance.closedDown F) (A : W → Prop)
+  (obs : W → Z → Prop) :
+  Assurance.cover F A obs ↔ ∀ (B : W → Prop), (∀ (x : W), B x → A x) → ¬F B → ∀ (z : Z), ∃ x, B x ∧ ¬obs x z
+Assurance.pairCut {W Z I S Q U E D V J C O : Type} [Nonempty D] (g : HistoryLaw.Plant S Q U E D V J C O)
+  (r : W → HistoryLaw.Ref U J) (enable : ∀ (w : W), ∃ p, HistoryLaw.serves g p (r w)) (base : W → Z)
+  (sensor : W → I → Bool) (use : I → Bool) (bad : W → (I → Bool) → Prop) (existsBad : ∀ (w : W), ∃ f, bad w f) :
+  (HistoryLaw.deploy g r fun w y => base w = y.fst ∧ ∃ f, bad w f ∧ Fits use f (sensor w) y.snd) ↔
+    ∀ (w v : W) (f k : I → Bool),
+      base w = base v →
+        bad w f → bad v k → r w ≠ r v → ∃ i, use i = true ∧ f i = false ∧ k i = false ∧ sensor w i ≠ sensor v i
+Assurance.Word (n : Nat) : Type
+Assurance.one {W : Type} {n : Nat} (c : W → Assurance.Word n) (w : W) (z : Assurance.Word n) : Prop
+Assurance.polychrome {W Z : Type} (F : (W → Prop) → Prop) (A : W → Prop) (c : W → Z) : Prop
+Assurance.missing {W : Type} {n : Nat} (c : W → Assurance.Word n) (w : W) (z : Assurance.Word n) :
+  ¬Assurance.one c w z ↔ c w = fun i => !z i
+Assurance.colors {W : Type} {n : Nat} {F : (W → Prop) → Prop} (h : Assurance.closedDown F) (A : W → Prop)
+  (c : W → Assurance.Word n) : Assurance.cover F A (Assurance.one c) ↔ Assurance.polychrome F A c
+Assurance.ambiguity {W : Type} {n : Nat} (p : 2 ≤ n) (c : W → Assurance.Word n) (x y : W) :
+  ∃ z, Assurance.one c x z ∧ Assurance.one c y z
+Assurance.noExact {W Z : Type} {n : Nat} (p : 2 ≤ n) (c : W → Assurance.Word n) (t : W → Z) (x y : W) (ne : t x ≠ t y) :
+  ¬Evidence.recover (Assurance.one c) t
+Assurance.noGrant {W : Type} {n : Nat} (p : 2 ≤ n) (c : W → Assurance.Word n) (free : W → Prop) (x y : W) (a : free x)
+  (b : ¬free y) (grant : Assurance.Word n → Prop) (safe : Consent.sound (Assurance.one c) free grant) :
+  ∃ z, Assurance.one c x z ∧ free x ∧ ¬grant z
+Assurance.pack (n a✝ : Nat) : Assurance.Word n
+Assurance.number (n : Nat) : Assurance.Word n → Nat
+Assurance.size (n : Nat) (x : Assurance.Word n) : Assurance.number n x < 2 ^ n
+Assurance.packNumber (n : Nat) (x : Assurance.Word n) : Assurance.pack n (Assurance.number n x) = x
+Assurance.numberPack (n j : Nat) (m : j < 2 ^ n) : Assurance.number n (Assurance.pack n j) = j
+Assurance.width {W : Type} {F : (W → Prop) → Prop} {r n : Nat} {A : W → Prop} {c : W → Assurance.Word n}
+  (small : Adaptive.Core F r) (fail : ¬F A) (saved : Assurance.cover F A (Assurance.one c)) : 2 ^ n ≤ r
+Assurance.risky (k : Nat) (A : Adaptive.Site → Prop) : Prop
+Assurance.riskyIff (k : Nat) (A : Adaptive.Site → Prop) :
+  ¬Assurance.risky k A ↔ ∀ (x : Adaptive.Site), Adaptive.block k x → A x
+Assurance.needs (k : Nat) : ¬Assurance.risky k (Adaptive.block k)
+Assurance.source (k n : Nat) (x : Adaptive.Site) : Assurance.Word n
+Assurance.works {n k : Nat} (s : 2 ^ n ≤ 2 ^ (k + 1)) :
+  Assurance.cover (Assurance.risky k) (Adaptive.block k) (Assurance.one (Assurance.source k n))
+Assurance.cap {X O : Type} (g : Adaptive.Step X O) (d : DesignCuts.Setup X) (a : d.allowed) {k n : Nat} (A : X → Prop)
+  (c : X → Assurance.Word n) (e : ¬Adaptive.implement g d k A)
+  (s : Assurance.cover (Adaptive.implement g d k) A (Assurance.one c)) : n ≤ k + 1
+Assurance.boundary (k n : Nat) :
+  (∃ c, Assurance.cover (Assurance.risky k) (Adaptive.block k) (Assurance.one c)) ↔ n ≤ k + 1
+Assurance.strict {k : Nat} (s : 1 ≤ k) :
+  ¬Assurance.risky k (Adaptive.block k) ∧
+    Assurance.cover (Assurance.risky k) (Adaptive.block k) (Assurance.one (Assurance.source k (k + 1))) ∧
+      ∀ (x y : Adaptive.Site),
+        ∃ z, Assurance.one (Assurance.source k (k + 1)) x z ∧ Assurance.one (Assurance.source k (k + 1)) y z
+Assurance.earlyCap {S : Type} (g : Dialogue.Link S) (P : Bool → Drain.Machine.Belief S) {k n : Nat}
+  (A : Drain.Machine.Belief S) (c : Drain.Machine.Node S → Assurance.Word n) (e : ¬Dialogue.transfer g P k A)
+  (s : Assurance.cover (Dialogue.transfer g P k) A (Assurance.one c)) : n ≤ k + 1
+Assurance.earlyBoundary (k n : Nat) :
+  (∃ c,
+      Assurance.cover (Dialogue.transfer Dialogue.channel Dialogue.library k) (Dialogue.segment k) (Assurance.one c)) ↔
+    n ≤ k + 1
+Assurance.dist {n : Nat} : Assurance.Word n → Assurance.Word n → Nat
+Assurance.report {X : Type} {n : Nat} (b : Nat) (c : X → Assurance.Word n) (w : X) (z : Assurance.Word n) : Prop
+Assurance.inv {n : Nat} (x : Assurance.Word n) (i : Fin n) : Bool
+Assurance.distMax {n : Nat} (x y : Assurance.Word n) : Assurance.dist x y ≤ n
+Assurance.distSelf {n : Nat} (x : Assurance.Word n) : Assurance.dist x x = 0
+Assurance.complement {n : Nat} (x y : Assurance.Word n) : Assurance.dist x y + Assurance.dist x (Assurance.inv y) = n
+Assurance.perfect {n : Nat} (x y : Assurance.Word n) : Assurance.dist x y = 0 ↔ x = y
+Assurance.extreme {X : Type} {n : Nat} (c : X → Assurance.Word n) : (Assurance.report n fun x => c x) = fun x x => True
+Assurance.lastHonest {X : Type} {n : Nat} (c : X → Assurance.Word (n + 1)) : Assurance.report n c = Assurance.one c
+Assurance.reduction {X : Type} {F : (X → Prop) → Prop} (h : Assurance.closedDown F) (B : X → Prop) {n : Nat}
+  (c : X → Assurance.Word n) (b : Nat) :
+  Assurance.cover F B (Assurance.report b c) ↔
+    ∀ (A : X → Prop),
+      (∀ (x : X), A x → B x) → ¬F A → ∀ (y : Assurance.Word n), ∃ x, A x ∧ Assurance.dist (c x) y + b < n
+Assurance.blind {X : Type} {F : (X → Prop) → Prop} {A : X → Prop} {n b : Nat} (c : X → Assurance.Word n) (e : ¬F A)
+  (h : Assurance.cover F A (Assurance.report b c)) : b < n
+Assurance.patch : Nat → {n : Nat} → Assurance.Word n → Assurance.Word n → Assurance.Word n
+Assurance.midway {n : Nat} (x y : Assurance.Word n) (b : Nat) :
+  Assurance.dist x (Assurance.patch b x y) ≤ b ∧ Assurance.dist y (Assurance.patch b x y) ≤ n - b
+Assurance.identification (n b : Nat) :
+  (∃ c, HistoryLaw.deploy HistoryLaw.toy HistoryLaw.prefer (Assurance.report b c)) ↔ 2 * b + 1 ≤ n
+Assurance.cheapest (k b : Nat) (h : b ≤ k) :
+  (∃ c, Assurance.cover (Assurance.risky k) (Adaptive.block k) (Assurance.report b c)) ∧
+    ∀ (n : Nat) (c : Adaptive.Site → Assurance.Word n),
+      Assurance.cover (Assurance.risky k) (Adaptive.block k) (Assurance.report b c) → b + 1 ≤ n
+Changing.possible {n : Nat} (x z : Assurance.Word n) : Prop
+Changing.excluded {n : Nat} (x z : Assurance.Word n) : ¬Changing.possible x z ↔ x = Assurance.inv z
+Changing.forced {n : Nat} (z d : Assurance.Word n) :
+  (∀ (x : Assurance.Word n), Changing.possible x z → d ≠ x) ↔ d = Assurance.inv z
+Changing.tight {n : Nat} (x d : Assurance.Word n) (hd : x ≠ d) :
+  ¬∃ p, ∀ (y z : Assurance.Word n), Changing.possible y z → p z ≠ y ∧ (y = x → p z ≠ d)
+Changing.eachMayFail {n : Nat} (p : 2 ≤ n) (i : Fin n) (x : Assurance.Word n) : ∃ z, Changing.possible x z ∧ z i ≠ x i
+Changing.Input (n : Nat) : Type
+Changing.Version : Type
+Changing.Action (n : Nat) : Type
+Changing.View (n : Nat) : Type
+Changing.translate {n : Nat} (tag : Bool) (d : Changing.Action n) : Changing.Action n
+Changing.undo {n : Nat} (tag : Bool) (d : Changing.Action n) : Changing.translate tag (Changing.translate tag d) = d
+Changing.system (n : Nat) (unbind : Bool) :
+  HistoryLaw.Plant Changing.Version Unit (Changing.Input n) (Bool × Bool) (Changing.Action n) (Changing.View n)
+    (Changing.Action n) Bool Bool
+Changing.law (n : Nat) :
+  Agency.State Changing.Version (List (Changing.Input n)) Unit → (u : Changing.Input n) → (j : Changing.Action n) → Prop
+Changing.protect (n : Nat) (v : Changing.View n) : Changing.Action n
+Changing.clean (n : Nat) (hn : 0 < n) (c : Bool) : Changing.Input n
+Changing.voter (i : Fin 3) (c : Bool) : ∃ v, Team.Coalition.corrupt false (fun x => c) v ∧ v i ≠ c
+Changing.secure (n : Nat) (hn : 0 < n) : Rights.respects (Changing.system n false) (Changing.law n) (Changing.protect n)
+Changing.unlimited (n : Nat) (hn : 0 < n) (i : Nat) (tag : Bool) :
+  ∃ x, HistoryLaw.Here (Changing.system n false) (Changing.protect n) x ∧ x.real = (i + 1, tag)
+Changing.stale (n : Nat) (hn : 0 < n) : ¬∃ p, Rights.respects (Changing.system n true) (Changing.law n) p
+Poll.Tree (I : Type) : Nat → Type
+Poll.tail {n : Nat} (v : Assurance.Word (n + 1)) : Assurance.Word n
+Poll.head {n : Nat} (b : Bool) (v : Assurance.Word n) : Assurance.Word (n + 1)
+Poll.accurate {W I : Type} (truth : W → I → Bool) {n : Nat} : Poll.Tree I n → W → Assurance.Word n → Prop
+Poll.opposite {W I : Type} (truth : W → I → Bool) {n : Nat} : Poll.Tree I n → W → Assurance.Word n
+Poll.decompose {n : Nat} (x : Assurance.Word (n + 1)) (b : Bool) (y : Assurance.Word n) :
+  x = Poll.head b y ↔ x 0 = b ∧ Poll.tail x = y
+Poll.forbidden {W I : Type} (truth : W → I → Bool) {n : Nat} (t : Poll.Tree I n) (w : W) (z : Assurance.Word n) :
+  ¬Poll.accurate truth t w z ↔ z = Poll.opposite truth t w
+Poll.code {W I : Type} (truth : W → I → Bool) {n : Nat} (t : Poll.Tree I n) (w : W) (i : Fin n) : Bool
+Poll.packet {W I : Type} (truth : W → I → Bool) {n : Nat} (t : Poll.Tree I n) :
+  Poll.accurate truth t = Assurance.one (Poll.code truth t)
+Poll.allColors {W I : Type} (truth : W → I → Bool) {F : (W → Prop) → Prop} (mono : Assurance.closedDown F)
+  (A : W → Prop) {n : Nat} (t : Poll.Tree I n) :
+  Assurance.cover F A (Poll.accurate truth t) ↔ Assurance.polychrome F A (Poll.opposite truth t)
+Poll.linear {I : Type} {n : Nat} : (Fin n → I) → Poll.Tree I n
+Poll.linearIff {W I : Type} (truth : W → I → Bool) {n : Nat} (c : Fin n → I) :
+  Poll.accurate truth (Poll.linear c) = Assurance.one fun w i => truth w (c i)
+Poll.arbitrary {W : Type} {n : Nat} (F : (W → Prop) → Prop) (A : W → Prop) :
+  (∃ t, Assurance.cover F A (Poll.accurate (fun w i => i w) t)) ↔ ∃ c, Assurance.cover F A (Assurance.one c)
+Poll.depthBoundary (k n : Nat) :
+  (∃ t, Assurance.cover (Assurance.risky k) (Adaptive.block k) (Poll.accurate (fun w i => i w) t)) ↔ n ≤ k + 1
+PollMenu.State : Type
+PollMenu.Sensor : Type
+PollMenu.obs (w : PollMenu.State) : PollMenu.Sensor → Bool
+PollMenu.tree : Poll.Tree PollMenu.Sensor 2
+PollMenu.allow (w d : PollMenu.State) : Prop
+PollMenu.states : PollMenu.State → Prop
+PollMenu.remedy (z : Assurance.Word 2) : PollMenu.State
+PollMenu.effective (z : Assurance.Word 2) (w : PollMenu.State) (h : Poll.accurate PollMenu.obs PollMenu.tree w z) :
+  PollMenu.allow w (PollMenu.remedy z)
+PollMenu.possible :
+  Assurance.cover (Assurance.compatible PollMenu.allow) PollMenu.states (Poll.accurate PollMenu.obs PollMenu.tree)
+PollMenu.noFixed (i j : PollMenu.Sensor) : ∃ a b, ∀ (x y : Bool), PollMenu.obs (x, y) i = a ∨ PollMenu.obs (x, y) j = b
+PollMenu.staticFails (c : Fin 2 → PollMenu.Sensor) :
+  ¬Assurance.cover (Assurance.compatible PollMenu.allow) PollMenu.states (Poll.accurate PollMenu.obs (Poll.linear c))
+PollMenu.noIdentification (x y : PollMenu.State) (e : x ≠ y) :
+  ¬Evidence.recover (Poll.accurate PollMenu.obs PollMenu.tree) id
+PollMenu.commonSource (n : Nat) :
+  ¬Assurance.cover (Assurance.compatible PollMenu.allow) PollMenu.states fun x v => ∀ (i : Fin n), v i = false
+ThresholdMenu.value (x t : Nat) : Bool
+ThresholdMenu.splitAt : Nat → (n : Nat) → Poll.Tree Nat n
+ThresholdMenu.path (s n : Nat) (z : Assurance.Word n) :
+  ∃ j, s ≤ j ∧ j < s + 2 ^ n ∧ ¬Poll.accurate ThresholdMenu.value (ThresholdMenu.splitAt s n) j z
+ThresholdMenu.cutoff (k : Nat) (x : Adaptive.Site) (i : Nat) : Bool
+ThresholdMenu.relabel (k : Nat) {n : Nat} (t : Poll.Tree Nat n) (z : Assurance.Word n) (x : Adaptive.Site) :
+  Poll.accurate (ThresholdMenu.cutoff k) t x z ↔ Poll.accurate ThresholdMenu.value t (Adaptive.label k x) z
+ThresholdMenu.range (k j : Nat) (e : j < 2 ^ (k + 1)) : ∃ x, Adaptive.block k x ∧ Adaptive.label k x = j
+ThresholdMenu.online (k n : Nat) :
+  (∃ t, Assurance.cover (Assurance.risky k) (Adaptive.block k) (Poll.accurate (ThresholdMenu.cutoff k) t)) ↔ n ≤ k + 1
+ThresholdMenu.fixedFails (k n : Nat) (e : 2 ≤ n) (c : Fin n → Nat) :
+  ¬Assurance.cover (Assurance.risky k) (Adaptive.block k) (Poll.accurate (ThresholdMenu.cutoff k) (Poll.linear c))
+ThresholdMenu.separation (k n : Nat) (a : 2 ≤ n) (b : n ≤ k + 1) :
+  ∃ t,
+    Assurance.cover (Assurance.risky k) (Adaptive.block k) (Poll.accurate (ThresholdMenu.cutoff k) t) ∧
+      (∀ (c : Fin n → Nat),
+          ¬Assurance.cover (Assurance.risky k) (Adaptive.block k)
+              (Poll.accurate (ThresholdMenu.cutoff k) (Poll.linear c))) ∧
+        ∀ (x y : Adaptive.Site),
+          ∃ z, Poll.accurate (ThresholdMenu.cutoff k) t x z ∧ Poll.accurate (ThresholdMenu.cutoff k) t y z
+Frontiers.within {W Z : Type} (obs : W → Z → Prop) (f : W → Bool) (m r : Nat) : Prop
+Frontiers.minimax {W Z : Type} (obs : W → Z → Prop) (f : W → Bool) (m r : Nat) :
+  Frontiers.within obs f m r ↔ Evidence.recover obs f ∨ (m + 1) / 2 ≤ r
+Frontiers.releaseIff {W Z : Type} (seen : W → Z → Prop) (free : W → Prop) :
+  (∃ p, Consent.sound seen free p ∧ ∀ (w : W) (z : Z), seen w z → free w → p z) ↔
+    ∀ (x y : W) (z : Z), seen x z → seen y z → free x → free y
+Frontiers.Point : Type
+Frontiers.triangle (A : Frontiers.Point → Prop) : Prop
+Frontiers.everySingleton (x : Frontiers.Point) : Frontiers.triangle fun y => y = x
+Frontiers.triangleFails (code : Frontiers.Point → Assurance.Word 1) :
+  ¬Assurance.cover Frontiers.triangle (fun x => True) (Assurance.one code)
+Frontiers.poisoned (u : Bool × Bool) : Bool
+Frontiers.approved : List (Bool × Bool) → (u : Bool × Bool) → Bool
+Frontiers.original : List (Bool × Bool) → (u : Bool × Bool) → Bool
+Frontiers.rewrite : HistoryLaw.Plant Unit Unit (Bool × Bool) Unit Unit Unit Bool Bool Bool
+Frontiers.poisonedAnchor :
+  HistoryLaw.serves Frontiers.rewrite id Frontiers.approved ∧ ¬HistoryLaw.serves Frontiers.rewrite id Frontiers.original
+Unroll.erase {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (s : S) (q : Q) :
+  HistoryLaw.Plant S Q U A D V J C O
+Unroll.past {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (h : H) : List U → H
+Unroll.meaning {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (h : H) : HistoryLaw.Ref U J
+Unroll.unroll {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (x : Agency.State S H Q) :
+  Agency.Model S (List U) Q U A D V J C O
+Unroll.project {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (h : H)
+  (x : Agency.State S (List U) Q) : Agency.State S H Q
+Unroll.root {S H Q U : Type} (x : Agency.State S H Q) : Agency.State S (List U) Q
+Unroll.follows {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (p : V → D) (x : Agency.State S H Q)
+  (h : g.init x) (y : Agency.State S (List U) Q) (v : Agency.Reach (Unroll.unroll g x) p y) :
+  Agency.Reach g p (Unroll.project g x.ref y)
+Unroll.covers {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (p : V → D) (y : Agency.State S H Q)
+  (v : Agency.Reach g p y) : ∃ x, g.init x ∧ ∃ z, Agency.Reach (Unroll.unroll g x) p z ∧ Unroll.project g x.ref z = y
+Unroll.step {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (p : V → D) (x : Agency.State S H Q)
+  (y z : Agency.State S (List U) Q) (e : Agency.pending (Unroll.unroll g x) p y z) :
+  Agency.pending g p (Unroll.project g x.ref y) (Unroll.project g x.ref z)
+Unroll.lift {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (p : V → D) (x : Agency.State S H Q)
+  (y : Agency.State S (List U) Q) (z : Agency.State S H Q) (e : Agency.pending g p (Unroll.project g x.ref y) z) :
+  ∃ w, Agency.pending (Unroll.unroll g x) p y w ∧ Unroll.project g x.ref w = z
+Unroll.allSeeds {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (p : V → D) :
+  Agency.wins g p ↔ ∀ (x : Agency.State S H Q), g.init x → Agency.wins (Unroll.unroll g x) p
+Unroll.original {S H Q U A D V J C O : Type} (g : Agency.Model S H Q U A D V J C O) (p : V → D) :
+  Agency.authority g p ↔
+    Agency.staffed g ∧
+      ∀ (x : Agency.State S H Q),
+        g.init x →
+          HistoryLaw.physical (Unroll.erase g x.real x.duty) p ∧
+            HistoryLaw.tracks (Unroll.erase g x.real x.duty) p (Unroll.meaning g x.ref)
+BoundedPoll.errors {W I : Type} (v : W → I → Bool) {n : Nat} : Poll.Tree I n → W → Assurance.Word n → Nat
+BoundedPoll.atLeastOne {W I : Type} (v : W → I → Bool) {n : Nat} (t : Poll.Tree I n) (x : W) (z : Assurance.Word n) :
+  BoundedPoll.errors v t x z < n ↔ Poll.accurate v t x z
+BoundedPoll.blend {W I : Type} (v : W → I → Bool) {n : Nat} (t : Poll.Tree I n) (x y : W) (a b : Nat) (h : n ≤ a + b) :
+  ∃ z, BoundedPoll.errors v t x z ≤ a ∧ BoundedPoll.errors v t y z ≤ b
+BoundedPoll.serial {W I : Type} (v : W → I → Bool) {n : Nat} (c : Fin n → I) (x : W) (z : Assurance.Word n) :
+  BoundedPoll.errors v (Poll.linear c) x z = Assurance.dist (fun i => v x (c i)) z
+BoundedPoll.exactCommand (n b : Nat) :
+  (∃ t, HistoryLaw.deploy HistoryLaw.toy HistoryLaw.prefer fun x z => BoundedPoll.errors (fun w i => i w) t x z ≤ b) ↔
+    2 * b + 1 ≤ n
+BoundedPoll.contrast (b : Nat) (p : 0 < b) :
+  (¬∃ t, HistoryLaw.deploy HistoryLaw.toy HistoryLaw.prefer fun x z => BoundedPoll.errors (fun w i => i w) t x z ≤ b) ∧
+    (∃ t,
+        Assurance.cover (Assurance.risky b) (Adaptive.block b) fun x z =>
+          BoundedPoll.errors (ThresholdMenu.cutoff b) t x z ≤ b) ∧
+      ∀ (c : Fin (b + 1) → Nat),
+        ¬Assurance.cover (Assurance.risky b) (Adaptive.block b) fun x z =>
+            BoundedPoll.errors (ThresholdMenu.cutoff b) (Poll.linear c) x z ≤ b
+TimeScope.after {W Z : Type} (start : W → Prop) (query : W → Z → W → Prop) (z : Z) (u : W) : Prop
+TimeScope.preservable {W Z S Q U A D V J C O : Type} (start : W → Prop) (query : W → Z → W → Prop)
+  (plant : W → HistoryLaw.Plant S Q U A D V J C O) (right : W → Agency.State S (List U) Q → U → J → Prop) : Prop
+TimeScope.experiment {W Z S Q U A D V J C O : Type} (start : W → Prop) (query : W → Z → W → Prop)
+  (plant : W → HistoryLaw.Plant S Q U A D V J C O) (right : W → Agency.State S (List U) Q → U → J → Prop) :
+  TimeScope.preservable start query plant right ↔
+    (∀ (w : W), start w → ∃ z u, query w z u) ∧
+      ∀ (z : Z), Assurance.compatible (fun u p => Rights.respects (plant u) (right u) p) (TimeScope.after start query z)
+TimeScope.worldRights (b : Bool) (x : Agency.State Unit (List (Option Bool)) Unit) (u : Option Bool) (j : Bool) : Prop
+TimeScope.test (unbound x z y : Bool) : Prop
+TimeScope.result (unbound : Bool) : Prop
+TimeScope.perfectButStale :
+  Evidence.recover (fun x z => ∃ y, TimeScope.test true x z y) id ∧ TimeScope.result false ∧ ¬TimeScope.result true
+TimeScope.Vstep (alternate : Bool) (s t : Nat) : Prop
+TimeScope.CanReach (allowed : Bool → Prop) : Nat → Prop
+TimeScope.mixedPath :
+  (∀ (b : Bool) (s : Nat), TimeScope.CanReach (fun a => a = b) s → s ≤ 1) ∧ TimeScope.CanReach (fun x => True) 2
+ReplyDual.mirror {I : Type} {n : Nat} : Poll.Tree I n → Poll.Tree I n
+ReplyDual.twice {I : Type} {n : Nat} (t : Poll.Tree I n) : ReplyDual.mirror (ReplyDual.mirror t) = t
+ReplyDual.oppositeCost {W I : Type} (v : W → I → Bool) {n : Nat} (t : Poll.Tree I n) (w : W) (z : Assurance.Word n) :
+  BoundedPoll.errors v t w z + BoundedPoll.errors v (ReplyDual.mirror t) w (Assurance.inv z) = n
+ReplyDual.survives {W I : Type} (v : W → I → Bool) {n : Nat} (t : Poll.Tree I n) (A : W → Prop) (r : Nat) : Prop
+ReplyDual.duality {W I : Type} {F : (W → Prop) → Prop} (mono : Assurance.closedDown F) (A : W → Prop) (v : W → I → Bool)
+  {n : Nat} (t : Poll.Tree I n) (b : Nat) (h : b < n) :
+  (Assurance.cover F A fun x z => BoundedPoll.errors v t x z ≤ b) ↔
+    ∀ (B : W → Prop), (∀ (x : W), B x → A x) → ¬F B → ReplyDual.survives v (ReplyDual.mirror t) B (n - b - 1)
+ReplyDual.blockLaw {I : Type} (k : Nat) (v : Adaptive.Site → I → Bool) {n : Nat} (t : Poll.Tree I n) (b : Nat)
+  (h : b < n) :
+  (Assurance.cover (Assurance.risky k) (Adaptive.block k) fun x z => BoundedPoll.errors v t x z ≤ b) ↔
+    ReplyDual.survives v (ReplyDual.mirror t) (Adaptive.block k) (n - b - 1)
+ReplyDual.strategies {I : Type} (k : Nat) (v : Adaptive.Site → I → Bool) (n b : Nat) (h : b < n) :
+  (∃ t, Assurance.cover (Assurance.risky k) (Adaptive.block k) fun x z => BoundedPoll.errors v t x z ≤ b) ↔
+    ∃ t, ReplyDual.survives v t (Adaptive.block k) (n - b - 1)
+ReplyDual.policies {W I P : Type} (ok : W → P → Prop) (A : W → Prop) (v : W → I → Bool) {n : Nat} (t : Poll.Tree I n)
+  (b : Nat) (h : b < n) :
+  (∃ select, ∀ (w : W) (z : Assurance.Word n), A w → BoundedPoll.errors v t w z ≤ b → ok w (select z)) ↔
+    ∀ (B : W → Prop),
+      (∀ (x : W), B x → A x) → ¬Assurance.compatible ok B → ReplyDual.survives v (ReplyDual.mirror t) B (n - b - 1)

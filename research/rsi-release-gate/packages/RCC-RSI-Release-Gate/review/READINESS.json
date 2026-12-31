@@ -1,0 +1,21 @@
+{
+  "decision": "HOLD",
+  "basis": "review disposition for field operation, not an attestation or a command",
+  "scope": "No live operation or installed interlock in this package.",
+  "supported": "inactive local staging of an opaque candidate and bounded fixture checks",
+  "platform_evidence": "local-hardware.txt",
+  "real_target": null,
+  "site_issued_credentials": false,
+  "physical_trial_result": null,
+  "unmet": [
+    "complete output inventory and verified refinement of actual last writer to protected ledger",
+    "measured site identity and independent policy, clock, voter, reset, cut and sensor fault domains",
+    "physical trip including worst-case sensing/propagation, actuation and no autonomous rearm",
+    "external commitments exhausted and new immediate arrivals blocked, including remote workers",
+    "non-resetting, anti-rollback accounting across the entire release fleet",
+    "evidence for every admitted future execution, not only captured historical trials",
+    "independent code, firmware and release-process assurance plus emergency operating authority"
+  ],
+  "direct_live_operations_supported": false,
+  "physical_certification": false
+}

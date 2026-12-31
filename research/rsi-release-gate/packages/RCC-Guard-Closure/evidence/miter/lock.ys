@@ -1,0 +1,20 @@
+read_verilog rtl/retained.v
+
+hierarchy -top retained
+proc
+flatten
+opt_clean
+rename retained spec
+design -stash gold
+read_json lock.json
+rename retained impl
+design -copy-from gold spec
+read_verilog lock.v
+hierarchy -top compare
+proc
+flatten
+opt_clean
+check -assert
+stat
+sat -seq 2 -set-at 1 aligned 1 -set-at 1 normal 1 -show-outputs
+sat -seq 2 -set-at 1 aligned 1 -prove mismatch 0 -show-inputs -show-outputs -verify

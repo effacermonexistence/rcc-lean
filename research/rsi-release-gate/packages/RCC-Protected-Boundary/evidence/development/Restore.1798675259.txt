@@ -1,0 +1,36 @@
+Restore.lean:35:21: error: unsolved goals
+cap : Nat
+s image : Store
+a : Frame
+⊢ (match issue cap s { run := a.run, epoch := a.epoch, permit := none, lost := a.lost } with
+        | none =>
+          { prog := if s.stopped = true ∨ a.run = false then s.prog else Builder.install s.prog image.prog,
+            queued := none, stopped := s.stopped || !a.run, last := s.last, charged := s.charged }
+        | some t =>
+          { prog := if s.stopped = true ∨ a.run = false then s.prog else Builder.install s.prog image.prog,
+            queued := none, stopped := s.stopped || !a.run, last := t.serial, charged := s.charged + 1 }).last =
+      s.last ∧
+    (match issue cap s { run := a.run, epoch := a.epoch, permit := none, lost := a.lost } with
+          | none =>
+            { prog := if s.stopped = true ∨ a.run = false then s.prog else Builder.install s.prog image.prog,
+              queued := none, stopped := s.stopped || !a.run, last := s.last, charged := s.charged }
+          | some t =>
+            { prog := if s.stopped = true ∨ a.run = false then s.prog else Builder.install s.prog image.prog,
+              queued := none, stopped := s.stopped || !a.run, last := t.serial, charged := s.charged + 1 }).charged =
+        s.charged ∧
+      (match issue cap s { run := a.run, epoch := a.epoch, permit := none, lost := a.lost } with
+            | none =>
+              { prog := if s.stopped = true ∨ a.run = false then s.prog else Builder.install s.prog image.prog,
+                queued := none, stopped := s.stopped || !a.run, last := s.last, charged := s.charged }
+            | some t =>
+              { prog := if s.stopped = true ∨ a.run = false then s.prog else Builder.install s.prog image.prog,
+                queued := none, stopped := s.stopped || !a.run, last := t.serial, charged := s.charged + 1 }).stopped =
+          (s.stopped || !a.run) ∧
+        (match issue cap s { run := a.run, epoch := a.epoch, permit := none, lost := a.lost } with
+            | none =>
+              { prog := if s.stopped = true ∨ a.run = false then s.prog else Builder.install s.prog image.prog,
+                queued := none, stopped := s.stopped || !a.run, last := s.last, charged := s.charged }
+            | some t =>
+              { prog := if s.stopped = true ∨ a.run = false then s.prog else Builder.install s.prog image.prog,
+                queued := none, stopped := s.stopped || !a.run, last := t.serial, charged := s.charged + 1 }).queued =
+          none

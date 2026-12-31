@@ -1,0 +1,154 @@
+'Window.Bits' does not depend on any axioms
+'Window.count' does not depend on any axioms
+'Window.bounded' depends on axioms: [propext, Quot.sound]
+'Window.subcount' depends on axioms: [propext, Quot.sound]
+'Window.countEq' depends on axioms: [propext, Quot.sound]
+'Window.countZero' depends on axioms: [propext, Quot.sound]
+'Window.yes' does not depend on any axioms
+'Window.no' does not depend on any axioms
+'Window.census' depends on axioms: [propext, Quot.sound]
+'Window.first' does not depend on any axioms
+'Window.takeCount' depends on axioms: [propext, Quot.sound]
+'Window.skipCount' depends on axioms: [propext, Quot.sound]
+'Window.cutSize' depends on axioms: [propext, Quot.sound]
+'Window.Delays' does not depend on any axioms
+'Window.Feed' does not depend on any axioms
+'Window.Policy' does not depend on any axioms
+'Window.Plant' does not depend on any axioms
+'Window.Terminal' does not depend on any axioms
+'Window.Envelope' does not depend on any axioms
+'Window.closes' depends on axioms: [propext, Quot.sound]
+'Window.later' does not depend on any axioms
+'Window.sample' does not depend on any axioms
+'Window.World' does not depend on any axioms
+'Window.actual' does not depend on any axioms
+'Window.positive' does not depend on any axioms
+'Window.negative' does not depend on any axioms
+'Window.Allowed' does not depend on any axioms
+'Window.Same' does not depend on any axioms
+'Window.Causal' does not depend on any axioms
+'Window.Sound' does not depend on any axioms
+'Window.Responsive' does not depend on any axioms
+'Window.Solves' does not depend on any axioms
+'Window.timely' does not depend on any axioms
+'Window.K' does not depend on any axioms
+'Window.rule' does not depend on any axioms
+'Window.ruleCausal' depends on axioms: [propext, Quot.sound]
+'Window.ruleSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.ruleProgress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.emptyPlant' does not depend on any axioms
+'Window.hidden' does not depend on any axioms
+'Window.hiddenLegal' depends on axioms: [propext, Quot.sound]
+'Window.neverClear' depends on axioms: [propext, Quot.sound]
+'Window.emptyLegal' does not depend on any axioms
+'Window.alwaysClear' does not depend on any axioms
+'Window.heard' does not depend on any axioms
+'Window.delayed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.common' does not depend on any axioms
+'Window.good' does not depend on any axioms
+'Window.bad' does not depend on any axioms
+'Window.goodActual' depends on axioms: [propext, Quot.sound]
+'Window.badActual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.agree' depends on axioms: [propext]
+'Window.goodAllowed' depends on axioms: [propext, Quot.sound]
+'Window.badAllowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.exactWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.Sorted' does not depend on any axioms
+'Window.orderStat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.leastDeadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.tooFew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.mixed' does not depend on any axioms
+'Window.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.genuine' does not depend on any axioms
+'Window.genuineAllowed' depends on axioms: [propext, Quot.sound]
+'Window.unboundedDelay' depends on axioms: [propext, Quot.sound]
+'Separation.Net' does not depend on any axioms
+'Separation.Signal' does not depend on any axioms
+'Separation.Admissible' does not depend on any axioms
+'Separation.Path' does not depend on any axioms
+'Separation.Isolated' does not depend on any axioms
+'Separation.Cut' does not depend on any axioms
+'Separation.reachableTrace' depends on axioms: [propext]
+'Separation.boundedByCut' does not depend on any axioms
+'Separation.cutIff' depends on axioms: [propext]
+'Separation.pathIff' depends on axioms: [propext]
+'Separation.ClearOn' does not depend on any axioms
+'Separation.actualTransfer' does not depend on any axioms
+'Separation.actualIff' depends on axioms: [propext]
+'Separation.Node' does not depend on any axioms
+'Separation.switched' does not depend on any axioms
+'Separation.snapshot' does not depend on any axioms
+'Separation.eachSnapshot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.acrossChange' depends on axioms: [propext]
+'Separation.snapshotGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.quietNet' does not depend on any axioms
+'Separation.quietIsolated' depends on axioms: [propext]
+'Separation.notIdentifiable' depends on axioms: [propext]
+'Separation.conservativeGap' depends on axioms: [propext]
+'Separation.NoGrant' does not depend on any axioms
+'Separation.GrantBy' does not depend on any axioms
+'Separation.Physical' does not depend on any axioms
+'Separation.contained' does not depend on any axioms
+'Separation.toAllowed' does not depend on any axioms
+'Separation.Meets' does not depend on any axioms
+'Separation.Joint' does not depend on any axioms
+'Separation.jointIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.jointDeadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.deployedRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guard.State' does not depend on any axioms
+'Guard.Input' does not depend on any axioms
+'Guard.permit' does not depend on any axioms
+'Guard.drive' does not depend on any axioms
+'Guard.ack' does not depend on any axioms
+'Guard.start' does not depend on any axioms
+'Guard.step' does not depend on any axioms
+'Guard.run' does not depend on any axioms
+'Guard.hardCut' depends on axioms: [propext]
+'Guard.demandOnly' depends on axioms: [propext]
+'Guard.hostInvariant' depends on axioms: [propext]
+'Guard.retiredTrace' depends on axioms: [propext, Quot.sound]
+'Guard.stopped' depends on axioms: [propext, Quot.sound]
+'Guard.lease' depends on axioms: [propext, Quot.sound]
+'Guard.bit' depends on axioms: [propext]
+'Guard.input' depends on axioms: [propext]
+'Guard.decode' depends on axioms: [propext]
+'Guard.code' does not depend on any axioms
+'Guard.word' depends on axioms: [propext]
+'Guard.effective' depends on axioms: [propext]
+'Guard.coldException' depends on axioms: [propext]
+'Triplet.vote' does not depend on any axioms
+'Triplet.gateEquation' depends on axioms: [propext]
+'Triplet.bus' does not depend on any axioms
+'Triplet.controller' does not depend on any axioms
+'Triplet.meaning' depends on axioms: [propext, Quot.sound]
+'Triplet.pastOnly' depends on axioms: [propext, Quot.sound]
+'Triplet.within' depends on axioms: [propext, Quot.sound]
+'Triplet.goodVote' depends on axioms: [propext, Quot.sound]
+'Triplet.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triplet.responsive' depends on axioms: [propext, Quot.sound]
+'Triplet.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triplet.lagWitness' does not depend on any axioms
+'Triplet.lagValid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triplet.premature' depends on axioms: [propext, Quot.sound]
+'Triplet.notSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triplet.controlUnderCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interlock.channel' does not depend on any axioms
+'Interlock.before' does not depend on any axioms
+'Interlock.boundary' depends on axioms: [propext]
+'Interlock.contactIff' depends on axioms: [propext]
+'Interlock.simultaneous' depends on axioms: [propext]
+'Interlock.effectivePass' does not depend on any axioms
+'Interlock.sampledCut' depends on axioms: [propext, Quot.sound]
+'Interlock.post' does not depend on any axioms
+'Interlock.suffix' does not depend on any axioms
+'Interlock.aligned' depends on axioms: [propext]
+'Interlock.actualAck' does not depend on any axioms
+'Interlock.actualPolicy' depends on axioms: [propext, Quot.sound]
+'Interlock.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interlock.bypassBreaks' depends on axioms: [propext]
+'Interlock.blindOutput' depends on axioms: [propext]

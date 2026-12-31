@@ -1,0 +1,17 @@
+Anchor.lean:29:60: error: unsolved goals
+n : Nat
+l : Layout n
+⊢ (∀ (x : Fin n), x ∈ List.finRange n → l.source x = false ∨ red l x = false) ↔
+    ∀ (i : Fin n), l.source i = true → red l i = false
+Anchor.lean:33:65: error: unsolved goals
+n : Nat
+e : Edges n
+a : Sites n
+i : Fin n
+⊢ (a i = true ∨ ∃ x, x ∈ List.finRange n ∧ e i x = true ∧ a x = true) ↔ a i = true ∨ ∃ j, e i j = true ∧ a j = true
+Anchor.lean:153:18: error: type mismatch
+  ih (g.right i✝ j✝ q e)
+has type
+  red l j✝ = true → False : Prop
+but is expected to have type
+  False : Prop

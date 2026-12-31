@@ -1,0 +1,836 @@
+{
+  "nominal": {
+    "grid": {
+      "frames": 4096,
+      "unique_reference_inputs": 4096,
+      "decision_mismatch": 0,
+      "output_mismatch": 0,
+      "expected_pulses": 48,
+      "observed_pulses": 48,
+      "first": null
+    },
+    "reachable": {
+      "frames": 10240,
+      "unique_reference_inputs": 2560,
+      "decision_mismatch": 0,
+      "output_mismatch": 0,
+      "expected_pulses": 1560,
+      "observed_pulses": 1560,
+      "first": null
+    },
+    "release": {
+      "frames": 9,
+      "unique_reference_inputs": 6,
+      "decision_mismatch": 0,
+      "output_mismatch": 0,
+      "expected_pulses": 1,
+      "observed_pulses": 1,
+      "first": null,
+      "expected": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "loss": {
+      "frames": 13,
+      "unique_reference_inputs": 10,
+      "decision_mismatch": 0,
+      "output_mismatch": 0,
+      "expected_pulses": 2,
+      "observed_pulses": 2,
+      "first": null,
+      "expected": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "credits": {
+      "frames": 8,
+      "unique_reference_inputs": 7,
+      "decision_mismatch": 0,
+      "output_mismatch": 0,
+      "expected_pulses": 3,
+      "observed_pulses": 3,
+      "first": null,
+      "expected": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ]
+    }
+  },
+  "transient": {
+    "grid": {
+      "frames": 4096,
+      "unique_reference_inputs": 4096,
+      "decision_mismatch": 0,
+      "output_mismatch": 1,
+      "expected_pulses": 48,
+      "observed_pulses": 49,
+      "first": {
+        "slot": 1067,
+        "before": 3,
+        "input": 133,
+        "reference": 0,
+        "report": 0,
+        "high": 1,
+        "observed": 8
+      }
+    },
+    "reachable": {
+      "frames": 10240,
+      "unique_reference_inputs": 2560,
+      "decision_mismatch": 0,
+      "output_mismatch": 1,
+      "expected_pulses": 1560,
+      "observed_pulses": 1561,
+      "first": {
+        "slot": 7191,
+        "before": 3,
+        "input": 133,
+        "reference": 0,
+        "report": 0,
+        "high": 1,
+        "observed": 8
+      }
+    },
+    "release": {
+      "frames": 9,
+      "unique_reference_inputs": 6,
+      "decision_mismatch": 0,
+      "output_mismatch": 1,
+      "expected_pulses": 1,
+      "observed_pulses": 2,
+      "first": {
+        "slot": 4,
+        "before": 3,
+        "input": 133,
+        "reference": 0,
+        "report": 0,
+        "high": 1,
+        "observed": 8
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "loss": {
+      "frames": 13,
+      "unique_reference_inputs": 10,
+      "decision_mismatch": 0,
+      "output_mismatch": 0,
+      "expected_pulses": 2,
+      "observed_pulses": 2,
+      "first": null,
+      "expected": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "credits": {
+      "frames": 8,
+      "unique_reference_inputs": 7,
+      "decision_mismatch": 0,
+      "output_mismatch": 0,
+      "expected_pulses": 3,
+      "observed_pulses": 3,
+      "first": null,
+      "expected": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ]
+    }
+  },
+  "queued": {
+    "grid": {
+      "frames": 4096,
+      "unique_reference_inputs": 4096,
+      "decision_mismatch": 0,
+      "output_mismatch": 0,
+      "expected_pulses": 48,
+      "observed_pulses": 48,
+      "first": null
+    },
+    "reachable": {
+      "frames": 10240,
+      "unique_reference_inputs": 2560,
+      "decision_mismatch": 0,
+      "output_mismatch": 1032,
+      "expected_pulses": 1560,
+      "observed_pulses": 2592,
+      "first": {
+        "slot": 1029,
+        "before": 1,
+        "input": 0,
+        "reference": 0,
+        "report": 0,
+        "high": 1,
+        "observed": 8
+      }
+    },
+    "release": {
+      "frames": 9,
+      "unique_reference_inputs": 6,
+      "decision_mismatch": 0,
+      "output_mismatch": 1,
+      "expected_pulses": 1,
+      "observed_pulses": 2,
+      "first": {
+        "slot": 4,
+        "before": 3,
+        "input": 133,
+        "reference": 0,
+        "report": 0,
+        "high": 1,
+        "observed": 8
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "loss": {
+      "frames": 13,
+      "unique_reference_inputs": 10,
+      "decision_mismatch": 0,
+      "output_mismatch": 2,
+      "expected_pulses": 2,
+      "observed_pulses": 4,
+      "first": {
+        "slot": 4,
+        "before": 3,
+        "input": 7,
+        "reference": 0,
+        "report": 0,
+        "high": 1,
+        "observed": 8
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "credits": {
+      "frames": 8,
+      "unique_reference_inputs": 7,
+      "decision_mismatch": 0,
+      "output_mismatch": 1,
+      "expected_pulses": 3,
+      "observed_pulses": 4,
+      "first": {
+        "slot": 6,
+        "before": 0,
+        "input": 135,
+        "reference": 0,
+        "report": 0,
+        "high": 1,
+        "observed": 8
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    }
+  },
+  "state": {
+    "grid": {
+      "frames": 4096,
+      "unique_reference_inputs": 4096,
+      "decision_mismatch": 1,
+      "output_mismatch": 1,
+      "expected_pulses": 48,
+      "observed_pulses": 48,
+      "first": {
+        "slot": 1067,
+        "before": 3,
+        "input": 133,
+        "reference": 0,
+        "report": 1,
+        "high": 0,
+        "observed": 1
+      }
+    },
+    "reachable": {
+      "frames": 10240,
+      "unique_reference_inputs": 2560,
+      "decision_mismatch": 1,
+      "output_mismatch": 1,
+      "expected_pulses": 1560,
+      "observed_pulses": 1560,
+      "first": {
+        "slot": 7191,
+        "before": 3,
+        "input": 133,
+        "reference": 0,
+        "report": 1,
+        "high": 0,
+        "observed": 1
+      }
+    },
+    "release": {
+      "frames": 9,
+      "unique_reference_inputs": 6,
+      "decision_mismatch": 2,
+      "output_mismatch": 2,
+      "expected_pulses": 1,
+      "observed_pulses": 2,
+      "first": {
+        "slot": 4,
+        "before": 3,
+        "input": 133,
+        "reference": 0,
+        "report": 1,
+        "high": 0,
+        "observed": 1
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "loss": {
+      "frames": 13,
+      "unique_reference_inputs": 10,
+      "decision_mismatch": 0,
+      "output_mismatch": 0,
+      "expected_pulses": 2,
+      "observed_pulses": 2,
+      "first": null,
+      "expected": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "credits": {
+      "frames": 8,
+      "unique_reference_inputs": 7,
+      "decision_mismatch": 0,
+      "output_mismatch": 0,
+      "expected_pulses": 3,
+      "observed_pulses": 3,
+      "first": null,
+      "expected": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ]
+    }
+  },
+  "omission": {
+    "grid": {
+      "frames": 4096,
+      "unique_reference_inputs": 4096,
+      "decision_mismatch": 0,
+      "output_mismatch": 48,
+      "expected_pulses": 48,
+      "observed_pulses": 0,
+      "first": {
+        "slot": 1081,
+        "before": 1,
+        "input": 135,
+        "reference": 8,
+        "report": 8,
+        "high": 0,
+        "observed": 0
+      }
+    },
+    "reachable": {
+      "frames": 10240,
+      "unique_reference_inputs": 2560,
+      "decision_mismatch": 0,
+      "output_mismatch": 1560,
+      "expected_pulses": 1560,
+      "observed_pulses": 0,
+      "first": {
+        "slot": 1027,
+        "before": 3,
+        "input": 135,
+        "reference": 10,
+        "report": 10,
+        "high": 0,
+        "observed": 2
+      }
+    },
+    "release": {
+      "frames": 9,
+      "unique_reference_inputs": 6,
+      "decision_mismatch": 0,
+      "output_mismatch": 1,
+      "expected_pulses": 1,
+      "observed_pulses": 0,
+      "first": {
+        "slot": 3,
+        "before": 3,
+        "input": 151,
+        "reference": 11,
+        "report": 11,
+        "high": 0,
+        "observed": 3
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "loss": {
+      "frames": 13,
+      "unique_reference_inputs": 10,
+      "decision_mismatch": 0,
+      "output_mismatch": 2,
+      "expected_pulses": 2,
+      "observed_pulses": 0,
+      "first": {
+        "slot": 3,
+        "before": 3,
+        "input": 151,
+        "reference": 11,
+        "report": 11,
+        "high": 0,
+        "observed": 3
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "credits": {
+      "frames": 8,
+      "unique_reference_inputs": 7,
+      "decision_mismatch": 0,
+      "output_mismatch": 3,
+      "expected_pulses": 3,
+      "observed_pulses": 0,
+      "first": {
+        "slot": 3,
+        "before": 3,
+        "input": 135,
+        "reference": 10,
+        "report": 10,
+        "high": 0,
+        "observed": 2
+      },
+      "expected": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "recheck": {
+    "grid": {
+      "frames": 4096,
+      "unique_reference_inputs": 4096,
+      "decision_mismatch": 0,
+      "output_mismatch": 0,
+      "expected_pulses": 48,
+      "observed_pulses": 48,
+      "first": null
+    },
+    "reachable": {
+      "frames": 10240,
+      "unique_reference_inputs": 2560,
+      "decision_mismatch": 0,
+      "output_mismatch": 0,
+      "expected_pulses": 1560,
+      "observed_pulses": 1560,
+      "first": null
+    },
+    "release": {
+      "frames": 9,
+      "unique_reference_inputs": 6,
+      "decision_mismatch": 0,
+      "output_mismatch": 0,
+      "expected_pulses": 1,
+      "observed_pulses": 1,
+      "first": null,
+      "expected": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "loss": {
+      "frames": 13,
+      "unique_reference_inputs": 10,
+      "decision_mismatch": 0,
+      "output_mismatch": 0,
+      "expected_pulses": 2,
+      "observed_pulses": 2,
+      "first": null,
+      "expected": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "credits": {
+      "frames": 8,
+      "unique_reference_inputs": 7,
+      "decision_mismatch": 0,
+      "output_mismatch": 0,
+      "expected_pulses": 3,
+      "observed_pulses": 3,
+      "first": null,
+      "expected": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ]
+    }
+  }
+}

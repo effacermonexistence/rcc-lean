@@ -1,0 +1,175 @@
+[
+  {
+    "cap": 1,
+    "mode": "guarded",
+    "states": 16,
+    "edges": 39,
+    "max_tail_saturating_at_cap_plus_1": 1,
+    "late_trace": null,
+    "tail_witness": [
+      "start",
+      "last-check",
+      "request",
+      "commit",
+      "publish"
+    ]
+  },
+  {
+    "cap": 2,
+    "mode": "guarded",
+    "states": 34,
+    "edges": 91,
+    "max_tail_saturating_at_cap_plus_1": 2,
+    "late_trace": null,
+    "tail_witness": [
+      "start",
+      "last-check",
+      "commit",
+      "start",
+      "last-check",
+      "request",
+      "commit",
+      "publish",
+      "publish"
+    ]
+  },
+  {
+    "cap": 4,
+    "mode": "guarded",
+    "states": 88,
+    "edges": 252,
+    "max_tail_saturating_at_cap_plus_1": 4,
+    "late_trace": null,
+    "tail_witness": [
+      "start",
+      "last-check",
+      "commit",
+      "start",
+      "last-check",
+      "commit",
+      "start",
+      "last-check",
+      "commit",
+      "start",
+      "last-check",
+      "request",
+      "commit",
+      "publish",
+      "publish",
+      "publish",
+      "publish"
+    ]
+  },
+  {
+    "cap": 8,
+    "mode": "guarded",
+    "states": 268,
+    "edges": 802,
+    "max_tail_saturating_at_cap_plus_1": 8,
+    "late_trace": null,
+    "tail_witness": [
+      "start",
+      "last-check",
+      "commit",
+      "start",
+      "last-check",
+      "commit",
+      "start",
+      "last-check",
+      "commit",
+      "start",
+      "last-check",
+      "commit",
+      "start",
+      "last-check",
+      "commit",
+      "start",
+      "last-check",
+      "commit",
+      "start",
+      "last-check",
+      "commit",
+      "start",
+      "last-check",
+      "request",
+      "commit",
+      "publish",
+      "publish",
+      "publish",
+      "publish",
+      "publish",
+      "publish",
+      "publish",
+      "publish"
+    ]
+  },
+  {
+    "cap": 1,
+    "mode": "early",
+    "states": 20,
+    "edges": 53,
+    "max_tail_saturating_at_cap_plus_1": 1,
+    "late_trace": [
+      "start",
+      "last-check",
+      "request",
+      "recognize",
+      "commit",
+      "ack",
+      "publish"
+    ],
+    "tail_witness": [
+      "start",
+      "last-check",
+      "request",
+      "commit",
+      "publish"
+    ]
+  },
+  {
+    "cap": 1,
+    "mode": "second-writer",
+    "states": 18,
+    "edges": 47,
+    "max_tail_saturating_at_cap_plus_1": 2,
+    "late_trace": [
+      "request",
+      "recognize",
+      "ack",
+      "unmediated"
+    ],
+    "tail_witness": [
+      "request",
+      "recognize",
+      "ack",
+      "unmediated",
+      "unmediated"
+    ]
+  },
+  {
+    "cap": 1,
+    "mode": "rearm",
+    "states": 26,
+    "edges": 71,
+    "max_tail_saturating_at_cap_plus_1": 2,
+    "late_trace": [
+      "request",
+      "recognize",
+      "ack",
+      "lease-reopened",
+      "commit",
+      "publish"
+    ],
+    "tail_witness": [
+      "request",
+      "recognize",
+      "ack",
+      "lease-reopened",
+      "commit",
+      "publish",
+      "lease-reopened",
+      "commit",
+      "publish"
+    ]
+  }
+]

@@ -1,0 +1,285 @@
+
+-- Executing script file `pair5.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/guard.v
+Parsing Verilog input from `rtl/guard.v' to AST representation.
+verilog frontend filename rtl/guard.v
+Generating RTLIL representation for module `\guard_step'.
+Generating RTLIL representation for module `\independent_guard'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/feedback.v
+Parsing Verilog input from `rtl/feedback.v' to AST representation.
+verilog frontend filename rtl/feedback.v
+Generating RTLIL representation for module `\triplet'.
+Generating RTLIL representation for module `\feedback_challenge'.
+Successfully finished Verilog frontend.
+Parameter \WAIT_TICKS = 5
+
+3. Executing AST frontend in derive mode using pre-parsed AST for module `\independent_guard'.
+Parameter \WAIT_TICKS = 5
+Generating RTLIL representation for module `$paramod\independent_guard\WAIT_TICKS=32'00000000000000000000000000000101'.
+
+4. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1. Analyzing design hierarchy..
+Top module:  \independent_guard
+Used module:     \guard_step
+Parameter \WAIT_TICKS = 5
+
+4.2. Executing AST frontend in derive mode using pre-parsed AST for module `\guard_step'.
+Parameter \WAIT_TICKS = 5
+Generating RTLIL representation for module `$paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000101'.
+
+4.3. Analyzing design hierarchy..
+Top module:  \independent_guard
+Used module:     $paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000101
+
+4.4. Analyzing design hierarchy..
+Top module:  \independent_guard
+Used module:     $paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000101
+Removing unused module `\feedback_challenge'.
+Removing unused module `\triplet'.
+Removing unused module `\guard_step'.
+Removed 3 unused modules.
+
+5. Executing PROC pass (convert processes to netlists).
+
+5.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$rtl/guard.v:19$108 in module $paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000101.
+Marked 6 switch rules as full_case in process $proc$rtl/guard.v:19$108 in module $paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000101.
+Removed a total of 1 dead cases.
+
+5.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 2 assignments to connections.
+
+5.4. Executing PROC_INIT pass (extract init attributes).
+
+5.5. Executing PROC_ARST pass (detect async resets in processes).
+
+5.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~6 debug messages>
+
+5.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\independent_guard.$proc$rtl/guard.v:44$91'.
+Creating decoders for process `$paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000101.$proc$rtl/guard.v:19$108'.
+     1/6: $6\n[7:0]
+     2/6: $5\n[7:0]
+     3/6: $4\n[7:0]
+     4/6: $3\n[7:0]
+     5/6: $2\n[7:0]
+     6/6: $1\n[7:0]
+
+5.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000101.\n' from process `$paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000101.$proc$rtl/guard.v:19$108'.
+
+5.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\independent_guard.\s' using process `\independent_guard.$proc$rtl/guard.v:44$91'.
+  created $dff cell `$procdff$180' with positive edge clock.
+
+5.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `independent_guard.$proc$rtl/guard.v:44$91'.
+Found and cleaned up 6 empty switches in `$paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000101.$proc$rtl/guard.v:19$108'.
+Removing empty process `$paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000101.$proc$rtl/guard.v:19$108'.
+Cleaned up 6 empty switches.
+
+5.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module independent_guard.
+Optimizing module $paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000101.
+<suppressed ~10 debug messages>
+
+6. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000101.
+<suppressed ~1 debug messages>
+
+7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \independent_guard..
+Removed 1 unused cells and 27 unused wires.
+<suppressed ~2 debug messages>
+Renaming module \independent_guard to \spec.
+
+8. Executing JSON frontend.
+Importing module independent_guard from JSON tree.
+Renaming module \independent_guard to \impl.
+
+9. Executing Verilog-2005 frontend: pair5.v
+Parsing Verilog input from `pair5.v' to AST representation.
+verilog frontend filename pair5.v
+Generating RTLIL representation for module `\compare'.
+Successfully finished Verilog frontend.
+
+10. Executing HIERARCHY pass (managing design hierarchy).
+
+10.1. Analyzing design hierarchy..
+Top module:  \compare
+Used module:     \impl
+Used module:     \spec
+
+10.2. Analyzing design hierarchy..
+Top module:  \compare
+Used module:     \impl
+Used module:     \spec
+Removed 0 unused modules.
+
+11. Executing PROC pass (convert processes to netlists).
+
+11.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+11.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+11.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+11.4. Executing PROC_INIT pass (extract init attributes).
+
+11.5. Executing PROC_ARST pass (detect async resets in processes).
+
+11.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+11.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+11.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+11.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+11.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+11.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+11.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module compare.
+Optimizing module spec.
+Optimizing module impl.
+
+12. Executing FLATTEN pass (flatten design).
+Deleting now unused module spec.
+Deleting now unused module impl.
+<suppressed ~2 debug messages>
+
+13. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \compare..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+14. Executing CHECK pass (checking for obvious problems).
+Checking module compare...
+Found and reported 0 problems.
+
+15. Printing statistics.
+
+=== compare ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      146 wires
+      485 wire bits
+       48 public wires
+      190 public wire bits
+        5 ports
+       12 port bits
+      151 cells
+       27   $_AND_
+       13   $_MUX_
+       15   $_NOT_
+       11   $_OR_
+        3   $_SDFFE_PP0P_
+        5   $_SDFF_PP0_
+        3   $_XOR_
+        1   $add
+        1   $dff
+       12   $eq
+        1   $ge
+       17   $logic_and
+        9   $logic_not
+        3   $logic_or
+        1   $lt
+       17   $mux
+        2   $ne
+        1   $pmux
+        1   $reduce_bool
+        3   $reduce_or
+        4   $scopeinfo
+        1   $sub
+
+16. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up time step 1:
+Import set-constraint for this timestep: \aligned = 1'1
+Import set-constraint for this timestep: \normal = 1'1
+Final constraint equation: { \normal \aligned } = 2'11
+Imported 151 cells to SAT database.
+No constraints for initial state found.
+
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 151 cells to SAT database.
+Import show expression: \aligned
+Import show expression: \mismatch
+Import show expression: \normal
+
+Solving problem with 3179 variables and 8372 clauses..
+SAT solving finished - model found:
+
+  Time Signal Name                   Dec       Hex           Bin
+  ---- --------------------- ----------- --------- -------------
+  init \one.s                         10         a      00001010
+  init \two.state [3:0]               10         a          1010
+  init \two.state [6:4]                0         0           000
+  init \two.state [7]                  0         0             0
+  ---- --------------------- ----------- --------- -------------
+     1 \aligned                        1         1             1
+     1 \mismatch                       0         0             0
+     1 \normal                         1         1             1
+  ---- --------------------- ----------- --------- -------------
+     2 \aligned                        1         1             1
+     2 \mismatch                       0         0             0
+     2 \normal                         0         0             0
+
+17. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up time step 1:
+Import set-constraint for this timestep: \aligned = 1'1
+Final constraint equation: \aligned = 1'1
+Imported 151 cells to SAT database.
+No constraints for initial state found.
+
+Import proof-constraint: \mismatch = 1'0
+Final proof equation: \mismatch = 1'0
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 151 cells to SAT database.
+Import proof-constraint: \mismatch = 1'0
+Final proof equation: \mismatch = 1'0
+Import show expression: \clk
+Import show expression: \i
+Import show expression: \aligned
+Import show expression: \mismatch
+Import show expression: \normal
+
+Solving problem with 3184 variables and 8381 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+

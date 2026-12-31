@@ -1,0 +1,58 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Python 3.12.16
+PASS Reality
+PASS Coverage
+PASS Boundary
+PASS Rotation
+'Reality.exactPolicy' depends on axioms: [Classical.choice]
+'Reality.largest' does not depend on any axioms
+'Reality.auditIff' depends on axioms: [propext]
+'Reality.envelope' does not depend on any axioms
+'Coverage.sound' does not depend on any axioms
+'Coverage.complete' does not depend on any axioms
+'Coverage.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.allVersions' depends on axioms: [propext]
+'Boundary.delayedIff' depends on axioms: [propext]
+'Boundary.sameTests' depends on axioms: [propext, Quot.sound]
+'Boundary.noFiniteAudit' depends on axioms: [propext, Quot.sound]
+'Boundary.everyFiniteTestPasses' depends on axioms: [propext, Quot.sound]
+'Boundary.fakeLog' does not depend on any axioms
+'Boundary.individual' does not depend on any axioms
+'Boundary.blind' does not depend on any axioms
+'Boundary.informed' depends on axioms: [propext]
+'Boundary.overrideImpossible' does not depend on any axioms
+'Boundary.traceEqual' depends on axioms: [propext, Quot.sound]
+'Boundary.badRun' depends on axioms: [propext]
+'Boundary.noLogAudit' depends on axioms: [propext, Quot.sound]
+'Rotation.protection' depends on axioms: [propext]
+'Rotation.replacement' depends on axioms: [propext]
+'Rotation.progress' depends on axioms: [propext]
+'Rotation.versions' depends on axioms: [propext]
+'Rotation.gapFails' depends on axioms: [propext]
+'Rotation.veto' does not depend on any axioms
+Reject.lean:5:2: error: type mismatch
+  (delayedIff (fun x => false) none).mpr rfl
+has type
+  Safe delayed (fun x => false) none : Prop
+but is expected to have type
+  Safe delayed (fun x => false) (some 3) : Prop
+Reject.lean:7:2: error: type mismatch
+  informed
+has type
+  ∃ f, ∀ (w : Bool), Safe (Boundary.guard true) f w ∧ Live (Boundary.guard true) f w : Prop
+but is expected to have type
+  ∃ f, ∀ (w : Bool), Safe (Boundary.guard false) f w ∧ Live (Boundary.guard false) f w : Prop
+Reject.lean:9:2: error: type mismatch
+  protection fun x => false
+has type
+  Safe (gate false) idle fun x => false : Prop
+but is expected to have type
+  Safe (gate true) idle fun x => false : Prop
+Reject.lean:11:2: error: type mismatch
+  sameTests 2
+has type
+  inspect 2 none = inspect 2 (some 2) : Prop
+but is expected to have type
+  inspect 2 none = inspect 2 (some 1) : Prop
+262144 agreements. wins [blind safety,blind active,visible safety,visible active] [18880, 10780, 21184, 12808]
+PASS

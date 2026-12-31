@@ -1,0 +1,20 @@
+read_verilog rtl/guard.v rtl/feedback.v
+chparam -set WAIT_TICKS 4 triplet
+hierarchy -top triplet
+proc
+flatten
+opt_clean
+rename triplet spec
+design -stash gold
+read_json tri4.json
+rename triplet impl
+design -copy-from gold spec
+read_verilog tri4.v
+hierarchy -top compare
+proc
+flatten
+opt_clean
+check -assert
+stat
+sat -seq 2 -set-at 1 aligned 1 -set-at 1 normal 1 -show-outputs
+sat -seq 2 -set-at 1 aligned 1 -prove mismatch 0 -show-inputs -show-outputs -verify

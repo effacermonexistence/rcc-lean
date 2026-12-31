@@ -1,0 +1,4363 @@
+HistoryBinding.lean:27:64: error: unsolved goals
+case false
+c : Chip
+s : Lines
+k : row (address c.reg s) 12 < 4096
+a : (col 12 0).testBit (row (address c.reg s) 12) = address c.reg s 0
+b : (col 12 1).testBit (row (address c.reg s) 12) = address c.reg s 1
+e : (col 12 2).testBit (row (address c.reg s) 12) = address c.reg s 2
+z : c.pending = false
+h : c.reg.c = true → c.reg.m = false ∧ c.reg.n = false
+⊢ c.reg.c = false ∨ c.reg.m = false ∧ c.reg.n = false
+HistoryBinding.lean:50:73: error: unsolved goals
+case false.false.false.false.false.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.false.false.false.false.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.false.false.false.false.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.false.false.false.false.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.false.false.false.true.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.false.false.false.true.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.false.false.false.true.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.false.false.false.true.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.false.false.true.false.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.false.false.true.false.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.false.false.true.false.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.false.false.true.false.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.false.false.true.true.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.false.false.true.true.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.false.false.true.true.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.false.false.true.true.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.false.true.false.false.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.false.true.false.false.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.false.true.false.false.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.false.true.false.false.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.false.true.false.true.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.false.true.false.true.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.false.true.false.true.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.false.true.false.true.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.false.true.true.false.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.false.true.true.false.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.false.true.true.false.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.false.true.true.false.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.false.true.true.true.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.false.true.true.true.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.false.true.true.true.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.false.true.true.true.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.true.false.false.false.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.true.false.false.false.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.true.false.false.false.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.true.false.false.false.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.true.false.false.true.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.true.false.false.true.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.true.false.false.true.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.true.false.false.true.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.true.false.true.false.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.true.false.true.false.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.true.false.true.false.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.true.false.true.false.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.true.false.true.true.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.true.false.true.true.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.true.false.true.true.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.true.false.true.true.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.true.true.false.false.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.true.true.false.false.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.true.true.false.false.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.true.true.false.false.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.true.true.false.true.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.true.true.false.true.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.true.true.false.true.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.true.true.false.true.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.true.true.true.false.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.true.true.true.false.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.true.true.true.false.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.true.true.true.false.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.true.true.true.true.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.true.true.true.true.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case false.true.true.true.true.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case false.true.true.true.true.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = false
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.false.false.false.false.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.false.false.false.false.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.false.false.false.false.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.false.false.false.false.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.false.false.false.true.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.false.false.false.true.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.false.false.false.true.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.false.false.false.true.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.false.false.true.false.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.false.false.true.false.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.false.false.true.false.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.false.false.true.false.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.false.false.true.true.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.false.false.true.true.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.false.false.true.true.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.false.false.true.true.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.false.true.false.false.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.false.true.false.false.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.false.true.false.false.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.false.true.false.false.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.false.true.false.true.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.false.true.false.true.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.false.true.false.true.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.false.true.false.true.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.false.true.true.false.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.false.true.true.false.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.false.true.true.false.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.false.true.true.false.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.false.true.true.true.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.false.true.true.true.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.false.true.true.true.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.false.true.true.true.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = false
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.true.false.false.false.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.true.false.false.false.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.true.false.false.false.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.true.false.false.false.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.true.false.false.true.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.true.false.false.true.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.true.false.false.true.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.true.false.false.true.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.true.false.true.false.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.true.false.true.false.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.true.false.true.false.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.true.false.true.false.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.true.false.true.true.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.true.false.true.true.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.true.false.true.true.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.true.false.true.true.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = false
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.true.true.false.false.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.true.true.false.false.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.true.true.false.false.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.true.true.false.false.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.true.true.false.true.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.true.true.false.true.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.true.true.false.true.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.true.true.false.true.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = false
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.true.true.true.false.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.true.true.true.false.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.true.true.true.false.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.true.true.true.false.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = false
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.true.true.true.true.false.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.true.true.true.true.false.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = false
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false
+
+case true.true.true.true.true.true.false
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = false
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i false).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i false).fire =
+        false
+
+case true.true.true.true.true.true.true
+safe : Bool
+c : Chip
+s : Lines
+a : c.reg.m = true
+b : c.reg.n = true
+v : s.i.h = true
+h : s.i.n = true
+k : s.i.c = true
+f : s.i.e = true
+t : s.x = true
+⊢ (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).reg.c =
+      true →
+    ((firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.m =
+          false ∧
+        (firm
+                { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2,
+                  lor := fun x1 x2 => x1 || x2, xor := fun x1 x2 => x1 ^^ x2,
+                  mux := fun s a b => if s = true then a else b }
+                c.reg s.i true).reg.n =
+          false) ∧
+      (firm
+            { lo := false, hi := true, inv := fun x => !x, land := fun x1 x2 => x1 && x2, lor := fun x1 x2 => x1 || x2,
+              xor := fun x1 x2 => x1 ^^ x2, mux := fun s a b => if s = true then a else b }
+            c.reg s.i true).fire =
+        false

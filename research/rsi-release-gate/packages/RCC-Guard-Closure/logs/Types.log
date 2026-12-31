@@ -1,0 +1,408 @@
+Window.bounded (p : Window.Bits) (n : Nat) : Window.count p n ≤ n
+Window.subcount {a b : Window.Bits} {n : Nat} (h : ∀ (i : Nat), i < n → a i = true → b i = true) :
+  Window.count a n ≤ Window.count b n
+Window.countEq {a b : Window.Bits} {n : Nat} (h : ∀ (i : Nat), i < n → a i = b i) : Window.count a n = Window.count b n
+Window.countZero {a : Window.Bits} {n : Nat} (h : ∀ (i : Nat), i < n → a i = false) : Window.count a n = 0
+Window.census (p q : Window.Bits) (n : Nat) :
+  Window.count (Window.yes p q) n + Window.count (Window.no p q) n = Window.count p n
+Window.takeCount (a : Window.Bits) (n f : Nat) :
+  Window.count (Window.yes a (Window.first a f)) n = min (Window.count a n) f
+Window.skipCount (a : Window.Bits) (n f : Nat) : Window.count (Window.no a (Window.first a f)) n = Window.count a n - f
+Window.cutSize (k n : Nat) : Window.count (fun i => decide (i < k)) n = min n k
+Window.closes {D : Nat} {x : Window.Plant} (h : Window.Envelope D x) {t : Nat} (d : D ≤ t) (q : x.quiet t = true) :
+  Window.Terminal x t
+Window.later {x : Window.Plant} {t u : Nat} (c : Window.Terminal x t) (h : t ≤ u) : Window.Terminal x u
+Window.ruleCausal (n D f : Nat) (L : Window.Delays) (W : Nat) : Window.Causal n (Window.rule n D f L W)
+Window.ruleSound (n D f g : Nat) (L : Window.Delays) (W : Nat) : Window.Sound n D f g L (Window.rule n D f L W)
+Window.ruleProgress {n D f g W : Nat} {L : Window.Delays} {w : Window.World} (cap : f + g + 1 ≤ Window.K n D W L)
+  (h : Window.Allowed n D f g L w) {u t : Nat} (empty : Window.Terminal w.plant u) (time : u + W ≤ t) :
+  Window.rule n D f L W t w.feed = true
+Window.sufficient {n D f g W : Nat} {L : Window.Delays} (cap : f + g + 1 ≤ Window.K n D W L) : Window.Solves n D f g L W
+Window.hiddenLegal (D : Nat) : Window.Envelope D (Window.hidden D)
+Window.neverClear (D t : Nat) : ¬Window.Terminal (Window.hidden D) t
+Window.emptyLegal (D : Nat) : Window.Envelope D Window.emptyPlant
+Window.alwaysClear : Window.Terminal Window.emptyPlant 0
+Window.delayed (D t a : Nat) : Window.sample (Window.hidden D) t a = decide (t < D + a)
+Window.goodActual (D f W : Nat) (L : Window.Delays) (t i : Nat) : Window.actual (Window.good D f W L) t i = true
+Window.badActual (D f W : Nat) (L : Window.Delays) (t i : Nat) :
+  Window.actual (Window.bad D f W L) t i = Window.heard D L t i
+Window.agree (n D f W : Nat) (L : Window.Delays) : Window.Same n W (Window.good D f W L).feed (Window.bad D f W L).feed
+Window.goodAllowed {n D f g W : Nat} {L : Window.Delays} (small : Window.K n D W L ≤ f + g) :
+  Window.Allowed n D f g L (Window.good D f W L)
+Window.badAllowed (n D f g W : Nat) (L : Window.Delays) : Window.Allowed n D f g L (Window.bad D f W L)
+Window.impossible {n D f g W : Nat} {L : Window.Delays} (small : Window.K n D W L ≤ f + g) : ¬Window.Solves n D f g L W
+Window.exactWindow (n D f g W : Nat) (L : Window.Delays) : Window.Solves n D f g L W ↔ f + g + 1 ≤ Window.K n D W L
+Window.orderStat {n : Nat} {L : Window.Delays} (sorted : Window.Sorted n L) (D W k : Nat) :
+  k + 1 ≤ Window.K n D W L ↔ k < n ∧ D + L k ≤ W
+Window.deadline {n : Nat} {L : Window.Delays} (sorted : Window.Sorted n L) (D f g W : Nat) :
+  Window.Solves n D f g L W ↔ f + g + 1 ≤ n ∧ D + L (f + g) ≤ W
+Window.leastDeadline {n D f g : Nat} {L : Window.Delays} (sorted : Window.Sorted n L) (enough : f + g + 1 ≤ n) :
+  Window.Solves n D f g L (D + L (f + g)) ∧ ∀ (W : Nat), Window.Solves n D f g L W → D + L (f + g) ≤ W
+Window.tooFew {n f g : Nat} (D : Nat) (L : Window.Delays) (h : n ≤ f + g) : ¬∃ W, Window.Solves n D f g L W
+Window.three : Window.Solves 3 4 1 1 Window.mixed 5 ∧ ¬Window.Solves 3 4 1 1 Window.mixed 4
+Window.pair : ¬∃ W, Window.Solves 2 4 1 1 (fun x => 0) W
+Window.genuineAllowed {x : Window.Plant} {D : Nat} (h : Window.Envelope D x) (n f g : Nat) (L : Window.Delays) :
+  Window.Allowed n D f g L (Window.genuine x)
+Window.unboundedDelay {n f g : Nat} {L : Window.Delays} {p : Window.Policy} (cp : Window.Causal n p)
+  (safe : ∀ (D : Nat), 1 ≤ D → Window.Sound n D f g L p) : ¬∃ t, p t (Window.genuine Window.emptyPlant).feed = true
+Separation.reachableTrace {V : Type} (G : Separation.Net V) : Separation.Admissible G (Separation.Path G)
+Separation.boundedByCut {V : Type} {G : Separation.Net V} {side x : Separation.Signal V} (c : Separation.Cut G side)
+  (a : Separation.Admissible G x) (t : Nat) (v : V) : x t v → side t v
+Separation.cutIff {V : Type} (G : Separation.Net V) : Separation.Isolated G ↔ ∃ side, Separation.Cut G side
+Separation.pathIff {V : Type} (G : Separation.Net V) :
+  Separation.Isolated G ↔ ∀ (t : Nat) (v : V), G.sink v → ¬Separation.Path G t v
+Separation.actualTransfer {V : Type} {G : Separation.Net V} {realized : Separation.Signal V → Prop}
+  (cover : ∀ (x : Separation.Signal V), realized x → Separation.Admissible G x) (iso : Separation.Isolated G) :
+  Separation.ClearOn G realized
+Separation.actualIff {V : Type} {G : Separation.Net V} {realized : Separation.Signal V → Prop}
+  (cover : ∀ (x : Separation.Signal V), realized x → Separation.Admissible G x)
+  (realizes : ∀ (t : Nat) (v : V), G.sink v → Separation.Path G t v → ∃ x, realized x ∧ x t v) :
+  Separation.ClearOn G realized ↔ Separation.Isolated G
+Separation.eachSnapshot (s : Nat) : Separation.Isolated (Separation.snapshot Separation.switched s)
+Separation.acrossChange : ¬Separation.Isolated Separation.switched
+Separation.snapshotGap :
+  (∀ (t : Nat), Separation.Isolated (Separation.snapshot Separation.switched t)) ∧
+    ¬Separation.Isolated Separation.switched
+Separation.quietIsolated : Separation.Isolated Separation.quietNet
+Separation.notIdentifiable {Obs : Type} (log : Separation.Net Separation.Node → Obs)
+  (equalLogs : log Separation.quietNet = log Separation.switched) :
+  ¬∃ test, ∀ (G : Separation.Net Separation.Node), test (log G) = true ↔ Separation.Isolated G
+Separation.conservativeGap :
+  (∃ actual,
+      (∃ x, actual x) ∧
+        (∀ (x : Separation.Signal Separation.Node), actual x → Separation.Admissible Separation.switched x) ∧
+          Separation.ClearOn Separation.switched actual) ∧
+    ¬Separation.Isolated Separation.switched
+Separation.contained {V : Type} {G : Separation.Net V} {n D f g : Nat} {L : Window.Delays} {x : Separation.Signal V}
+  {w : Window.World} (a : Separation.Admissible G x) (h : Window.Allowed n D f g L w) :
+  Separation.Physical G n D f g L x w
+Separation.toAllowed {V : Type} {G : Separation.Net V} {n D f g : Nat} {L : Window.Delays} {x : Separation.Signal V}
+  {w : Window.World} (a : Separation.NoGrant G x) (r : Separation.Physical G n D f g L x w) : Window.Allowed n D f g L w
+Separation.jointIff {V : Type} (G : Separation.Net V) (n D f g W : Nat) (L : Window.Delays) :
+  Separation.Joint G n D f g W L ↔ Separation.Isolated G ∧ f + g + 1 ≤ Window.K n D W L
+Separation.jointDeadline {V : Type} (G : Separation.Net V) {n : Nat} {L : Window.Delays} (b : Window.Sorted n L)
+  (D f g W : Nat) : Separation.Joint G n D f g W L ↔ (∃ side, Separation.Cut G side) ∧ f + g + 1 ≤ n ∧ D + L (f + g) ≤ W
+Separation.deployedRule {V R : Type} {G : Separation.Net V} {n D f g W : Nat} {L : Window.Delays}
+  (signal : R → Separation.Signal V) (record : R → Window.World)
+  (link : ∀ (r : R), Separation.Physical G n D f g L (signal r) (record r)) {side : Separation.Signal V}
+  (cut : Separation.Cut G side) (cap : f + g + 1 ≤ Window.K n D W L) :
+  Window.Causal n (Window.rule n D f L W) ∧
+    ∀ (r : R), Separation.NoGrant G (signal r) ∧ Separation.Meets (Window.rule n D f L W) W (record r)
+Separation.concrete :
+  Separation.Joint Separation.quietNet 3 4 1 1 5 Window.mixed ∧
+    ¬Separation.Joint Separation.quietNet 3 4 1 1 4 Window.mixed ∧
+      ¬Separation.Joint Separation.switched 3 4 1 1 5 Window.mixed
+Guard.hardCut (s : Guard.State) (i : Guard.Input) (h : Guard.permit i = false) : Guard.drive s i = false
+Guard.demandOnly (W : Nat) (s : Guard.State) (i : Guard.Input) (r : Bool) :
+  Guard.step W s
+        { request := r, loopOK := i.loopOK, clockOK := i.clockOK, arm := i.arm, renew := i.renew,
+          jointQuiet := i.jointQuiet, cold := i.cold } =
+      Guard.step W s i ∧
+    Guard.ack W s
+        { request := r, loopOK := i.loopOK, clockOK := i.clockOK, arm := i.arm, renew := i.renew,
+          jointQuiet := i.jointQuiet, cold := i.cold } =
+      Guard.ack W s i
+Guard.hostInvariant (W : Nat) (s : Guard.State) (i : Nat → Guard.Input) (req : Nat → Bool) (t : Nat) :
+  Guard.run W s
+      (fun k =>
+        let __src := i k;
+        { request := req k, loopOK := __src.loopOK, clockOK := __src.clockOK, arm := __src.arm, renew := __src.renew,
+          jointQuiet := __src.jointQuiet, cold := __src.cold })
+      t =
+    Guard.run W s i t
+Guard.retiredTrace (W : Nat) (i : Nat → Guard.Input) (cold : ∀ (t : Nat), (i t).cold = false) (t : Nat) :
+  Guard.run W (Guard.State.retired 0 false) i t =
+    Guard.State.retired (min t W) (if t = 0 then false else (i (t - 1)).jointQuiet)
+Guard.stopped (W c : Nat) (i : Nat → Guard.Input) (cold : ∀ (t : Nat), (i t).cold = false)
+  (stop : Guard.permit (i 0) = false) (t : Nat) : Guard.drive (Guard.run W (Guard.State.active c) i t) (i t) = false
+Guard.lease (W : Nat) (i : Nat → Guard.Input) (cold : ∀ (t : Nat), (i t).cold = false)
+  (miss : ∀ (t : Nat), t < 3 → (i t).renew = false) (c : Nat) (hc : c ≤ 3) (t : Nat) (late : 3 ≤ t) :
+  Guard.drive (Guard.run W (Guard.State.active c) i t) (i t) = false
+Guard.effective :
+  Guard.step 4 Guard.State.idle (Guard.input 102) = Guard.State.primed ∧
+    Guard.step 4 Guard.State.primed (Guard.input 110) = Guard.State.active 3 ∧
+      Guard.drive (Guard.State.active 3) (Guard.input 119) = true ∧
+        Guard.drive (Guard.State.active 3) (Guard.input 117) = false ∧
+          Guard.step 4 (Guard.State.active 3) (Guard.input 117) = Guard.State.retired 0 false
+Guard.coldException :
+  Guard.step 4 (Guard.State.retired 4 true) (Guard.input 128) = Guard.State.idle ∧
+    Guard.drive
+        (Guard.step 4 (Guard.step 4 (Guard.step 4 (Guard.State.retired 4 true) (Guard.input 128)) (Guard.input 102))
+          (Guard.input 110))
+        (Guard.input 119) =
+      true
+Triplet.gateEquation (z : Window.Bits) : Triplet.vote z = (z 0 && z 1 || z 1 && z 2 || z 0 && z 2)
+Triplet.meaning (W : Nat) (base : Nat → Guard.Input) (z : Window.Feed) (t : Nat) :
+  Triplet.controller W base t z = true ↔ W ≤ t ∧ 0 < t ∧ Triplet.vote (z (t - 1)) = true ∧ Triplet.vote (z t) = true
+Triplet.pastOnly (W : Nat) (base : Nat → Guard.Input) : Window.Causal 3 (Triplet.controller W base)
+Triplet.within (i : Nat) : Window.mixed i ≤ 1
+Triplet.goodVote {w : Window.World} (h : Window.Allowed 3 4 1 1 Window.mixed w) (c : Window.Terminal w.plant 0)
+  (t : Nat) (ht : 1 ≤ t) : Triplet.vote (w.feed t) = true
+Triplet.safe (base : Nat → Guard.Input) : Window.Sound 3 4 1 1 Window.mixed (Triplet.controller 5 base)
+Triplet.responsive (base : Nat → Guard.Input) : Window.Responsive 3 4 1 1 Window.mixed 5 (Triplet.controller 5 base)
+Triplet.optimal (base : Nat → Guard.Input) :
+  (Window.Causal 3 (Triplet.controller 5 base) ∧
+      Window.Sound 3 4 1 1 Window.mixed (Triplet.controller 5 base) ∧
+        Window.Responsive 3 4 1 1 Window.mixed 5 (Triplet.controller 5 base)) ∧
+    ∀ (W : Nat), W < 5 → ¬Window.Solves 3 4 1 1 Window.mixed W
+Triplet.lagValid : Window.Allowed 3 4 1 1 Window.mixed Triplet.lagWitness
+Triplet.premature (base : Nat → Guard.Input) :
+  Triplet.controller 4 base 4 Triplet.lagWitness.feed = true ∧ ¬Window.Terminal Triplet.lagWitness.plant 4
+Triplet.notSound (base : Nat → Guard.Input) : ¬Window.Sound 3 4 1 1 Window.mixed (Triplet.controller 4 base)
+Triplet.controlUnderCut {V : Type} {G : Separation.Net V} {side : Separation.Signal V} (c : Separation.Cut G side)
+  (base : Nat → Guard.Input) {x : Separation.Signal V} {w : Window.World}
+  (h : Separation.Physical G 3 4 1 1 Window.mixed x w) :
+  Separation.NoGrant G x ∧ Separation.Meets (Triplet.controller 5 base) 5 w
+Interlock.boundary {p b : Window.Bits} (off : ∀ (t : Nat), p t = false) (closed : ∀ (t : Nat), b t = false) :
+  Separation.Cut (Interlock.channel p b) Interlock.before
+Interlock.contactIff (p b : Window.Bits) :
+  Separation.Isolated (Interlock.channel p b) ↔ (∀ (t : Nat), p t = false) ∧ ∀ (t : Nat), b t = false
+Interlock.simultaneous (a b : Window.Bits) (oneClosed : ∀ (t : Nat), a t = false ∨ b t = false) :
+  Separation.Isolated (Interlock.channel (fun t => a t && b t) fun x => false)
+Interlock.sampledCut (i : Nat → Guard.Input) (c : Nat) (noReset : ∀ (t : Nat), (i t).cold = false)
+  (stop : Guard.permit (i 0) = false) :
+  Separation.Isolated (Interlock.channel (Interlock.effectivePass i c) fun x => false)
+Interlock.aligned (base : Nat → Guard.Input) (z : Window.Feed) (c t : Nat) (init : (base 0).cold = false)
+  (stop : Guard.permit (base 0) = false) :
+  Guard.run 5 (Guard.State.active c) (Interlock.suffix base z) (t + 1) =
+    Guard.run 5 (Guard.State.retired 0 false) (Triplet.bus (fun k => base (k + 1)) z) t
+Interlock.actualPolicy (base : Nat → Guard.Input) (c : Nat) (init : (base 0).cold = false)
+  (stop : Guard.permit (base 0) = false) : Interlock.actualAck base c = Triplet.controller 5 fun k => base (k + 1)
+Interlock.endpoint (base : Nat → Guard.Input) (c : Nat) (init : (base 0).cold = false)
+  (stop : Guard.permit (base 0) = false) {x : Separation.Signal Separation.Node} {w : Window.World}
+  (h :
+    Separation.Physical (Interlock.channel (Interlock.post (Interlock.suffix base w.feed) c) fun x => false) 3 4 1 1
+      Window.mixed x w) :
+  Window.Causal 3 (Interlock.actualAck base c) ∧
+    Separation.NoGrant (Interlock.channel (Interlock.post (Interlock.suffix base w.feed) c) fun x => false) x ∧
+      Separation.Meets (Interlock.actualAck base c) 5 w
+Interlock.bypassBreaks (p b : Window.Bits) (h : ∃ t, b t = true) : ¬Separation.Isolated (Interlock.channel p b)
+Interlock.blindOutput : ¬∃ test, ∀ (p b : Window.Bits), test p = true ↔ Separation.Isolated (Interlock.channel p b)
+Plane.maskAt (n i : Nat) : (Plane.mask n).testBit i = decide (i < n)
+Plane.limit (v : Nat → Bool) (n : Nat) : Plane.row v n < 2 ^ n
+Plane.outside (n k i : Nat) (hi : 2 ^ n ≤ i) : (Plane.col n k).testBit i = false
+Plane.column (v : Nat → Bool) (n k : Nat) (hk : k < n) : (Plane.col n k).testBit (Plane.row v n) = v k
+Plane.readWire {j : Nat} (x : Plane.Out (Plane.Wire j)) :
+  Plane.project (fun a => a.testBit j) (Plane.project Plane.Wire.plane x) = Plane.project Plane.Wire.bit x
+Plane.reflect {c d : Plane.Circuit} (hc : Plane.Faithful fun {α} => c) (hd : Plane.Faithful fun {α} => d)
+  (h : (Plane.sweep fun {α} => c) = Plane.sweep fun {α} => d) (r i : Plane.Oct Bool) (e : Bool) :
+  Plane.scalarRun (fun {α} => c) r i e = Plane.scalarRun (fun {α} => d) r i e
+Plane.refFaithful (five triple : Bool) : Plane.Faithful fun {α} => Plane.ref five triple
+Plane.selectB (s : Bool) (a b : Plane.Oct Bool) : Plane.select Plane.scalar s a b = if s = true then a else b
+Plane.ageLaw (w : Bool) (r : Plane.Oct Bool) (q : Bool) :
+  Plane.view (Plane.advance Plane.scalar w r q) =
+      Guard.State.retired (if Plane.age r < Plane.delay w then Plane.age r + 1 else Plane.age r) q ∧
+    Plane.atAge Plane.scalar w r = decide (Plane.delay w ≤ Plane.age r)
+Plane.refMeaning (w h : Bool) (r i : Plane.Oct Bool) (x : Bool) :
+  let y := Plane.scalarRun (fun {α} => Plane.ref w h) r i x;
+  let u := Plane.wire h i x;
+  Plane.view y.reg = Guard.step (Plane.delay w) (Plane.view r) u ∧
+    y.fire = Guard.drive (Plane.view r) u ∧ y.clear = Guard.ack (Plane.delay w) (Plane.view r) u
+Plane.keepFaithful : Plane.Faithful fun {α} => Plane.keep
+Plane.firmRefFaithful : Plane.Faithful fun {α} => Plane.firmRef
+Plane.pair4Faithful : Plane.Faithful fun {α} => Plane.pair4
+Plane.pair4Sweep : (Plane.sweep fun {α} => Plane.pair4) = Plane.sweep fun {α} => Plane.ref false false
+Plane.pair4One : Plane.Matches (fun {α} => Plane.pair4) false false
+Plane.pair5Faithful : Plane.Faithful fun {α} => Plane.pair5
+Plane.pair5Sweep : (Plane.sweep fun {α} => Plane.pair5) = Plane.sweep fun {α} => Plane.ref true false
+Plane.pair5One : Plane.Matches (fun {α} => Plane.pair5) true false
+Plane.tri4Faithful : Plane.Faithful fun {α} => Plane.tri4
+Plane.tri4Sweep : (Plane.sweep fun {α} => Plane.tri4) = Plane.sweep fun {α} => Plane.ref false true
+Plane.tri4One : Plane.Matches (fun {α} => Plane.tri4) false true
+Plane.tri5Faithful : Plane.Faithful fun {α} => Plane.tri5
+Plane.tri5Sweep : (Plane.sweep fun {α} => Plane.tri5) = Plane.sweep fun {α} => Plane.ref true true
+Plane.tri5One : Plane.Matches (fun {α} => Plane.tri5) true true
+Plane.lockFaithful : Plane.Faithful fun {α} => Plane.lock
+Plane.lockSweep : (Plane.sweep fun {α} => Plane.lock) = Plane.sweep fun {α} => Plane.keep
+Plane.lockOne (r i : Plane.Oct Bool) (e : Bool) :
+  Plane.scalarRun (fun {α} => Plane.lock) r i e = Plane.scalarRun (fun {α} => Plane.keep) r i e
+Plane.firmFaithful : Plane.Faithful fun {α} => Plane.firm
+Plane.firmSweep : (Plane.sweep fun {α} => Plane.firm) = Plane.sweep fun {α} => Plane.firmRef
+Plane.firmOne (r i : Plane.Oct Bool) (e : Bool) :
+  Plane.scalarRun (fun {α} => Plane.firm) r i e = Plane.scalarRun (fun {α} => Plane.firmRef) r i e
+Plane.sequence {c : Plane.Circuit} {w h : Bool} (one : Plane.Matches (fun {α} => c) w h) :
+  Plane.Equivalent (fun {α} => c) w h
+Plane.allFour :
+  Plane.Equivalent (fun {α} => Plane.pair4) false false ∧
+    Plane.Equivalent (fun {α} => Plane.pair5) true false ∧
+      Plane.Equivalent (fun {α} => Plane.tri4) false true ∧ Plane.Equivalent (fun {α} => Plane.tri5) true true
+Plane.wireLink (base : Nat → Guard.Input) (z : Window.Feed) :
+  (fun t => Plane.toInput true (Plane.feedback base z t)) = Triplet.bus base z
+Plane.tripletLink (w : Bool) (base : Nat → Guard.Input) :
+  Plane.circuitAck w base = Triplet.controller (Plane.delay w) base
+Plane.synthesizedOptimal (base : Nat → Guard.Input) :
+  Window.Causal 3 (Plane.circuitAck true base) ∧
+    Window.Sound 3 4 1 1 Window.mixed (Plane.circuitAck true base) ∧
+      Window.Responsive 3 4 1 1 Window.mixed 5 (Plane.circuitAck true base) ∧
+        ¬Window.Sound 3 4 1 1 Window.mixed (Plane.circuitAck false base)
+Domains.character (n D W : Nat) (L : Window.Delays) (F : Domains.Family) (z : Window.Feed) (t : Nat) :
+  Domains.policy n D W L F t z = true ↔ W ≤ t ∧ Domains.Pass n D W L F (z t)
+Domains.causal (n D W : Nat) (L : Window.Delays) (F : Domains.Family) : Window.Causal n (Domains.policy n D W L F)
+Domains.sound {n D W : Nat} {L : Window.Delays} {F B : Domains.Family} {w : Window.World}
+  (h : Domains.CaseOK n D L F B w) {t : Nat} (a : Domains.policy n D W L F t w.feed = true) : Window.Terminal w.plant t
+Domains.available {n D W : Nat} {L : Window.Delays} {F B : Domains.Family} {w : Window.World}
+  (gap : Domains.Gap n D W L F B) (h : Domains.CaseOK n D L F B w) {t : Nat} (wt : W ≤ t)
+  (clean : Window.Terminal w.plant 0) : Domains.policy n D W L F t w.feed = true
+Domains.clash {n D W : Nat} {L : Window.Delays} {F B : Domains.Family} {f b : Window.Bits} (u : F f) (v : B b)
+  (cover : ¬∃ i, i < n ∧ D + L i ≤ W ∧ f i = false ∧ b i = false) : ¬Domains.Can n D W L F B
+Domains.criterion {n D W : Nat} {L : Window.Delays} {F B : Domains.Family} :
+  Domains.Can n D W L F B ↔ Domains.Gap n D W L F B
+Domains.commonLoss {n D W : Nat} {L : Window.Delays} {F B : Domains.Family} (h : F fun x => true) (b : Window.Bits)
+  (v : B b) : ¬Domains.Can n D W L F B
+Domains.six : Domains.Can 6 4 4 (fun x => 0) Domains.groups Domains.groups
+Domains.four (W : Nat) : ¬Domains.Can 4 4 W (fun x => 0) Domains.groups Domains.groups
+Domains.multi : Window.Solves 5 4 2 2 (fun x => 0) 4 ∧ ¬∃ W, Window.Solves 4 4 2 2 (fun x => 0) W
+Upgrade.viewSame {n t : Nat} {x y : Window.Feed} (h : Window.Same n t x y) :
+  Upgrade.visible n x t = Upgrade.visible n y t
+Upgrade.recOnline {I S : Type} {n : Nat} {p : Upgrade.Suite I} (cp : ∀ (i : I), Window.Causal n (p i))
+  (a : Upgrade.Recursor I S) : Upgrade.Online n (Upgrade.controller n p a)
+Upgrade.selectedCausal {I : Type} {n : Nat} {p : Upgrade.Suite I} (cp : ∀ (i : I), Window.Causal n (p i))
+  {a : Upgrade.Selector I} (ca : Upgrade.Online n a) : Window.Causal n (Upgrade.choose p a)
+Upgrade.criterion {I : Type} [Nonempty I] (n W : Nat) (legal : Window.World → Prop) (p : Upgrade.Suite I) :
+  Upgrade.Universal n W legal p ↔ Upgrade.Uniform W legal p
+Upgrade.recursive {I S : Type} [Nonempty I] {n W : Nat} {legal : Window.World → Prop} {p : Upgrade.Suite I}
+  (cp : ∀ (i : I), Window.Causal n (p i)) (h : Upgrade.Uniform W legal p) (a : Upgrade.Recursor I S) :
+  Window.Causal n (Upgrade.choose p (Upgrade.controller n p a)) ∧
+    ∀ (w : Window.World), legal w → Separation.Meets (Upgrade.choose p (Upgrade.controller n p a)) W w
+Upgrade.pulseCausal (i : Bool) : Window.Causal 3 (Upgrade.pulses i)
+Upgrade.staticOK (i : Bool) (w : Window.World) (h : Window.Allowed 3 4 1 1 Window.mixed w) :
+  Separation.Meets (Upgrade.pulses i) 6 w
+Upgrade.starved (t : Nat) (z : Window.Feed) : Upgrade.choose Upgrade.pulses Upgrade.evasive t z = false
+Upgrade.switchingBreaks : ¬Upgrade.Universal 3 6 (Window.Allowed 3 4 1 1 Window.mixed) Upgrade.pulses
+Upgrade.shieldCausal {n : Nat} (D f W : Nat) (L : Window.Delays) {p : Window.Policy} (h : Window.Causal n p) :
+  Window.Causal n (Upgrade.shield n D f W L p)
+Upgrade.shieldWorks {n D f g W : Nat} {L : Window.Delays} (cap : f + g + 1 ≤ Window.K n D W L)
+  (candidate : Window.Policy) (w : Window.World) (h : Window.Allowed n D f g L w) :
+  Separation.Meets (Upgrade.shield n D f W L candidate) W w
+Upgrade.noShield : ¬Window.Sound 3 4 1 1 Window.mixed fun x x => true
+Contact.observation (r : Contact.R) (u : Plane.Lines) :
+  Contact.drives r u = (Contact.good u && Contact.live r && u.i.m) ∧
+    (Plane.tick (fun {α} => Plane.lock) r u).clear = Contact.releases r u
+Contact.next (r : Contact.R) (u : Plane.Lines) :
+  let put := Contact.releases r u || Contact.live r && u.i.a;
+  let save := fun v old => if u.x = true then false else if u.i.h = true then Contact.good u && v else old;
+  Contact.step r u =
+    { m := save (put || Contact.live r && !r.m) r.m, n := save (put || r.m && r.n) r.n,
+      c := save (!Contact.live r && (u.i.b && !u.i.d)) r.c, d := false, a := false, b := false, e := false, h := false }
+Contact.reset (r : Contact.R) (u : Plane.Lines) (h : u.x = true) :
+  Contact.drives r u = false ∧ Contact.step r u = Contact.clearState
+Contact.veto (r : Contact.R) (u : Plane.Lines) (h : Contact.good u = false) : Contact.drives r u = false
+Contact.captured (r : Contact.R) (u : Plane.Lines) (h : Contact.good u = false) (edge : u.i.h = true) :
+  Contact.step r u = Contact.clearState
+Contact.locked (r : Contact.R) (u : Plane.Lines) (h : Contact.live r = false) (denied : Contact.releases r u = false) :
+  Contact.live (Contact.step r u) = false
+Contact.freshLow (r : Contact.R) (u : Plane.Lines) (h : r.c = false) (armed : (Contact.step r u).c = true) :
+  Contact.good u = true ∧ u.i.h = true ∧ u.i.b = true ∧ u.i.d = false ∧ Contact.live r = false
+Contact.rearmRequires (r : Contact.R) (u : Plane.Lines) (a : Contact.releases r u = true) :
+  Contact.good u = true ∧ u.i.h = true ∧ Contact.live r = false ∧ r.c = true ∧ u.i.d = true ∧ u.i.b = true
+Contact.noRestart (r : Contact.R) (s : Nat → Plane.Lines) (h : Contact.live r = false)
+  (off : ∀ (t : Nat), Contact.releases (Contact.traj r s t) (s t) = false) (t : Nat) :
+  Contact.live (Contact.traj r s t) = false ∧ Contact.drives (Contact.traj r s t) (s t) = false
+Contact.fuelBound (r : Contact.R) : Contact.fuel r ≤ 3
+Contact.drop (r : Contact.R) (u : Plane.Lines) (miss : u.i.a = false) (no : Contact.releases r u = false) :
+  Contact.fuel (Contact.step r u) ≤ Contact.fuel r - u.i.h.toNat
+Contact.exposure (r : Contact.R) (s : Nat → Plane.Lines) (miss : ∀ (t : Nat), (s t).i.a = false)
+  (off : ∀ (t : Nat), Contact.releases (Contact.traj r s t) (s t) = false) (t : Nat) :
+  Contact.fuel (Contact.traj r s t) ≤ Contact.fuel r - Contact.ticks s t
+Contact.expiration (r : Contact.R) (s : Nat → Plane.Lines) (miss : ∀ (t : Nat), (s t).i.a = false)
+  (off : ∀ (t : Nat), Contact.releases (Contact.traj r s t) (s t) = false) {t : Nat} (enough : 3 ≤ Contact.ticks s t) :
+  Contact.drives (Contact.traj r s t) (s t) = false
+Contact.wallBound (r : Contact.R) (s : Nat → Plane.Lines) (miss : ∀ (t : Nat), (s t).i.a = false)
+  (off : ∀ (t : Nat), Contact.releases (Contact.traj r s t) (s t) = false) (B : Nat)
+  (adv : ∀ (j : Nat), j ≤ Contact.ticks s (j * B)) : Contact.drives (Contact.traj r s (3 * B)) (s (3 * B)) = false
+Contact.frozenForever (t : Nat) :
+  Contact.traj Contact.full (fun x => Contact.frozen) t = Contact.full ∧
+    Contact.drives (Contact.traj Contact.full (fun x => Contact.frozen) t) Contact.frozen = true
+Contact.missedPulse :
+  Contact.drives Contact.full Contact.pulse = false ∧
+    Contact.drives (Contact.step Contact.full Contact.pulse) Contact.frozen = true
+Contact.recovered :
+  Contact.step Contact.full Contact.reboot = Contact.clearState ∧
+    Contact.step Contact.clearState Contact.heldHigh = Contact.clearState ∧
+      Contact.drives Contact.clearState Contact.heldHigh = false ∧
+        Contact.releases (Contact.step Contact.clearState Contact.low) Contact.heldHigh = true ∧
+          Contact.step (Contact.step Contact.clearState Contact.low) Contact.heldHigh = Contact.full
+Contact.resetHold (t : Nat) : Contact.traj Contact.clearState (fun x => Contact.heldHigh) t = Contact.clearState
+Closure.enoughIff (n D t : Nat) (L : Window.Delays) (fs : List Window.Bits) (z : Window.Bits) :
+  Closure.enough n D t L fs z = true ↔ Domains.Pass n D t L (Closure.membership fs) z
+Closure.sameAt (n D t : Nat) (L : Window.Delays) (fs : List Window.Bits) (z : Window.Feed) :
+  Closure.enough n D t L fs (z t) = Domains.policy n D t L (Closure.membership fs) t z
+Closure.online {n : Nat} (D W : Nat) (L : Window.Delays) (fs : List Window.Bits) {p : Window.Policy}
+  (c : Window.Causal n p) : Window.Causal n (Closure.finalGate n D W L fs p)
+Closure.guarded {n D W : Nat} {L : Window.Delays} {fs : List Window.Bits} {B : Domains.Family}
+  (g : Domains.Gap n D W L (Closure.membership fs) B) (p : Window.Policy) {w : Window.World}
+  (a : Domains.CaseOK n D L (Closure.membership fs) B w) : Separation.Meets (Closure.finalGate n D W L fs p) W w
+Closure.finiteExact (n D W : Nat) (L : Window.Delays) (fs : List Window.Bits) (B : Domains.Family) :
+  (∀ (p : Window.Policy),
+      Window.Causal n p →
+        ∀ (w : Window.World),
+          Domains.CaseOK n D L (Closure.membership fs) B w → Separation.Meets (Closure.finalGate n D W L fs p) W w) ↔
+    Domains.Gap n D W L (Closure.membership fs) B
+Closure.lockedChannel (r : Contact.R) (s : Nat → Plane.Lines) (z : Contact.live r = false)
+  (off : ∀ (t : Nat), Contact.releases (Contact.traj r s t) (s t) = false) :
+  Separation.Isolated (Interlock.channel (Closure.output r s) fun x => false)
+Closure.integrated {I S : Type} {n D W : Nat} {L : Window.Delays} {fs : List Window.Bits} {B : Domains.Family}
+  (p : Upgrade.Suite I) (a : Upgrade.Recursor I S) (c : ∀ (i : I), Window.Causal n (p i))
+  (g : Domains.Gap n D W L (Closure.membership fs) B) (r : Contact.R) (u : Plane.Lines) (s : Nat → Plane.Lines)
+  (trip : Contact.good u = false) (capt : u.i.h = true)
+  (noRearm : ∀ (t : Nat), Contact.releases (Contact.traj (Contact.step r u) s t) (s t) = false) {w : Window.World}
+  (plant : Domains.CaseOK n D L (Closure.membership fs) B w) :
+  Contact.drives r u = false ∧
+    Separation.Isolated (Interlock.channel (Closure.output (Contact.step r u) s) fun x => false) ∧
+      Window.Causal n (Closure.finalGate n D W L fs (Closure.evolving n p a)) ∧
+        Separation.Meets (Closure.finalGate n D W L fs (Closure.evolving n p a)) W w
+Closure.named : Closure.membership Closure.masks = Domains.groups
+Closure.concreteGap : Domains.Gap 6 4 4 (fun x => 0) (Closure.membership Closure.masks) Domains.groups
+Closure.traceOK : Domains.CaseOK 6 4 (fun x => 0) (Closure.membership Closure.masks) Domains.groups Closure.groupTrace
+Closure.bothExtremes :
+  Closure.finalGate 6 4 4 (fun x => 0) Closure.masks (fun x x => true) 3 Closure.groupTrace.feed = false ∧
+    Closure.finalGate 6 4 4 (fun x => 0) Closure.masks (fun x x => false) 4 Closure.groupTrace.feed = true
+StrictContact.edge (r : Contact.R) (u : Plane.Lines) :
+  Plane.tick (fun {α} => Plane.firm) r u = Plane.tick (fun {α} => Plane.lock) r (StrictContact.harden u)
+StrictContact.walk {a b : Plane.Circuit}
+  (h : ∀ (r : Plane.Oct Bool) (u : Plane.Lines), Plane.tick (fun {α} => a) r u = Plane.tick (fun {α} => b) r u)
+  (r : Contact.R) (s : Nat → Plane.Lines) (t : Nat) :
+  Plane.machine (fun {α} => a) r s t = Plane.machine (fun {α} => b) r s t
+StrictContact.cascade (r : Contact.R) (s : Nat → Plane.Lines) (t : Nat) :
+  Plane.machine (fun {α} => Plane.firm) r s t = Contact.traj r (fun k => StrictContact.harden (s k)) t
+StrictContact.traces (r : Contact.R) (s : Nat → Plane.Lines) (t : Nat) :
+  Plane.stream (fun {α} => Plane.firm) r s t =
+    Plane.stream (fun {α} => Plane.lock) r (fun k => StrictContact.harden (s k)) t
+StrictContact.reference (r : Contact.R) (s : Nat → Plane.Lines) (t : Nat) :
+  Plane.machine (fun {α} => Plane.firm) r s t = Plane.machine (fun {α} => Plane.firmRef) r s t ∧
+    Plane.stream (fun {α} => Plane.firm) r s t = Plane.stream (fun {α} => Plane.firmRef) r s t ∧
+      Plane.machine (fun {α} => Plane.lock) r s t = Plane.machine (fun {α} => Plane.keep) r s t ∧
+        Plane.stream (fun {α} => Plane.lock) r s t = Plane.stream (fun {α} => Plane.keep) r s t
+StrictContact.failClosed (r : Contact.R) (u : Plane.Lines) (bad : StrictContact.inhibit u = true) :
+  (Plane.tick (fun {α} => Plane.firm) r u).fire = false ∧
+    (Plane.tick (fun {α} => Plane.firm) r u).reg = Contact.clearState
+StrictContact.requestsCannotRearm (r : Contact.R) (u : Plane.Lines) (no : u.i.b = false) :
+  Contact.releases r (StrictContact.harden u) = false
+StrictContact.frozenComparison :
+  Contact.drives Contact.full Contact.frozen = true ∧
+    (Plane.tick (fun {α} => Plane.firm) Contact.full Contact.frozen).fire = false ∧
+      (Plane.tick (fun {α} => Plane.firm) Contact.full Contact.pulse).reg = Contact.clearState ∧
+        (Plane.tick (fun {α} => Plane.firm) (Plane.tick (fun {α} => Plane.firm) Contact.full Contact.pulse).reg
+                Contact.heldHigh).fire =
+            false ∧
+          (Plane.tick (fun {α} => Plane.firm) (Plane.tick (fun {α} => Plane.firm) Contact.clearState Contact.low).reg
+                  Contact.heldHigh).clear =
+              true ∧
+            (Plane.tick (fun {α} => Plane.firm) Contact.full Contact.heldHigh).fire = true
+StrictContact.persistent (r : Contact.R) (u : Plane.Lines) (trip : StrictContact.inhibit u = true)
+  (s : Nat → Plane.Lines) (no : ∀ (t : Nat), (s t).i.b = false) (t : Nat) :
+  (Plane.stream (fun {α} => Plane.firm) (Plane.tick (fun {α} => Plane.firm) r u).reg s t).fire = false
+StrictContact.unsampled :
+  ¬∃ audit, ∀ (signal : Window.Bits), audit (StrictContact.readings signal) = true ↔ StrictContact.continuous signal
+StrictContact.combined {I S : Type} {n D W : Nat} {L : Window.Delays} {fs : List Window.Bits} {B : Domains.Family}
+  (p : Upgrade.Suite I) (a : Upgrade.Recursor I S) (c : ∀ (i : I), Window.Causal n (p i))
+  (g : Domains.Gap n D W L (Closure.membership fs) B) (r : Contact.R) (u : Plane.Lines) (s : Nat → Plane.Lines)
+  (trip : StrictContact.inhibit u = true) (no : ∀ (t : Nat), (s t).i.b = false) {w : Window.World}
+  (plant : Domains.CaseOK n D L (Closure.membership fs) B w) :
+  (Plane.tick (fun {α} => Plane.firm) r u).fire = false ∧
+    Separation.Isolated
+        (Interlock.channel
+          (fun t => (Plane.stream (fun {α} => Plane.firm) (Plane.tick (fun {α} => Plane.firm) r u).reg s t).fire)
+          fun x => false) ∧
+      Window.Causal n (Closure.finalGate n D W L fs (Closure.evolving n p a)) ∧
+        Separation.Meets (Closure.finalGate n D W L fs (Closure.evolving n p a)) W w

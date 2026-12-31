@@ -1,0 +1,245 @@
+
+-- Executing script file `firm.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/retained.v
+Parsing Verilog input from `rtl/retained.v' to AST representation.
+verilog frontend filename rtl/retained.v
+Generating RTLIL representation for module `\retained'.
+Generating RTLIL representation for module `\firm'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \firm
+Used module:     \retained
+
+2.2. Analyzing design hierarchy..
+Top module:  \firm
+Used module:     \retained
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 4 switch rules as full_case in process $proc$rtl/retained.v:18$15 in module retained.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~5 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\retained.$proc$rtl/retained.v:18$15'.
+     1/1: $0\r[2:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\retained.\r' using process `\retained.$proc$rtl/retained.v:18$15'.
+  created $dff cell `$procdff$42' with positive edge clock.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 5 empty switches in `\retained.$proc$rtl/retained.v:18$15'.
+Removing empty process `retained.$proc$rtl/retained.v:18$15'.
+Cleaned up 5 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module firm.
+Optimizing module retained.
+<suppressed ~1 debug messages>
+
+4. Executing FLATTEN pass (flatten design).
+Deleting now unused module retained.
+<suppressed ~1 debug messages>
+
+5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \firm..
+Removed 1 unused cells and 12 unused wires.
+<suppressed ~2 debug messages>
+Renaming module \firm to \spec.
+
+6. Executing JSON frontend.
+Importing module firm from JSON tree.
+Renaming module \firm to \impl.
+
+7. Executing Verilog-2005 frontend: firm.v
+Parsing Verilog input from `firm.v' to AST representation.
+verilog frontend filename firm.v
+Generating RTLIL representation for module `\compare'.
+Successfully finished Verilog frontend.
+
+8. Executing HIERARCHY pass (managing design hierarchy).
+
+8.1. Analyzing design hierarchy..
+Top module:  \compare
+Used module:     \impl
+Used module:     \spec
+
+8.2. Analyzing design hierarchy..
+Top module:  \compare
+Used module:     \impl
+Used module:     \spec
+Removed 0 unused modules.
+
+9. Executing PROC pass (convert processes to netlists).
+
+9.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+9.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+9.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+9.4. Executing PROC_INIT pass (extract init attributes).
+
+9.5. Executing PROC_ARST pass (detect async resets in processes).
+
+9.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+9.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+9.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+9.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+9.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+9.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+9.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module compare.
+Optimizing module spec.
+Optimizing module impl.
+
+10. Executing FLATTEN pass (flatten design).
+Deleting now unused module spec.
+Deleting now unused module impl.
+<suppressed ~2 debug messages>
+
+11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \compare..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+12. Executing CHECK pass (checking for obvious problems).
+Checking module compare...
+Found and reported 0 problems.
+
+13. Printing statistics.
+
+=== compare ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      105 wires
+      181 wire bits
+       46 public wires
+       99 public wire bits
+        6 ports
+       13 port bits
+       86 cells
+       11   $_AND_
+        3   $_DFF_P_
+       15   $_MUX_
+        9   $_NOT_
+        5   $_OR_
+        1   $_XOR_
+        1   $dff
+        1   $eq
+       12   $logic_and
+        8   $logic_not
+        6   $logic_or
+        6   $mux
+        2   $ne
+        1   $reduce_or
+        4   $scopeinfo
+        1   $sub
+
+14. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up time step 1:
+Import set-constraint for this timestep: \aligned = 1'1
+Import set-constraint for this timestep: \normal = 1'1
+Final constraint equation: { \normal \aligned } = 2'11
+Imported 86 cells to SAT database.
+No constraints for initial state found.
+
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 86 cells to SAT database.
+Import show expression: \aligned
+Import show expression: \mismatch
+Import show expression: \normal
+
+Solving problem with 1060 variables and 2733 clauses..
+SAT solving finished - model found:
+
+  Time Signal Name                    Dec       Hex           Bin
+  ---- ---------------------- ----------- --------- -------------
+  init \one.downstream.r                2         2           010
+  init \two.state                       2         2           010
+  ---- ---------------------- ----------- --------- -------------
+     1 \aligned                         1         1             1
+     1 \mismatch                        0         0             0
+     1 \normal                          1         1             1
+  ---- ---------------------- ----------- --------- -------------
+     2 \aligned                         1         1             1
+     2 \mismatch                        0         0             0
+     2 \normal                          0         0             0
+
+15. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up time step 1:
+Import set-constraint for this timestep: \aligned = 1'1
+Final constraint equation: \aligned = 1'1
+Imported 86 cells to SAT database.
+No constraints for initial state found.
+
+Import proof-constraint: \mismatch = 1'0
+Final proof equation: \mismatch = 1'0
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 86 cells to SAT database.
+Import proof-constraint: \mismatch = 1'0
+Final proof equation: \mismatch = 1'0
+Import show expression: \clk
+Import show expression: \cold
+Import show expression: \i
+Import show expression: \aligned
+Import show expression: \mismatch
+Import show expression: \normal
+
+Solving problem with 1065 variables and 2742 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+

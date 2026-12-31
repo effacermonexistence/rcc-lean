@@ -1,0 +1,7 @@
+Horizon.lean:112:25: error: tactic 'rewrite' failed, equality or iff proof expected
+  List Unit
+n : Nat
+all : allRuns (counter n) blank
+h : List Unit := List.replicate n ()
+i : Fin (n + 1) := ⟨0, ⋯⟩
+⊢ min h.length n = n

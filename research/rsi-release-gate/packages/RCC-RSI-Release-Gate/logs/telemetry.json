@@ -1,0 +1,35 @@
+{
+  "cross": {
+    "observation_bytes": 53248,
+    "observation_digest": "6a343e3f1c81a21e59f15807cd33ce3198c8115619f62f4c33e339aa38154c0f",
+    "cpu_grid": 4096,
+    "history_preparations": 9,
+    "history_targets": 4608,
+    "sequence_frames": 10240,
+    "stale_sequence_mismatch": 1032,
+    "gpu_grid_per_mode": 4096,
+    "gpu_actual_stores": {
+      "direct": 48,
+      "stale": 3072,
+      "point": 48
+    },
+    "gpu_mismatches": {
+      "direct": 0,
+      "stale": 3024,
+      "point": 0
+    }
+  },
+  "rejected": [
+    "contact/grid.nominal.events",
+    "contact/release.queued.events",
+    "contact/history.recheck.decisions",
+    "contact/history.queued.events",
+    "contact/nominal.loaded",
+    "contact/credits.inputs",
+    "gpu/stale.after",
+    "gpu/point.before",
+    "gpu/point.after",
+    "gpu/input.bin",
+    "Lean roundtrip"
+  ]
+}

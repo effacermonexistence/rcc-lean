@@ -1,0 +1,34 @@
+{
+  "alter-rehash-stage-0-held": {
+    "rejected": true,
+    "why": "('stage-0', 'raw readback', 'held')"
+  },
+  "alter-rehash-flight-1-ack": {
+    "rejected": true,
+    "why": "('flight-1', 'raw readback', 'ack')"
+  },
+  "alter-rehash-policy-v15": {
+    "rejected": true,
+    "why": "('policy', 'raw readback', 'v15')"
+  },
+  "alter-rehash-link-settled": {
+    "rejected": true,
+    "why": "('link', 'raw readback', 'settled')"
+  },
+  "failed-device-status": {
+    "rejected": true,
+    "why": "invariant"
+  },
+  "reopen": {
+    "rejected": true,
+    "why": "invariant"
+  },
+  "remove-negative-control": {
+    "rejected": true,
+    "why": "invariant"
+  },
+  "premature-ack": {
+    "rejected": true,
+    "why": "invariant"
+  }
+}

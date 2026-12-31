@@ -1,0 +1,24 @@
+Reject.lean:5:2: error: type mismatch
+  (delayedIff (fun x => false) none).mpr rfl
+has type
+  Safe delayed (fun x => false) none : Prop
+but is expected to have type
+  Safe delayed (fun x => false) (some 3) : Prop
+Reject.lean:7:2: error: type mismatch
+  informed
+has type
+  ∃ f, ∀ (w : Bool), Safe (Boundary.guard true) f w ∧ Live (Boundary.guard true) f w : Prop
+but is expected to have type
+  ∃ f, ∀ (w : Bool), Safe (Boundary.guard false) f w ∧ Live (Boundary.guard false) f w : Prop
+Reject.lean:9:2: error: type mismatch
+  protection fun x => false
+has type
+  Safe (gate false) idle fun x => false : Prop
+but is expected to have type
+  Safe (gate true) idle fun x => false : Prop
+Reject.lean:11:2: error: type mismatch
+  sameTests 2
+has type
+  inspect 2 none = inspect 2 (some 2) : Prop
+but is expected to have type
+  inspect 2 none = inspect 2 (some 1) : Prop

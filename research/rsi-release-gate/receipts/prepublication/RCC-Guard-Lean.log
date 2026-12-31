@@ -1,0 +1,29 @@
+python3 -B recheck.py
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Built Count
+Built Observation
+Built Collision
+Built Deadline
+Built Separation
+Built Physical
+Built Guard
+Built Triplet
+Built Interlock
+{'proof_modules': 9, 'theorems': 81, 'audited_explicit_declarations': 154, 'theorems_without_axioms': 7, 'forbidden_dependencies': 0, 'rejected_assertions': 12, 'table_rows_per_setting': 65536, 'table_sha256': {'4': '107181725cabeb0dd8398ef4d8a1d0efccdccbd2a1193ce696632135af918d55', '5': 'dde97f4d8a59f06b8024b5679daec40a4d28101380b2a0216ab1737181aed027'}, 'parent_sha256': '53d3266106a604335a6f22920d1e710d3c458cf55308a7eb5f2e38e051273e1b'}
+Fresh build matches the frozen declaration and axiom index.
+python3 -B strict.py
+{
+  "start": "2026-12-31T04:52:56.377428+00:00",
+  "end": "2026-12-31T04:52:59.572671+00:00",
+  "command": [
+    "lean",
+    "--trust=0",
+    "-j2",
+    "-DwarningAsError=true",
+    "Combined.lean"
+  ],
+  "exit": 0,
+  "source_sha256": "3a0f45f5552a99b30462597f737343b6f0e24d3603b4d6ebb4c05513e07d47b4",
+  "audit_sha256": "dd1116fb40dfd31e3f53559714f5d5360d269dea2d443fe4dcb4af4d7593416a",
+  "declarations": 154
+}

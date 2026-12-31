@@ -1,0 +1,28 @@
+python3 -B verify.py
+Frozen files 199
+9236f6e442345d20209efbf29f97446735468cc96cb1e986106aeb1c02abfdf9 RCC-Reality.zip
+27e594909e9bc0c903fda9f5f923d2375bde859fd7ab2ff3ad0553f9ab8858be RCC-Reality.ko.md
+d055f776b12555329fb69c470bf7f9544d0264da6ba0ea21ae4fc43f891d1a3c RCC-Autonomy-Frontier.zip
+c157c676fcb70e0282839b460341a4648d7c75c92df5b997d3a54420038b8ce4 RCC-Autonomy.zip
+3d904b096778204997bdede0fa319d5f3f45d045f2637617969f81ff89f46d1d RCC-Moving.zip
+e76b22dd7822ceb80220012b6d7f6ad543e2cf1d3525039c7dfc367e05da9bf1 RCC-Minimum-Trust-Lean.zip
+d76c2f5a97db6e80be44805b6dcc2b5782bb2a0adaddcbd7014f7912ab499b8f RCC-Five-Rate-Frontier.zip
+Reality: 12 Git blobs; 11 members; 10 manifest rows; identical standalone report
+Local integration: 125 modules identical to the frozen parent
+RCC-Minimum-Trust-Lean 8 research modules byte matched
+RCC-Five-Rate-Frontier 103 research modules byte matched
+RCC-Autonomy 8 research modules byte matched
+RCC-Moving 5 research modules byte matched
+Traceback (most recent call last):
+  File "<temporary-root>/preflight/RCC-Reality-Frontier/verify.py", line 72, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "<temporary-root>/preflight/RCC-Reality-Frontier/verify.py", line 66, in main
+    o=Path(t)/'logs';fresh(o)
+                     ^^^^^^^^
+  File "<temporary-root>/preflight/RCC-Reality-Frontier/verify.py", line 39, in fresh
+    original(o)
+  File "<temporary-root>/preflight/RCC-Reality-Frontier/verify.py", line 17, in original
+    assert '4.19.0,' in out.splitlines()[0] and out.splitlines()[1].startswith('Python 3.12.')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

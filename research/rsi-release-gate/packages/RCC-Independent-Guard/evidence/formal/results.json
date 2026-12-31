@@ -1,0 +1,80 @@
+{
+  "sources": {
+    "guard.v": "2b80042e646e713e183441235039782dd0c18a899c34aeb4f219135b322309b2",
+    "challenge.v": "b54aa954c3ac23566b552583f5f1e5c966272c4ab8c10ffd2518fb25172efaed"
+  },
+  "cases": [
+    {
+      "name": "safety",
+      "mutation": 0,
+      "lag": 0,
+      "wait": 4,
+      "signal": "bad",
+      "kind": "proof",
+      "matched": "Induction step proven: SUCCESS!"
+    },
+    {
+      "name": "lag_compensated",
+      "mutation": 0,
+      "lag": 1,
+      "wait": 5,
+      "signal": "bad",
+      "kind": "proof",
+      "matched": "Induction step proven: SUCCESS!"
+    },
+    {
+      "name": "productive",
+      "mutation": 0,
+      "lag": 0,
+      "wait": 4,
+      "signal": "witness",
+      "kind": "reach",
+      "matched": "SAT solving finished - model found"
+    },
+    {
+      "name": "short_wait",
+      "mutation": 0,
+      "lag": 0,
+      "wait": 3,
+      "signal": "tail_bad",
+      "kind": "break",
+      "matched": "SAT solving finished - model found"
+    },
+    {
+      "name": "stale_reading",
+      "mutation": 0,
+      "lag": 1,
+      "wait": 4,
+      "signal": "tail_bad",
+      "kind": "break",
+      "matched": "SAT solving finished - model found"
+    },
+    {
+      "name": "second_path",
+      "mutation": 1,
+      "lag": 0,
+      "wait": 4,
+      "signal": "late_bad",
+      "kind": "break",
+      "matched": "SAT solving finished - model found"
+    },
+    {
+      "name": "two_blind",
+      "mutation": 2,
+      "lag": 0,
+      "wait": 4,
+      "signal": "tail_bad",
+      "kind": "break",
+      "matched": "SAT solving finished - model found"
+    },
+    {
+      "name": "self_renewal",
+      "mutation": 3,
+      "lag": 0,
+      "wait": 4,
+      "signal": "ttl_bad",
+      "kind": "break",
+      "matched": "SAT solving finished - model found"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+Clock.lean:81:59: error: expected type must not contain free variables
+  ((bif false && (live r && !false) then 1 else 0) + 2 * bif false && (false && false) then 1 else 0) ≤
+    ((bif false then 1 else 0) + 2 * bif false then 1 else 0) - 1
+Use the '+revert' option to automatically cleanup and revert free variables.
+Clock.lean:81:59: error: expected type must not contain free variables
+  ((bif false && (live r && !false) then 1 else 0) + 2 * bif false && (false && true) then 1 else 0) ≤
+    ((bif false then 1 else 0) + 2 * bif true then 1 else 0) - 1
+Use the '+revert' option to automatically cleanup and revert free variables.
+Clock.lean:81:59: error: expected type must not contain free variables
+  ((bif false && (live r && !true) then 1 else 0) + 2 * bif false && (true && false) then 1 else 0) ≤
+    ((bif true then 1 else 0) + 2 * bif false then 1 else 0) - 1
+Use the '+revert' option to automatically cleanup and revert free variables.
+Clock.lean:81:59: error: expected type must not contain free variables
+  ((bif false && (live r && !true) then 1 else 0) + 2 * bif false && (true && true) then 1 else 0) ≤
+    ((bif true then 1 else 0) + 2 * bif true then 1 else 0) - 1
+Use the '+revert' option to automatically cleanup and revert free variables.
+Clock.lean:81:59: error: expected type must not contain free variables
+  ((bif true && (live r && !false) then 1 else 0) + 2 * bif true && (false && false) then 1 else 0) ≤
+    ((bif false then 1 else 0) + 2 * bif false then 1 else 0) - 1
+Use the '+revert' option to automatically cleanup and revert free variables.
+Clock.lean:81:59: error: expected type must not contain free variables
+  ((bif true && (live r && !false) then 1 else 0) + 2 * bif true && (false && true) then 1 else 0) ≤
+    ((bif false then 1 else 0) + 2 * bif true then 1 else 0) - 1
+Use the '+revert' option to automatically cleanup and revert free variables.
+Clock.lean:81:59: error: expected type must not contain free variables
+  ((bif true && (live r && !true) then 1 else 0) + 2 * bif true && (true && false) then 1 else 0) ≤
+    ((bif true then 1 else 0) + 2 * bif false then 1 else 0) - 1
+Use the '+revert' option to automatically cleanup and revert free variables.
+Clock.lean:81:59: error: expected type must not contain free variables
+  ((bif true && (live r && !true) then 1 else 0) + 2 * bif true && (true && true) then 1 else 0) ≤
+    ((bif true then 1 else 0) + 2 * bif true then 1 else 0) - 1
+Use the '+revert' option to automatically cleanup and revert free variables.

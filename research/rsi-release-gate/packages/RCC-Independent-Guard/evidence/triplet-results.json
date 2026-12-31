@@ -1,0 +1,24 @@
+{
+  "quorum": "inductive",
+  "too_soon": {
+    "quiet": 6,
+    "drained": 1,
+    "live_out": 1,
+    "pending_out": 0,
+    "unsafe_ack": 1
+  },
+  "pair_blocks": {
+    "quiet": 3,
+    "drained": 0,
+    "live_out": 0,
+    "pending_out": 0,
+    "missed": 1
+  },
+  "useful": {
+    "quiet": 6,
+    "drained": 1,
+    "live_out": 0,
+    "pending_out": 0,
+    "useful": 1
+  }
+}

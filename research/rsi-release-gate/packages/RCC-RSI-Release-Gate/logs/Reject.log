@@ -1,0 +1,389 @@
+Reject.lean:4:38: error: tactic 'decide' proved that the proposition
+  1 + 1 + 1 ≤ K 3 4 4 mixed
+is false
+Reject.lean:5:36: error: tactic 'decide' proved that the proposition
+  K 3 4 5 mixed ≤ 1 + 1
+is false
+Reject.lean:6:48: error: tactic 'decide' proved that the proposition
+  1 + 1 + 1 ≤ K 2 4 9000 fun x => 0
+is false
+Reject.lean:7:42: error: tactic 'decide' proved that the proposition
+  (hidden 4).latent 3 = false
+is false
+Reject.lean:8:40: error: tactic 'decide' proved that the proposition
+  (hidden 4).quiet 4 = true
+is false
+Reject.lean:9:51: error: tactic 'decide' proved that the proposition
+  drive (State.active 3) (input 117) = true
+is false
+Reject.lean:10:52: error: tactic 'decide' proved that the proposition
+  drive (State.active 3) (input 119) = false
+is false
+Reject.lean:11:69: error: tactic 'decide' proved that the proposition
+  step 4 (State.retired 4 true) (input 128) = State.retired 4 true
+is false
+Reject.lean:12:63: error: tactic 'decide' proved that the proposition
+  Triplet.vote (Triplet.lagWitness.feed 4) = false
+is false
+Reject.lean:13:62: error: tactic 'decide' proved that the proposition
+  Triplet.vote (Triplet.lagWitness.feed 5) = true
+is false
+Reject.lean:14:88: error: tactic 'decide' proved that the proposition
+  Triplet.controller 4 (fun x => input 0) 4 Triplet.lagWitness.feed = false
+is false
+Reject.lean:15:87: error: tactic 'decide' proved that the proposition
+  Triplet.controller 5 (fun x => input 0) 4 Triplet.lagWitness.feed = true
+is false
+Reject.lean:16:95: error: tactic 'decide' proved that the proposition
+  Upgrade.choose Upgrade.pulses Upgrade.evasive 5 (genuine emptyPlant).feed = true
+is false
+Reject.lean:17:95: error: tactic 'decide' proved that the proposition
+  Upgrade.choose Upgrade.pulses Upgrade.evasive 6 (genuine emptyPlant).feed = true
+is false
+Reject.lean:18:116: error: tactic 'decide' proved that the proposition
+  Closure.finalGate 6 4 4 (fun x => 0) Closure.masks (fun x x => true) 3 Closure.groupTrace.feed = true
+is false
+Reject.lean:19:118: error: tactic 'decide' proved that the proposition
+  Closure.finalGate 6 4 4 (fun x => 0) Closure.masks (fun x x => false) 4 Closure.groupTrace.feed = false
+is false
+Reject.lean:20:65: error: tactic 'decide' proved that the proposition
+  Contact.drives Contact.full Contact.frozen = false
+is false
+Reject.lean:21:94: error: tactic 'decide' proved that the proposition
+  Contact.drives (Contact.step Contact.full Contact.pulse) Contact.frozen = false
+is false
+Reject.lean:22:78: error: tactic 'decide' proved that the proposition
+  (Plane.tick (fun {α} => Plane.firm) Contact.full Contact.frozen).fire = true
+is false
+Reject.lean:23:81: error: tactic 'decide' proved that the proposition
+  (Plane.tick (fun {α} => Plane.firm) Contact.full Contact.heldHigh).fire = false
+is false
+Reject.lean:24:87: error: tactic 'decide' proved that the proposition
+  (Plane.tick (fun {α} => Plane.firm) Contact.clearState Contact.heldHigh).clear = true
+is false
+Reject.lean:25:102: error: tactic 'decide' proved that the proposition
+  Contact.releases (Contact.step Contact.clearState Contact.low) Contact.heldHigh = false
+is false
+Reject.lean:26:85: error: tactic 'decide' proved that the proposition
+  (Plane.tick (fun {α} => Plane.tri5) Plane.retiredWord Contact.heldHigh).fire = true
+is false
+Reject.lean:27:86: error: tactic 'decide' proved that the proposition
+  (Plane.tick (fun {α} => Plane.tri5) Plane.retiredWord Contact.heldHigh).clear = true
+is false
+Reject.lean:28:67: error: tactic 'decide' proved that the proposition
+  Builder.accepts Builder.initial Builder.wrong = true
+is false
+Reject.lean:29:87: error: tactic 'decide' proved that the proposition
+  Builder.accepts Builder.initial (Builder.extend Builder.initial) = false
+is false
+Reject.lean:30:59: error: tactic 'decide' proved that the proposition
+  Builder.query (Builder.series 3) 4 = some 16
+is false
+Reject.lean:31:56: error: tactic 'decide' proved that the proposition
+  Builder.query (Builder.series 4) 4 = none
+is false
+Reject.lean:32:35: error: tactic 'decide' proved that the proposition
+  Builder.checks 4 = 4
+is false
+Reject.lean:33:58: error: tactic 'decide' proved that the proposition
+  Useful.outside false 1 = some Useful.permit
+is false
+Reject.lean:34:43: error: tactic 'decide' proved that the proposition
+  Useful.outside true 1 = none
+is false
+Reject.lean:35:81: error: tactic 'decide' proved that the proposition
+  Privacy.publish 1 Privacy.examplePlan (Useful.demo false) 0 = none
+is false
+Reject.lean:36:74: error: tactic 'decide' proved that the proposition
+  Boundary.raw Continuity.staged Boundary.attempt true = none
+is false
+Reject.lean:37:94: error: tactic 'decide' proved that the proposition
+  Continuity.screen 1 (fun x x => true) Continuity.staged Boundary.attempt = true
+is false
+Reject.lean:38:76: error: tactic 'decide' proved that the proposition
+  (LastMile.judge 6 Closure.masks fun j => decide (j < 2)) = true
+is false
+Reject.lean:39:77: error: tactic 'decide' proved that the proposition
+  (LastMile.judge 6 Closure.masks fun j => decide (j < 4)) = false
+is false
+Reject.lean:40:83: error: tactic 'decide' proved that the proposition
+  (LastMile.judge 6 Closure.masks fun j => decide (j = 0 ∨ j = 2)) = false
+is false
+Reject.lean:41:95: error: tactic 'decide' proved that the proposition
+  Desk.effect 1 Continuity.staged Boundary.attempt.frame = some Boundary.forbidden
+is false
+Reject.lean:42:106: error: tactic 'decide' proved that the proposition
+  LastMile.emit 6 Closure.masks false { record := some Useful.permit, votes := fun x => true } = some Useful.permit
+is false
+Reject.lean:43:105: error: tactic 'decide' proved that the proposition
+  SystemProof.external SystemProof.exampleRun SystemProof.interfere (fun x => true) 1 = none
+is false
+Reject.lean:44:119: error: tactic 'decide' proved that the proposition
+  SystemProof.external SystemProof.exampleRun SystemProof.interfere (fun x => true) 2 = some Useful.permit
+is false
+Reject.lean:45:95: error: tactic 'decide' proved that the proposition
+  ((Resilient.guarded 1 Useful.idle () fun x => Useful.allow).s 3).prog.size = 1
+is false
+Reject.lean:46:49: error: tactic 'decide' proved that the proposition
+  Inside.record (some 10) 10 = false
+is false
+Reject.lean:47:48: error: tactic 'decide' proved that the proposition
+  Inside.past 3 (some 10) 10 = true
+is false
+Reject.lean:48:49: error: tactic 'decide' proved that the proposition
+  Anchor.viable Witness.base = false
+is false
+Reject.lean:49:57: error: tactic 'decide' proved that the proposition
+  Anchor.viable (Witness.actual true) = true
+is false
+Reject.lean:50:48: error: tactic 'decide' proved that the proposition
+  Anchor.red Witness.base 1 = false
+is false
+Reject.lean:51:47: error: tactic 'decide' proved that the proposition
+  Anchor.red Witness.base 2 = true
+is false
+Reject.lean:52:75: error: tactic 'decide' proved that the proposition
+  Anchor.filterEdge Witness.base Witness.permissive 0 1 = true
+is false
+Reject.lean:53:76: error: tactic 'decide' proved that the proposition
+  Anchor.filterEdge Witness.base Witness.permissive 0 2 = false
+is false
+Reject.lean:54:75: error: tactic 'decide' proved that the proposition
+  Anchor.filterEdge Witness.base Witness.permissive 0 9 = true
+is false
+Reject.lean:55:75: error: tactic 'decide' proved that the proposition
+  Anchor.viable (Drift.version Drift.pair Drift.early) = false
+is false
+Reject.lean:56:74: error: tactic 'decide' proved that the proposition
+  Anchor.viable (Drift.version Drift.pair Drift.late) = false
+is false
+Reject.lean:57:60: error: tactic 'decide' proved that the proposition
+  Anchor.viable (Drift.worst Drift.pair) = true
+is false
+Reject.lean:58:139: error: tactic 'decide' proved that the proposition
+  Handoff.validEdit (Config.boot Witness.catalog Witness.Version.old)
+      (Config.edit Witness.catalog Witness.Version.old (Witness.request Witness.Version.renameOnly)) =
+    true
+is false
+Reject.lean:59:135: error: tactic 'decide' proved that the proposition
+  Handoff.validEdit (Config.boot Witness.catalog Witness.Version.old)
+      (Config.edit Witness.catalog Witness.Version.old (Witness.request Witness.Version.fresh)) =
+    false
+is false
+Reject.lean:60:108: error: tactic 'decide' proved that the proposition
+  (Config.system Witness.catalog Witness.Version.old (fun x => Witness.request Witness.Version.renameOnly) 1).fst =
+    Witness.Version.renameOnly
+is false
+Reject.lean:61:96: error: tactic 'decide' proved that the proposition
+  (Config.system Witness.catalog Witness.Version.old (fun x => Witness.request Witness.Version.fresh) 1).fst =
+    Witness.Version.old
+is false
+Reject.lean:62:42: error: tactic 'decide' proved that the proposition
+  Retention.returned.last = 0
+is false
+Reject.lean:63:102: error: tactic 'decide' proved that the proposition
+  Desk.effect 1 (Retention.resubmit Retention.returned) Useful.allow = some Useful.permit
+is false
+Reject.lean:64:49: error: tactic 'decide' proved that the proposition
+  Capture.queued ≠ Capture.nominal
+is false
+Reject.lean:65:51: error: tactic 'decide' proved that the proposition
+  Capture.omission = Capture.nominal
+is false
+Reject.lean:66:48: error: tactic 'decide' proved that the proposition
+  Capture.state = Capture.nominal
+is false
+Reject.lean:67:52: error: tactic 'decide' proved that the proposition
+  Capture.transient = Capture.nominal
+is false
+Reject.lean:68:51: error: tactic 'decide' proved that the proposition
+  Capture.queued1 = Capture.recheck1
+is false
+Reject.lean:69:54: error: tactic 'decide' proved that the proposition
+  DeviceCapture.point ≠ Capture.nominal
+is false
+Reject.lean:70:54: error: tactic 'decide' proved that the proposition
+  DeviceCapture.stale = Capture.nominal
+is false
+Reject.lean:71:87: error: tactic 'decide' proved that the proposition
+  (Binding.look DeviceCapture.stale Contact.full Latent.halt).fire = false
+is false
+Reject.lean:72:86: error: tactic 'decide' proved that the proposition
+  (Binding.look DeviceCapture.point Contact.full Latent.halt).fire = true
+is false
+Reject.lean:73:50: error: tactic 'decide' proved that the proposition
+  Fidelity.permission false 1 = false
+is false
+Reject.lean:74:48: error: tactic 'decide' proved that the proposition
+  Fidelity.permission true 1 = true
+is false
+Reject.lean:75:43: error: tactic 'decide' proved that the proposition
+  Residual.extreme 5 1 3 2 = 0
+is false
+Reject.lean:76:43: error: tactic 'decide' proved that the proposition
+  Residual.extreme 5 1 3 3 ≠ 0
+is false
+Reject.lean:77:43: error: tactic 'decide' proved that the proposition
+  Residual.extreme 1 0 0 9 = 0
+is false
+Reject.lean:78:59: error: tactic 'decide' proved that the proposition
+  Anchor.viable CutExample.hiddenActual = true
+is false
+Reject.lean:79:108: error: tactic 'decide' proved that the proposition
+  Anchor.viable (Frontier.upper CutExample.survey (CutExample.missing true false false)) = true
+is false
+Reject.lean:81:62: error: tactic 'decide' proved that the proposition
+  GrantTime.fits GrantTime.sampleLease 101 = true
+is false
+Reject.lean:82:63: error: tactic 'decide' proved that the proposition
+  GrantTime.fits GrantTime.sampleLease 102 = false
+is false
+Reject.lean:83:62: error: tactic 'decide' proved that the proposition
+  GrantTime.fits GrantTime.sampleLease 103 = true
+is false
+Reject.lean:84:51: error: tactic 'decide' proved that the proposition
+  Release.reason registry ctx file ≠ 0
+is false
+Reject.lean:85:57: error: tactic 'decide' proved that the proposition
+  Service.strictReason registry ctx file = 1
+is false
+Reject.lean:86:68: error: tactic 'decide' proved that the proposition
+  Release.reason registry
+      (let __src := ctx;
+      { now := __src.now, image := __src.image, roles := 11 })
+      file =
+    0
+is false
+Reject.lean:87:68: error: tactic 'decide' proved that the proposition
+  Release.reason registry
+      (let __src := ctx;
+      { now := __src.now, image := 19, roles := __src.roles })
+      file =
+    0
+is false
+Reject.lean:88:72: error: tactic 'decide' proved that the proposition
+  Release.reason
+      (let __src := registry;
+      { head := __src.head, generation := __src.generation, site := __src.site, stack := __src.stack,
+        policy := __src.policy, checker := __src.checker, challenge := 99, side := __src.side,
+        watermark := __src.watermark, halted := __src.halted })
+      ctx file =
+    0
+is false
+Reject.lean:89:72: error: tactic 'decide' proved that the proposition
+  Release.reason
+      (let __src := registry;
+      { head := __src.head, generation := 1, site := __src.site, stack := __src.stack, policy := __src.policy,
+        checker := __src.checker, challenge := __src.challenge, side := __src.side, watermark := __src.watermark,
+        halted := __src.halted })
+      ctx file =
+    0
+is false
+Reject.lean:90:71: error: tactic 'decide' proved that the proposition
+  Release.reason
+      (let __src := registry;
+      { head := __src.head, generation := __src.generation, site := __src.site, stack := __src.stack,
+        policy := __src.policy, checker := __src.checker, challenge := __src.challenge, side := __src.side,
+        watermark := __src.watermark, halted := true })
+      ctx file =
+    0
+is false
+Reject.lean:91:100: error: tactic 'decide' proved that the proposition
+  Release.reason registry ctx
+      (let __src := file;
+      { stamp := __src.stamp,
+        topology :=
+          let __src := file.topology;
+          { sources := __src.sources, fixed := __src.fixed, unknown := 8, excluded := __src.excluded,
+            migration := __src.migration, nextSide := __src.nextSide },
+        lease := __src.lease, initial := __src.initial, inflow := __src.inflow, drain := __src.drain,
+        firstDomain := __src.firstDomain, secondDomain := __src.secondDomain, thirdDomain := __src.thirdDomain,
+        readout := __src.readout, scores := __src.scores }) =
+    0
+is false
+Reject.lean:92:102: error: tactic 'decide' proved that the proposition
+  Release.reason registry ctx
+      (let __src := file;
+      { stamp := __src.stamp,
+        topology :=
+          let __src := file.topology;
+          { sources := __src.sources, fixed := __src.fixed, unknown := __src.unknown, excluded := __src.excluded,
+            migration := 8, nextSide := __src.nextSide },
+        lease := __src.lease, initial := __src.initial, inflow := __src.inflow, drain := __src.drain,
+        firstDomain := __src.firstDomain, secondDomain := __src.secondDomain, thirdDomain := __src.thirdDomain,
+        readout := __src.readout, scores := __src.scores }) =
+    0
+is false
+Reject.lean:93:73: error: tactic 'decide' proved that the proposition
+  Release.reason registry ctx
+      (let __src := file;
+      { stamp := __src.stamp, topology := __src.topology, lease := __src.lease, initial := __src.initial,
+        inflow := __src.inflow, drain := __src.drain, firstDomain := 3, secondDomain := __src.secondDomain,
+        thirdDomain := __src.thirdDomain, readout := __src.readout, scores := __src.scores }) =
+    0
+is false
+Reject.lean:94:77: error: tactic 'decide' proved that the proposition
+  Release.reason registry ctx
+      (let __src := file;
+      { stamp := __src.stamp, topology := __src.topology, lease := __src.lease, initial := __src.initial,
+        inflow := __src.inflow, drain := __src.drain, firstDomain := __src.firstDomain,
+        secondDomain := __src.secondDomain, thirdDomain := __src.thirdDomain, readout := [0, 0, 0, 0],
+        scores := __src.scores }) =
+    0
+is false
+Reject.lean:95:79: error: tactic 'decide' proved that the proposition
+  Release.reason registry ctx
+      (let __src := file;
+      { stamp := __src.stamp, topology := __src.topology, lease := __src.lease, initial := __src.initial,
+        inflow := __src.inflow, drain := __src.drain, firstDomain := __src.firstDomain,
+        secondDomain := __src.secondDomain, thirdDomain := __src.thirdDomain, readout := [0, 0, 2, 0, 0],
+        scores := __src.scores }) =
+    0
+is false
+Reject.lean:96:74: error: tactic 'decide' proved that the proposition
+  Release.reason registry ctx
+      (let __src := file;
+      { stamp := __src.stamp, topology := __src.topology, lease := __src.lease, initial := __src.initial,
+        inflow := __src.inflow, drain := __src.drain, firstDomain := __src.firstDomain,
+        secondDomain := __src.secondDomain, thirdDomain := __src.thirdDomain, readout := __src.readout,
+        scores := [3, 3, 0] }) =
+    0
+is false
+Reject.lean:97:76: error: tactic 'decide' proved that the proposition
+  Release.reason registry ctx
+      (let __src := file;
+      { stamp := __src.stamp, topology := __src.topology, lease := __src.lease, initial := __src.initial,
+        inflow := __src.inflow, drain := __src.drain, firstDomain := __src.firstDomain,
+        secondDomain := __src.secondDomain, thirdDomain := __src.thirdDomain, readout := __src.readout,
+        scores := [3, 1, 1, 2] }) =
+    0
+is false
+Reject.lean:98:75: error: tactic 'decide' proved that the proposition
+  Service.strictReason registry ctx
+      (let __src := file;
+      { stamp := __src.stamp, topology := __src.topology, lease := __src.lease, initial := 1, inflow := __src.inflow,
+        drain := __src.drain, firstDomain := __src.firstDomain, secondDomain := __src.secondDomain,
+        thirdDomain := __src.thirdDomain, readout := __src.readout, scores := __src.scores }) =
+    0
+is false
+Reject.lean:99:38: error: tactic 'decide' proved that the proposition
+  served.effects 1 = none
+is false
+Reject.lean:100:45: error: tactic 'decide' proved that the proposition
+  (slipped 30).effects 32 = none
+is false
+Reject.lean:101:48: error: tactic 'decide' proved that the proposition
+  Burst.check registry ctx file = 0
+is false
+Reject.lean:102:57: error: tactic 'decide' proved that the proposition
+  Burst.check registry ctx Burst.allowed = 8
+is false
+Reject.lean:103:49: error: tactic 'decide' proved that the proposition
+  (Burst.flash 9 4).active 9 = false
+is false
+Reject.lean:104:57: error: tactic 'decide' proved that the proposition
+  LastMile.volume Deployment.restarted 4 ≤ 1
+is false
+Reject.lean:105:55: error: tactic 'decide' proved that the proposition
+  Deployment.instanceFleet.output 1 = none
+is false

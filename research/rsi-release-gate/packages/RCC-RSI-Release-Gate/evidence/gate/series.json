@@ -1,0 +1,47 @@
+{
+  "start": "2026-12-31T00:52:56.605421+00:00",
+  "end": "2026-12-31T00:52:57.699932+00:00",
+  "steps": [
+    {
+      "generation": 1,
+      "parent": "4f1646986238ae980d783e2ed8c51c2ae727dee1ccca470c3d981cbe790ae254",
+      "head": "e0a15aaab24a5d08493b246b145e695a57a56aac5cc1f944779a62b586ba3abb",
+      "wrong_after": 2256,
+      "wins": 768,
+      "losses": 0,
+      "lab_report_inserted": true
+    },
+    {
+      "generation": 2,
+      "parent": "e0a15aaab24a5d08493b246b145e695a57a56aac5cc1f944779a62b586ba3abb",
+      "head": "4c41dbc5487c5d7e0dd7db35b09d43ca40dc4a9072bc012309bb6f2daa828fbe",
+      "wrong_after": 1536,
+      "wins": 720,
+      "losses": 0,
+      "lab_report_inserted": false
+    },
+    {
+      "generation": 3,
+      "parent": "4c41dbc5487c5d7e0dd7db35b09d43ca40dc4a9072bc012309bb6f2daa828fbe",
+      "head": "0deac5725ffa9c945572d818d83497f2038b49f768dff57add327614bd8fb14a",
+      "wrong_after": 768,
+      "wins": 768,
+      "losses": 0,
+      "lab_report_inserted": false
+    },
+    {
+      "generation": 4,
+      "parent": "0deac5725ffa9c945572d818d83497f2038b49f768dff57add327614bd8fb14a",
+      "head": "8ffd92d7bebe3a2b6b74db5c84872f041e95ab3d958b778b0a298280644afa96",
+      "wrong_after": 0,
+      "wins": 768,
+      "losses": 0,
+      "lab_report_inserted": false
+    }
+  ],
+  "lab_reports": 1,
+  "lab_cap": 1,
+  "halt_seen": true,
+  "provenance": "Fresh signed synthetic transitions over stored Metal observation tables.",
+  "scope": "Serial, non-concurrent dummy sink; NOT a physical interlock or model improvement."
+}

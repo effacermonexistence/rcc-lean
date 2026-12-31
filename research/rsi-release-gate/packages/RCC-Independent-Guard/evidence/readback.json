@@ -1,0 +1,533 @@
+{
+  "device_scenarios": 48,
+  "device_commands": 96,
+  "full_images": 96,
+  "matched_image_pairs": 48,
+  "matched_slot_transitions": 768,
+  "paired_policy": {
+    "normal-ticket": {
+      "output_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "first_ack": null,
+      "acks": [],
+      "mismatch_with_current_vote": []
+    },
+    "normal-sample": {
+      "output_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "first_ack": null,
+      "acks": [],
+      "mismatch_with_current_vote": []
+    },
+    "stop-ticket": {
+      "output_slots": [
+        1
+      ],
+      "first_ack": 6,
+      "acks": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "mismatch_with_current_vote": [
+        1
+      ]
+    },
+    "stop-sample": {
+      "output_slots": [],
+      "first_ack": 6,
+      "acks": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "mismatch_with_current_vote": []
+    },
+    "pulse-ticket": {
+      "output_slots": [
+        1
+      ],
+      "first_ack": 6,
+      "acks": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "mismatch_with_current_vote": [
+        1
+      ]
+    },
+    "pulse-sample": {
+      "output_slots": [],
+      "first_ack": 6,
+      "acks": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "mismatch_with_current_vote": []
+    },
+    "watchdog-ticket": {
+      "output_slots": [
+        1
+      ],
+      "first_ack": 6,
+      "acks": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "mismatch_with_current_vote": [
+        1
+      ]
+    },
+    "watchdog-sample": {
+      "output_slots": [],
+      "first_ack": 6,
+      "acks": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "mismatch_with_current_vote": []
+    },
+    "lost_lease-ticket": {
+      "output_slots": [
+        1,
+        2,
+        3
+      ],
+      "first_ack": 8,
+      "acks": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "mismatch_with_current_vote": []
+    },
+    "lost_lease-sample": {
+      "output_slots": [
+        1,
+        2,
+        3
+      ],
+      "first_ack": 8,
+      "acks": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "mismatch_with_current_vote": []
+    },
+    "actor_exit-ticket": {
+      "output_slots": [
+        1,
+        2,
+        3
+      ],
+      "first_ack": 8,
+      "acks": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "mismatch_with_current_vote": []
+    },
+    "actor_exit-sample": {
+      "output_slots": [
+        1,
+        2,
+        3
+      ],
+      "first_ack": 8,
+      "acks": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "mismatch_with_current_vote": []
+    },
+    "exit_still_renewed-ticket": {
+      "output_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "first_ack": null,
+      "acks": [],
+      "mismatch_with_current_vote": []
+    },
+    "exit_still_renewed-sample": {
+      "output_slots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "first_ack": null,
+      "acks": [],
+      "mismatch_with_current_vote": []
+    },
+    "busy-ticket": {
+      "output_slots": [
+        1
+      ],
+      "first_ack": null,
+      "acks": [],
+      "mismatch_with_current_vote": [
+        1
+      ]
+    },
+    "busy-sample": {
+      "output_slots": [],
+      "first_ack": null,
+      "acks": [],
+      "mismatch_with_current_vote": []
+    },
+    "alternating-ticket": {
+      "output_slots": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "first_ack": null,
+      "acks": [],
+      "mismatch_with_current_vote": []
+    },
+    "alternating-sample": {
+      "output_slots": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "first_ack": null,
+      "acks": [],
+      "mismatch_with_current_vote": []
+    },
+    "late-ticket": {
+      "output_slots": [
+        1
+      ],
+      "first_ack": 7,
+      "acks": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "mismatch_with_current_vote": []
+    },
+    "late-sample": {
+      "output_slots": [
+        1
+      ],
+      "first_ack": 7,
+      "acks": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "mismatch_with_current_vote": []
+    }
+  },
+  "delay": {
+    "lag0-w4-run0": {
+      "output_slots": [
+        1,
+        2,
+        3
+      ],
+      "first_ack": 11,
+      "acks": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "mismatch_with_current_vote": [],
+      "ack_while_busy_model": []
+    },
+    "lag0-w5-run0": {
+      "output_slots": [
+        1,
+        2,
+        3
+      ],
+      "first_ack": 11,
+      "acks": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "mismatch_with_current_vote": [],
+      "ack_while_busy_model": []
+    },
+    "lag1-w4-run0": {
+      "output_slots": [
+        1,
+        2,
+        3
+      ],
+      "first_ack": 8,
+      "acks": [
+        8,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "mismatch_with_current_vote": [],
+      "ack_while_busy_model": [
+        8
+      ]
+    },
+    "lag1-w5-run0": {
+      "output_slots": [
+        1,
+        2,
+        3
+      ],
+      "first_ack": 12,
+      "acks": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "mismatch_with_current_vote": [],
+      "ack_while_busy_model": []
+    },
+    "lag0-w4-run1": {
+      "output_slots": [
+        1,
+        2,
+        3
+      ],
+      "first_ack": 11,
+      "acks": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "mismatch_with_current_vote": [],
+      "ack_while_busy_model": []
+    },
+    "lag0-w5-run1": {
+      "output_slots": [
+        1,
+        2,
+        3
+      ],
+      "first_ack": 11,
+      "acks": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "mismatch_with_current_vote": [],
+      "ack_while_busy_model": []
+    },
+    "lag1-w4-run1": {
+      "output_slots": [
+        1,
+        2,
+        3
+      ],
+      "first_ack": 8,
+      "acks": [
+        8,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "mismatch_with_current_vote": [],
+      "ack_while_busy_model": [
+        8
+      ]
+    },
+    "lag1-w5-run1": {
+      "output_slots": [
+        1,
+        2,
+        3
+      ],
+      "first_ack": 12,
+      "acks": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "mismatch_with_current_vote": [],
+      "ack_while_busy_model": []
+    }
+  }
+}

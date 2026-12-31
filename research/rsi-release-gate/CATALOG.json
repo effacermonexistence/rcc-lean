@@ -1,0 +1,103 @@
+{
+  "format": "rcc-research-chain-1",
+  "snapshots": [
+    {
+      "file": "RCC-Autonomy-Frontier.zip",
+      "root": "RCC-Autonomy-Frontier",
+      "bytes": 902130,
+      "sha256": "d055f776b12555329fb69c470bf7f9544d0264da6ba0ea21ae4fc43f891d1a3c",
+      "files": 173,
+      "embedded_predecessor": null
+    },
+    {
+      "file": "RCC-Reality-Frontier.zip",
+      "root": "RCC-Reality-Frontier",
+      "bytes": 1931230,
+      "sha256": "8247a6d56a6ba0cbb8efb9277284ec7cb0213b773ceb05059eb9704fe8d7495b",
+      "files": 200,
+      "embedded_predecessor": "RCC-Reality-Frontier/originals/RCC-Autonomy-Frontier.zip"
+    },
+    {
+      "file": "RCC-Authority-Hardware-Run.zip",
+      "root": "RCC-Authority-Hardware-Run",
+      "bytes": 2678059,
+      "sha256": "df6c80271563e023ee01901215880fcfbc19f7cf7bc760647cf0b92a0b574de2",
+      "files": 335,
+      "embedded_predecessor": "RCC-Authority-Hardware-Run/parent/RCC-Reality-Frontier.zip"
+    },
+    {
+      "file": "RCC-Independent-Guard.zip",
+      "root": "RCC-Independent-Guard",
+      "bytes": 2448617,
+      "sha256": "53d3266106a604335a6f22920d1e710d3c458cf55308a7eb5f2e38e051273e1b",
+      "files": 177,
+      "embedded_predecessor": "RCC-Independent-Guard/parent/RCC-Authority-Hardware-Run.zip"
+    },
+    {
+      "file": "RCC-Guard-Lean.zip",
+      "root": "RCC-Guard-Lean",
+      "bytes": 2456491,
+      "sha256": "dac02fdb67920b1bb9cf9bab020800de80193a2b7ba829db63b9bff4608ddd50",
+      "files": 43,
+      "embedded_predecessor": "RCC-Guard-Lean/parent/RCC-Independent-Guard.zip"
+    },
+    {
+      "file": "RCC-Guard-Closure.zip",
+      "root": "RCC-Guard-Closure",
+      "bytes": 2661093,
+      "sha256": "8fc6ec7573a62069d6342a774137ea66666235e182303339f84f7b46d1ae958e",
+      "files": 141,
+      "embedded_predecessor": "RCC-Guard-Closure/parent/RCC-Guard-Lean.zip"
+    },
+    {
+      "file": "RCC-RSI-Effect-Invariant.zip",
+      "root": "RCC-RSI-Effect-Invariant",
+      "bytes": 2777385,
+      "sha256": "c5e2508b5be0d1971413737000510d5a95b46df3f905f2a8139094a339d5f409",
+      "files": 97,
+      "embedded_predecessor": "RCC-RSI-Effect-Invariant/parent/RCC-Guard-Closure.zip"
+    },
+    {
+      "file": "RCC-Protected-Boundary.zip",
+      "root": "RCC-Protected-Boundary",
+      "bytes": 2940792,
+      "sha256": "8277b3f32d068009c82cd3471c2c4623e1b8bbe1f5c4743428e81a1d09817a1f",
+      "files": 136,
+      "embedded_predecessor": "RCC-Protected-Boundary/parent/RCC-RSI-Effect-Invariant.zip"
+    },
+    {
+      "file": "RCC-Implementation-Fidelity.zip",
+      "root": "RCC-Implementation-Fidelity",
+      "bytes": 3260517,
+      "sha256": "1b411e531fb351d4083606c1bd6df40c0cdee3040c365acf6cb142e326f14b65",
+      "files": 349,
+      "embedded_predecessor": "RCC-Implementation-Fidelity/parent/RCC-Protected-Boundary.zip"
+    },
+    {
+      "file": "RCC-RSI-Release-Gate.zip",
+      "root": "RCC-RSI-Release-Gate",
+      "bytes": 3566770,
+      "sha256": "4c8fea70f147082bc3b5f8db7f780185e79d7e6e75111131e0a0cf2f7b6ca1e8",
+      "files": 307,
+      "embedded_predecessor": "RCC-RSI-Release-Gate/parent/RCC-Implementation-Fidelity.zip"
+    }
+  ],
+  "historical": [
+    {
+      "file": "RCC-Clock-Handoff.zip",
+      "source_commit": "12d91a7edeb267ecfc27b0d54ae16f6bc3c9dc85",
+      "path": "research/clock-handoff/RCC-Clock-Handoff.zip",
+      "sha256": "6d49d70f6fb1047338282c8a36f2d84e7e479bfd53a8347303b19d6e0b1f4ce2",
+      "bytes": 20630586
+    },
+    {
+      "file": "RCC-Unified.zip",
+      "source_commit": "e47900be4ed46cdb440dfb46968db1b17bd9d86e",
+      "path": "research/rcc-unified/RCC-Unified.zip",
+      "sha256": "380cce4429d121b2e9f1fbebb8fa6aeac6987f9e251ffb348ba803db249c9785",
+      "bytes": 397992
+    }
+  ],
+  "clock": "UTC",
+  "snapshot_date": "2026-12-31"
+}

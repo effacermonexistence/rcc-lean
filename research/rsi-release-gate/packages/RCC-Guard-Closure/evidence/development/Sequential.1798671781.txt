@@ -1,0 +1,23 @@
+Sequential.lean:58:70: error: unsolved goals
+case h
+base : Nat → Input
+z : Window.Feed
+t : Nat
+⊢ (z t 0 && z t 1 || (z t 0 && z t 2 || z t 1 && z t 2)) = (z t 0 && z t 1 || (z t 1 && z t 2 || z t 0 && z t 2))
+Sequential.lean:63:32: error: application type mismatch
+  ite (w = true) @tri5
+argument
+  @tri5
+has type
+  Circuit : Type 1
+but is expected to have type
+  Ops α✝ → Oct α✝ → Oct α✝ → α✝ → Out α✝ : Type
+Sequential.lean:68:33: error: application type mismatch
+  ite (w = true) @tri5
+argument
+  @tri5
+has type
+  Circuit : Type 1
+but is expected to have type
+  Ops α✝ → Oct α✝ → Oct α✝ → α✝ → Out α✝ : Type
+Sequential.lean:75:2: error: dsimp made no progress

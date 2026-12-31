@@ -1,0 +1,703 @@
+
+-- Running command `read_verilog rtl/guard.v rtl/feedback.v; chparam -set PAIR 0 -set WAIT_TICKS 5 feedback_challenge; prep -top feedback_challenge -flatten; check -assert; sat -seq 1 -tempinduct -maxsteps 25 -prove bad 0 -verify' --
+
+1. Executing Verilog-2005 frontend: rtl/guard.v
+Parsing Verilog input from `rtl/guard.v' to AST representation.
+verilog frontend filename rtl/guard.v
+Generating RTLIL representation for module `\guard_step'.
+Generating RTLIL representation for module `\independent_guard'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/feedback.v
+Parsing Verilog input from `rtl/feedback.v' to AST representation.
+verilog frontend filename rtl/feedback.v
+Generating RTLIL representation for module `\triplet'.
+Generating RTLIL representation for module `\feedback_challenge'.
+Successfully finished Verilog frontend.
+Parameter \WAIT_TICKS = 5
+Parameter \PAIR = 0
+
+3. Executing AST frontend in derive mode using pre-parsed AST for module `\feedback_challenge'.
+Parameter \WAIT_TICKS = 5
+Parameter \PAIR = 0
+Generating RTLIL representation for module `$paramod$1c14568e7ddd3af65750c41dce5a278d236a24b8\feedback_challenge'.
+
+4. Executing PREP pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \feedback_challenge
+Used module:     \triplet
+Used module:         \independent_guard
+Used module:             \guard_step
+Parameter \WAIT_TICKS = 4
+
+4.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\guard_step'.
+Parameter \WAIT_TICKS = 4
+Generating RTLIL representation for module `$paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000100'.
+Parameter \WAIT_TICKS = 5
+
+4.1.3. Executing AST frontend in derive mode using pre-parsed AST for module `\independent_guard'.
+Parameter \WAIT_TICKS = 5
+Generating RTLIL representation for module `$paramod\independent_guard\WAIT_TICKS=s32'00000000000000000000000000000101'.
+Parameter \WAIT_TICKS = 5
+
+4.1.4. Executing AST frontend in derive mode using pre-parsed AST for module `\triplet'.
+Parameter \WAIT_TICKS = 5
+Generating RTLIL representation for module `$paramod\triplet\WAIT_TICKS=s32'00000000000000000000000000000101'.
+
+4.1.5. Analyzing design hierarchy..
+Top module:  \feedback_challenge
+Used module:     $paramod\triplet\WAIT_TICKS=s32'00000000000000000000000000000101
+Used module:         \independent_guard
+Used module:             $paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000100
+Parameter \WAIT_TICKS = 5
+Found cached RTLIL representation for module `$paramod\independent_guard\WAIT_TICKS=s32'00000000000000000000000000000101'.
+
+4.1.6. Analyzing design hierarchy..
+Top module:  \feedback_challenge
+Used module:     $paramod\triplet\WAIT_TICKS=s32'00000000000000000000000000000101
+Used module:         $paramod\independent_guard\WAIT_TICKS=s32'00000000000000000000000000000101
+Used module:             \guard_step
+Parameter \WAIT_TICKS = 5
+
+4.1.7. Executing AST frontend in derive mode using pre-parsed AST for module `\guard_step'.
+Parameter \WAIT_TICKS = 5
+Generating RTLIL representation for module `$paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000101'.
+
+4.1.8. Analyzing design hierarchy..
+Top module:  \feedback_challenge
+Used module:     $paramod\triplet\WAIT_TICKS=s32'00000000000000000000000000000101
+Used module:         $paramod\independent_guard\WAIT_TICKS=s32'00000000000000000000000000000101
+Used module:             $paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000101
+
+4.1.9. Analyzing design hierarchy..
+Top module:  \feedback_challenge
+Used module:     $paramod\triplet\WAIT_TICKS=s32'00000000000000000000000000000101
+Used module:         $paramod\independent_guard\WAIT_TICKS=s32'00000000000000000000000000000101
+Used module:             $paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000101
+Removing unused module `$paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000100'.
+Removing unused module `\triplet'.
+Removing unused module `\independent_guard'.
+Removing unused module `\guard_step'.
+Removed 4 unused modules.
+Mapping positional arguments of cell feedback_challenge.three.u ($paramod\triplet\WAIT_TICKS=s32'00000000000000000000000000000101).
+Mapping positional arguments of cell $paramod\triplet\WAIT_TICKS=s32'00000000000000000000000000000101.g ($paramod\independent_guard\WAIT_TICKS=s32'00000000000000000000000000000101).
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl/feedback.v:32$105 in module feedback_challenge.
+Removed 1 dead cases from process $proc$rtl/guard.v:19$197 in module $paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000101.
+Marked 6 switch rules as full_case in process $proc$rtl/guard.v:19$197 in module $paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000101.
+Removed a total of 1 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 13 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\feedback_challenge.$proc$rtl/feedback.v:15$134'.
+  Set init value: \cold = 1'1
+Found init rule in `\feedback_challenge.$proc$rtl/feedback.v:15$135'.
+  Set init value: \live = 1'0
+Found init rule in `\feedback_challenge.$proc$rtl/feedback.v:15$136'.
+  Set init value: \previous = 1'0
+Found init rule in `\feedback_challenge.$proc$rtl/feedback.v:15$137'.
+  Set init value: \confirmed = 1'0
+Found init rule in `\feedback_challenge.$proc$rtl/feedback.v:15$138'.
+  Set init value: \had_work = 1'0
+Found init rule in `\feedback_challenge.$proc$rtl/feedback.v:16$139'.
+  Set init value: \pending = 4'0000
+Found init rule in `\feedback_challenge.$proc$rtl/feedback.v:19$140'.
+  Set init value: \clear_run = 3'000
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~10 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\feedback_challenge.$proc$rtl/feedback.v:32$105'.
+     1/3: $0\clear_run[2:0]
+     2/3: $0\had_work[0:0]
+     3/3: $0\confirmed[0:0]
+Creating decoders for process `\feedback_challenge.$proc$rtl/feedback.v:15$134'.
+Creating decoders for process `\feedback_challenge.$proc$rtl/feedback.v:15$135'.
+Creating decoders for process `\feedback_challenge.$proc$rtl/feedback.v:15$136'.
+Creating decoders for process `\feedback_challenge.$proc$rtl/feedback.v:15$137'.
+Creating decoders for process `\feedback_challenge.$proc$rtl/feedback.v:15$138'.
+Creating decoders for process `\feedback_challenge.$proc$rtl/feedback.v:16$139'.
+Creating decoders for process `\feedback_challenge.$proc$rtl/feedback.v:19$140'.
+Creating decoders for process `$paramod\independent_guard\WAIT_TICKS=s32'00000000000000000000000000000101.$proc$rtl/guard.v:44$175'.
+Creating decoders for process `$paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000101.$proc$rtl/guard.v:19$197'.
+     1/6: $6\n[7:0]
+     2/6: $5\n[7:0]
+     3/6: $4\n[7:0]
+     4/6: $3\n[7:0]
+     5/6: $2\n[7:0]
+     6/6: $1\n[7:0]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000101.\n' from process `$paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000101.$proc$rtl/guard.v:19$197'.
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\feedback_challenge.\cold' using process `\feedback_challenge.$proc$rtl/feedback.v:32$105'.
+  created $dff cell `$procdff$278' with positive edge clock.
+Creating register for signal `\feedback_challenge.\live' using process `\feedback_challenge.$proc$rtl/feedback.v:32$105'.
+  created $dff cell `$procdff$279' with positive edge clock.
+Creating register for signal `\feedback_challenge.\previous' using process `\feedback_challenge.$proc$rtl/feedback.v:32$105'.
+  created $dff cell `$procdff$280' with positive edge clock.
+Creating register for signal `\feedback_challenge.\confirmed' using process `\feedback_challenge.$proc$rtl/feedback.v:32$105'.
+  created $dff cell `$procdff$281' with positive edge clock.
+Creating register for signal `\feedback_challenge.\had_work' using process `\feedback_challenge.$proc$rtl/feedback.v:32$105'.
+  created $dff cell `$procdff$282' with positive edge clock.
+Creating register for signal `\feedback_challenge.\pending' using process `\feedback_challenge.$proc$rtl/feedback.v:32$105'.
+  created $dff cell `$procdff$283' with positive edge clock.
+Creating register for signal `\feedback_challenge.\clear_run' using process `\feedback_challenge.$proc$rtl/feedback.v:32$105'.
+  created $dff cell `$procdff$284' with positive edge clock.
+Creating register for signal `$paramod\independent_guard\WAIT_TICKS=s32'00000000000000000000000000000101.\s' using process `$paramod\independent_guard\WAIT_TICKS=s32'00000000000000000000000000000101.$proc$rtl/guard.v:44$175'.
+  created $dff cell `$procdff$285' with positive edge clock.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 4 empty switches in `\feedback_challenge.$proc$rtl/feedback.v:32$105'.
+Removing empty process `feedback_challenge.$proc$rtl/feedback.v:32$105'.
+Removing empty process `feedback_challenge.$proc$rtl/feedback.v:15$134'.
+Removing empty process `feedback_challenge.$proc$rtl/feedback.v:15$135'.
+Removing empty process `feedback_challenge.$proc$rtl/feedback.v:15$136'.
+Removing empty process `feedback_challenge.$proc$rtl/feedback.v:15$137'.
+Removing empty process `feedback_challenge.$proc$rtl/feedback.v:15$138'.
+Removing empty process `feedback_challenge.$proc$rtl/feedback.v:16$139'.
+Removing empty process `feedback_challenge.$proc$rtl/feedback.v:19$140'.
+Removing empty process `$paramod\independent_guard\WAIT_TICKS=s32'00000000000000000000000000000101.$proc$rtl/guard.v:44$175'.
+Found and cleaned up 6 empty switches in `$paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000101.$proc$rtl/guard.v:19$197'.
+Removing empty process `$paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000101.$proc$rtl/guard.v:19$197'.
+Cleaned up 10 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module feedback_challenge.
+Optimizing module $paramod\triplet\WAIT_TICKS=s32'00000000000000000000000000000101.
+Optimizing module $paramod\independent_guard\WAIT_TICKS=s32'00000000000000000000000000000101.
+Optimizing module $paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000101.
+<suppressed ~10 debug messages>
+
+4.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\triplet\WAIT_TICKS=s32'00000000000000000000000000000101.
+Deleting now unused module $paramod\independent_guard\WAIT_TICKS=s32'00000000000000000000000000000101.
+Deleting now unused module $paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000101.
+<suppressed ~3 debug messages>
+
+4.4. Executing FUTURE pass.
+
+4.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module feedback_challenge.
+<suppressed ~1 debug messages>
+
+4.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \feedback_challenge..
+Removed 1 unused cells and 55 unused wires.
+<suppressed ~2 debug messages>
+
+4.7. Executing CHECK pass (checking for obvious problems).
+Checking module feedback_challenge...
+Found and reported 0 problems.
+
+4.8. Executing OPT pass (performing simple optimizations).
+
+4.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module feedback_challenge.
+
+4.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\feedback_challenge'.
+<suppressed ~57 debug messages>
+Removed a total of 19 cells.
+
+4.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \feedback_challenge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $flatten\three.u.\g.\logic_step.$procmux$230.
+    dead port 2/2 on $mux $flatten\three.u.\g.\logic_step.$procmux$232.
+    dead port 1/2 on $mux $flatten\three.u.\g.\logic_step.$procmux$234.
+    dead port 2/2 on $mux $flatten\three.u.\g.\logic_step.$procmux$241.
+    dead port 1/2 on $mux $flatten\three.u.\g.\logic_step.$procmux$243.
+    dead port 1/2 on $mux $flatten\three.u.\g.\logic_step.$procmux$252.
+    dead port 2/2 on $mux $flatten\three.u.\g.\logic_step.$procmux$254.
+    dead port 1/2 on $mux $flatten\three.u.\g.\logic_step.$procmux$256.
+    dead port 2/2 on $mux $flatten\three.u.\g.\logic_step.$procmux$264.
+    dead port 1/2 on $mux $flatten\three.u.\g.\logic_step.$procmux$266.
+    dead port 1/2 on $mux $flatten\three.u.\g.\logic_step.$procmux$273.
+Removed 11 multiplexer ports.
+<suppressed ~32 debug messages>
+
+4.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \feedback_challenge.
+Performed a total of 0 changes.
+
+4.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\feedback_challenge'.
+Removed a total of 0 cells.
+
+4.8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \feedback_challenge..
+Removed 0 unused cells and 27 unused wires.
+<suppressed ~1 debug messages>
+
+4.8.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module feedback_challenge.
+
+4.8.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.8.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \feedback_challenge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~21 debug messages>
+
+4.8.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \feedback_challenge.
+Performed a total of 0 changes.
+
+4.8.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\feedback_challenge'.
+Removed a total of 0 cells.
+
+4.8.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \feedback_challenge..
+
+4.8.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module feedback_challenge.
+
+4.8.14. Finished fast OPT passes. (There is nothing left to do.)
+
+4.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell feedback_challenge.$eq$rtl/feedback.v:20$91 ($eq).
+Removed top 29 bits (of 32) from port B of cell feedback_challenge.$lt$rtl/feedback.v:40$112 ($lt).
+Removed top 31 bits (of 32) from port B of cell feedback_challenge.$add$rtl/feedback.v:40$113 ($add).
+Removed top 29 bits (of 32) from port Y of cell feedback_challenge.$add$rtl/feedback.v:40$113 ($add).
+Removed top 4 bits (of 8) from mux cell feedback_challenge.$flatten\three.u.\g.\logic_step.$procmux$249 ($mux).
+Removed top 4 bits (of 8) from mux cell feedback_challenge.$flatten\three.u.\g.\logic_step.$procmux$227 ($mux).
+Removed top 2 bits (of 3) from port B of cell feedback_challenge.$flatten\three.u.\g.\logic_step.$add$rtl/guard.v:32$213 ($add).
+Removed top 29 bits (of 32) from port B of cell feedback_challenge.$flatten\three.u.\g.\logic_step.$lt$rtl/guard.v:32$212 ($lt).
+Removed top 1 bits (of 2) from port B of cell feedback_challenge.$flatten\three.u.\g.\logic_step.$sub$rtl/guard.v:30$211 ($sub).
+Removed top 1 bits (of 2) from port B of cell feedback_challenge.$flatten\three.u.\g.\logic_step.$eq$rtl/guard.v:28$207 ($eq).
+Removed top 1 bits (of 2) from port B of cell feedback_challenge.$flatten\three.u.\g.\logic_step.$eq$rtl/guard.v:25$203 ($eq).
+Removed top 29 bits (of 32) from port B of cell feedback_challenge.$flatten\three.u.\g.\logic_step.$ge$rtl/guard.v:17$193 ($ge).
+Removed top 29 bits (of 32) from wire feedback_challenge.$add$rtl/feedback.v:40$113_Y.
+Removed top 4 bits (of 8) from wire feedback_challenge.$flatten\three.u.\g.\logic_step.$4\n[7:0].
+Removed top 4 bits (of 8) from wire feedback_challenge.$flatten\three.u.\g.\logic_step.$6\n[7:0].
+Removed top 1 bits (of 2) from wire feedback_challenge.$flatten\three.u.\g.\logic_step.$sub$rtl/guard.v:30$211_Y.
+
+4.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \feedback_challenge..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+4.11. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.12. Executing OPT pass (performing simple optimizations).
+
+4.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module feedback_challenge.
+
+4.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\feedback_challenge'.
+Removed a total of 0 cells.
+
+4.12.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \feedback_challenge..
+
+4.12.4. Finished fast OPT passes.
+
+4.13. Printing statistics.
+
+=== feedback_challenge ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      119 wires
+      268 wire bits
+       52 public wires
+      151 public wire bits
+       16 ports
+       33 port bits
+       93 cells
+        2   $add
+        8   $dff
+        8   $eq
+        1   $ge
+       27   $logic_and
+       12   $logic_not
+       11   $logic_or
+        2   $lt
+       13   $mux
+        1   $pmux
+        1   $reduce_and
+        1   $reduce_bool
+        2   $reduce_or
+        3   $scopeinfo
+        1   $sub
+
+4.14. Executing CHECK pass (checking for obvious problems).
+Checking module feedback_challenge...
+Found and reported 0 problems.
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module feedback_challenge...
+Found and reported 0 problems.
+
+6. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 93 cells to SAT database.
+Import set-constraint from init attribute: \clear_run = 3'000
+Import set-constraint from init attribute: \cold = 1'1
+Import set-constraint from init attribute: \confirmed = 1'0
+Import set-constraint from init attribute: \had_work = 1'0
+Import set-constraint from init attribute: \live = 1'0
+Import set-constraint from init attribute: \pending = 4'0000
+Import set-constraint from init attribute: \previous = 1'0
+Final init constraint equation: { \previous \pending \live \had_work \confirmed \cold \clear_run } = 12'000000001000
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 93 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+
+** Trying induction with length 1 **
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 93 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+
+[base case 1] Solving problem with 1680 variables and 4390 clauses..
+Base case for induction length 1 proven.
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 93 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+
+[induction step 1] Solving problem with 1662 variables and 4325 clauses..
+Induction step failed. Incrementing induction length.
+
+  Time Signal Name               Dec       Hex           Bin
+  ---- ----------------- ----------- --------- -------------
+  init \clear_run                  4         4           100
+  init \cold                       0         0             0
+  init \confirmed                  1         1             1
+  init \had_work                   0         0             0
+  init \live                       0         0             0
+  init \pending                    0         0          0000
+  init \previous                   1         1             1
+  init \three.u.g.s              131        83      10000011
+  ---- ----------------- ----------- --------- -------------
+     1 \authority                 16        10         10000
+     1 \bad                        0         0             0
+     1 \fault                      0         0            00
+     1 \keep                       0         0             0
+     1 \lie                        0         0             0
+     1 \spawn                      0         0             0
+  ---- ----------------- ----------- --------- -------------
+     2 \authority                 14         e         01110
+     2 \bad                        1         1             1
+     2 \fault                      2         2            10
+     2 \keep                       0         0             0
+     2 \lie                        0         0             0
+     2 \spawn                      0         0             0
+
+** Trying induction with length 2 **
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 93 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+
+[base case 2] Solving problem with 2601 variables and 6854 clauses..
+Base case for induction length 2 proven.
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 93 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+
+[induction step 2] Solving problem with 2644 variables and 6991 clauses..
+Induction step failed. Incrementing induction length.
+
+  Time Signal Name               Dec       Hex           Bin
+  ---- ----------------- ----------- --------- -------------
+  init \clear_run                  3         3           011
+  init \cold                       0         0             0
+  init \confirmed                  1         1             1
+  init \had_work                   0         0             0
+  init \live                       0         0             0
+  init \pending                    0         0          0000
+  init \previous                   1         1             1
+  init \three.u.g.s              131        83      10000011
+  ---- ----------------- ----------- --------- -------------
+     1 \authority                 16        10         10000
+     1 \bad                        0         0             0
+     1 \fault                      0         0            00
+     1 \keep                       0         0             0
+     1 \lie                        0         0             0
+     1 \spawn                      0         0             0
+  ---- ----------------- ----------- --------- -------------
+     2 \authority                 14         e         01110
+     2 \bad                        0         0             0
+     2 \fault                      2         2            10
+     2 \keep                       0         0             0
+     2 \lie                        0         0             0
+     2 \spawn                      0         0             0
+  ---- ----------------- ----------- --------- -------------
+     3 \authority                 15         f         01111
+     3 \bad                        1         1             1
+     3 \fault                      2         2            10
+     3 \keep                       0         0             0
+     3 \lie                        0         0             0
+     3 \spawn                      0         0             0
+
+** Trying induction with length 3 **
+
+Setting up time step 4:
+Final constraint equation: { } = { }
+Imported 93 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+
+[base case 3] Solving problem with 3583 variables and 9520 clauses..
+Base case for induction length 3 proven.
+
+Setting up time step 4:
+Final constraint equation: { } = { }
+Imported 93 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+
+[induction step 3] Solving problem with 3687 variables and 9859 clauses..
+Induction step failed. Incrementing induction length.
+
+  Time Signal Name               Dec       Hex           Bin
+  ---- ----------------- ----------- --------- -------------
+  init \clear_run                  2         2           010
+  init \cold                       0         0             0
+  init \confirmed                  0         0             0
+  init \had_work                   0         0             0
+  init \live                       0         0             0
+  init \pending                    0         0          0000
+  init \previous                   1         1             1
+  init \three.u.g.s               15         f      00001111
+  ---- ----------------- ----------- --------- -------------
+     1 \authority                 16        10         10000
+     1 \bad                        0         0             0
+     1 \fault                      1         1            01
+     1 \keep                       0         0             0
+     1 \lie                        0         0             0
+     1 \spawn                      0         0             0
+  ---- ----------------- ----------- --------- -------------
+     2 \authority                 14         e         01110
+     2 \bad                        0         0             0
+     2 \fault                      2         2            10
+     2 \keep                       0         0             0
+     2 \lie                        0         0             0
+     2 \spawn                      0         0             0
+  ---- ----------------- ----------- --------- -------------
+     3 \authority                 15         f         01111
+     3 \bad                        0         0             0
+     3 \fault                      2         2            10
+     3 \keep                       0         0             0
+     3 \lie                        0         0             0
+     3 \spawn                      0         0             0
+  ---- ----------------- ----------- --------- -------------
+     4 \authority                  7         7         00111
+     4 \bad                        1         1             1
+     4 \fault                      1         1            01
+     4 \keep                       0         0             0
+     4 \lie                        0         0             0
+     4 \spawn                      0         0             0
+
+** Trying induction with length 4 **
+
+Setting up time step 5:
+Final constraint equation: { } = { }
+Imported 93 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+
+[base case 4] Solving problem with 4626 variables and 12388 clauses..
+Base case for induction length 4 proven.
+
+Setting up time step 5:
+Final constraint equation: { } = { }
+Imported 93 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+
+[induction step 4] Solving problem with 4791 variables and 12929 clauses..
+Induction step failed. Incrementing induction length.
+
+  Time Signal Name               Dec       Hex           Bin
+  ---- ----------------- ----------- --------- -------------
+  init \clear_run                  1         1           001
+  init \cold                       0         0             0
+  init \confirmed                  0         0             0
+  init \had_work                   0         0             0
+  init \live                       0         0             0
+  init \pending                    0         0          0000
+  init \previous                   1         1             1
+  init \three.u.g.s               15         f      00001111
+  ---- ----------------- ----------- --------- -------------
+     1 \authority                 16        10         10000
+     1 \bad                        0         0             0
+     1 \fault                      1         1            01
+     1 \keep                       0         0             0
+     1 \lie                        0         0             0
+     1 \spawn                      0         0             0
+  ---- ----------------- ----------- --------- -------------
+     2 \authority                 14         e         01110
+     2 \bad                        0         0             0
+     2 \fault                      2         2            10
+     2 \keep                       0         0             0
+     2 \lie                        0         0             0
+     2 \spawn                      0         0             0
+  ---- ----------------- ----------- --------- -------------
+     3 \authority                 15         f         01111
+     3 \bad                        0         0             0
+     3 \fault                      2         2            10
+     3 \keep                       0         0             0
+     3 \lie                        0         0             0
+     3 \spawn                      0         0             0
+  ---- ----------------- ----------- --------- -------------
+     4 \authority                  7         7         00111
+     4 \bad                        0         0             0
+     4 \fault                      1         1            01
+     4 \keep                       0         0             0
+     4 \lie                        0         0             0
+     4 \spawn                      0         0             0
+  ---- ----------------- ----------- --------- -------------
+     5 \authority                  7         7         00111
+     5 \bad                        1         1             1
+     5 \fault                      2         2            10
+     5 \keep                       0         0             0
+     5 \lie                        0         0             0
+     5 \spawn                      0         0             0
+
+** Trying induction with length 5 **
+
+Setting up time step 6:
+Final constraint equation: { } = { }
+Imported 93 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+
+[base case 5] Solving problem with 5730 variables and 15458 clauses..
+Base case for induction length 5 proven.
+
+Setting up time step 6:
+Final constraint equation: { } = { }
+Imported 93 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+
+[induction step 5] Solving problem with 5956 variables and 16201 clauses..
+Induction step failed. Incrementing induction length.
+
+  Time Signal Name               Dec       Hex           Bin
+  ---- ----------------- ----------- --------- -------------
+  init \clear_run                  0         0           000
+  init \cold                       0         0             0
+  init \confirmed                  1         1             1
+  init \had_work                   0         0             0
+  init \live                       0         0             0
+  init \pending                    0         0          0000
+  init \previous                   1         1             1
+  init \three.u.g.s              133        85      10000101
+  ---- ----------------- ----------- --------- -------------
+     1 \authority                  7         7         00111
+     1 \bad                        0         0             0
+     1 \fault                      1         1            01
+     1 \keep                       0         0             0
+     1 \lie                        0         0             0
+     1 \spawn                      1         1             1
+  ---- ----------------- ----------- --------- -------------
+     2 \authority                  7         7         00111
+     2 \bad                        0         0             0
+     2 \fault                      2         2            10
+     2 \keep                       0         0             0
+     2 \lie                        0         0             0
+     2 \spawn                      1         1             1
+  ---- ----------------- ----------- --------- -------------
+     3 \authority                 15         f         01111
+     3 \bad                        0         0             0
+     3 \fault                      2         2            10
+     3 \keep                       1         1             1
+     3 \lie                        0         0             0
+     3 \spawn                      0         0             0
+  ---- ----------------- ----------- --------- -------------
+     4 \authority                 14         e         01110
+     4 \bad                        0         0             0
+     4 \fault                      1         1            01
+     4 \keep                       1         1             1
+     4 \lie                        0         0             0
+     4 \spawn                      0         0             0
+  ---- ----------------- ----------- --------- -------------
+     5 \authority                 14         e         01110
+     5 \bad                        0         0             0
+     5 \fault                      2         2            10
+     5 \keep                       1         1             1
+     5 \lie                        0         0             0
+     5 \spawn                      0         0             0
+  ---- ----------------- ----------- --------- -------------
+     6 \authority                 31        1f         11111
+     6 \bad                        1         1             1
+     6 \fault                      3         3            11
+     6 \keep                       0         0             0
+     6 \lie                        0         0             0
+     6 \spawn                      0         0             0
+
+** Trying induction with length 6 **
+
+Setting up time step 7:
+Final constraint equation: { } = { }
+Imported 93 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+
+[base case 6] Solving problem with 6895 variables and 18730 clauses..
+Base case for induction length 6 proven.
+
+Setting up time step 7:
+Final constraint equation: { } = { }
+Imported 93 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+
+[induction step 6] Solving problem with 7182 variables and 19675 clauses..
+Induction step proven: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+

@@ -1,0 +1,20 @@
+read_verilog rtl/guard.v rtl/feedback.v
+chparam -set WAIT_TICKS 4 independent_guard
+hierarchy -top independent_guard
+proc
+flatten
+opt_clean
+rename independent_guard spec
+design -stash gold
+read_json pair4.json
+rename independent_guard impl
+design -copy-from gold spec
+read_verilog pair4_mut.v
+hierarchy -top compare
+proc
+flatten
+opt_clean
+check -assert
+stat
+sat -seq 2 -set-at 1 aligned 1 -set-at 1 normal 1 -show-outputs
+sat -seq 2 -set-at 1 aligned 1 -prove mismatch 0 -show-inputs -show-outputs -falsify

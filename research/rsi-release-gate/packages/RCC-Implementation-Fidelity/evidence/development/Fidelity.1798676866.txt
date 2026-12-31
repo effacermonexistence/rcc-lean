@@ -1,0 +1,13 @@
+Fidelity.lean:57:6: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  atTime DeviceCapture.point ?r ?s ?t
+r : Reg
+s : Lines
+u : Nat → Lines
+trip : StrictContact.inhibit s = true
+no : ∀ (i : Nat), (u i).i.b = false
+actual : Bits
+bound : contained actual fun t => (atTime DeviceCapture.point (look DeviceCapture.point r s).reg u t).fire
+t : Nat
+v : actual t = true
+a : (fun t => (atTime DeviceCapture.point (look DeviceCapture.point r s).reg u t).fire) t = true
+⊢ False

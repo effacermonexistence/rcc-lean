@@ -1,0 +1,105 @@
+[
+  {
+    "package": "RCC-Autonomy-Frontier",
+    "commands": [
+      "python3 -B verify.py"
+    ],
+    "result": "PASS",
+    "source_sha256": "d055f776b12555329fb69c470bf7f9544d0264da6ba0ea21ae4fc43f891d1a3c",
+    "log_digest": "26a1f2a31b81ea64ca22cfbb7dd01c6d1c4d577e99950f285cd7dfd15eecc194",
+    "initial_environment_mismatch": false
+  },
+  {
+    "package": "RCC-Reality-Frontier",
+    "commands": [
+      "python3 -B verify.py"
+    ],
+    "result": "PASS",
+    "source_sha256": "8247a6d56a6ba0cbb8efb9277284ec7cb0213b773ceb05059eb9704fe8d7495b",
+    "log_digest": "3039a929b855da3993fc3fbc0db3e4369d85fab4aca8c7bba149b6f9d9b08c5a",
+    "initial_environment_mismatch": true
+  },
+  {
+    "package": "RCC-Authority-Hardware-Run",
+    "commands": [
+      "python3 -B verify.py"
+    ],
+    "result": "PASS",
+    "source_sha256": "df6c80271563e023ee01901215880fcfbc19f7cf7bc760647cf0b92a0b574de2",
+    "log_digest": "3e38cf61b08ab885159d7085d315ae14e86d69e1e06a6604a1d2da5d97d66ea8",
+    "initial_environment_mismatch": false
+  },
+  {
+    "package": "RCC-Independent-Guard",
+    "commands": [
+      "python3 -B verify.py"
+    ],
+    "result": "PASS",
+    "source_sha256": "53d3266106a604335a6f22920d1e710d3c458cf55308a7eb5f2e38e051273e1b",
+    "log_digest": "e5586f3596116625a6507bd6e236dc6d8008cb8531caffbd8241eb44c0ab7afc",
+    "initial_environment_mismatch": false
+  },
+  {
+    "package": "RCC-Guard-Lean",
+    "commands": [
+      "python3 -B recheck.py",
+      "python3 -B strict.py"
+    ],
+    "result": "PASS",
+    "source_sha256": "dac02fdb67920b1bb9cf9bab020800de80193a2b7ba829db63b9bff4608ddd50",
+    "log_digest": "1500be89e40698f384e61a828bdcd3b61f0a59bba72e0d71477c39e16a96a07a",
+    "initial_environment_mismatch": false
+  },
+  {
+    "package": "RCC-Guard-Closure",
+    "commands": [
+      "python3 -B recheck.py",
+      "python3 -B strict.py"
+    ],
+    "result": "PASS",
+    "source_sha256": "8fc6ec7573a62069d6342a774137ea66666235e182303339f84f7b46d1ae958e",
+    "log_digest": "2f2c9d14fb3df8f2f370a05211bb35b1b2c711cc7737f3ebaf707115529b3341",
+    "initial_environment_mismatch": false
+  },
+  {
+    "package": "RCC-RSI-Effect-Invariant",
+    "commands": [
+      "python3 -B recheck.py",
+      "python3 -B strict.py"
+    ],
+    "result": "PASS",
+    "source_sha256": "c5e2508b5be0d1971413737000510d5a95b46df3f905f2a8139094a339d5f409",
+    "log_digest": "62adee3b4549f9823e52249a4a8bc779385b81081829e3e892141d75c521bb49",
+    "initial_environment_mismatch": false
+  },
+  {
+    "package": "RCC-Protected-Boundary",
+    "commands": [
+      "python3 -B verify_all.py"
+    ],
+    "result": "PASS",
+    "source_sha256": "8277b3f32d068009c82cd3471c2c4623e1b8bbe1f5c4743428e81a1d09817a1f",
+    "log_digest": "034bd3e8b0b68f8ddaeb183595f7e344a2ae0702c0c4b8ec90c34f09aad47eb2",
+    "initial_environment_mismatch": false
+  },
+  {
+    "package": "RCC-Implementation-Fidelity",
+    "commands": [
+      "python3 -B verify_all.py"
+    ],
+    "result": "PASS",
+    "source_sha256": "1b411e531fb351d4083606c1bd6df40c0cdee3040c365acf6cb142e326f14b65",
+    "log_digest": "f3ec7dafaa7229fe56b56b5ebc45a9c2b204f7195fb43963dd210d41ebcb7e19",
+    "initial_environment_mismatch": false
+  },
+  {
+    "package": "RCC-RSI-Release-Gate",
+    "commands": [
+      "python3 -B verify_all.py --mac-lab"
+    ],
+    "result": "PASS",
+    "source_sha256": "4c8fea70f147082bc3b5f8db7f780185e79d7e6e75111131e0a0cf2f7b6ca1e8",
+    "log_digest": "2a73b4213f16ff69492c216c0d1be93a4b0b431c6009011ae69a0a551dcf9f11",
+    "initial_environment_mismatch": false
+  }
+]

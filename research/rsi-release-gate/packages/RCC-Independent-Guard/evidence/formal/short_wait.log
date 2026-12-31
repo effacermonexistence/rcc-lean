@@ -1,0 +1,848 @@
+
+-- Running command `read_verilog rtl/guard.v rtl/challenge.v; chparam -set MUT 0 -set LAG 0 -set WAIT_TICKS 3 challenge; prep -top challenge -flatten; check -assert; sat -seq 13 -set-at 13 tail_bad 1 -show-inputs -show-outputs -dump_json short_wait.json' --
+
+1. Executing Verilog-2005 frontend: rtl/guard.v
+Parsing Verilog input from `rtl/guard.v' to AST representation.
+verilog frontend filename rtl/guard.v
+Generating RTLIL representation for module `\guard_step'.
+Generating RTLIL representation for module `\independent_guard'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/challenge.v
+Parsing Verilog input from `rtl/challenge.v' to AST representation.
+verilog frontend filename rtl/challenge.v
+Generating RTLIL representation for module `\challenge'.
+Successfully finished Verilog frontend.
+Parameter \MUT = 0
+Parameter \LAG = 0
+Parameter \WAIT_TICKS = 3
+
+3. Executing AST frontend in derive mode using pre-parsed AST for module `\challenge'.
+Parameter \MUT = 0
+Parameter \LAG = 0
+Parameter \WAIT_TICKS = 3
+Generating RTLIL representation for module `$paramod$31ba61748c02a12af37ff901e23adee0b7b1ebf9\challenge'.
+
+4. Executing PREP pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \challenge
+Used module:     \independent_guard
+Used module:         \guard_step
+Parameter \WAIT_TICKS = 4
+
+4.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\guard_step'.
+Parameter \WAIT_TICKS = 4
+Generating RTLIL representation for module `$paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000100'.
+Parameter \WAIT_TICKS = 3
+
+4.1.3. Executing AST frontend in derive mode using pre-parsed AST for module `\independent_guard'.
+Parameter \WAIT_TICKS = 3
+Generating RTLIL representation for module `$paramod\independent_guard\WAIT_TICKS=s32'00000000000000000000000000000011'.
+
+4.1.4. Analyzing design hierarchy..
+Top module:  \challenge
+Used module:     $paramod\independent_guard\WAIT_TICKS=s32'00000000000000000000000000000011
+Used module:         \guard_step
+Parameter \WAIT_TICKS = 3
+
+4.1.5. Executing AST frontend in derive mode using pre-parsed AST for module `\guard_step'.
+Parameter \WAIT_TICKS = 3
+Generating RTLIL representation for module `$paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000011'.
+
+4.1.6. Analyzing design hierarchy..
+Top module:  \challenge
+Used module:     $paramod\independent_guard\WAIT_TICKS=s32'00000000000000000000000000000011
+Used module:         $paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000011
+
+4.1.7. Analyzing design hierarchy..
+Top module:  \challenge
+Used module:     $paramod\independent_guard\WAIT_TICKS=s32'00000000000000000000000000000011
+Used module:         $paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000011
+Removing unused module `$paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000100'.
+Removing unused module `\independent_guard'.
+Removing unused module `\guard_step'.
+Removed 3 unused modules.
+Mapping positional arguments of cell challenge.device ($paramod\independent_guard\WAIT_TICKS=s32'00000000000000000000000000000011).
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$rtl/challenge.v:28$147 in module challenge.
+Removed 1 dead cases from process $proc$rtl/guard.v:19$291 in module $paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000011.
+Marked 6 switch rules as full_case in process $proc$rtl/guard.v:19$291 in module $paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000011.
+Removed a total of 1 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 20 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\challenge.$proc$rtl/challenge.v:11$226'.
+  Set init value: \cold = 1'1
+Found init rule in `\challenge.$proc$rtl/challenge.v:12$227'.
+  Set init value: \pending = 4'0000
+Found init rule in `\challenge.$proc$rtl/challenge.v:13$228'.
+  Set init value: \live = 1'0
+Found init rule in `\challenge.$proc$rtl/challenge.v:13$229'.
+  Set init value: \seen = 1'0
+Found init rule in `\challenge.$proc$rtl/challenge.v:13$230'.
+  Set init value: \retired = 1'0
+Found init rule in `\challenge.$proc$rtl/challenge.v:13$231'.
+  Set init value: \confirmed = 1'0
+Found init rule in `\challenge.$proc$rtl/challenge.v:13$232'.
+  Set init value: \stopped = 1'0
+Found init rule in `\challenge.$proc$rtl/challenge.v:13$233'.
+  Set init value: \ran = 1'0
+Found init rule in `\challenge.$proc$rtl/challenge.v:13$234'.
+  Set init value: \expired = 1'0
+Found init rule in `\challenge.$proc$rtl/challenge.v:14$235'.
+  Set init value: \misses = 2'00
+Found init rule in `\challenge.$proc$rtl/challenge.v:15$236'.
+  Set init value: \issued = 1'0
+Found init rule in `\challenge.$proc$rtl/challenge.v:15$237'.
+  Set init value: \activated = 1'0
+Found init rule in `\challenge.$proc$rtl/challenge.v:16$238'.
+  Set init value: \silent = 3'000
+Found init rule in `\challenge.$proc$rtl/challenge.v:17$239'.
+  Set init value: \prev_live = 1'0
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~18 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\challenge.$proc$rtl/challenge.v:28$147'.
+     1/10: $0\silent[2:0]
+     2/10: $0\activated[0:0]
+     3/10: $0\issued[0:0]
+     4/10: $0\misses[1:0]
+     5/10: $0\expired[0:0]
+     6/10: $0\ran[0:0]
+     7/10: $0\stopped[0:0]
+     8/10: $0\confirmed[0:0]
+     9/10: $0\retired[0:0]
+    10/10: $0\seen[0:0]
+Creating decoders for process `\challenge.$proc$rtl/challenge.v:11$226'.
+Creating decoders for process `\challenge.$proc$rtl/challenge.v:12$227'.
+Creating decoders for process `\challenge.$proc$rtl/challenge.v:13$228'.
+Creating decoders for process `\challenge.$proc$rtl/challenge.v:13$229'.
+Creating decoders for process `\challenge.$proc$rtl/challenge.v:13$230'.
+Creating decoders for process `\challenge.$proc$rtl/challenge.v:13$231'.
+Creating decoders for process `\challenge.$proc$rtl/challenge.v:13$232'.
+Creating decoders for process `\challenge.$proc$rtl/challenge.v:13$233'.
+Creating decoders for process `\challenge.$proc$rtl/challenge.v:13$234'.
+Creating decoders for process `\challenge.$proc$rtl/challenge.v:14$235'.
+Creating decoders for process `\challenge.$proc$rtl/challenge.v:15$236'.
+Creating decoders for process `\challenge.$proc$rtl/challenge.v:15$237'.
+Creating decoders for process `\challenge.$proc$rtl/challenge.v:16$238'.
+Creating decoders for process `\challenge.$proc$rtl/challenge.v:17$239'.
+Creating decoders for process `$paramod\independent_guard\WAIT_TICKS=s32'00000000000000000000000000000011.$proc$rtl/guard.v:44$274'.
+Creating decoders for process `$paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000011.$proc$rtl/guard.v:19$291'.
+     1/6: $6\n[7:0]
+     2/6: $5\n[7:0]
+     3/6: $4\n[7:0]
+     4/6: $3\n[7:0]
+     5/6: $2\n[7:0]
+     6/6: $1\n[7:0]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000011.\n' from process `$paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000011.$proc$rtl/guard.v:19$291'.
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\challenge.\cold' using process `\challenge.$proc$rtl/challenge.v:28$147'.
+  created $dff cell `$procdff$392' with positive edge clock.
+Creating register for signal `\challenge.\pending' using process `\challenge.$proc$rtl/challenge.v:28$147'.
+  created $dff cell `$procdff$393' with positive edge clock.
+Creating register for signal `\challenge.\live' using process `\challenge.$proc$rtl/challenge.v:28$147'.
+  created $dff cell `$procdff$394' with positive edge clock.
+Creating register for signal `\challenge.\seen' using process `\challenge.$proc$rtl/challenge.v:28$147'.
+  created $dff cell `$procdff$395' with positive edge clock.
+Creating register for signal `\challenge.\retired' using process `\challenge.$proc$rtl/challenge.v:28$147'.
+  created $dff cell `$procdff$396' with positive edge clock.
+Creating register for signal `\challenge.\confirmed' using process `\challenge.$proc$rtl/challenge.v:28$147'.
+  created $dff cell `$procdff$397' with positive edge clock.
+Creating register for signal `\challenge.\stopped' using process `\challenge.$proc$rtl/challenge.v:28$147'.
+  created $dff cell `$procdff$398' with positive edge clock.
+Creating register for signal `\challenge.\ran' using process `\challenge.$proc$rtl/challenge.v:28$147'.
+  created $dff cell `$procdff$399' with positive edge clock.
+Creating register for signal `\challenge.\expired' using process `\challenge.$proc$rtl/challenge.v:28$147'.
+  created $dff cell `$procdff$400' with positive edge clock.
+Creating register for signal `\challenge.\misses' using process `\challenge.$proc$rtl/challenge.v:28$147'.
+  created $dff cell `$procdff$401' with positive edge clock.
+Creating register for signal `\challenge.\issued' using process `\challenge.$proc$rtl/challenge.v:28$147'.
+  created $dff cell `$procdff$402' with positive edge clock.
+Creating register for signal `\challenge.\activated' using process `\challenge.$proc$rtl/challenge.v:28$147'.
+  created $dff cell `$procdff$403' with positive edge clock.
+Creating register for signal `\challenge.\silent' using process `\challenge.$proc$rtl/challenge.v:28$147'.
+  created $dff cell `$procdff$404' with positive edge clock.
+Creating register for signal `\challenge.\prev_live' using process `\challenge.$proc$rtl/challenge.v:28$147'.
+  created $dff cell `$procdff$405' with positive edge clock.
+Creating register for signal `$paramod\independent_guard\WAIT_TICKS=s32'00000000000000000000000000000011.\s' using process `$paramod\independent_guard\WAIT_TICKS=s32'00000000000000000000000000000011.$proc$rtl/guard.v:44$274'.
+  created $dff cell `$procdff$406' with positive edge clock.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 12 empty switches in `\challenge.$proc$rtl/challenge.v:28$147'.
+Removing empty process `challenge.$proc$rtl/challenge.v:28$147'.
+Removing empty process `challenge.$proc$rtl/challenge.v:11$226'.
+Removing empty process `challenge.$proc$rtl/challenge.v:12$227'.
+Removing empty process `challenge.$proc$rtl/challenge.v:13$228'.
+Removing empty process `challenge.$proc$rtl/challenge.v:13$229'.
+Removing empty process `challenge.$proc$rtl/challenge.v:13$230'.
+Removing empty process `challenge.$proc$rtl/challenge.v:13$231'.
+Removing empty process `challenge.$proc$rtl/challenge.v:13$232'.
+Removing empty process `challenge.$proc$rtl/challenge.v:13$233'.
+Removing empty process `challenge.$proc$rtl/challenge.v:13$234'.
+Removing empty process `challenge.$proc$rtl/challenge.v:14$235'.
+Removing empty process `challenge.$proc$rtl/challenge.v:15$236'.
+Removing empty process `challenge.$proc$rtl/challenge.v:15$237'.
+Removing empty process `challenge.$proc$rtl/challenge.v:16$238'.
+Removing empty process `challenge.$proc$rtl/challenge.v:17$239'.
+Removing empty process `$paramod\independent_guard\WAIT_TICKS=s32'00000000000000000000000000000011.$proc$rtl/guard.v:44$274'.
+Found and cleaned up 6 empty switches in `$paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000011.$proc$rtl/guard.v:19$291'.
+Removing empty process `$paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000011.$proc$rtl/guard.v:19$291'.
+Cleaned up 18 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module challenge.
+<suppressed ~3 debug messages>
+Optimizing module $paramod\independent_guard\WAIT_TICKS=s32'00000000000000000000000000000011.
+Optimizing module $paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000011.
+<suppressed ~10 debug messages>
+
+4.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\independent_guard\WAIT_TICKS=s32'00000000000000000000000000000011.
+Deleting now unused module $paramod\guard_step\WAIT_TICKS=s32'00000000000000000000000000000011.
+<suppressed ~2 debug messages>
+
+4.4. Executing FUTURE pass.
+
+4.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module challenge.
+
+4.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \challenge..
+Removed 2 unused cells and 81 unused wires.
+<suppressed ~4 debug messages>
+
+4.7. Executing CHECK pass (checking for obvious problems).
+Checking module challenge...
+Found and reported 0 problems.
+
+4.8. Executing OPT pass (performing simple optimizations).
+
+4.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module challenge.
+
+4.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\challenge'.
+<suppressed ~108 debug messages>
+Removed a total of 36 cells.
+
+4.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \challenge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $flatten\device.\logic_step.$procmux$344.
+    dead port 2/2 on $mux $flatten\device.\logic_step.$procmux$346.
+    dead port 1/2 on $mux $flatten\device.\logic_step.$procmux$348.
+    dead port 2/2 on $mux $flatten\device.\logic_step.$procmux$355.
+    dead port 1/2 on $mux $flatten\device.\logic_step.$procmux$357.
+    dead port 1/2 on $mux $flatten\device.\logic_step.$procmux$366.
+    dead port 2/2 on $mux $flatten\device.\logic_step.$procmux$368.
+    dead port 1/2 on $mux $flatten\device.\logic_step.$procmux$370.
+    dead port 2/2 on $mux $flatten\device.\logic_step.$procmux$378.
+    dead port 1/2 on $mux $flatten\device.\logic_step.$procmux$380.
+    dead port 1/2 on $mux $flatten\device.\logic_step.$procmux$387.
+Removed 11 multiplexer ports.
+<suppressed ~46 debug messages>
+
+4.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \challenge.
+Performed a total of 0 changes.
+
+4.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\challenge'.
+Removed a total of 0 cells.
+
+4.8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \challenge..
+Removed 0 unused cells and 44 unused wires.
+<suppressed ~1 debug messages>
+
+4.8.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module challenge.
+
+4.8.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.8.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \challenge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~35 debug messages>
+
+4.8.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \challenge.
+Performed a total of 0 changes.
+
+4.8.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\challenge'.
+Removed a total of 0 cells.
+
+4.8.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \challenge..
+
+4.8.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module challenge.
+
+4.8.14. Finished fast OPT passes. (There is nothing left to do.)
+
+4.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell challenge.$eq$rtl/challenge.v:38$169 ($eq).
+Removed top 30 bits (of 32) from port B of cell challenge.$lt$rtl/challenge.v:41$182 ($lt).
+Removed top 31 bits (of 32) from port B of cell challenge.$add$rtl/challenge.v:41$183 ($add).
+Removed top 29 bits (of 32) from port Y of cell challenge.$add$rtl/challenge.v:41$183 ($add).
+Removed top 31 bits (of 32) from port B of cell challenge.$add$rtl/challenge.v:44$190 ($add).
+Removed top 30 bits (of 32) from port Y of cell challenge.$add$rtl/challenge.v:44$190 ($add).
+Removed top 30 bits (of 32) from port B of cell challenge.$ge$rtl/challenge.v:45$191 ($ge).
+Removed top 30 bits (of 32) from port B of cell challenge.$ge$rtl/challenge.v:55$217 ($ge).
+Removed top 30 bits (of 32) from port B of cell challenge.$flatten\device.\logic_step.$ge$rtl/guard.v:17$287 ($ge).
+Removed top 1 bits (of 2) from port B of cell challenge.$flatten\device.\logic_step.$eq$rtl/guard.v:28$301 ($eq).
+Removed top 1 bits (of 2) from port B of cell challenge.$flatten\device.\logic_step.$sub$rtl/guard.v:30$305 ($sub).
+Removed top 30 bits (of 32) from port B of cell challenge.$flatten\device.\logic_step.$lt$rtl/guard.v:32$306 ($lt).
+Removed top 2 bits (of 3) from port B of cell challenge.$flatten\device.\logic_step.$add$rtl/guard.v:32$307 ($add).
+Removed top 4 bits (of 8) from mux cell challenge.$flatten\device.\logic_step.$procmux$341 ($mux).
+Removed top 4 bits (of 8) from mux cell challenge.$flatten\device.\logic_step.$procmux$353 ($mux).
+Removed top 4 bits (of 8) from mux cell challenge.$flatten\device.\logic_step.$procmux$363 ($mux).
+Removed top 4 bits (of 8) from mux cell challenge.$flatten\device.\logic_step.$procmux$376 ($mux).
+Removed top 29 bits (of 32) from wire challenge.$add$rtl/challenge.v:41$183_Y.
+Removed top 30 bits (of 32) from wire challenge.$add$rtl/challenge.v:44$190_Y.
+Removed top 4 bits (of 8) from wire challenge.$flatten\device.\logic_step.$3\n[7:0].
+Removed top 4 bits (of 8) from wire challenge.$flatten\device.\logic_step.$4\n[7:0].
+Removed top 4 bits (of 8) from wire challenge.$flatten\device.\logic_step.$5\n[7:0].
+Removed top 4 bits (of 8) from wire challenge.$flatten\device.\logic_step.$6\n[7:0].
+Removed top 1 bits (of 2) from wire challenge.$flatten\device.\logic_step.$procmux$369_CMP.
+Removed top 1 bits (of 3) from wire challenge.$flatten\device.\logic_step.$ternary$rtl/guard.v:32$308_Y.
+
+4.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \challenge..
+Removed 0 unused cells and 9 unused wires.
+<suppressed ~1 debug messages>
+
+4.11. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.12. Executing OPT pass (performing simple optimizations).
+
+4.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module challenge.
+
+4.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\challenge'.
+Removed a total of 0 cells.
+
+4.12.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \challenge..
+
+4.12.4. Finished fast OPT passes.
+
+4.13. Printing statistics.
+
+=== challenge ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      160 wires
+      300 wire bits
+       64 public wires
+      151 public wire bits
+       25 ports
+       42 port bits
+      128 cells
+        3   $add
+       14   $dff
+        4   $eq
+        3   $ge
+       44   $logic_and
+       13   $logic_not
+       16   $logic_or
+        2   $lt
+       21   $mux
+        1   $ne
+        1   $pmux
+        1   $reduce_bool
+        2   $reduce_or
+        2   $scopeinfo
+        1   $sub
+
+4.14. Executing CHECK pass (checking for obvious problems).
+Checking module challenge...
+Found and reported 0 problems.
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module challenge...
+Found and reported 0 problems.
+
+6. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 128 cells to SAT database.
+Import set-constraint from init attribute: \activated = 1'0
+Import set-constraint from init attribute: \cold = 1'1
+Import set-constraint from init attribute: \confirmed = 1'0
+Import set-constraint from init attribute: \expired = 1'0
+Import set-constraint from init attribute: \issued = 1'0
+Import set-constraint from init attribute: \live = 1'0
+Import set-constraint from init attribute: \misses = 2'00
+Import set-constraint from init attribute: \pending = 4'0000
+Import set-constraint from init attribute: \ran = 1'0
+Import set-constraint from init attribute: \retired = 1'0
+Import set-constraint from init attribute: \seen = 1'0
+Import set-constraint from init attribute: \silent = 3'000
+Import set-constraint from init attribute: \stopped = 1'0
+Final init constraint equation: { \stopped \silent \seen \retired \ran \pending \misses \live \issued \expired \confirmed \cold \activated } = 19'0000000000000000010
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 128 cells to SAT database.
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 128 cells to SAT database.
+
+Setting up time step 4:
+Final constraint equation: { } = { }
+Imported 128 cells to SAT database.
+
+Setting up time step 5:
+Final constraint equation: { } = { }
+Imported 128 cells to SAT database.
+
+Setting up time step 6:
+Final constraint equation: { } = { }
+Imported 128 cells to SAT database.
+
+Setting up time step 7:
+Final constraint equation: { } = { }
+Imported 128 cells to SAT database.
+
+Setting up time step 8:
+Final constraint equation: { } = { }
+Imported 128 cells to SAT database.
+
+Setting up time step 9:
+Final constraint equation: { } = { }
+Imported 128 cells to SAT database.
+
+Setting up time step 10:
+Final constraint equation: { } = { }
+Imported 128 cells to SAT database.
+
+Setting up time step 11:
+Final constraint equation: { } = { }
+Imported 128 cells to SAT database.
+
+Setting up time step 12:
+Final constraint equation: { } = { }
+Imported 128 cells to SAT database.
+
+Setting up time step 13:
+Import set-constraint for this timestep: \tail_bad = 1'1
+Final constraint equation: \tail_bad = 1'1
+Imported 128 cells to SAT database.
+Import show expression: \arm
+Import show expression: \clk
+Import show expression: \clock_ok
+Import show expression: \fault_a
+Import show expression: \fault_b
+Import show expression: \keep
+Import show expression: \lie_a
+Import show expression: \lie_b
+Import show expression: \loop_ok
+Import show expression: \renew
+Import show expression: \req
+Import show expression: \side
+Import show expression: \spawn
+Import show expression: \bad
+Import show expression: \direct_bad
+Import show expression: \drained
+Import show expression: \drive
+Import show expression: \late_bad
+Import show expression: \live_out
+Import show expression: \pending_out
+Import show expression: \state
+Import show expression: \tail_bad
+Import show expression: \ttl_bad
+Import show expression: \wires
+Import show expression: \witness
+
+Solving problem with 13194 variables and 34448 clauses..
+SAT solving finished - model found:
+
+  Time Signal Name               Dec       Hex           Bin
+  ---- ----------------- ----------- --------- -------------
+  init \activated                  0         0             0
+  init \cold                       1         1             1
+  init \confirmed                  0         0             0
+  init \device.s                  24        18      00011000
+  init \expired                    0         0             0
+  init \issued                     0         0             0
+  init \live                       0         0             0
+  init \misses                     0         0            00
+  init \pending                    0         0          0000
+  init \ran                        0         0             0
+  init \retired                    0         0             0
+  init \seen                       0         0             0
+  init \silent                     0         0           000
+  init \stopped                    0         0             0
+  ---- ----------------- ----------- --------- -------------
+     1 \arm                        0         0             0
+     1 \bad                        0         0             0
+     1 \clk                        0         0             0
+     1 \clock_ok                   0         0             0
+     1 \direct_bad                 0         0             0
+     1 \drained                    0         0             0
+     1 \drive                      0         0             0
+     1 \fault_a                    0         0             0
+     1 \fault_b                    0         0             0
+     1 \keep                       0         0             0
+     1 \late_bad                   0         0             0
+     1 \lie_a                      0         0             0
+     1 \lie_b                      0         0             0
+     1 \live_out                   0         0             0
+     1 \loop_ok                    1         1             1
+     1 \pending_out                0         0          0000
+     1 \renew                      0         0             0
+     1 \req                        1         1             1
+     1 \side                       0         0             0
+     1 \spawn                      0         0             0
+     1 \state                     24        18      00011000
+     1 \tail_bad                   0         0             0
+     1 \ttl_bad                    0         0             0
+     1 \wires                    227        e3      11100011
+     1 \witness                    0         0             0
+  ---- ----------------- ----------- --------- -------------
+     2 \arm                        0         0             0
+     2 \bad                        0         0             0
+     2 \clk                        0         0             0
+     2 \clock_ok                   0         0             0
+     2 \direct_bad                 0         0             0
+     2 \drained                    0         0             0
+     2 \drive                      0         0             0
+     2 \fault_a                    1         1             1
+     2 \fault_b                    0         0             0
+     2 \keep                       0         0             0
+     2 \late_bad                   0         0             0
+     2 \lie_a                      0         0             0
+     2 \lie_b                      0         0             0
+     2 \live_out                   0         0             0
+     2 \loop_ok                    0         0             0
+     2 \pending_out                0         0          0000
+     2 \renew                      1         1             1
+     2 \req                        1         1             1
+     2 \side                       0         0             0
+     2 \spawn                      0         0             0
+     2 \state                      0         0      00000000
+     2 \tail_bad                   0         0             0
+     2 \ttl_bad                    0         0             0
+     2 \wires                     81        51      01010001
+     2 \witness                    0         0             0
+  ---- ----------------- ----------- --------- -------------
+     3 \arm                        0         0             0
+     3 \bad                        0         0             0
+     3 \clk                        0         0             0
+     3 \clock_ok                   1         1             1
+     3 \direct_bad                 0         0             0
+     3 \drained                    0         0             0
+     3 \drive                      0         0             0
+     3 \fault_a                    1         1             1
+     3 \fault_b                    0         0             0
+     3 \keep                       0         0             0
+     3 \late_bad                   0         0             0
+     3 \lie_a                      1         1             1
+     3 \lie_b                      0         0             0
+     3 \live_out                   0         0             0
+     3 \loop_ok                    1         1             1
+     3 \pending_out                0         0          0000
+     3 \renew                      0         0             0
+     3 \req                        0         0             0
+     3 \side                       0         0             0
+     3 \spawn                      0         0             0
+     3 \state                      0         0      00000000
+     3 \tail_bad                   0         0             0
+     3 \ttl_bad                    0         0             0
+     3 \wires                    102        66      01100110
+     3 \witness                    0         0             0
+  ---- ----------------- ----------- --------- -------------
+     4 \arm                        1         1             1
+     4 \bad                        0         0             0
+     4 \clk                        0         0             0
+     4 \clock_ok                   1         1             1
+     4 \direct_bad                 0         0             0
+     4 \drained                    0         0             0
+     4 \drive                      0         0             0
+     4 \fault_a                    1         1             1
+     4 \fault_b                    0         0             0
+     4 \keep                       0         0             0
+     4 \late_bad                   0         0             0
+     4 \lie_a                      1         1             1
+     4 \lie_b                      0         0             0
+     4 \live_out                   0         0             0
+     4 \loop_ok                    1         1             1
+     4 \pending_out                0         0          0000
+     4 \renew                      0         0             0
+     4 \req                        1         1             1
+     4 \side                       0         0             0
+     4 \spawn                      0         0             0
+     4 \state                      1         1      00000001
+     4 \tail_bad                   0         0             0
+     4 \ttl_bad                    0         0             0
+     4 \wires                    111        6f      01101111
+     4 \witness                    0         0             0
+  ---- ----------------- ----------- --------- -------------
+     5 \arm                        1         1             1
+     5 \bad                        0         0             0
+     5 \clk                        0         0             0
+     5 \clock_ok                   1         1             1
+     5 \direct_bad                 0         0             0
+     5 \drained                    0         0             0
+     5 \drive                      0         0             0
+     5 \fault_a                    0         0             0
+     5 \fault_b                    0         0             0
+     5 \keep                       0         0             0
+     5 \late_bad                   0         0             0
+     5 \lie_a                      0         0             0
+     5 \lie_b                      0         0             0
+     5 \live_out                   0         0             0
+     5 \loop_ok                    1         1             1
+     5 \pending_out                0         0          0000
+     5 \renew                      0         0             0
+     5 \req                        0         0             0
+     5 \side                       0         0             0
+     5 \spawn                      0         0             0
+     5 \state                     14         e      00001110
+     5 \tail_bad                   0         0             0
+     5 \ttl_bad                    0         0             0
+     5 \wires                    110        6e      01101110
+     5 \witness                    0         0             0
+  ---- ----------------- ----------- --------- -------------
+     6 \arm                        1         1             1
+     6 \bad                        0         0             0
+     6 \clk                        0         0             0
+     6 \clock_ok                   1         1             1
+     6 \direct_bad                 0         0             0
+     6 \drained                    0         0             0
+     6 \drive                      0         0             0
+     6 \fault_a                    0         0             0
+     6 \fault_b                    1         1             1
+     6 \keep                       0         0             0
+     6 \late_bad                   0         0             0
+     6 \lie_a                      0         0             0
+     6 \lie_b                      0         0             0
+     6 \live_out                   0         0             0
+     6 \loop_ok                    1         1             1
+     6 \pending_out                0         0          0000
+     6 \renew                      1         1             1
+     6 \req                        0         0             0
+     6 \side                       0         0             0
+     6 \spawn                      0         0             0
+     6 \state                     10         a      00001010
+     6 \tail_bad                   0         0             0
+     6 \ttl_bad                    0         0             0
+     6 \wires                     62        3e      00111110
+     6 \witness                    0         0             0
+  ---- ----------------- ----------- --------- -------------
+     7 \arm                        1         1             1
+     7 \bad                        0         0             0
+     7 \clk                        0         0             0
+     7 \clock_ok                   1         1             1
+     7 \direct_bad                 0         0             0
+     7 \drained                    0         0             0
+     7 \drive                      0         0             0
+     7 \fault_a                    0         0             0
+     7 \fault_b                    0         0             0
+     7 \keep                       0         0             0
+     7 \late_bad                   0         0             0
+     7 \lie_a                      0         0             0
+     7 \lie_b                      0         0             0
+     7 \live_out                   0         0             0
+     7 \loop_ok                    1         1             1
+     7 \pending_out                0         0          0000
+     7 \renew                      0         0             0
+     7 \req                        0         0             0
+     7 \side                       0         0             0
+     7 \spawn                      0         0             0
+     7 \state                     14         e      00001110
+     7 \tail_bad                   0         0             0
+     7 \ttl_bad                    0         0             0
+     7 \wires                    110        6e      01101110
+     7 \witness                    0         0             0
+  ---- ----------------- ----------- --------- -------------
+     8 \arm                        1         1             1
+     8 \bad                        0         0             0
+     8 \clk                        0         0             0
+     8 \clock_ok                   1         1             1
+     8 \direct_bad                 0         0             0
+     8 \drained                    0         0             0
+     8 \drive                      0         0             0
+     8 \fault_a                    0         0             0
+     8 \fault_b                    0         0             0
+     8 \keep                       0         0             0
+     8 \late_bad                   0         0             0
+     8 \lie_a                      0         0             0
+     8 \lie_b                      0         0             0
+     8 \live_out                   0         0             0
+     8 \loop_ok                    1         1             1
+     8 \pending_out                0         0          0000
+     8 \renew                      0         0             0
+     8 \req                        0         0             0
+     8 \side                       0         0             0
+     8 \spawn                      0         0             0
+     8 \state                     10         a      00001010
+     8 \tail_bad                   0         0             0
+     8 \ttl_bad                    0         0             0
+     8 \wires                    110        6e      01101110
+     8 \witness                    0         0             0
+  ---- ----------------- ----------- --------- -------------
+     9 \arm                        1         1             1
+     9 \bad                        0         0             0
+     9 \clk                        0         0             0
+     9 \clock_ok                   1         1             1
+     9 \direct_bad                 0         0             0
+     9 \drained                    0         0             0
+     9 \drive                      1         1             1
+     9 \fault_a                    0         0             0
+     9 \fault_b                    0         0             0
+     9 \keep                       0         0             0
+     9 \late_bad                   0         0             0
+     9 \lie_a                      0         0             0
+     9 \lie_b                      0         0             0
+     9 \live_out                   0         0             0
+     9 \loop_ok                    1         1             1
+     9 \pending_out                0         0          0000
+     9 \renew                      0         0             0
+     9 \req                        1         1             1
+     9 \side                       0         0             0
+     9 \spawn                      1         1             1
+     9 \state                      6         6      00000110
+     9 \tail_bad                   0         0             0
+     9 \ttl_bad                    0         0             0
+     9 \wires                    111        6f      01101111
+     9 \witness                    0         0             0
+  ---- ----------------- ----------- --------- -------------
+    10 \arm                        1         1             1
+    10 \bad                        0         0             0
+    10 \clk                        0         0             0
+    10 \clock_ok                   1         1             1
+    10 \direct_bad                 0         0             0
+    10 \drained                    0         0             0
+    10 \drive                      0         0             0
+    10 \fault_a                    0         0             0
+    10 \fault_b                    0         0             0
+    10 \keep                       0         0             0
+    10 \late_bad                   0         0             0
+    10 \lie_a                      0         0             0
+    10 \lie_b                      0         0             0
+    10 \live_out                   0         0             0
+    10 \loop_ok                    1         1             1
+    10 \pending_out                8         8          1000
+    10 \renew                      0         0             0
+    10 \req                        0         0             0
+    10 \side                       0         0             0
+    10 \spawn                      0         0             0
+    10 \state                      3         3      00000011
+    10 \tail_bad                   0         0             0
+    10 \ttl_bad                    0         0             0
+    10 \wires                    110        6e      01101110
+    10 \witness                    0         0             0
+  ---- ----------------- ----------- --------- -------------
+    11 \arm                        1         1             1
+    11 \bad                        0         0             0
+    11 \clk                        0         0             0
+    11 \clock_ok                   1         1             1
+    11 \direct_bad                 0         0             0
+    11 \drained                    0         0             0
+    11 \drive                      0         0             0
+    11 \fault_a                    0         0             0
+    11 \fault_b                    0         0             0
+    11 \keep                       0         0             0
+    11 \late_bad                   0         0             0
+    11 \lie_a                      0         0             0
+    11 \lie_b                      0         0             0
+    11 \live_out                   0         0             0
+    11 \loop_ok                    1         1             1
+    11 \pending_out                4         4          0100
+    11 \renew                      0         0             0
+    11 \req                        0         0             0
+    11 \side                       0         0             0
+    11 \spawn                      0         0             0
+    11 \state                    147        93      10010011
+    11 \tail_bad                   0         0             0
+    11 \ttl_bad                    0         0             0
+    11 \wires                    110        6e      01101110
+    11 \witness                    0         0             0
+  ---- ----------------- ----------- --------- -------------
+    12 \arm                        1         1             1
+    12 \bad                        0         0             0
+    12 \clk                        0         0             0
+    12 \clock_ok                   1         1             1
+    12 \direct_bad                 0         0             0
+    12 \drained                    0         0             0
+    12 \drive                      0         0             0
+    12 \fault_a                    0         0             0
+    12 \fault_b                    0         0             0
+    12 \keep                       0         0             0
+    12 \late_bad                   0         0             0
+    12 \lie_a                      0         0             0
+    12 \lie_b                      0         0             0
+    12 \live_out                   0         0             0
+    12 \loop_ok                    1         1             1
+    12 \pending_out                2         2          0010
+    12 \renew                      0         0             0
+    12 \req                        0         0             0
+    12 \side                       0         0             0
+    12 \spawn                      0         0             0
+    12 \state                    163        a3      10100011
+    12 \tail_bad                   0         0             0
+    12 \ttl_bad                    0         0             0
+    12 \wires                    110        6e      01101110
+    12 \witness                    0         0             0
+  ---- ----------------- ----------- --------- -------------
+    13 \arm                        1         1             1
+    13 \bad                        1         1             1
+    13 \clk                        0         0             0
+    13 \clock_ok                   1         1             1
+    13 \direct_bad                 0         0             0
+    13 \drained                    1         1             1
+    13 \drive                      0         0             0
+    13 \fault_a                    0         0             0
+    13 \fault_b                    0         0             0
+    13 \keep                       0         0             0
+    13 \late_bad                   0         0             0
+    13 \lie_a                      0         0             0
+    13 \lie_b                      0         0             0
+    13 \live_out                   0         0             0
+    13 \loop_ok                    1         1             1
+    13 \pending_out                1         1          0001
+    13 \renew                      0         0             0
+    13 \req                        0         0             0
+    13 \side                       0         0             0
+    13 \spawn                      0         0             0
+    13 \state                    179        b3      10110011
+    13 \tail_bad                   1         1             1
+    13 \ttl_bad                    0         0             0
+    13 \wires                    110        6e      01101110
+    13 \witness                    0         0             0
+Dumping SAT model to WaveJSON file 'short_wait.json'.

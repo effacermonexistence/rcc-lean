@@ -1,0 +1,57 @@
+step Executing JSON backend
+sequential Executing JSON backend
+safety Induction step proven: SUCCESS!
+lag_compensated Induction step proven: SUCCESS!
+productive SAT solving finished - model found
+short_wait SAT solving finished - model found
+stale_reading SAT solving finished - model found
+second_path SAT solving finished - model found
+two_blind SAT solving finished - model found
+self_renewal SAT solving finished - model found
+quorum
+too_soon
+pair_blocks
+useful
+{'quorum': 'inductive', 'too_soon': {'quiet': 6, 'drained': 1, 'live_out': 1, 'pending_out': 0, 'unsafe_ack': 1}, 'pair_blocks': {'quiet': 3, 'drained': 0, 'live_out': 0, 'pending_out': 0, 'missed': 1}, 'useful': {'quiet': 6, 'drained': 1, 'live_out': 0, 'pending_out': 0, 'useful': 1}}
+PASS: fresh formal and arithmetic run
+Recorded normal-sample
+Recorded normal-ticket
+Recorded stop-sample
+Recorded stop-ticket
+Recorded pulse-sample
+Recorded pulse-ticket
+Recorded watchdog-sample
+Recorded watchdog-ticket
+Recorded lost_lease-sample
+Recorded lost_lease-ticket
+Recorded actor_exit-sample
+Recorded actor_exit-ticket
+Recorded exit_still_renewed-sample
+Recorded exit_still_renewed-ticket
+Recorded busy-sample
+Recorded busy-ticket
+Recorded alternating-sample
+Recorded alternating-ticket
+Recorded late-sample
+Recorded late-ticket
+Recorded normal-sample
+Recorded normal-ticket
+Recorded stop-sample
+Recorded stop-ticket
+Recorded pulse-sample
+Recorded pulse-ticket
+Recorded watchdog-sample
+Recorded watchdog-ticket
+Recorded lost_lease-sample
+Recorded lost_lease-ticket
+Recorded actor_exit-sample
+Recorded actor_exit-ticket
+Recorded exit_still_renewed-sample
+Recorded exit_still_renewed-ticket
+Recorded busy-sample
+Recorded busy-ticket
+Recorded alternating-sample
+Recorded alternating-ticket
+Recorded late-sample
+Recorded late-ticket
+PASS: fresh device readback and logical results matched the frozen capture

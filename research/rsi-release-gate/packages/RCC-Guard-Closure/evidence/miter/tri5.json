@@ -1,0 +1,2149 @@
+{
+  "creator": "Yosys 0.60 (git sha1 5bafeb77d, ccache clang++ 18.1.3 -O3 -flto -flto)",
+  "modules": {
+    "triplet": {
+      "attributes": {
+        "src": "rtl/feedback.v:4.1-9.10",
+        "top": "00000000000000000000000000000001",
+        "hdlname": "triplet"
+      },
+      "parameter_default_values": {
+        "WAIT_TICKS": "00000000000000000000000000000101"
+      },
+      "ports": {
+        "clk": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "authority": {
+          "direction": "input",
+          "bits": [ 3, 4, 5, 6, 7 ]
+        },
+        "cold": {
+          "direction": "input",
+          "bits": [ 8 ]
+        },
+        "quiet": {
+          "direction": "input",
+          "bits": [ 9, 10, 11 ]
+        },
+        "drive": {
+          "direction": "output",
+          "bits": [ 12 ]
+        },
+        "drained": {
+          "direction": "output",
+          "bits": [ 13 ]
+        },
+        "state": {
+          "direction": "output",
+          "bits": [ 14, 15, 16, 17, 18, 19, 20, 21 ]
+        }
+      },
+      "cells": {
+        "$auto$ff.cc:337:slice$348": {
+          "hide_name": 1,
+          "type": "$_SDFF_PP0_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:44.5-44.37"
+          },
+          "port_directions": {
+            "C": "input",
+            "D": "input",
+            "Q": "output",
+            "R": "input"
+          },
+          "connections": {
+            "C": [ 2 ],
+            "D": [ 22 ],
+            "Q": [ 14 ],
+            "R": [ 8 ]
+          }
+        },
+        "$auto$ff.cc:337:slice$349": {
+          "hide_name": 1,
+          "type": "$_SDFF_PP0_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:44.5-44.37"
+          },
+          "port_directions": {
+            "C": "input",
+            "D": "input",
+            "Q": "output",
+            "R": "input"
+          },
+          "connections": {
+            "C": [ 2 ],
+            "D": [ 23 ],
+            "Q": [ 15 ],
+            "R": [ 8 ]
+          }
+        },
+        "$auto$ff.cc:337:slice$350": {
+          "hide_name": 1,
+          "type": "$_SDFF_PP0_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:44.5-44.37"
+          },
+          "port_directions": {
+            "C": "input",
+            "D": "input",
+            "Q": "output",
+            "R": "input"
+          },
+          "connections": {
+            "C": [ 2 ],
+            "D": [ 24 ],
+            "Q": [ 16 ],
+            "R": [ 8 ]
+          }
+        },
+        "$auto$ff.cc:337:slice$351": {
+          "hide_name": 1,
+          "type": "$_SDFF_PP0_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:44.5-44.37"
+          },
+          "port_directions": {
+            "C": "input",
+            "D": "input",
+            "Q": "output",
+            "R": "input"
+          },
+          "connections": {
+            "C": [ 2 ],
+            "D": [ 25 ],
+            "Q": [ 17 ],
+            "R": [ 8 ]
+          }
+        },
+        "$auto$ff.cc:337:slice$352": {
+          "hide_name": 1,
+          "type": "$_SDFF_PP0_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:44.5-44.37"
+          },
+          "port_directions": {
+            "C": "input",
+            "D": "input",
+            "Q": "output",
+            "R": "input"
+          },
+          "connections": {
+            "C": [ 2 ],
+            "D": [ 26 ],
+            "Q": [ 21 ],
+            "R": [ 8 ]
+          }
+        },
+        "$auto$ff.cc:337:slice$360": {
+          "hide_name": 1,
+          "type": "$_SDFFE_PP0P_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:44.5-44.37"
+          },
+          "port_directions": {
+            "C": "input",
+            "D": "input",
+            "E": "input",
+            "Q": "output",
+            "R": "input"
+          },
+          "connections": {
+            "C": [ 2 ],
+            "D": [ 27 ],
+            "E": [ 28 ],
+            "Q": [ 18 ],
+            "R": [ 8 ]
+          }
+        },
+        "$auto$ff.cc:337:slice$361": {
+          "hide_name": 1,
+          "type": "$_SDFFE_PP0P_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:44.5-44.37"
+          },
+          "port_directions": {
+            "C": "input",
+            "D": "input",
+            "E": "input",
+            "Q": "output",
+            "R": "input"
+          },
+          "connections": {
+            "C": [ 2 ],
+            "D": [ 29 ],
+            "E": [ 28 ],
+            "Q": [ 19 ],
+            "R": [ 8 ]
+          }
+        },
+        "$auto$ff.cc:337:slice$362": {
+          "hide_name": 1,
+          "type": "$_SDFFE_PP0P_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:44.5-44.37"
+          },
+          "port_directions": {
+            "C": "input",
+            "D": "input",
+            "E": "input",
+            "Q": "output",
+            "R": "input"
+          },
+          "connections": {
+            "C": [ 2 ],
+            "D": [ 30 ],
+            "E": [ 28 ],
+            "Q": [ 20 ],
+            "R": [ 8 ]
+          }
+        },
+        "$auto$opt_expr.cc:617:replace_const_cells$590": {
+          "hide_name": 1,
+          "type": "$_NOT_",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 18 ],
+            "Y": [ 31 ]
+          }
+        },
+        "$auto$opt_expr.cc:617:replace_const_cells$592": {
+          "hide_name": 1,
+          "type": "$_NOT_",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 17 ],
+            "Y": [ 32 ]
+          }
+        },
+        "$auto$opt_expr.cc:617:replace_const_cells$594": {
+          "hide_name": 1,
+          "type": "$_NOT_",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 16 ],
+            "Y": [ 33 ]
+          }
+        },
+        "$auto$opt_expr.cc:617:replace_const_cells$600": {
+          "hide_name": 1,
+          "type": "$_NOT_",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 15 ],
+            "Y": [ 34 ]
+          }
+        },
+        "$auto$opt_expr.cc:617:replace_const_cells$604": {
+          "hide_name": 1,
+          "type": "$_NOT_",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 14 ],
+            "Y": [ 35 ]
+          }
+        },
+        "$auto$simplemap.cc:106:simplemap_bitop$339": {
+          "hide_name": 1,
+          "type": "$_OR_",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 36 ],
+            "B": [ 37 ],
+            "Y": [ 38 ]
+          }
+        },
+        "$auto$simplemap.cc:106:simplemap_bitop$452": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:31.16-31.16|rtl/guard.v:22.13-33.20|/share/techmap.v:593.44-593.84"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 31 ],
+            "B": [ 39 ],
+            "Y": [ 40 ]
+          }
+        },
+        "$auto$simplemap.cc:106:simplemap_bitop$453": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:31.16-31.16|rtl/guard.v:22.13-33.20|/share/techmap.v:593.44-593.84"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 41 ],
+            "B": [ 39 ],
+            "Y": [ 42 ]
+          }
+        },
+        "$auto$simplemap.cc:106:simplemap_bitop$454": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:31.16-31.16|rtl/guard.v:22.13-33.20|/share/techmap.v:593.44-593.84"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 43 ],
+            "B": [ 39 ],
+            "Y": [ 44 ]
+          }
+        },
+        "$auto$simplemap.cc:106:simplemap_bitop$455": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:31.16-31.16|rtl/guard.v:22.13-33.20|/share/techmap.v:593.44-593.84"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 45 ],
+            "B": [ 39 ],
+            "Y": [ 46 ]
+          }
+        },
+        "$auto$simplemap.cc:106:simplemap_bitop$456": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:31.16-31.16|rtl/guard.v:22.13-33.20|/share/techmap.v:593.44-593.84"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 47 ],
+            "B": [ 48 ],
+            "Y": [ 49 ]
+          }
+        },
+        "$auto$simplemap.cc:106:simplemap_bitop$458": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:31.16-31.16|rtl/guard.v:22.13-33.20|/share/techmap.v:593.44-593.84"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 50 ],
+            "B": [ 48 ],
+            "Y": [ 51 ]
+          }
+        },
+        "$auto$simplemap.cc:106:simplemap_bitop$459": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:31.16-31.16|rtl/guard.v:22.13-33.20|/share/techmap.v:593.44-593.84"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 52 ],
+            "B": [ 48 ],
+            "Y": [ 53 ]
+          }
+        },
+        "$auto$simplemap.cc:106:simplemap_bitop$511": {
+          "hide_name": 1,
+          "type": "$_XOR_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:32.43-32.51|/share/techmap.v:296.13-296.25"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 19 ],
+            "B": [ 18 ],
+            "Y": [ 41 ]
+          }
+        },
+        "$auto$simplemap.cc:106:simplemap_bitop$512": {
+          "hide_name": 1,
+          "type": "$_XOR_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:32.43-32.51|/share/techmap.v:296.13-296.25"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 20 ],
+            "B": [ 54 ],
+            "Y": [ 43 ]
+          }
+        },
+        "$auto$simplemap.cc:106:simplemap_bitop$530": {
+          "hide_name": 1,
+          "type": "$_XOR_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:30.30-30.38|/share/techmap.v:296.13-296.25"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 32 ],
+            "B": [ 16 ],
+            "Y": [ 55 ]
+          }
+        },
+        "$auto$simplemap.cc:106:simplemap_bitop$534": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:30.30-30.38|/share/techmap.v:293.27-293.63|/share/techmap.v:240.19-240.41"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 32 ],
+            "B": [ 16 ],
+            "Y": [ 56 ]
+          }
+        },
+        "$auto$simplemap.cc:106:simplemap_bitop$550": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:32.43-32.51|/share/techmap.v:293.27-293.63|/share/techmap.v:240.19-240.41"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 19 ],
+            "B": [ 18 ],
+            "Y": [ 54 ]
+          }
+        },
+        "$auto$simplemap.cc:106:simplemap_bitop$568": {
+          "hide_name": 1,
+          "type": "$_OR_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:17.38-17.53|/share/techmap.v:293.27-293.63|/share/techmap.v:240.12-240.41"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 19 ],
+            "B": [ 57 ],
+            "Y": [ 58 ]
+          }
+        },
+        "$auto$simplemap.cc:106:simplemap_bitop$570": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:17.38-17.53|/share/techmap.v:293.27-293.63|/share/techmap.v:248.19-248.41"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 20 ],
+            "B": [ 58 ],
+            "Y": [ 59 ]
+          }
+        },
+        "$auto$simplemap.cc:106:simplemap_bitop$571": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:17.38-17.53|/share/techmap.v:293.27-293.63|/share/techmap.v:240.19-240.41"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 60 ],
+            "B": [ 18 ],
+            "Y": [ 57 ]
+          }
+        },
+        "$auto$simplemap.cc:157:simplemap_reduce$337": {
+          "hide_name": 1,
+          "type": "$_OR_",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 61 ],
+            "B": [ 37 ],
+            "Y": [ 62 ]
+          }
+        },
+        "$auto$simplemap.cc:157:simplemap_reduce$343": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:17.38-17.53"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 57 ],
+            "B": [ 20 ],
+            "Y": [ 37 ]
+          }
+        },
+        "$auto$simplemap.cc:157:simplemap_reduce$359": {
+          "hide_name": 1,
+          "type": "$_OR_",
+          "parameters": {
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 63 ],
+            "B": [ 36 ],
+            "Y": [ 28 ]
+          }
+        },
+        "$auto$simplemap.cc:157:simplemap_reduce$377": {
+          "hide_name": 1,
+          "type": "$_OR_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:15.28-15.35"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 14 ],
+            "B": [ 34 ],
+            "Y": [ 64 ]
+          }
+        },
+        "$auto$simplemap.cc:157:simplemap_reduce$382": {
+          "hide_name": 1,
+          "type": "$_OR_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:15.39-15.45"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 16 ],
+            "B": [ 17 ],
+            "Y": [ 65 ]
+          }
+        },
+        "$auto$simplemap.cc:157:simplemap_reduce$392": {
+          "hide_name": 1,
+          "type": "$_OR_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:17.27-17.34"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 35 ],
+            "B": [ 34 ],
+            "Y": [ 63 ]
+          }
+        },
+        "$auto$simplemap.cc:157:simplemap_reduce$409": {
+          "hide_name": 1,
+          "type": "$_OR_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:25.45-25.52"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 35 ],
+            "B": [ 15 ],
+            "Y": [ 66 ]
+          }
+        },
+        "$auto$simplemap.cc:157:simplemap_reduce$465": {
+          "hide_name": 1,
+          "type": "$_OR_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:31.16-31.16|rtl/guard.v:22.13-33.20|/share/techmap.v:601.20-601.31"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 39 ],
+            "B": [ 49 ],
+            "Y": [ 67 ]
+          }
+        },
+        "$auto$simplemap.cc:157:simplemap_reduce$467": {
+          "hide_name": 1,
+          "type": "$_OR_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:31.16-31.16|rtl/guard.v:22.13-33.20|/share/techmap.v:601.20-601.31"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 39 ],
+            "B": [ 48 ],
+            "Y": [ 68 ]
+          }
+        },
+        "$auto$simplemap.cc:227:simplemap_lognot$368": {
+          "hide_name": 1,
+          "type": "$_NOT_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:13.33-13.38"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 8 ],
+            "Y": [ 69 ]
+          }
+        },
+        "$auto$simplemap.cc:227:simplemap_lognot$379": {
+          "hide_name": 1,
+          "type": "$_NOT_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:15.28-15.35"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 64 ],
+            "Y": [ 48 ]
+          }
+        },
+        "$auto$simplemap.cc:227:simplemap_lognot$394": {
+          "hide_name": 1,
+          "type": "$_NOT_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:17.27-17.34"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 63 ],
+            "Y": [ 39 ]
+          }
+        },
+        "$auto$simplemap.cc:227:simplemap_lognot$400": {
+          "hide_name": 1,
+          "type": "$_NOT_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:24.40-24.45"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 6 ],
+            "Y": [ 70 ]
+          }
+        },
+        "$auto$simplemap.cc:227:simplemap_lognot$411": {
+          "hide_name": 1,
+          "type": "$_NOT_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:25.45-25.52"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 66 ],
+            "Y": [ 71 ]
+          }
+        },
+        "$auto$simplemap.cc:227:simplemap_lognot$414": {
+          "hide_name": 1,
+          "type": "$_NOT_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:28.20-28.28"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 72 ],
+            "Y": [ 73 ]
+          }
+        },
+        "$auto$simplemap.cc:227:simplemap_lognot$415": {
+          "hide_name": 1,
+          "type": "$_NOT_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:28.43-28.48"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 7 ],
+            "Y": [ 74 ]
+          }
+        },
+        "$auto$simplemap.cc:256:simplemap_logbin$363": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/feedback.v:7.13-7.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 9 ],
+            "B": [ 10 ],
+            "Y": [ 75 ]
+          }
+        },
+        "$auto$simplemap.cc:256:simplemap_logbin$364": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/feedback.v:7.39-7.59"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 10 ],
+            "B": [ 11 ],
+            "Y": [ 76 ]
+          }
+        },
+        "$auto$simplemap.cc:256:simplemap_logbin$365": {
+          "hide_name": 1,
+          "type": "$_OR_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/feedback.v:7.12-7.60"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 75 ],
+            "B": [ 76 ],
+            "Y": [ 77 ]
+          }
+        },
+        "$auto$simplemap.cc:256:simplemap_logbin$366": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/feedback.v:7.65-7.85"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 9 ],
+            "B": [ 11 ],
+            "Y": [ 78 ]
+          }
+        },
+        "$auto$simplemap.cc:256:simplemap_logbin$367": {
+          "hide_name": 1,
+          "type": "$_OR_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/feedback.v:7.12-7.86"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 77 ],
+            "B": [ 78 ],
+            "Y": [ 45 ]
+          }
+        },
+        "$auto$simplemap.cc:256:simplemap_logbin$369": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:13.17-13.38"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 79 ],
+            "B": [ 69 ],
+            "Y": [ 80 ]
+          }
+        },
+        "$auto$simplemap.cc:256:simplemap_logbin$380": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:15.18-15.35"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 80 ],
+            "B": [ 48 ],
+            "Y": [ 81 ]
+          }
+        },
+        "$auto$simplemap.cc:256:simplemap_logbin$383": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:15.18-15.45"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 81 ],
+            "B": [ 65 ],
+            "Y": [ 72 ]
+          }
+        },
+        "$auto$simplemap.cc:256:simplemap_logbin$384": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:16.16-16.31"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 72 ],
+            "B": [ 3 ],
+            "Y": [ 12 ]
+          }
+        },
+        "$auto$simplemap.cc:256:simplemap_logbin$395": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:17.18-17.34"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 69 ],
+            "B": [ 39 ],
+            "Y": [ 82 ]
+          }
+        },
+        "$auto$simplemap.cc:256:simplemap_logbin$396": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:17.18-17.53"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 82 ],
+            "B": [ 62 ],
+            "Y": [ 83 ]
+          }
+        },
+        "$auto$simplemap.cc:256:simplemap_logbin$397": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:17.18-17.61"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 83 ],
+            "B": [ 21 ],
+            "Y": [ 84 ]
+          }
+        },
+        "$auto$simplemap.cc:256:simplemap_logbin$398": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:17.18-17.70"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 84 ],
+            "B": [ 45 ],
+            "Y": [ 13 ]
+          }
+        },
+        "$auto$simplemap.cc:256:simplemap_logbin$399": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:24.21-24.36"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 80 ],
+            "B": [ 45 ],
+            "Y": [ 85 ]
+          }
+        },
+        "$auto$simplemap.cc:256:simplemap_logbin$401": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:24.21-24.45"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 85 ],
+            "B": [ 70 ],
+            "Y": [ 86 ]
+          }
+        },
+        "$auto$simplemap.cc:256:simplemap_logbin$412": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:25.26-25.52"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 85 ],
+            "B": [ 71 ],
+            "Y": [ 87 ]
+          }
+        },
+        "$auto$simplemap.cc:256:simplemap_logbin$413": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:25.26-25.60"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 87 ],
+            "B": [ 6 ],
+            "Y": [ 88 ]
+          }
+        },
+        "$auto$simplemap.cc:256:simplemap_logbin$416": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:28.33-28.48"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 56 ],
+            "B": [ 74 ],
+            "Y": [ 89 ]
+          }
+        },
+        "$auto$simplemap.cc:256:simplemap_logbin$417": {
+          "hide_name": 1,
+          "type": "$_OR_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:28.20-28.49"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 73 ],
+            "B": [ 89 ],
+            "Y": [ 47 ]
+          }
+        },
+        "$auto$simplemap.cc:256:simplemap_logbin$437": {
+          "hide_name": 1,
+          "type": "$_AND_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:13.17-13.29"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4 ],
+            "B": [ 5 ],
+            "Y": [ 79 ]
+          }
+        },
+        "$auto$simplemap.cc:298:simplemap_mux$418": {
+          "hide_name": 1,
+          "type": "$_MUX_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:29.25-29.29|rtl/guard.v:29.22-30.45"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 33 ],
+            "B": [ "1" ],
+            "S": [ 7 ],
+            "Y": [ 90 ]
+          }
+        },
+        "$auto$simplemap.cc:298:simplemap_mux$419": {
+          "hide_name": 1,
+          "type": "$_MUX_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:29.25-29.29|rtl/guard.v:29.22-30.45"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 55 ],
+            "B": [ "1" ],
+            "S": [ 7 ],
+            "Y": [ 91 ]
+          }
+        },
+        "$auto$simplemap.cc:298:simplemap_mux$421": {
+          "hide_name": 1,
+          "type": "$_MUX_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:28.20-28.49|rtl/guard.v:28.17-30.45"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 90 ],
+            "B": [ "0" ],
+            "S": [ 47 ],
+            "Y": [ 50 ]
+          }
+        },
+        "$auto$simplemap.cc:298:simplemap_mux$422": {
+          "hide_name": 1,
+          "type": "$_MUX_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:28.20-28.49|rtl/guard.v:28.17-30.45"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 91 ],
+            "B": [ "0" ],
+            "S": [ 47 ],
+            "Y": [ 52 ]
+          }
+        },
+        "$auto$simplemap.cc:298:simplemap_mux$424": {
+          "hide_name": 1,
+          "type": "$_MUX_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:24.21-24.45|rtl/guard.v:24.17-25.81"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 88 ],
+            "B": [ "0" ],
+            "S": [ 86 ],
+            "Y": [ 92 ]
+          }
+        },
+        "$auto$simplemap.cc:298:simplemap_mux$440": {
+          "hide_name": 1,
+          "type": "$_MUX_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:31.16-31.16|rtl/guard.v:22.13-33.20|/share/techmap.v:605.13-605.25"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 86 ],
+            "B": [ 67 ],
+            "S": [ 68 ],
+            "Y": [ 22 ]
+          }
+        },
+        "$auto$simplemap.cc:298:simplemap_mux$441": {
+          "hide_name": 1,
+          "type": "$_MUX_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:31.16-31.16|rtl/guard.v:22.13-33.20|/share/techmap.v:605.13-605.25"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 92 ],
+            "B": [ 68 ],
+            "S": [ 68 ],
+            "Y": [ 23 ]
+          }
+        },
+        "$auto$simplemap.cc:298:simplemap_mux$442": {
+          "hide_name": 1,
+          "type": "$_MUX_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:31.16-31.16|rtl/guard.v:22.13-33.20|/share/techmap.v:605.13-605.25"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 92 ],
+            "B": [ 51 ],
+            "S": [ 68 ],
+            "Y": [ 24 ]
+          }
+        },
+        "$auto$simplemap.cc:298:simplemap_mux$443": {
+          "hide_name": 1,
+          "type": "$_MUX_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:31.16-31.16|rtl/guard.v:22.13-33.20|/share/techmap.v:605.13-605.25"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 92 ],
+            "B": [ 53 ],
+            "S": [ 68 ],
+            "Y": [ 25 ]
+          }
+        },
+        "$auto$simplemap.cc:298:simplemap_mux$444": {
+          "hide_name": 1,
+          "type": "$_MUX_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:31.16-31.16|rtl/guard.v:22.13-33.20|/share/techmap.v:605.13-605.25"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0" ],
+            "B": [ 40 ],
+            "S": [ 68 ],
+            "Y": [ 27 ]
+          }
+        },
+        "$auto$simplemap.cc:298:simplemap_mux$445": {
+          "hide_name": 1,
+          "type": "$_MUX_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:31.16-31.16|rtl/guard.v:22.13-33.20|/share/techmap.v:605.13-605.25"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0" ],
+            "B": [ 42 ],
+            "S": [ 68 ],
+            "Y": [ 29 ]
+          }
+        },
+        "$auto$simplemap.cc:298:simplemap_mux$446": {
+          "hide_name": 1,
+          "type": "$_MUX_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:31.16-31.16|rtl/guard.v:22.13-33.20|/share/techmap.v:605.13-605.25"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0" ],
+            "B": [ 44 ],
+            "S": [ 68 ],
+            "Y": [ 30 ]
+          }
+        },
+        "$auto$simplemap.cc:298:simplemap_mux$447": {
+          "hide_name": 1,
+          "type": "$_MUX_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:31.16-31.16|rtl/guard.v:22.13-33.20|/share/techmap.v:605.13-605.25"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0" ],
+            "B": [ 46 ],
+            "S": [ 68 ],
+            "Y": [ 26 ]
+          }
+        },
+        "$auto$simplemap.cc:46:simplemap_not$338": {
+          "hide_name": 1,
+          "type": "$_NOT_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:17.38-17.53"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 38 ],
+            "Y": [ 61 ]
+          }
+        },
+        "$auto$simplemap.cc:46:simplemap_not$344": {
+          "hide_name": 1,
+          "type": "$_NOT_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:17.38-17.53"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 59 ],
+            "Y": [ 36 ]
+          }
+        },
+        "$auto$simplemap.cc:46:simplemap_not$505": {
+          "hide_name": 1,
+          "type": "$_NOT_",
+          "parameters": {
+          },
+          "attributes": {
+            "src": "rtl/guard.v:32.43-32.51|/share/techmap.v:279.31-279.37"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 19 ],
+            "Y": [ 60 ]
+          }
+        },
+        "g": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "cell_src": "rtl/feedback.v:8.50-8.97",
+            "module": "$paramod\\independent_guard\\WAIT_TICKS=s32'00000000000000000000000000000101",
+            "module_hdlname": "independent_guard",
+            "module_src": "rtl/guard.v:39.1-48.10"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        },
+        "g.logic_step": {
+          "hide_name": 0,
+          "type": "$scopeinfo",
+          "parameters": {
+            "TYPE": "module"
+          },
+          "attributes": {
+            "cell_src": "rtl/guard.v:43.43-43.72",
+            "hdlname": "g logic_step",
+            "module": "$paramod\\guard_step\\WAIT_TICKS=s32'00000000000000000000000000000101",
+            "module_hdlname": "guard_step",
+            "module_src": "rtl/guard.v:9.1-37.10"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        }
+      },
+      "netnames": {
+        "$auto$alumacc.cc:512:replace_alu$232.CO": {
+          "hide_name": 1,
+          "bits": [ 18, 58, 59 ],
+          "attributes": {
+            "force_downto": "00000000000000000000000000000001",
+            "src": "rtl/guard.v:17.38-17.53|/share/techmap.v:274.23-274.25"
+          }
+        },
+        "$auto$alumacc.cc:512:replace_alu$232.P": {
+          "hide_name": 1,
+          "bits": [ 18, 60, 20 ],
+          "attributes": {
+            "force_downto": "00000000000000000000000000000001",
+            "src": "rtl/guard.v:17.38-17.53|/share/techmap.v:287.21-287.22"
+          }
+        },
+        "$auto$alumacc.cc:512:replace_alu$232.Y": {
+          "hide_name": 1,
+          "bits": [ 31, 93, 94 ],
+          "attributes": {
+            "force_downto": "00000000000000000000000000000001",
+            "src": "rtl/guard.v:17.38-17.53|/share/techmap.v:270.26-270.27",
+            "unused_bits": "1 2"
+          }
+        },
+        "$auto$alumacc.cc:512:replace_alu$245.CO": {
+          "hide_name": 1,
+          "bits": [ 18, 54, 95 ],
+          "attributes": {
+            "force_downto": "00000000000000000000000000000001",
+            "src": "rtl/guard.v:32.43-32.51|/share/techmap.v:274.23-274.25",
+            "unused_bits": "2"
+          }
+        },
+        "$auto$alumacc.cc:512:replace_alu$245.Y": {
+          "hide_name": 1,
+          "bits": [ 31, 41, 43 ],
+          "attributes": {
+            "force_downto": "00000000000000000000000000000001",
+            "src": "rtl/guard.v:32.43-32.51|/share/techmap.v:270.26-270.27"
+          }
+        },
+        "$auto$alumacc.cc:512:replace_alu$248.P": {
+          "hide_name": 1,
+          "bits": [ 16, 32 ],
+          "attributes": {
+            "force_downto": "00000000000000000000000000000001",
+            "src": "rtl/guard.v:30.30-30.38|/share/techmap.v:287.21-287.22"
+          }
+        },
+        "$auto$alumacc.cc:512:replace_alu$248.Y": {
+          "hide_name": 1,
+          "bits": [ 33, 55 ],
+          "attributes": {
+            "force_downto": "00000000000000000000000000000001",
+            "src": "rtl/guard.v:30.30-30.38|/share/techmap.v:270.26-270.27"
+          }
+        },
+        "$auto$opt_dff.cc:247:make_patterns_logic$224": {
+          "hide_name": 1,
+          "bits": [ 28 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3334:Not$236": {
+          "hide_name": 1,
+          "bits": [ 36 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3334:Not$242": {
+          "hide_name": 1,
+          "bits": [ 61 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3337:ReduceAnd$238": {
+          "hide_name": 1,
+          "bits": [ 37 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3337:ReduceAnd$252": {
+          "hide_name": 1,
+          "bits": [ 56 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3338:ReduceOr$244": {
+          "hide_name": 1,
+          "bits": [ 62 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3382:Or$240": {
+          "hide_name": 1,
+          "bits": [ 38 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3571:NotGate$599": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3571:NotGate$603": {
+          "hide_name": 1,
+          "bits": [ 35 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3571:NotGate$607": {
+          "hide_name": 1,
+          "bits": [ 63 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:148:simplemap_reduce$340": {
+          "hide_name": 1,
+          "bits": [ 57 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:277:simplemap_eqne$374": {
+          "hide_name": 1,
+          "bits": [ 64 ],
+          "attributes": {
+          }
+        },
+        "$auto$simplemap.cc:277:simplemap_eqne$406": {
+          "hide_name": 1,
+          "bits": [ 66 ],
+          "attributes": {
+          }
+        },
+        "$auto$wreduce.cc:514:run$228": {
+          "hide_name": 1,
+          "bits": [ "0", 88, 88, 88, "0", "0", "0", "0" ],
+          "attributes": {
+            "src": "rtl/guard.v:19.5-35.8"
+          }
+        },
+        "$auto$wreduce.cc:514:run$230": {
+          "hide_name": 1,
+          "bits": [ "0", "1", 90, 91, "0", "0", "0", "0" ],
+          "attributes": {
+            "src": "rtl/guard.v:19.5-35.8"
+          }
+        },
+        "$flatten\\g.\\logic_step.$eq$rtl/guard.v:25$153_Y": {
+          "hide_name": 1,
+          "bits": [ 71 ],
+          "attributes": {
+            "src": "rtl/guard.v:25.45-25.52"
+          }
+        },
+        "$flatten\\g.\\logic_step.$logic_and$rtl/guard.v:13$131_Y": {
+          "hide_name": 1,
+          "bits": [ 79 ],
+          "attributes": {
+            "src": "rtl/guard.v:13.17-13.29"
+          }
+        },
+        "$flatten\\g.\\logic_step.$logic_and$rtl/guard.v:15$136_Y": {
+          "hide_name": 1,
+          "bits": [ 81 ],
+          "attributes": {
+            "src": "rtl/guard.v:15.18-15.35"
+          }
+        },
+        "$flatten\\g.\\logic_step.$logic_and$rtl/guard.v:17$142_Y": {
+          "hide_name": 1,
+          "bits": [ 82 ],
+          "attributes": {
+            "src": "rtl/guard.v:17.18-17.34"
+          }
+        },
+        "$flatten\\g.\\logic_step.$logic_and$rtl/guard.v:17$144_Y": {
+          "hide_name": 1,
+          "bits": [ 83 ],
+          "attributes": {
+            "src": "rtl/guard.v:17.18-17.53"
+          }
+        },
+        "$flatten\\g.\\logic_step.$logic_and$rtl/guard.v:17$145_Y": {
+          "hide_name": 1,
+          "bits": [ 84 ],
+          "attributes": {
+            "src": "rtl/guard.v:17.18-17.61"
+          }
+        },
+        "$flatten\\g.\\logic_step.$logic_and$rtl/guard.v:24$149_Y": {
+          "hide_name": 1,
+          "bits": [ 85 ],
+          "attributes": {
+            "src": "rtl/guard.v:24.21-24.36"
+          }
+        },
+        "$flatten\\g.\\logic_step.$logic_and$rtl/guard.v:25$154_Y": {
+          "hide_name": 1,
+          "bits": [ 87 ],
+          "attributes": {
+            "src": "rtl/guard.v:25.26-25.52"
+          }
+        },
+        "$flatten\\g.\\logic_step.$logic_and$rtl/guard.v:28$159_Y": {
+          "hide_name": 1,
+          "bits": [ 89 ],
+          "attributes": {
+            "src": "rtl/guard.v:28.33-28.48"
+          }
+        },
+        "$flatten\\g.\\logic_step.$logic_not$rtl/guard.v:13$132_Y": {
+          "hide_name": 1,
+          "bits": [ 69 ],
+          "attributes": {
+            "src": "rtl/guard.v:13.33-13.38"
+          }
+        },
+        "$flatten\\g.\\logic_step.$logic_not$rtl/guard.v:24$150_Y": {
+          "hide_name": 1,
+          "bits": [ 70 ],
+          "attributes": {
+            "src": "rtl/guard.v:24.40-24.45"
+          }
+        },
+        "$flatten\\g.\\logic_step.$logic_not$rtl/guard.v:28$156_Y": {
+          "hide_name": 1,
+          "bits": [ 73 ],
+          "attributes": {
+            "src": "rtl/guard.v:28.20-28.28"
+          }
+        },
+        "$flatten\\g.\\logic_step.$logic_not$rtl/guard.v:28$158_Y": {
+          "hide_name": 1,
+          "bits": [ 74 ],
+          "attributes": {
+            "src": "rtl/guard.v:28.43-28.48"
+          }
+        },
+        "$flatten\\g.\\logic_step.$ne$rtl/guard.v:15$137_Y": {
+          "hide_name": 1,
+          "bits": [ 65 ],
+          "attributes": {
+            "src": "rtl/guard.v:15.39-15.45"
+          }
+        },
+        "$flatten\\g.\\logic_step.$procmux$210.A": {
+          "hide_name": 1,
+          "bits": [ 86, 92, 92, 92, "0", "0", "0", "0" ],
+          "attributes": {
+            "force_downto": "00000000000000000000000000000001",
+            "src": "rtl/guard.v:31.16-31.16|rtl/guard.v:22.13-33.20|/share/techmap.v:577.20-577.21"
+          }
+        },
+        "$flatten\\g.\\logic_step.$procmux$210.B": {
+          "hide_name": 1,
+          "bits": [ "1", "1", "0", "0", 31, 41, 43, 45, 47, "1", 50, 52, "0", "0", "0", "0" ],
+          "attributes": {
+            "force_downto": "00000000000000000000000000000001",
+            "src": "rtl/guard.v:31.16-31.16|rtl/guard.v:22.13-33.20|/share/techmap.v:579.28-579.29"
+          }
+        },
+        "$flatten\\g.\\logic_step.$procmux$210.B_AND_S": {
+          "hide_name": 1,
+          "bits": [ 39, 39, "0", "0", 40, 42, 44, 46, 49, 48, 51, 53, "0", "0", "0", "0" ],
+          "attributes": {
+            "force_downto": "00000000000000000000000000000001",
+            "src": "rtl/guard.v:31.16-31.16|rtl/guard.v:22.13-33.20|/share/techmap.v:591.28-591.35"
+          }
+        },
+        "$flatten\\g.\\logic_step.$procmux$210.Y": {
+          "hide_name": 1,
+          "bits": [ 22, 23, 24, 25, 27, 29, 30, 26 ],
+          "attributes": {
+            "force_downto": "00000000000000000000000000000001",
+            "src": "rtl/guard.v:31.16-31.16|rtl/guard.v:22.13-33.20|/share/techmap.v:583.21-583.22"
+          }
+        },
+        "$flatten\\g.\\logic_step.$procmux$210.Y_B": {
+          "hide_name": 1,
+          "bits": [ 67, 68, 51, 53, 40, 42, 44, 46 ],
+          "attributes": {
+            "force_downto": "00000000000000000000000000000001",
+            "src": "rtl/guard.v:31.16-31.16|rtl/guard.v:22.13-33.20|/share/techmap.v:586.19-586.22"
+          }
+        },
+        "$logic_and$rtl/feedback.v:7$91_Y": {
+          "hide_name": 1,
+          "bits": [ 75 ],
+          "attributes": {
+            "src": "rtl/feedback.v:7.13-7.33"
+          }
+        },
+        "$logic_and$rtl/feedback.v:7$92_Y": {
+          "hide_name": 1,
+          "bits": [ 76 ],
+          "attributes": {
+            "src": "rtl/feedback.v:7.39-7.59"
+          }
+        },
+        "$logic_and$rtl/feedback.v:7$94_Y": {
+          "hide_name": 1,
+          "bits": [ 78 ],
+          "attributes": {
+            "src": "rtl/feedback.v:7.65-7.85"
+          }
+        },
+        "$logic_or$rtl/feedback.v:7$93_Y": {
+          "hide_name": 1,
+          "bits": [ 77 ],
+          "attributes": {
+            "src": "rtl/feedback.v:7.12-7.60"
+          }
+        },
+        "authority": {
+          "hide_name": 0,
+          "bits": [ 3, 4, 5, 6, 7 ],
+          "attributes": {
+            "src": "rtl/feedback.v:5.25-5.34"
+          }
+        },
+        "clk": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "rtl/feedback.v:5.8-5.11"
+          }
+        },
+        "cold": {
+          "hide_name": 0,
+          "bits": [ 8 ],
+          "attributes": {
+            "src": "rtl/feedback.v:5.42-5.46"
+          }
+        },
+        "drained": {
+          "hide_name": 0,
+          "bits": [ 13 ],
+          "attributes": {
+            "src": "rtl/feedback.v:6.23-6.30"
+          }
+        },
+        "drive": {
+          "hide_name": 0,
+          "bits": [ 12 ],
+          "attributes": {
+            "src": "rtl/feedback.v:6.9-6.14"
+          }
+        },
+        "g.clk": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "hdlname": "g clk",
+            "src": "rtl/guard.v:40.12-40.15"
+          }
+        },
+        "g.drained": {
+          "hide_name": 0,
+          "bits": [ 13 ],
+          "attributes": {
+            "hdlname": "g drained",
+            "src": "rtl/guard.v:40.51-40.58"
+          }
+        },
+        "g.drive": {
+          "hide_name": 0,
+          "bits": [ 12 ],
+          "attributes": {
+            "hdlname": "g drive",
+            "src": "rtl/guard.v:40.38-40.43"
+          }
+        },
+        "g.i": {
+          "hide_name": 0,
+          "bits": [ 3, 4, 5, 6, 7, 45, 45, 8 ],
+          "attributes": {
+            "hdlname": "g i",
+            "src": "rtl/guard.v:40.28-40.29"
+          }
+        },
+        "g.logic_step.age": {
+          "hide_name": 0,
+          "bits": [ 18, 19, 20 ],
+          "attributes": {
+            "hdlname": "g logic_step age",
+            "src": "rtl/guard.v:12.16-12.19"
+          }
+        },
+        "g.logic_step.drained": {
+          "hide_name": 0,
+          "bits": [ 13 ],
+          "attributes": {
+            "hdlname": "g logic_step drained",
+            "src": "rtl/guard.v:17.10-17.17"
+          }
+        },
+        "g.logic_step.drive": {
+          "hide_name": 0,
+          "bits": [ 12 ],
+          "attributes": {
+            "hdlname": "g logic_step drive",
+            "src": "rtl/guard.v:16.10-16.15"
+          }
+        },
+        "g.logic_step.enabled": {
+          "hide_name": 0,
+          "bits": [ 72 ],
+          "attributes": {
+            "hdlname": "g logic_step enabled",
+            "src": "rtl/guard.v:15.10-15.17"
+          }
+        },
+        "g.logic_step.i": {
+          "hide_name": 0,
+          "bits": [ 3, 4, 5, 6, 7, 45, 45, 8 ],
+          "attributes": {
+            "hdlname": "g logic_step i",
+            "src": "rtl/guard.v:10.32-10.33"
+          }
+        },
+        "g.logic_step.mode": {
+          "hide_name": 0,
+          "bits": [ 14, 15 ],
+          "attributes": {
+            "hdlname": "g logic_step mode",
+            "src": "rtl/guard.v:11.16-11.20"
+          }
+        },
+        "g.logic_step.permit": {
+          "hide_name": 0,
+          "bits": [ 80 ],
+          "attributes": {
+            "hdlname": "g logic_step permit",
+            "src": "rtl/guard.v:13.10-13.16"
+          }
+        },
+        "g.logic_step.quiet": {
+          "hide_name": 0,
+          "bits": [ 45 ],
+          "attributes": {
+            "hdlname": "g logic_step quiet",
+            "src": "rtl/guard.v:14.10-14.15"
+          }
+        },
+        "g.logic_step.s": {
+          "hide_name": 0,
+          "bits": [ 14, 15, 16, 17, 18, 19, 20, 21 ],
+          "attributes": {
+            "hdlname": "g logic_step s",
+            "src": "rtl/guard.v:10.18-10.19"
+          }
+        },
+        "g.logic_step.ttl": {
+          "hide_name": 0,
+          "bits": [ 16, 17 ],
+          "attributes": {
+            "hdlname": "g logic_step ttl",
+            "src": "rtl/guard.v:11.29-11.32"
+          }
+        },
+        "g.logic_step.y": {
+          "hide_name": 0,
+          "bits": [ "x", "x", "x", "x", "x", "x", "x", "x", 12, 13 ],
+          "attributes": {
+            "hdlname": "g logic_step y",
+            "src": "rtl/guard.v:10.47-10.48"
+          }
+        },
+        "g.s": {
+          "hide_name": 0,
+          "bits": [ 14, 15, 16, 17, 18, 19, 20, 21 ],
+          "attributes": {
+            "hdlname": "g s",
+            "src": "rtl/guard.v:41.15-41.16"
+          }
+        },
+        "g.state": {
+          "hide_name": 0,
+          "bits": [ 14, 15, 16, 17, 18, 19, 20, 21 ],
+          "attributes": {
+            "hdlname": "g state",
+            "src": "rtl/guard.v:40.72-40.77"
+          }
+        },
+        "g.y": {
+          "hide_name": 0,
+          "bits": [ "x", "x", "x", "x", "x", "x", "x", "x", 12, 13 ],
+          "attributes": {
+            "hdlname": "g y",
+            "src": "rtl/guard.v:42.16-42.17"
+          }
+        },
+        "q": {
+          "hide_name": 0,
+          "bits": [ 45 ],
+          "attributes": {
+            "src": "rtl/feedback.v:7.10-7.11"
+          }
+        },
+        "quiet": {
+          "hide_name": 0,
+          "bits": [ 9, 10, 11 ],
+          "attributes": {
+            "src": "rtl/feedback.v:5.60-5.65"
+          }
+        },
+        "state": {
+          "hide_name": 0,
+          "bits": [ 14, 15, 16, 17, 18, 19, 20, 21 ],
+          "attributes": {
+            "src": "rtl/feedback.v:6.44-6.49"
+          }
+        }
+      }
+    }
+  }
+}

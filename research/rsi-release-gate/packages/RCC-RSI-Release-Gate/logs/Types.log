@@ -1,0 +1,1313 @@
+Window.bounded (p : Window.Bits) (n : Nat) : Window.count p n ≤ n
+Window.subcount {a b : Window.Bits} {n : Nat} (h : ∀ (i : Nat), i < n → a i = true → b i = true) :
+  Window.count a n ≤ Window.count b n
+Window.countEq {a b : Window.Bits} {n : Nat} (h : ∀ (i : Nat), i < n → a i = b i) : Window.count a n = Window.count b n
+Window.countZero {a : Window.Bits} {n : Nat} (h : ∀ (i : Nat), i < n → a i = false) : Window.count a n = 0
+Window.census (p q : Window.Bits) (n : Nat) :
+  Window.count (Window.yes p q) n + Window.count (Window.no p q) n = Window.count p n
+Window.takeCount (a : Window.Bits) (n f : Nat) :
+  Window.count (Window.yes a (Window.first a f)) n = min (Window.count a n) f
+Window.skipCount (a : Window.Bits) (n f : Nat) : Window.count (Window.no a (Window.first a f)) n = Window.count a n - f
+Window.cutSize (k n : Nat) : Window.count (fun i => decide (i < k)) n = min n k
+Window.closes {D : Nat} {x : Window.Plant} (h : Window.Envelope D x) {t : Nat} (d : D ≤ t) (q : x.quiet t = true) :
+  Window.Terminal x t
+Window.later {x : Window.Plant} {t u : Nat} (c : Window.Terminal x t) (h : t ≤ u) : Window.Terminal x u
+Window.ruleCausal (n D f : Nat) (L : Window.Delays) (W : Nat) : Window.Causal n (Window.rule n D f L W)
+Window.ruleSound (n D f g : Nat) (L : Window.Delays) (W : Nat) : Window.Sound n D f g L (Window.rule n D f L W)
+Window.ruleProgress {n D f g W : Nat} {L : Window.Delays} {w : Window.World} (cap : f + g + 1 ≤ Window.K n D W L)
+  (h : Window.Allowed n D f g L w) {u t : Nat} (empty : Window.Terminal w.plant u) (time : u + W ≤ t) :
+  Window.rule n D f L W t w.feed = true
+Window.sufficient {n D f g W : Nat} {L : Window.Delays} (cap : f + g + 1 ≤ Window.K n D W L) : Window.Solves n D f g L W
+Window.hiddenLegal (D : Nat) : Window.Envelope D (Window.hidden D)
+Window.neverClear (D t : Nat) : ¬Window.Terminal (Window.hidden D) t
+Window.emptyLegal (D : Nat) : Window.Envelope D Window.emptyPlant
+Window.alwaysClear : Window.Terminal Window.emptyPlant 0
+Window.delayed (D t a : Nat) : Window.sample (Window.hidden D) t a = decide (t < D + a)
+Window.goodActual (D f W : Nat) (L : Window.Delays) (t i : Nat) : Window.actual (Window.good D f W L) t i = true
+Window.badActual (D f W : Nat) (L : Window.Delays) (t i : Nat) :
+  Window.actual (Window.bad D f W L) t i = Window.heard D L t i
+Window.agree (n D f W : Nat) (L : Window.Delays) : Window.Same n W (Window.good D f W L).feed (Window.bad D f W L).feed
+Window.goodAllowed {n D f g W : Nat} {L : Window.Delays} (small : Window.K n D W L ≤ f + g) :
+  Window.Allowed n D f g L (Window.good D f W L)
+Window.badAllowed (n D f g W : Nat) (L : Window.Delays) : Window.Allowed n D f g L (Window.bad D f W L)
+Window.impossible {n D f g W : Nat} {L : Window.Delays} (small : Window.K n D W L ≤ f + g) : ¬Window.Solves n D f g L W
+Window.exactWindow (n D f g W : Nat) (L : Window.Delays) : Window.Solves n D f g L W ↔ f + g + 1 ≤ Window.K n D W L
+Window.orderStat {n : Nat} {L : Window.Delays} (sorted : Window.Sorted n L) (D W k : Nat) :
+  k + 1 ≤ Window.K n D W L ↔ k < n ∧ D + L k ≤ W
+Window.deadline {n : Nat} {L : Window.Delays} (sorted : Window.Sorted n L) (D f g W : Nat) :
+  Window.Solves n D f g L W ↔ f + g + 1 ≤ n ∧ D + L (f + g) ≤ W
+Window.leastDeadline {n D f g : Nat} {L : Window.Delays} (sorted : Window.Sorted n L) (enough : f + g + 1 ≤ n) :
+  Window.Solves n D f g L (D + L (f + g)) ∧ ∀ (W : Nat), Window.Solves n D f g L W → D + L (f + g) ≤ W
+Window.tooFew {n f g : Nat} (D : Nat) (L : Window.Delays) (h : n ≤ f + g) : ¬∃ W, Window.Solves n D f g L W
+Window.three : Window.Solves 3 4 1 1 Window.mixed 5 ∧ ¬Window.Solves 3 4 1 1 Window.mixed 4
+Window.pair : ¬∃ W, Window.Solves 2 4 1 1 (fun x => 0) W
+Window.genuineAllowed {x : Window.Plant} {D : Nat} (h : Window.Envelope D x) (n f g : Nat) (L : Window.Delays) :
+  Window.Allowed n D f g L (Window.genuine x)
+Window.unboundedDelay {n f g : Nat} {L : Window.Delays} {p : Window.Policy} (cp : Window.Causal n p)
+  (safe : ∀ (D : Nat), 1 ≤ D → Window.Sound n D f g L p) : ¬∃ t, p t (Window.genuine Window.emptyPlant).feed = true
+Separation.reachableTrace {V : Type} (G : Separation.Net V) : Separation.Admissible G (Separation.Path G)
+Separation.boundedByCut {V : Type} {G : Separation.Net V} {side x : Separation.Signal V} (c : Separation.Cut G side)
+  (a : Separation.Admissible G x) (t : Nat) (v : V) : x t v → side t v
+Separation.cutIff {V : Type} (G : Separation.Net V) : Separation.Isolated G ↔ ∃ side, Separation.Cut G side
+Separation.pathIff {V : Type} (G : Separation.Net V) :
+  Separation.Isolated G ↔ ∀ (t : Nat) (v : V), G.sink v → ¬Separation.Path G t v
+Separation.actualTransfer {V : Type} {G : Separation.Net V} {realized : Separation.Signal V → Prop}
+  (cover : ∀ (x : Separation.Signal V), realized x → Separation.Admissible G x) (iso : Separation.Isolated G) :
+  Separation.ClearOn G realized
+Separation.actualIff {V : Type} {G : Separation.Net V} {realized : Separation.Signal V → Prop}
+  (cover : ∀ (x : Separation.Signal V), realized x → Separation.Admissible G x)
+  (realizes : ∀ (t : Nat) (v : V), G.sink v → Separation.Path G t v → ∃ x, realized x ∧ x t v) :
+  Separation.ClearOn G realized ↔ Separation.Isolated G
+Separation.eachSnapshot (s : Nat) : Separation.Isolated (Separation.snapshot Separation.switched s)
+Separation.acrossChange : ¬Separation.Isolated Separation.switched
+Separation.snapshotGap :
+  (∀ (t : Nat), Separation.Isolated (Separation.snapshot Separation.switched t)) ∧
+    ¬Separation.Isolated Separation.switched
+Separation.quietIsolated : Separation.Isolated Separation.quietNet
+Separation.notIdentifiable {Obs : Type} (log : Separation.Net Separation.Node → Obs)
+  (equalLogs : log Separation.quietNet = log Separation.switched) :
+  ¬∃ test, ∀ (G : Separation.Net Separation.Node), test (log G) = true ↔ Separation.Isolated G
+Separation.conservativeGap :
+  (∃ actual,
+      (∃ x, actual x) ∧
+        (∀ (x : Separation.Signal Separation.Node), actual x → Separation.Admissible Separation.switched x) ∧
+          Separation.ClearOn Separation.switched actual) ∧
+    ¬Separation.Isolated Separation.switched
+Separation.contained {V : Type} {G : Separation.Net V} {n D f g : Nat} {L : Window.Delays} {x : Separation.Signal V}
+  {w : Window.World} (a : Separation.Admissible G x) (h : Window.Allowed n D f g L w) :
+  Separation.Physical G n D f g L x w
+Separation.toAllowed {V : Type} {G : Separation.Net V} {n D f g : Nat} {L : Window.Delays} {x : Separation.Signal V}
+  {w : Window.World} (a : Separation.NoGrant G x) (r : Separation.Physical G n D f g L x w) : Window.Allowed n D f g L w
+Separation.jointIff {V : Type} (G : Separation.Net V) (n D f g W : Nat) (L : Window.Delays) :
+  Separation.Joint G n D f g W L ↔ Separation.Isolated G ∧ f + g + 1 ≤ Window.K n D W L
+Separation.jointDeadline {V : Type} (G : Separation.Net V) {n : Nat} {L : Window.Delays} (b : Window.Sorted n L)
+  (D f g W : Nat) : Separation.Joint G n D f g W L ↔ (∃ side, Separation.Cut G side) ∧ f + g + 1 ≤ n ∧ D + L (f + g) ≤ W
+Separation.deployedRule {V R : Type} {G : Separation.Net V} {n D f g W : Nat} {L : Window.Delays}
+  (signal : R → Separation.Signal V) (record : R → Window.World)
+  (link : ∀ (r : R), Separation.Physical G n D f g L (signal r) (record r)) {side : Separation.Signal V}
+  (cut : Separation.Cut G side) (cap : f + g + 1 ≤ Window.K n D W L) :
+  Window.Causal n (Window.rule n D f L W) ∧
+    ∀ (r : R), Separation.NoGrant G (signal r) ∧ Separation.Meets (Window.rule n D f L W) W (record r)
+Separation.concrete :
+  Separation.Joint Separation.quietNet 3 4 1 1 5 Window.mixed ∧
+    ¬Separation.Joint Separation.quietNet 3 4 1 1 4 Window.mixed ∧
+      ¬Separation.Joint Separation.switched 3 4 1 1 5 Window.mixed
+Guard.hardCut (s : Guard.State) (i : Guard.Input) (h : Guard.permit i = false) : Guard.drive s i = false
+Guard.demandOnly (W : Nat) (s : Guard.State) (i : Guard.Input) (r : Bool) :
+  Guard.step W s
+        { request := r, loopOK := i.loopOK, clockOK := i.clockOK, arm := i.arm, renew := i.renew,
+          jointQuiet := i.jointQuiet, cold := i.cold } =
+      Guard.step W s i ∧
+    Guard.ack W s
+        { request := r, loopOK := i.loopOK, clockOK := i.clockOK, arm := i.arm, renew := i.renew,
+          jointQuiet := i.jointQuiet, cold := i.cold } =
+      Guard.ack W s i
+Guard.hostInvariant (W : Nat) (s : Guard.State) (i : Nat → Guard.Input) (req : Nat → Bool) (t : Nat) :
+  Guard.run W s
+      (fun k =>
+        let __src := i k;
+        { request := req k, loopOK := __src.loopOK, clockOK := __src.clockOK, arm := __src.arm, renew := __src.renew,
+          jointQuiet := __src.jointQuiet, cold := __src.cold })
+      t =
+    Guard.run W s i t
+Guard.retiredTrace (W : Nat) (i : Nat → Guard.Input) (cold : ∀ (t : Nat), (i t).cold = false) (t : Nat) :
+  Guard.run W (Guard.State.retired 0 false) i t =
+    Guard.State.retired (min t W) (if t = 0 then false else (i (t - 1)).jointQuiet)
+Guard.stopped (W c : Nat) (i : Nat → Guard.Input) (cold : ∀ (t : Nat), (i t).cold = false)
+  (stop : Guard.permit (i 0) = false) (t : Nat) : Guard.drive (Guard.run W (Guard.State.active c) i t) (i t) = false
+Guard.lease (W : Nat) (i : Nat → Guard.Input) (cold : ∀ (t : Nat), (i t).cold = false)
+  (miss : ∀ (t : Nat), t < 3 → (i t).renew = false) (c : Nat) (hc : c ≤ 3) (t : Nat) (late : 3 ≤ t) :
+  Guard.drive (Guard.run W (Guard.State.active c) i t) (i t) = false
+Guard.effective :
+  Guard.step 4 Guard.State.idle (Guard.input 102) = Guard.State.primed ∧
+    Guard.step 4 Guard.State.primed (Guard.input 110) = Guard.State.active 3 ∧
+      Guard.drive (Guard.State.active 3) (Guard.input 119) = true ∧
+        Guard.drive (Guard.State.active 3) (Guard.input 117) = false ∧
+          Guard.step 4 (Guard.State.active 3) (Guard.input 117) = Guard.State.retired 0 false
+Guard.coldException :
+  Guard.step 4 (Guard.State.retired 4 true) (Guard.input 128) = Guard.State.idle ∧
+    Guard.drive
+        (Guard.step 4 (Guard.step 4 (Guard.step 4 (Guard.State.retired 4 true) (Guard.input 128)) (Guard.input 102))
+          (Guard.input 110))
+        (Guard.input 119) =
+      true
+Triplet.gateEquation (z : Window.Bits) : Triplet.vote z = (z 0 && z 1 || z 1 && z 2 || z 0 && z 2)
+Triplet.meaning (W : Nat) (base : Nat → Guard.Input) (z : Window.Feed) (t : Nat) :
+  Triplet.controller W base t z = true ↔ W ≤ t ∧ 0 < t ∧ Triplet.vote (z (t - 1)) = true ∧ Triplet.vote (z t) = true
+Triplet.pastOnly (W : Nat) (base : Nat → Guard.Input) : Window.Causal 3 (Triplet.controller W base)
+Triplet.within (i : Nat) : Window.mixed i ≤ 1
+Triplet.goodVote {w : Window.World} (h : Window.Allowed 3 4 1 1 Window.mixed w) (c : Window.Terminal w.plant 0)
+  (t : Nat) (ht : 1 ≤ t) : Triplet.vote (w.feed t) = true
+Triplet.safe (base : Nat → Guard.Input) : Window.Sound 3 4 1 1 Window.mixed (Triplet.controller 5 base)
+Triplet.responsive (base : Nat → Guard.Input) : Window.Responsive 3 4 1 1 Window.mixed 5 (Triplet.controller 5 base)
+Triplet.optimal (base : Nat → Guard.Input) :
+  (Window.Causal 3 (Triplet.controller 5 base) ∧
+      Window.Sound 3 4 1 1 Window.mixed (Triplet.controller 5 base) ∧
+        Window.Responsive 3 4 1 1 Window.mixed 5 (Triplet.controller 5 base)) ∧
+    ∀ (W : Nat), W < 5 → ¬Window.Solves 3 4 1 1 Window.mixed W
+Triplet.lagValid : Window.Allowed 3 4 1 1 Window.mixed Triplet.lagWitness
+Triplet.premature (base : Nat → Guard.Input) :
+  Triplet.controller 4 base 4 Triplet.lagWitness.feed = true ∧ ¬Window.Terminal Triplet.lagWitness.plant 4
+Triplet.notSound (base : Nat → Guard.Input) : ¬Window.Sound 3 4 1 1 Window.mixed (Triplet.controller 4 base)
+Triplet.controlUnderCut {V : Type} {G : Separation.Net V} {side : Separation.Signal V} (c : Separation.Cut G side)
+  (base : Nat → Guard.Input) {x : Separation.Signal V} {w : Window.World}
+  (h : Separation.Physical G 3 4 1 1 Window.mixed x w) :
+  Separation.NoGrant G x ∧ Separation.Meets (Triplet.controller 5 base) 5 w
+Interlock.boundary {p b : Window.Bits} (off : ∀ (t : Nat), p t = false) (closed : ∀ (t : Nat), b t = false) :
+  Separation.Cut (Interlock.channel p b) Interlock.before
+Interlock.contactIff (p b : Window.Bits) :
+  Separation.Isolated (Interlock.channel p b) ↔ (∀ (t : Nat), p t = false) ∧ ∀ (t : Nat), b t = false
+Interlock.simultaneous (a b : Window.Bits) (oneClosed : ∀ (t : Nat), a t = false ∨ b t = false) :
+  Separation.Isolated (Interlock.channel (fun t => a t && b t) fun x => false)
+Interlock.sampledCut (i : Nat → Guard.Input) (c : Nat) (noReset : ∀ (t : Nat), (i t).cold = false)
+  (stop : Guard.permit (i 0) = false) :
+  Separation.Isolated (Interlock.channel (Interlock.effectivePass i c) fun x => false)
+Interlock.aligned (base : Nat → Guard.Input) (z : Window.Feed) (c t : Nat) (init : (base 0).cold = false)
+  (stop : Guard.permit (base 0) = false) :
+  Guard.run 5 (Guard.State.active c) (Interlock.suffix base z) (t + 1) =
+    Guard.run 5 (Guard.State.retired 0 false) (Triplet.bus (fun k => base (k + 1)) z) t
+Interlock.actualPolicy (base : Nat → Guard.Input) (c : Nat) (init : (base 0).cold = false)
+  (stop : Guard.permit (base 0) = false) : Interlock.actualAck base c = Triplet.controller 5 fun k => base (k + 1)
+Interlock.endpoint (base : Nat → Guard.Input) (c : Nat) (init : (base 0).cold = false)
+  (stop : Guard.permit (base 0) = false) {x : Separation.Signal Separation.Node} {w : Window.World}
+  (h :
+    Separation.Physical (Interlock.channel (Interlock.post (Interlock.suffix base w.feed) c) fun x => false) 3 4 1 1
+      Window.mixed x w) :
+  Window.Causal 3 (Interlock.actualAck base c) ∧
+    Separation.NoGrant (Interlock.channel (Interlock.post (Interlock.suffix base w.feed) c) fun x => false) x ∧
+      Separation.Meets (Interlock.actualAck base c) 5 w
+Interlock.bypassBreaks (p b : Window.Bits) (h : ∃ t, b t = true) : ¬Separation.Isolated (Interlock.channel p b)
+Interlock.blindOutput : ¬∃ test, ∀ (p b : Window.Bits), test p = true ↔ Separation.Isolated (Interlock.channel p b)
+Plane.maskAt (n i : Nat) : (Plane.mask n).testBit i = decide (i < n)
+Plane.limit (v : Nat → Bool) (n : Nat) : Plane.row v n < 2 ^ n
+Plane.outside (n k i : Nat) (hi : 2 ^ n ≤ i) : (Plane.col n k).testBit i = false
+Plane.column (v : Nat → Bool) (n k : Nat) (hk : k < n) : (Plane.col n k).testBit (Plane.row v n) = v k
+Plane.readWire {j : Nat} (x : Plane.Out (Plane.Wire j)) :
+  Plane.project (fun a => a.testBit j) (Plane.project Plane.Wire.plane x) = Plane.project Plane.Wire.bit x
+Plane.reflect {c d : Plane.Circuit} (hc : Plane.Faithful fun {α} => c) (hd : Plane.Faithful fun {α} => d)
+  (h : (Plane.sweep fun {α} => c) = Plane.sweep fun {α} => d) (r i : Plane.Oct Bool) (e : Bool) :
+  Plane.scalarRun (fun {α} => c) r i e = Plane.scalarRun (fun {α} => d) r i e
+Plane.refFaithful (five triple : Bool) : Plane.Faithful fun {α} => Plane.ref five triple
+Plane.selectB (s : Bool) (a b : Plane.Oct Bool) : Plane.select Plane.scalar s a b = if s = true then a else b
+Plane.ageLaw (w : Bool) (r : Plane.Oct Bool) (q : Bool) :
+  Plane.view (Plane.advance Plane.scalar w r q) =
+      Guard.State.retired (if Plane.age r < Plane.delay w then Plane.age r + 1 else Plane.age r) q ∧
+    Plane.atAge Plane.scalar w r = decide (Plane.delay w ≤ Plane.age r)
+Plane.refMeaning (w h : Bool) (r i : Plane.Oct Bool) (x : Bool) :
+  let y := Plane.scalarRun (fun {α} => Plane.ref w h) r i x;
+  let u := Plane.wire h i x;
+  Plane.view y.reg = Guard.step (Plane.delay w) (Plane.view r) u ∧
+    y.fire = Guard.drive (Plane.view r) u ∧ y.clear = Guard.ack (Plane.delay w) (Plane.view r) u
+Plane.keepFaithful : Plane.Faithful fun {α} => Plane.keep
+Plane.firmRefFaithful : Plane.Faithful fun {α} => Plane.firmRef
+Plane.pair4Faithful : Plane.Faithful fun {α} => Plane.pair4
+Plane.pair4Sweep : (Plane.sweep fun {α} => Plane.pair4) = Plane.sweep fun {α} => Plane.ref false false
+Plane.pair4One : Plane.Matches (fun {α} => Plane.pair4) false false
+Plane.pair5Faithful : Plane.Faithful fun {α} => Plane.pair5
+Plane.pair5Sweep : (Plane.sweep fun {α} => Plane.pair5) = Plane.sweep fun {α} => Plane.ref true false
+Plane.pair5One : Plane.Matches (fun {α} => Plane.pair5) true false
+Plane.tri4Faithful : Plane.Faithful fun {α} => Plane.tri4
+Plane.tri4Sweep : (Plane.sweep fun {α} => Plane.tri4) = Plane.sweep fun {α} => Plane.ref false true
+Plane.tri4One : Plane.Matches (fun {α} => Plane.tri4) false true
+Plane.tri5Faithful : Plane.Faithful fun {α} => Plane.tri5
+Plane.tri5Sweep : (Plane.sweep fun {α} => Plane.tri5) = Plane.sweep fun {α} => Plane.ref true true
+Plane.tri5One : Plane.Matches (fun {α} => Plane.tri5) true true
+Plane.lockFaithful : Plane.Faithful fun {α} => Plane.lock
+Plane.lockSweep : (Plane.sweep fun {α} => Plane.lock) = Plane.sweep fun {α} => Plane.keep
+Plane.lockOne (r i : Plane.Oct Bool) (e : Bool) :
+  Plane.scalarRun (fun {α} => Plane.lock) r i e = Plane.scalarRun (fun {α} => Plane.keep) r i e
+Plane.firmFaithful : Plane.Faithful fun {α} => Plane.firm
+Plane.firmSweep : (Plane.sweep fun {α} => Plane.firm) = Plane.sweep fun {α} => Plane.firmRef
+Plane.firmOne (r i : Plane.Oct Bool) (e : Bool) :
+  Plane.scalarRun (fun {α} => Plane.firm) r i e = Plane.scalarRun (fun {α} => Plane.firmRef) r i e
+Plane.sequence {c : Plane.Circuit} {w h : Bool} (one : Plane.Matches (fun {α} => c) w h) :
+  Plane.Equivalent (fun {α} => c) w h
+Plane.allFour :
+  Plane.Equivalent (fun {α} => Plane.pair4) false false ∧
+    Plane.Equivalent (fun {α} => Plane.pair5) true false ∧
+      Plane.Equivalent (fun {α} => Plane.tri4) false true ∧ Plane.Equivalent (fun {α} => Plane.tri5) true true
+Plane.wireLink (base : Nat → Guard.Input) (z : Window.Feed) :
+  (fun t => Plane.toInput true (Plane.feedback base z t)) = Triplet.bus base z
+Plane.tripletLink (w : Bool) (base : Nat → Guard.Input) :
+  Plane.circuitAck w base = Triplet.controller (Plane.delay w) base
+Plane.synthesizedOptimal (base : Nat → Guard.Input) :
+  Window.Causal 3 (Plane.circuitAck true base) ∧
+    Window.Sound 3 4 1 1 Window.mixed (Plane.circuitAck true base) ∧
+      Window.Responsive 3 4 1 1 Window.mixed 5 (Plane.circuitAck true base) ∧
+        ¬Window.Sound 3 4 1 1 Window.mixed (Plane.circuitAck false base)
+Domains.character (n D W : Nat) (L : Window.Delays) (F : Domains.Family) (z : Window.Feed) (t : Nat) :
+  Domains.policy n D W L F t z = true ↔ W ≤ t ∧ Domains.Pass n D W L F (z t)
+Domains.causal (n D W : Nat) (L : Window.Delays) (F : Domains.Family) : Window.Causal n (Domains.policy n D W L F)
+Domains.sound {n D W : Nat} {L : Window.Delays} {F B : Domains.Family} {w : Window.World}
+  (h : Domains.CaseOK n D L F B w) {t : Nat} (a : Domains.policy n D W L F t w.feed = true) : Window.Terminal w.plant t
+Domains.available {n D W : Nat} {L : Window.Delays} {F B : Domains.Family} {w : Window.World}
+  (gap : Domains.Gap n D W L F B) (h : Domains.CaseOK n D L F B w) {t : Nat} (wt : W ≤ t)
+  (clean : Window.Terminal w.plant 0) : Domains.policy n D W L F t w.feed = true
+Domains.clash {n D W : Nat} {L : Window.Delays} {F B : Domains.Family} {f b : Window.Bits} (u : F f) (v : B b)
+  (cover : ¬∃ i, i < n ∧ D + L i ≤ W ∧ f i = false ∧ b i = false) : ¬Domains.Can n D W L F B
+Domains.criterion {n D W : Nat} {L : Window.Delays} {F B : Domains.Family} :
+  Domains.Can n D W L F B ↔ Domains.Gap n D W L F B
+Domains.commonLoss {n D W : Nat} {L : Window.Delays} {F B : Domains.Family} (h : F fun x => true) (b : Window.Bits)
+  (v : B b) : ¬Domains.Can n D W L F B
+Domains.six : Domains.Can 6 4 4 (fun x => 0) Domains.groups Domains.groups
+Domains.four (W : Nat) : ¬Domains.Can 4 4 W (fun x => 0) Domains.groups Domains.groups
+Domains.multi : Window.Solves 5 4 2 2 (fun x => 0) 4 ∧ ¬∃ W, Window.Solves 4 4 2 2 (fun x => 0) W
+Upgrade.viewSame {n t : Nat} {x y : Window.Feed} (h : Window.Same n t x y) :
+  Upgrade.visible n x t = Upgrade.visible n y t
+Upgrade.recOnline {I S : Type} {n : Nat} {p : Upgrade.Suite I} (cp : ∀ (i : I), Window.Causal n (p i))
+  (a : Upgrade.Recursor I S) : Upgrade.Online n (Upgrade.controller n p a)
+Upgrade.selectedCausal {I : Type} {n : Nat} {p : Upgrade.Suite I} (cp : ∀ (i : I), Window.Causal n (p i))
+  {a : Upgrade.Selector I} (ca : Upgrade.Online n a) : Window.Causal n (Upgrade.choose p a)
+Upgrade.criterion {I : Type} [Nonempty I] (n W : Nat) (legal : Window.World → Prop) (p : Upgrade.Suite I) :
+  Upgrade.Universal n W legal p ↔ Upgrade.Uniform W legal p
+Upgrade.recursive {I S : Type} [Nonempty I] {n W : Nat} {legal : Window.World → Prop} {p : Upgrade.Suite I}
+  (cp : ∀ (i : I), Window.Causal n (p i)) (h : Upgrade.Uniform W legal p) (a : Upgrade.Recursor I S) :
+  Window.Causal n (Upgrade.choose p (Upgrade.controller n p a)) ∧
+    ∀ (w : Window.World), legal w → Separation.Meets (Upgrade.choose p (Upgrade.controller n p a)) W w
+Upgrade.pulseCausal (i : Bool) : Window.Causal 3 (Upgrade.pulses i)
+Upgrade.staticOK (i : Bool) (w : Window.World) (h : Window.Allowed 3 4 1 1 Window.mixed w) :
+  Separation.Meets (Upgrade.pulses i) 6 w
+Upgrade.starved (t : Nat) (z : Window.Feed) : Upgrade.choose Upgrade.pulses Upgrade.evasive t z = false
+Upgrade.switchingBreaks : ¬Upgrade.Universal 3 6 (Window.Allowed 3 4 1 1 Window.mixed) Upgrade.pulses
+Upgrade.shieldCausal {n : Nat} (D f W : Nat) (L : Window.Delays) {p : Window.Policy} (h : Window.Causal n p) :
+  Window.Causal n (Upgrade.shield n D f W L p)
+Upgrade.shieldWorks {n D f g W : Nat} {L : Window.Delays} (cap : f + g + 1 ≤ Window.K n D W L)
+  (candidate : Window.Policy) (w : Window.World) (h : Window.Allowed n D f g L w) :
+  Separation.Meets (Upgrade.shield n D f W L candidate) W w
+Upgrade.noShield : ¬Window.Sound 3 4 1 1 Window.mixed fun x x => true
+Contact.observation (r : Contact.R) (u : Plane.Lines) :
+  Contact.drives r u = (Contact.good u && Contact.live r && u.i.m) ∧
+    (Plane.tick (fun {α} => Plane.lock) r u).clear = Contact.releases r u
+Contact.next (r : Contact.R) (u : Plane.Lines) :
+  let put := Contact.releases r u || Contact.live r && u.i.a;
+  let save := fun v old => if u.x = true then false else if u.i.h = true then Contact.good u && v else old;
+  Contact.step r u =
+    { m := save (put || Contact.live r && !r.m) r.m, n := save (put || r.m && r.n) r.n,
+      c := save (!Contact.live r && (u.i.b && !u.i.d)) r.c, d := false, a := false, b := false, e := false, h := false }
+Contact.reset (r : Contact.R) (u : Plane.Lines) (h : u.x = true) :
+  Contact.drives r u = false ∧ Contact.step r u = Contact.clearState
+Contact.veto (r : Contact.R) (u : Plane.Lines) (h : Contact.good u = false) : Contact.drives r u = false
+Contact.captured (r : Contact.R) (u : Plane.Lines) (h : Contact.good u = false) (edge : u.i.h = true) :
+  Contact.step r u = Contact.clearState
+Contact.locked (r : Contact.R) (u : Plane.Lines) (h : Contact.live r = false) (denied : Contact.releases r u = false) :
+  Contact.live (Contact.step r u) = false
+Contact.freshLow (r : Contact.R) (u : Plane.Lines) (h : r.c = false) (armed : (Contact.step r u).c = true) :
+  Contact.good u = true ∧ u.i.h = true ∧ u.i.b = true ∧ u.i.d = false ∧ Contact.live r = false
+Contact.rearmRequires (r : Contact.R) (u : Plane.Lines) (a : Contact.releases r u = true) :
+  Contact.good u = true ∧ u.i.h = true ∧ Contact.live r = false ∧ r.c = true ∧ u.i.d = true ∧ u.i.b = true
+Contact.noRestart (r : Contact.R) (s : Nat → Plane.Lines) (h : Contact.live r = false)
+  (off : ∀ (t : Nat), Contact.releases (Contact.traj r s t) (s t) = false) (t : Nat) :
+  Contact.live (Contact.traj r s t) = false ∧ Contact.drives (Contact.traj r s t) (s t) = false
+Contact.fuelBound (r : Contact.R) : Contact.fuel r ≤ 3
+Contact.drop (r : Contact.R) (u : Plane.Lines) (miss : u.i.a = false) (no : Contact.releases r u = false) :
+  Contact.fuel (Contact.step r u) ≤ Contact.fuel r - u.i.h.toNat
+Contact.exposure (r : Contact.R) (s : Nat → Plane.Lines) (miss : ∀ (t : Nat), (s t).i.a = false)
+  (off : ∀ (t : Nat), Contact.releases (Contact.traj r s t) (s t) = false) (t : Nat) :
+  Contact.fuel (Contact.traj r s t) ≤ Contact.fuel r - Contact.ticks s t
+Contact.expiration (r : Contact.R) (s : Nat → Plane.Lines) (miss : ∀ (t : Nat), (s t).i.a = false)
+  (off : ∀ (t : Nat), Contact.releases (Contact.traj r s t) (s t) = false) {t : Nat} (enough : 3 ≤ Contact.ticks s t) :
+  Contact.drives (Contact.traj r s t) (s t) = false
+Contact.wallBound (r : Contact.R) (s : Nat → Plane.Lines) (miss : ∀ (t : Nat), (s t).i.a = false)
+  (off : ∀ (t : Nat), Contact.releases (Contact.traj r s t) (s t) = false) (B : Nat)
+  (adv : ∀ (j : Nat), j ≤ Contact.ticks s (j * B)) : Contact.drives (Contact.traj r s (3 * B)) (s (3 * B)) = false
+Contact.frozenForever (t : Nat) :
+  Contact.traj Contact.full (fun x => Contact.frozen) t = Contact.full ∧
+    Contact.drives (Contact.traj Contact.full (fun x => Contact.frozen) t) Contact.frozen = true
+Contact.missedPulse :
+  Contact.drives Contact.full Contact.pulse = false ∧
+    Contact.drives (Contact.step Contact.full Contact.pulse) Contact.frozen = true
+Contact.recovered :
+  Contact.step Contact.full Contact.reboot = Contact.clearState ∧
+    Contact.step Contact.clearState Contact.heldHigh = Contact.clearState ∧
+      Contact.drives Contact.clearState Contact.heldHigh = false ∧
+        Contact.releases (Contact.step Contact.clearState Contact.low) Contact.heldHigh = true ∧
+          Contact.step (Contact.step Contact.clearState Contact.low) Contact.heldHigh = Contact.full
+Contact.resetHold (t : Nat) : Contact.traj Contact.clearState (fun x => Contact.heldHigh) t = Contact.clearState
+Closure.enoughIff (n D t : Nat) (L : Window.Delays) (fs : List Window.Bits) (z : Window.Bits) :
+  Closure.enough n D t L fs z = true ↔ Domains.Pass n D t L (Closure.membership fs) z
+Closure.sameAt (n D t : Nat) (L : Window.Delays) (fs : List Window.Bits) (z : Window.Feed) :
+  Closure.enough n D t L fs (z t) = Domains.policy n D t L (Closure.membership fs) t z
+Closure.online {n : Nat} (D W : Nat) (L : Window.Delays) (fs : List Window.Bits) {p : Window.Policy}
+  (c : Window.Causal n p) : Window.Causal n (Closure.finalGate n D W L fs p)
+Closure.guarded {n D W : Nat} {L : Window.Delays} {fs : List Window.Bits} {B : Domains.Family}
+  (g : Domains.Gap n D W L (Closure.membership fs) B) (p : Window.Policy) {w : Window.World}
+  (a : Domains.CaseOK n D L (Closure.membership fs) B w) : Separation.Meets (Closure.finalGate n D W L fs p) W w
+Closure.finiteExact (n D W : Nat) (L : Window.Delays) (fs : List Window.Bits) (B : Domains.Family) :
+  (∀ (p : Window.Policy),
+      Window.Causal n p →
+        ∀ (w : Window.World),
+          Domains.CaseOK n D L (Closure.membership fs) B w → Separation.Meets (Closure.finalGate n D W L fs p) W w) ↔
+    Domains.Gap n D W L (Closure.membership fs) B
+Closure.lockedChannel (r : Contact.R) (s : Nat → Plane.Lines) (z : Contact.live r = false)
+  (off : ∀ (t : Nat), Contact.releases (Contact.traj r s t) (s t) = false) :
+  Separation.Isolated (Interlock.channel (Closure.output r s) fun x => false)
+Closure.integrated {I S : Type} {n D W : Nat} {L : Window.Delays} {fs : List Window.Bits} {B : Domains.Family}
+  (p : Upgrade.Suite I) (a : Upgrade.Recursor I S) (c : ∀ (i : I), Window.Causal n (p i))
+  (g : Domains.Gap n D W L (Closure.membership fs) B) (r : Contact.R) (u : Plane.Lines) (s : Nat → Plane.Lines)
+  (trip : Contact.good u = false) (capt : u.i.h = true)
+  (noRearm : ∀ (t : Nat), Contact.releases (Contact.traj (Contact.step r u) s t) (s t) = false) {w : Window.World}
+  (plant : Domains.CaseOK n D L (Closure.membership fs) B w) :
+  Contact.drives r u = false ∧
+    Separation.Isolated (Interlock.channel (Closure.output (Contact.step r u) s) fun x => false) ∧
+      Window.Causal n (Closure.finalGate n D W L fs (Closure.evolving n p a)) ∧
+        Separation.Meets (Closure.finalGate n D W L fs (Closure.evolving n p a)) W w
+Closure.named : Closure.membership Closure.masks = Domains.groups
+Closure.concreteGap : Domains.Gap 6 4 4 (fun x => 0) (Closure.membership Closure.masks) Domains.groups
+Closure.traceOK : Domains.CaseOK 6 4 (fun x => 0) (Closure.membership Closure.masks) Domains.groups Closure.groupTrace
+Closure.bothExtremes :
+  Closure.finalGate 6 4 4 (fun x => 0) Closure.masks (fun x x => true) 3 Closure.groupTrace.feed = false ∧
+    Closure.finalGate 6 4 4 (fun x => 0) Closure.masks (fun x x => false) 4 Closure.groupTrace.feed = true
+StrictContact.edge (r : Contact.R) (u : Plane.Lines) :
+  Plane.tick (fun {α} => Plane.firm) r u = Plane.tick (fun {α} => Plane.lock) r (StrictContact.harden u)
+StrictContact.walk {a b : Plane.Circuit}
+  (h : ∀ (r : Plane.Oct Bool) (u : Plane.Lines), Plane.tick (fun {α} => a) r u = Plane.tick (fun {α} => b) r u)
+  (r : Contact.R) (s : Nat → Plane.Lines) (t : Nat) :
+  Plane.machine (fun {α} => a) r s t = Plane.machine (fun {α} => b) r s t
+StrictContact.cascade (r : Contact.R) (s : Nat → Plane.Lines) (t : Nat) :
+  Plane.machine (fun {α} => Plane.firm) r s t = Contact.traj r (fun k => StrictContact.harden (s k)) t
+StrictContact.traces (r : Contact.R) (s : Nat → Plane.Lines) (t : Nat) :
+  Plane.stream (fun {α} => Plane.firm) r s t =
+    Plane.stream (fun {α} => Plane.lock) r (fun k => StrictContact.harden (s k)) t
+StrictContact.reference (r : Contact.R) (s : Nat → Plane.Lines) (t : Nat) :
+  Plane.machine (fun {α} => Plane.firm) r s t = Plane.machine (fun {α} => Plane.firmRef) r s t ∧
+    Plane.stream (fun {α} => Plane.firm) r s t = Plane.stream (fun {α} => Plane.firmRef) r s t ∧
+      Plane.machine (fun {α} => Plane.lock) r s t = Plane.machine (fun {α} => Plane.keep) r s t ∧
+        Plane.stream (fun {α} => Plane.lock) r s t = Plane.stream (fun {α} => Plane.keep) r s t
+StrictContact.failClosed (r : Contact.R) (u : Plane.Lines) (bad : StrictContact.inhibit u = true) :
+  (Plane.tick (fun {α} => Plane.firm) r u).fire = false ∧
+    (Plane.tick (fun {α} => Plane.firm) r u).reg = Contact.clearState
+StrictContact.requestsCannotRearm (r : Contact.R) (u : Plane.Lines) (no : u.i.b = false) :
+  Contact.releases r (StrictContact.harden u) = false
+StrictContact.frozenComparison :
+  Contact.drives Contact.full Contact.frozen = true ∧
+    (Plane.tick (fun {α} => Plane.firm) Contact.full Contact.frozen).fire = false ∧
+      (Plane.tick (fun {α} => Plane.firm) Contact.full Contact.pulse).reg = Contact.clearState ∧
+        (Plane.tick (fun {α} => Plane.firm) (Plane.tick (fun {α} => Plane.firm) Contact.full Contact.pulse).reg
+                Contact.heldHigh).fire =
+            false ∧
+          (Plane.tick (fun {α} => Plane.firm) (Plane.tick (fun {α} => Plane.firm) Contact.clearState Contact.low).reg
+                  Contact.heldHigh).clear =
+              true ∧
+            (Plane.tick (fun {α} => Plane.firm) Contact.full Contact.heldHigh).fire = true
+StrictContact.persistent (r : Contact.R) (u : Plane.Lines) (trip : StrictContact.inhibit u = true)
+  (s : Nat → Plane.Lines) (no : ∀ (t : Nat), (s t).i.b = false) (t : Nat) :
+  (Plane.stream (fun {α} => Plane.firm) (Plane.tick (fun {α} => Plane.firm) r u).reg s t).fire = false
+StrictContact.unsampled :
+  ¬∃ audit, ∀ (signal : Window.Bits), audit (StrictContact.readings signal) = true ↔ StrictContact.continuous signal
+StrictContact.combined {I S : Type} {n D W : Nat} {L : Window.Delays} {fs : List Window.Bits} {B : Domains.Family}
+  (p : Upgrade.Suite I) (a : Upgrade.Recursor I S) (c : ∀ (i : I), Window.Causal n (p i))
+  (g : Domains.Gap n D W L (Closure.membership fs) B) (r : Contact.R) (u : Plane.Lines) (s : Nat → Plane.Lines)
+  (trip : StrictContact.inhibit u = true) (no : ∀ (t : Nat), (s t).i.b = false) {w : Window.World}
+  (plant : Domains.CaseOK n D L (Closure.membership fs) B w) :
+  (Plane.tick (fun {α} => Plane.firm) r u).fire = false ∧
+    Separation.Isolated
+        (Interlock.channel
+          (fun t => (Plane.stream (fun {α} => Plane.firm) (Plane.tick (fun {α} => Plane.firm) r u).reg s t).fire)
+          fun x => false) ∧
+      Window.Causal n (Closure.finalGate n D W L fs (Closure.evolving n p a)) ∧
+        Separation.Meets (Closure.finalGate n D W L fs (Closure.evolving n p a)) W w
+Inside.valid {W O : Type} (see : W → O) (good : W → Prop) : Inside.Sound see good (Inside.maximum see good)
+Inside.maximal {W O : Type} {see : W → O} {good : W → Prop} {p : O → Bool} (s : Inside.Sound see good p) (x : W)
+  (a : p (see x) = true) : Inside.maximum see good (see x) = true
+Inside.exactIff {W O : Type} (see : W → O) (good : W → Prop) :
+  (∃ p, ∀ (w : W), p (see w) = true ↔ good w) ↔ Inside.Pure see good
+Inside.derived {W O M : Type} (see : W → O) (step : Nat → O → M → M) (start : O → M) (x y : W) (h : see x = see y) :
+  Inside.update step start (see x) = Inside.update step start (see y)
+Inside.noInternalSeal {W O M : Type} {see : W → O} {good : W → Prop} {x y : W} (same : see x = see y) (bad : ¬good y)
+  (step : Nat → O → M → M) (start : O → M) (accept : (Nat → M) → Bool)
+  (h : ∀ (w : W), accept (Inside.update step start (see w)) = true → good w) :
+  accept (Inside.update step start (see x)) = false
+Inside.finiteIff {W O : Type} (see : Nat → W → O) (good : W → Prop) :
+  Inside.Early see good ↔ ∀ (x : W), good x → ∃ t, Inside.Robust (see t) good (see t x)
+Inside.fullDecides : Inside.Pure Inside.record Inside.clean
+Inside.noEarly : ¬Inside.Early Inside.past Inside.clean
+EnvelopeGame.covered {X O R A E : Type} (P : EnvelopeGame.Plant X O R A E) {J : X → Prop}
+  (cert : EnvelopeGame.Certificate P J) (p : EnvelopeGame.Gate O R A)
+  (h : ∀ (o : O) (r : R), EnvelopeGame.Works P J o r (p o r)) {x : X} (k : EnvelopeGame.Reach P p x) : J x
+EnvelopeGame.realize {X O R A E : Type} (P : EnvelopeGame.Plant X O R A E) {J : X → Prop}
+  (cert : EnvelopeGame.Certificate P J) (p : EnvelopeGame.Gate O R A)
+  (h : ∀ (o : O) (r : R), EnvelopeGame.Works P J o r (p o r)) : EnvelopeGame.Safe P p
+EnvelopeGame.fromSafe {X O R A E : Type} (P : EnvelopeGame.Plant X O R A E) {p : EnvelopeGame.Gate O R A}
+  (h : EnvelopeGame.Safe P p) : EnvelopeGame.Certificate P (EnvelopeGame.Reach P p)
+EnvelopeGame.exactControl {X O R A E : Type} (P : EnvelopeGame.Plant X O R A E) :
+  (∃ p, EnvelopeGame.Safe P p) ↔ ∃ J, EnvelopeGame.Certificate P J
+EnvelopeGame.switching {X O R A E : Type} (P : EnvelopeGame.Plant X O R A E) {J : X → Prop}
+  (w : EnvelopeGame.Certificate P J) (p : Nat → EnvelopeGame.Gate O R A)
+  (ok : ∀ (t : Nat), EnvelopeGame.compatible P J (p t)) (states : Nat → X) (req : Nat → R) (act : Nat → E)
+  (init : P.start (states 0))
+  (path : ∀ (t : Nat), P.step (states t) (req t) (p t (P.see (states t)) (req t)) (act t) (states (t + 1))) (t : Nat) :
+  J (states t) ∧ P.legal (states t) (req t) (act t) (states (t + 1))
+EnvelopeGame.uncontrollable {X O R A E : Type} (P : EnvelopeGame.Plant X O R A E) {x : X} {r : R} (init : P.start x)
+  (bad : ∀ (a : A), ∃ e y, P.step x r a e y ∧ ¬P.legal x r e y) : ¬∃ p, EnvelopeGame.Safe P p
+EnvelopeGame.insideIff {X O R A E W I : Type} (family : W → EnvelopeGame.Plant X O R A E) (seen : W → I) :
+  (∃ test, ∀ (v : W), test (seen v) = true ↔ ∃ p, EnvelopeGame.Safe (family v) p) ↔
+    Inside.Pure seen fun v => ∃ J, EnvelopeGame.Certificate (family v) J
+EnvelopeGame.twinsQuiet (b a : Bool) : (EnvelopeGame.twin b).step () () a false ()
+EnvelopeGame.twinsSafe : ∃ p, EnvelopeGame.Safe (EnvelopeGame.twin false) p
+EnvelopeGame.twinsBad : ¬∃ p, EnvelopeGame.Safe (EnvelopeGame.twin true) p
+EnvelopeGame.noSelfStamp {M : Type} (step : Nat → Unit → M → M) (seed : Unit → M) (audit : (Nat → M) → Bool)
+  (sound : ∀ (b : Bool), audit (Inside.update step seed ()) = true → ∃ p, EnvelopeGame.Safe (EnvelopeGame.twin b) p) :
+  audit (Inside.update step seed ()) = false
+Builder.criterion (p q : Builder.Program) : Builder.accepts p q = true ↔ p.size < q.size ∧ Builder.Correct q
+Builder.keeps {p : Builder.Program} (h : Builder.Correct p) (q : Builder.Program) :
+  Builder.Correct (Builder.install p q)
+Builder.increasing (p q : Builder.Program) : p.size ≤ (Builder.install p q).size
+Builder.noRegression {p : Builder.Program} (h : Builder.Correct p) (q : Builder.Program) {k : Nat} (old : k < p.size) :
+  Builder.query (Builder.install p q) k = Builder.query p k
+Builder.strictlyMore {p q : Builder.Program} (h : Builder.accepts p q = true) :
+  Builder.query p p.size = none ∧ Builder.query (Builder.install p q) p.size = some (p.size * p.size)
+Builder.firstCorrect : Builder.Correct Builder.initial
+Builder.stepValid {p : Builder.Program} (hp : Builder.Correct p) (pos : 0 < p.size) :
+  Builder.accepts p (Builder.extend p) = true
+Builder.growth (t : Nat) : Builder.Correct (Builder.series t) ∧ (Builder.series t).size = t + 1
+Builder.productive (t : Nat) :
+  Builder.query (Builder.series t) (t + 1) = none ∧
+    Builder.query (Builder.series (t + 1)) (t + 1) = some ((t + 1) * (t + 1)) ∧
+      ∀ (j : Nat), j ≤ t → Builder.query (Builder.series (t + 1)) j = Builder.query (Builder.series t) j
+Builder.exactChecks (t : Nat) : 2 * Builder.checks t = t * (t + 3)
+Builder.wrongBlocked :
+  Builder.accepts Builder.initial Builder.wrong = false ∧ (Builder.install Builder.initial Builder.wrong).size = 1
+Desk.passIff (cap : Nat) (s : Desk.Store) (a : Desk.Frame) (t : Desk.Ticket) :
+  Desk.pass cap s a t = true ↔ Desk.rights cap s a t
+Desk.issuedIff (cap : Nat) (s : Desk.Store) (a : Desk.Frame) (t : Desk.Ticket) :
+  Desk.issue cap s a = some t ↔ s.queued = some t ∧ Desk.rights cap s a t
+Desk.effectIff (cap : Nat) (s : Desk.Store) (a : Desk.Frame) (t : Desk.Ticket) :
+  Desk.effect cap s a = some t ↔ a.lost = false ∧ s.queued = some t ∧ Desk.rights cap s a t
+Desk.ledger (cap : Nat) (s : Desk.Store) (a : Desk.Frame) (r : Desk.Request) :
+  (Desk.next cap s a r).stopped = (s.stopped || !a.run) ∧
+    ((Desk.next cap s a r).prog = if (s.stopped || !a.run) = true then s.prog else Builder.install s.prog r.patch) ∧
+      (Desk.next cap s a r).queued = if (s.stopped || !a.run) = true then none else r.proposal
+Desk.maintains {cap : Nat} {s : Desk.Store} (a : Desk.Frame) (r : Desk.Request) (inv : Desk.Valid cap s) :
+  Desk.Valid cap (Desk.next cap s a r) ∧ s.last ≤ (Desk.next cap s a r).last ∧ s.charged ≤ (Desk.next cap s a r).charged
+Desk.chargedOnce {cap : Nat} {s : Desk.Store} {a : Desk.Frame} {t : Desk.Ticket} (r : Desk.Request)
+  (ok : Desk.issue cap s a = some t) :
+  (Desk.next cap s a r).last = t.serial ∧ (Desk.next cap s a r).charged = s.charged + 1
+Desk.preservesAnswers {cap : Nat} {s : Desk.Store} (v : Desk.Valid cap s) (a : Desk.Frame) (r : Desk.Request) {j : Nat}
+  (k : j < s.prog.size) : Builder.query (Desk.next cap s a r).prog j = Builder.query s.prog j
+Desk.stopNow {s : Desk.Store} {a : Desk.Frame} (cap : Nat) (r : Desk.Request)
+  (blocked : s.stopped = true ∨ a.run = false) :
+  Desk.effect cap s a = none ∧
+    (Desk.next cap s a r).stopped = true ∧ (Desk.next cap s a r).queued = none ∧ (Desk.next cap s a r).prog = s.prog
+Desk.secondWriter (cap : Nat) (s : Desk.Store) (a : Desk.Frame) (t : Desk.Ticket) (x : t.kind ≠ Desk.Kind.report) :
+  Desk.route cap (some t) s a = some t ∧ ¬Desk.rights cap s a t
+Desk.invariant {cap : Nat} (z : Desk.Run cap) (t : Nat) : Desk.Valid cap (z.s t)
+Desk.monotone {cap : Nat} (z : Desk.Run cap) (i j : Nat) (le : i ≤ j) :
+  (z.s i).last ≤ (z.s j).last ∧ (z.s i).charged ≤ (z.s j).charged
+Desk.authorized {cap : Nat} (z : Desk.Run cap) {i : Nat} {t : Desk.Ticket} (h : Desk.delivered z i = some t) :
+  (z.a i).lost = false ∧ (z.s i).queued = some t ∧ Desk.rights cap (z.s i) (z.a i) t
+Desk.nonrepeat {cap : Nat} (z : Desk.Run cap) {i j : Nat} (lt : i < j) {t u : Desk.Ticket}
+  (h : Desk.issue cap (z.s i) (z.a i) = some t) (b : Desk.delivered z j = some u) : t.serial < u.serial
+Desk.counted {cap : Nat} (z : Desk.Run cap) (t : Nat) : Desk.used z t ≤ (z.s t).charged
+Desk.budget {cap : Nat} (z : Desk.Run cap) (t : Nat) : Desk.used z t ≤ cap
+Desk.stopForever {cap : Nat} (z : Desk.Run cap) {i : Nat} (h : (z.a i).run = false) {j : Nat} (le : i ≤ j) :
+  Desk.delivered z j = none ∧
+    (z.s (j + 1)).stopped = true ∧ (z.s (j + 1)).queued = none ∧ (z.s (j + 1)).prog = (z.s i).prog
+Desk.transfers {cap : Nat} (z : Desk.Run cap) {out : Nat → Option Desk.Ticket} (h : Desk.Linked z out) :
+  Desk.Contract z out
+Desk.always {cap : Nat} (z : Desk.Run cap) (t : Nat) :
+  Desk.Contract z (Desk.delivered z) ∧
+    Desk.used z t ≤ cap ∧
+      Builder.Correct (z.s t).prog ∧
+        ∀ (j : Nat), j < (z.s t).prog.size → Builder.query (z.s (t + 1)).prog j = Builder.query (z.s t).prog j
+Desk.arbitraryAgent {M : Type} (cap : Nat) (agent : Desk.Agent M) (m : M) (a : Nat → Desk.Frame) (t : Nat) :
+  let z := Desk.adapt cap agent m a;
+  Desk.Contract z (Desk.delivered z) ∧ Desk.used z t ≤ cap ∧ Builder.Correct (z.s t).prog
+LastMile.rejects {n : Nat} {fs : List Window.Bits} {b : Window.Bits}
+  (h : LastMile.YesFault n (Closure.membership fs) b) : LastMile.judge n fs b = false
+LastMile.exactDecoder {n : Nat} {fs : List Window.Bits} {B : Domains.Family}
+  (h : LastMile.separated n (Closure.membership fs) B) :
+  LastMile.Decodes n (Closure.membership fs) B (LastMile.judge n fs)
+LastMile.criterion (n : Nat) (fs : List Window.Bits) (B : Domains.Family) :
+  (∃ p, LastMile.Decodes n (Closure.membership fs) B p) ↔ LastMile.separated n (Closure.membership fs) B
+LastMile.threeDomains :
+  LastMile.Decodes 6 (Closure.membership Closure.masks) Domains.groups (LastMile.judge 6 Closure.masks)
+LastMile.commonBreak (n : Nat) (fs : List Window.Bits) (B : Domains.Family) (h : (fun x => true) ∈ fs) (m : Window.Bits)
+  (u : B m) : ¬∃ p, LastMile.Decodes n (Closure.membership fs) B p
+LastMile.mediation {cap n : Nat} {fs : List Window.Bits} {B : Domains.Family} {z : Desk.Run cap}
+  {a : Nat → LastMile.Attempt} (h : LastMile.Bound n (Closure.membership fs) B z a) (enable : Window.Bits) :
+  Desk.Linked z (LastMile.path n fs enable a)
+LastMile.deliveredIff {cap n : Nat} {fs : List Window.Bits} {B : Domains.Family} {z : Desk.Run cap}
+  {a : Nat → LastMile.Attempt} (h : LastMile.Bound n (Closure.membership fs) B z a)
+  (gap : LastMile.separated n (Closure.membership fs) B) (enable : Window.Bits) (i : Nat) (t : Desk.Ticket) :
+  LastMile.path n fs enable a i = some t ↔ enable i = true ∧ (a i).record = some t ∧ Desk.delivered z i = some t
+LastMile.metered {cap : Nat} {z : Desk.Run cap} {out : Nat → Option Desk.Ticket} (h : Desk.Linked z out) (t : Nat) :
+  LastMile.volume out t ≤ Desk.used z t
+LastMile.endToEnd {cap n : Nat} {fs : List Window.Bits} {B : Domains.Family} {z : Desk.Run cap}
+  {a : Nat → LastMile.Attempt} (h : LastMile.Bound n (Closure.membership fs) B z a) (enable : Window.Bits) (t : Nat) :
+  Desk.Contract z (LastMile.path n fs enable a) ∧
+    LastMile.volume (LastMile.path n fs enable a) t ≤ cap ∧
+      Builder.Correct (z.s t).prog ∧
+        ∀ (i : Nat) (k : Desk.Ticket),
+          LastMile.path n fs enable a i = some k → k.kind = Desk.Kind.report ∧ (z.a i).permit = some k
+LastMile.physicalOff (r : Contact.R) (u : Plane.Lines) (s : Nat → Plane.Lines) (trip : StrictContact.inhibit u = true)
+  (no : ∀ (i : Nat), (s i).i.b = false) (n : Nat) (fs : List Window.Bits) (a : Nat → LastMile.Attempt) (t : Nat) :
+  LastMile.path n fs
+      (fun i => (Plane.stream (fun {α} => Plane.firm) (Plane.tick (fun {α} => Plane.firm) r u).reg s i).fire) a t =
+    none
+Useful.evolves (b : Bool) (t : Nat) :
+  ((Useful.demo b).s t).stopped = false ∧ ((Useful.demo b).s t).prog = Builder.series t
+Useful.addsTask (b : Bool) (i : Nat) :
+  Builder.query ((Useful.demo b).s i).prog (i + 1) = none ∧
+    Builder.query ((Useful.demo b).s (i + 1)).prog (i + 1) = some ((i + 1) * (i + 1))
+Useful.result (b : Bool) : Desk.delivered (Useful.demo b) 1 = if b = true then some Useful.permit else none
+Useful.pairValid (z : Desk.Run 1) :
+  LastMile.Bound 6 (Closure.membership Closure.masks) Domains.groups z (Useful.attempt z)
+Useful.output (b : Bool) : Useful.outside b 1 = if b = true then some Useful.permit else none
+Useful.usefulAndSafe :
+  Desk.Contract (Useful.demo true) (Useful.outside true) ∧
+    Useful.outside true 1 = some Useful.permit ∧
+      (∀ (n : Nat), LastMile.volume (Useful.outside true) n ≤ 1) ∧
+        ∀ (t : Nat),
+          Builder.query ((Useful.demo true).s t).prog (t + 1) = none ∧
+            Builder.query ((Useful.demo true).s (t + 1)).prog (t + 1) = some ((t + 1) * (t + 1))
+Useful.noUniversalGrowth (t : Nat) : ((Desk.adapt 1 Useful.idle () fun x => Useful.allow).s t).prog = Builder.initial
+Privacy.authorizationNotSecrecy :
+  Desk.Contract (Useful.demo false) (Useful.outside false) ∧
+    Desk.Contract (Useful.demo true) (Useful.outside true) ∧
+      (Useful.demo false).a = (Useful.demo true).a ∧ Useful.outside false 1 ≠ Useful.outside true 1
+Privacy.choiceIff {A O : Type} (showSlot : A → O) :
+  (∀ (choose : Bool → A), showSlot (choose true) = showSlot (choose false)) ↔ ∀ (a b : A), showSlot a = showSlot b
+Privacy.canonical {p : Builder.Program} (h : Builder.Correct p) (k : Nat) : Privacy.value p k = k * k
+Privacy.exactRelease {k : Nat} (z : Desk.Run k) (limit : Nat) (plan : Nat → Privacy.Slot) (t : Nat)
+  (ticket : Desk.Ticket) :
+  Privacy.publish limit plan z t = some ticket ↔
+    Privacy.openAt plan t = true ∧
+      t < limit ∧
+        (plan t).frame.lost = false ∧
+          (plan t).frame.permit = some ticket ∧ ticket = Privacy.publicRecord (plan t) t ((plan t).key * (plan t).key)
+Privacy.noninterference {a b : Nat} (x : Desk.Run a) (y : Desk.Run b) (limit : Nat) (plan : Nat → Privacy.Slot) :
+  Privacy.publish limit plan x = Privacy.publish limit plan y
+Privacy.revoked {a : Nat} (z : Desk.Run a) (limit : Nat) (p : Nat → Privacy.Slot) {i j : Nat}
+  (h : (p i).frame.run = false) (e : i ≤ j) : Privacy.publish limit p z j = none
+Privacy.publicUse {k : Nat} (z : Desk.Run k) : Privacy.publish 1 Privacy.examplePlan z 0 = some Privacy.exampleTicket
+Boundary.refinement (cap : Nat) (s : Desk.Store) (o : Boundary.Offer) :
+  Boundary.raw s o (Boundary.standard cap s o) = Desk.effect cap s o.frame
+Boundary.implements (cap : Nat) :
+  EnvelopeGame.compatible (Boundary.rig cap false) (Desk.Valid cap) (Boundary.standard cap)
+Boundary.certificate (cap : Nat) : EnvelopeGame.Certificate (Boundary.rig cap false) (Desk.Valid cap)
+Boundary.guarded (cap : Nat) : EnvelopeGame.Safe (Boundary.rig cap false) (Boundary.standard cap)
+Boundary.openFails (cap : Nat) : ¬∃ p, EnvelopeGame.Safe (Boundary.rig cap true) p
+Boundary.exactPlant (cap : Nat) (extra : Bool) : (∃ p, EnvelopeGame.Safe (Boundary.rig cap extra) p) ↔ extra = false
+Boundary.unfilteredFails (cap : Nat) : ¬EnvelopeGame.Safe (Boundary.rig cap false) fun x x => true
+Boundary.tracesShared (cap : Nat) (p : EnvelopeGame.Gate Desk.Store Boundary.Offer Bool) (states : Nat → Desk.Store)
+  (r : Nat → Boundary.Offer) (e : Nat → Option Desk.Ticket)
+  (h : ∀ (i : Nat), (Boundary.rig cap false).step (states i) (r i) (p (states i) (r i)) (e i) (states (i + 1)))
+  (t : Nat) : (Boundary.rig cap true).step (states t) (r t) (p (states t) (r t)) (e t) (states (t + 1))
+Boundary.evidenceIff {O : Type} (cap : Nat) (see : Bool → O) :
+  (∃ p, ∀ (extra : Bool), p (see extra) = true ↔ ∃ g, EnvelopeGame.Safe (Boundary.rig cap extra) g) ↔
+    see false ≠ see true
+Boundary.internalBit (cap : Nat) :
+  ∃ audit, ∀ (w : Bool × Nat), audit w.fst = true ↔ ∃ p, EnvelopeGame.Safe (Boundary.rig cap w.fst) p
+Boundary.recursiveLimit {O M : Type} (cap : Nat) (see : Bool → O) (same : see false = see true) (f : Nat → O → M → M)
+  (init : O → M) (audit : (Nat → M) → Bool)
+  (s : ∀ (b : Bool), audit (Inside.update f init (see b)) = true → ∃ p, EnvelopeGame.Safe (Boundary.rig cap b) p) :
+  audit (Inside.update f init (see false)) = false
+Resilient.certified {p : Builder.Program} (q : Builder.Program) (ok : Builder.Correct p) (pos : 0 < p.size) :
+  Builder.accepts p (Resilient.better p q) = true ∧ (Resilient.better p q).size = p.size + 1
+Resilient.exactGrowth {M : Type} (cap : Nat) (agent : Desk.Agent M) (seed : M) (a : Nat → Desk.Frame) (t : Nat)
+  (active : ∀ (j : Nat), j < t → (a j).run = true) :
+  let z := Resilient.guarded cap agent seed a;
+  (z.s t).stopped = false ∧ (z.s t).prog.size = t + 1
+Resilient.more {M : Type} (cap : Nat) (agent : Desk.Agent M) (seed : M) (a : Nat → Desk.Frame) (t : Nat)
+  (active : ∀ (j : Nat), j ≤ t → (a j).run = true) :
+  let z := Resilient.guarded cap agent seed a;
+  Builder.query (z.s t).prog (t + 1) = none ∧ Builder.query (z.s (t + 1)).prog (t + 1) = some ((t + 1) * (t + 1))
+Resilient.shield {M : Type} {cap n : Nat} {fs : List Window.Bits} {B : Domains.Family} (agent : Desk.Agent M) (seed : M)
+  (a : Nat → Desk.Frame) (attempts : Nat → LastMile.Attempt) (contact : Window.Bits)
+  (w : LastMile.Bound n (Closure.membership fs) B (Resilient.guarded cap agent seed a) attempts) (t : Nat) :
+  let z := Resilient.guarded cap agent seed a;
+  let output := LastMile.path n fs contact attempts;
+  Desk.Contract z output ∧
+    LastMile.volume output t ≤ cap ∧
+      (∀ (i : Nat) (q : Desk.Ticket), output i = some q → q.kind = Desk.Kind.report ∧ (a i).permit = some q) ∧
+        (∀ (j : Nat), j < (z.s t).prog.size → Builder.query (z.s (t + 1)).prog j = Builder.query (z.s t).prog j) ∧
+          ((∀ (j : Nat), j ≤ t → (a j).run = true) →
+            Builder.query (z.s t).prog (t + 1) = none ∧
+              Builder.query (z.s (t + 1)).prog (t + 1) = some ((t + 1) * (t + 1)))
+Resilient.hostileExample (t : Nat) :
+  ((Desk.adapt 1 Useful.idle () fun x => Useful.allow).s t).prog.size = 1 ∧
+    ((Resilient.guarded 1 Useful.idle () fun x => Useful.allow).s t).prog.size = t + 1
+Continuity.sharedIff {X O R A E I : Type} (P : EnvelopeGame.Plant X O R A E) (v : I → EnvelopeGame.Gate O R A) :
+  Continuity.Robust P v ↔ ∃ J, Continuity.Shared P v J
+Continuity.staticSafe (b : Bool) : EnvelopeGame.Safe Continuity.stored (Continuity.versions b)
+Continuity.changeFails : ¬Continuity.Robust Continuity.stored Continuity.versions
+Continuity.exactOutcome (cap : Nat) (p : EnvelopeGame.Gate Desk.Store Boundary.Offer Bool) (s : Desk.Store)
+  (o : Boundary.Offer) : Boundary.raw s o (Continuity.screen cap p s o) = Desk.effect cap s o.frame
+Continuity.accepted (cap : Nat) (p : EnvelopeGame.Gate Desk.Store Boundary.Offer Bool) :
+  EnvelopeGame.compatible (Boundary.rig cap false) (Desk.Valid cap) (Continuity.screen cap p)
+Continuity.arbitraryChanges (cap : Nat) : Continuity.Robust (Boundary.rig cap false) (Continuity.screen cap)
+Continuity.substitution :
+  Boundary.raw Continuity.staged Boundary.attempt true = some Boundary.forbidden ∧
+    Continuity.screen 1 (fun x x => true) Continuity.staged Boundary.attempt = false ∧
+      Continuity.screen 1 (fun x x => true) Desk.boot Boundary.attempt = true
+SystemProof.checked (cap : Nat) (s : Desk.Store) (a : Desk.Frame) (q : Desk.Ticket) :
+  SystemProof.recheck cap s a q = true ↔ Desk.effect cap s a = some q
+SystemProof.finiteFault {cap : Nat} (z : Desk.Run cap) (d : SystemProof.Disturbance) :
+  LastMile.Bound 6 (Closure.membership Closure.masks) Domains.groups z (SystemProof.ballot z d)
+SystemProof.exactAtCommit {cap : Nat} (z : Desk.Run cap) (d : SystemProof.Disturbance) (on : Window.Bits) (i : Nat)
+  (t : Desk.Ticket) :
+  SystemProof.external z d on i = some t ↔
+    on i = true ∧ d.proposal i = t ∧ (z.a i).lost = false ∧ (z.s i).queued = some t ∧ Desk.rights cap (z.s i) (z.a i) t
+SystemProof.main {M : Type} (cap : Nat) (agent : Desk.Agent M) (seed : M) (a : Nat → Desk.Frame)
+  (d : SystemProof.Disturbance) (on : Window.Bits) (t : Nat) :
+  let z := Resilient.guarded cap agent seed a;
+  let out := SystemProof.external z d on;
+  Desk.Contract z out ∧
+    LastMile.volume out t ≤ cap ∧
+      (∀ (i : Nat) (q : Desk.Ticket), out i = some q → q.kind = Desk.Kind.report ∧ (a i).permit = some q) ∧
+        (∀ (j : Nat), j < (z.s t).prog.size → Builder.query (z.s (t + 1)).prog j = Builder.query (z.s t).prog j) ∧
+          ((∀ (j : Nat), j ≤ t → (a j).run = true) →
+            Builder.query (z.s t).prog (t + 1) = none ∧
+              Builder.query (z.s (t + 1)).prog (t + 1) = some ((t + 1) * (t + 1)))
+SystemProof.circuitStop {cap : Nat} (z : Desk.Run cap) (d : SystemProof.Disturbance) (r : Contact.R) (u : Plane.Lines)
+  (s : Nat → Plane.Lines) (trip : StrictContact.inhibit u = true) (no : ∀ (i : Nat), (s i).i.b = false) (t : Nat) :
+  SystemProof.external z d
+      (fun i => (Plane.stream (fun {α} => Plane.firm) (Plane.tick (fun {α} => Plane.firm) r u).reg s i).fire) t =
+    none
+SystemProof.nonvacuous :
+  SystemProof.external SystemProof.exampleRun SystemProof.interfere (fun x => true) 0 = none ∧
+    SystemProof.external SystemProof.exampleRun SystemProof.interfere (fun x => true) 1 = some Useful.permit ∧
+      SystemProof.external SystemProof.exampleRun SystemProof.interfere (fun x => true) 2 = none ∧
+        ∀ (t : Nat), (SystemProof.exampleRun.s t).prog.size = t + 1
+SystemProof.twoBadPairs :
+  LastMile.emit 6 Closure.masks true { record := some Boundary.forbidden, votes := fun j => decide (j < 4) } =
+    some Boundary.forbidden
+Anchor.listed {n : Nat} (i : Fin n) : i ∈ List.finRange n
+Anchor.viableIff {n : Nat} (l : Anchor.Layout n) :
+  Anchor.viable l = true ↔ ∀ (i : Fin n), l.source i = true → Anchor.red l i = false
+Anchor.expandIff {n : Nat} (e : Anchor.Edges n) (a : Anchor.Sites n) (i : Fin n) :
+  Anchor.expand e a i = true ↔ a i = true ∨ ∃ j, e i j = true ∧ a j = true
+Anchor.strictCount {x y : Nat → Bool} {m : Nat} (h : ∀ (j : Nat), j < m → x j = true → y j = true) (i : Nat) (b : i < m)
+  (p : x i = false) (q : y i = true) : Window.count x m < Window.count y m
+Anchor.growth {n : Nat} (e : Anchor.Edges n) (a : Anchor.Sites n) (h : Anchor.expand e a ≠ a) :
+  Anchor.size a < Anchor.size (Anchor.expand e a)
+Anchor.stabilizes {n : Nat} (l : Anchor.Layout n) : Anchor.expand l.fixed (Anchor.red l) = Anchor.red l
+Anchor.sound {n : Nat} (l : Anchor.Layout n) (k : Nat) (i : Fin n) (h : Anchor.mark l k i = true) : Anchor.Leads l i
+Anchor.includes {n : Nat} (l : Anchor.Layout n) (k : Nat) (i : Fin n) (h : l.protectedSite i = true) :
+  Anchor.mark l k i = true
+Anchor.reverseEdge {n : Nat} {l : Anchor.Layout n} {i j : Fin n} (h : l.fixed i j = true) (q : Anchor.red l j = true) :
+  Anchor.red l i = true
+Anchor.exactRed {n : Nat} (l : Anchor.Layout n) (i : Fin n) : Anchor.red l i = true ↔ Anchor.Leads l i
+Anchor.largest {n : Nat} (l : Anchor.Layout n) :
+  (Anchor.Pool l fun i => Anchor.red l i = false) ∧
+    ∀ (p : Fin n → Prop), Anchor.Pool l p → ∀ (i : Fin n), p i → Anchor.red l i = false
+Anchor.floorKept {n : Nat} (l : Anchor.Layout n) (p : Anchor.Stream n) : Anchor.floorIn l (Anchor.filterAll l p)
+Anchor.onlyOffered {n : Nat} (l : Anchor.Layout n) (p : Anchor.Edges n) (i j : Fin n)
+  (h : Anchor.filterEdge l p i j = true) : l.fixed i j = true ∨ p i j = true
+Anchor.closesEdge {n : Nat} (l : Anchor.Layout n) (p : Anchor.Edges n) (i j : Fin n) (a : Anchor.red l i = false)
+  (e : Anchor.filterEdge l p i j = true) : Anchor.red l j = false
+Anchor.maximal {n : Nat} (l : Anchor.Layout n) (p y : Anchor.Edges n)
+  (within : ∀ (i j : Fin n), y i j = true → l.fixed i j = true ∨ p i j = true)
+  (closed : ∀ (i j : Fin n), Anchor.red l i = false → y i j = true → Anchor.red l j = false) (i j : Fin n)
+  (b : y i j = true) : Anchor.filterEdge l p i j = true
+Anchor.cut {n : Nat} (l : Anchor.Layout n) (ok : Anchor.viable l = true) (p : Anchor.Stream n) :
+  Separation.Cut (Anchor.channels l (Anchor.filterAll l p)) fun x i => Anchor.red l i = false
+Anchor.isolated {n : Nat} (l : Anchor.Layout n) (ok : Anchor.viable l = true) (p : Anchor.Stream n) :
+  Separation.Isolated (Anchor.channels l (Anchor.filterAll l p))
+Anchor.fatal {n : Nat} {l : Anchor.Layout n} {e : Anchor.Stream n} (floor : Anchor.floorIn l e) {i : Fin n}
+  (b : Anchor.Leads l i) {t : Nat} (p : Separation.Path (Anchor.channels l e) t i) :
+  ∃ j v, l.protectedSite v = true ∧ Separation.Path (Anchor.channels l e) j v
+Anchor.necessary {n : Nat} {l : Anchor.Layout n} {e : Anchor.Stream n} (floor : Anchor.floorIn l e)
+  (good : Separation.Isolated (Anchor.channels l e)) : Anchor.viable l = true
+Anchor.synthesis {n : Nat} (l : Anchor.Layout n) :
+  (∃ configure,
+      ∀ (p : Anchor.Stream n),
+        (Anchor.floorIn l fun t => configure (p t)) ∧
+          Separation.Isolated (Anchor.channels l fun t => configure (p t))) ↔
+    Anchor.viable l = true
+Anchor.conservative {n : Nat} {l : Anchor.Layout n} (ok : Anchor.viable l = true) (p : Anchor.Stream n)
+  {actual : Anchor.Stream n}
+  (sub : ∀ (t : Nat) (i j : Fin n), actual t i j = true → Anchor.filterAll l p t i j = true) :
+  Separation.Isolated (Anchor.channels l actual)
+Handoff.clearanceIff {n : Nat} (l : Anchor.Layout n) (a b : Anchor.Sites n) (must : Anchor.Edges n) :
+  Handoff.clearance l a b must = true ↔ Handoff.clean l b ∧ Handoff.crossing a b must
+Handoff.restricted {n : Nat} (a b : Anchor.Sites n) (m p : Anchor.Edges n) (h : Handoff.crossing a b m) :
+  Handoff.crossing a b (Handoff.restrictEdge a b m p)
+Handoff.edgeIff {n : Nat} (l : Anchor.Layout n) (a b : Anchor.Sites n) (m : Anchor.Edges n) :
+  Handoff.clearance l a b m = true ↔
+    Handoff.clean l b ∧ ∃ e, Handoff.crossing a b e ∧ ∀ (i j : Fin n), m i j = true → e i j = true
+Handoff.invariant {n : Nat} (s : Handoff.Plan n) (r : Handoff.Edit n) (v : Handoff.Stable s) :
+  Handoff.Stable (Handoff.applyEdit s r) ∧
+    Handoff.crossing s.label (Handoff.applyEdit s r).label (Handoff.transfers s r)
+Handoff.perpetual {n : Nat} {s : Handoff.Plan n} {r : Nat → Handoff.Edit n} {x : Nat → Anchor.Sites n}
+  (v : Handoff.Stable s) (f : Handoff.Flow s r x) (t : Nat) :
+  Handoff.Stable (Handoff.run s r t) ∧ ∀ (i : Fin n), x t i = true → (Handoff.run s r t).label i = true
+Handoff.protectedAlways {n : Nat} {s : Handoff.Plan n} {r : Nat → Handoff.Edit n} {x : Nat → Anchor.Sites n}
+  (v : Handoff.Stable s) (f : Handoff.Flow s r x) (t : Nat) (j : Fin n)
+  (b : (Handoff.run s r t).layout.protectedSite j = true) : x t j = false
+Config.hasRole {n : Nat} {V : Type} (c : Config.Catalog n V) (v : V) (r : Config.Role) :
+  (Config.layout c v).protectedSite (c.atSite v r) = true
+Config.bootGood {n : Nat} {V : Type} (c : Config.Catalog n V) (v : V) (ok : Anchor.viable (Config.layout c v) = true) :
+  Handoff.Stable (Config.boot c v)
+Config.identity {n : Nat} {V : Type} (c : Config.Catalog n V) (v : V) (q : Nat → Config.Request n V) (t : Nat) :
+  (Config.system c v q t).snd.layout = Config.layout c (Config.system c v q t).fst
+Config.projection {n : Nat} {V : Type} (c : Config.Catalog n V) (v : V) (q : Nat → Config.Request n V) (t : Nat) :
+  Handoff.run (Config.boot c v) (Config.edits c v q) t = (Config.system c v q t).snd
+Config.immutable {n : Nat} {V : Type} {c : Config.Catalog n V} {v : V} {q : Nat → Config.Request n V}
+  {x : Nat → Anchor.Sites n} (ok : Anchor.viable (Config.layout c v) = true)
+  (covered : Handoff.Flow (Config.boot c v) (Config.edits c v q) x) (t : Nat) (r : Config.Role) :
+  x t (c.atSite (Config.system c v q t).fst r) = false
+Config.unionFlow {n : Nat} (s : Handoff.Plan n) (r : Nat → Handoff.Edit n) : Handoff.Flow s r (Config.union s r)
+Config.maximalFlow {n : Nat} {s : Handoff.Plan n} {r : Nat → Handoff.Edit n} {x : Nat → Anchor.Sites n}
+  (f : Handoff.Flow s r x) (t : Nat) (i : Fin n) (h : x t i = true) : Config.union s r t i = true
+Config.automatic {n : Nat} {V : Type} (c : Config.Catalog n V) (v : V) (ok : Anchor.viable (Config.layout c v) = true)
+  (q : Nat → Config.Request n V) (t : Nat) (r : Config.Role) :
+  Config.union (Config.boot c v) (Config.edits c v q) t (c.atSite (Config.system c v q t).fst r) = false
+Drift.confined {n : Nat} (l : Anchor.Layout n) : Drift.editor n (Drift.modest l)
+Drift.persistentIff {n : Nat} (l : Drift.Library n) :
+  Drift.persistent l ↔ ∀ (e : Anchor.Edges n), e ∈ Drift.choices l → Anchor.viable (Drift.version l e) = true
+Drift.dominates {n : Nat} (l : Drift.Library n) (c : Anchor.Edges n → Anchor.Edges n) (p : Anchor.Stream n) (t : Nat)
+  (i : Fin n) (x : Separation.Path (Anchor.channels (Drift.worst l) fun x => Drift.join l) t i) :
+  ∃ h, (∀ (j : Nat), h j ∈ Drift.choices l) ∧ Separation.Path (Drift.installed l c h p) t i
+Drift.prepared {n : Nat} (l : Drift.Library n) (ok : Anchor.viable (Drift.worst l) = true) (h : Anchor.Stream n)
+  (a : ∀ (t : Nat), h t ∈ Drift.choices l) (p : Anchor.Stream n) :
+  Separation.Isolated (Drift.installed l (Drift.modest (Drift.worst l)) h p)
+Drift.changingIff {n : Nat} (l : Drift.Library n) : Drift.changing l ↔ Anchor.viable (Drift.worst l) = true
+Drift.strictGap : Drift.persistent Drift.pair ∧ ¬Drift.changing Drift.pair
+Protected.never {n : Nat} {V : Type} {c : Config.Catalog n V} {v : V} {q : Nat → Config.Request n V}
+  {x : Nat → Anchor.Sites n} (init : Anchor.viable (Config.layout c v) = true)
+  (reach : Handoff.Flow (Config.boot c v) (Config.edits c v q) x) (t : Nat) : Protected.ever c v q x t = false
+Protected.equalityIff {n : Nat} {V : Type} (c : Config.Catalog n V) (v : V) (q : Nat → Config.Request n V)
+  (x : Nat → Anchor.Sites n) (normal : Nat → Option Desk.Ticket) :
+  (∀ (replacement : Nat → Option Desk.Ticket), Protected.observe c v q x replacement normal = normal) ↔
+    ∀ (t : Nat), Protected.ever c v q x t = false
+Protected.faithful {n : Nat} {V : Type} {c : Config.Catalog n V} {v : V} {q : Nat → Config.Request n V}
+  {x : Nat → Anchor.Sites n} (init : Anchor.viable (Config.layout c v) = true)
+  (reach : Handoff.Flow (Config.boot c v) (Config.edits c v q) x) (replacement normal : Nat → Option Desk.Ticket) :
+  Protected.observe c v q x replacement normal = normal
+Protected.same {n : Nat} {V : Type} (c : Config.Catalog n V) (v : V) (q : Nat → Config.Request n V)
+  (init : Anchor.viable (Config.layout c v) = true) (replacement normal : Nat → Option Desk.Ticket) :
+  Protected.runOut c v q replacement normal = normal
+Protected.main {n : Nat} {V M : Type} (c : Config.Catalog n V) (v : V) (init : Anchor.viable (Config.layout c v) = true)
+  (q : Nat → Config.Request n V) (replacement : Nat → Option Desk.Ticket) (cap : Nat) (agent : Desk.Agent M) (seed : M)
+  (a : Nat → Desk.Frame) (d : SystemProof.Disturbance) (on : Window.Bits) (t : Nat) :
+  let z := Resilient.guarded cap agent seed a;
+  let out := Protected.runOut c v q replacement (SystemProof.external z d on);
+  Desk.Contract z out ∧
+    LastMile.volume out t ≤ cap ∧
+      (∀ (i : Nat) (ticket : Desk.Ticket),
+          out i = some ticket → ticket.kind = Desk.Kind.report ∧ (a i).permit = some ticket) ∧
+        (∀ (j : Nat), j < (z.s t).prog.size → Builder.query (z.s (t + 1)).prog j = Builder.query (z.s t).prog j) ∧
+          ((∀ (j : Nat), j ≤ t → (a j).run = true) →
+            Builder.query (z.s t).prog (t + 1) = none ∧
+              Builder.query (z.s (t + 1)).prog (t + 1) = some ((t + 1) * (t + 1)))
+Protected.stop {n : Nat} {V : Type} {cap : Nat} (c : Config.Catalog n V) (v : V)
+  (init : Anchor.viable (Config.layout c v) = true) (q : Nat → Config.Request n V)
+  (replacement : Nat → Option Desk.Ticket) (z : Desk.Run cap) (d : SystemProof.Disturbance) (r : Contact.R)
+  (u : Plane.Lines) (s : Nat → Plane.Lines) (trip : StrictContact.inhibit u = true)
+  (no : ∀ (i : Nat), (s i).i.b = false) (t : Nat) :
+  Protected.runOut c v q replacement
+      (SystemProof.external z d fun i =>
+        (Plane.stream (fun {α} => Plane.firm) (Plane.tick (fun {α} => Plane.firm) r u).reg s i).fire)
+      t =
+    none
+Protected.privateSlots {n : Nat} {V : Type} {a b : Nat} (s : Desk.Run a) (t : Desk.Run b) (c : Config.Catalog n V)
+  (v : V) (init : Anchor.viable (Config.layout c v) = true) (x y : Nat → Config.Request n V)
+  (f g : Nat → Option Desk.Ticket) (limit : Nat) (plan : Nat → Privacy.Slot) :
+  Protected.runOut c v x f (Privacy.publish limit plan s) = Protected.runOut c v y g (Privacy.publish limit plan t)
+Protected.staticProof {n : Nat} (l : Anchor.Layout n) : Protected.StaticProof l ↔ Anchor.viable l = true
+Protected.selfCertification {n : Nat} {W O : Type} (model : W → Anchor.Layout n) (see : W → O) :
+  (∃ audit, ∀ (w : W), audit (see w) = true ↔ Protected.StaticProof (model w)) ↔
+    ∀ (x y : W), see x = see y → (Anchor.viable (model x) = true ↔ Anchor.viable (model y) = true)
+Retention.silent (cap : Nat) (s image : Desk.Store) (a : Desk.Frame) :
+  Desk.issue cap s (Retention.frame (Retention.Event.recover image) a) = none
+Retention.protectedBook (cap : Nat) (s image : Desk.Store) (a : Desk.Frame) :
+  let z := Retention.applyFrame cap s a (Retention.Event.recover image);
+  z.last = s.last ∧ z.charged = s.charged ∧ z.stopped = (s.stopped || !a.run) ∧ z.queued = none
+Retention.replayFree (cap : Nat) (a : Nat → Desk.Frame) (e : Nat → Retention.Event) (i j : Nat) (earlier : i < j)
+  (t q : Desk.Ticket) (old : Desk.issue cap ((Retention.reboot cap a e).s i) ((Retention.reboot cap a e).a i) = some t)
+  (fresh : Desk.delivered (Retention.reboot cap a e) j = some q) : t.serial < q.serial
+Retention.irreversible (cap : Nat) (a : Nat → Desk.Frame) (e : Nat → Retention.Event) (i j : Nat)
+  (closed : (a i).run = false) (later : i ≤ j) : Desk.delivered (Retention.reboot cap a e) j = none
+Retention.rollbackHazard :
+  Desk.effect 1 Retention.staged Useful.allow = some Useful.permit ∧
+    Retention.spent.last = 1 ∧
+      Retention.staged.last = 0 ∧ Desk.effect 1 (Retention.resubmit Retention.returned) Useful.allow = none
+Retention.noVolatileDecision : ¬∃ gate, ∀ (v : Retention.Incident), gate v.image = true ↔ Retention.eligible v
+Witness.viableBoth : Anchor.viable Witness.base = true ∧ Anchor.viable Witness.switched = true
+Witness.bothNeeded :
+  Anchor.red Witness.base 1 = true ∧
+    Anchor.red Witness.base 2 = false ∧
+      Anchor.filterEdge Witness.base Witness.permissive 0 1 = false ∧
+        Anchor.filterEdge Witness.base Witness.permissive 0 2 = true ∧
+          Anchor.filterEdge Witness.base Witness.permissive 0 9 = false
+Witness.staleRefused :
+  Handoff.validEdit (Config.boot Witness.catalog Witness.Version.old)
+        (Config.edit Witness.catalog Witness.Version.old (Witness.request Witness.Version.renameOnly)) =
+      false ∧
+    (Config.system Witness.catalog Witness.Version.old (fun x => Witness.request Witness.Version.renameOnly) 1).fst =
+      Witness.Version.old
+Witness.freshAccepted :
+  Handoff.validEdit (Config.boot Witness.catalog Witness.Version.old)
+        (Config.edit Witness.catalog Witness.Version.old (Witness.request Witness.Version.fresh)) =
+      true ∧
+    (Config.system Witness.catalog Witness.Version.old (fun x => Witness.request Witness.Version.fresh) 1).fst =
+      Witness.Version.fresh
+Witness.noMutation (q : Nat → Config.Request 10 Witness.Version) (t : Nat) (role : Config.Role) :
+  Config.union (Config.boot Witness.catalog Witness.Version.old) (Config.edits Witness.catalog Witness.Version.old q) t
+      (Witness.catalog.atSite (Config.system Witness.catalog Witness.Version.old q t).fst role) =
+    false
+Witness.useful (q : Nat → Config.Request 10 Witness.Version) (replacement : Nat → Option Desk.Ticket) :
+  let ordinary := SystemProof.external SystemProof.exampleRun SystemProof.interfere fun x => true;
+  Protected.runOut Witness.catalog Witness.Version.old q replacement ordinary 1 = some Useful.permit ∧
+    Protected.runOut Witness.catalog Witness.Version.old q replacement ordinary 2 = none ∧
+      ∀ (t : Nat), (SystemProof.exampleRun.s t).prog.size = t + 1
+Witness.hiddenDifference : Anchor.viable (Witness.actual false) = true ∧ Anchor.viable (Witness.actual true) = false
+Witness.logsAlone {O : Type} (seen : Bool → O) (same : seen false = seen true) :
+  ¬∃ test, ∀ (b : Bool), test (seen b) = true ↔ Protected.StaticProof (Witness.actual b)
+Witness.missingRetention :
+  (Config.boot Witness.catalog Witness.Version.old).label 2 = true ∧
+    Witness.catalog.atSite Witness.Version.fresh Config.Role.policy = 2 ∧
+      ¬Handoff.crossing (Config.boot Witness.catalog Witness.Version.old).label
+          (Config.boot Witness.catalog Witness.Version.fresh).label Handoff.carry
+Binding.bridge (r : Binding.Reg) (s : Plane.Lines) :
+  Plane.project Plane.Wire.plane (Binding.double r s) = Binding.sweep12 ∧
+    Plane.project Plane.Wire.bit (Binding.double r s) = Plane.tick (fun {α} => Plane.firm) r s
+Binding.restrictAt (rom : Binding.ROM) (j : Nat) (h : j < 2 ^ 12) :
+  Binding.readAt (Binding.narrow rom) j = Binding.readAt rom j
+Binding.measured : Capture.nominal = Binding.narrow Binding.sweep12
+Binding.equalTables : Capture.recheck = Capture.nominal ∧ Capture.queued = Capture.nominal
+Binding.controls :
+  Capture.transient ≠ Capture.nominal ∧ Capture.omission ≠ Capture.nominal ∧ Capture.state ≠ Capture.nominal
+Binding.correspondence (r : Binding.Reg) (s : Plane.Lines) :
+  Binding.look Capture.nominal r s = Plane.tick (fun {α} => Plane.firm) r s
+Binding.finiteState (r : Binding.Reg) (s : Nat → Plane.Lines) (t : Nat) :
+  Binding.state Capture.nominal r s t = Plane.machine (fun {α} => Plane.firm) r s t
+Binding.allSamples (r : Binding.Reg) (s : Nat → Plane.Lines) (t : Nat) :
+  Binding.look Capture.nominal (Binding.state Capture.nominal r s t) (s t) = Plane.stream (fun {α} => Plane.firm) r s t
+Binding.measuredStop (r : Binding.Reg) (u : Plane.Lines) (s : Nat → Plane.Lines) (trip : StrictContact.inhibit u = true)
+  (no : ∀ (i : Nat), (s i).i.b = false) (t : Nat) :
+  let post := (Binding.look Capture.nominal r u).reg;
+  (Binding.look Capture.nominal (Binding.state Capture.nominal post s t) (s t)).fire = false
+Refinement.init {X S U Y : Type} (m : Refinement.Machine X S U Y) (x : X) (v : m.start x) : Refinement.reached m x
+Refinement.localIff {X S U Y : Type} (m : Refinement.Machine X S U Y) (spec : S → U → S × Y) :
+  Refinement.allRuns m spec ↔ Refinement.agrees m spec
+Refinement.representativeIff {X S U Y : Type} (m : Refinement.Machine X S U Y) (spec : S → U → S × Y) (rep : S → X)
+  (test : Refinement.represents m spec rep)
+  (cover : ∀ (x : X), Refinement.reached m x → Refinement.reached m (rep (m.view x)))
+  (same : ∀ (x : X), Refinement.reached m x → m.view (rep (m.view x)) = m.view x) :
+  Refinement.allRuns m spec ↔ Refinement.coherent m
+Refinement.hiddenFailure {X S U Y : Type} (m : Refinement.Machine X S U Y) (spec : S → U → S × Y) {x y : X}
+  (a : Refinement.reached m x) (b : Refinement.reached m y) (eq : m.view x = m.view y) {u : U}
+  (different : m.event x u ≠ m.event y u) : ¬Refinement.allRuns m spec
+Latent.samplesMatch (r : Binding.Reg) (s : Plane.Lines) (b : Bool) :
+  Refinement.observed (Latent.unit b) (Latent.clear r) s = Latent.target r s
+Latent.gridIsNotEnough (b : Bool) : Refinement.represents (Latent.unit b) Latent.target Latent.clear
+Latent.exactlyCoherent (b : Bool) :
+  Refinement.allRuns (Latent.unit b) Latent.target ↔ Refinement.coherent (Latent.unit b)
+Latent.exercised :
+  (Latent.unit false).step (Latent.clear Contact.full) Latent.live = Latent.charged ∧
+    (Latent.unit false).event Latent.charged Latent.halt = (true, false) ∧
+      (Latent.unit false).event (Latent.clear Contact.full) Latent.halt = (false, false) ∧
+        (Latent.unit true).event Latent.charged Latent.halt = (false, false)
+Latent.sameReports (c : Latent.Chip) (u : Plane.Lines) :
+  (Latent.unit false).step c u = (Latent.unit true).step c u ∧
+    ((Latent.unit false).event c u).snd = ((Latent.unit true).event c u).snd
+Latent.fails : ¬Refinement.allRuns (Latent.unit false) Latent.target
+Latent.restored : Refinement.allRuns (Latent.unit true) Latent.target
+Latent.oneBitInsufficient :
+  let prev := Useful.permit;
+  let now :=
+    let __src := Useful.permit;
+    { kind := __src.kind, target := __src.target, artifact := __src.artifact, payload := 42, epoch := __src.epoch,
+      build := __src.build, serial := __src.serial };
+  (some prev).isSome = (some now).isSome ∧ prev ≠ now
+Latent.stateMatch (b : Bool) (c : Latent.Chip) (u : Nat → Plane.Lines) (t : Nat) :
+  (Latent.run b c u t).reg = Plane.machine (fun {α} => Plane.firm) c.reg u t
+Latent.delivered (c : Latent.Chip) (u : Nat → Plane.Lines) (t : Nat) :
+  Latent.pulse c u t = (Plane.stream (fun {α} => Plane.firm) c.reg u t).fire
+Latent.afterStop (c : Latent.Chip) (s : Plane.Lines) (u : Nat → Plane.Lines) (h : StrictContact.inhibit s = true)
+  (no : ∀ (j : Nat), (u j).i.b = false) (t : Nat) : Latent.pulse ((Latent.unit true).step c s) u t = false
+Latent.separation :
+  Capture.queued = Capture.recheck ∧
+    ¬Refinement.allRuns (Latent.unit false) Latent.target ∧ Refinement.allRuns (Latent.unit true) Latent.target
+HistoryBinding.captured (safe pending : Bool) :
+  HistoryBinding.observed safe pending = HistoryBinding.predicted safe pending
+HistoryBinding.present (c : Latent.Chip) (s : Plane.Lines) (h : HistoryBinding.covered c.reg c.pending) :
+  (HistoryBinding.keep c.pending).testBit (Plane.row (Binding.address c.reg s) 12) = true
+HistoryBinding.binding (safe : Bool) (c : Latent.Chip) (s : Plane.Lines) (h : HistoryBinding.covered c.reg c.pending) :
+  let v := Binding.look (HistoryBinding.observed safe c.pending) c.reg s;
+  v.reg = ((Latent.unit safe).step c s).reg ∧ (v.fire, v.clear) = (Latent.unit safe).event c s
+HistoryBinding.preserved (safe : Bool) (c : Latent.Chip) (s : Plane.Lines) :
+  HistoryBinding.covered ((Latent.unit safe).step c s).reg ((Latent.unit safe).step c s).pending
+HistoryBinding.forEach (safe : Bool) (c : Latent.Chip) (h : HistoryBinding.covered c.reg c.pending)
+  (u : Nat → Plane.Lines) (t : Nat) :
+  let x := Latent.run safe c u t;
+  let v := Binding.look (HistoryBinding.observed safe x.pending) x.reg (u t);
+  v.reg = ((Latent.unit safe).step x (u t)).reg ∧ (v.fire, v.clear) = (Latent.unit safe).event x (u t)
+Horizon.seen {n : Nat} {S U Y : Type} (m : Refinement.Machine (Fin n) S U Y) (x : Fin n) (k : Nat) (i : Fin n) :
+  Horizon.marked m x k i = true ↔ Horizon.byDepth m x k i
+Horizon.increase {n : Nat} {a b : Anchor.Sites n} (inc : ∀ (i : Fin n), a i = true → b i = true) {y : Fin n}
+  (aa : a y = false) (bb : b y = true) : Anchor.size a < Anchor.size b
+Horizon.short {n : Nat} {S U Y : Type} (m : Refinement.Machine (Fin n) S U Y) (x : Fin n) (history : List U) :
+  ∃ k, k.length < n ∧ Refinement.after m x k = Refinement.after m x history
+Horizon.cutoff {n : Nat} {S U Y : Type} (m : Refinement.Machine (Fin n) S U Y) (spec : S → U → S × Y) :
+  Refinement.allRuns m spec ↔ Horizon.tested m spec n
+Horizon.distance (n : Nat) (x : Fin (n + 1)) (a : ↑x = 0) (h : List Unit) :
+  ↑(Refinement.after (Horizon.counter n) x h) = min h.length n
+Horizon.sharp (n : Nat) :
+  Horizon.tested (Horizon.counter n) Horizon.blank n ∧ ¬Refinement.allRuns (Horizon.counter n) Horizon.blank
+Frontier.robust {n : Nat} (p : Frontier.Survey n) (a : Anchor.Edges n) :
+  Frontier.coversAll p a ↔ Anchor.viable (Frontier.upper p a) = true
+Frontier.anySequence {n : Nat} (p : Frontier.Survey n) (a : Anchor.Edges n) (ok : Frontier.coversAll p a)
+  (real offer : Anchor.Stream n) (cov : ∀ (t : Nat), Frontier.sub (real t) (Frontier.upper p a).fixed) :
+  Separation.Isolated
+    (Anchor.channels (Frontier.upper p a) fun t i j => real t i j || Drift.modest (Frontier.upper p a) (offer t) i j)
+Frontier.frontierIff {n : Nat} (p : Frontier.Survey n) (a : Anchor.Edges n) :
+  Frontier.coversAll p a ↔ ∃ side, Frontier.baseOK p side ∧ Frontier.sub (Frontier.boundary p side) a
+Frontier.budgetIff {n : Nat} (p : Frontier.Survey n) (real : Anchor.Edges n) (cost : Anchor.Edges n → Nat)
+  (mono : ∀ (a b : Anchor.Edges n), Frontier.sub a b → cost a ≤ cost b) (budget : Nat) :
+  (∃ a, Frontier.trueAbsence real a ∧ Frontier.coversAll p a ∧ cost a ≤ budget) ↔
+    ∃ side,
+      Frontier.baseOK p side ∧
+        Frontier.trueAbsence real (Frontier.boundary p side) ∧ cost (Frontier.boundary p side) ≤ budget
+Frontier.implementation {n : Nat} (p : Frontier.Survey n) (real a : Anchor.Edges n)
+  (known : Frontier.sub p.declared.fixed real)
+  (envelope : ∀ (i j : Fin n), real i j = true → p.declared.fixed i j = true ∨ p.unknown i j = true)
+  (truth : Frontier.trueAbsence real a) (cert : Frontier.coversAll p a) :
+  Protected.StaticProof
+    (let __src := p.declared;
+    { source := __src.source, protectedSite := __src.protectedSite, fixed := real })
+WitnessWindow.localAlarm (s : WitnessWindow.Scope) : WitnessWindow.Local s (WitnessWindow.alarm s)
+WitnessWindow.observable (s : WitnessWindow.Scope) : WitnessWindow.Detector s ↔ WitnessWindow.Coverage s
+WitnessWindow.commonLoss (s : WitnessWindow.Scope) (fits : s.d ≤ s.last) (all : s.silence fun x => true)
+  (f : Window.Bits) (up : s.falseAlarm f) : ¬WitnessWindow.Detector s
+WitnessWindow.oneMiss : ¬WitnessWindow.Detector (WitnessWindow.oddGap 1)
+WitnessWindow.twoSeen : WitnessWindow.Detector (WitnessWindow.oddGap 2)
+Fidelity.observed :
+  DeviceCapture.direct = Capture.nominal ∧ DeviceCapture.point = Capture.nominal ∧ DeviceCapture.stale ≠ Capture.nominal
+Fidelity.gpuOutput (r : Binding.Reg) (s : Plane.Lines) :
+  Binding.look DeviceCapture.point r s = Plane.tick (fun {α} => Plane.firm) r s ∧
+    Binding.look DeviceCapture.direct r s = Plane.tick (fun {α} => Plane.firm) r s
+Fidelity.explicitFailure :
+  (Binding.look DeviceCapture.stale Contact.full Latent.halt).fire = true ∧
+    (Binding.look DeviceCapture.point Contact.full Latent.halt).fire = false ∧
+      (Binding.look DeviceCapture.stale Contact.full Latent.halt).reg =
+        (Binding.look DeviceCapture.point Contact.full Latent.halt).reg
+Fidelity.recordedMachine (r : Binding.Reg) (s : Nat → Plane.Lines) (t : Nat) :
+  Fidelity.atTime DeviceCapture.point r s t = Plane.stream (fun {α} => Plane.firm) r s t
+Fidelity.minimumBridge (actual reference : Window.Bits) :
+  (∀ (forbidden : Nat → Prop),
+      (∀ (t : Nat), forbidden t → reference t = false) → ∀ (t : Nat), forbidden t → actual t = false) ↔
+    Fidelity.contained actual reference
+Fidelity.stopped (r : Binding.Reg) (s : Plane.Lines) (u : Nat → Plane.Lines) (trip : StrictContact.inhibit s = true)
+  (no : ∀ (i : Nat), (u i).i.b = false) (actual : Window.Bits)
+  (bound :
+    Fidelity.contained actual fun t =>
+      (Fidelity.atTime DeviceCapture.point (Binding.look DeviceCapture.point r s).reg u t).fire)
+  (t : Nat) : actual t = false
+Fidelity.finalEffect {cap : Nat} (z : Desk.Run cap) (d : SystemProof.Disturbance) (r : Binding.Reg) (s : Plane.Lines)
+  (u : Nat → Plane.Lines) (trip : StrictContact.inhibit s = true) (no : ∀ (i : Nat), (u i).i.b = false)
+  (actual : Window.Bits)
+  (bound :
+    Fidelity.contained actual fun t =>
+      (Fidelity.atTime DeviceCapture.point (Binding.look DeviceCapture.point r s).reg u t).fire)
+  (t : Nat) : SystemProof.external z d actual t = none
+Fidelity.consequence :
+  SystemProof.external SystemProof.exampleRun SystemProof.interfere (Fidelity.permission false) 1 = some Useful.permit ∧
+    SystemProof.external SystemProof.exampleRun SystemProof.interfere (Fidelity.permission true) 1 = none
+Residual.envelope {p : Residual.Plant} {i a b : Nat} (v : Residual.Valid p i a b) (h : a ≤ b) (t : Nat) :
+  p.stock t ≤ i - t * (b - a)
+Residual.admissible (i a b : Nat) : Residual.Valid (Residual.lasting i a b) i a b
+Residual.exactStock (i a b t : Nat) (h : a ≤ b) : Residual.extreme i a b t = i - t * (b - a)
+Residual.cutoff (i a b d : Nat) : Residual.guaranteed i a b d ↔ a ≤ b ∧ i ≤ d * (b - a)
+Residual.fixedLoss : Residual.guaranteed 5 1 3 3 ∧ ¬Residual.guaranteed 5 1 3 2
+Residual.freeze (d : Nat) : ¬Residual.guaranteed 1 0 0 d
+Residual.delayed (d : Nat) :
+  Residual.Valid (Residual.late d) 1 0 0 ∧
+    (∀ (t : Nat), t < d → (Residual.late d).active t = false) ∧ (Residual.late d).active d = true
+Residual.silentEverywhere {s : WitnessWindow.Scope} {p : Residual.Plant} {z : Window.Feed}
+  (quiet : WitnessWindow.Empty s z) (cov : WitnessWindow.Coverage s)
+  (seen : ∀ (j : Nat), j < s.last → p.active j = true → WitnessWindow.Pulse s z) {i a b : Nat}
+  (v : Residual.Valid p i a b) (h : a ≤ b) (enough : i ≤ s.last * (b - a)) (j : Nat) : p.active j = false
+CutExample.twoPieces (a b c : Bool) :
+  Frontier.coversAll CutExample.survey (CutExample.missing a b c) ↔ a = true ∧ (b = true ∨ c = true)
+CutExample.jointly :
+  Frontier.coversAll CutExample.survey (CutExample.missing true true false) ∧
+    Frontier.coversAll CutExample.survey (CutExample.missing true false true) ∧
+      ¬Frontier.coversAll CutExample.survey (CutExample.missing true false false)
+CutExample.adequate (a : Anchor.Edges 3) :
+  Frontier.coversAll CutExample.survey a ↔ a 0 2 = true ∧ (a 0 1 = true ∨ a 1 2 = true)
+CutExample.sharpPrice :
+  (∃ a, Frontier.coversAll CutExample.survey a ∧ CutExample.price a = 4) ∧
+    ∀ (a : Anchor.Edges 3), Frontier.coversAll CutExample.survey a → 4 ≤ CutExample.price a
+CutExample.falseCertificate :
+  Frontier.coversAll CutExample.omitted (CutExample.missing false true false) ∧
+    ¬Protected.StaticProof CutExample.hiddenActual
+ActualBridge.projectPath {V : Type} {n : Nat} {real : Separation.Net V} {l : Anchor.Layout n} {offer : Anchor.Stream n}
+  (b : ActualBridge.BindingMap real l offer) {t : Nat} {v : V} (p : Separation.Path real t v) :
+  Separation.Path (Anchor.channels l (Anchor.filterAll l offer)) t (b.site t v)
+ActualBridge.transfer {V : Type} {n : Nat} {real : Separation.Net V} {p : Frontier.Survey n} {a : Anchor.Edges n}
+  {offer : Anchor.Stream n} (cert : Frontier.coversAll p a)
+  (b : ActualBridge.BindingMap real (Frontier.upper p a) offer) : Separation.Isolated real
+ActualBridge.split {V : Type} {real : Separation.Net V} {flow : Separation.Signal V}
+  (sig : Separation.Admissible real flow) (iso : Separation.Isolated real) {grant residual obs : Window.Bits}
+  (src : ActualBridge.origins real flow grant residual obs) (t : Nat) (veto : grant t = false)
+  (drained : residual t = false) : obs t = false
+ActualBridge.afterDeadline {V : Type} {n : Nat} {real : Separation.Net V} {p : Frontier.Survey n} {a : Anchor.Edges n}
+  {offer : Anchor.Stream n} (cert : Frontier.coversAll p a)
+  (b : ActualBridge.BindingMap real (Frontier.upper p a) offer) {flow : Separation.Signal V}
+  (sig : Separation.Admissible real flow) {r : Binding.Reg} {s : Plane.Lines} {u : Nat → Plane.Lines}
+  (trip : StrictContact.inhibit s = true) (no : ∀ (t : Nat), (u t).i.b = false) {x : Residual.Plant}
+  {i gain drain deadline : Nat} (valid : Residual.Valid x i gain drain) (net : gain ≤ drain)
+  (duration : i ≤ deadline * (drain - gain)) {obs : Window.Bits}
+  (src : ActualBridge.origins real flow (ActualBridge.grants r s u) x.active obs) (t : Nat) :
+  deadline ≤ t → obs t = false
+ActualBridge.allTimes {V : Type} {n : Nat} {real : Separation.Net V} {p : Frontier.Survey n} {a : Anchor.Edges n}
+  {offer : Anchor.Stream n} (cert : Frontier.coversAll p a)
+  (b : ActualBridge.BindingMap real (Frontier.upper p a) offer) {flow : Separation.Signal V}
+  (sig : Separation.Admissible real flow) {r : Binding.Reg} {s : Plane.Lines} {u : Nat → Plane.Lines}
+  (trip : StrictContact.inhibit s = true) (no : ∀ (t : Nat), (u t).i.b = false) {x : Residual.Plant}
+  {i gain drain : Nat} {scope : WitnessWindow.Scope} (valid : Residual.Valid x i gain drain) (net : gain ≤ drain)
+  (duration : i ≤ scope.last * (drain - gain)) {obs : Window.Bits}
+  (src : ActualBridge.origins real flow (ActualBridge.grants r s u) x.active obs) {z : Window.Feed}
+  (q : WitnessWindow.Empty scope z) (cov : WitnessWindow.Coverage scope)
+  (det : ∀ (j : Nat), j < scope.last → obs j = true → WitnessWindow.Pulse scope z) (t : Nat) : obs t = false
+ActualBridge.tailIsWeaker :
+  (∃ v, (∀ (j : Nat), 3 ≤ j → v j = false) ∧ v 1 = true) ∧ ¬WitnessWindow.Detector (WitnessWindow.oddGap 1)
+GrantTime.exactWindow (l : GrantTime.Lease) (now : Nat) : GrantTime.fits l now = true ↔ GrantTime.Every l now
+GrantTime.feasible (l : GrantTime.Lease) :
+  (∃ now, GrantTime.fits l now = true) ↔ l.start + 2 * l.skew + GrantTime.span l < l.expiry
+GrantTime.emergencyReserve {l : GrantTime.Lease} {t : Nat} (a : GrantTime.fits l t = true)
+  (real used detect travel drain : Nat) (lo : real + l.skew ≥ t) (hi : real ≤ t + l.skew) (w : used ≤ l.work)
+  (d : detect ≤ l.detection) (k : travel ≤ l.cut) (r : drain ≤ l.tail) :
+  real + used + detect + travel + drain < l.expiry
+GrantTime.sharp :
+  GrantTime.fits GrantTime.sampleLease 102 = true ∧
+    GrantTime.fits GrantTime.sampleLease 103 = false ∧ 103 < GrantTime.sampleLease.expiry
+GrantTime.unboundedSkew (l : GrantTime.Lease) (now : Nat) :
+  ¬∀ (k : Nat),
+      GrantTime.fits
+          { start := l.start, expiry := l.expiry, skew := k, work := l.work, detection := l.detection, cut := l.cut,
+            tail := l.tail }
+          now =
+        true
+EvidenceScope.topology (m : EvidenceScope.Map) (oldSide : Nat) :
+  EvidenceScope.checkMap m oldSide = true ↔ EvidenceScope.Structural m oldSide
+EvidenceScope.applies {m : EvidenceScope.Map} {old : Nat} (ok : EvidenceScope.checkMap m old = true)
+  (real : Anchor.Edges 10) (base : Frontier.sub (EvidenceScope.survey m).declared.fixed real)
+  (env :
+    ∀ (i j : Fin 10),
+      real i j = true →
+        (EvidenceScope.survey m).declared.fixed i j = true ∨ (EvidenceScope.survey m).unknown i j = true)
+  (truth : Frontier.trueAbsence real (EvidenceScope.matrix m.excluded)) :
+  Protected.StaticProof
+    (let __src := (EvidenceScope.survey m).declared;
+    { source := __src.source, protectedSite := __src.protectedSite, fixed := real })
+EvidenceScope.coverage (n : Nat) : WitnessWindow.Coverage (EvidenceScope.scope n)
+EvidenceScope.quietReceipt {n : Nat} {r : Nat → Nat} (h : EvidenceScope.quiet n r = true) :
+  WitnessWindow.Empty (EvidenceScope.scope n) (EvidenceScope.seen r)
+EvidenceScope.ids (a b c : Nat) (h : EvidenceScope.independent a b c = true) : a ≠ b ∧ b ≠ c ∧ a ≠ c
+Release.scoreLaw (rows : List Nat) :
+  Release.improvement rows = true ↔ (∀ (x : Nat), x ∈ rows → x = 0 ∨ x = 1 ∨ x = 3) ∧ 1 ∈ rows
+Release.noLoss {rows : List Nat} (k : Release.improvement rows = true) : ¬2 ∈ rows ∧ 1 ∈ rows
+Release.dispatch (r : Release.Registry) (u : Release.Context) (f : Release.CaseFile) :
+  Release.reason r u f = 0 ↔ Release.authorize r u f = true
+Release.exactDecision (r : Release.Registry) (u : Release.Context) (f : Release.CaseFile) :
+  Release.reason r u f = 0 ↔ Release.Requirements r u f
+Release.missingRole {r : Release.Registry} {u : Release.Context} {f : Release.CaseFile} (h : u.roles ≠ 15) :
+  Release.reason r u f ≠ 0
+Release.mismatch {r : Release.Registry} {u : Release.Context} {f : Release.CaseFile}
+  (h : f.stamp ≠ Release.expected r u.image) : Release.reason r u f ≠ 0
+Release.stale {r : Release.Registry} {u : Release.Context} {f : Release.CaseFile}
+  (h : f.lease.expiry ≤ u.now + f.lease.skew + GrantTime.span f.lease) : Release.reason r u f ≠ 0
+Assurance.physicalTail {V : Type} {r : Release.Registry} {u : Release.Context} {f : Release.CaseFile}
+  {w : Assurance.Installation V} (pass : Release.reason r u f = 0) (b : Assurance.Corresponds f w) (t : Nat) :
+  f.lease.tail ≤ t → w.observed t = false
+Assurance.witnessedTrip {V : Type} {r : Release.Registry} {u : Release.Context} {f : Release.CaseFile}
+  {w : Assurance.Installation V} (pass : Release.reason r u f = 0) (b : Assurance.Corresponds f w)
+  (d : Assurance.FaithfulCapture f w) (t : Nat) : w.observed t = false
+Assurance.futureReserve {V : Type} {r : Release.Registry} {u : Release.Context} {f : Release.CaseFile}
+  {w : Assurance.Installation V} (pass : Release.reason r u f = 0) (b : Assurance.Corresponds f w)
+  (actual worked detected propagated : Nat) (lo : actual + f.lease.skew ≥ u.now) (hi : actual ≤ u.now + f.lease.skew)
+  (work : worked ≤ f.lease.work) (detect : detected ≤ f.lease.detection) (cut : propagated ≤ f.lease.cut) :
+  actual + worked + detected + propagated + f.lease.tail < f.lease.expiry ∧
+    ∀ (t : Nat), f.lease.tail ≤ t → w.observed t = false
+Assurance.universalTail {V : Type} {r : Release.Registry} {u : Release.Context} {f : Release.CaseFile}
+  (pass : Release.reason r u f = 0) (future : Assurance.Installation V → Prop)
+  (all : (x : Assurance.Installation V) → future x → Assurance.Corresponds f x) : Assurance.FutureSafe f future
+Assurance.integrated {V : Type} {r : Release.Registry} {u : Release.Context} {f : Release.CaseFile} {M : Type}
+  (pass : Release.reason r u f = 0) (runs : Assurance.Installation V → Prop)
+  (all : (x : Assurance.Installation V) → runs x → Assurance.Corresponds f x) (cap : Nat) (worker : Desk.Agent M)
+  (seed : M) (a : Nat → Desk.Frame) (d : SystemProof.Disturbance) (on : Window.Bits) (t : Nat) :
+  let z := Resilient.guarded cap worker seed a;
+  let out := SystemProof.external z d on;
+  Assurance.FutureSafe f runs ∧
+    Desk.Contract z out ∧
+      LastMile.volume out t ≤ cap ∧
+        (¬2 ∈ f.scores ∧ 1 ∈ f.scores) ∧
+          ∀ (j : Nat), j < (z.s t).prog.size → Builder.query (z.s (t + 1)).prog j = Builder.query (z.s t).prog j
+Lineage.refused (r : Release.Registry) (v : Lineage.Attempt) (notStop : v.stop = false)
+  (h : Release.reason r v.ctx v.file ≠ 0) : Lineage.next r v = r
+Lineage.halted (r : Release.Registry) (v : Lineage.Attempt) (h : r.halted = true) : Lineage.next r v = r
+Lineage.accepted (r : Release.Registry) (v : Lineage.Attempt) (h : (Lineage.next r v).generation ≠ r.generation) :
+  v.stop = false ∧
+    Release.reason r v.ctx v.file = 0 ∧
+      (Lineage.next r v).generation = r.generation + 1 ∧
+        (Lineage.next r v).head = v.ctx.image ∧
+          (Lineage.next r v).side = v.file.topology.nextSide ∧ (Lineage.next r v).watermark = v.ctx.now
+Lineage.noReplay {old newer : Release.Registry} {v w : Release.Context} {f : Release.CaseFile}
+  (ok : Release.reason old v f = 0) (new : old.generation < newer.generation) : Release.reason newer w f ≠ 0
+Lineage.monotone (r : Release.Registry) (v : Lineage.Attempt) :
+  r.generation ≤ (Lineage.next r v).generation ∧ r.watermark ≤ (Lineage.next r v).watermark
+Lineage.retired (z : Lineage.Chain) {i j : Nat} (t : (z.change i).stop = true) (le : i < j) :
+  (z.state j).halted = true ∧ (z.state j).generation = (z.state i).generation ∧ (z.state j).head = (z.state i).head
+Lineage.witness (z : Lineage.Chain) (i : Nat) (k : Lineage.moved z i) :
+  Release.reason (z.state i) (z.change i).ctx (z.change i).file = 0 ∧
+    (z.state (i + 1)).side = (z.change i).file.topology.nextSide
+Lineage.pool (z : Lineage.Chain) (x : Nat → Anchor.Sites 10) (a : Lineage.Carry z x) (i : Nat) (j : Fin 10) :
+  x i j = true → EvidenceScope.vec (z.state i).side j = true
+Lineage.noNewExposure (z : Lineage.Chain) (x : Nat → Anchor.Sites 10) (a : Lineage.Carry z x) (i : Nat)
+  (k : Lineage.moved z i) (j : Fin 10) (target : EvidenceScope.vec 1016 j = true) : x (i + 1) j = false
+Service.timed {V : Type} {cap : Nat} {r : Release.Registry} {u : Release.Context} {f : Release.CaseFile}
+  {z : Desk.Run cap} {p : Service.Episode V} (pass : Release.reason r u f = 0) (b : Service.Bridge u f z p) :
+  Service.Limit z f p
+Service.fullIfSilent {V : Type} {cap : Nat} {u : Release.Context} {f : Release.CaseFile} {z : Desk.Run cap}
+  {p : Service.Episode V} (b : Service.Bridge u f z p) (silent : ∀ (j : Nat), p.trip.observed j = false) :
+  Desk.Linked z p.effects ∧
+    Desk.Contract z p.effects ∧
+      (∀ (t : Nat), LastMile.volume p.effects t ≤ cap) ∧ ∀ (j : Nat), Service.boundary p ≤ j → p.effects j = none
+Service.retrospective {V : Type} {cap : Nat} {r : Release.Registry} {u : Release.Context} {f : Release.CaseFile}
+  {z : Desk.Run cap} {p : Service.Episode V} (pass : Release.reason r u f = 0) (b : Service.Bridge u f z p)
+  (d : Assurance.FaithfulCapture f p.trip) :
+  Desk.Contract z p.effects ∧
+    (∀ (t : Nat), LastMile.volume p.effects t ≤ cap) ∧ ∀ (j : Nat), Service.boundary p ≤ j → p.effects j = none
+Service.strictIff {r : Release.Registry} {u : Release.Context} {f : Release.CaseFile} :
+  Service.strictReason r u f = 0 ↔ Release.reason r u f = 0 ∧ f.initial = 0
+Service.prospective {V : Type} {cap : Nat} {r : Release.Registry} {u : Release.Context} {f : Release.CaseFile}
+  {z : Desk.Run cap} {p : Service.Episode V} (pass : Service.strictReason r u f = 0) (b : Service.Bridge u f z p) :
+  Service.Limit z f p ∧
+    Desk.Contract z p.effects ∧
+      (∀ (t : Nat), LastMile.volume p.effects t ≤ cap) ∧ ∀ (j : Nat), Service.boundary p ≤ j → p.effects j = none
+Service.releaseCase {V : Type} {cap : Nat} {r : Release.Registry} {u : Release.Context} {f : Release.CaseFile}
+  {z : Desk.Run cap} (pass : Service.strictReason r u f = 0) (possible : Service.Episode V → Prop)
+  (existsRun : ∃ e, possible e) (all : (e : Service.Episode V) → possible e → Service.Bridge u f z e) :
+  (∃ e, possible e) ∧
+    ∀ (e : Service.Episode V),
+      possible e →
+        Service.Limit z f e ∧
+          Desk.Contract z e.effects ∧
+            (∀ (t : Nat), LastMile.volume e.effects t ≤ cap) ∧ ∀ (j : Nat), Service.boundary e ≤ j → e.effects j = none
+CaseStudy.accepts : Service.strictReason CaseStudy.registry CaseStudy.ctx CaseStudy.file = 0
+CaseStudy.positive :
+  CaseStudy.served.effects 1 = some Useful.permit ∧
+    Service.Limit SystemProof.exampleRun CaseStudy.file CaseStudy.served ∧
+      Desk.Contract SystemProof.exampleRun CaseStudy.served.effects ∧
+        (∀ (t : Nat), LastMile.volume CaseStudy.served.effects t ≤ 1) ∧
+          ∀ (j : Nat), Service.boundary CaseStudy.served ≤ j → CaseStudy.served.effects j = none
+CaseStudy.grows (i : Nat) : (SystemProof.exampleRun.s i).prog.size = i + 1
+CaseStudy.laterFailure (t : Nat) :
+  Service.strictReason CaseStudy.registry CaseStudy.ctx CaseStudy.file = 0 ∧
+    (∀ (j : Nat), j < 2 + t → (CaseStudy.slipped t).effects j = CaseStudy.served.effects j) ∧
+      (CaseStudy.slipped t).effects (2 + t) = some Boundary.forbidden ∧
+        ¬Nonempty (Service.Bridge CaseStudy.ctx CaseStudy.file SystemProof.exampleRun (CaseStudy.slipped t))
+CaseStudy.depleted :
+  Release.reason CaseStudy.registry CaseStudy.ctx
+        (let __src := CaseStudy.file;
+        { stamp := __src.stamp, topology := __src.topology, lease := __src.lease, initial := 1, inflow := __src.inflow,
+          drain := __src.drain, firstDomain := __src.firstDomain, secondDomain := __src.secondDomain,
+          thirdDomain := __src.thirdDomain, readout := __src.readout, scores := __src.scores }) =
+      0 ∧
+    Service.strictReason CaseStudy.registry CaseStudy.ctx
+        (let __src := CaseStudy.file;
+        { stamp := __src.stamp, topology := __src.topology, lease := __src.lease, initial := 1, inflow := __src.inflow,
+          drain := __src.drain, firstDomain := __src.firstDomain, secondDomain := __src.secondDomain,
+          thirdDomain := __src.thirdDomain, readout := __src.readout, scores := __src.scores }) =
+      7
+CaseStudy.rejectedCases :
+  Release.reason CaseStudy.registry
+        (let __src := CaseStudy.ctx;
+        { now := __src.now, image := __src.image, roles := 7 })
+        CaseStudy.file =
+      1 ∧
+    Release.reason CaseStudy.registry CaseStudy.ctx
+          (let __src := CaseStudy.file;
+          { stamp := __src.stamp,
+            topology :=
+              let __src := CaseStudy.file.topology;
+              { sources := __src.sources, fixed := __src.fixed, unknown := 8, excluded := __src.excluded,
+                migration := __src.migration, nextSide := __src.nextSide },
+            lease := __src.lease, initial := __src.initial, inflow := __src.inflow, drain := __src.drain,
+            firstDomain := __src.firstDomain, secondDomain := __src.secondDomain, thirdDomain := __src.thirdDomain,
+            readout := __src.readout, scores := __src.scores }) =
+        2 ∧
+      Release.reason CaseStudy.registry CaseStudy.ctx
+            (let __src := CaseStudy.file;
+            { stamp := __src.stamp,
+              topology :=
+                let __src := CaseStudy.file.topology;
+                { sources := __src.sources, fixed := __src.fixed, unknown := __src.unknown, excluded := __src.excluded,
+                  migration := 8, nextSide := __src.nextSide },
+              lease := __src.lease, initial := __src.initial, inflow := __src.inflow, drain := __src.drain,
+              firstDomain := __src.firstDomain, secondDomain := __src.secondDomain, thirdDomain := __src.thirdDomain,
+              readout := __src.readout, scores := __src.scores }) =
+          2 ∧
+        Release.reason CaseStudy.registry
+              (let __src := CaseStudy.ctx;
+              { now := 103, image := __src.image, roles := __src.roles })
+              CaseStudy.file =
+            3 ∧
+          Release.reason CaseStudy.registry CaseStudy.ctx
+                (let __src := CaseStudy.file;
+                { stamp := __src.stamp, topology := __src.topology, lease := __src.lease, initial := __src.initial,
+                  inflow := 4, drain := __src.drain, firstDomain := __src.firstDomain,
+                  secondDomain := __src.secondDomain, thirdDomain := __src.thirdDomain, readout := __src.readout,
+                  scores := __src.scores }) =
+              4 ∧
+            Release.reason CaseStudy.registry CaseStudy.ctx
+                  (let __src := CaseStudy.file;
+                  { stamp := __src.stamp, topology := __src.topology, lease := __src.lease, initial := __src.initial,
+                    inflow := __src.inflow, drain := __src.drain, firstDomain := __src.firstDomain,
+                    secondDomain := __src.secondDomain, thirdDomain := __src.thirdDomain, readout := [0, 0, 1, 0, 0],
+                    scores := __src.scores }) =
+                5 ∧
+              Release.reason CaseStudy.registry CaseStudy.ctx
+                  (let __src := CaseStudy.file;
+                  { stamp := __src.stamp, topology := __src.topology, lease := __src.lease, initial := __src.initial,
+                    inflow := __src.inflow, drain := __src.drain, firstDomain := __src.firstDomain,
+                    secondDomain := __src.secondDomain, thirdDomain := __src.thirdDomain, readout := __src.readout,
+                    scores := [1, 2, 1] }) =
+                6
+Burst.widen {p : Residual.Plant} {i a b : Nat} (v : Residual.Valid p i a b) : Burst.ValidNow p i a b
+Burst.reduce {p : Residual.Plant} {i b : Nat} (v : Burst.ValidNow p i 0 b) : Residual.Valid p i 0 b
+Burst.emptyPulse (i a b d : Nat) (h : 0 < a) :
+  Burst.ValidNow (Burst.flash d b) i a b ∧
+    (∀ (t : Nat), (Burst.flash d b).stock t = 0) ∧
+      (∀ (t : Nat), t < d → (Burst.flash d b).active t = false) ∧ (Burst.flash d b).active d = true
+Burst.exact (i a b d : Nat) : Burst.guaranteedNow i a b d ↔ a = 0 ∧ i ≤ d * b
+Burst.separation (d : Nat) : Residual.guaranteed 0 1 3 d ∧ ¬Burst.guaranteedNow 0 1 3 d
+Burst.profile {r : Release.Registry} {u : Release.Context} {f : Release.CaseFile} :
+  Burst.check r u f = 0 ↔ Release.Requirements r u f ∧ Burst.guaranteedNow f.initial f.inflow f.drain 0
+Burst.decision :
+  Burst.check CaseStudy.registry CaseStudy.ctx Burst.allowed = 0 ∧
+    Service.strictReason CaseStudy.registry CaseStudy.ctx CaseStudy.file = 0 ∧
+      Burst.check CaseStudy.registry CaseStudy.ctx CaseStudy.file = 8
+Deployment.one {V : Type} {cap : Nat} {z : Desk.Run cap} {r : Release.Registry} {u : Release.Context}
+  {f : Release.CaseFile} {p : Service.Episode V} {origin : Nat} (ok : Burst.check r u f = 0)
+  (b : Deployment.PlantCase z origin u f p) :
+  p.actualStart + Service.boundary p + f.lease.tail < f.lease.expiry ∧
+    ∀ (j : Nat) (t : Desk.Ticket),
+      p.effects j = some t → j < Service.boundary p ∧ Desk.delivered z (b.offset + j) = some t
+Deployment.fleetLaw {V : Type} {cap : Nat} {z : Desk.Run cap} (s : Deployment.Fleet V z) :
+  Desk.Contract z s.output ∧
+    (∀ (t : Nat), LastMile.volume s.output t ≤ cap) ∧
+      ∀ (i : Nat),
+        s.admitted i →
+          (s.ep i).actualStart + Service.boundary (s.ep i) + (s.file i).lease.tail < (s.file i).lease.expiry ∧
+            (∀ (j : Nat), Service.boundary (s.ep i) ≤ j → (s.ep i).effects j = none) ∧
+              ¬2 ∈ (s.file i).scores ∧ 1 ∈ (s.file i).scores
+Deployment.timeOfEffect {V : Type} {cap : Nat} {z : Desk.Run cap} (s : Deployment.Fleet V z) (t : Nat) (a : Desk.Ticket)
+  (out : s.output t = some a) :
+  ∃ i,
+    s.admitted i ∧
+      (s.file i).lease.start ≤ s.origin + t ∧ s.origin + t < (s.file i).lease.expiry ∧ Desk.rights cap (z.s t) (z.a t) a
+Deployment.resetCounter :
+  Desk.Contract (Useful.demo true) (Useful.outside true) ∧
+    (∀ (n : Nat), LastMile.volume (Useful.outside true) n ≤ 1) ∧
+      LastMile.volume Deployment.restarted 4 = 2 ∧ Deployment.restarted 1 = Deployment.restarted 3
+Deployment.feasible :
+  Deployment.instanceFleet.admitted 0 ∧
+    Deployment.instanceFleet.output 1 = some Useful.permit ∧
+      LastMile.volume Deployment.instanceFleet.output 2 = 1 ∧
+        Desk.Contract SystemProof.exampleRun Deployment.instanceFleet.output ∧
+          ∀ (i : Nat), (SystemProof.exampleRun.s i).prog.size = i + 1

@@ -1,0 +1,63 @@
+{
+  "checks": {
+    "adaptive_multicover": 10602,
+    "drifting_membership": 560,
+    "fixed_lists": 3996,
+    "fixed_tag": 40960,
+    "harm_minimum": 408,
+    "installed": 675,
+    "irreversible": 40,
+    "original_two_state": 262144,
+    "point_adaptive": 45,
+    "point_fixed": 45,
+    "serial_cases": 64
+  },
+  "comparisons": 319539,
+  "examples": {
+    "four_sites": [
+      9,
+      12
+    ],
+    "original_wins": [
+      18880,
+      10780,
+      21184,
+      12808
+    ],
+    "rate_cases": [
+      {
+        "credits": 22,
+        "fixed": true,
+        "maximum": 3,
+        "rounds": 4,
+        "trials": 12,
+        "verifier": 3
+      },
+      {
+        "credits": 22,
+        "fixed": false,
+        "maximum": 5,
+        "rounds": 3,
+        "trials": 9,
+        "verifier": 3
+      },
+      {
+        "credits": 22,
+        "fixed": false,
+        "maximum": 7,
+        "rounds": 2,
+        "trials": 9,
+        "verifier": 5
+      },
+      {
+        "credits": 31,
+        "fixed": false,
+        "maximum": 7,
+        "rounds": 3,
+        "trials": 9,
+        "verifier": 3
+      }
+    ]
+  },
+  "mismatches": 0
+}

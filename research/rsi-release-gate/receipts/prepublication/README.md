@@ -1,0 +1,8 @@
+# Publication replay · 2026-12-31 UTC
+
+Fresh extractions on an Apple silicon Mac. Main Python interpreter 3.12.16, Lean 4.19.0. [Commands, digests and outcomes](checks.json). Each archived source was compared with its expanded working copy. Original observations and the five accompanying replay notes remain separate from this publication check.
+
+* The two Frontier packages reran their default verifiers. On the first Reality Frontier invocation the child shell found Python 3.9.6 instead of 3.12, triggering the upstream version assertion. [First transcript](first-environment-check.log) retains the failure with only the ephemeral scratch directory substituted. [Retry](RCC-Reality-Frontier.log) puts the same Python 3.12.16 installation first on PATH for both processes, and passes the unchanged check. No assertion was relaxed.
+* Authority Hardware Run and Independent Guard check their recorded evidence with their own offline verifiers. This does not rerun synthesis or create hardware attestations. The next three packages ran separate modular and strict Lean checks. Protected Boundary and Implementation Fidelity ran the portable verification scripts.
+* The final package also reran the Mac lab, native and Metal readbacks, synthetic signed evidence, staging and the strict compiler route. This is not a separate laboratory, device certification or a new Linux verification.
+* Procedural note: for the environment mismatch, the deciding evidence was the observed child interpreter, the version assertion and the unchanged verifier's exit on retry. [Huang et al.](https://arxiv.org/abs/2310.01798) is background on limits of unaided model self-correction, not evidence about this build.

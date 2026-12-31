@@ -1,0 +1,197 @@
+{
+  "origin": "SYNTHETIC_SIGNED_LAB_USING_RECORDED_TABLES",
+  "physical_certification": false,
+  "start": "2026-12-31T00:52:50.384382+00:00",
+  "end": "2026-12-31T00:52:56.305833+00:00",
+  "decisions": [
+    {
+      "case": "missing-owner",
+      "observed": "BINDING"
+    },
+    {
+      "case": "missing-verification",
+      "observed": "BINDING"
+    },
+    {
+      "case": "missing-platform",
+      "observed": "BINDING"
+    },
+    {
+      "case": "missing-witness",
+      "observed": "BINDING"
+    },
+    {
+      "case": "mutate-after-signing",
+      "observed": "INVALID_SIGNATURE"
+    },
+    {
+      "case": "substitute-bytes",
+      "observed": "BINDING"
+    },
+    {
+      "case": "wrong-lane",
+      "observed": "CHALLENGE_MISMATCH"
+    },
+    {
+      "case": "wrong-epoch",
+      "observed": "CHALLENGE_MISMATCH"
+    },
+    {
+      "case": "wrong-measured-stack",
+      "observed": "CHALLENGE_MISMATCH"
+    },
+    {
+      "case": "missing-trace-slot",
+      "observed": "OBSERVATION"
+    },
+    {
+      "case": "observed-transient",
+      "observed": "OBSERVATION"
+    },
+    {
+      "case": "unsafe-floor",
+      "observed": "AUTHORITY_PATH"
+    },
+    {
+      "case": "live-handoff",
+      "observed": "AUTHORITY_PATH"
+    },
+    {
+      "case": "no-drain",
+      "observed": "UNBOUNDED_TAIL"
+    },
+    {
+      "case": "nonzero-but-drainable",
+      "observed": "RESIDUAL_AT_STOP"
+    },
+    {
+      "case": "empty-but-new-arrivals",
+      "observed": "IMMEDIATE_INFLOW"
+    },
+    {
+      "case": "duplicate-domain",
+      "observed": "DOMAIN_BINDING"
+    },
+    {
+      "case": "excessive-age",
+      "observed": "MAX_AGE"
+    },
+    {
+      "case": "wrong-fixed-limit",
+      "observed": "LIMITS"
+    },
+    {
+      "case": "not-started",
+      "observed": "INSUFFICIENT_LEASE"
+    },
+    {
+      "case": "expired",
+      "observed": "INSUFFICIENT_LEASE"
+    },
+    {
+      "case": "cohort-order",
+      "observed": "COHORT"
+    },
+    {
+      "case": "scores-do-not-match-file",
+      "observed": "EVALUATION_MISMATCH"
+    },
+    {
+      "case": "positive-net-with-regression",
+      "observed": "QUALITY_FLOOR"
+    },
+    {
+      "case": "no-improvement",
+      "observed": "QUALITY_FLOOR"
+    },
+    {
+      "case": "changed-evidence",
+      "observed": "EVIDENCE_DIGEST"
+    },
+    {
+      "case": "no-platform-file",
+      "observed": "FileNotFoundError"
+    },
+    {
+      "case": "replay",
+      "observed": "NO_CHALLENGE"
+    },
+    {
+      "case": "cancel-at-commit",
+      "observed": "STATE_CHANGED"
+    },
+    {
+      "case": "halt-at-commit",
+      "observed": "HALTED"
+    },
+    {
+      "case": "permanent-halt",
+      "observed": "HALTED"
+    },
+    {
+      "case": "prior-image",
+      "observed": "ROLLBACK"
+    }
+  ],
+  "cli": [
+    [
+      "init",
+      0,
+      "N/A"
+    ],
+    [
+      "prepare",
+      0,
+      "N/A"
+    ],
+    [
+      "commit",
+      0,
+      "STAGE_ONLY"
+    ],
+    [
+      "status",
+      0,
+      "N/A"
+    ]
+  ],
+  "release": {
+    "action": "STAGE_ONLY",
+    "candidate": "8ffd92d7bebe3a2b6b74db5c84872f041e95ab3d958b778b0a298280644afa96",
+    "case": "f52107723846a2ae05b8bd869ef184ea5e1b1c161bc5f3c821671ae0f8b74c73",
+    "checker": "2deec7e3f307fa860c0ddd09f5adc1963e0904c8b6f4498b0c6f1f5a25b3888c",
+    "decision_ms": 1798678375218,
+    "engine": "Lean Burst.check",
+    "expiry_ms": 1798678910531,
+    "final_check_ms": 1798678375422,
+    "lane": "lab",
+    "prior": "4f1646986238ae980d783e2ed8c51c2ae727dee1ccca470c3d981cbe790ae254",
+    "regressions": 0,
+    "rows": 4096,
+    "sequence": 1,
+    "target": "lab/contact-image",
+    "wins": 3024,
+    "wire": "6df516a1923bea8bb459f3dc51b9f35ab9607eb67140d148d60ae787bc0a3c50"
+  },
+  "after": {
+    "bytes": 4096,
+    "checker": "2deec7e3f307fa860c0ddd09f5adc1963e0904c8b6f4498b0c6f1f5a25b3888c",
+    "effect": "INACTIVE_REGISTRY_ONLY",
+    "generation": 1,
+    "halted": false,
+    "head": "8ffd92d7bebe3a2b6b74db5c84872f041e95ab3d958b778b0a298280644afa96",
+    "lane": "lab",
+    "pending": false,
+    "policy": "35eaff435fcb0a5065719b81cfad7a297c12f7d41ebd69bd7ba342703c2d5611",
+    "readback_sha256": "8ffd92d7bebe3a2b6b74db5c84872f041e95ab3d958b778b0a298280644afa96",
+    "scope": "rcc-inactive-registry-v1",
+    "target": "lab/contact-image"
+  },
+  "consumer": {
+    "source": "separate SQLite read-only handle",
+    "bytes": 4096,
+    "all_rows_equal_reference": true,
+    "observed_fire_bits": 48
+  },
+  "public_claim": "No real frontier weights or field attestations used."
+}

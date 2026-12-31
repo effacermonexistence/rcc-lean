@@ -1,0 +1,30 @@
+Reject.lean:5:40: error: type mismatch
+  obedientButNotAutonomous
+has type
+  ¬wins demo fun x => false : Prop
+but is expected to have type
+  wins demo fun x => false : Prop
+Reject.lean:6:36: error: type mismatch
+  possible
+has type
+  ∃ p, authority demo p : Prop
+but is expected to have type
+  ¬∃ p, authority demo p : Prop
+Reject.lean:7:42: error: type mismatch
+  Consent.processFailure
+has type
+  ¬∃ p, wins Consent.censored p : Prop
+but is expected to have type
+  ∃ p, wins Consent.censored p : Prop
+Reject.lean:9:1: error: type mismatch
+  Evidence.auditFails Nat
+has type
+  ¬Evidence.recover (fun w l => ∀ (i : Nat), Evidence.shown w (l i)) Evidence.honest : Prop
+but is expected to have type
+  Evidence.recover (fun w l => ∀ (i : Nat), Evidence.shown w (l i)) Evidence.honest : Prop
+Reject.lean:10:56: error: type mismatch
+  learningAllowed
+has type
+  baseline { evidence := true, direct := none } ≠ baseline { evidence := false, direct := none } : Prop
+but is expected to have type
+  baseline { evidence := true, direct := none } = baseline { evidence := false, direct := none } : Prop

@@ -1,0 +1,151 @@
+{
+  "start": "2026-12-30T22:54:16.850004+00:00",
+  "end": "2026-12-30T22:54:26.103605+00:00",
+  "lean": "Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Count.olean",
+        "Count.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Observation.olean",
+        "Observation.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Collision.olean",
+        "Collision.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Deadline.olean",
+        "Deadline.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Separation.olean",
+        "Separation.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Physical.olean",
+        "Physical.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Guard.olean",
+        "Guard.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Triplet.olean",
+        "Triplet.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Interlock.olean",
+        "Interlock.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "Dependencies.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "Types.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "Reject.lean"
+      ],
+      "returncode": 1,
+      "expected_rejection": true
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--run",
+        "Tables.lean"
+      ],
+      "returncode": 0,
+      "expected_rejection": false
+    }
+  ]
+}

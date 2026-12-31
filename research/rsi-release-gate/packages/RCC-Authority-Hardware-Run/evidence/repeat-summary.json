@@ -1,0 +1,183 @@
+{
+  "start": "2026-12-30T22:00:37.467548+00:00",
+  "end": "2026-12-30T22:00:49.231010+00:00",
+  "host": {
+    "model": "Mac17,3",
+    "cpu": "Apple M5",
+    "os": "ProductName:\t\tmacOS\nProductVersion:\t\t26.6.1\nBuildVersion:\t\t25G76",
+    "arch": "Darwin arm64",
+    "cc": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "sdk": "27.2",
+    "python": "3.12.16"
+  },
+  "runs": 36,
+  "legacy": {
+    "vote": "0",
+    "stale-wire": "000",
+    "crash": "",
+    "late": "",
+    "sequence": "0",
+    "starve": ""
+  },
+  "roster": {
+    "raw_table": 256,
+    "legal_false_true": [
+      80,
+      80
+    ],
+    "ambiguous_vectors": {
+      "1": [],
+      "2": [
+        "111000",
+        "110100",
+        "001011",
+        "000111"
+      ]
+    }
+  },
+  "seal": {
+    "stored_lean_cells": 8192,
+    "indices": {
+      "absorbing": 5185,
+      "pending_to_effect": 5313,
+      "already_bad": 5189,
+      "blocked": 5201
+    }
+  },
+  "policy_costs": [
+    204,
+    203,
+    201,
+    200,
+    197,
+    195,
+    194,
+    190,
+    187,
+    185,
+    184,
+    179,
+    175,
+    172,
+    170,
+    169,
+    163,
+    158,
+    154,
+    151,
+    149,
+    148,
+    141,
+    135,
+    130,
+    126,
+    123,
+    121,
+    120
+  ],
+  "raw_images": 305,
+  "gpu_command_buffers": 205,
+  "public_slots": 98,
+  "verified_public_words": 25088,
+  "post_ack_rejected": 114,
+  "restart_refusals": 36,
+  "post_close_new_slots": {
+    "private": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "published": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "pre": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "active_worker": {
+    "during-stage": {
+      "versions_at_gate_close": 14,
+      "versions_after_drain": 14,
+      "actor_retries": 3
+    },
+    "during-flight": {
+      "versions_at_gate_close": 14,
+      "versions_after_drain": 15,
+      "actor_retries": 3
+    }
+  },
+  "after_ack_image_mismatches": 0,
+  "closed_to_drained_ms_observed_including_barrier": {
+    "pre": [
+      0.179583,
+      0.559458
+    ],
+    "stage": [
+      1.630708,
+      17.378791
+    ],
+    "flight": [
+      2.858541,
+      15.259625
+    ]
+  },
+  "individual_ms": {
+    "policy": 0.219209,
+    "during-stage": 5.978417,
+    "during-flight": 5.808958,
+    "hold": 0.142333,
+    "vote": 0.250375,
+    "roster": 0.302167,
+    "age": 0.14175,
+    "link": 0.195042,
+    "replay": 0.180292,
+    "bad-observation": 0.268625,
+    "bad-actuation": 0.216458,
+    "bad-shift": 0.20725,
+    "pre-0": 0.213459,
+    "stage-0": 2.319084,
+    "flight-0": 3.184125,
+    "pre-1": 0.418875,
+    "stage-1": 3.080292,
+    "flight-1": 3.7555,
+    "pre-2": 0.194542,
+    "stage-2": 7.519917,
+    "flight-2": 5.691167,
+    "pre-3": 0.197708,
+    "stage-3": 14.148,
+    "flight-3": 15.259625,
+    "pre-4": 0.559458,
+    "stage-4": 1.630708,
+    "flight-4": 2.858541,
+    "pre-5": 0.24125,
+    "stage-5": 4.414625,
+    "flight-5": 3.356417,
+    "pre-6": 0.179583,
+    "stage-6": 13.545292,
+    "flight-6": 7.450375,
+    "pre-7": 0.185625,
+    "stage-7": 17.378791,
+    "flight-7": 13.235167
+  }
+}

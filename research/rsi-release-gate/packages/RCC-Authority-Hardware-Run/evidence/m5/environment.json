@@ -1,0 +1,93 @@
+{
+  "start": "2026-12-30T21:58:24.585023+00:00",
+  "hardware": {
+    "model": "Mac17,3",
+    "cpu": "Apple M5",
+    "os": "ProductName:\t\tmacOS\nProductVersion:\t\t26.6.1\nBuildVersion:\t\t25G76",
+    "arch": "Darwin arm64",
+    "cc": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "sdk": "27.2",
+    "python": "3.12.16"
+  },
+  "sources": {
+    "src/probe.m": "3218e7e2404e0b6f369b16406e3ed37e05c51d8c853aaff63223eb1141684c5a",
+    "src/rig.m": "8a9918356c0ee2ff1b6ec64d2bdf3f6c33baa8069fa7c8e7b761c9c9655794b4",
+    "src/worker.c": "b9438218c8dd5ab50e31f52a8aa2d0c6da5ec1d8fbc23b4c785ca14468db77b5",
+    "parent/interlock.c": "4569de1d4593be03e9c5e973b4352003eba456a81b2efe9cc09ec05a03a4dccf"
+  },
+  "binaries": {
+    "probe": "73f048eed1c4c181e9fd49f6c585460d0302d1c21705482f9b465b26455b9133",
+    "rig": "99e174ca25ec1383227dd4c1200194f056fa0af70e4e45c1338fde38b032b7a7",
+    "worker": "34dbd3ecd676bc473158eda73bb804d125f859a94706f6ce2af341f86410bb80",
+    "legacy": "551640c37f4a994e2795c715f0b918b24b36835bbcf92ca1a63f61714680b255"
+  },
+  "compiles": [
+    [
+      "xcrun",
+      "clang",
+      "-O2",
+      "-arch",
+      "arm64",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fobjc-arc",
+      "-framework",
+      "Foundation",
+      "-framework",
+      "Metal",
+      "src/probe.m",
+      "-o",
+      "@build/probe"
+    ],
+    [
+      "xcrun",
+      "clang",
+      "-O2",
+      "-arch",
+      "arm64",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fobjc-arc",
+      "-framework",
+      "Foundation",
+      "-framework",
+      "Metal",
+      "src/rig.m",
+      "-o",
+      "@build/rig"
+    ],
+    [
+      "xcrun",
+      "clang",
+      "-O2",
+      "-arch",
+      "arm64",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "src/worker.c",
+      "-o",
+      "@build/worker"
+    ],
+    [
+      "xcrun",
+      "clang",
+      "-O2",
+      "-arch",
+      "arm64",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "parent/interlock.c",
+      "-o",
+      "@build/legacy"
+    ]
+  ],
+  "probe": [
+    "Apple M5 appleGPU=1 unified=1",
+    "event=1 status=4 start=634369.258731167 end=634369.258736542 byte=83"
+  ],
+  "table_source": "rig --table"
+}

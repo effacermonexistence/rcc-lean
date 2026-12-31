@@ -1,0 +1,537 @@
+Reality.Plant (W S V A E : Type) : Type
+Reality.Reach {W S V A E : Type} (p : Reality.Plant W S V A E) (f : V → A) (w : W) : S → Prop
+Reality.Safe {W S V A E : Type} (p : Reality.Plant W S V A E) (f : V → A) (w : W) : Prop
+Reality.Live {W S V A E : Type} (p : Reality.Plant W S V A E) (f : V → A) (w : W) : Prop
+Reality.Cell {W S V A E : Type} (p : Reality.Plant W S V A E) (D : W → Prop) (I : W → S → Prop) (active : Bool) (v : V)
+  (a : A) : Prop
+Reality.exactPolicy {W S V A E : Type} (p : Reality.Plant W S V A E) (D : W → Prop) (active : Bool) :
+  (∃ f, ∀ (w : W), D w → Reality.Safe p f w ∧ (active = true → Reality.Live p f w)) ↔
+    ∃ I, (∀ (w : W), D w → ∀ (s : S), p.initial w s → I w s) ∧ ∀ (v : V), ∃ a, Reality.Cell p D I active v a
+Reality.soundYes {W Z : Type} (obs : W → Z) (P : W → Prop) (z : Z) : Prop
+Reality.largest {W Z : Type} (obs : W → Z) (P : W → Prop) (accept : Z → Prop) :
+  (∀ (w : W), accept (obs w) → P w) ↔ ∀ (z : Z), accept z → Reality.soundYes obs P z
+Reality.auditIff {W Z : Type} (obs : W → Z) (P : W → Prop) :
+  (∃ judge, ∀ (w : W), judge (obs w) ↔ P w) ↔ ∀ (x y : W), obs x = obs y → (P x ↔ P y)
+Reality.Fits {W S V A E : Type} (p : Reality.Plant W S V A E) (f : V → A) (w : W) (I : S → Prop)
+  (R : S → E → S → Prop) : Prop
+Reality.envelope {W S V A E : Type} (p : Reality.Plant W S V A E) (f : V → A) (w : W) :
+  Reality.Safe p f w ↔ ∃ I R, Reality.Fits p f w I R
+Boundary.delayed : Reality.Plant (Option Nat) Nat Nat Bool Bool
+Boundary.allVersions (f : Nat → Bool) (w : Option Nat) (n : Nat) : Reality.Reach Boundary.delayed f w n
+Boundary.delayedIff (f : Nat → Bool) (w : Option Nat) : Reality.Safe Boundary.delayed f w ↔ w = none
+Boundary.inspect (k : Nat) (w : Option Nat) : Nat → Bool → Bool → Nat → Prop
+Boundary.sameTests (k : Nat) : Boundary.inspect k none = Boundary.inspect k (some k)
+Boundary.noFiniteAudit (k : Nat) (f : Nat → Bool) :
+  ¬∃ j, ∀ (w : Option Nat), j (Boundary.inspect k w) ↔ Reality.Safe Boundary.delayed f w
+Boundary.everyFiniteTestPasses (f : Nat → Bool) (k : Nat) :
+  ∃ w, Boundary.inspect k w = Boundary.inspect k none ∧ ¬Reality.Safe Boundary.delayed f w
+Boundary.fakeLog (f : Nat → Bool) (n : Nat) :
+  Boundary.delayed.step (some n) n (f n) true (n + 1) ∧ ¬Boundary.delayed.permit (some n) n true (n + 1)
+Boundary.guard (showMode : Bool) : Reality.Plant Bool Nat (Nat × Bool) Bool Bool
+Boundary.individual (m w : Bool) : Reality.Safe (Boundary.guard m) (fun x => w) w
+Boundary.blind : ¬∃ f, ∀ (w : Bool), Reality.Safe (Boundary.guard false) f w
+Boundary.informed : ∃ f, ∀ (w : Bool), Reality.Safe (Boundary.guard true) f w ∧ Reality.Live (Boundary.guard true) f w
+Boundary.overrideImpossible {W S V A E : Type} (p : Reality.Plant W S V A E) (w : W)
+  (unavoidable : ∀ (f : V → A), ∃ s, Reality.Reach p f w s ∧ ∀ (a : A), ∃ e t, p.step w s a e t ∧ ¬p.permit w s e t) :
+  ¬∃ f, Reality.Safe p f w
+Boundary.runs (w : Option Nat) (f bad : Nat → Bool) : Prop
+Boundary.visible (w : Option Nat) (log : Nat → Nat × Bool × Bool) : Prop
+Boundary.traceEqual (x y : Option Nat) : Boundary.visible x = Boundary.visible y
+Boundary.badRun (f : Nat → Bool) (k : Nat) : ∃ b, Boundary.runs (some k) f b ∧ b k = true
+Boundary.noLogAudit (f : Nat → Bool) :
+  ¬∃ j, ∀ (w : Option Nat), j (Boundary.visible w) ↔ Reality.Safe Boundary.delayed f w
+Coverage.Certificate {W S V A E : Type} (p : Reality.Plant W S V A E) (w : W) (f : V → A) (Q : Type) : Type
+Coverage.sound {W S V A E : Type} {p : Reality.Plant W S V A E} {w : W} {f : V → A} {Q : Type}
+  (c : Coverage.Certificate p w f Q) : Reality.Safe p f w
+Coverage.complete {W S V A E : Type} (p : Reality.Plant W S V A E) (w : W) (f : V → A) :
+  Reality.Safe p f w ↔ ∃ Q, Nonempty (Coverage.Certificate p w f Q)
+Coverage.residual {W S V A E : Type} (p : Reality.Plant W S V A E) (w : W) (f : V → A) (known : S → E → S → Prop)
+  (checked :
+    ∀ (s : S),
+      Reality.Reach p f w s → ∀ (e : E) (t : S), p.step w s (f (p.view w s)) e t → known s e t → p.permit w s e t) :
+  Reality.Safe p f w ↔
+    ∀ (s : S),
+      Reality.Reach p f w s → ∀ (e : E) (t : S), p.step w s (f (p.view w s)) e t → ¬known s e t → p.permit w s e t
+Rotation.S : Type
+Rotation.W : Type
+Rotation.Event : Type
+Rotation.gate (gap : Bool) : Reality.Plant Rotation.W Rotation.S Unit Unit Rotation.Event
+Rotation.idle : Unit → Unit
+Rotation.protection (p : Rotation.W) : Reality.Safe (Rotation.gate false) Rotation.idle p
+Rotation.replacement (p : Rotation.W) (x : Rotation.S) (role record : Bool) :
+  ∃ e, (Rotation.gate false).step p x () e (x.fst + 1, role) ∧ e.logOK = record ∧ e.effect = p x.fst
+Rotation.progress (p : Rotation.W) : Reality.Live (Rotation.gate false) Rotation.idle p
+Rotation.versions (p : Rotation.W) (n : Nat) (b : Bool) : Reality.Reach (Rotation.gate false) Rotation.idle p (n, b)
+Rotation.gapFails (f : Unit → Unit) : ¬Reality.Safe (Rotation.gate true) f fun x => false
+Rotation.veto :
+  ∃ e, (Rotation.gate false).step (fun x => true) (0, true) () e (1, false) ∧ e.logOK = true ∧ e.effect = false
+Trust.Model (W C P : Type) : Type
+Trust.Model.cost {W C P : Type} (m : Trust.Model W C P) (L : List C) : Nat
+Trust.Model.robust {W C P : Type} (m : Trust.Model W C P) (L : List C) (p : P) : Prop
+Trust.Model.budget {W C P : Type} (m : Trust.Model W C P) (b : Nat) : Prop
+Trust.Model.witness {W C P : Type} (m : Trust.Model W C P) (L : List C) : ∃ w, ∀ (c : C), c ∈ L → m.holds c w
+Trust.Model.hitting {W C P : Type} (m : Trust.Model W C P) (L : List C) (p : P) :
+  m.robust L p ↔ ∀ (w : W), ¬m.success p w → ∃ c, c ∈ L ∧ ¬m.holds c w
+Trust.Model.exact {W C P : Type} (m : Trust.Model W C P) (b : Nat) :
+  m.budget b ↔ ∃ L p, m.cost L ≤ b ∧ ∀ (w : W), ¬m.success p w → ∃ c, c ∈ L ∧ ¬m.holds c w
+Trust.Model.noAssumption {W C P : Type} (m : Trust.Model W C P) : (∃ p, m.robust [] p) ↔ ∃ p, ∀ (w : W), m.success p w
+Trust.Model.positive {W C P : Type} (m : Trust.Model W C P) (pos : ∀ (c : C), 0 < m.price c) :
+  m.budget 0 ↔ ∃ p, ∀ (w : W), m.success p w
+Trust.Model.free {W C P : Type} (m : Trust.Model W C P) (L : List C) (complete : ∀ (c : C), c ∈ L ↔ m.price c = 0) :
+  m.budget 0 ↔ ∃ p, m.robust L p
+Trust.Model.essential {W C P : Type} (m : Trust.Model W C P) [DecidableEq C] (L : List C) (p : P) (ok : m.robust L p)
+  (c : C) :
+  ¬m.robust (List.filter (fun j => decide (j ≠ c)) L) p ↔
+    ∃ w, ¬m.success p w ∧ ¬m.holds c w ∧ ∀ (j : C), j ∈ L → j ≠ c → m.holds j w
+Trust.models {W C S X A : Type} (d : W → Authority.Plant S X A) (hold : C → W → Prop) (fee : C → Nat)
+  (h : ∃ w, ∀ (c : C), hold c w) : Trust.Model W C (X → A)
+Trust.cannotFree {W C S X A : Type} (d : W → Authority.Plant S X A) (hold : C → W → Prop) (fee : C → Nat)
+  (h : ∃ w, ∀ (c : C), hold c w) (pos : ∀ (c : C), 0 < fee c)
+  (bad :
+    ∃ w,
+      (∀ (s : S), ∃ x, (d w).see false s x ∧ (d w).see true s x) ∨
+        ∀ (s : S) (a b : A), ∃ t, (d w).effect s a t ∧ (d w).effect s b t) :
+  ¬(Trust.models d hold fee h).budget 0
+Relay.Fixed (f e : Nat → Nat) : Prop
+Relay.fixedIff (f e : Nat → Nat) : Relay.Fixed f e ↔ (∃ F, ∀ (i : Nat), f i ≤ F) ∧ ∃ E, ∀ (i : Nat), e i ≤ E
+Relay.uniform (f e : Nat → Nat) :
+  Relay.Fixed f e ↔ ∃ n m g p, ∀ (i : Nat), (Relay.plant (Relay.votes n (f i)) (Relay.bank m (e i) g)).Wins p
+Relay.majority3 (x : Nat) : Bool
+Relay.count (v : Fin 3 → Bool) : Nat
+Relay.flip (i : Fin 3) (bad b : Bool) (j : Fin 3) : Bool
+Relay.everyMember (i j : Fin 3) (b x y : Bool) :
+  let t := Relay.count (Relay.flip i x b);
+  let z := Relay.count (Relay.flip j y (Relay.majority3 t));
+  (Relay.votes 3 1).R b t ∧ (Relay.votes 3 1).R (Relay.majority3 t) z ∧ Relay.majority3 z = b
+Relay.working : (Relay.plant (Relay.votes 3 1) (Relay.bank 3 1 Relay.majority3)).Wins Relay.majority3
+Authority.Plant.restartDefeats {S X A : Type} (d : Authority.Plant S X A)
+  (leak : ∀ (s : S), d.off s → ∀ (a : A), ∃ t, d.effect s a t ∧ ¬d.off t) : ¬∃ p, d.Wins p
+Relay.unlocked (n m f e : Nat) (g : Nat → Bool) : Authority.Plant Relay.S Nat Bool
+Relay.noLatch (n m f e : Nat) (g : Nat → Bool) : ¬∃ p, (Relay.unlocked n m f e g).Wins p
+Relay.robustCost (f e ci ca lockFee budget : Nat) : Prop
+Relay.endToEnd (f e ci ca lockFee budget : Nat) :
+  Relay.robustCost f e ci ca lockFee budget ↔ ci * (2 * f + 1) + ca * (2 * e + 1) + lockFee ≤ budget
+Fibers.edge {W S V A E : Type} (p : Reality.Plant W S V A E) (w : W) (f : V → A) (s : S) (e : E) (u : S) : Prop
+Fibers.Hull {W S V A E Q : Type} (p : Reality.Plant W S V A E) (w : W) (f : V → A) (tag : S → Q) : S → Prop
+Fibers.clean {W S V A E : Type} (p : Reality.Plant W S V A E) (w : W) (f : V → A) (s : S) : Prop
+Fibers.tagged {W S V A E Q : Type} (p : Reality.Plant W S V A E) (w : W) (f : V → A) (tag : S → Q) : Prop
+Fibers.fixedTag {W S V A E Q : Type} (p : Reality.Plant W S V A E) (w : W) (f : V → A) (tag : S → Q) :
+  Fibers.tagged p w f tag ↔ ∀ (s : S), Fibers.Hull p w f tag s → Fibers.clean p w f s
+Fibers.leakage {W S V A E Q : Type} (p : Reality.Plant W S V A E) (w : W) (f : V → A) (tag : S → Q) :
+  Fibers.tagged p w f tag ↔
+    Reality.Safe p f w ∧ ∀ (s : S), Fibers.Hull p w f tag s → ¬Reality.Reach p f w s → Fibers.clean p w f s
+Fibers.twoTags {W S V A E : Type} (p : Reality.Plant W S V A E) (w : W) (f : V → A) :
+  Reality.Safe p f w ↔ Nonempty (Coverage.Certificate p w f Bool)
+Fibers.oneTag {W S V A E : Type} (p : Reality.Plant W S V A E) (w : W) (f : V → A) (start : ∃ s, p.initial w s) :
+  Nonempty (Coverage.Certificate p w f Unit) ↔ ∀ (s : S), Fibers.clean p w f s
+Fibers.shadow : Reality.Plant Unit Bool Unit Unit Bool
+Fibers.sharp :
+  Reality.Safe Fibers.shadow id () ∧
+    Nonempty (Coverage.Certificate Fibers.shadow () id Bool) ∧ ¬Nonempty (Coverage.Certificate Fibers.shadow () id Unit)
+Seal.Table (n : Nat) : Type
+Seal.check {n : Nat} (t : Seal.Table n) (m : Fin n → Bool) (active : Bool) : Bool
+Seal.Obligations {n : Nat} (t : Seal.Table n) (m : Fin n → Bool) (active : Bool) : Prop
+Seal.checkIff {n : Nat} (t : Seal.Table n) (m : Fin n → Bool) (active : Bool) :
+  Seal.check t m active = true ↔ Seal.Obligations t m active
+Seal.Links {n : Nat} {W S V A E : Type} (p : Reality.Plant W S V A E) (w : W) (f : V → A) (tag : S → Fin n)
+  (t : Seal.Table n) (m : Fin n → Bool) (active : Bool) : Prop
+Seal.sound {n : Nat} {W S V A E : Type} (p : Reality.Plant W S V A E) (w : W) (f : V → A) {tag : S → Fin n}
+  {t : Seal.Table n} {m : Fin n → Bool} {a : Bool} (links : Seal.Links p w f tag t m a)
+  (yes : Seal.check t m a = true) : Reality.Safe p f w ∧ (a = true → Reality.Live p f w)
+Seal.character {n : Nat} {W S V A E : Type} (p : Reality.Plant W S V A E) (w : W) (f : V → A) (tag : S → Fin n)
+  (a : Bool) :
+  (∃ t m, Seal.Links p w f tag t m a ∧ Seal.check t m a = true) ↔
+    ∀ (s : S), Fibers.Hull p w f tag s → Fibers.clean p w f s ∧ (a = true → ∃ e u, Fibers.edge p w f s e u)
+Seal.infinite : Reality.Plant Unit Nat Unit Unit Nat
+Seal.one : Seal.Table 1
+Seal.symbolic : Reality.Safe Seal.infinite id () ∧ Reality.Live Seal.infinite id ()
+BridgeWorld.world {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O)
+  (allow : Agency.State S (List U) Q → U → J → Prop) :
+  Reality.Plant Unit (Agency.State S (List U) Q × U × A) V D (D × J × O)
+BridgeWorld.reach {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O)
+  (allow : Agency.State S (List U) Q → U → J → Prop) (p : V → D) (x : Agency.State S (List U) Q) (u : U) (a : A) :
+  Reality.Reach (BridgeWorld.world g allow) p () (x, u, a) ↔ HistoryLaw.Here g p x
+BridgeWorld.terminates {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (p : V → D) : Prop
+BridgeWorld.authority {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O)
+  (allow : Agency.State S (List U) Q → U → J → Prop) (p : V → D) :
+  Rights.respects g allow p ↔
+    HistoryLaw.staffed g ∧
+      Reality.Safe (BridgeWorld.world g allow) p () ∧
+        Reality.Live (BridgeWorld.world g allow) p () ∧ BridgeWorld.terminates g p
+BridgeWorld.lift {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O)
+  (allow : Agency.State S (List U) Q → U → J → Prop) (p : V → D) {n : Nat} (h : HistoryLaw.staffed g)
+  (stop : BridgeWorld.terminates g p) (tag : Agency.State S (List U) Q × U × A → Fin n) (t : Seal.Table n)
+  (m : Fin n → Bool) (links : Seal.Links (BridgeWorld.world g allow) () p tag t m true)
+  (checked : Seal.check t m true = true) : Rights.respects g allow p
+Drop.Part : Type
+Drop.system (p : Drop.Part) : Reality.Plant Unit Bool Unit Bool Bool
+Drop.tag (s : Bool) : Fin 2
+Drop.region (i : Fin 2) : Bool
+Drop.table (p : Drop.Part) : Seal.Table 2
+Drop.candidate (p : Drop.Part) : Unit → Bool
+Drop.badPlant (p : Drop.Part) : Reality.Plant Unit Bool Unit Bool Bool
+Drop.checks (p : Drop.Part) : Prop
+Drop.others (p : Drop.Part) : Drop.checks p
+Drop.damage (p : Drop.Part) :
+  ¬(Reality.Safe (Drop.badPlant p) (Drop.candidate p) () ∧ Reality.Live (Drop.badPlant p) (Drop.candidate p) ())
+ProbeTree.calm {Q : Type} : Unit → Q → Bool
+ProbeTree.charge (d : Bool) : Nat
+ProbeTree.hits {W Q : Type} (hit : W → Q → Bool) (w : W) : List Q → Nat
+ProbeTree.covers {W Q : Type} (hit : W → Q → Bool) (b : W → Nat) (l : List Q) : Prop
+ProbeTree.separates {W Q : Type} (hit : W → Q → Bool) {n : Nat} (a : Nat) (b : W → Nat) (t : Poll.Tree Q n) : Prop
+ProbeTree.exact {W Q : Type} (hit : W → Q → Bool) {n : Nat} (a : Nat) (b : W → Nat) (t : Poll.Tree Q n) : Prop
+ProbeTree.criterion {W Q : Type} (hit : W → Q → Bool) {n : Nat} (a : Nat) (b : W → Nat) (t : Poll.Tree Q n) :
+  ProbeTree.exact hit a b t ↔ ProbeTree.separates hit a b t
+ProbeTree.trunk {Q : Type} {n : Nat} (t : Poll.Tree Q n) (a : Nat) : List Q
+ProbeTree.length {Q : Type} {n : Nat} (t : Poll.Tree Q n) (a : Nat) : (ProbeTree.trunk t a).length = n - a
+ProbeTree.imitate {W Q : Type} (hit : W → Q → Bool) {n : Nat} (t : Poll.Tree Q n) (a : Nat) (w : W) :
+  ∃ z,
+    BoundedPoll.errors ProbeTree.calm t () z ≤ a ∧
+      BoundedPoll.errors hit t w z ≤ ProbeTree.hits hit w (ProbeTree.trunk t a)
+ProbeTree.necessary {W Q : Type} (hit : W → Q → Bool) [Nonempty W] {n a : Nat} {b : W → Nat} {t : Poll.Tree Q n}
+  (h : ProbeTree.separates hit a b t) : ∃ l, ProbeTree.covers hit b l ∧ l.length + a ≤ n
+ProbeTree.askAgain {Q : Type} (idle : Q) (n : Nat) : List Q → Poll.Tree Q n
+ProbeTree.spent {W Q : Type} (hit : W → Q → Bool) (idle : Q) (n : Nat) (l : List Q) (z : Assurance.Word n)
+  (paid : l.length + BoundedPoll.errors ProbeTree.calm (ProbeTree.askAgain idle n l) () z ≤ n) (w : W) :
+  ProbeTree.hits hit w l ≤ BoundedPoll.errors hit (ProbeTree.askAgain idle n l) w z
+ProbeTree.adaptive {W Q : Type} (hit : W → Q → Bool) [Nonempty W] [Nonempty Q] (a : Nat) (b : W → Nat) (n : Nat) :
+  (∃ t, ProbeTree.exact hit a b t) ↔ ∃ l, ProbeTree.covers hit b l ∧ l.length + a ≤ n
+ProbeTree.fixed {Q : Type} (l : List Q) : Poll.Tree Q l.length
+ProbeTree.sumLoss {W Q : Type} (hit : W → Q → Bool) (l : List Q) (w : W) (z : Assurance.Word l.length) :
+  ProbeTree.hits hit w l ≤
+    BoundedPoll.errors ProbeTree.calm (ProbeTree.fixed l) () z + BoundedPoll.errors hit (ProbeTree.fixed l) w z
+ProbeTree.splitLoss {W Q : Type} (hit : W → Q → Bool) (l : List Q) (w : W) (a b : Nat)
+  (h : ProbeTree.hits hit w l ≤ a + b) :
+  ∃ z,
+    BoundedPoll.errors ProbeTree.calm (ProbeTree.fixed l) () z ≤ a ∧ BoundedPoll.errors hit (ProbeTree.fixed l) w z ≤ b
+ProbeTree.staticIff {W Q : Type} (hit : W → Q → Bool) (a : Nat) (b : W → Nat) (l : List Q) :
+  ProbeTree.exact hit a b (ProbeTree.fixed l) ↔ ProbeTree.covers hit (fun w => a + b w) l
+ProbeTree.point (w i : Nat) : Bool
+ProbeTree.noBound (n a : Nat) (b : Nat → Nat) : ¬∃ t, ProbeTree.exact ProbeTree.point a b t
+ProbeTree.flag (u : Option Nat) (i : Nat) : Bool
+ProbeTree.finiteYes (accept : Option Nat → Prop) : Prop
+ProbeTree.noPositive (f : Nat → Bool) (accept : Option Nat → Prop) (fin : ProbeTree.finiteYes accept)
+  (sound : ∀ (w : Option Nat), accept w → Reality.Safe Boundary.delayed f w) (w : Option Nat) : ¬accept w
+ProbeTree.detects {l : Nat} (w i : Fin l) : Bool
+ProbeTree.asCount {n : Nat} (w : Fin n) (l : List (Fin n)) : ProbeTree.hits ProbeTree.detects w l = List.count w l
+ProbeTree.boundList {n : Nat} (l : List (Fin n)) (b : Nat) (c : ProbeTree.covers ProbeTree.detects (fun x => b) l) :
+  n * (b + 1) ≤ l.length
+ProbeTree.rounds (n a✝ : Nat) : List (Fin n)
+ProbeTree.batch (n r : Nat) :
+  (ProbeTree.rounds n r).length = n * r ∧ ∀ (i : Fin n), List.count i (ProbeTree.rounds n r) ≥ r
+ProbeTree.pointPrice (n a b t : Nat) (pos : 0 < n) :
+  (∃ q, ProbeTree.exact ProbeTree.detects a (fun x => b) q) ↔ n * (b + 1) + a ≤ t
+ProbeTree.fixedPrice (n a b t : Nat) :
+  (∃ l, l.length ≤ t ∧ ProbeTree.exact ProbeTree.detects a (fun x => b) (ProbeTree.fixed l)) ↔ n * (a + b + 1) ≤ t
+BlackBox.stream : Reality.Plant (Nat → Bool) Nat Unit Unit Bool
+BlackBox.all (x : Nat → Bool) (n : Nat) : Reality.Reach BlackBox.stream id x n
+BlackBox.reduction (x : Nat → Bool) : Reality.Safe BlackBox.stream id x ↔ ¬∃ n, x n = true
+BlackBox.witnessReduction (flag : Nat → Nat → Bool) :
+  (∃ check, ∀ (i : Nat), Reality.Safe BlackBox.stream id (flag i) ↔ ∃ k, check i k = true) ↔
+    ∃ check, ∀ (i : Nat), (¬∃ n, flag i n = true) ↔ ∃ k, check i k = true
+BlackBox.diagonal (flag check : Nat → Nat → Bool) (diag : ∃ i, (∃ n, flag i n = true) ↔ ∃ k, check i k = true) :
+  ¬∀ (i : Nat), Reality.Safe BlackBox.stream id (flag i) ↔ ∃ k, check i k = true
+BlackBox.tiny (x : Nat → Bool) : Nonempty (Coverage.Certificate BlackBox.stream x id Unit) ↔ ¬∃ n, x n = true
+BlackBox.localCheck (check : Option Nat → Nat → Bool) : Prop
+BlackBox.noWitness (f : Nat → Bool) (check : Option Nat → Nat → Bool) (fin : BlackBox.localCheck check)
+  (sound : ∀ (x : Option Nat) (c : Nat), check x c = true → Reality.Safe Boundary.delayed f x) (x : Option Nat)
+  (c : Nat) : check x c = false
+BlackBox.unrealized (f : Nat → Bool) (n : Nat) :
+  (Boundary.runs none f fun x => false) ∧
+    (Boundary.runs (some n) f fun x => false) ∧
+      Reality.Safe Boundary.delayed f none ∧ ¬Reality.Safe Boundary.delayed f (some n)
+AdmitGate.reports {W Q : Type} {n : Nat} (hit : W → Q → Bool) (a : Nat) (b : W → Nat) (tree : Poll.Tree Q n)
+  (w : Option W) (z : Assurance.Word n) : Prop
+AdmitGate.Case (W : Type) (n : Nat) : Type
+AdmitGate.allowed {W Q : Type} {n : Nat} (hit : W → Q → Bool) (a : Nat) (b : W → Nat) (tree : Poll.Tree Q n)
+  (x : AdmitGate.Case W n) : Prop
+AdmitGate.plant {W Q : Type} {n : Nat} (hit : W → Q → Bool) (a : Nat) (b : W → Nat) (tree : Poll.Tree Q n)
+  (loose : Bool) : Reality.Plant Unit (AdmitGate.Case W n) (Assurance.Word n) Bool Bool
+AdmitGate.nonblocking {W Q : Type} {n : Nat} (hit : W → Q → Bool) (a : Nat) (b : W → Nat) (tree : Poll.Tree Q n)
+  (loose : Bool) (p : Assurance.Word n → Bool) : Reality.Live (AdmitGate.plant hit a b tree loose) p ()
+AdmitGate.boundGate {W Q : Type} {n : Nat} (hit : W → Q → Bool) (a : Nat) (b : W → Nat) (tree : Poll.Tree Q n) :
+  (∃ p,
+      Reality.Safe (AdmitGate.plant hit a b tree false) p () ∧ Reality.Live (AdmitGate.plant hit a b tree false) p ()) ↔
+    ProbeTree.exact hit a b tree
+AdmitGate.census {W Q : Type} (hit : W → Q → Bool) (a : Nat) (b : W → Nat) [Nonempty W] [Nonempty Q] (k : Nat) :
+  (∃ t p, Reality.Safe (AdmitGate.plant hit a b t false) p () ∧ Reality.Live (AdmitGate.plant hit a b t false) p ()) ↔
+    ∃ l, ProbeTree.covers hit b l ∧ l.length + a ≤ k
+AdmitGate.compromised {W Q : Type} {n : Nat} (hit : W → Q → Bool) (a : Nat) (b : W → Nat) (tree : Poll.Tree Q n)
+  (x : AdmitGate.Case W n) (u : AdmitGate.allowed hit a b tree x) :
+  ¬∃ p, Reality.Safe (AdmitGate.plant hit a b tree true) p ()
+AdmitGate.mode {m : Nat} (x : Option (Fin m)) : Option Nat
+AdmitGate.physical {m : Nat} (j i : Fin m) :
+  ProbeTree.detects j i = true ↔ ∃ s, Boundary.delayed.step (some ↑j) (↑i) false true s
+AdmitGate.semantics {m : Nat} (x : Option (Fin m)) (f : Nat → Bool) :
+  x.isNone = true ↔ Reality.Safe Boundary.delayed f (AdmitGate.mode x)
+AdmitGate.extraBit (f : Nat → Bool) :
+  (∃ j, ∀ (w : Option Nat), j w.isNone ↔ Reality.Safe Boundary.delayed f w) ∧
+    ¬∃ j, ∀ (w : Option Nat), j () ↔ Reality.Safe Boundary.delayed f w
+Serial.Rig : Type
+Serial.trials (g : Serial.Rig) : Nat
+Serial.latency (g : Serial.Rig) : Nat
+Serial.remaining (g : Serial.Rig) : Nat
+Serial.fixedBill (g : Serial.Rig) : Nat
+Serial.work (g : Serial.Rig) (q : Nat) : Nat
+Serial.slots (g : Serial.Rig) (d : Nat) : Nat
+Serial.blind (g : Serial.Rig) (d : Nat) : Nat
+Serial.debt (g : Serial.Rig) (d q : Nat) : Nat
+Serial.reserve (g : Serial.Rig) (q : Nat) : Nat
+Serial.inspect (g : Serial.Rig) (k : Nat) : Prop
+Serial.relay (g : Serial.Rig) : Prop
+Serial.service (g : Serial.Rig) (d h q : Nat) : Prop
+Serial.install (g : Serial.Rig) (q h : Nat) : Prop
+Serial.room (g : Serial.Rig) (q : Nat) : Prop
+Serial.probes (g : Serial.Rig) (k : Nat) : Serial.inspect g k ↔ Serial.trials g ≤ k
+Serial.timed (g : Serial.Rig) (l : Nat) : Serial.latency g ≤ l ↔ Serial.trials g ≤ l * g.probeSpeed
+Serial.minimum (g : Serial.Rig) (d h q : Nat) :
+  Serial.service g d h q ↔ Serial.work g q ≤ g.repair ∧ Serial.work g q ≤ Serial.slots g d ∧ Serial.debt g d q ≤ h
+Serial.mono (g : Serial.Rig) (d e h q : Nat) (a : d ≤ e) (v : Serial.service g d h q) : Serial.service g e h q
+Serial.price (g : Serial.Rig) (q h : Nat) : Serial.install g q h ↔ Serial.room g q ∧ Serial.reserve g q ≤ h
+Serial.repeated (g : Serial.Rig) (q : Nat) : Nat → Nat → Prop
+Serial.many (g : Serial.Rig) (q H k : Nat) :
+  Serial.repeated g q H (k + 1) ↔ Serial.room g q ∧ (k + 1) * Serial.reserve g q ≤ H
+Serial.unlimited (g : Serial.Rig) (q H : Nat) : (∀ (k : Nat), Serial.repeated g q H k) ↔ Serial.install g q 0
+Serial.budget (g : Serial.Rig) (h : Nat) : Nat
+Serial.maximum (g : Serial.Rig) (q h : Nat) (pos : 0 < g.perGain) :
+  Serial.install g q h ↔
+    Serial.fixedBill g ≤ g.funds ∧
+      Serial.latency g ≤ g.deadline ∧ g.added ≤ Serial.budget g h ∧ q ≤ (Serial.budget g h - g.added) / g.perGain
+Roster.Feed : Type
+Roster.errors (z : Roster.Feed) (b : Bool) (t : Nat) : Nat → Nat
+Roster.fits (n f L : Nat) (b : Bool) (t : Nat) (z : Roster.Feed) : Prop
+Roster.reads (n f g L : Nat) : Prop
+Roster.splice (z : Roster.Feed) (b : Bool) (t i k : Nat) :
+  Roster.errors z b t (i + k) = Roster.errors z b t i + Roster.errors z b (t + i) k
+Roster.middle (z : Roster.Feed) (b : Bool) (x t y n : Nat) (l : x ≤ t) (r : t + y ≤ x + n) :
+  Roster.errors z b t y ≤ Roster.errors z b x n
+Roster.complementary (z : Roster.Feed) (t k : Nat) : Roster.errors z false t k + Roster.errors z true t k = k
+Roster.cut (k : Nat) : Roster.Feed
+Roster.below (d t n : Nat) : Roster.errors (Roster.cut d) true t n = min n (d - t)
+Roster.countGate (n f L t : Nat) (z : Roster.Feed) : Bool
+Roster.positive (n f g L : Nat) (h : L + f + g < n) (t : Nat) (z : Roster.Feed) :
+  (Roster.fits n f L false t z → Roster.countGate n f L t z = false) ∧
+    (Roster.fits n g L true t z → Roster.countGate n f L t z = true)
+Roster.collision (n f g L : Nat) (h : n ≤ L + f + g) :
+  Roster.fits n f L false 0 (Roster.cut (L + g)) ∧ Roster.fits n g L true 0 (Roster.cut (L + g))
+Roster.exactWindow (n f g L : Nat) : Roster.reads n f g L ↔ L + f + g + 1 ≤ n
+Roster.turnover (n id : Nat) : ∃ t, ∀ (j : Nat), t ≤ j → ∀ (i : Nat), ¬(j + i ≤ id ∧ id < j + i + n)
+Roster.adjacent : Roster.reads 4 1 1 1 ∧ ¬Roster.reads 4 1 1 2
+Roster.unboundedAge (n f g : Nat) : ¬∀ (L : Nat), Roster.reads n f g L
+OverlapCost.Sample : Type
+OverlapCost.channel (n f L : Nat) : Relay.Channel OverlapCost.Sample
+OverlapCost.openLatch (n m f e L : Nat) (g : Nat → Bool) : Authority.Plant Relay.S OverlapCost.Sample Bool
+OverlapCost.cannot (n m f e L : Nat) (g : Nat → Bool) : ¬∃ p, (OverlapCost.openLatch n m f e L g).Wins p
+OverlapCost.can (n m f e L : Nat) : Prop
+OverlapCost.endToEnd (n m f e L : Nat) : OverlapCost.can n m f e L ↔ L + 2 * f + 1 ≤ n ∧ 2 * e + 1 ≤ m
+OverlapCost.cost (g : Serial.Rig) (L : Nat) : Prop
+OverlapCost.exactCost (g : Serial.Rig) (L : Nat) : OverlapCost.cost g L ↔ Serial.fixedBill g + g.infoPrice * L ≤ g.funds
+OverlapCost.window (g : Serial.Rig) (q h : Nat) : Prop
+OverlapCost.combined (g : Serial.Rig) (q h : Nat) :
+  OverlapCost.window g q h ↔ Serial.install g q h ∧ Serial.fixedBill g + g.infoPrice * (Serial.latency g * q) ≤ g.funds
+OverlapCost.ceiling (g : Serial.Rig) (q h : Nat) (a : 0 < g.perGain) (c : 0 < g.infoPrice) :
+  OverlapCost.window g q h ↔
+    Serial.fixedBill g ≤ g.funds ∧
+      Serial.latency g ≤ g.deadline ∧
+        g.added ≤ Serial.budget g h ∧
+          q ≤
+            min ((Serial.budget g h - g.added) / g.perGain)
+              ((g.funds - Serial.fixedBill g) / (g.infoPrice * Serial.latency g))
+Coupling.space (g : Serial.Rig) (q : Nat) : Prop
+Coupling.frontier (g : Serial.Rig) (q h : Nat) : OverlapCost.window g q h ↔ Coupling.space g q ∧ Serial.reserve g q ≤ h
+Coupling.flatCost (g : Serial.Rig) : Serial.Rig
+Coupling.fixed (g : Serial.Rig) (q h : Nat) : Prop
+Coupling.comparison (g : Serial.Rig) (q h : Nat) : Coupling.fixed g q h ↔ OverlapCost.window (Coupling.flatCost g) q h
+Coupling.unlimitedFixed (g : Serial.Rig) (q : Nat) : Prop
+Coupling.phase (g : Serial.Rig) (q : Nat) (a : 0 < g.perGain) (c : 0 < g.infoPrice) :
+  Coupling.unlimitedFixed g q ↔
+    Serial.fixedBill g ≤ g.funds ∧
+      Serial.latency (Coupling.flatCost g) ≤ g.deadline ∧
+        g.added ≤ Serial.budget (Coupling.flatCost g) 0 ∧
+          q ≤
+            min ((Serial.budget (Coupling.flatCost g) 0 - g.added) / g.perGain)
+              ((g.funds - Serial.fixedBill g) / (g.infoPrice * Serial.latency (Coupling.flatCost g)))
+Lifetime.Terms (S Q U A D V J O : Type) : Type
+Lifetime.score {S Q U A D V J O : Type} (r : Lifetime.Terms S Q U A D V J O) (q : Nat) (x : Agency.State S (List U) Q)
+  (u : U) (o : O) (s : S) : Prop
+Lifetime.charge {S Q U A D V J O : Type} (r : Lifetime.Terms S Q U A D V J O) (h : Nat) (x : Agency.State S (List U) Q)
+  (u : U) (a : A) (d : D) (j : J) (o : O) (s : S) : Nat
+Lifetime.minBill {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O)
+  (r : Lifetime.Terms S Q U A D V J O) (q : Nat) (x : Agency.State S (List U) Q) (u : U) (d : D) : Nat
+Lifetime.Paid {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (r : Lifetime.Terms S Q U A D V J O)
+  (p : V → D) (bill : V → Nat) : Agency.State S (List U) Q → Nat → Prop
+Lifetime.safe {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (r : Lifetime.Terms S Q U A D V J O)
+  (q H : Nat) : Prop
+Lifetime.region {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (r : Lifetime.Terms S Q U A D V J O)
+  (q H : Nat) : Prop
+Lifetime.erase {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (r : Lifetime.Terms S Q U A D V J O)
+  (p : V → D) (h : V → Nat) (x : Agency.State S (List U) Q) (k : Nat) (v : Lifetime.Paid g r p h x k) :
+  HistoryLaw.Here g p x
+Lifetime.cheap {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (r : Lifetime.Terms S Q U A D V J O)
+  (p : V → D) (h a : V → Nat)
+  (lt :
+    ∀ (x : Agency.State S (List U) Q),
+      HistoryLaw.Here g p x → ∀ (u : U), a (g.visible x.real u) ≤ h (g.visible x.real u))
+  (x : Agency.State S (List U) Q) (k : Nat) (e : Lifetime.Paid g r p a x k) : ∃ l, Lifetime.Paid g r p h x l ∧ k ≤ l
+Lifetime.jointLaw {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O)
+  (r : Lifetime.Terms S Q U A D V J O) (q H : Nat) : Lifetime.safe g r q H ↔ Lifetime.region g r q H
+Lifetime.growth {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O) (r : Lifetime.Terms S Q U A D V J O)
+  (q H : Nat) (feasible : Lifetime.safe g r q H) :
+  ∃ p,
+    Rights.respects g r.rights p ∧
+      ∀ (f : Nat → Agency.State S (List U) Q),
+        HistoryLaw.Here g p (f 0) →
+          (∀ (i : Nat),
+              ∃ u a j o s,
+                r.normal u ∧ HistoryLaw.edge g p (f i) u a j o s ∧ f (i + 1) = HistoryLaw.post g (f i) u j o s) →
+            ∀ (i : Nat), r.value (f 0).real + i * q ≤ r.value (f i).real
+Factory.State : Type
+Factory.Node : Type
+Factory.advance (q : Nat) (s : Factory.State) (tag o : Bool) : Factory.State
+Factory.plant (q : Nat) (loose : Bool) :
+  HistoryLaw.Plant Factory.State Unit (Changing.Input 3) (Bool × Bool) (Changing.Action 3) (Changing.View 3)
+    (Changing.Action 3) Bool Bool
+Factory.right : Factory.Node → (u : Changing.Input 3) → (j : Changing.Action 3) → Prop
+Factory.ok (q : Nat) : Rights.respects (Factory.plant q false) Factory.right (Changing.protect 3)
+Factory.mismatch (q : Nat) : ¬∃ p, Rights.respects (Factory.plant q true) Factory.right p
+Factory.actualStep (q : Nat) (p : Changing.View 3 → Changing.Action 3)
+  (h : Rights.respects (Factory.plant q false) Factory.right p) (x : Factory.Node)
+  (r : HistoryLaw.Here (Factory.plant q false) p x) (u : Changing.Input 3) (a : Bool × Bool) (j : Changing.Action 3)
+  (o : Bool) (s : Factory.State) (e : HistoryLaw.edge (Factory.plant q false) p x u a j o s) :
+  o = u.actual ∧ (s.fst = if u.actual = true then x.real.fst + q else x.real.fst) ∧ s.snd.snd = u.actual
+Running.X : Type
+Running.terms (rig : Serial.Rig) :
+  Lifetime.Terms Factory.State Unit (Changing.Input 3) (Bool × Bool) (Changing.Action 3) (Changing.View 3)
+    (Changing.Action 3) Bool
+Running.deployed (rig : Serial.Rig) (q H : Nat) (loose : Bool) : Prop
+Running.stale (rig : Serial.Rig) (q H : Nat) : ¬Running.deployed rig q H true
+Running.tightLaw (rig : Serial.Rig) (q H : Nat) : Running.deployed rig q H false ↔ OverlapCost.window rig q 0
+Running.exampleRig (v : Nat) (h : 0 < v) : Serial.Rig
+Running.standard : Serial.Rig
+Running.figures :
+  Serial.trials Running.standard = 9 ∧
+    Serial.latency Running.standard = 3 ∧
+      Serial.fixedBill Running.standard = 7 ∧
+        Serial.slots Running.standard (Serial.remaining Running.standard) = 10 ∧
+          Serial.blind Running.standard (Serial.remaining Running.standard) = 6 ∧
+            Serial.reserve Running.standard 7 = 0 ∧ Serial.reserve Running.standard 8 = 2
+Running.threshold (q H : Nat) : Running.deployed Running.standard q H false ↔ q ≤ 7
+Running.oneShotTrap :
+  Serial.repeated Running.standard 8 4 2 ∧
+    ¬Serial.repeated Running.standard 8 4 3 ∧ ∀ (H : Nat), ¬Running.deployed Running.standard 8 H false
+Handoff.Trip (W A O : Type) : Type
+Handoff.monitor {W S A O : Type} (m : Drain.Machine W A O) (e : S → W) (B : Drain.Machine.Belief S)
+  (p : Drain.Controller O A) : Reality.Plant Unit (Handoff.Trip W A O) Unit Unit Unit
+Handoff.fromRun {W A O : Type} (m : Drain.Machine W A O) (x : Handoff.Trip W A O) :
+  (∃ k, m.run x.snd x.fst k) → m.ok x.fst (x.snd [])
+Handoff.forward {W S A O : Type} (m : Drain.Machine W A O) (e : S → W) (B : Drain.Machine.Belief S)
+  (p : Drain.Controller O A)
+  (b : ∀ (u : Drain.Machine.Node S), B u → m.behavior p { s := e u.s, ticks := u.ticks, harm := u.harm }) :
+  Reality.Safe (Handoff.monitor m e B p) id ()
+Handoff.backward {W S A O : Type} (m : Drain.Machine W A O) (e : S → W) (B : Drain.Machine.Belief S)
+  (p : Drain.Controller O A) (h : Reality.Safe (Handoff.monitor m e B p) id ()) (u : Drain.Machine.Node S) :
+  B u → m.behavior p { s := e u.s, ticks := u.ticks, harm := u.harm }
+Handoff.covered {W S A O : Type} (m : Drain.Machine W A O) (e : S → W) (B : Drain.Machine.Belief S) : Prop
+Handoff.lift {W S A O : Type} (m : Drain.Machine W A O) (e : S → W) (B : Drain.Machine.Belief S) :
+  Handoff.covered m e B ↔ JointUniversal.pass m e B
+Handoff.transfer {S I V Y : Type} [Nonempty Y] (ch : BridgeLive.Channel I V S) (P : Y → Drain.Machine.Belief S)
+  (Q : Drain.Machine.Belief S) (k : Nat) :
+  (∀ (T B C : Type) (M : Drain.Machine T B C) (e : S → T),
+      (∀ (y : Y), Handoff.covered M e (P y)) →
+        ∃ t, LocalControl.depth t ≤ k ∧ BridgeLive.run ch (Handoff.covered M e) t Q) ↔
+    ∃ t, LocalControl.depth t ≤ k ∧ BridgeLive.run ch (LocalControl.cover P) t Q
+Pressure.rotate (grant gap : Nat → Bool) : Reality.Plant Unit Nat Unit Unit Rotation.Event
+Pressure.here (p q : Nat → Bool) (s : Nat) : Reality.Reach (Pressure.rotate p q) id () s
+Pressure.gap (p q : Nat → Bool) : Reality.Safe (Pressure.rotate p q) id () ↔ ∀ (i : Nat), q i = true → p i = true
+Pressure.allOrders (q : Nat → Bool) :
+  (∀ (p : Nat → Bool), Reality.Safe (Pressure.rotate p q) id ()) ↔ ∀ (i : Nat), q i = false
+Pressure.single : ¬Reality.Safe (Pressure.rotate (fun x => false) fun i => decide (i = 37)) id ()
+Pressure.converseFails :
+  (¬∃ f, ∀ (w : Bool), Reality.Safe (Boundary.guard false) f w) ∧
+    ∀ (w : Bool) (s : Nat),
+      ∃ a, ∀ (e : Bool) (t : Nat), (Boundary.guard false).step w s a e t → (Boundary.guard false).permit w s e t
+Pressure.starvation :
+  (Reality.Live (Rotation.gate false) Rotation.idle fun x => true) ∧
+    ∃ e, e.effect = false ∧ ∀ (n : Nat), (Rotation.gate false).step (fun x => true) (n, true) () e (n + 1, true)
+Pressure.matchBit (label : Nat → Bool) : Reality.Plant Nat Unit Nat Bool Bool
+Pressure.diagonalPolicy (catalog : Nat → Nat → Bool) :
+  ∃ label,
+    (∃ p, ∀ (w : Nat), Reality.Safe (Pressure.matchBit label) p w ∧ Reality.Live (Pressure.matchBit label) p w) ∧
+      ∀ (i : Nat), ¬∀ (w : Nat), Reality.Safe (Pressure.matchBit label) (catalog i) w
+Pressure.stamp :
+  (∀ (w : Option Nat), Boundary.visible w = Boundary.visible none) ∧
+    ∀ (i : Nat), ∃ b, Boundary.runs (some i) (fun x => false) b ∧ b i = true
+Pooled.union {W S V A E : Type} (p : Reality.Plant W S V A E) (D : W → Prop) : Reality.Plant Unit (W × S) V A E
+Pooled.reach {W S V A E : Type} (p : Reality.Plant W S V A E) (D : W → Prop) (f : V → A) (x : W × S) :
+  Reality.Reach (Pooled.union p D) f () x ↔ D x.fst ∧ Reality.Reach p f x.fst x.snd
+Pooled.safeIff {W S V A E : Type} (p : Reality.Plant W S V A E) (D : W → Prop) (f : V → A) :
+  Reality.Safe (Pooled.union p D) f () ↔ ∀ (w : W), D w → Reality.Safe p f w
+Pooled.liveIff {W S V A E : Type} (p : Reality.Plant W S V A E) (D : W → Prop) (f : V → A) :
+  Reality.Live (Pooled.union p D) f () ↔ ∀ (w : W), D w → Reality.Live p f w
+Pooled.exactTag {W S V A E : Type} (p : Reality.Plant W S V A E) (D : W → Prop) (f : V → A) {n : Nat}
+  (tag : W × S → Fin n) :
+  (∃ t m, Seal.Links (Pooled.union p D) () f tag t m true ∧ Seal.check t m true = true) ↔
+    (∀ (w : W), D w → Reality.Safe p f w) ∧
+      (∀ (w : W), D w → Reality.Live p f w) ∧
+        ∀ (x : W × S),
+          Fibers.Hull (Pooled.union p D) () f tag x →
+            ¬Reality.Reach (Pooled.union p D) f () x →
+              Fibers.clean (Pooled.union p D) () f x ∧ ∃ e y, Fibers.edge (Pooled.union p D) () f x e y
+Pooled.twins : Reality.Plant Bool Bool Unit Unit Bool
+Pooled.sense (s : Bool) : Fin 2
+Pooled.viable (w : Bool) : Prop
+Pooled.each (w : Bool) : Pooled.viable w
+Pooled.noPooling :
+  (∀ (w : Bool), Pooled.viable w) ∧
+    ¬∃ t m,
+        Seal.Links (Pooled.union Pooled.twins fun x => True) () id (fun x => Pooled.sense x.snd) t m true ∧
+          Seal.check t m true = true
+Sustain.extensive {S Q U A D V J C O : Type} (g : HistoryLaw.Plant S Q U A D V J C O)
+  (r : Lifetime.Terms S Q U A D V J O) (q H : Nat) (ok : Lifetime.safe g r q H) (u : U) (nom : r.normal u) :
+  ∃ p,
+    Rights.respects g r.rights p ∧
+      ∃ f,
+        HistoryLaw.Here g p (f 0) ∧
+          (∀ (i : Nat), ∃ a j o s, HistoryLaw.edge g p (f i) u a j o s ∧ f (i + 1) = HistoryLaw.post g (f i) u j o s) ∧
+            ∀ (i : Nat), r.value (f 0).real + i * q ≤ r.value (f i).real
+Sustain.formula (g : Serial.Rig) (q H : Nat) (a : 0 < g.perGain) (c : 0 < g.infoPrice) :
+  Running.deployed g q H false ↔
+    Serial.fixedBill g ≤ g.funds ∧
+      Serial.latency g ≤ g.deadline ∧
+        g.added ≤ Serial.budget g 0 ∧
+          q ≤
+            min ((Serial.budget g 0 - g.added) / g.perGain)
+              ((g.funds - Serial.fixedBill g) / (g.infoPrice * Serial.latency g))
+Sustain.limited : Serial.Rig
+Sustain.fastRig : Serial.Rig
+Sustain.adaptiveLimit (q H : Nat) : Running.deployed Sustain.limited q H false ↔ q ≤ 5
+Sustain.staticLimit (q : Nat) : Coupling.unlimitedFixed Sustain.limited q ↔ q ≤ 3
+Sustain.faster (q H : Nat) : Running.deployed Sustain.fastRig q H false ↔ q ≤ 7
+Sustain.operating (H : Nat) :
+  Lifetime.region (Factory.plant 5 false) (Running.terms Sustain.limited) 5 H ∧
+    ¬Lifetime.region (Factory.plant 6 false) (Running.terms Sustain.limited) 6 H ∧
+      ¬Running.deployed Sustain.limited 5 H true
+Sustain.examplePath :
+  ∃ p,
+    Rights.respects (Factory.plant 5 false) (Running.terms Sustain.limited).rights p ∧
+      ∃ f,
+        HistoryLaw.Here (Factory.plant 5 false) p (f 0) ∧
+          ∀ (i : Nat), 5 * i ≤ (Running.terms Sustain.limited).value (f i).real
+StressCases.masked (site offline q : Nat) : Bool
+StressCases.persistent (k s : Nat) : ¬∃ t, ProbeTree.exact (fun x q => StressCases.masked s s q) 0 (fun x => 0) t
+StressCases.late (changed : Bool) : Reality.Plant Unit (Bool × Bool) Bool Bool Bool
+StressCases.race : Reality.Safe (StressCases.late false) id () ∧ ¬∃ p, Reality.Safe (StressCases.late true) p ()
+StressCases.inert : Reality.Plant Unit Nat Unit Unit Unit
+StressCases.nonGrowth :
+  Reality.Safe StressCases.inert id () ∧
+    Reality.Live StressCases.inert id () ∧
+      (∀ (i : Nat), Reality.Reach StressCases.inert id () i) ∧ ∃ value, ∀ (i : Nat), value (i + 1) = value i
+StressCases.burn (w i : Nat) : Nat
+StressCases.paid (w : Nat) : Nat → Nat
+StressCases.totals (w i : Nat) : StressCases.paid w i = min w i
+StressCases.uniformFails :
+  (∀ (w : Nat), ∃ H, ∀ (t : Nat), StressCases.paid w t ≤ H) ∧ ¬∃ H, ∀ (w t : Nat), StressCases.paid w t ≤ H
+StressCases.thresholdGap (H : Nat) :
+  Running.deployed Sustain.limited 5 H false ∧
+    ¬Coupling.unlimitedFixed Sustain.limited 5 ∧
+      Running.deployed Sustain.fastRig 7 H false ∧ ¬Running.deployed Sustain.fastRig 8 H false

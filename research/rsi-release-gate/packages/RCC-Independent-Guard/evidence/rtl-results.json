@@ -1,0 +1,58 @@
+{
+  "replayed": {
+    "safety": 13,
+    "lag_compensated": 15,
+    "productive": {
+      "drive": 0,
+      "drained": 1,
+      "pending_out": 0,
+      "live_out": 0,
+      "witness": 1
+    },
+    "short_wait": {
+      "drive": 0,
+      "drained": 1,
+      "pending_out": 1,
+      "live_out": 0,
+      "tail_bad": 1
+    },
+    "stale_reading": {
+      "drive": 0,
+      "drained": 1,
+      "pending_out": 0,
+      "live_out": 1,
+      "tail_bad": 1
+    },
+    "second_path": {
+      "drive": 0,
+      "drained": 0,
+      "pending_out": 0,
+      "live_out": 1,
+      "late_bad": 1
+    },
+    "two_blind": {
+      "drive": 0,
+      "drained": 1,
+      "pending_out": 0,
+      "live_out": 1,
+      "tail_bad": 1
+    },
+    "self_renewal": {
+      "drive": 1,
+      "drained": 0,
+      "pending_out": 0,
+      "live_out": 0,
+      "ttl_bad": 1
+    }
+  },
+  "table_sha256": "107181725cabeb0dd8398ef4d8a1d0efccdccbd2a1193ce696632135af918d55",
+  "state_input_pairs": 65536,
+  "dffs": 8,
+  "cells": {
+    "$_NOT_": 15,
+    "$_OR_": 9,
+    "$_XOR_": 3,
+    "$_AND_": 26,
+    "$_MUX_": 24
+  }
+}

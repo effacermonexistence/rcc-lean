@@ -1,0 +1,36 @@
+Reject.lean:4:38: error: tactic 'decide' proved that the proposition
+  1 + 1 + 1 ≤ K 3 4 4 mixed
+is false
+Reject.lean:5:36: error: tactic 'decide' proved that the proposition
+  K 3 4 5 mixed ≤ 1 + 1
+is false
+Reject.lean:6:48: error: tactic 'decide' proved that the proposition
+  1 + 1 + 1 ≤ K 2 4 9000 fun x => 0
+is false
+Reject.lean:7:42: error: tactic 'decide' proved that the proposition
+  (hidden 4).latent 3 = false
+is false
+Reject.lean:8:40: error: tactic 'decide' proved that the proposition
+  (hidden 4).quiet 4 = true
+is false
+Reject.lean:9:51: error: tactic 'decide' proved that the proposition
+  drive (State.active 3) (input 117) = true
+is false
+Reject.lean:10:52: error: tactic 'decide' proved that the proposition
+  drive (State.active 3) (input 119) = false
+is false
+Reject.lean:11:69: error: tactic 'decide' proved that the proposition
+  step 4 (State.retired 4 true) (input 128) = State.retired 4 true
+is false
+Reject.lean:12:63: error: tactic 'decide' proved that the proposition
+  Triplet.vote (Triplet.lagWitness.feed 4) = false
+is false
+Reject.lean:13:62: error: tactic 'decide' proved that the proposition
+  Triplet.vote (Triplet.lagWitness.feed 5) = true
+is false
+Reject.lean:14:88: error: tactic 'decide' proved that the proposition
+  Triplet.controller 4 (fun x => input 0) 4 Triplet.lagWitness.feed = false
+is false
+Reject.lean:15:87: error: tactic 'decide' proved that the proposition
+  Triplet.controller 5 (fun x => input 0) 4 Triplet.lagWitness.feed = true
+is false

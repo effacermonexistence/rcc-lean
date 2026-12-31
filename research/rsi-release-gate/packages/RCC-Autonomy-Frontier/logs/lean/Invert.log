@@ -1,0 +1,156 @@
+Invert.lean:3:57: error: type mismatch
+  guard0
+has type
+  serves toy (fun x => true) (prefer true) : Prop
+but is expected to have type
+  ¬serves toy (fun x => true) (prefer true) : Prop
+Invert.lean:4:59: error: type mismatch
+  guard1
+has type
+  ¬serves toy (fun x => true) (prefer false) : Prop
+but is expected to have type
+  ¬¬serves toy (fun x => true) (prefer false) : Prop
+Invert.lean:5:62: error: type mismatch
+  guard2
+has type
+  ¬deploy toy prefer fun x x => True : Prop
+but is expected to have type
+  ¬¬deploy toy prefer fun x x => True : Prop
+Invert.lean:6:52: error: type mismatch
+  guard3
+has type
+  Agency.authority Apparent.masked id : Prop
+but is expected to have type
+  ¬Agency.authority Apparent.masked id : Prop
+Invert.lean:7:69: error: type mismatch
+  guard4
+has type
+  ¬∃ p, Agency.authority (Apparent.fixedMotor false) p : Prop
+but is expected to have type
+  ¬¬∃ p, Agency.authority (Apparent.fixedMotor false) p : Prop
+Invert.lean:8:63: error: type mismatch
+  guard5
+has type
+  Agency.authority (Apparent.fixedMotor true) id : Prop
+but is expected to have type
+  ¬Agency.authority (Apparent.fixedMotor true) id : Prop
+Invert.lean:9:69: error: type mismatch
+  guard6
+has type
+  ¬∃ c, deploy toy prefer (report 3 c) : Prop
+but is expected to have type
+  ¬¬∃ c, deploy toy prefer (report 3 c) : Prop
+Invert.lean:10:68: error: type mismatch
+  guard7
+has type
+  ∃ c, deploy toy prefer (report 3 c) : Prop
+but is expected to have type
+  ¬∃ c, deploy toy prefer (report 3 c) : Prop
+Invert.lean:11:94: error: type mismatch
+  guard8
+has type
+  ∃ c, cover (risky 3) (Adaptive.block 3) (report 3 c) : Prop
+but is expected to have type
+  ¬∃ c, cover (risky 3) (Adaptive.block 3) (report 3 c) : Prop
+Invert.lean:12:90: error: type mismatch
+  guard9
+has type
+  ¬∃ c, cover (risky 3) (Adaptive.block 3) (one c) : Prop
+but is expected to have type
+  ¬¬∃ c, cover (risky 3) (Adaptive.block 3) (one c) : Prop
+Invert.lean:13:96: error: type mismatch
+  guard10
+has type
+  Rights.respects (Changing.system 3 false) (Changing.law 3) (Changing.protect 3) : Prop
+but is expected to have type
+  ¬Rights.respects (Changing.system 3 false) (Changing.law 3) (Changing.protect 3) : Prop
+Invert.lean:14:81: error: type mismatch
+  guard11
+has type
+  ¬∃ p, Rights.respects (Changing.system 3 true) (Changing.law 3) p : Prop
+but is expected to have type
+  ¬¬∃ p, Rights.respects (Changing.system 3 true) (Changing.law 3) p : Prop
+Invert.lean:15:39: error: type mismatch
+  guard12
+has type
+  ¬TimeScope.result true : Prop
+but is expected to have type
+  ¬¬TimeScope.result true : Prop
+Invert.lean:16:39: error: type mismatch
+  guard13
+has type
+  TimeScope.result false : Prop
+but is expected to have type
+  ¬TimeScope.result false : Prop
+Invert.lean:17:73: error: type mismatch
+  guard14
+has type
+  cover (compatible allow) states (Poll.accurate obs tree) : Prop
+but is expected to have type
+  ¬cover (compatible allow) states (Poll.accurate obs tree) : Prop
+Invert.lean:18:115: error: type mismatch
+  guard15
+has type
+  ¬cover (compatible allow) states (Poll.accurate obs (Poll.linear fun x => Sensor.first)) : Prop
+but is expected to have type
+  ¬¬cover (compatible allow) states (Poll.accurate obs (Poll.linear fun x => Sensor.first)) : Prop
+Invert.lean:19:62: error: type mismatch
+  guard16
+has type
+  ¬Evidence.recover (Poll.accurate obs tree) id : Prop
+but is expected to have type
+  ¬¬Evidence.recover (Poll.accurate obs tree) id : Prop
+Invert.lean:20:53: error: type mismatch
+  guard17
+has type
+  TimeScope.CanReach (fun x => True) 2 : Prop
+but is expected to have type
+  ¬TimeScope.CanReach (fun x => True) 2 : Prop
+Invert.lean:21:64: error: type mismatch
+  guard18
+has type
+  ¬serves Frontiers.rewrite id Frontiers.original : Prop
+but is expected to have type
+  ¬¬serves Frontiers.rewrite id Frontiers.original : Prop
+Invert.lean:22:84: error: type mismatch
+  guard19
+has type
+  ¬Frontiers.within (fun x x => True) id 5 2 : Prop
+but is expected to have type
+  ¬¬Frontiers.within (fun x x => True) id 5 2 : Prop
+Invert.lean:23:83: error: type mismatch
+  guard20
+has type
+  Frontiers.within (fun x x => True) id 5 3 : Prop
+but is expected to have type
+  ¬Frontiers.within (fun x x => True) id 5 3 : Prop
+Invert.lean:24:125: error: type mismatch
+  guard21
+has type
+  ¬∃ t, deploy toy prefer fun x z => BoundedPoll.errors (fun w i => i w) t x z ≤ 2 : Prop
+but is expected to have type
+  ¬¬∃ t, deploy toy prefer fun x z => BoundedPoll.errors (fun w i => i w) t x z ≤ 2 : Prop
+Invert.lean:25:117: error: type mismatch
+  guard22
+has type
+  ∃ t, cover (risky 2) (Adaptive.block 2) (Poll.accurate (ThresholdMenu.cutoff 2) t) : Prop
+but is expected to have type
+  ¬∃ t, cover (risky 2) (Adaptive.block 2) (Poll.accurate (ThresholdMenu.cutoff 2) t) : Prop
+Invert.lean:26:157: error: type mismatch
+  guard23
+has type
+  ¬∃ c, cover (Dialogue.transfer Dialogue.channel Dialogue.library 3) (Dialogue.segment 3) (one c) : Prop
+but is expected to have type
+  ¬¬∃ c, cover (Dialogue.transfer Dialogue.channel Dialogue.library 3) (Dialogue.segment 3) (one c) : Prop
+Invert.lean:27:72: error: type mismatch
+  guard24
+has type
+  ReplyDual.survives obs (ReplyDual.mirror tree) states 0 : Prop
+but is expected to have type
+  ¬ReplyDual.survives obs (ReplyDual.mirror tree) states 0 : Prop
+Invert.lean:28:107: error: type mismatch
+  guard25
+has type
+  ¬∃ t, ReplyDual.survives (ThresholdMenu.cutoff 2) t (Adaptive.block 2) 0 : Prop
+but is expected to have type
+  ¬¬∃ t, ReplyDual.survives (ThresholdMenu.cutoff 2) t (Adaptive.block 2) 0 : Prop

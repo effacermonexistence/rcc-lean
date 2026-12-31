@@ -1,0 +1,7 @@
+python3 -B verify.py
+All frozen files match: 172
+pins OK; Autonomy git blobs: 22; Five-Rate: 103; shared modules: ['Moving.lean', 'Unbounded.lean']
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Original replay matches except host line
+Audit OK: {'common': {'explicit': 28, 'theorems': 8, 'no_axioms': 22, 'theorems_no_axioms': 2}, 'other-frontier': {'explicit': 1390, 'theorems': 736, 'no_axioms': 707, 'theorems_no_axioms': 113}, 'prior-Core': {'explicit': 14, 'theorems': 4, 'no_axioms': 13, 'theorems_no_axioms': 3}, 'Autonomy': {'explicit': 71, 'theorems': 31, 'no_axioms': 59, 'theorems_no_axioms': 19}, 'new': {'explicit': 197, 'theorems': 108, 'no_axioms': 94, 'theorems_no_axioms': 21}, 'union': {'explicit': 1700, 'theorems': 887, 'no_axioms': 895, 'theorems_no_axioms': 158}, 'compiled': 125, 'old_index_matches': 1418, 'autonomy_controls': 5, 'new_controls': 26, 'unapproved_axiom_uses': 0}
+PASS: original, combined build, types, declared axioms, controls and finite comparisons

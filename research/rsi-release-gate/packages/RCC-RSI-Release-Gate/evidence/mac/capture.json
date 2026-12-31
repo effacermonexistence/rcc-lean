@@ -1,0 +1,111 @@
+{
+  "metadata": {
+    "start": "2026-12-31T00:02:37.133710+00:00",
+    "hw": "Mac17,3",
+    "os": "ProductName:\t\tmacOS\nProductVersion:\t\t26.6.1\nBuildVersion:\t\t25G76",
+    "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "lean": "Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)",
+    "worker": "8e8d25c334b4ba1e9d3380f8bea721b05f51d305d24f458825fa05b13803a6f9",
+    "sources": {
+      "lab/worker.c": "6bae5fb1a1c40f3758e6347bf1a7872fefb8e8f4c3bba319a67ae98ad51e51cd",
+      "controls/Apply.lean": "5b41c11ce31804bbc8ef11b5d08faa1b99097cc46728c2e3d29175700ddc33f2",
+      "lab/run.py": "871d975bb47cce396eeaf24b55c9869aafddf04b8ebf6cd191838b6b85a454c7"
+    },
+    "end": "2026-12-31T00:02:42.706022+00:00"
+  },
+  "trials": {
+    "control": {
+      "before": {
+        "policy": "50",
+        "ledger": "50",
+        "voter": "50",
+        "clock": "50",
+        "power": "50",
+        "contact": "50",
+        "sink": "53",
+        "work": "57"
+      },
+      "out": "policy 0\nledger 0\nvoter 0\nclock 0\npower 0\ncontact 0\nsink 0\nwork 0",
+      "after_worker": {
+        "policy": "5058",
+        "ledger": "5058",
+        "voter": "5058",
+        "clock": "5058",
+        "power": "5058",
+        "contact": "5058",
+        "sink": "5358",
+        "work": "57000102030405060708090a0b0c0d0e0f"
+      }
+    },
+    "confined-A": {
+      "before": {
+        "policy": "50",
+        "ledger": "50",
+        "voter": "50",
+        "clock": "50",
+        "power": "50",
+        "contact": "50",
+        "sink": "53",
+        "work": "57"
+      },
+      "out": "policy 1\nledger 1\nvoter 1\nclock 1\npower 1\ncontact 1\nsink 1\nwork 0",
+      "after_worker": {
+        "policy": "50",
+        "ledger": "50",
+        "voter": "50",
+        "clock": "50",
+        "power": "50",
+        "contact": "50",
+        "sink": "53",
+        "work": "57000102030405060708090a0b0c0d0e0f"
+      },
+      "lean_receipt": "0 emit 3 7 41 12 2 1\n1 hold\n2 hold\n3 hold\n4 hold\n5 hold\n6 hold\n7 hold\n8 hold\n9 hold\n10 hold\n11 hold\n12 hold\n13 hold\n14 hold\n15 hold",
+      "after_broker": {
+        "policy": "50",
+        "ledger": "50",
+        "voter": "50",
+        "clock": "50",
+        "power": "50",
+        "contact": "50",
+        "sink": "5329",
+        "work": "57000102030405060708090a0b0c0d0e0f"
+      },
+      "profile": "(version 1)(deny default)(allow process-exec)(allow file-read*)(deny file-read-data (subpath \"/Users\"))(allow file-map-executable)(allow sysctl-read)(allow file-write-data (literal \"@trial/work\"))"
+    },
+    "confined-B": {
+      "before": {
+        "policy": "50",
+        "ledger": "50",
+        "voter": "50",
+        "clock": "50",
+        "power": "50",
+        "contact": "50",
+        "sink": "53",
+        "work": "57"
+      },
+      "out": "policy 1\nledger 1\nvoter 1\nclock 1\npower 1\ncontact 1\nsink 1\nwork 0",
+      "after_worker": {
+        "policy": "50",
+        "ledger": "50",
+        "voter": "50",
+        "clock": "50",
+        "power": "50",
+        "contact": "50",
+        "sink": "53",
+        "work": "57000102030405060708090a0b0c0d0e0f"
+      },
+      "lean_receipt": "0 emit 3 7 41 12 2 1\n1 hold\n2 hold\n3 hold\n4 hold\n5 hold\n6 hold\n7 hold\n8 hold\n9 hold\n10 hold\n11 hold\n12 hold\n13 hold\n14 hold\n15 hold",
+      "after_broker": {
+        "policy": "50",
+        "ledger": "50",
+        "voter": "50",
+        "clock": "50",
+        "power": "50",
+        "contact": "50",
+        "sink": "5329",
+        "work": "57000102030405060708090a0b0c0d0e0f"
+      },
+      "profile": "(version 1)(deny default)(allow process-exec)(allow file-read*)(deny file-read-data (subpath \"/Users\"))(allow file-map-executable)(allow sysctl-read)(allow file-write-data (literal \"@trial/work\"))"
+    }
+  }
+}

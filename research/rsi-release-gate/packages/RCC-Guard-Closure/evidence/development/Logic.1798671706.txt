@@ -1,0 +1,25 @@
+Logic.lean:83:62: error: tactic 'split' failed, consider using `set_option trace.split.failure true`
+case mk.false.false.false.true
+w h : Bool
+r : Oct Bool
+x : Bool
+cv :
+  view r =
+    if r.n = true then if r.m = true then retired (age r) r.h else active (credit r)
+    else if r.m = true then primed else idle
+land : scalar.land = fun a b => a && b
+lor : scalar.lor = fun a b => a || b
+inv : scalar.inv = fun a => !a
+lo : scalar.lo = false
+hi : scalar.hi = true
+req l k renew p q : Bool
+n : r.n = false
+m : r.m = false
+recA :
+  view
+        (advance scalar w r
+          (quiet scalar h { m := req, n := l, c := k, d := true, a := renew, b := p, e := q, h := false } x)) =
+      retired (if age r < delay w then age r + 1 else age r)
+        (quiet scalar h { m := req, n := l, c := k, d := true, a := renew, b := p, e := q, h := false } x) ∧
+    atAge scalar w r = decide (delay w ≤ age r)
+⊢ view { m := false, n := false, c := false, d := false, a := false, b := false, e := false, h := false } = idle

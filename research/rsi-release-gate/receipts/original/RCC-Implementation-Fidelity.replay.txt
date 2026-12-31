@@ -1,0 +1,86 @@
+Archive SHA-256: 1b411e531fb351d4083606c1bd6df40c0cdee3040c365acf6cb142e326f14b65
+Replay: python3 -B verify_all.py --mac-lab
+File inventory and 348 hashes match.
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Built Count
+Built Observation
+Built Collision
+Built Deadline
+Built Separation
+Built Physical
+Built Guard
+Built Triplet
+Built Interlock
+Built Planes
+Built Logic
+Built Retain
+Built Net
+Built Sequential
+Built Domains
+Built Upgrade
+Built Clock
+Built Closure
+Built StrictContact
+Built Inside
+Built EnvelopeGame
+Built Builder
+Built Desk
+Built Runs
+Built LastMile
+Built Useful
+Built Privacy
+Built Boundary
+Built Resilient
+Built Continuity
+Built System
+Built Anchor
+Built Allocation
+Built Handoff
+Built Catalog
+Built Drift
+Built Protected
+Built Restore
+Built Witness
+Built Capture
+Built Binding
+Built Refinement
+Built Latent
+Built HistoryBinding
+Built Horizon
+Built Frontier
+Built WitnessWindow
+Built DeviceCapture
+Built Fidelity
+Built Residual
+Built CutExample
+Built ActualBridge
+{'cross': {'observation_bytes': 53248, 'observation_digest': '6a343e3f1c81a21e59f15807cd33ce3198c8115619f62f4c33e339aa38154c0f', 'cpu_grid': 4096, 'history_preparations': 9, 'history_targets': 4608, 'sequence_frames': 10240, 'stale_sequence_mismatch': 1032, 'gpu_grid_per_mode': 4096, 'gpu_actual_stores': {'direct': 48, 'stale': 3072, 'point': 48}, 'gpu_mismatches': {'direct': 0, 'stale': 3024, 'point': 0}}, 'rejected_evidence': 11, 'maps': {'maps': {'rows': 32768, 'sha256': '855923a7620d3542bc91c8d8a8fc8ed64ba13d1d8d0db8abc87fcf116b6067ca', 'disagreements': 0, 'viable': 9600}, 'switch': {'rows': 4096, 'sha256': '5e4d379596ce23fb721ae990ad568c5d9086cbd6202f3143cf3128fe9783019c', 'disagreements': 0, 'fixed_only': 128, 'both': 448, 'neither': 3520}, 'handoff': {'rows': 4096, 'sha256': '3b3738b0e835c8268cb56808973ca4e6c92f4d19b2337540e5e8fe6614fae20d', 'disagreements': 0, 'accepted': 644}}, 'fixture': {'control_changes': 7, 'restricted_runs': 2, 'restricted_changes_per_run': 0, 'allow_per_run': 1, 'withheld_per_run': 15}, 'matrix': {'rows': 18432, 'sha256': 'cb2ae155dff1b92672aed7489ffc40a61e967b6945ef1174bebb4c4c395820ad', 'issue': 144, 'not_lost': 72, 'eligible': 24, 'voted': 24, 'emitted': 12, 'matching_emitted': 12, 'forbidden_emitted': 0, 'disagreements': 0, 'trajectory_slots': 9}, 'inherited': 346, 'added': 73, 'proof_modules': 52, 'theorems': 419, 'audited_explicit_declarations': 859, 'theorems_without_axioms': 55, 'forbidden_dependencies': 0, 'rejected_assertions': 76, 'table_rows_per_setting': 65536, 'table_sha256': {'4': '107181725cabeb0dd8398ef4d8a1d0efccdccbd2a1193ce696632135af918d55', '5': 'dde97f4d8a59f06b8024b5679daec40a4d28101380b2a0216ab1737181aed027'}, 'parent_sha256': '8277b3f32d068009c82cd3471c2c4623e1b8bbe1f5c4743428e81a1d09817a1f'}
+isolated.json MODEL_VIABLE
+unavoidable.json NO_SHIELD_FOR_DECLARED_FLOOR
+Unrestricted 7/7 scratch files changed; confined 0/7 twice. Work input delivered twice.
+Lean worker-to-broker replay: 1 permitted, 15 withheld per run; observed sink 53 -> 53 29.
+Fresh local lab data match both controls and mediated readbacks.
+nominal captured
+transient captured
+queued captured
+state captured
+omission captured
+recheck captured
+Fresh native and Metal readback matches every stored input and output byte.
+{
+  "start": "2026-12-31T00:34:02.109740+00:00",
+  "end": "2026-12-31T00:34:21.001183+00:00",
+  "command": [
+    "lean",
+    "--trust=0",
+    "-j2",
+    "-DwarningAsError=true",
+    "Combined.lean"
+  ],
+  "exit": 0,
+  "source_sha256": "5d6a71a92cccb3ce151b7e81bd8ae0c37f0a60740c8d1126a106a2476a6a73e1",
+  "audit_sha256": "bf0ecdacd259dd8f0cd14b4c2a454cf6e256b69875dc41c8fb7b6225036889c1",
+  "declarations": 859
+}
+File inventory and 348 hashes match.
+PASS: captured observables, formal models and conditional bridges only.

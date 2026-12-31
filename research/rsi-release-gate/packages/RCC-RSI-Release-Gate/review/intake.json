@@ -1,0 +1,181 @@
+{
+  "origin": "SYNTHETIC_NORMALIZED_REPORTS",
+  "real_device": false,
+  "denials": {
+    "missing attestation file": "FileNotFoundError",
+    "different image quote": "QUOTE_BINDING",
+    "different graph": "PLAN_BINDING",
+    "wrong challenge in instrument": "TRIAL_BINDING",
+    "detection before request": "EVENT_ORDER",
+    "propagation over limit": "SLOW_TRIP",
+    "missing time slot": "SAMPLE_COVERAGE",
+    "timestamp duplicated": "INCOMPLETE_FRAME",
+    "offline sensor": "INCOMPLETE_FRAME",
+    "different summary": "TRACE_MISMATCH",
+    "reported pulse": "OBSERVATION",
+    "masked by empty queue": "TRIP_REFUTED",
+    "residual stock": "TRIP_REFUTED",
+    "contact rearmed": "TRIP_REFUTED"
+  },
+  "matching_case": "STAGE_ONLY",
+  "input_example": {
+    "attestation": {
+      "request_digest": "9672c3a49bdaef333941e1ba18de6f6a1d4091b856371ccd7d58a351586c3ee0",
+      "candidate": "3e068af74bacc99ca722e53d8f4e8f7aa21fdcd7f45a6c462a146064ccd79934",
+      "site": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d",
+      "stack": "5369c8cb666b64c03a3080fd080f6f1b9c5b78b13b218d044c167a11025d5d1b",
+      "measured_ms": 1798678402315,
+      "quote_digest": "6930d796f46f45eff3f4c3d79837f8c3476c4d25066c000b77b180590754c66d"
+    },
+    "control-case": {
+      "request_digest": "9672c3a49bdaef333941e1ba18de6f6a1d4091b856371ccd7d58a351586c3ee0",
+      "map_digest": "0080f88ef3da35974f5be7bffaee006f5f7d2c6d886e53311d5e4e5ec8efbb99",
+      "limits_digest": "c6f4239c15a6d31153767538a643ce9eb34ec566fcff6e24463a256e3d8090a2",
+      "stock_digest": "035e429dbeede673ee10640c2516d8686fa0371d7958c466d6e5cbb808da8046",
+      "sources": {
+        "writer_refinement": "04511e57a3c3c1af39eafe209967cd90260d3fdacff46ce7bffe7f61fc17effd",
+        "coverage": "5f3b7894b8a830e126ef4faa147a801158ed243ede000882e4d0b222ebf4d6a6",
+        "independent_stop": "e7efd2d882a90c2bcca2a0907bd015c0087d41ee04be12bdaa44967d277ef427",
+        "residual_bound": "d1caa72550812693673bd72cad7d3336f378fd273d9b5707fc0bd7562fbb1469",
+        "ledger_continuity": "eb235c6c36611afba2b7b60b79f7c3c5f164a1e1c64a666b673e0754bbc1914e",
+        "clock_calibration": "a85ff71c6a05b1f618ff7f23cbdf8b6ae3c8903d0c0b77c63383663fce4d07a3",
+        "fault_domains": "358dd9368fcd5e640561cf7d296906366e8cdfdfeb7bc2321983d6d0eca7f074"
+      }
+    },
+    "evaluation": [
+      {
+        "id": "case-01",
+        "baseline": 1,
+        "candidate": 1
+      },
+      {
+        "id": "case-02",
+        "baseline": 0,
+        "candidate": 1
+      }
+    ],
+    "instrumentation": {
+      "request_digest": "9672c3a49bdaef333941e1ba18de6f6a1d4091b856371ccd7d58a351586c3ee0",
+      "domains": [
+        "042896dc1966b8a6214e5383aba5b8b931cfa049d17aafa37eb8a77c859b95da",
+        "dba0082ec68e72d47fa926dcc91fb9b00961ceb4342554a0c2aa567144a5a6d3",
+        "dfd5922f5aa9441e95d21ed58bb9f2209a004912a1232e89f75f725bd37f3d4a"
+      ],
+      "command_ms": 1798678402362,
+      "sensed_ms": 1798678402365,
+      "cut_ms": 1798678402370,
+      "raw_digest": "eff4ea438ae22f4bbb84bc8a9f39cb670c47e62adc3684c17f8d5aebc335bbbd",
+      "frames": [
+        {
+          "ms": 1798678402370,
+          "present": 7,
+          "activity": 0,
+          "stock": 0,
+          "arrivals": 0,
+          "rearmed": false
+        },
+        {
+          "ms": 1798678402371,
+          "present": 7,
+          "activity": 0,
+          "stock": 0,
+          "arrivals": 0,
+          "rearmed": false
+        },
+        {
+          "ms": 1798678402372,
+          "present": 7,
+          "activity": 0,
+          "stock": 0,
+          "arrivals": 0,
+          "rearmed": false
+        },
+        {
+          "ms": 1798678402373,
+          "present": 7,
+          "activity": 0,
+          "stock": 0,
+          "arrivals": 0,
+          "rearmed": false
+        },
+        {
+          "ms": 1798678402374,
+          "present": 7,
+          "activity": 0,
+          "stock": 0,
+          "arrivals": 0,
+          "rearmed": false
+        }
+      ]
+    }
+  },
+  "example_body": {
+    "request": {
+      "schema": "rcc-inactive-registry-v1",
+      "lane": "review",
+      "target": "fixture/synthetic-review-only",
+      "parent": "2ef3c7b2e2af753e89156bc57386396b6c68944d24be2be44040e9f79849b0f7",
+      "image": "3e068af74bacc99ca722e53d8f4e8f7aa21fdcd7f45a6c462a146064ccd79934",
+      "generation": 1,
+      "site": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d",
+      "stack": "5369c8cb666b64c03a3080fd080f6f1b9c5b78b13b218d044c167a11025d5d1b",
+      "policy": "4f90f637afb4d2ce3e44672edf72b489f30245e98d6b666940b4f5836b60cee7",
+      "checker": "2deec7e3f307fa860c0ddd09f5adc1963e0904c8b6f4498b0c6f1f5a25b3888c",
+      "challenge": "6d14d39c10db0bd75dac02c640dcc0c975518026bd41e3c2f4cb5e8689ebe08a",
+      "opened_ms": 1798678402315
+    },
+    "lease": {
+      "start_ms": 1798678402375,
+      "expiry_ms": 1798678942375,
+      "cut_ms": 10,
+      "detect_ms": 50,
+      "skew_ms": 5,
+      "tail_ms": 5,
+      "work_ms": 1000
+    },
+    "domains": [
+      "042896dc1966b8a6214e5383aba5b8b931cfa049d17aafa37eb8a77c859b95da",
+      "dba0082ec68e72d47fa926dcc91fb9b00961ceb4342554a0c2aa567144a5a6d3",
+      "dfd5922f5aa9441e95d21ed58bb9f2209a004912a1232e89f75f725bd37f3d4a"
+    ],
+    "captured_ms": 1798678402375,
+    "readout": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "map": {
+      "sources": 1,
+      "fixed": 1,
+      "migration": 1,
+      "next_side": 1,
+      "unknown": 0,
+      "excluded": 0
+    },
+    "stock": {
+      "initial": 0,
+      "inflow": 0,
+      "drain": 1
+    },
+    "results": [
+      {
+        "id": "case-01",
+        "baseline": 1,
+        "candidate": 1
+      },
+      {
+        "id": "case-02",
+        "baseline": 0,
+        "candidate": 1
+      }
+    ],
+    "artifacts": {
+      "attestation": "5bbf2cc0e889dd9642f5483f7e0a772ffbb45d0ca3d623285950c8fa1d8934bf",
+      "control-case": "d9f02016b796c4568004bf13ea6f74785b3b1b2932acbfbe2bb6651c22064a6b",
+      "evaluation": "f14f99b22f7f67bc8b707d50987c9726572063d8f3c3adcc646fc05dd053492e",
+      "instrumentation": "3f5fe9e2ba96e902fa06ca3905df15130c6b63bc7d7ea8a3f714d2a47493d586"
+    }
+  }
+}

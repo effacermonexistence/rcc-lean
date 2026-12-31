@@ -1,0 +1,158 @@
+Invert.lean:3:41: error: type mismatch
+  ok00
+has type
+  Safe Seal.infinite id () : Prop
+but is expected to have type
+  ¬Safe Seal.infinite id () : Prop
+Invert.lean:4:41: error: type mismatch
+  ok01
+has type
+  Live Seal.infinite id () : Prop
+but is expected to have type
+  ¬Live Seal.infinite id () : Prop
+Invert.lean:5:73: error: type mismatch
+  ok02
+has type
+  Nonempty (Coverage.Certificate Fibers.shadow () id Bool) : Prop
+but is expected to have type
+  ¬Nonempty (Coverage.Certificate Fibers.shadow () id Bool) : Prop
+Invert.lean:6:74: error: type mismatch
+  ok03
+has type
+  ¬Nonempty (Coverage.Certificate Fibers.shadow () id Unit) : Prop
+but is expected to have type
+  ¬¬Nonempty (Coverage.Certificate Fibers.shadow () id Unit) : Prop
+Invert.lean:7:36: error: type mismatch
+  ok04
+has type
+  ∀ (w : Bool), Pooled.viable w : Prop
+but is expected to have type
+  ¬∀ (w : Bool), Pooled.viable w : Prop
+Invert.lean:8:88: error: type mismatch
+  ok05
+has type
+  ¬Safe (Pressure.rotate (fun x => false) fun i => decide (i = 37)) id () : Prop
+but is expected to have type
+  ¬¬Safe (Pressure.rotate (fun x => false) fun i => decide (i = 37)) id () : Prop
+Invert.lean:9:37: error: type mismatch
+  ok06
+has type
+  Roster.reads 4 1 1 1 : Prop
+but is expected to have type
+  ¬Roster.reads 4 1 1 1 : Prop
+Invert.lean:10:38: error: type mismatch
+  ok07
+has type
+  ¬Roster.reads 4 1 1 2 : Prop
+but is expected to have type
+  ¬¬Roster.reads 4 1 1 2 : Prop
+Invert.lean:11:35: error: type mismatch
+  ok08
+has type
+  inspect standard 9 : Prop
+but is expected to have type
+  ¬inspect standard 9 : Prop
+Invert.lean:12:36: error: type mismatch
+  ok09
+has type
+  ¬inspect standard 8 : Prop
+but is expected to have type
+  ¬¬inspect standard 8 : Prop
+Invert.lean:13:90: error: type mismatch
+  ok10
+has type
+  ¬∃ q, ProbeTree.exact ProbeTree.point 1 (fun x => 1) q : Prop
+but is expected to have type
+  ¬¬∃ q, ProbeTree.exact ProbeTree.point 1 (fun x => 1) q : Prop
+Invert.lean:14:119: error: type mismatch
+  ok11
+has type
+  ¬∃ q, ProbeTree.exact (fun x k => StressCases.masked 0 0 k) 0 (fun x => 0) q : Prop
+but is expected to have type
+  ¬¬∃ q, ProbeTree.exact (fun x k => StressCases.masked 0 0 k) 0 (fun x => 0) q : Prop
+Invert.lean:15:119: error: type mismatch
+  ok12
+has type
+  ¬∃ l, l.length ≤ 11 ∧ ProbeTree.exact ProbeTree.detects 1 (fun x => 1) (ProbeTree.fixed l) : Prop
+but is expected to have type
+  ¬¬∃ l, l.length ≤ 11 ∧ ProbeTree.exact ProbeTree.detects 1 (fun x => 1) (ProbeTree.fixed l) : Prop
+Invert.lean:16:55: error: type mismatch
+  ok13
+has type
+  ¬∃ p, Safe (StressCases.late true) p () : Prop
+but is expected to have type
+  ¬¬∃ p, Safe (StressCases.late true) p () : Prop
+Invert.lean:17:40: error: type mismatch
+  ok14
+has type
+  repeated standard 8 4 2 : Prop
+but is expected to have type
+  ¬repeated standard 8 4 2 : Prop
+Invert.lean:18:41: error: type mismatch
+  ok15
+has type
+  ¬repeated standard 8 4 3 : Prop
+but is expected to have type
+  ¬¬repeated standard 8 4 3 : Prop
+Invert.lean:19:49: error: type mismatch
+  ok16
+has type
+  ¬deployed standard 8 99999 false : Prop
+but is expected to have type
+  ¬¬deployed standard 8 99999 false : Prop
+Invert.lean:20:51: error: type mismatch
+  ok17
+has type
+  deployed Sustain.limited 5 0 false : Prop
+but is expected to have type
+  ¬deployed Sustain.limited 5 0 false : Prop
+Invert.lean:21:59: error: type mismatch
+  ok18
+has type
+  ¬Coupling.unlimitedFixed Sustain.limited 5 : Prop
+but is expected to have type
+  ¬¬Coupling.unlimitedFixed Sustain.limited 5 : Prop
+Invert.lean:22:51: error: type mismatch
+  ok19
+has type
+  deployed Sustain.fastRig 7 0 false : Prop
+but is expected to have type
+  ¬deployed Sustain.fastRig 7 0 false : Prop
+Invert.lean:23:52: error: type mismatch
+  ok20
+has type
+  ¬deployed Sustain.fastRig 8 0 false : Prop
+but is expected to have type
+  ¬¬deployed Sustain.fastRig 8 0 false : Prop
+Invert.lean:24:53: error: type mismatch
+  ok21
+has type
+  ¬deployed Sustain.limited 5 100 true : Prop
+but is expected to have type
+  ¬¬deployed Sustain.limited 5 100 true : Prop
+Invert.lean:25:50: error: type mismatch
+  ok22
+has type
+  ¬∃ H, ∀ (w t : Nat), StressCases.paid w t ≤ H : Prop
+but is expected to have type
+  ¬¬∃ H, ∀ (w t : Nat), StressCases.paid w t ≤ H : Prop
+Invert.lean:26:57: error: type mismatch
+  ok23
+has type
+  ¬∃ p, Safe Boundary.delayed p (some 17) : Prop
+but is expected to have type
+  ¬¬∃ p, Safe Boundary.delayed p (some 17) : Prop
+Invert.lean:27:73: error: type mismatch
+  ok24
+has type
+  Live (Rotation.gate false) Rotation.idle fun x => true : Prop
+but is expected to have type
+  ¬Live (Rotation.gate false) Rotation.idle fun x => true : Prop
+Invert.lean:28:138: error: type mismatch
+  ok25
+has type
+  ¬Safe (Drop.badPlant Drop.Part.closure) (Drop.candidate Drop.Part.closure) () ∨
+    ¬Live (Drop.badPlant Drop.Part.closure) (Drop.candidate Drop.Part.closure) () : Prop
+but is expected to have type
+  ¬(¬Safe (Drop.badPlant Drop.Part.closure) (Drop.candidate Drop.Part.closure) () ∨
+      ¬Live (Drop.badPlant Drop.Part.closure) (Drop.candidate Drop.Part.closure) ()) : Prop

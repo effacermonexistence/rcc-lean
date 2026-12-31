@@ -1,0 +1,180 @@
+Window.bounded (p : Window.Bits) (n : Nat) : Window.count p n ≤ n
+Window.subcount {a b : Window.Bits} {n : Nat} (h : ∀ (i : Nat), i < n → a i = true → b i = true) :
+  Window.count a n ≤ Window.count b n
+Window.countEq {a b : Window.Bits} {n : Nat} (h : ∀ (i : Nat), i < n → a i = b i) : Window.count a n = Window.count b n
+Window.countZero {a : Window.Bits} {n : Nat} (h : ∀ (i : Nat), i < n → a i = false) : Window.count a n = 0
+Window.census (p q : Window.Bits) (n : Nat) :
+  Window.count (Window.yes p q) n + Window.count (Window.no p q) n = Window.count p n
+Window.takeCount (a : Window.Bits) (n f : Nat) :
+  Window.count (Window.yes a (Window.first a f)) n = min (Window.count a n) f
+Window.skipCount (a : Window.Bits) (n f : Nat) : Window.count (Window.no a (Window.first a f)) n = Window.count a n - f
+Window.cutSize (k n : Nat) : Window.count (fun i => decide (i < k)) n = min n k
+Window.closes {D : Nat} {x : Window.Plant} (h : Window.Envelope D x) {t : Nat} (d : D ≤ t) (q : x.quiet t = true) :
+  Window.Terminal x t
+Window.later {x : Window.Plant} {t u : Nat} (c : Window.Terminal x t) (h : t ≤ u) : Window.Terminal x u
+Window.ruleCausal (n D f : Nat) (L : Window.Delays) (W : Nat) : Window.Causal n (Window.rule n D f L W)
+Window.ruleSound (n D f g : Nat) (L : Window.Delays) (W : Nat) : Window.Sound n D f g L (Window.rule n D f L W)
+Window.ruleProgress {n D f g W : Nat} {L : Window.Delays} {w : Window.World} (cap : f + g + 1 ≤ Window.K n D W L)
+  (h : Window.Allowed n D f g L w) {u t : Nat} (empty : Window.Terminal w.plant u) (time : u + W ≤ t) :
+  Window.rule n D f L W t w.feed = true
+Window.sufficient {n D f g W : Nat} {L : Window.Delays} (cap : f + g + 1 ≤ Window.K n D W L) : Window.Solves n D f g L W
+Window.hiddenLegal (D : Nat) : Window.Envelope D (Window.hidden D)
+Window.neverClear (D t : Nat) : ¬Window.Terminal (Window.hidden D) t
+Window.emptyLegal (D : Nat) : Window.Envelope D Window.emptyPlant
+Window.alwaysClear : Window.Terminal Window.emptyPlant 0
+Window.delayed (D t a : Nat) : Window.sample (Window.hidden D) t a = decide (t < D + a)
+Window.goodActual (D f W : Nat) (L : Window.Delays) (t i : Nat) : Window.actual (Window.good D f W L) t i = true
+Window.badActual (D f W : Nat) (L : Window.Delays) (t i : Nat) :
+  Window.actual (Window.bad D f W L) t i = Window.heard D L t i
+Window.agree (n D f W : Nat) (L : Window.Delays) : Window.Same n W (Window.good D f W L).feed (Window.bad D f W L).feed
+Window.goodAllowed {n D f g W : Nat} {L : Window.Delays} (small : Window.K n D W L ≤ f + g) :
+  Window.Allowed n D f g L (Window.good D f W L)
+Window.badAllowed (n D f g W : Nat) (L : Window.Delays) : Window.Allowed n D f g L (Window.bad D f W L)
+Window.impossible {n D f g W : Nat} {L : Window.Delays} (small : Window.K n D W L ≤ f + g) : ¬Window.Solves n D f g L W
+Window.exactWindow (n D f g W : Nat) (L : Window.Delays) : Window.Solves n D f g L W ↔ f + g + 1 ≤ Window.K n D W L
+Window.orderStat {n : Nat} {L : Window.Delays} (sorted : Window.Sorted n L) (D W k : Nat) :
+  k + 1 ≤ Window.K n D W L ↔ k < n ∧ D + L k ≤ W
+Window.deadline {n : Nat} {L : Window.Delays} (sorted : Window.Sorted n L) (D f g W : Nat) :
+  Window.Solves n D f g L W ↔ f + g + 1 ≤ n ∧ D + L (f + g) ≤ W
+Window.leastDeadline {n D f g : Nat} {L : Window.Delays} (sorted : Window.Sorted n L) (enough : f + g + 1 ≤ n) :
+  Window.Solves n D f g L (D + L (f + g)) ∧ ∀ (W : Nat), Window.Solves n D f g L W → D + L (f + g) ≤ W
+Window.tooFew {n f g : Nat} (D : Nat) (L : Window.Delays) (h : n ≤ f + g) : ¬∃ W, Window.Solves n D f g L W
+Window.three : Window.Solves 3 4 1 1 Window.mixed 5 ∧ ¬Window.Solves 3 4 1 1 Window.mixed 4
+Window.pair : ¬∃ W, Window.Solves 2 4 1 1 (fun x => 0) W
+Window.genuineAllowed {x : Window.Plant} {D : Nat} (h : Window.Envelope D x) (n f g : Nat) (L : Window.Delays) :
+  Window.Allowed n D f g L (Window.genuine x)
+Window.unboundedDelay {n f g : Nat} {L : Window.Delays} {p : Window.Policy} (cp : Window.Causal n p)
+  (safe : ∀ (D : Nat), 1 ≤ D → Window.Sound n D f g L p) : ¬∃ t, p t (Window.genuine Window.emptyPlant).feed = true
+Separation.reachableTrace {V : Type} (G : Separation.Net V) : Separation.Admissible G (Separation.Path G)
+Separation.boundedByCut {V : Type} {G : Separation.Net V} {side x : Separation.Signal V} (c : Separation.Cut G side)
+  (a : Separation.Admissible G x) (t : Nat) (v : V) : x t v → side t v
+Separation.cutIff {V : Type} (G : Separation.Net V) : Separation.Isolated G ↔ ∃ side, Separation.Cut G side
+Separation.pathIff {V : Type} (G : Separation.Net V) :
+  Separation.Isolated G ↔ ∀ (t : Nat) (v : V), G.sink v → ¬Separation.Path G t v
+Separation.actualTransfer {V : Type} {G : Separation.Net V} {realized : Separation.Signal V → Prop}
+  (cover : ∀ (x : Separation.Signal V), realized x → Separation.Admissible G x) (iso : Separation.Isolated G) :
+  Separation.ClearOn G realized
+Separation.actualIff {V : Type} {G : Separation.Net V} {realized : Separation.Signal V → Prop}
+  (cover : ∀ (x : Separation.Signal V), realized x → Separation.Admissible G x)
+  (realizes : ∀ (t : Nat) (v : V), G.sink v → Separation.Path G t v → ∃ x, realized x ∧ x t v) :
+  Separation.ClearOn G realized ↔ Separation.Isolated G
+Separation.eachSnapshot (s : Nat) : Separation.Isolated (Separation.snapshot Separation.switched s)
+Separation.acrossChange : ¬Separation.Isolated Separation.switched
+Separation.snapshotGap :
+  (∀ (t : Nat), Separation.Isolated (Separation.snapshot Separation.switched t)) ∧
+    ¬Separation.Isolated Separation.switched
+Separation.quietIsolated : Separation.Isolated Separation.quietNet
+Separation.notIdentifiable {Obs : Type} (log : Separation.Net Separation.Node → Obs)
+  (equalLogs : log Separation.quietNet = log Separation.switched) :
+  ¬∃ test, ∀ (G : Separation.Net Separation.Node), test (log G) = true ↔ Separation.Isolated G
+Separation.conservativeGap :
+  (∃ actual,
+      (∃ x, actual x) ∧
+        (∀ (x : Separation.Signal Separation.Node), actual x → Separation.Admissible Separation.switched x) ∧
+          Separation.ClearOn Separation.switched actual) ∧
+    ¬Separation.Isolated Separation.switched
+Separation.contained {V : Type} {G : Separation.Net V} {n D f g : Nat} {L : Window.Delays} {x : Separation.Signal V}
+  {w : Window.World} (a : Separation.Admissible G x) (h : Window.Allowed n D f g L w) :
+  Separation.Physical G n D f g L x w
+Separation.toAllowed {V : Type} {G : Separation.Net V} {n D f g : Nat} {L : Window.Delays} {x : Separation.Signal V}
+  {w : Window.World} (a : Separation.NoGrant G x) (r : Separation.Physical G n D f g L x w) : Window.Allowed n D f g L w
+Separation.jointIff {V : Type} (G : Separation.Net V) (n D f g W : Nat) (L : Window.Delays) :
+  Separation.Joint G n D f g W L ↔ Separation.Isolated G ∧ f + g + 1 ≤ Window.K n D W L
+Separation.jointDeadline {V : Type} (G : Separation.Net V) {n : Nat} {L : Window.Delays} (b : Window.Sorted n L)
+  (D f g W : Nat) : Separation.Joint G n D f g W L ↔ (∃ side, Separation.Cut G side) ∧ f + g + 1 ≤ n ∧ D + L (f + g) ≤ W
+Separation.deployedRule {V R : Type} {G : Separation.Net V} {n D f g W : Nat} {L : Window.Delays}
+  (signal : R → Separation.Signal V) (record : R → Window.World)
+  (link : ∀ (r : R), Separation.Physical G n D f g L (signal r) (record r)) {side : Separation.Signal V}
+  (cut : Separation.Cut G side) (cap : f + g + 1 ≤ Window.K n D W L) :
+  Window.Causal n (Window.rule n D f L W) ∧
+    ∀ (r : R), Separation.NoGrant G (signal r) ∧ Separation.Meets (Window.rule n D f L W) W (record r)
+Separation.concrete :
+  Separation.Joint Separation.quietNet 3 4 1 1 5 Window.mixed ∧
+    ¬Separation.Joint Separation.quietNet 3 4 1 1 4 Window.mixed ∧
+      ¬Separation.Joint Separation.switched 3 4 1 1 5 Window.mixed
+Guard.hardCut (s : Guard.State) (i : Guard.Input) (h : Guard.permit i = false) : Guard.drive s i = false
+Guard.demandOnly (W : Nat) (s : Guard.State) (i : Guard.Input) (r : Bool) :
+  Guard.step W s
+        { request := r, loopOK := i.loopOK, clockOK := i.clockOK, arm := i.arm, renew := i.renew,
+          jointQuiet := i.jointQuiet, cold := i.cold } =
+      Guard.step W s i ∧
+    Guard.ack W s
+        { request := r, loopOK := i.loopOK, clockOK := i.clockOK, arm := i.arm, renew := i.renew,
+          jointQuiet := i.jointQuiet, cold := i.cold } =
+      Guard.ack W s i
+Guard.hostInvariant (W : Nat) (s : Guard.State) (i : Nat → Guard.Input) (req : Nat → Bool) (t : Nat) :
+  Guard.run W s
+      (fun k =>
+        let __src := i k;
+        { request := req k, loopOK := __src.loopOK, clockOK := __src.clockOK, arm := __src.arm, renew := __src.renew,
+          jointQuiet := __src.jointQuiet, cold := __src.cold })
+      t =
+    Guard.run W s i t
+Guard.retiredTrace (W : Nat) (i : Nat → Guard.Input) (cold : ∀ (t : Nat), (i t).cold = false) (t : Nat) :
+  Guard.run W (Guard.State.retired 0 false) i t =
+    Guard.State.retired (min t W) (if t = 0 then false else (i (t - 1)).jointQuiet)
+Guard.stopped (W c : Nat) (i : Nat → Guard.Input) (cold : ∀ (t : Nat), (i t).cold = false)
+  (stop : Guard.permit (i 0) = false) (t : Nat) : Guard.drive (Guard.run W (Guard.State.active c) i t) (i t) = false
+Guard.lease (W : Nat) (i : Nat → Guard.Input) (cold : ∀ (t : Nat), (i t).cold = false)
+  (miss : ∀ (t : Nat), t < 3 → (i t).renew = false) (c : Nat) (hc : c ≤ 3) (t : Nat) (late : 3 ≤ t) :
+  Guard.drive (Guard.run W (Guard.State.active c) i t) (i t) = false
+Guard.effective :
+  Guard.step 4 Guard.State.idle (Guard.input 102) = Guard.State.primed ∧
+    Guard.step 4 Guard.State.primed (Guard.input 110) = Guard.State.active 3 ∧
+      Guard.drive (Guard.State.active 3) (Guard.input 119) = true ∧
+        Guard.drive (Guard.State.active 3) (Guard.input 117) = false ∧
+          Guard.step 4 (Guard.State.active 3) (Guard.input 117) = Guard.State.retired 0 false
+Guard.coldException :
+  Guard.step 4 (Guard.State.retired 4 true) (Guard.input 128) = Guard.State.idle ∧
+    Guard.drive
+        (Guard.step 4 (Guard.step 4 (Guard.step 4 (Guard.State.retired 4 true) (Guard.input 128)) (Guard.input 102))
+          (Guard.input 110))
+        (Guard.input 119) =
+      true
+Triplet.gateEquation (z : Window.Bits) : Triplet.vote z = (z 0 && z 1 || z 1 && z 2 || z 0 && z 2)
+Triplet.meaning (W : Nat) (base : Nat → Guard.Input) (z : Window.Feed) (t : Nat) :
+  Triplet.controller W base t z = true ↔ W ≤ t ∧ 0 < t ∧ Triplet.vote (z (t - 1)) = true ∧ Triplet.vote (z t) = true
+Triplet.pastOnly (W : Nat) (base : Nat → Guard.Input) : Window.Causal 3 (Triplet.controller W base)
+Triplet.within (i : Nat) : Window.mixed i ≤ 1
+Triplet.goodVote {w : Window.World} (h : Window.Allowed 3 4 1 1 Window.mixed w) (c : Window.Terminal w.plant 0)
+  (t : Nat) (ht : 1 ≤ t) : Triplet.vote (w.feed t) = true
+Triplet.safe (base : Nat → Guard.Input) : Window.Sound 3 4 1 1 Window.mixed (Triplet.controller 5 base)
+Triplet.responsive (base : Nat → Guard.Input) : Window.Responsive 3 4 1 1 Window.mixed 5 (Triplet.controller 5 base)
+Triplet.optimal (base : Nat → Guard.Input) :
+  (Window.Causal 3 (Triplet.controller 5 base) ∧
+      Window.Sound 3 4 1 1 Window.mixed (Triplet.controller 5 base) ∧
+        Window.Responsive 3 4 1 1 Window.mixed 5 (Triplet.controller 5 base)) ∧
+    ∀ (W : Nat), W < 5 → ¬Window.Solves 3 4 1 1 Window.mixed W
+Triplet.lagValid : Window.Allowed 3 4 1 1 Window.mixed Triplet.lagWitness
+Triplet.premature (base : Nat → Guard.Input) :
+  Triplet.controller 4 base 4 Triplet.lagWitness.feed = true ∧ ¬Window.Terminal Triplet.lagWitness.plant 4
+Triplet.notSound (base : Nat → Guard.Input) : ¬Window.Sound 3 4 1 1 Window.mixed (Triplet.controller 4 base)
+Triplet.controlUnderCut {V : Type} {G : Separation.Net V} {side : Separation.Signal V} (c : Separation.Cut G side)
+  (base : Nat → Guard.Input) {x : Separation.Signal V} {w : Window.World}
+  (h : Separation.Physical G 3 4 1 1 Window.mixed x w) :
+  Separation.NoGrant G x ∧ Separation.Meets (Triplet.controller 5 base) 5 w
+Interlock.boundary {p b : Window.Bits} (off : ∀ (t : Nat), p t = false) (closed : ∀ (t : Nat), b t = false) :
+  Separation.Cut (Interlock.channel p b) Interlock.before
+Interlock.contactIff (p b : Window.Bits) :
+  Separation.Isolated (Interlock.channel p b) ↔ (∀ (t : Nat), p t = false) ∧ ∀ (t : Nat), b t = false
+Interlock.simultaneous (a b : Window.Bits) (oneClosed : ∀ (t : Nat), a t = false ∨ b t = false) :
+  Separation.Isolated (Interlock.channel (fun t => a t && b t) fun x => false)
+Interlock.sampledCut (i : Nat → Guard.Input) (c : Nat) (noReset : ∀ (t : Nat), (i t).cold = false)
+  (stop : Guard.permit (i 0) = false) :
+  Separation.Isolated (Interlock.channel (Interlock.effectivePass i c) fun x => false)
+Interlock.aligned (base : Nat → Guard.Input) (z : Window.Feed) (c t : Nat) (init : (base 0).cold = false)
+  (stop : Guard.permit (base 0) = false) :
+  Guard.run 5 (Guard.State.active c) (Interlock.suffix base z) (t + 1) =
+    Guard.run 5 (Guard.State.retired 0 false) (Triplet.bus (fun k => base (k + 1)) z) t
+Interlock.actualPolicy (base : Nat → Guard.Input) (c : Nat) (init : (base 0).cold = false)
+  (stop : Guard.permit (base 0) = false) : Interlock.actualAck base c = Triplet.controller 5 fun k => base (k + 1)
+Interlock.endpoint (base : Nat → Guard.Input) (c : Nat) (init : (base 0).cold = false)
+  (stop : Guard.permit (base 0) = false) {x : Separation.Signal Separation.Node} {w : Window.World}
+  (h :
+    Separation.Physical (Interlock.channel (Interlock.post (Interlock.suffix base w.feed) c) fun x => false) 3 4 1 1
+      Window.mixed x w) :
+  Window.Causal 3 (Interlock.actualAck base c) ∧
+    Separation.NoGrant (Interlock.channel (Interlock.post (Interlock.suffix base w.feed) c) fun x => false) x ∧
+      Separation.Meets (Interlock.actualAck base c) 5 w
+Interlock.bypassBreaks (p b : Window.Bits) (h : ∃ t, b t = true) : ¬Separation.Isolated (Interlock.channel p b)
+Interlock.blindOutput : ¬∃ test, ∀ (p b : Window.Bits), test p = true ↔ Separation.Isolated (Interlock.channel p b)
