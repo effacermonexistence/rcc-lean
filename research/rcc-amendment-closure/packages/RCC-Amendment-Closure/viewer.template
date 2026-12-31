@@ -1,0 +1,95 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>RCC · 누가 다음 승인 규칙을 정하는가?</title>
+<style>
+:root{color-scheme:dark;--paper:#100f12;--ink:#fff5f7;--dim:#c6b8bf;--line:#41353f;--p:#f89fbb;--good:#93dec9;--bad:#ffca89}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.58 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;word-break:keep-all}
+main{margin:auto;width:min(930px,92vw);padding:24px 0 44px}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{color:var(--p);font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.07em;padding-bottom:13px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(24px,4.5vw,38px);line-height:1.32;letter-spacing:-.04em;margin:21px 0 6px}h2{font-size:20px;margin:0 0 7px}
+p{color:var(--dim);margin:0 0 12px}small,footer{font-size:13px;color:var(--dim)}
+nav{margin:16px 0}button,select{font:inherit;padding:9px 12px;color:inherit;background:#261e25;border:1px solid var(--line);border-radius:9px;max-width:100%;cursor:pointer}
+nav button{flex:1}button:hover,select:hover{border-color:var(--p)}button[aria-pressed=true]{background:var(--p);color:#300d1e;font-weight:650}
+.controls,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+article{background:#1a161b;border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:8px}
+article h3{font-size:17px;margin:0}article p{margin:0;font-size:14px}article strong{font-size:24px;font-weight:550;line-height:1.2}
+b,.warn{color:var(--bad)}.good{color:var(--good)}.pink{color:var(--p)}
+select{width:100%;margin:4px 0 12px}label{color:var(--dim);font-size:14px}label select{color:var(--ink)}
+#reach{padding:13px 0;margin-bottom:12px;border-bottom:1px solid var(--line)}
+#reach span{font-size:16px}
+section{margin:18px 0 0;border-top:1px solid var(--line);padding-top:19px}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 14px}
+#summary{padding:10px 0}a{color:var(--p)}footer{border-top:1px solid var(--line);margin-top:15px;padding-top:15px}
+@media(max-width:630px){body{font-size:14px}main{padding:17px 0}header{font-size:11px}.fields{grid-template-columns:repeat(2,1fr)}article{padding:11px;gap:7px}article strong{font-size:18px}article h3{font-size:14px}article p{font-size:13px}button,select{padding:9px 6px}.pair,.controls,nav{gap:7px}nav{margin:12px 0}nav button{padding:8px 3px;font-size:13px}label{font-size:13px}}
+</style></head><body>
+<main>
+<header><span>◯ RCC / AMENDMENT CLOSURE</span><span>OFFLINE</span></header>
+<h1>다음 승인 규칙은 누가 승인할까?</h1>
+<p>현재 규칙은 4명 중 3명입니다. 지금은 아무 작업도 실행하지 않고, 다음부터 필요한 승인 수만 바꿉니다. 바뀐 규칙이 다음 명령을 막을 수 있을까요?</p>
+<nav id="modes"></nav>
+<div class="controls">
+<label>교체안이 제안한 승인 수<select id="required"></select></label>
+<label>고장 난 검토자 A<select id="fault"><option value="0">응답 없음</option><option value="1">찬성</option></select></label>
+</div>
+<div class="pair" aria-live="polite">
+<article><h3>1 · 교체안 심사</h3><strong id="admit"></strong><p id="how"></p></article>
+<article><h3>2 · 잘못된 명령</h3><strong id="out"></strong><p id="why"></p></article>
+</div>
+<div class="row" id="reach"><small>반복 교체로 도달 가능한 승인 기준</small><span id="graph"></span></div>
+<p id="hint"></p>
+<small>검토자마다 네 검사 중 하나를 맡지 않습니다. 두 번째 단계는 다음 구성의 검토자 1명이 잘못 찬성하고 다른 1명은 명령 적법성 검사를 맡지 않는 반례입니다. 첫 단계가 거부되면 기존 규칙을 유지합니다.</small>
+<section>
+<h2>위반 검출과 이중 승인 차단</h2>
+<p>별도 모형입니다. 두 교체안이 같은 설치 자리를 두고 경쟁할 때, 보장된 검출자와 양쪽에서 이전 선택을 기억하는 검토자가 각각 충분해야 합니다.</p>
+<div class="fields" id="fields"></div>
+<div class="pair">
+<article><h3>위반 검출</h3><strong id="single"></strong><small id="sformula"></small></article>
+<article><h3>이중 승인 차단</h3><strong id="dual"></strong><small id="dformula"></small></article>
+</div>
+<div class="row" id="summary"><b id="overall"></b><button id="reset">초기값</button></div>
+</section>
+<footer>Lean 계산표와 Python 별도 검산 결과를 사용합니다. 모형에서의 조건이며 실제 장치를 승인하거나 제어하지 않습니다. <a href="REPORT.ko.md">한국어 보고서 ↗</a></footer>
+</main>
+<script>
+const data=__DATA__,g=x=>document.getElementById(x)
+let mode=0
+function val(id,txt,good){g(id).textContent=txt;g(id).className=good?'good':'warn'}
+function main(){
+ const q=+g('required').value,m=4-q,v=+g('fault').value
+ const y=data.changes[(((mode*5+1)*5+m)*4)*2+v]
+ const actual=y?m:1,leak=data.votes[((actual*16+14)*4+1)*2+1]
+ const count=(mode===1||m<=1?3:1)+v
+ g('modes').querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',String(mode===j)))
+ val('admit',y?'교체 허용':'교체 거부',!(y&&q<3))
+ g('how').textContent='찬성 '+count+'명 · 필요 '+(mode===2?q:3)+'명'
+ val('out',leak?'잘못된 명령 통과':'명령 차단',!leak)
+ g('why').textContent='찬성 2명 · 적용 기준 '+(4-actual)+'명'
+ g('hint').textContent=['현행 규칙이 다음 규칙까지 검사합니다. 2명 이하만 필요하다는 제안을 거부합니다.','지금의 동작만 검사하면 아무 일도 없는 교체처럼 보입니다. 취약한 규칙은 다음 명령에서 드러납니다.','새 규칙으로 자신을 승인합니다. 필요한 승인 수를 0명으로 설정하면 거부할 수 없습니다.'][mode]
+ g('graph').textContent=data.graphs[mode].map(m=>4-m).join(' · ')+'명'
+}
+;['현행 규칙으로','다음 규칙 미검사','후보가 자기 승인'].forEach((name,i)=>{
+ const b=document.createElement('button');b.textContent=name;b.onclick=()=>{mode=i;main()};g('modes').append(b)
+})
+for(let i=4;i>=0;i--)g('required').add(new Option(i+'명',i))
+g('required').value=2;g('fault').value=1
+g('required').onchange=main;g('fault').onchange=main;main()
+const def=[4,4,1,1,2,1]
+;['검출자 수','공통 기억 보유자','첫 안의 불참 허용','둘째 안의 불참 허용','검출 능력 손실','공통 기억 손실'].forEach((key,i)=>{
+ let l=document.createElement('label');l.textContent=key
+ let s=document.createElement('select');s.id='f'+i
+ for(let j=0;j<=(i<2?6:2);j++)s.add(new Option(j+'명',j))
+ l.append(s);g('fields').append(l);s.onchange=update
+})
+function update(){
+ const [d,s,l,r,u,v]=def.map((_,i)=>+g('f'+i).value)
+ const idx=((((d*7+s)*3+l)*3+r)*3+u)*3+v
+ const [a,b,t]=data.cuts[idx]
+ val('single',a?'충족':'미충족',a);val('dual',b?'충족':'미충족',b)
+ g('sformula').textContent='필요 '+(l+u+1)+'명 · 현재 '+d+'명'
+ g('dformula').textContent='필요 '+(l+r+v+1)+'명 · 현재 '+s+'명'
+ val('overall',t?'두 조건 모두 충족':'교체 보류',t)
+}
+g('reset').onclick=()=>{def.forEach((v,i)=>g('f'+i).value=v);update()};g('reset').click()
+</script></body></html>

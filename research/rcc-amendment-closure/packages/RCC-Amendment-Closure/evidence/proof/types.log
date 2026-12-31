@@ -1,0 +1,233 @@
+WitnessCut.single {Q I : Type} (p : WitnessCut.Spec Q I) (a : WitnessCut.Rule Q I) :
+  WitnessCut.blocks p a ↔ ¬WitnessCut.breach p a
+WitnessCut.double {Q I : Type} (p : WitnessCut.Spec Q I) (a : WitnessCut.Rule Q I) :
+  WitnessCut.excludes p a ↔ ¬WitnessCut.fork p a
+WitnessCut.extendReady {Q I : Type} (p : WitnessCut.Spec Q I) :
+  WitnessCut.serves p (WitnessCut.extend p) ∧ WitnessCut.upward (WitnessCut.extend p)
+WitnessCut.least {Q I : Type} (p : WitnessCut.Spec Q I) (a : WitnessCut.Rule Q I) (ready : WitnessCut.serves p a)
+  (mon : WitnessCut.upward a) (q : Q) (s : WitnessCut.Panel I) : WitnessCut.extend p q s → a q s
+WitnessCut.extendSafe {Q I : Type} (p : WitnessCut.Spec Q I) (ok : WitnessCut.feasible p) :
+  WitnessCut.sound p (WitnessCut.extend p)
+WitnessCut.exact {Q I : Type} (p : WitnessCut.Spec Q I) :
+  (∃ a, WitnessCut.serves p a ∧ ¬WitnessCut.breach p a ∧ ¬WitnessCut.fork p a) ↔ WitnessCut.feasible p
+WitnessCut.monotone {Q I : Type} (p : WitnessCut.Spec Q I) :
+  (∃ a, WitnessCut.serves p a ∧ WitnessCut.upward a ∧ WitnessCut.sound p a) ↔ WitnessCut.feasible p
+FaultCuts.limit (r : FaultCuts.Risk) (v : Turnover.View) (h : FaultCuts.admissible r v) :
+  Mobile.size (Turnover.allNames v) ≤ FaultCuts.loss r
+FaultCuts.remainingIff (base : Mobile.Row) (m n : Nat) (r : FaultCuts.Risk) :
+  FaultCuts.remaining base m n r ↔ m + n + FaultCuts.loss r < Mobile.size base
+FaultCuts.available (a l : Mobile.Row) (k : Nat) (ok : List.length l ≤ k) :
+  FaultCuts.electorate a k (FaultCuts.voters a l)
+FaultCuts.singleCut (a d : Mobile.Row) (m : Nat) (r : FaultCuts.Risk) (sub : d ⊆ a) :
+  (∀ (s : WitnessCut.Panel Nat),
+      FaultCuts.electorate a m s →
+        ∀ (v : Turnover.View), FaultCuts.admissible r v → WitnessCut.hit s (FaultCuts.reliable d v)) ↔
+    m + FaultCuts.loss r < Mobile.size d
+FaultCuts.doubleCut (a c d : Mobile.Row) (m n : Nat) (r : FaultCuts.Risk) (left : d ⊆ a) (right : d ⊆ c) :
+  (∀ (s t : WitnessCut.Panel Nat),
+      FaultCuts.electorate a m s →
+        FaultCuts.electorate c n t →
+          ∀ (v : Turnover.View), FaultCuts.admissible r v → WitnessCut.shared s t (FaultCuts.reliable d v)) ↔
+    m + n + FaultCuts.loss r < Mobile.size d
+FaultCuts.stable (b f w : Nat) (pos : 0 < w) : FaultCuts.loss (FaultCuts.oneWindow b f w pos) = b + w * f
+FaultCuts.totalReset (a c : Mobile.Row) (m n : Nat) (r : FaultCuts.Risk) :
+  ¬∀ (s t : WitnessCut.Panel Nat),
+      FaultCuts.electorate a m s →
+        FaultCuts.electorate c n t →
+          ∀ (v : Turnover.View), FaultCuts.admissible r v → WitnessCut.shared s t (FaultCuts.reliable [] v)
+Charters.validity {Q : Type} (c : Charters.Book Q) :
+  WitnessCut.blocks (Charters.obligations c) (Charters.support c) ↔ Charters.validCut c
+Charters.uniqueness {Q : Type} (c : Charters.Book Q) :
+  WitnessCut.excludes (Charters.obligations c) (Charters.support c) ↔ Charters.forkCut c
+Charters.frontier {Q : Type} (c : Charters.Book Q) :
+  (∃ a,
+      WitnessCut.serves (Charters.obligations c) a ∧
+        ¬WitnessCut.breach (Charters.obligations c) a ∧ ¬WitnessCut.fork (Charters.obligations c) a) ↔
+    Charters.ready c
+Charters.safe {Q : Type} (c : Charters.Book Q) (ok : Charters.ready c) :
+  WitnessCut.sound (Charters.obligations c) (Charters.support c)
+Charters.projection {Q : Type} (v : Charters.Version Q) (ok : Charters.qualified v) : Charters.ready v.book
+Charters.deploy {Q : Type} (c : Charters.Book Q) : Charters.qualified (Charters.standard c) ↔ Charters.ready c
+Charters.unrepresented {Q : Type} (c : Charters.Book Q) (q : Q) (blind : c.detectors q = []) : ¬Charters.ready c
+Charters.disjoint {Q : Type} (c : Charters.Book Q) (q u : Q) (conflict : c.rival q u) (separate : c.memory q u = []) :
+  ¬Charters.ready c
+Charters.symmetric {Q : Type} (c : Charters.Book Q) (q u : Q) (m : Nat) (a : c.miss q = m) (b : c.miss u = m) :
+  c.miss q + c.miss u + FaultCuts.loss (c.jointLoss q u) < Mobile.size (c.memory q u) ↔
+    2 * m + FaultCuts.loss (c.jointLoss q u) + 1 ≤ Mobile.size (c.memory q u)
+OldAuthority.current {X I V Q : Type} [DecidableEq I] (s : OldAuthority.Site X I V Q) (proof : OldAuthority.Evidence s)
+  {x : X} {a : Option (Terminal.Cmd I)} {y : X} (h : Charters.qualified (s.installed x)) (e : s.real.edge x a y) :
+  OldAuthority.mandated s x a y
+OldAuthority.allVersions {X I V Q : Type} [DecidableEq I] (s : OldAuthority.Site X I V Q)
+  (proof : OldAuthority.Evidence s) {root : X} {t : Nat} {x : X} (initial : Charters.qualified (s.installed root))
+  (start : s.wall root = 0) (path : TimedSwap.RawReach s.real root t x) :
+  Charters.qualified (s.installed x) ∧ s.wall x = t ∧ TimedSwap.RawReach (OldAuthority.audited s) root t x
+OldAuthority.erase {X I V Q : Type} (s : OldAuthority.Site X I V Q) {root : X} {t : Nat} {x : X}
+  (p : TimedSwap.RawReach (OldAuthority.audited s) root t x) : TimedSwap.RawReach s.real root t x
+OldAuthority.allPaths {X I V Q : Type} [DecidableEq I] (s : OldAuthority.Site X I V Q) (proof : OldAuthority.Evidence s)
+  {root x : X} {w : List (Terminal.Cmd I)} (initial : Charters.qualified (s.installed root))
+  (path : Succession.Path s.real root w x) : Succession.Path (OldAuthority.audited s) root w x
+OldAuthority.inherited {X I V Q : Type} [DecidableEq I] (s : OldAuthority.Site X I V Q)
+  (proof : OldAuthority.Evidence s) : Succession.respects (OldAuthority.audited s)
+OldAuthority.validTrace {X I V Q : Type} [DecidableEq I] (s : OldAuthority.Site X I V Q)
+  (proof : OldAuthority.Evidence s) {root x : X} {w : List (Terminal.Cmd I)}
+  (initial : Charters.qualified (s.installed root)) (path : Succession.Path s.real root w x) :
+  Terminal.legal (s.real.view root) w
+OldAuthority.authorization {X I V Q : Type} [DecidableEq I] (s : OldAuthority.Site X I V Q)
+  (proof : OldAuthority.Evidence s) {root : X} (initial : Charters.qualified (s.installed root))
+  (start : s.wall root = 0) : TimedSwap.authorizes (OldAuthority.audited s) s.externalPolicy root
+OldAuthority.noLate {X I V Q : Type} [DecidableEq I] (s : OldAuthority.Site X I V Q) (proof : OldAuthority.Evidence s)
+  {root : X} {t : Nat} {x y : X} (initial : Charters.qualified (s.installed root)) (start : s.wall root = 0)
+  (debt0 : TimedSwap.origin s.externalPolicy 0 (s.real.view root)) (R B : Nat)
+  (issuers : ∀ (i : I), Switching.recorded (s.externalPolicy.src i) (R + B) s.externalPolicy.b s.externalPolicy.f)
+  (i : I) (late : R + B + (s.externalPolicy.w + s.externalPolicy.skew) - 1 + s.externalPolicy.lag ≤ t)
+  (path : TimedSwap.RawReach s.real root t x) : ¬s.real.edge x (some (Terminal.Cmd.emit i)) y
+OldAuthority.noRival {X I V Q : Type} [DecidableEq I] (s : OldAuthority.Site X I V Q) (proof : OldAuthority.Evidence s)
+  {root : X} {t : Nat} {x : X} {a c : Option (Terminal.Cmd I)} {y z : X}
+  (initial : Charters.qualified (s.installed root)) (start : s.wall root = 0)
+  (path : TimedSwap.RawReach s.real root t x) (left : s.real.edge x a y) (right : s.real.edge x c z)
+  (lock : OldAuthority.incompatibleSupports s x a c y z) : False
+Carousel.card (g : Nat) : Mobile.size (Carousel.seats g) = 4
+Carousel.price (x : Nat) : FaultCuts.loss (Carousel.risk x) = x
+Carousel.alternating (g : Nat) : Charters.ready (Carousel.book g (Carousel.tolerance g))
+Carousel.compromised (g : Nat) : ¬Charters.ready (Carousel.book g 4)
+Carousel.disjoint (g h i : Nat) (later : g < h) (a : i ∈ Carousel.seats g) : ¬i ∈ Carousel.seats h
+Carousel.criterion (x : Carousel.Room) : Charters.qualified (Carousel.installed x) ↔ x.omissions ≤ 1
+Carousel.splitDuty (x : Carousel.Room) (a : Carousel.Action) (y : Carousel.Room) :
+  Succession.localOK x.ledger a y.ledger ↔ Carousel.command x a ∧ Carousel.transfer x a y
+Carousel.pattern (r : Mobile.Row) (c : Nat) (h : List.length r ≤ c) : FaultCuts.admissible (Carousel.risk c) [[r]]
+Carousel.detected (s : Carousel.Schedule) (p : TimedSwap.Policy Nat Unit) {x : Carousel.Room} {a : Carousel.Action}
+  {y : Carousel.Room} (omitted : Nat) (blame : ∀ (i : Nat), Carousel.votes s p x a y i → i = s.faulty x ∨ i = omitted) :
+  OldAuthority.marked (Carousel.site s p) x a y
+Carousel.evidence (s : Carousel.Schedule) (p : TimedSwap.Policy Nat Unit) : OldAuthority.Evidence (Carousel.site s p)
+Carousel.exclusive (s : Carousel.Schedule) (p : TimedSwap.Policy Nat Unit) {x y z : Carousel.Room}
+  {a c : Carousel.Action} (q : Charters.qualified (Carousel.installed x)) (l : (Carousel.run s p).edge x a y)
+  (r : (Carousel.run s p).edge x c z) : (a, y) = (c, z)
+Carousel.badHeld (s : Carousel.Schedule) (p : TimedSwap.Policy Nat Unit) {x y : Carousel.Room} {a : Carousel.Action}
+  (ok : x.omissions ≤ 1) (bad : 1 < y.omissions) : ¬(Carousel.run s p).edge x a y
+Rotation.newSeat (g t : Nat) (s : Terminal.State Nat) : Charters.qualified (Carousel.installed (Rotation.turn g t s))
+Rotation.honest {x y : Carousel.Room} {op : Carousel.Action} (choice : Rotation.next x = (op, y))
+  (time : y.tick = x.tick + TimedSwap.cost op) (advance : y.turn = x.turn + 1)
+  (action : Succession.localOK x.ledger op y.ledger) (ok : TimedSwap.issued Perpetual.ordinary x.tick op)
+  (newOK : y.omissions ≤ 1) : Rotation.actual.edge x op y
+Rotation.take (j : Nat) : Rotation.actual.edge (Rotation.a j) (some (Terminal.Cmd.reserve j 1)) (Rotation.b j)
+Rotation.send (j : Nat) : Rotation.actual.edge (Rotation.b j) (some (Terminal.Cmd.emit j)) (Rotation.c j)
+Rotation.advance (j : Nat) : Rotation.actual.edge (Rotation.c j) (some Terminal.Cmd.tick) (Rotation.a (j + 1))
+Rotation.cycle (j : Nat) : TimedSwap.RawReach Rotation.actual (Rotation.a 0) j (Rotation.a j)
+Rotation.productive (j : Nat) :
+  ∃ x y, TimedSwap.RawReach Rotation.actual (Rotation.a 0) j x ∧ Rotation.actual.edge x (some (Terminal.Cmd.emit j)) y
+Rotation.replaces {s : Carousel.Schedule} {p : TimedSwap.Policy Nat Unit} {x y : Carousel.Room} {op : Carousel.Action}
+  (edge : (Carousel.run s p).edge x op y) (i : Nat) : i ∈ Carousel.seats x.turn → ¬i ∈ Carousel.seats y.turn
+Rotation.nonePermanent (i : Nat) :
+  ∃ j, TimedSwap.RawReach Rotation.actual (Rotation.a 0) j (Rotation.a j) ∧ ¬i ∈ Carousel.seats (Rotation.a j).turn
+Rotation.noFork {s : Carousel.Schedule} {p : TimedSwap.Policy Nat Unit} {x y z root : Carousel.Room}
+  {op alt : Carousel.Action} {t : Nat} (init : root.omissions ≤ 1) (start : root.tick = 0)
+  (reachable : TimedSwap.RawReach (Carousel.run s p) root t x) (l : (Carousel.run s p).edge x op y)
+  (r : (Carousel.run s p).edge x alt z) : (op, y) = (alt, z)
+Rotation.terminal {s : Carousel.Schedule} {p : TimedSwap.Policy Nat Unit} {x y root : Carousel.Room} {t : Nat}
+  (init : root.omissions ≤ 1) (start : root.tick = 0) (seed : TimedSwap.origin p 0 root.ledger) (R B : Nat)
+  (issuers : ∀ (i : Nat), Switching.recorded (p.src i) (R + B) p.b p.f) (i : Nat)
+  (late : R + B + (p.w + p.skew) - 1 + p.lag ≤ t) (reachable : TimedSwap.RawReach (Carousel.run s p) root t x) :
+  ¬(Carousel.run s p).edge x (some (Terminal.Cmd.emit i)) y
+SuccessionFailures.unchangedLedger :
+  Succession.localOK SuccessionFailures.first.ledger none SuccessionFailures.changed.ledger ∧
+    SuccessionFailures.first.tick = SuccessionFailures.changed.tick ∧
+      SuccessionFailures.changed.turn = SuccessionFailures.first.turn + 1
+SuccessionFailures.candidateOnly :
+  ((Carousel.installed SuccessionFailures.changed).accepts () fun x => False) ∧
+    ¬(Carousel.installed SuccessionFailures.first).accepts () fun x => False
+SuccessionFailures.oneHopFails (s : Carousel.Schedule) (p : TimedSwap.Policy Nat Unit) :
+  Succession.localOK SuccessionFailures.first.ledger none SuccessionFailures.changed.ledger ∧
+    (Carousel.run s p).edge SuccessionFailures.changed (some (Terminal.Cmd.emit 0)) SuccessionFailures.afterward ∧
+      ¬Succession.localOK SuccessionFailures.changed.ledger (some (Terminal.Cmd.emit 0))
+          SuccessionFailures.afterward.ledger
+SuccessionFailures.blocked (s : Carousel.Schedule) (p : TimedSwap.Policy Nat Unit) :
+  ¬(Carousel.run s p).edge SuccessionFailures.first none SuccessionFailures.changed
+SuccessionFailures.split : ¬Charters.forkCut SuccessionFailures.loose
+SuccessionFailures.blindSpot : Charters.forkCut SuccessionFailures.blind ∧ ¬Charters.validCut SuccessionFailures.blind
+SuccessionFailures.forgotten : Charters.validCut SuccessionFailures.forget ∧ ¬Charters.forkCut SuccessionFailures.forget
+SuccessionFailures.alias :
+  ∃ label a b, a ≠ b ∧ label a = label b ∧ ∀ (test : Nat → Bool), test (label a) = test (label b)
+SuccessionFailures.replay : ∃ s, Terminal.refines s s ∧ ¬Overlap.conflictFree s s
+SuccessionFailures.bypass {E D : Type} (harm : E) (already : List E) (seen : harm ∈ already) (response : D → List E) :
+  ¬∃ d, ¬harm ∈ already ++ response d
+SuccessionFailures.noClassifier {A O : Type} (view : A → O) (service forbidden : A → Prop) (good bad : A)
+  (h : view good = view bad) (must : service good) (ban : forbidden bad) :
+  ¬∃ choose, (∀ (x : A), service x → choose (view x)) ∧ ∀ (x : A), forbidden x → ¬choose (view x)
+QuorumLab.progress (s : Carousel.Schedule) (p : TimedSwap.Policy Nat Unit) (x y : Carousel.Room) (a : Carousel.Action)
+  (m : x.omissions = 1) (time : y.tick = x.tick + TimedSwap.cost a) (advance : y.turn = x.turn + 1)
+  (action : Succession.localOK x.ledger a y.ledger) (ok : TimedSwap.issued p x.tick a) (next : y.omissions ≤ 1)
+  (unanimous : ∀ (i : Nat), i ∈ Carousel.seats x.turn → i ≠ s.faulty x → s.pick x i = (a, y)) :
+  (Carousel.run s p).edge x a y
+QuorumLab.blockedBySilence (s : Carousel.Schedule) (p : TimedSwap.Policy Nat Unit) (x y : Carousel.Room)
+  (a : Carousel.Action) (m : x.omissions = 0) (i : Nat) (seat : i ∈ Carousel.seats x.turn)
+  (silent : ¬Carousel.votes s p x a y i) : ¬(Carousel.run s p).edge x a y
+QuorumLab.evaluator (left right detectors locks : Mobile.Row) (a b : Nat) (u v : FaultCuts.Risk)
+  (detect : detectors ⊆ left) (first : locks ⊆ left) (second : locks ⊆ right) :
+  QuorumLab.decision (Mobile.size detectors) (Mobile.size locks) a b (FaultCuts.loss u) (FaultCuts.loss v) = true ↔
+    (∀ (s : WitnessCut.Panel Nat),
+        FaultCuts.electorate left a s →
+          ∀ (z : Turnover.View), FaultCuts.admissible u z → WitnessCut.hit s (FaultCuts.reliable detectors z)) ∧
+      ∀ (s t : WitnessCut.Panel Nat),
+        FaultCuts.electorate left a s →
+          FaultCuts.electorate right b t →
+            ∀ (z : Turnover.View), FaultCuts.admissible v z → WitnessCut.shared s t (FaultCuts.reliable locks z)
+QuorumLab.minimum (n m u v : Nat) :
+  (∃ a,
+      WitnessCut.serves (Charters.obligations (QuorumLab.full n m u v)) a ∧
+        ¬WitnessCut.breach (Charters.obligations (QuorumLab.full n m u v)) a ∧
+          ¬WitnessCut.fork (Charters.obligations (QuorumLab.full n m u v)) a) ↔
+    max (m + u) (2 * m + v) + 1 ≤ n
+QuorumLab.four (n : Nat) : Charters.ready (QuorumLab.full n 1 2 1) ↔ 4 ≤ n
+QuorumLab.boundary :
+  QuorumLab.decision 4 4 1 1 2 1 = true ∧
+    QuorumLab.decision 4 4 1 1 2 2 = false ∧
+      QuorumLab.decision 4 3 1 1 2 1 = false ∧ QuorumLab.decision 3 4 1 1 2 1 = false
+QuorumLab.failBad (missing flags faulty arbitrary : Nat) (m : missing ≤ 1) (bad : flags < 15) (f : faulty < 4)
+  (l : arbitrary < 2) : QuorumLab.pass missing flags faulty arbitrary = false
+QuorumLab.serveThree (faulty arbitrary : Nat) (f : faulty < 4) (l : arbitrary < 2) :
+  QuorumLab.pass 1 15 faulty arbitrary = true
+Retention.shrinks (roster : Mobile.Row) (through : Nat → Nat) {d e : Nat} (h : d ≤ e) :
+  Mobile.size (Retention.active roster through e) ≤ Mobile.size (Retention.active roster through d)
+Retention.terminalTest (xs : Mobile.Row) (through : Nat → Nat) (a c b f w : Nat) :
+  Retention.robust xs through a c b f w ↔ a + c + Retention.price b f w < Mobile.size (Retention.active xs through w)
+Retention.uniform (xs : Mobile.Row) (ttl a c b f w : Nat) :
+  Retention.robust xs (fun x => ttl) a c b f w ↔ w ≤ ttl ∧ a + c + Retention.price b f w < Mobile.size xs
+Retention.finiteLocks (xs : Mobile.Row) (through : Nat → Nat) (a c b f : Nat) :
+  ¬∀ (w : Nat), Retention.robust xs through a c b f w
+Retention.mobileForever (xs : Mobile.Row) (a c b f : Nat) (pos : 0 < f) :
+  ¬∀ (w : Nat), FaultCuts.remaining xs a c (Retention.window b f w)
+Retention.staticSurvives (xs : Mobile.Row) (a c b : Nat) (enough : a + c + b < Mobile.size xs) (w : Nat) :
+  FaultCuts.remaining xs a c (Retention.window b 0 w)
+Retention.reset (xs : Mobile.Row) (l : List Nat) (pos : ∀ (j : Nat), j ∈ l → 0 < j) (a c b f : Nat) :
+  FaultCuts.remaining xs a c { fixed := b, mobile := f, spans := l, positive := pos } ↔
+    a + c + (l.length * b + l.sum * f) < Mobile.size xs
+Retention.smallCase :
+  Retention.robust [0, 1, 2, 3] (fun x => 10) 1 1 0 1 0 ∧
+    ¬Retention.robust [0, 1, 2, 3] (fun x => 10) 1 1 0 1 1 ∧ Retention.robust [0, 1, 2, 3] (fun x => 10) 1 1 1 0 10
+Incumbent.forward (old next faulty arbitrary : Nat) (ok : old ≤ 1) (f : faulty < 4) (t : arbitrary < 2)
+  (y : Incumbent.change 0 old next faulty arbitrary = true) : next ≤ 1
+Incumbent.closure {x : Nat} (h : Incumbent.History x) : x ≤ 1
+Incumbent.alternative : Incumbent.History 0
+Incumbent.delayedLoss :
+  Incumbent.change 1 1 2 0 1 = true ∧
+    Incumbent.change 0 1 2 0 1 = false ∧ QuorumLab.pass 2 14 1 1 = true ∧ QuorumLab.pass 1 14 1 1 = false
+Incumbent.selfLoss : Incumbent.change 2 1 4 0 0 = true ∧ Incumbent.change 0 1 4 0 0 = false
+Incumbent.bounded (g j : Nat) (h : j < 4) : Incumbent.station g j < 8
+Incumbent.injective (g i j : Nat) (e : Incumbent.station g i = Incumbent.station g j) : i = j
+Incumbent.separated (g i j : Nat) (a : i < 4) (b : j < 4) : Incumbent.station g i ≠ Incumbent.station (g + 1) j
+Incumbent.reuse (g i : Nat) : Incumbent.station g i = Incumbent.station (g + 2) i
+PriorQuorums.b3 {I Q : Type} (F : WitnessCut.Rule Q I) :
+  WitnessCut.feasible (PriorQuorums.canonical F) ↔ PriorQuorums.asymmetric F
+PriorQuorums.q3 {I : Type} (f : WitnessCut.Panel I → Prop) :
+  WitnessCut.feasible (PriorQuorums.canonical fun x => f) ↔ PriorQuorums.cubic f
+PriorQuorums.canonicalExistence {I Q : Type} (F : WitnessCut.Rule Q I) :
+  (∃ a,
+      WitnessCut.serves (PriorQuorums.canonical F) a ∧
+        ¬WitnessCut.breach (PriorQuorums.canonical F) a ∧ ¬WitnessCut.fork (PriorQuorums.canonical F) a) ↔
+    PriorQuorums.asymmetric F
+PriorQuorums.separate {I Q : Type} (F v : WitnessCut.Rule Q I) :
+  WitnessCut.feasible (PriorQuorums.extendInvalid F v) ↔
+    PriorQuorums.asymmetric F ∧ ∀ (q : Q) (a d : WitnessCut.Panel I), F q a → v q d → ∃ i, ¬a i ∧ d i
+PriorQuorums.limitation :
+  WitnessCut.feasible (PriorQuorums.canonical PriorQuorums.intact) ∧
+    ¬WitnessCut.feasible (PriorQuorums.extendInvalid PriorQuorums.intact PriorQuorums.invisible)

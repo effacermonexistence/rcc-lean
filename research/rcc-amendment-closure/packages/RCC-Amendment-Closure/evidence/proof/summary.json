@@ -1,0 +1,114 @@
+{
+  "ballots": {
+    "by_omissions": [
+      {
+        "invalid": 120,
+        "invalid_pass": 0,
+        "valid": 8,
+        "valid_pass": 4
+      },
+      {
+        "invalid": 120,
+        "invalid_pass": 0,
+        "valid": 8,
+        "valid_pass": 8
+      },
+      {
+        "invalid": 120,
+        "invalid_pass": 12,
+        "valid": 8,
+        "valid_pass": 8
+      },
+      {
+        "invalid": 120,
+        "invalid_pass": 72,
+        "valid": 8,
+        "valid_pass": 8
+      },
+      {
+        "invalid": 120,
+        "invalid_pass": 120,
+        "valid": 8,
+        "valid_pass": 8
+      }
+    ],
+    "total": 640
+  },
+  "changes": {
+    "closures": {
+      "candidate_counts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "incumbent_all": [
+        0,
+        1
+      ],
+      "skip_rule_check": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "total": 600
+  },
+  "cuts": {
+    "both": 1026,
+    "lock_only": 675,
+    "neither": 1026,
+    "total": 3969,
+    "validation_only": 1242
+  },
+  "disagreements": 0,
+  "rivals": {
+    "forks_by_omissions_then_loss": [
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        12,
+        24,
+        25
+      ],
+      [
+        6,
+        54,
+        108,
+        120,
+        121
+      ],
+      [
+        50,
+        158,
+        212,
+        224,
+        225
+      ],
+      [
+        81,
+        189,
+        243,
+        255,
+        256
+      ]
+    ],
+    "total": 6400
+  },
+  "time": {
+    "failed": 9024,
+    "passed": 7360,
+    "total": 16384
+  },
+  "total": 27993
+}
