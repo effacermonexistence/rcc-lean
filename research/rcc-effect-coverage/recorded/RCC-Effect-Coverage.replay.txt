@@ -1,0 +1,18 @@
+Same-host macOS arm64 extracted replay | RCC-Effect-Coverage.zip | 9f04a3af61417f43a9470acf111910d35a2f2a202e45813bd4108f1a5bfd3f11
+python3 -Bu verify.py --mac-lab
+Thu Dec 31 17:15:03 UTC 2026
+SHA-256 inventory PASS: 163
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Proof checks {'proof_modules': 75, 'new_modules': 12, 'theorems': 586, 'new_theorems': 73, 'explicit': 1209, 'added_explicit': 157, 'disallowed_dependencies': 0, 'dependency_sha': 'ab18c2df79d1d0f23106246b27e5863c6877eb2076eebb35f0220315985d382f', 'single_source_sha': 'a31caf8972d1a0024db4f1a5aa3273353b7b5de9328027179633df590d283f4a', 'negative_controls': 35}
+Recorded fixtures: {'variants': 18, 'prior_extra': [0, 30, 4], 'prior_basis': [23, 24, 30, 31], 'full_rows': 1152, 'reduced_rows': 612, 'prior_rows': 68, 'rows_per_panel': 1832, 'writes_per_panel': 3900, 'upper': 13, 'exact': 21, 'mandatory_witnesses': 21, 'extra_cases_per_variant': [0, 0, 6, 6, 12, 12, 16, 16, 0, 0, 1, 1, 0, 0, 0, 32, 24, 24], 'count_excess_per_variant': [0, 0, 6, 6, 12, 12, 16, 16, 0, 0, 1, 1, 28, 28, 0, 32, 24, 24], 'outside_assumptions': [10, 11], 'disagreement_with_lean': 0}
+Exhaustive submodels: {'boolean_tables': 168, 'boolean_pairs': 28224, 'one_cell_witnesses': 908, 'source_grid': 32768, 'source_fixed_valid': 1977, 'source_uniform_valid': 6, 'fault_triples': 4096, 'fault_separated': 1695, 'count_tables': 168, 'count_pairs': 28224, 'count_witnesses': 951, 'disagreements': 0}
+Altered copies rejected: 8
+PASS: two fresh Mac panels; counts and all produced channel bytes matched.
+Dashboard regenerated exactly from fresh outputs.
+SHA-256 inventory PASS: 163
+PASS: specified model and evidence only. Deployment HOLD.
+Thu Dec 31 17:16:15 UTC 2026
+
+node check-viewer.cjs
+PASS 1090 CSS px / 54 campaigns / 1152 detail rows / no horizontal overflow
+PASS 375 CSS px / 54 campaigns / 1152 detail rows / no horizontal overflow

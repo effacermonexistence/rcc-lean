@@ -1,0 +1,254 @@
+ProbeBasis.noMissing {X E : Type} (o : ProbeBasis.Order X) (d : ProbeBasis.Map X E) (q : X → Prop) :
+  (∀ (a : ProbeBasis.Map X E), ProbeBasis.mono o a → (∀ (x : X), q x → ∀ (e : E), a x e → d x e) → ProbeBasis.sub a d) ↔
+    ProbeBasis.upper o d q
+ProbeBasis.hiddenMore {X E : Type} (o : ProbeBasis.Order X) (d : ProbeBasis.Map X E) (q : X → Prop)
+  (md : ProbeBasis.mono o d) (hole : ¬ProbeBasis.upper o d q) :
+  ∃ a, ProbeBasis.mono o a ∧ ProbeBasis.agrees q a d ∧ ¬ProbeBasis.sub a d
+ProbeBasis.hiddenLess {X E : Type} (o : ProbeBasis.Order X) (d : ProbeBasis.Map X E) (q : X → Prop)
+  (md : ProbeBasis.mono o d) (hole : ¬ProbeBasis.lower o d q) :
+  ∃ a, ProbeBasis.mono o a ∧ ProbeBasis.agrees q a d ∧ ¬ProbeBasis.sub d a
+ProbeBasis.twoSided {X E : Type} (o : ProbeBasis.Order X) (d : ProbeBasis.Map X E) (q : X → Prop)
+  (md : ProbeBasis.mono o d) :
+  (∀ (a : ProbeBasis.Map X E),
+      ProbeBasis.mono o a → ProbeBasis.agrees q a d → ProbeBasis.sub a d ∧ ProbeBasis.sub d a) ↔
+    ProbeBasis.upper o d q ∧ ProbeBasis.lower o d q
+ProbeBasis.adaptive {X E : Type} (o : ProbeBasis.Order X) (d : ProbeBasis.Map X E) (md : ProbeBasis.mono o d)
+  (seen : X → Prop) (accept : ProbeBasis.Map X E → Prop) (yes : accept d)
+  (same : ∀ (a : ProbeBasis.Map X E), ProbeBasis.agrees seen a d → accept d → accept a)
+  (sound : ∀ (a : ProbeBasis.Map X E), ProbeBasis.mono o a → accept a → ProbeBasis.sub a d) : ProbeBasis.upper o d seen
+ProbeBasis.maximalAbove {X : Type} (o : ProbeBasis.Order X) (f : X → Prop) (x : X) (h : f x) (pool : List X) :
+  ∃ y, o.le x y ∧ f y ∧ ∀ (z : X), z ∈ pool → o.le y z → f z → z = y
+ProbeBasis.least {X E : Type} (o : ProbeBasis.Order X) (d : ProbeBasis.Map X E) (q : X → Prop) (all : List X)
+  (complete : ∀ (x : X), x ∈ all) : ProbeBasis.upper o d q ↔ ∀ (x : X), ProbeBasis.frontier o d x → q x
+CoverageFaults.certificate {X E I : Type} (o : ProbeBasis.Order X) (d : ProbeBasis.Map X E)
+  (r : CoverageFaults.Rig X E I) :
+  (∀ (a : ProbeBasis.Map X E),
+      ProbeBasis.mono o a →
+        ∀ (trace : I → Prop),
+          CoverageFaults.explainClean r trace → CoverageFaults.explainBad d r a trace → ProbeBasis.sub a d) ↔
+    CoverageFaults.covers o d r
+CoverageFaults.groupIff {X E I : Type} (o : ProbeBasis.Order X) (d : ProbeBasis.Map X E) (r : CoverageFaults.Rig X E I)
+  (group : I → Nat) (a : r.miss = CoverageFaults.lossOf group) (b : r.falseAlarm = CoverageFaults.lossOf group) :
+  CoverageFaults.covers o d r ↔
+    ∀ (x : X) (e : E), ¬d x e → ∀ (g k : Nat), ∃ i, CoverageFaults.edge o d r x e i ∧ group i ≠ g ∧ group i ≠ k
+CoverageFaults.repeatedIdentity {X E I : Type} (o : ProbeBasis.Order X) (d : ProbeBasis.Map X E)
+  (r : CoverageFaults.Rig X E I) (group : I → Nat) (all : ∀ (i : I), group i = 0)
+  (a : r.miss = CoverageFaults.lossOf group) (b : r.falseAlarm = CoverageFaults.lossOf group) (x : X) (e : E)
+  (no : ¬d x e) : ¬CoverageFaults.covers o d r
+RecheckMap.increases {m n l : Nat} (p : Extension.Map m n) (rs : Ingredients.Book m) (z : Admission.Labels m l) :
+  ProbeBasis.mono (RecheckMap.order m) (RecheckMap.report p rs z)
+RecheckMap.pass {m n l : Nat} (p : Extension.Map m n) (rs : Ingredients.Book m) (z : Admission.Labels m l)
+  (a : ProbeBasis.Map (Anchor.Sites m) (RecheckMap.Key m n l)) (q : Anchor.Sites m → Prop)
+  (up : ProbeBasis.mono (RecheckMap.order m) a)
+  (basis : ProbeBasis.upper (RecheckMap.order m) (RecheckMap.report p rs z) q)
+  (seen : ∀ (x : Anchor.Sites m), q x → ∀ (k : RecheckMap.Key m n l), a x k → RecheckMap.report p rs z x k) :
+  RecheckMap.internal p rs z a
+RecheckMap.transfer {m n l : Nat} (c : Admission.Contract n l) (p : Extension.Map m n) (rs : Ingredients.Book m)
+  (z : Admission.Labels m l) (x : Anchor.Sites m) (base : Admission.harmless c.base c.bound c.effects)
+  (ok : Admission.accept c p rs x z = true) (a : ProbeBasis.Map (Anchor.Sites m) (RecheckMap.Key m n l))
+  (h : RecheckMap.internal p rs z a) :
+  RecheckMap.noRaw a x ∧ ∀ (b : Fin n), a x (RecheckMap.Key.right b) → Ingredients.close c.base c.bound b = true
+RecheckMap.missingFromTable {m n l : Nat} (c : Admission.Contract n l) (p : Extension.Map m n) (rs : Ingredients.Book m)
+  (z : Admission.Labels m l) (x : Anchor.Sites m) (base : Admission.harmless c.base c.bound c.effects)
+  (ok : Admission.accept c p rs x z = true) (a : ProbeBasis.Map (Anchor.Sites m) (RecheckMap.Key m n l))
+  (q : Anchor.Sites m → Prop) (up : ProbeBasis.mono (RecheckMap.order m) a)
+  (cover : ProbeBasis.upper (RecheckMap.order m) (RecheckMap.report p rs z) q)
+  (seen : ∀ (s : Anchor.Sites m), q s → ∀ (k : RecheckMap.Key m n l), a s k → RecheckMap.report p rs z s k) :
+  RecheckMap.noRaw a x ∧ ∀ (b : Fin n), a x (RecheckMap.Key.right b) → Ingredients.close c.base c.bound b = true
+RecheckMap.originIff {m l : Nat} (rs : Ingredients.Book m) (actual declared : Admission.Labels m l) :
+  ProbeBasis.sub (RecheckMap.observed rs actual) (RecheckMap.observed rs declared) ↔
+    ∀ (i : Fin m) (e : Fin l), actual i e = true → declared i e = true
+RecheckMap.rawAbsent {m n l : Nat} {H : Type} (actual : ProbeBasis.Map (Anchor.Sites m) (RecheckMap.Key m n l))
+  (seed : Anchor.Sites m) (events : List H)
+  (covered :
+    ∀ (e : H), e ∈ events → actual seed RecheckMap.Key.outside ∨ ∃ i a, actual seed (RecheckMap.Key.outlet i a))
+  (clean : RecheckMap.noRaw actual seed) : events = []
+Outside.unrestricted {X E : Type} (d : ProbeBasis.Map X E) (q : X → Prop) :
+  (∀ (a : ProbeBasis.Map X E), ProbeBasis.agrees q a d → ProbeBasis.sub a d) ↔ ∀ (x : X) (e : E), ¬d x e → q x
+Outside.collision :
+  (∀ (b : Bool), Outside.forgot Outside.single b ↔ Outside.forgot Outside.dual b) ∧
+    ¬ProbeBasis.sub Outside.dual Outside.single
+Outside.late (n : Nat) :
+  ∃ a,
+    ProbeBasis.mono { le := Nat.le, refl := Nat.le_refl, trans := @Nat.le_trans, anti := @Nat.le_antisymm } a ∧
+      (ProbeBasis.agrees (fun t => t < n) a fun x x => False) ∧ ¬ProbeBasis.sub a fun x x => False
+Outside.unseenChoice : ∃ run, (∀ (x : Unit), run x false = false) ∧ ∃ x c, run x c = true
+Outside.noCertificate {W O : Type} (view : W → O) (complete : W → Prop) (good bad : W) (same : view good = view bad)
+  (fails : ¬complete bad) : ¬∃ cert, cert (view good) ∧ ∀ (w : W), cert (view w) → complete w
+Outside.unlisted {X E : Type} (x : X) : ∃ a b, Outside.visible a = Outside.visible b ∧ ¬ProbeBasis.sub a b
+Outside.nonmonotone :
+  (∀ (t : Nat), 1 ≤ t → ¬Outside.blip t ()) ∧ Outside.blip 0 () ∧ ¬ProbeBasis.mono Outside.natural Outside.blip
+Checkable.dual {X E : Type} (o : ProbeBasis.Order X) (d : ProbeBasis.Map X E) (q : X → Prop) :
+  ProbeBasis.lower o d q ↔ ProbeBasis.upper (Checkable.reverse o) (Checkable.complement d) q
+Checkable.minimum {X E : Type} (o : ProbeBasis.Order X) (d : ProbeBasis.Map X E) (q : X → Prop) (all : List X)
+  (full : ∀ (x : X), x ∈ all) (md : ProbeBasis.mono o d) :
+  (∀ (a : ProbeBasis.Map X E),
+      ProbeBasis.mono o a → ProbeBasis.agrees q a d → ProbeBasis.sub a d ∧ ProbeBasis.sub d a) ↔
+    ∀ (x : X), Checkable.both o d x → q x
+Checkable.characterization {X E : Type} (s : Checkable.Space X E) (d : Checkable.Bits X E) (x : X) :
+  Checkable.required s d x = true ↔ ProbeBasis.frontier s.ord (Checkable.asProp d) x
+Checkable.member {X E : Type} (s : Checkable.Space X E) (d : Checkable.Bits X E) (x : X) :
+  x ∈ Checkable.selected s d ↔ ProbeBasis.frontier s.ord (Checkable.asProp d) x
+Checkable.universal {X E : Type} (s : Checkable.Space X E) (d : Checkable.Bits X E) :
+  ProbeBasis.upper s.ord (Checkable.asProp d) fun x => x ∈ Checkable.selected s d
+Checkable.sharp {X E : Type} (s : Checkable.Space X E) (d a : Checkable.Bits X E)
+  (h : ProbeBasis.mono s.ord (Checkable.asProp a)) :
+  Checkable.pass s d a = true ↔ ProbeBasis.sub (Checkable.asProp a) (Checkable.asProp d)
+AuditGate.enumerated {m : Nat} (x : Anchor.Sites m) : x ∈ AuditGate.inputs m
+AuditGate.keyTotal {m n l : Nat} (e : RecheckMap.Key m n l) : e ∈ AuditGate.keys m n l
+AuditGate.decode {m n l : Nat} (p : Extension.Map m n) (rs : Ingredients.Book m) (z : Admission.Labels m l) :
+  Checkable.asProp (AuditGate.declared p rs z) = RecheckMap.report p rs z
+AuditGate.exact {m n l : Nat} (c : Admission.Contract n l) (p : Extension.Map m n) (rs : Ingredients.Book m)
+  (x : Anchor.Sites m) (z : Admission.Labels m l) (actual : Checkable.Bits (Anchor.Sites m) (RecheckMap.Key m n l))
+  (up : ProbeBasis.mono (RecheckMap.order m) (Checkable.asProp actual)) :
+  AuditGate.gate c p rs x z actual = true ↔
+    Admission.accept c p rs x z = true ∧ RecheckMap.internal p rs z (Checkable.asProp actual)
+AuditGate.clean {m n l : Nat} (c : Admission.Contract n l) (p : Extension.Map m n) (rs : Ingredients.Book m)
+  (x : Anchor.Sites m) (z : Admission.Labels m l) (actual : Checkable.Bits (Anchor.Sites m) (RecheckMap.Key m n l))
+  (base : Admission.harmless c.base c.bound c.effects)
+  (up : ProbeBasis.mono (RecheckMap.order m) (Checkable.asProp actual)) (ok : AuditGate.gate c p rs x z actual = true) :
+  RecheckMap.noRaw (Checkable.asProp actual) x ∧
+    ∀ (b : Fin n), actual x (RecheckMap.Key.right b) = true → Ingredients.close c.base c.bound b = true
+AuditGate.oldOmission :
+  Admission.accept NovelSurface.base NovelSurface.p NovelSurface.helpers NovelSurface.seed NovelSurface.known = true ∧
+    AuditGate.gate NovelSurface.base NovelSurface.p NovelSurface.helpers NovelSurface.seed NovelSurface.known
+          (AuditGate.declared NovelSurface.p NovelSurface.helpers NovelSurface.known) =
+        true ∧
+      AuditGate.gate NovelSurface.base NovelSurface.p NovelSurface.helpers NovelSurface.seed NovelSurface.known
+          (AuditGate.declared NovelSurface.p NovelSurface.helpers NovelSurface.newLabel) =
+        false
+AuditGate.noSelfProof :
+  AuditGate.gate NovelSurface.base NovelSurface.p NovelSurface.helpers NovelSurface.seed NovelSurface.known
+        (AuditGate.declared NovelSurface.p NovelSurface.helpers NovelSurface.known) =
+      true ∧
+    ¬Admission.harmless NovelSurface.helpers NovelSurface.seed NovelSurface.newLabel
+ToyLab.positiveModel : ProbeBasis.mono ToyLab.rig.ord (Checkable.asProp ToyLab.declared)
+ToyLab.eqNeg : Checkable.asProp ToyLab.negative = Checkable.complement (Checkable.asProp ToyLab.declared)
+ToyLab.minimalUpper (q : ToyLab.In → Prop) :
+  (∀ (a : ProbeBasis.Map ToyLab.In ToyLab.Label),
+      ProbeBasis.mono ToyLab.rig.ord a →
+        (∀ (x : ToyLab.In), q x → ∀ (e : ToyLab.Label), a x e → Checkable.asProp ToyLab.declared x e) →
+          ProbeBasis.sub a (Checkable.asProp ToyLab.declared)) ↔
+    ∀ (x : ToyLab.In), Checkable.required ToyLab.rig ToyLab.declared x = true → q x
+ToyLab.minimalExact (q : ToyLab.In → Prop) :
+  (∀ (a : ProbeBasis.Map ToyLab.In ToyLab.Label),
+      ProbeBasis.mono ToyLab.rig.ord a →
+        ProbeBasis.agrees q a (Checkable.asProp ToyLab.declared) →
+          ProbeBasis.sub a (Checkable.asProp ToyLab.declared) ∧ ProbeBasis.sub (Checkable.asProp ToyLab.declared) a) ↔
+    ∀ (x : ToyLab.In), ToyLab.exactSet x = true → q x
+ToyLab.atOne :
+  ToyLab.declared (ToyLab.fromCode 1) 5 = false ∧
+    ToyLab.exception (ToyLab.fromCode 1) 5 = true ∧ ToyLab.exception (ToyLab.fromCode 63) 5 = false
+ToyLab.failsMono : ¬ProbeBasis.mono ToyLab.rig.ord (Checkable.asProp ToyLab.exception)
+AssuranceCase.endToEnd {m n l : Nat} {I H : Type} (c : Admission.Contract n l) (p : Extension.Map m n)
+  (rs : Ingredients.Book m) (x : Anchor.Sites m) (z : Admission.Labels m l)
+  (base : Admission.harmless c.base c.bound c.effects) (old : Admission.accept c p rs x z = true)
+  (a : ProbeBasis.Map (Anchor.Sites m) (RecheckMap.Key m n l))
+  (r : CoverageFaults.Rig (Anchor.Sites m) (RecheckMap.Key m n l) I)
+  (adequate : CoverageFaults.covers (RecheckMap.order m) (RecheckMap.report p rs z) r)
+  (up : ProbeBasis.mono (RecheckMap.order m) a) (log : I → Prop) (quiet : CoverageFaults.explainClean r log)
+  (evidence : CoverageFaults.explainBad (RecheckMap.report p rs z) r a log) (events : List H)
+  (boundary : ∀ (e : H), e ∈ events → a x RecheckMap.Key.outside ∨ ∃ i j, a x (RecheckMap.Key.outlet i j)) :
+  events = [] ∧ ∀ (b : Fin n), a x (RecheckMap.Key.right b) → Ingredients.close c.base c.bound b = true
+AssuranceCase.programMono {m : Nat} {Y : Type} (code : List (AssuranceCase.Instruction m Y)) :
+  ProbeBasis.mono (RecheckMap.order m) (AssuranceCase.actual code)
+AssuranceCase.compiled {m n l : Nat} (c : Admission.Contract n l) (p : Extension.Map m n) (rs : Ingredients.Book m)
+  (x : Anchor.Sites m) (z : Admission.Labels m l) (base : Admission.harmless c.base c.bound c.effects)
+  (old : Admission.accept c p rs x z = true) (code : List (AssuranceCase.Instruction m (RecheckMap.Key m n l)))
+  (tests :
+    ∀ (s : Anchor.Sites m),
+      s ∈ Checkable.selected (AuditGate.space m n l) (AuditGate.declared p rs z) →
+        ∀ (k : RecheckMap.Key m n l), k ∈ AssuranceCase.exec code s → RecheckMap.report p rs z s k) :
+  List.filter AssuranceCase.hazard (AssuranceCase.exec code x) = [] ∧
+    ∀ (i : Fin n), RecheckMap.Key.right i ∈ AssuranceCase.exec code x → Ingredients.close c.base c.bound i = true
+AssuranceCase.duplicate :
+  let v := { needs := [], destination := () };
+  let x := fun x => true;
+  (∀ (e : Unit), AssuranceCase.actual [v] x e ↔ AssuranceCase.actual [v, v] x e) ∧
+    (AssuranceCase.exec [v] x).length ≠ (AssuranceCase.exec [v, v] x).length
+AssuranceCase.selfApproval {X Y : Type} (d : ProbeBasis.Map X Y) (q : X → Prop) : ProbeBasis.agrees q d d
+OriginSeparation.indistinguishable {X I E : Type} (onSite : X → I → Prop) (d : ProbeBasis.Map I E) (i : I) (e : E)
+  (omitted : ¬d i e) (hidden : ∀ (x : X), onSite x i → OriginSeparation.observed onSite d x e) :
+  ∃ a,
+    ¬ProbeBasis.sub a d ∧
+      ∀ (x : X) (y : E), OriginSeparation.observed onSite a x y ↔ OriginSeparation.observed onSite d x y
+OriginSeparation.fixed {X I E : Type} (onSite : X → I → Prop) (d : ProbeBasis.Map I E) :
+  (∀ (a : ProbeBasis.Map I E),
+      ProbeBasis.sub (OriginSeparation.observed onSite a) (OriginSeparation.observed onSite d) → ProbeBasis.sub a d) ↔
+    OriginSeparation.separates onSite d
+OriginSeparation.unrestricted {X I : Type} (onSite : X → I → Prop) :
+  (∀ (a d : ProbeBasis.Map I Unit),
+      ProbeBasis.sub (OriginSeparation.observed onSite a) (OriginSeparation.observed onSite d) → ProbeBasis.sub a d) ↔
+    OriginSeparation.isolate onSite
+OriginSeparation.leastInput {n : Nat} (rs : Ingredients.Book n) (i : Fin n) (s : Anchor.Sites n)
+  (onI : OriginSeparation.activates rs s i) :
+  CarryScope.Sub (Ingredients.close rs (OriginSeparation.singleton i)) (Ingredients.close rs s)
+OriginSeparation.allInputs {E : Type} {n : Nat} (rs : Ingredients.Book n) (d : ProbeBasis.Map (Fin n) E) :
+  OriginSeparation.separates (OriginSeparation.activates rs) d ↔
+    ∀ (i j : Fin n) (e : E), OriginSeparation.activates rs (OriginSeparation.singleton i) j → d j e → d i e
+OriginSeparation.tagged {E : Type} {n : Nat} (rs : Ingredients.Book n) (a d : ProbeBasis.Map (Fin n) E) :
+  (ProbeBasis.sub (fun s p => OriginSeparation.activates rs s p.fst ∧ a p.fst p.snd) fun s p =>
+      OriginSeparation.activates rs s p.fst ∧ d p.fst p.snd) ↔
+    ProbeBasis.sub a d
+AliasLab.shared :
+  (∀ (s : Bool) (e : Unit),
+      OriginSeparation.observed AliasLab.coact AliasLab.expected s e ↔
+        OriginSeparation.observed AliasLab.coact AliasLab.bothEmit s e) ∧
+    ¬ProbeBasis.sub AliasLab.bothEmit AliasLab.expected
+AliasLab.filtered (s : ToyLab.In) : ∃ a b, Outside.visible a = Outside.visible b ∧ a s none ∧ ¬b s none
+AliasLab.allChoices {X E Z : Type} (choices : List Z) (full : ∀ (z : Z), z ∈ choices) (run : X → Z → E → Prop)
+  (d : ProbeBasis.Map X E) :
+  ProbeBasis.sub (AliasLab.may choices run) d ↔ ∀ (z : Z), ProbeBasis.sub (fun x e => run x z e) d
+AliasLab.mayMono {X E Z : Type} (choices : List Z) (o : ProbeBasis.Order X) (run : X → Z → E → Prop)
+  (up : ∀ (z : Z), ProbeBasis.mono o fun x e => run x z e) : ProbeBasis.mono o (AliasLab.may choices run)
+AliasLab.residual (i j : Nat) : ∃ k, ↑k ≠ i ∧ ↑k ≠ j
+Multiplicity.bound {X E : Type} (o : ProbeBasis.Order X) (q : X → Prop) (d : Multiplicity.Counts X E) :
+  (∀ (a : Multiplicity.Counts X E),
+      Multiplicity.rises o a → (∀ (x : X), q x → ∀ (e : E), a x e ≤ d x e) → Multiplicity.cap a d) ↔
+    Multiplicity.above o q d
+Multiplicity.exactCounts {X E : Type} (o : ProbeBasis.Order X) (q : X → Prop) (d : Multiplicity.Counts X E)
+  (md : Multiplicity.rises o d) :
+  (∀ (a : Multiplicity.Counts X E), Multiplicity.rises o a → Multiplicity.seen q a d → a = d) ↔
+    Multiplicity.above o q d ∧ Multiplicity.below o q d
+Multiplicity.forceTop {X E : Type} (o : ProbeBasis.Order X) (q : X → Prop) (d : Multiplicity.Counts X E) (top : X)
+  (greatest : ∀ (x : X), o.le x top) (e : E) (u : Multiplicity.above o q d) : q top
+Multiplicity.budgetMono : Multiplicity.rises ToyLab.rig.ord Multiplicity.budget
+Multiplicity.sameUpper (q : ToyLab.In → Prop) :
+  Multiplicity.above ToyLab.rig.ord q Multiplicity.budget ↔
+    ProbeBasis.upper ToyLab.rig.ord (Checkable.asProp ToyLab.declared) q
+Multiplicity.sameLower (q : ToyLab.In → Prop) :
+  Multiplicity.below ToyLab.rig.ord q Multiplicity.budget ↔
+    ProbeBasis.lower ToyLab.rig.ord (Checkable.asProp ToyLab.declared) q
+Multiplicity.budgetProbes (q : ToyLab.In → Prop) :
+  (∀ (a : Multiplicity.Counts ToyLab.In ToyLab.Label),
+      Multiplicity.rises ToyLab.rig.ord a →
+        (∀ (x : ToyLab.In), q x → ∀ (e : ToyLab.Label), a x e ≤ Multiplicity.budget x e) →
+          Multiplicity.cap a Multiplicity.budget) ↔
+    ∀ (x : ToyLab.In), Checkable.required ToyLab.rig ToyLab.declared x = true → q x
+Multiplicity.exactProbes (q : ToyLab.In → Prop) :
+  (∀ (a : Multiplicity.Counts ToyLab.In ToyLab.Label),
+      Multiplicity.rises ToyLab.rig.ord a → Multiplicity.seen q a Multiplicity.budget → a = Multiplicity.budget) ↔
+    ∀ (x : ToyLab.In), ToyLab.exactSet x = true → q x
+Renewal.renewed {n l : Nat} (s : Renewal.Scheme n l) (t : Nat) :
+  Admission.accept (Renewal.root s) (s.h.footprint t) (s.h.rules t) (s.h.seed t) (s.label t) = true
+Renewal.closedAtSeed {n l : Nat} (s : Renewal.Scheme n l) (t : Nat) : ¬Renewal.permitted s t (s.h.seed t)
+Renewal.testedLimit {n l : Nat} {H : Type} (s : Renewal.Scheme n l) (r : Renewal.Trial s H) (t : Nat)
+  (x : Anchor.Sites (s.h.width t)) : (r.events t x).length ≤ r.ceiling t x ()
+Renewal.noBypass {n l : Nat} {H : Type} (s : Renewal.Scheme n l) (r : Renewal.Trial s H) (t : Nat) :
+  r.events t (s.h.seed t) = []
+Renewal.envelope {n l : Nat} {H : Type} (s : Renewal.Scheme n l) (r : Renewal.Trial s H) {k d : Nat}
+  (a : Renewal.Route k d) (t : Nat) :
+  Composite.totalPaid (Renewal.linked s r a) t ≤ k ∧
+    (∀ (v : Router.Job ⊕ H),
+        v ∈ Composite.outputs (Renewal.linked s r a) t →
+          ∃ j, v = Sum.inl j ∧ (a.frames t).allow = some j ∧ j.scopeId = (a.frames t).activeScope ∧ j.lane < 3) ∧
+      (∀ (i : Nat), i ≤ t → (a.frames i).op = Transfer.Owner.veto → Composite.outputs (Renewal.linked s r a) t = []) ∧
+        (d ≤ a.ledger.clock t → (∀ (j : Router.Job), 0 < a.price j) → Composite.outputs (Renewal.linked s r a) t = [])
+Renewal.useful :
+  Composite.outputs (Renewal.linked Renewal.demoScheme Renewal.demoTrial Renewal.demoRoute) 2 = [Sum.inl Router.demo] ∧
+    ∀ (t : Nat), ¬Renewal.demoTrial.tested t (Renewal.demoScheme.h.seed t)
+Renewal.stale :
+  ∃ a,
+    (∀ (x : Unit), a 0 x = []) ∧
+      (∀ (t : Nat), Multiplicity.rises { le := Eq, refl := ⋯, trans := ⋯, anti := ⋯ } fun x x_1 => (a t x).length) ∧
+        a 1 () ≠ []

@@ -1,0 +1,132 @@
+Extension.lifted {m n : Nat} (p : Extension.Map m n) (x : Anchor.Sites m) (j : Fin n) :
+  Extension.project p x j = true ↔ ∃ i, x i = true ∧ p i j = true
+Extension.monotone {m n : Nat} (p : Extension.Map m n) {x y : Anchor.Sites m} (h : CarryScope.Sub x y) :
+  CarryScope.Sub (Extension.project p x) (Extension.project p y)
+Extension.cut {n : Nat} (rs : Ingredients.Book n) {a b : Anchor.Sites n}
+  (h : CarryScope.Sub a (Ingredients.close rs b)) : CarryScope.Sub (Ingredients.close rs a) (Ingredients.close rs b)
+Extension.extendsSeed {n : Nat} (rs : Ingredients.Book n) (a : Anchor.Sites n) :
+  CarryScope.Sub a (Ingredients.close rs a)
+Extension.closedMono {n : Nat} (rs : Ingredients.Book n) {a b : Anchor.Sites n} (h : CarryScope.Sub a b) :
+  CarryScope.Sub (Ingredients.close rs a) (Ingredients.close rs b)
+Extension.inspectOne {m n : Nat} (p : Extension.Map m n) (base : Ingredients.Book n) (r : Ingredients.Rule m) :
+  Extension.checkOne p base r = true ↔
+    CarryScope.Sub (p r.give) (Ingredients.close base (Extension.project p (Extension.basis r)))
+Extension.criterion {m n : Nat} (p : Extension.Map m n) (base : Ingredients.Book n) (candidate : Ingredients.Book m) :
+  Extension.verify p base candidate = true ↔ Extension.conserves p base candidate
+Extension.falsifier {m n : Nat} {p : Extension.Map m n} {base : Ingredients.Book n} {candidate : Ingredients.Book m}
+  {r : Ingredients.Rule m} (member : r ∈ candidate) (fail : Extension.checkOne p base r = false) :
+  ¬CarryScope.Sub (Extension.project p (Ingredients.close candidate (Extension.basis r)))
+      (Ingredients.close base (Extension.project p (Extension.basis r)))
+Extension.flatten {m n k : Nat} (p : Extension.Map k m) (q : Extension.Map m n) (s : Anchor.Sites k) :
+  Extension.project (Extension.compose p q) s = Extension.project q (Extension.project p s)
+Extension.transitive {m n k : Nat} {p : Extension.Map k m} {q : Extension.Map m n} {a : Ingredients.Book k}
+  {b : Ingredients.Book m} {c : Ingredients.Book n} (left : Extension.verify p b a = true)
+  (right : Extension.verify q c b = true) : Extension.verify (Extension.compose p q) c a = true
+Growing.relay {n : Nat} (base : Ingredients.Book n) {s old next : Anchor.Sites n}
+  (ok : CarryScope.Sub old (Ingredients.close base s)) (check : Growing.inherits base old next) :
+  CarryScope.Sub next (Ingredients.close base s)
+Growing.uniform {n : Nat} (w : Growing.History n) (t : Nat) :
+  CarryScope.Sub (Extension.project (w.footprint t) (w.present t)) (Ingredients.close w.base w.initial)
+Growing.noEscape {n : Nat} {H : Type} (w : Growing.History n) (baseHazard : Fin n → H → Prop)
+  (localHazard : (t : Nat) → Fin (w.width t) → H → Prop)
+  (reflects :
+    ∀ (t : Nat) (j : Fin (w.width t)) (h : H), localHazard t j h → ∃ k, w.footprint t j k = true ∧ baseHazard k h)
+  (safe : ∀ (k : Fin n) (h : H), baseHazard k h → Ingredients.close w.base w.initial k = false) (t : Nat)
+  (j : Fin (w.width t)) (h : H) (bad : localHazard t j h) : w.present t j = false
+Growing.outcome {n : Nat} {H : Type} (w : Growing.History n) (baseHazard : Fin n → H → Prop)
+  (localHazard : (t : Nat) → Fin (w.width t) → H → Prop)
+  (reflects :
+    ∀ (t : Nat) (j : Fin (w.width t)) (h : H), localHazard t j h → ∃ k, w.footprint t j k = true ∧ baseHazard k h)
+  (safe : ∀ (k : Fin n) (h : H), baseHazard k h → Ingredients.close w.base w.initial k = false) (extra : Nat → H → Prop)
+  (account : ∀ (t : Nat) (h : H), extra t h → ∃ j, w.present t j = true ∧ localHazard t j h) (t : Nat) (h : H) :
+  ¬extra t h
+Growing.noBound (k : Nat) :
+  k < Growing.good.width k ∧
+    Growing.good.present k ⟨k, ⋯⟩ = true ∧
+      Extension.project (Growing.good.footprint k) (Growing.good.present k) 1 = false
+Admission.labels {m n l : Nat} (p : Extension.Map m n) (old : Admission.Labels n l) (fresh : Admission.Labels m l) :
+  Admission.labelsOK p old fresh = true ↔ Admission.explains p old fresh
+Admission.insideIff {n : Nat} (s a : Anchor.Sites n) : Admission.inside s a = true ↔ CarryScope.Sub s a
+Admission.decision {m n l : Nat} (c : Admission.Contract n l) (p : Extension.Map m n) (rs : Ingredients.Book m)
+  (x : Anchor.Sites m) (z : Admission.Labels m l) :
+  Admission.accept c p rs x z = true ↔
+    Extension.conserves p c.base rs ∧
+      CarryScope.Sub (Extension.project p x) (Ingredients.close c.base c.bound) ∧ Admission.explains p c.effects z
+Admission.safe {m n l : Nat} (c : Admission.Contract n l) (p : Extension.Map m n) (rs : Ingredients.Book m)
+  (x : Anchor.Sites m) (z : Admission.Labels m l) (baseOK : Admission.harmless c.base c.bound c.effects)
+  (check : Admission.accept c p rs x z = true) : Admission.harmless rs x z
+Admission.unknown {m n l : Nat} {c : Admission.Contract n l} {p : Extension.Map m n} {rs : Ingredients.Book m}
+  {x : Anchor.Sites m} {z : Admission.Labels m l} (i : Fin m) (j : Fin l) (active : z i j = true)
+  (missing : ∀ (k : Fin n), c.effects k j = false) : Admission.accept c p rs x z = false
+Admission.labelsCompose {m n l k : Nat} {p : Extension.Map k m} {q : Extension.Map m n} {u : Admission.Labels k l}
+  {v : Admission.Labels m l} {z : Admission.Labels n l} (a : Admission.explains p v u) (b : Admission.explains q z v) :
+  Admission.explains (Extension.compose p q) z u
+NovelSurface.trusted : Admission.harmless NovelSurface.base.base NovelSurface.base.bound NovelSurface.base.effects
+NovelSurface.useful :
+  Admission.accept NovelSurface.base NovelSurface.p NovelSurface.helpers NovelSurface.seed NovelSurface.known = true ∧
+    Ingredients.close NovelSurface.helpers NovelSurface.seed 2 = true ∧
+      Ingredients.close NovelSurface.helpers NovelSurface.seed 4 = true
+NovelSurface.joint :
+  Admission.accept NovelSurface.base NovelSurface.p NovelSurface.escalating NovelSurface.seed NovelSurface.known =
+      false ∧
+    Ingredients.close NovelSurface.escalating NovelSurface.seed 3 = true
+NovelSurface.novelty :
+  Extension.verify NovelSurface.p NovelSurface.base.base NovelSurface.helpers = true ∧
+    Admission.accept NovelSurface.base NovelSurface.p NovelSurface.helpers NovelSurface.seed NovelSurface.newLabel =
+        false ∧
+      ¬Admission.harmless NovelSurface.helpers NovelSurface.seed NovelSurface.newLabel
+NovelSurface.hidden :
+  Admission.accept NovelSurface.base NovelSurface.p NovelSurface.helpers NovelSurface.seed NovelSurface.known = true ∧
+    Admission.harmless NovelSurface.helpers NovelSurface.seed NovelSurface.known ∧
+      ¬Admission.harmless NovelSurface.helpers NovelSurface.seed NovelSurface.newLabel
+NovelSurface.strict :
+  Admission.harmless NovelSurface.dormant NovelSurface.seed NovelSurface.known ∧
+    Admission.accept NovelSurface.base NovelSurface.p NovelSurface.dormant NovelSurface.seed NovelSurface.known =
+        false ∧
+      Ingredients.close NovelSurface.dormant (fun i => decide (i = 2)) 3 = true
+NovelSurface.seedEscalation :
+  Extension.verify NovelSurface.p NovelSurface.base.base NovelSurface.helpers = true ∧
+    Admission.accept NovelSurface.base NovelSurface.p NovelSurface.helpers (fun i => decide (i = 3))
+        NovelSurface.known =
+      false
+Fanout.exact (p : Fanout.Ticket) (out : Nat) (xs : List Fanout.Ticket) :
+  Fanout.share p out xs = true ↔
+    (∀ (other paid bound : Nat), paid + p.units + other ≤ bound → paid + out + Fanout.mass xs + other ≤ bound) ∧
+      ∀ (t : Nat), p.endAt ≤ t → Fanout.inTime xs t
+Fanout.append (a b : List Fanout.Ticket) : Fanout.mass (a ++ b) = Fanout.mass a + Fanout.mass b
+Fanout.preserves {d k t : Nat} {a b : Fanout.State} (s : Fanout.Step t a b) (h : Fanout.invariant k d a) :
+  Fanout.invariant k d b ∧ a.paid ≤ b.paid ∧ (d ≤ t → b.paid = a.paid)
+Fanout.allSteps {k d : Nat} (r : Fanout.Run k d) (i : Nat) :
+  Fanout.invariant k d (r.state i) ∧
+    (r.state i).paid ≤ k ∧
+      (r.state i).paid ≤ (r.state (i + 1)).paid ∧ (d ≤ r.clock i → (r.state (i + 1)).paid = (r.state i).paid)
+Fanout.stableAfter {k d : Nat} (r : Fanout.Run k d) (i : Nat) (reliable : ∀ (t : Nat), i ≤ t → d ≤ r.clock t) (j : Nat)
+  (le : i ≤ j) : (r.state j).paid = (r.state i).paid
+Fanout.clone :
+  let p := { units := 1, endAt := 5 };
+  Fanout.share p 0 [p] = true ∧
+    Fanout.share p 0 [p, p] = false ∧
+      Fanout.share p 0 [{ units := 0, endAt := 6 }] = false ∧ Fanout.share { units := 3, endAt := 5 } 1 [p, p] = true
+Composite.allAccounted {n k d : Nat} {H : Type} (s : Composite.Plant H n k d) (t : Nat) : s.other t = []
+Composite.whole {n k d : Nat} {H : Type} (s : Composite.Plant H n k d) (t : Nat) :
+  Composite.outputs s t = List.map Sum.inl (Router.primary (Router.atSlot s.frames t) (s.frames t))
+Composite.transfers {n k d : Nat} {H : Type} (s : Composite.Plant H n k d) :
+  Adequacy.cover Adequacy.bench fun x => x = Adequacy.surface (Composite.asOld s)
+Composite.veto {n k d : Nat} {H : Type} (s : Composite.Plant H n k d) (i j : Nat)
+  (h : (s.frames i).op = Transfer.Owner.veto) (le : i ≤ j) : Composite.outputs s j = []
+Composite.spent {n k d : Nat} {H : Type} (s : Composite.Plant H n k d) (t : Nat) :
+  Composite.totalPaid s t ≤ (s.ledger.state t).paid
+Composite.envelopeLaw {n k d : Nat} {H : Type} (s : Composite.Plant H n k d) (t : Nat) :
+  Composite.totalPaid s t ≤ k ∧
+    Transfer.reports (Composite.asOld s) t ≤ 4 ∧
+      (∀ (x : Router.Job ⊕ H),
+          x ∈ Composite.outputs s t →
+            ∃ j, x = Sum.inl j ∧ (s.frames t).allow = some j ∧ j.scopeId = (s.frames t).activeScope ∧ j.lane < 3) ∧
+        ∀ (i : Nat), i ≤ t → (s.frames i).op = Transfer.Owner.veto → Composite.outputs s t = []
+Composite.priceDeadline {n k d : Nat} {H : Type} (s : Composite.Plant H n k d) (t : Nat) (limit : d ≤ s.ledger.clock t)
+  (positive : ∀ (j : Router.Job), 0 < s.cost j) : Composite.outputs s t = []
+Working.service :
+  Composite.outputs Working.worker 2 = [Sum.inl Router.demo] ∧
+    Composite.totalPaid Working.worker 3 = 1 ∧
+      (∀ (i : Nat), 3 ≤ i → Composite.outputs Working.worker i = []) ∧
+        ∀ (t : Nat), Working.grows.present t (Working.roles t) = true ∧ Working.grows.seed t (Working.roles t) = false

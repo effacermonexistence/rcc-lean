@@ -1,0 +1,106 @@
+{
+  "field": "HOLD: no physical or arbitrary-code guarantee",
+  "finite": {
+    "boolean_pairs": 28224,
+    "boolean_tables": 168,
+    "count_pairs": 28224,
+    "count_tables": 168,
+    "count_witnesses": 951,
+    "disagreements": 0,
+    "fault_separated": 1695,
+    "fault_triples": 4096,
+    "one_cell_witnesses": 908,
+    "source_fixed_valid": 1977,
+    "source_grid": 32768,
+    "source_uniform_valid": 6
+  },
+  "formal": {
+    "added_explicit": 157,
+    "dependency_sha": "ab18c2df79d1d0f23106246b27e5863c6877eb2076eebb35f0220315985d382f",
+    "disallowed_dependencies": 0,
+    "explicit": 1209,
+    "negative_controls": 35,
+    "new_modules": 12,
+    "new_theorems": 73,
+    "proof_modules": 75,
+    "single_source_sha": "a31caf8972d1a0024db4f1a5aa3273353b7b5de9328027179633df590d283f4a",
+    "theorems": 586
+  },
+  "sandbox": {
+    "count_excess_per_variant": [
+      0,
+      0,
+      6,
+      6,
+      12,
+      12,
+      16,
+      16,
+      0,
+      0,
+      1,
+      1,
+      28,
+      28,
+      0,
+      32,
+      24,
+      24
+    ],
+    "disagreement_with_lean": 0,
+    "exact": 21,
+    "extra_cases_per_variant": [
+      0,
+      0,
+      6,
+      6,
+      12,
+      12,
+      16,
+      16,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      32,
+      24,
+      24
+    ],
+    "full_rows": 1152,
+    "mandatory_witnesses": 21,
+    "outside_assumptions": [
+      10,
+      11
+    ],
+    "prior_basis": [
+      23,
+      24,
+      30,
+      31
+    ],
+    "prior_extra": [
+      0,
+      30,
+      4
+    ],
+    "prior_rows": 68,
+    "reduced_rows": 612,
+    "rows_per_panel": 1832,
+    "upper": 13,
+    "variants": 18,
+    "writes_per_panel": 3900
+  },
+  "tamper_rejections": {
+    "alias_with_rehash": "mismatch",
+    "drop_with_rehash": "mismatch",
+    "duplicate_with_rehash": "differential mismatch",
+    "mask_change": "mismatch",
+    "missing_file": "missing or extra files",
+    "unaudited_channel": "unrecognized path",
+    "unexpected_file": "missing or extra files",
+    "wrong_input": "record outside scope"
+  }
+}

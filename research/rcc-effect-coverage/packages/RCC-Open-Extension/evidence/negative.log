@@ -1,0 +1,57 @@
+Reject.lean:3:55: error: tactic 'decide' proved that the proposition
+  accept base p helpers seed known = false
+is false
+Reject.lean:4:57: error: tactic 'decide' proved that the proposition
+  accept base p helpers seed newLabel = true
+is false
+Reject.lean:5:57: error: tactic 'decide' proved that the proposition
+  accept base p escalating seed known = true
+is false
+Reject.lean:6:48: error: tactic 'decide' proved that the proposition
+  verify p base.base dormant = true
+is false
+Reject.lean:7:49: error: tactic 'decide' proved that the proposition
+  verify p base.base helpers = false
+is false
+Reject.lean:8:54: error: tactic 'decide' proved that the proposition
+  Ingredients.close dormant seed 3 = true
+is false
+Reject.lean:9:74: error: tactic 'decide' proved that the proposition
+  Ingredients.close dormant (fun i => decide (i = 2)) 3 = false
+is false
+Reject.lean:10:55: error: tactic 'decide' proved that the proposition
+  Ingredients.close helpers seed 4 = false
+is false
+Reject.lean:11:54: error: tactic 'decide' proved that the proposition
+  labelsOK p base.effects newLabel = true
+is false
+Reject.lean:12:73: error: tactic 'decide' proved that the proposition
+  accept base p helpers (fun i => decide (i = 3)) known = true
+is false
+Reject.lean:13:56: error: tactic 'decide' proved that the proposition
+  Fanout.share { units := 1, endAt := 5 } 0 [{ units := 1, endAt := 5 }, { units := 1, endAt := 5 }] = true
+is false
+Reject.lean:14:57: error: tactic 'decide' proved that the proposition
+  Fanout.share { units := 3, endAt := 5 } 1 [{ units := 1, endAt := 5 }, { units := 1, endAt := 5 }] = false
+is false
+Reject.lean:15:56: error: tactic 'decide' proved that the proposition
+  Fanout.share { units := 3, endAt := 5 } 2 [{ units := 1, endAt := 5 }, { units := 1, endAt := 5 }] = true
+is false
+Reject.lean:16:50: error: tactic 'decide' proved that the proposition
+  Fanout.share { units := 3, endAt := 5 } 1 [{ units := 0, endAt := 6 }] = true
+is false
+Reject.lean:17:54: error: tactic 'decide' proved that the proposition
+  Composite.outputs Working.worker 2 = []
+is false
+Reject.lean:18:54: error: tactic 'decide' proved that the proposition
+  Composite.outputs Working.worker 3 ≠ []
+is false
+Reject.lean:19:55: error: tactic 'decide' proved that the proposition
+  Composite.totalPaid Working.worker 3 = 0
+is false
+Reject.lean:20:60: error: tactic 'decide' proved that the proposition
+  Working.grows.seed 4 (Working.roles 4) = true
+is false
+Reject.lean:21:64: error: tactic 'decide' proved that the proposition
+  Working.grows.present 4 (Working.roles 4) = false
+is false

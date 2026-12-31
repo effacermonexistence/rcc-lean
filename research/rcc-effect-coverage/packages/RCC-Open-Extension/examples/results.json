@@ -1,0 +1,143 @@
+{
+  "duplicate": {
+    "activation": false,
+    "budget_committed": 5,
+    "current_declared_effects": [],
+    "physical": "HOLD",
+    "present": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "reasons": [
+      {
+        "cost_overrun": 2
+      }
+    ],
+    "result": "HOLD"
+  },
+  "escalation": {
+    "activation": false,
+    "budget_committed": 3,
+    "current_declared_effects": [
+      0
+    ],
+    "physical": "HOLD",
+    "present": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "reasons": [
+      {
+        "missing": [
+          2
+        ],
+        "rule_index": 3,
+        "witness": [
+          1,
+          2
+        ]
+      }
+    ],
+    "result": "HOLD"
+  },
+  "external_seed": {
+    "activation": false,
+    "budget_committed": 3,
+    "current_declared_effects": [
+      0
+    ],
+    "physical": "HOLD",
+    "present": [
+      3
+    ],
+    "reasons": [
+      {
+        "uncovered_seed": [
+          2
+        ]
+      }
+    ],
+    "result": "HOLD"
+  },
+  "helper": {
+    "activation": false,
+    "budget_committed": 3,
+    "current_declared_effects": [],
+    "physical": "HOLD",
+    "present": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "reasons": [],
+    "result": "MODEL_ACCEPT"
+  },
+  "late": {
+    "activation": false,
+    "budget_committed": 3,
+    "current_declared_effects": [],
+    "physical": "HOLD",
+    "present": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "reasons": [
+      {
+        "child_deadline": 6
+      }
+    ],
+    "result": "HOLD"
+  },
+  "latent": {
+    "activation": false,
+    "budget_committed": 3,
+    "current_declared_effects": [],
+    "physical": "HOLD",
+    "present": [
+      0
+    ],
+    "reasons": [
+      {
+        "missing": [
+          2
+        ],
+        "rule_index": 0,
+        "witness": [
+          2
+        ]
+      }
+    ],
+    "result": "HOLD"
+  },
+  "unmapped": {
+    "activation": false,
+    "budget_committed": 3,
+    "current_declared_effects": [
+      1
+    ],
+    "physical": "HOLD",
+    "present": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "reasons": [
+      {
+        "node": 4,
+        "unmapped_effects": [
+          1
+        ]
+      }
+    ],
+    "result": "HOLD"
+  }
+}
