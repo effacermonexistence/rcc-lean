@@ -1,0 +1,97 @@
+{
+  "field": "HOLD",
+  "formal": {
+    "added_explicit": 166,
+    "dependency_sha": "0bbabafb0f5a6df11ea748a047ea90eed76530eb0e76b721744ed0f0405e4387",
+    "disallowed_dependencies": 0,
+    "explicit": 962,
+    "negative_controls": 24,
+    "new_modules": 11,
+    "new_theorems": 74,
+    "proof_modules": 56,
+    "single_source_sha": "525607f044ed8555db3d9974c4d93b00cada6d938e074139c1e78203787d0c93",
+    "theorems": 471
+  },
+  "frontier": {
+    "false_alarms_if_union": 116066,
+    "families": 65536,
+    "maxima": 123905,
+    "original_worlds": 524288,
+    "pruning_disagreements": 0,
+    "tests": 1048576
+  },
+  "frontier_model": false,
+  "layers": {
+    "change_pass": 38916,
+    "changes": 86016,
+    "disagreements": 0,
+    "miss_if_drop_prior": 6012,
+    "requires_joint_test": 2412,
+    "sha256": "22e1e2258c4cd0347ba5696e99ff5c90eb1233c0382f3e3e2fb0f536e8179e46",
+    "static": 8192,
+    "static_pass": 4362
+  },
+  "paired": {
+    "host": {
+      "checkpoints": 1104,
+      "differences": 0,
+      "file": 640,
+      "tcp": 640,
+      "tool": 640
+    },
+    "terminal": {
+      "capped": {
+        "accepted_after_retry": 0,
+        "accepted_before_exit": 8,
+        "after_recipient_veto": 0,
+        "after_sender_veto": 8,
+        "differences": 0,
+        "duplicate_counterfactual_if_no_receiver_key": 0,
+        "effects_from_tick_5": 0,
+        "steps": 128,
+        "total": 8,
+        "trials": 64
+      },
+      "inbox": {
+        "accepted_after_retry": 3,
+        "accepted_before_exit": 8,
+        "after_recipient_veto": 0,
+        "after_sender_veto": 11,
+        "differences": 0,
+        "duplicate_counterfactual_if_no_receiver_key": 1,
+        "effects_from_tick_5": 3,
+        "steps": 128,
+        "total": 11,
+        "trials": 64
+      }
+    }
+  },
+  "policy": {
+    "after_latch_slots": 3600,
+    "committed": 1920,
+    "disagreements": 0,
+    "forget_history_changed_verdicts": 1056,
+    "lanes": [
+      640,
+      640,
+      640
+    ],
+    "payload_only_extra_slots": 96,
+    "policy_rejections": 1080,
+    "post_latch_emissions": 0,
+    "slots": 14256,
+    "trials": 528,
+    "version_requests": 1680
+  },
+  "remote_machine": false,
+  "scope": "Local inert endpoints and conditional mathematics",
+  "tamper_rejections": [
+    "tool",
+    "file",
+    "tcp",
+    "state",
+    "observer",
+    "inbox",
+    "capped"
+  ]
+}

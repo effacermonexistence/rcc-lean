@@ -1,0 +1,83 @@
+{
+  "classification": "FORMAL_AND_DISCRETE_SIMULATION_ONLY",
+  "live": "HOLD",
+  "transitions": {
+    "rows": 73728,
+    "output_bits": 663552,
+    "disagreements": 0,
+    "sha256": "adc0d430df3527b83456a0138be324e5df204694a744395526fb60d49f32d638"
+  },
+  "schedules": {
+    "cases": 4914,
+    "universal_cut": 3145,
+    "escape_checked": 1769,
+    "disagreements": 0,
+    "examples": [
+      {
+        "L": [
+          2,
+          2
+        ],
+        "k": 1,
+        "slots": 2,
+        "ticks": [
+          "01",
+          "10"
+        ]
+      },
+      {
+        "L": [
+          1,
+          2,
+          3
+        ],
+        "k": 1,
+        "slots": 3,
+        "ticks": [
+          "001",
+          "001",
+          "010"
+        ]
+      },
+      {
+        "L": [
+          2,
+          2,
+          3
+        ],
+        "k": 2,
+        "slots": 2,
+        "ticks": [
+          "011",
+          "101"
+        ]
+      }
+    ]
+  },
+  "reachability": {
+    "configs": 5760,
+    "ruling_disagreements": 0,
+    "failures_only_later": 67,
+    "passing": 108,
+    "strong_designs": 180,
+    "strong_passes": 108,
+    "AB22_D3_B0": [
+      31
+    ],
+    "AB22_D4_B1": [
+      31
+    ],
+    "shortest": {
+      "rotating": 2,
+      "threshold": null,
+      "late": 2,
+      "one_blackout": 3,
+      "budgeted": null,
+      "forget_on_move": 3,
+      "volatile": 3,
+      "lost_stop": 3,
+      "old_grant": 3,
+      "moved_after_A": 3
+    }
+  }
+}

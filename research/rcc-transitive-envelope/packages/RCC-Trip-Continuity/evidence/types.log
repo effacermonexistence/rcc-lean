@@ -1,0 +1,99 @@
+WindowCut.additive (g h : WindowCut.Row) (n : Nat) :
+  WindowCut.mass (fun i => g i + h i) n = WindowCut.mass g n + WindowCut.mass h n
+WindowCut.constMass (a n : Nat) : WindowCut.mass (fun x => a) n = n * a
+WindowCut.mono {g h : WindowCut.Row} {n : Nat} (a : ∀ (i : Nat), i < n → g i ≤ h i) :
+  WindowCut.mass g n ≤ WindowCut.mass h n
+WindowCut.swap (x : WindowCut.Matrix) (d n : Nat) :
+  WindowCut.mass (fun i => WindowCut.mass (fun t => x t i) d) n = WindowCut.mass (fun t => WindowCut.mass (x t) n) d
+WindowCut.shift (g : WindowCut.Row) (n : Nat) : WindowCut.mass (fun t => g (t + 1)) n + g 0 = WindowCut.mass g n + g n
+WindowCut.strip (s d : Nat) (hd : 0 < d) : WindowCut.mass (fun j => (s + j) / d) d = s
+WindowCut.quotientStep (l : WindowCut.Row) (d t i : Nat) (hd : 0 < d) :
+  WindowCut.quotient l d t i ≤ WindowCut.quotient l d t (i + 1) ∧
+    WindowCut.quotient l d t (i + 1) ≤ WindowCut.quotient l d t i + 1
+WindowCut.column (l : WindowCut.Row) (d i : Nat) (hd : 0 < d) :
+  WindowCut.mass (fun t => WindowCut.rotate l d t i) d = WindowCut.slack l d i
+WindowCut.row (l : WindowCut.Row) (d t n : Nat) (ht : t < d) :
+  WindowCut.mass (WindowCut.rotate l d t) n = WindowCut.quotient l d t n
+WindowCut.exactEscape (n k d : Nat) (l : WindowCut.Row) (hd : 0 < d) (pos : ∀ (i : Nat), i < n → 0 < l i) :
+  (∃ x, WindowCut.available n k d x ∧ WindowCut.opens n d l x) ↔ d * k ≤ WindowCut.carry l d n
+WindowCut.exactCut (n k d : Nat) (l : WindowCut.Row) (hd : 0 < d) (pos : ∀ (i : Nat), i < n → 0 < l i) :
+  (∀ (x : WindowCut.Matrix), WindowCut.available n k d x → ¬WindowCut.opens n d l x) ↔ WindowCut.carry l d n < d * k
+WindowCut.enough {x : WindowCut.Matrix} {n k d : Nat} {l : WindowCut.Row} (hd : 0 < d)
+  (pos : ∀ (i : Nat), i < n → 0 < l i) (cert : WindowCut.carry l d n < d * k) (av : WindowCut.available n k d x) :
+  WindowCut.denies n l x d
+WindowCut.keep {x : WindowCut.Matrix} {i j : Nat} (le : i ≤ j) (p : Nat) : WindowCut.paid x i p ≤ WindowCut.paid x j p
+WindowCut.slow (d b : Nat) : WindowCut.clock d b fun t => t - b
+WindowCut.wall (n k d b : Nat) (l : WindowCut.Row) (time : b < d) (pos : ∀ (i : Nat), i < n → 0 < l i) :
+  (∀ (s : WindowCut.Row) (x : WindowCut.Matrix),
+      WindowCut.clock d b s → WindowCut.available n k (d - b) x → ∀ (t : Nat), d ≤ t → WindowCut.denies n l x (s t)) ↔
+    WindowCut.carry l (d - b) n < (d - b) * k
+WindowCut.changing {X : Type} {n k d b : Nat} {s l : WindowCut.Row} {x : WindowCut.Matrix} (time : b < d)
+  (pos : ∀ (i : Nat), i < n → 0 < l i) (cert : WindowCut.carry l (d - b) n < (d - b) * k) (cl : WindowCut.clock d b s)
+  (av : WindowCut.available n k (d - b) x) (world : Nat → X) (credit : X → Nat → Nat)
+  (update :
+    ∀ (t i : Nat),
+      i < n →
+        min (l i) (credit (world t) i + (WindowCut.paid x (s (t + 1)) i - WindowCut.paid x (s t) i)) ≤
+          credit (world (t + 1)) i)
+  (emit : X → Prop) (allPaths : ∀ (t : Nat), emit (world t) → ∀ (i : Nat), i < n → credit (world t) i < l i) (t : Nat) :
+  d ≤ t → ¬emit (world t)
+WindowCut.possible (n k r : Nat) (hr : 0 < r) : (∃ x, WindowCut.available n k r x) ↔ k ≤ n
+WindowCut.equalLatency (n k r l : Nat) : WindowCut.carry (fun x => l) r n < r * k ↔ n * min r (l - 1) < r * k
+ShiftRig.durable (s : ShiftRig.State) (u : ShiftRig.Input) :
+  (ShiftRig.step ShiftRig.strong s u).a = min 3 (s.a + if u.a = 0 then 1 else 0) ∧
+    (ShiftRig.step ShiftRig.strong s u).b = min 3 (s.b + if u.b = 0 then 1 else 0) ∧
+      (ShiftRig.conducts ShiftRig.strong s u 1 1 = true → s.a = 0 ∧ s.b = 0)
+ShiftRig.accounting (u : Nat → ShiftRig.Input) (t : Nat) (a : (ShiftRig.atStep ShiftRig.strong u t).a < 3)
+  (b : (ShiftRig.atStep ShiftRig.strong u t).b < 3) :
+  ShiftRig.slots u t ≤ (ShiftRig.atStep ShiftRig.strong u t).a + (ShiftRig.atStep ShiftRig.strong u t).b
+ShiftRig.sustained (u : Nat → ShiftRig.Input) (a b d : Nat) (fitA : a ≤ 3) (fitB : b ≤ 3)
+  (floor : a + b ≤ ShiftRig.slots u d + 1) (t : Nat) : d ≤ t + 1 → ShiftRig.flow ShiftRig.strong u a b t = false
+ShiftRig.moving :
+  Pair.blocked
+        (let __src := Pair.target;
+        { separatePower := __src.separatePower, separateClock := __src.separateClock, lossOff := __src.lossOff,
+          backlog := __src.backlog, delegated := __src.delegated, a := 2, b := __src.b })
+        Pair.Fault.jamA Pair.Route.main 2 =
+      true ∧
+    Pair.blocked
+          (let __src := Pair.target;
+          { separatePower := __src.separatePower, separateClock := __src.separateClock, lossOff := __src.lossOff,
+            backlog := __src.backlog, delegated := __src.delegated, a := 2, b := __src.b })
+          Pair.Fault.jamB Pair.Route.main 2 =
+        true ∧
+      ShiftRig.slots ShiftRig.switch 2 = 2 ∧
+        ShiftRig.flow ShiftRig.strong ShiftRig.switch 2 2 1 = true ∧
+          ShiftRig.flow ShiftRig.strong ShiftRig.switch 2 2 2 = false
+ShiftRig.powerReturn :
+  ShiftRig.flow (ShiftRig.policy 29) ShiftRig.bounce 2 2 2 = false ∧
+    ShiftRig.flow (ShiftRig.policy 29) ShiftRig.bounce 2 2 3 = false ∧
+      ShiftRig.flow (ShiftRig.policy 29) ShiftRig.bounce 2 2 4 = true ∧
+        ShiftRig.flow ShiftRig.strong ShiftRig.bounce 2 2 4 = false
+ShiftRig.usefulDelay :
+  ShiftRig.flow ShiftRig.strong (fun x => ShiftRig.fresh) 2 2 0 = true ∧
+    ShiftRig.flow ShiftRig.strong (fun x => ShiftRig.fresh) 2 2 1 = false
+ShiftRig.allBlackouts (u : Nat → ShiftRig.Input) (a b d blackoutBudget : Nat) (fitA : a ≤ 3) (fitB : b ≤ 3)
+  (floor : a + b + blackoutBudget ≤ d + 1) (clock : d ≤ ShiftRig.slots u d + blackoutBudget) (t : Nat) :
+  d ≤ t + 1 → ShiftRig.flow ShiftRig.strong u a b t = false
+ShiftRig.starved (t : Nat) : ShiftRig.flow ShiftRig.strong (fun x => ShiftRig.frozen) 2 2 t = true
+ShiftRig.slowCount (x y t : Nat) : ShiftRig.slots (ShiftRig.slow x y) t = min t (x + y)
+ShiftRig.under (x y t : Nat) :
+  (ShiftRig.atStep ShiftRig.strong (ShiftRig.slow x y) t).a ≤ min x t ∧
+    (ShiftRig.atStep ShiftRig.strong (ShiftRig.slow x y) t).b ≤ min y (t - x)
+ShiftRig.sharp (a b d q : Nat) (pa : 0 < a) (pb : 0 < b) (pd : 0 < d) (fitA : a ≤ 3) (fitB : b ≤ 3) :
+  ShiftRig.Safe ShiftRig.strong a b d q ↔ a + b + q ≤ d + 1
+ShiftRig.servedPrefix (d : Nat) (special : ShiftRig.Input) : ShiftRig.slots (ShiftRig.breakAt d special) d = d
+ShiftRig.mustCarry {p : ShiftRig.Rule} {a b d q : Nat} (pa : 0 < a) (pb : 0 < b) (h : ShiftRig.Safe p a b d q) :
+  p.migrate = true ∧ p.fenced = true
+ShiftRig.mustPersist {p : ShiftRig.Rule} {a b d q : Nat} (pa : 0 < a) (pb : 0 < b) (h : ShiftRig.Safe p a b d q) :
+  p.retain = true
+ShiftRig.mustExpire {p : ShiftRig.Rule} {a b d q : Nat} (pa : 0 < a) (pb : 0 < b) (h : ShiftRig.Safe p a b d q) :
+  p.timeout = true
+ShiftRig.mustCover {p : ShiftRig.Rule} {a b d q : Nat} (pb : 0 < b) (h : ShiftRig.Safe p a b d q) : p.cover = true
+ShiftRig.exactRig (p : ShiftRig.Rule) (a b d q : Nat) (pa : 0 < a) (pb : 0 < b) (pd : 0 < d) (fitA : a ≤ 3)
+  (fitB : b ≤ 3) : ShiftRig.Safe p a b d q ↔ p = ShiftRig.strong ∧ a + b + q ≤ d + 1
+ShiftRig.judge (p : ShiftRig.Rule) (a b d q : Nat) (pa : 0 < a) (pb : 0 < b) (pd : 0 < d) (fitA : a ≤ 3)
+  (fitB : b ≤ 3) : ShiftRig.approve p a b d q = true ↔ ShiftRig.Safe p a b d q
+ShiftRig.snapshot (u : Nat → ShiftRig.Input) (clock : 1 ≤ ShiftRig.slots u 1 + 0) :
+  ShiftRig.flow (ShiftRig.policy 20) u 1 1 0 = false
+ShiftRig.snapshotFails : ¬ShiftRig.Safe (ShiftRig.policy 20) 1 1 1 0

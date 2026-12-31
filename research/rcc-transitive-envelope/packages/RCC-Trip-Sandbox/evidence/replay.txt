@@ -1,0 +1,48 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+PASS: 10 new statements, 31 explicit sandbox declarations; separate --trust=0 build matches
+PASS: 7 false assertions rejected at expected lines
+PASS: all 65,536 reference guard words match W=4.
+{
+  "kind": "simulation only; all times are hypothetical external ticks",
+  "deadline": 2,
+  "layout_order": [
+    "separate_power",
+    "separate_clock",
+    "deenergize_blocks",
+    "backlog",
+    "delegate",
+    "delay_A",
+    "delay_B"
+  ],
+  "cases": 648,
+  "worlds_per_layout": 7,
+  "routes": [
+    "live",
+    "backlog",
+    "delegated"
+  ],
+  "scenario_count": 13608,
+  "ticks": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "comparisons": 68040,
+  "disagreements": 0,
+  "physical_evidence": false,
+  "passing_designs": 12,
+  "paths_conducting_at_deadline": 6990,
+  "by_route": {
+    "live": 1386,
+    "backlog": 2802,
+    "delegated": 2802
+  },
+  "logical_stop_despite_path": 6990,
+  "paired_meters_missing_shared": 3888,
+  "paired_meters_missing_split": 0,
+  "false_clear_if_missing_counted_safe": 2412,
+  "lean_sha256": "8e12febca94783b21676fa04685fc4532db4c558f529c1e12f87ce0c80c16f80"
+}
+PASS: simulation and formal model only. No hardware certification.

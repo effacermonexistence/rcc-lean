@@ -1,0 +1,11 @@
+Air-only final extraction | RCC-Two-Host-Interlock.zip | a148d08f3f814f4855c4a042f571ce10c31886be2a11fed79f7c4c3f75ea12ff
+python3 -Bu verify.py --mac-lab
+Thu Dec 31 16:09:00 UTC 2026
+Delivery inventory matched: 85
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+{'modules': 44, 'explicit': 774, 'all_theorems': 386, 'added_theorems': 40, 'forbidden_axioms': 0, 'rejections': 17, 'strict_source': '50e040aa4d64b93ea098fd66d018a65237b0ea2ed4b345f1f4a97383899dfdbb', 'strict_dependencies': '2eabd53371b2c6fae5b65055e85903525fb61baf5ad7378c501635ba52a68b04'}
+Readback {'synthetic_rows': 12480, 'authorized_reports': 780, 'loop_steps': 23, 'loop_reports': 3, 'planned_exits': 3, 'state_mismatches': 0, 'effect_mismatches': 0, 'actual_device_role': 'LOCAL_OR_UNVERIFIED', 'trial_digest': '1ac11f313fbe5f2ce2e0bd3e84952f4c36017d4e00daa1e1f95c3e63dc3b3c8c', 'loop_digest': '068c79cf8b6a3089a97924f0cb91d1b36d482f080dc2fa1ad483d88842f58a0c', 'field': 'HOLD'} negative receipt tests: 9 clock {'disconnected': 0, 'latched': 0, 'normal': 1, 'silent_expiry': 0, 'stop_not_received': 1}
+Replayed receiver + fresh timed events checked against Lean. One computer only.
+Delivery inventory matched: 85
+PASS: formal contract + approved finite laboratory trace scope only.
+Thu Dec 31 16:10:03 UTC 2026

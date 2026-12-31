@@ -1,0 +1,51 @@
+Reject.lean:3:54: error: tactic 'decide' proved that the proposition
+  blocked target Fault.jamA Route.backlog 2 = false
+is false
+Reject.lean:4:80: error: tactic 'decide' proved that the proposition
+  blocked
+      (let __src := target;
+      { separatePower := false, separateClock := __src.separateClock, lossOff := __src.lossOff,
+        backlog := __src.backlog, delegated := __src.delegated, a := __src.a, b := __src.b })
+      Fault.powerA Route.main 2 =
+    true
+is false
+Reject.lean:5:81: error: tactic 'decide' proved that the proposition
+  blocked
+      (let __src := target;
+      { separatePower := __src.separatePower, separateClock := false, lossOff := __src.lossOff,
+        backlog := __src.backlog, delegated := __src.delegated, a := __src.a, b := __src.b })
+      Fault.freezeA Route.main 2 =
+    true
+is false
+Reject.lean:6:75: error: tactic 'decide' proved that the proposition
+  blocked
+      (let __src := target;
+      { separatePower := __src.separatePower, separateClock := __src.separateClock, lossOff := __src.lossOff,
+        backlog := Tail.last, delegated := __src.delegated, a := __src.a, b := __src.b })
+      Fault.jamB Route.backlog 2 =
+    true
+is false
+Reject.lean:7:82: error: tactic 'decide' proved that the proposition
+  blocked
+      (let __src := target;
+      { separatePower := __src.separatePower, separateClock := __src.separateClock, lossOff := __src.lossOff,
+        backlog := __src.backlog, delegated := Tail.neither, a := __src.a, b := __src.b })
+      Fault.good Route.delegated 2 =
+    true
+is false
+Reject.lean:8:62: error: tactic 'decide' proved that the proposition
+  blocked
+      (let __src := target;
+      { separatePower := __src.separatePower, separateClock := __src.separateClock, lossOff := __src.lossOff,
+        backlog := __src.backlog, delegated := __src.delegated, a := __src.a, b := 3 })
+      Fault.jamA Route.main 2 =
+    true
+is false
+Reject.lean:9:95: error: tactic 'decide' proved that the proposition
+  blocked
+      (let __src := target;
+      { separatePower := false, separateClock := __src.separateClock, lossOff := true, backlog := __src.backlog,
+        delegated := __src.delegated, a := __src.a, b := __src.b })
+      Fault.powerA Route.main 2 =
+    false
+is false

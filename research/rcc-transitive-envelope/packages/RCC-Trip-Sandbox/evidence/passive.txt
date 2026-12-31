@@ -1,0 +1,11 @@
+layout: {'separate_power': False, 'separate_clock': True, 'deenergize_blocks': True, 'backlog': 'both', 'delegate': 'both', 'delay_A': 1, 'delay_B': 2}
+Maximal demand; 1 = path conducts. D=2. Evidence is endpoint availability.
+Fault          live    backlog  delegated   deadline   meters
+healthy        10000   10000   10000       PASS       AVAILABLE
+A stuck        11000   11000   11000       PASS       AVAILABLE
+B stuck        10000   10000   10000       PASS       AVAILABLE
+rail A         00000   00000   00000       PASS       UNKNOWN
+rail B         10000   10000   10000       PASS       AVAILABLE
+clock A        11000   11000   11000       PASS       UNKNOWN
+clock B        10000   10000   10000       PASS       AVAILABLE
+MODEL: PASS | OBSERVATION: INCOMPLETE | FIELD: HOLD

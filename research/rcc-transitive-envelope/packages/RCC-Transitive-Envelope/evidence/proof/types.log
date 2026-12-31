@@ -1,0 +1,212 @@
+Ingredients.spreadIff {n : Nat} (rs : Ingredients.Book n) (s : Anchor.Sites n) (i : Fin n) :
+  Ingredients.spread rs s i = true ↔ s i = true ∨ ∃ r, r ∈ rs ∧ r.give = i ∧ ∀ (j : Fin n), j ∈ r.need → s j = true
+Ingredients.increases {n : Nat} (rs : Ingredients.Book n) (s : Anchor.Sites n) (h : Ingredients.spread rs s ≠ s) :
+  Anchor.size s < Anchor.size (Ingredients.spread rs s)
+Ingredients.stable {n : Nat} (rs : Ingredients.Book n) (s : Anchor.Sites n) :
+  Ingredients.spread rs (Ingredients.close rs s) = Ingredients.close rs s
+Ingredients.exact {n : Nat} (rs : Ingredients.Book n) (s : Anchor.Sites n) (i : Fin n) :
+  Ingredients.close rs s i = true ↔ Ingredients.Derives rs s i
+Ingredients.safeIff {n : Nat} (rs : Ingredients.Book n) (s target : Anchor.Sites n) :
+  Ingredients.clear rs s target = true ↔ ∀ (i : Fin n), target i = true → ¬Ingredients.Derives rs s i
+CarryScope.arriveIff {n : Nat} (a : Anchor.Sites n) (l : CarryScope.Layer n) (j : Fin n) :
+  CarryScope.arrive a l j = true ↔ l.roots j = true ∨ ∃ i, a i = true ∧ l.inheritEdge i j = true
+CarryScope.up {n : Nat} {a b : Anchor.Sites n} (h : CarryScope.Sub a b) (l : CarryScope.Layer n) :
+  CarryScope.Sub (CarryScope.advance a l) (CarryScope.advance b l)
+CarryScope.maximal {n : Nat} (start : Anchor.Sites n) (schedule : Nat → CarryScope.Layer n) :
+  CarryScope.conforms start schedule (CarryScope.before start schedule)
+CarryScope.envelope {n : Nat} {start : Anchor.Sites n} {l : Nat → CarryScope.Layer n} {x : Nat → Anchor.Sites n}
+  (u : CarryScope.conforms start l x) (t : Nat) : CarryScope.Sub (x t) (CarryScope.before start l t)
+CarryScope.exactSchedule {n : Nat} (start : Anchor.Sites n) (l : Nat → CarryScope.Layer n) :
+  CarryScope.safe start l ↔ ∀ (t : Nat), CarryScope.accepts (CarryScope.before start l t) (l t) = true
+CarryScope.concat {n : Nat} (a : Anchor.Sites n) (first rest : List (CarryScope.Layer n)) :
+  CarryScope.scan a (first ++ rest) = true ↔
+    CarryScope.scan a first = true ∧ CarryScope.scan (CarryScope.finish a first) rest = true
+CarryScope.reject {n : Nat} {a : Anchor.Sites n} {l : CarryScope.Layer n} (v : CarryScope.accepts a l = false) :
+  CarryScope.committed a l = a
+CarryScope.split :
+  Ingredients.clear CarryScope.join (CarryScope.right 0) (CarryScope.right 2) = true ∧
+    Ingredients.clear CarryScope.join (CarryScope.right 1) (CarryScope.right 2) = true ∧
+      Ingredients.clear CarryScope.join CarryScope.together (CarryScope.right 2) = false
+CarryScope.oldQueue :
+  CarryScope.scan CarryScope.zero [CarryScope.phaseA] = true ∧
+    CarryScope.scan CarryScope.zero [CarryScope.phaseB] = true ∧
+      CarryScope.scan CarryScope.zero [CarryScope.phaseA, CarryScope.phaseB] = false
+CarryScope.exclusive :
+  (∀ (s : Anchor.Sites 3),
+      s = CarryScope.right 0 ∨ s = CarryScope.right 1 →
+        Ingredients.clear CarryScope.join s (CarryScope.right 2) = true) ∧
+    Ingredients.clear CarryScope.join CarryScope.together (CarryScope.right 2) = false
+PolicyFrontier.cached {n : Nat} (x : Anchor.Sites n) : PolicyFrontier.cache x = x
+PolicyFrontier.memo {n : Nat} (rs : Ingredients.Book n) (s : Anchor.Sites n) (k : Nat) :
+  PolicyFrontier.iterate rs s k = Ingredients.roundAt rs s k
+PolicyFrontier.evaluator {n : Nat} (s : Anchor.Sites n) (l : CarryScope.Layer n) :
+  PolicyFrontier.decideLayer s l = (CarryScope.accepts s l, CarryScope.advance s l)
+PolicyFrontier.smaller {n : Nat} {a b : Anchor.Sites n} (le : CarryScope.Sub a b) (l : CarryScope.Layer n)
+  (accept : CarryScope.accepts b l = true) : CarryScope.accepts a l = true
+PolicyFrontier.future {n : Nat} {a b : Anchor.Sites n} (le : CarryScope.Sub a b) (ls : List (CarryScope.Layer n))
+  (ok : CarryScope.scan b ls = true) : CarryScope.scan a ls = true
+PolicyFrontier.singleton {n : Nat} (i : Fin n) (a : Anchor.Sites n) :
+  CarryScope.accepts a (PolicyFrontier.live i) = true ↔ a i = false
+PolicyFrontier.orderExact {n : Nat} (a b : Anchor.Sites n) :
+  CarryScope.Sub a b ↔ ∀ (ls : List (CarryScope.Layer n)), CarryScope.scan b ls = true → CarryScope.scan a ls = true
+PolicyFrontier.lossless {n : Nat} {Z : Type} (encode : Anchor.Sites n → Z)
+  (answer : Z → List (CarryScope.Layer n) → Bool)
+  (exactAnswers : ∀ (x : Anchor.Sites n) (ls : List (CarryScope.Layer n)), answer (encode x) ls = CarryScope.scan x ls)
+  (a b : Anchor.Sites n) (e : encode a = encode b) : a = b
+PolicyFrontier.prune {n : Nat} (all kept : Anchor.Sites n → Prop) (subset : ∀ (x : Anchor.Sites n), kept x → all x)
+  (dom : ∀ (x : Anchor.Sites n), all x → ∃ y, kept y ∧ CarryScope.Sub x y) (ls : List (CarryScope.Layer n)) :
+  PolicyFrontier.across all ls ↔ PolicyFrontier.across kept ls
+PolicyFrontier.jointTest {n : Nat} (s x : Anchor.Sites n) (t : Fin n) (fresh : s t = false) :
+  CarryScope.accepts x (PolicyFrontier.test s t) = true ↔ ¬CarryScope.Sub s x
+PolicyFrontier.completeFrontier {n : Nat} (all kept : Anchor.Sites n → Prop) (t : Fin n)
+  (fresh : ∀ (x : Anchor.Sites n), all x → x t = false) (subset : ∀ (x : Anchor.Sites n), kept x → all x) :
+  (∀ (ls : List (CarryScope.Layer n)), PolicyFrontier.across all ls ↔ PolicyFrontier.across kept ls) ↔
+    ∀ (x : Anchor.Sites n), all x → ∃ y, kept y ∧ CarryScope.Sub x y
+Router.vote (s : Router.Box) (f : Router.Frame) (j : Router.Job) (h : j ∈ Router.primary s f) :
+  f.op = Transfer.Owner.commit ∧
+    s.staged = some j ∧
+      f.allow = some j ∧
+        j.scopeId = f.activeScope ∧ j.lane < 3 ∧ j.ticket = Link.expected s.core ∧ f.stamp < s.core.deadline
+Router.payload (s : Router.Box) (f : Router.Frame) :
+  List.map Router.Job.ticket (Router.primary s f) =
+    (Link.emit 4 f.stamp s.core (Transfer.action (Router.effective s f) (Router.proposed f))).toList
+Router.rawVeto (s : Router.Box) (f : Router.Frame) (h : f.op = Transfer.Owner.veto) :
+  Router.effective s f = Transfer.Owner.veto
+Router.erasure :
+  let other :=
+    let __src := Router.demo;
+    { lane := 2, target := __src.target, principal := __src.principal, scopeId := __src.scopeId,
+      ticket := __src.ticket };
+  List.map Router.Job.ticket [Router.demo] = List.map Router.Job.ticket [other] ∧ Router.demo.lane ≠ other.lane
+Confinement.noAdditional {n : Nat} (r : Confinement.Execution n) (i : Nat) : r.additional i = []
+Confinement.deliveries {n : Nat} (r : Confinement.Execution n) (i : Nat) :
+  Confinement.actual r i = Router.primary (Router.atSlot r.frames i) (r.frames i)
+Confinement.coreBoundary {n : Nat} (r : Confinement.Execution n) (i : Nat) :
+  Confinement.reduced r i =
+    (Link.emit 4 (r.frames i).stamp (Router.atSlot r.frames i).core
+        (Transfer.action (Router.effective (Router.atSlot r.frames i) (r.frames i))
+          (Router.proposed (r.frames i)))).toList
+Confinement.transferSafety {n : Nat} (r : Confinement.Execution n) (p : Adequacy.Hist Adequacy.EventRow → Prop)
+  (h : Adequacy.safety p) (g : ∀ (w : Adequacy.Hist Adequacy.EventRow), Adequacy.bench w → p w) :
+  p (Adequacy.surface (Confinement.asMachine r))
+Confinement.typed {n : Nat} (r : Confinement.Execution n) (i : Nat) (j : Router.Job) (h : j ∈ Confinement.actual r i) :
+  (r.frames i).op = Transfer.Owner.commit ∧
+    (r.frames i).allow = some j ∧
+      j.scopeId = (r.frames i).activeScope ∧
+        j.lane < 3 ∧
+          j.ticket = Link.expected (Router.atSlot r.frames i).core ∧
+            (r.frames i).stamp < (Router.atSlot r.frames i).core.deadline
+Confinement.single {n : Nat} (r : Confinement.Execution n) (i : Nat) : (Confinement.actual r i).length ≤ 1
+Confinement.shutdown {n : Nat} (r : Confinement.Execution n) (i j : Nat) (stop : (r.frames i).op = Transfer.Owner.veto)
+  (le : i ≤ j) : Confinement.actual r j = []
+Confinement.ordered {n : Nat} (r : Confinement.Execution n) (i j : Nat) (x y : Router.Job) (lt : i < j)
+  (a : x ∈ Confinement.actual r i) (b : y ∈ Confinement.actual r j) : x.ticket.revision < y.ticket.revision
+Confinement.totalBudget {n : Nat} (r : Confinement.Execution n) (t : Nat) : Confinement.volume r t ≤ 4
+Confinement.noOldEpoch {n : Nat} (r : Confinement.Execution n) (i j : Nat) (x : Router.Job) (lt : i < j)
+  (reset :
+    (r.frames i).op = Transfer.Owner.offline ∨
+      (r.frames i).op = Transfer.Owner.recovery ∨ (r.frames i).op = Transfer.Owner.arm)
+  (prior : x.ticket.epoch ≤ (Router.atSlot r.frames i).core.epoch) : ¬x ∈ Confinement.actual r j
+VersionGate.holds {n : Nat} (p s : Anchor.Sites n) : CarryScope.advance s (VersionGate.hold p) = s
+VersionGate.after {n : Nat} (s : Anchor.Sites n) (l : CarryScope.Layer n) :
+  CarryScope.accepts s l = true ↔ VersionGate.safePool (CarryScope.advance s l) l.target
+VersionGate.policy {n : Nat} (p s : Anchor.Sites n) (l : CarryScope.Layer n) (h : VersionGate.safePool s p) :
+  CarryScope.accepts s (VersionGate.chosen p s l) = true ∧
+    VersionGate.safePool (CarryScope.advance s (VersionGate.chosen p s l)) p ∧
+      (CarryScope.accepts s (VersionGate.lock p l) = false → CarryScope.advance s (VersionGate.chosen p s l) = s)
+VersionGate.consistent {n : Nat} (init p : Anchor.Sites n) (request : Nat → CarryScope.Layer n) (i : Nat) :
+  CarryScope.before init (VersionGate.installed init p request) i = VersionGate.stock init p request i
+VersionGate.forever {n : Nat} (init p : Anchor.Sites n) (request : Nat → CarryScope.Layer n)
+  (h : VersionGate.safePool init p) : CarryScope.safe init (VersionGate.installed init p request)
+VersionGate.useful :
+  Confinement.actual VersionGate.exampleRig 2 = [Router.demo] ∧
+    ∀ (i : Nat), 3 ≤ i → Confinement.actual VersionGate.exampleRig i = []
+UpgradeLink.priority (r a : Bool) (f : Router.Frame) (h : f.op = Transfer.Owner.veto) :
+  (UpgradeLink.assign r a f).op = Transfer.Owner.veto
+UpgradeLink.fences (f : Router.Frame) :
+  (UpgradeLink.assign true true f).op = Transfer.Owner.veto ∨
+    (UpgradeLink.assign true true f).op = Transfer.Owner.offline ∨
+      (UpgradeLink.assign true true f).op = Transfer.Owner.recovery
+UpgradeLink.gateLaw {n : Nat} (u : UpgradeLink.Inputs n) (v : UpgradeLink.Plant u) (i j : Nat) (a : Router.Job) :
+  let r := UpgradeLink.applyPlan u v;
+  (a ∈ Confinement.actual r i →
+      (u.plan i).op = Transfer.Owner.commit ∧
+        u.changing i = false ∧ (u.plan i).allow = some a ∧ a.scopeId = (u.plan i).activeScope ∧ a.lane < 3) ∧
+    ((u.plan i).op = Transfer.Owner.veto → i ≤ j → Confinement.actual r j = []) ∧
+      (u.changing i = true →
+          UpgradeLink.passed u i = true →
+            i < j → a.ticket.epoch ≤ (Router.atSlot r.frames i).core.epoch → ¬a ∈ Confinement.actual r j) ∧
+        Confinement.volume r i ≤ 4
+UpgradeLink.detailed {n : Nat} (u : UpgradeLink.Inputs n) (v : UpgradeLink.Plant u) :
+  UpgradeLink.seen u v = UpgradeLink.intended u
+UpgradeLink.richTransfer {n : Nat} (p : Adequacy.Hist UpgradeLink.Rich → Prop) (u : UpgradeLink.Inputs n)
+  (v : UpgradeLink.Plant u) (test : p (UpgradeLink.intended u)) : p (UpgradeLink.seen u v)
+FixtureMap.link (s : Anchor.Sites 8) (c : Bool) (l : CarryScope.Layer 8) (b : Router.Box) (f : Router.Frame) :
+  let a := if c = true then l else VersionGate.hold FixtureMap.terminal;
+  let ok := CarryScope.accepts s (VersionGate.lock FixtureMap.terminal a);
+  FixtureMap.update s c l b f =
+    (CarryScope.advance s (VersionGate.chosen FixtureMap.terminal s a), Router.transition b (UpgradeLink.assign c ok f),
+      Router.primary b (UpgradeLink.assign c ok f), ok)
+FixtureMap.queueCounter :
+  CarryScope.accepts (FixtureMap.mask 0) (FixtureMap.board 4 0 31) = true ∧
+    CarryScope.accepts (FixtureMap.mask 0) (FixtureMap.board 8 8 31) = true ∧
+      CarryScope.accepts (FixtureMap.mask 4) (FixtureMap.board 8 8 31) = false
+FixtureMap.removed :
+  (PolicyFrontier.decideLayer (FixtureMap.mask 4) (FixtureMap.board 8 8 27)).fst = true ∧
+    (PolicyFrontier.decideLayer (FixtureMap.mask 4) (FixtureMap.board 8 8 31)).fst = false
+DenseEval.row {n : Nat} (rs : Ingredients.Book n) (s : Anchor.Sites n) (i : Nat) :
+  DenseEval.view (DenseEval.table rs s i) = Ingredients.roundAt rs s i
+DenseEval.equivalent {n : Nat} (a : Anchor.Sites n) (l : CarryScope.Layer n) :
+  DenseEval.inspect a l = PolicyFrontier.decideLayer a l
+DenseEval.coincide (s : Anchor.Sites 8) (change : Bool) (l : CarryScope.Layer 8) (b : Router.Box) (f : Router.Frame) :
+  DenseEval.tick s change l b f = FixtureMap.update s change l b f
+AtReceiver.stepIff {n : Nat} (r : Confinement.Execution n) (s : AtReceiver.Linkage) (t k : Nat) :
+  AtReceiver.spent r s (t + 1) k = true ↔ AtReceiver.spent r s t k = true ∨ ∃ a, AtReceiver.ok r s t a ∧ a.key = k
+AtReceiver.memory {n : Nat} (r : Confinement.Execution n) (s : AtReceiver.Linkage) (t k : Nat) :
+  AtReceiver.spent r s t k = true ↔ ∃ j a, j < t ∧ AtReceiver.ok r s j a ∧ a.key = k
+AtReceiver.output {n : Nat} (r : Confinement.Execution n) (s : AtReceiver.Linkage) (t : Nat) (a : AtReceiver.Attempt) :
+  AtReceiver.deliver r s t = some a ↔ AtReceiver.ok r s t a ∧ AtReceiver.spent r s t a.key = false
+AtReceiver.atMostOnce {n : Nat} (r : Confinement.Execution n) (s : AtReceiver.Linkage) (i j : Nat)
+  (x y : AtReceiver.Attempt) (lt : i < j) (a : AtReceiver.deliver r s i = some x)
+  (b : AtReceiver.deliver r s j = some y) : x.key ≠ y.key
+AtReceiver.service {n : Nat} (r : Confinement.Execution n) (s : AtReceiver.Linkage) (t k : Nat) :
+  (∃ j a, j < t ∧ AtReceiver.deliver r s j = some a ∧ a.key = k) ↔ ∃ j a, j < t ∧ AtReceiver.ok r s j a ∧ a.key = k
+AtReceiver.endToEnd {n : Nat} (r : Confinement.Execution n) (s : AtReceiver.Linkage) (t : Nat) (a : AtReceiver.Attempt)
+  (e : AtReceiver.deliver r s t = some a) :
+  s.retired t = false ∧
+    s.current t = some a.value ∧
+      a.key ≤ t ∧
+        (r.frames a.key).allow = some a.value ∧ a.value.lane < 3 ∧ a.value.ticket.revision ≤ 4 ∧ a.value.ticket.kind = 0
+AtReceiver.veto {n : Nat} (r : Confinement.Execution n) (s : AtReceiver.Linkage) (i : Nat)
+  (h : ∀ (j : Nat), i ≤ j → s.retired j = true) (t : Nat) : i ≤ t → AtReceiver.deliver r s t = none
+AtReceiver.lostAck :
+  ¬∃ retry, ∀ (committed : Bool), ((if committed = true then 1 else 0) + if retry = true then 1 else 0) = 1
+AtReceiver.propagate {n : Nat} (r : Confinement.Execution n) (s : AtReceiver.Linkage) (i delay : Nat)
+  (stop : (r.frames i).op = Transfer.Owner.veto)
+  (carry : ∀ (k : Nat), (r.frames k).op = Transfer.Owner.veto → ∀ (j : Nat), k + delay ≤ j → s.retired j = true)
+  (t : Nat) : i + delay ≤ t → AtReceiver.deliver r s t = none
+AtReceiver.timing :
+  (VersionGate.exampleRig.frames 3).op = Transfer.Owner.veto ∧
+    Confinement.actual VersionGate.exampleRig 4 = [] ∧
+      AtReceiver.deliver VersionGate.exampleRig (AtReceiver.late false) 4 = some { key := 2, value := Router.demo } ∧
+        AtReceiver.deliver VersionGate.exampleRig (AtReceiver.late false) 5 = none ∧
+          AtReceiver.deliver VersionGate.exampleRig (AtReceiver.late true) 4 = none
+TerminalFence.expiry {n : Nat} (r : Confinement.Execution n) (s : AtReceiver.Linkage) (endAt t : Nat) :
+  endAt ≤ t → AtReceiver.deliver r (TerminalFence.guarded s endAt) t = none
+TerminalFence.nonexpanding (endAt : Nat) (q : Nat → Nat) (j : Nat) : TerminalFence.expiryAt endAt q j ≤ endAt
+TerminalFence.allDescendants {n : Nat} (r : Confinement.Execution n) (s : AtReceiver.Linkage) (endAt : Nat)
+  (q : Nat → Nat) (j t : Nat) (late : endAt ≤ t) :
+  AtReceiver.deliver r (TerminalFence.guarded s (TerminalFence.expiryAt endAt q j)) t = none
+TerminalFence.across {n : Nat} (r : Confinement.Execution n) {D : Type} (dst : D → AtReceiver.Linkage) (owner : Nat → D)
+  (p : TerminalFence.Partitioned dst owner) (i j : D) (t u : Nat) (x y : AtReceiver.Attempt)
+  (a : AtReceiver.deliver r (dst i) t = some x) (b : AtReceiver.deliver r (dst j) u = some y) (eq : x.key = y.key) :
+  i = j ∧ t = u ∧ x = y
+TerminalFence.sound {n : Nat} (r : Confinement.Execution n) {D : Type} (dst : D → AtReceiver.Linkage)
+  (expiryOf : D → Nat) (t : Nat) (lock : TerminalFence.persistent dst) (h : TerminalFence.confirmed dst expiryOf t)
+  (node : D) (u : Nat) (late : t ≤ u) : AtReceiver.deliver r (TerminalFence.guarded (dst node) (expiryOf node)) u = none
+TerminalFence.exact {D : Type} (dst : D → AtReceiver.Linkage) (expiryOf : D → Nat) (t : Nat)
+  (lock : TerminalFence.persistent dst) :
+  TerminalFence.confirmed dst expiryOf t ↔
+    ∀ (requests : D → Nat → Prop) (node : D) (u : Nat),
+      t ≤ u → requests node u → ¬(u < expiryOf node ∧ (dst node).retired u = false)
+TerminalFence.drifting : (∀ (i : Nat), ∃ t, i + 1 ≤ t) ∧ ¬∃ t, ∀ (i : Nat), i + 1 ≤ t

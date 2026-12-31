@@ -1,0 +1,51 @@
+Reject.lean:3:52: error: tactic 'decide' proved that the proposition
+  emit 4 7 (lastFrame 0) Action.commit = none
+is false
+Reject.lean:4:54: error: tactic 'decide' proved that the proposition
+  emit 4 8 (lastFrame 0) Action.commit = some m
+is false
+Reject.lean:5:76: error: tactic 'decide' proved that the proposition
+  emit 4 1 (step 4 8 0 old (Action.offer { epoch := 1, revision := 1, value := 0, kind := 0 })) Action.commit = some m
+is false
+Reject.lean:6:81: error: tactic 'decide' proved that the proposition
+  emit 4 4 (step 4 8 3 protectedRestart (Action.offer m)) Action.commit = some m
+is false
+Reject.lean:7:76: error: tactic 'decide' proved that the proposition
+  emit 4 4 (step 4 8 3 erasedRestart (Action.offer m)) Action.commit = none
+is false
+Reject.lean:8:42: error: tactic 'decide' proved that the proposition
+  unitReplica + unitReplica ≤ 1
+is false
+Reject.lean:9:54: error: tactic 'decide' proved that the proposition
+  emit 0 6 (lastFrame 0) Action.commit = some m
+is false
+Reject.lean:10:73: error: tactic 'decide' proved that the proposition
+  emit 4 4 (step 4 8 3 (lastFrame 0) Action.halt) Action.commit = some m
+is false
+Reject.lean:11:79: error: tactic 'decide' proved that the proposition
+  emit 4 4 (step 4 8 3 (lastFrame 0) Action.disconnect) Action.commit = some m
+is false
+Reject.lean:12:75: error: tactic 'decide' proved that the proposition
+  emit 4 4 (step 4 8 3 (lastFrame 0) Action.reboot) Action.commit = some m
+is false
+Reject.lean:13:72: error: tactic 'decide' proved that the proposition
+  emit 4 4 (step 4 8 3 (lastFrame 0) Action.arm) Action.commit = some m
+is false
+Reject.lean:14:75: error: tactic 'decide' proved that the proposition
+  emit 4 5 (step 4 8 4 (lastFrame 0) Action.commit) Action.commit = some m
+is false
+Reject.lean:15:52: error: tactic 'decide' proved that the proposition
+  HandoffTest.absolute 0 8 90 92 = true
+is false
+Reject.lean:16:50: error: tactic 'decide' proved that the proposition
+  HandoffTest.sliding 8 90 92 = false
+is false
+Reject.lean:17:52: error: tactic 'decide' proved that the proposition
+  emit 4 6 (lastFrame 0) Action.commit = none
+is false
+Reject.lean:18:38: error: tactic 'decide' proved that the proposition
+  Fixture.model.fx 2 = []
+is false
+Reject.lean:19:39: error: tactic 'decide' proved that the proposition
+  Fixture.model.fx 12 ≠ []
+is false

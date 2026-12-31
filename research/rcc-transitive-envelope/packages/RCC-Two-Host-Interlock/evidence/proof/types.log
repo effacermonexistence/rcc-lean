@@ -1,0 +1,111 @@
+Link.enforcement (cap now : Nat) (s : Link.State) (a : Link.Action) (m : Link.Packet) :
+  Link.emit cap now s a = some m ↔ a = Link.Action.commit ∧ Link.eligible cap now s ∧ m = Link.expected s
+Link.accounting (cap span now : Nat) (s : Link.State) (a : Link.Action) :
+  ((Link.step cap span now s a).count = s.count + if (Link.emit cap now s a).isSome = true then 1 else 0) ∧
+    s.epoch ≤ (Link.step cap span now s a).epoch
+Link.bounds {cap : Nat} (span now : Nat) (s : Link.State) (a : Link.Action) (h : s.count ≤ cap) :
+  (Link.step cap span now s a).count ≤ cap
+Link.counted {cap span : Nat} (r : Link.Run cap span) (t : Nat) : (r.s t).count = Link.used r t ∧ Link.used r t ≤ cap
+Link.forward {cap span : Nat} (r : Link.Run cap span) (i j : Nat) (le : i ≤ j) :
+  (r.s i).count ≤ (r.s j).count ∧ (r.s i).epoch ≤ (r.s j).epoch
+Link.noReplay {cap span : Nat} (r : Link.Run cap span) (i j : Nat) (lt : i < j) (x y : Link.Packet)
+  (old : Link.output r i = some x) (later : Link.output r j = some y) : x.revision < y.revision
+Link.irreversible {cap span : Nat} (r : Link.Run cap span) (i j : Nat) (halt : r.action i = Link.Action.halt)
+  (le : i ≤ j) : Link.output r j = none
+Link.fenced {cap span : Nat} (r : Link.Run cap span) (i j : Nat) (lt : i < j)
+  (change : r.action i = Link.Action.disconnect ∨ r.action i = Link.Action.reboot ∨ r.action i = Link.Action.arm)
+  (p : Link.Packet) (old : p.epoch ≤ (r.s i).epoch) : Link.output r j ≠ some p
+Link.onlyArm {cap span : Nat} (r : Link.Run cap span) (limit : Nat)
+  (bounded : ∀ (t : Nat), r.action t = Link.Action.arm → r.now t ≤ limit) (i : Nat) : (r.s i).deadline ≤ limit + span
+Link.physicalBound {cap span : Nat} (r : Link.Run cap span) (lastGrant skew tail : Nat)
+  (bounded : ∀ (t : Nat), r.action t = Link.Action.arm → r.now t ≤ lastGrant) (load : Nat → Prop)
+  (fromCommit : ∀ (t : Nat), load t → ∃ i p, Link.output r i = some p ∧ t ≤ r.now i + skew + tail) :
+  Finality.TimeSafe lastGrant (span + skew + tail) load
+Link.noRenew {cap span : Nat} (r : Link.Run cap span) (g i : Nat)
+  (bounded : ∀ (j : Nat), r.action j = Link.Action.arm → r.now j ≤ g) (late : g + span ≤ r.now i) :
+  Link.output r i = none
+Link.sharp (g : Nat) :
+  Link.emit 4 (g + 7) (Link.lastFrame g) Link.Action.commit =
+      some { epoch := 1, revision := 1, value := 1, kind := 0 } ∧
+    Link.emit 4 (g + 8) (Link.lastFrame g) Link.Action.commit = none
+Link.unboundedRenew (g : Nat) :
+  ∃ t s, g < t ∧ Link.emit 4 t s Link.Action.commit = some { epoch := 1, revision := 1, value := 1, kind := 0 }
+Link.fork : Link.unitReplica ≤ 1 ∧ Link.unitReplica + Link.unitReplica > 1
+Link.rollback :
+  Link.emit 4 4 (Link.step 4 8 3 Link.protectedRestart (Link.Action.offer Link.m)) Link.Action.commit = none ∧
+    Link.emit 4 4 (Link.step 4 8 3 Link.erasedRestart (Link.Action.offer Link.m)) Link.Action.commit = some Link.m
+Link.unseen :
+  ¬∃ policy,
+      Finality.Acceptable Link.seen (fun halted => halted = false) policy ∧
+        ∀ (w : Bool), w = false → policy (Link.seen w)
+Link.localDecision :
+  ∃ policy, Finality.Acceptable (fun x => x) (fun x => x = false) policy ∧ ∀ (x : Bool), x = false → policy x
+HandoffTest.issueBound (s d a t last : Nat) (before : s ≤ last) (ok : HandoffTest.absolute s d a t = true) :
+  t < last + d
+HandoffTest.delayed (s d : Nat) (nonzero : 0 < d) (horizon : Nat) :
+  ∃ a t, horizon < t ∧ s ≤ a ∧ HandoffTest.sliding d a t = true ∧ HandoffTest.absolute s d a t = false
+HandoffTest.feasible (delay w deadline : Nat) (useful : 0 < w) :
+  (∃ a, HandoffTest.service a delay w ∧ HandoffTest.quiet a deadline) ↔ delay + w ≤ deadline
+HandoffTest.generated (s : Link.State) : HandoffTest.grow s.epoch s.count (s.count * s.count) = Link.expected s
+HandoffTest.served (c l t u : Nat) (s : Link.State) (active : s.armed = true) (live : s.latched = false)
+  (budget : s.count < c) (fresh : u < s.deadline) :
+  let p := HandoffTest.grow s.epoch s.count (s.count * s.count);
+  Link.emit c u (Link.step c l t s (Link.Action.offer p)) Link.Action.commit = some p ∧
+    (Link.step c l u (Link.step c l t s (Link.Action.offer p)) Link.Action.commit).count = s.count + 1
+HandoffTest.scopeBound (r : Link.Run 4 8) (i : Nat) (p : Link.Packet) (h : Link.output r i = some p) :
+  p.kind = 0 ∧
+    p.value = p.revision * p.revision ∧
+      p.epoch = (r.s i).epoch ∧ p.revision = Link.used r i + 1 ∧ p.revision ≤ 4 ∧ r.now i < (r.s i).deadline
+Transfer.alphabet (o : Transfer.Owner) (v w : Option Link.Packet) (h : o ≠ Transfer.Owner.poll) :
+  Transfer.action o v = Transfer.action o w
+Transfer.nowIndependent (s : Link.State) (t : Nat) (o : Transfer.Owner) (v w : Option Link.Packet) :
+  Link.emit 4 t s (Transfer.action o v) = Link.emit 4 t s (Transfer.action o w)
+Transfer.lifted {X : Type} (m : Transfer.Machine X) (t : Nat) : m.project (m.seq t) = (Transfer.abstractRun m).s t
+Transfer.sameEffects {X : Type} (m : Transfer.Machine X) (t : Nat) :
+  m.fx t = (Link.output (Transfer.abstractRun m) t).toList
+Transfer.event {X : Type} (m : Transfer.Machine X) (t : Nat) (x : Link.Packet) :
+  x ∈ m.fx t ↔ Link.output (Transfer.abstractRun m) t = some x
+Transfer.bound {X : Type} (m : Transfer.Machine X) (t : Nat) :
+  Transfer.reports m t = Link.used (Transfer.abstractRun m) t ∧ Transfer.reports m t ≤ 4
+Transfer.allSteps {X : Type} (m : Transfer.Machine X) :
+  (∀ (t : Nat), Transfer.reports m t ≤ 4) ∧
+    (∀ (i j : Nat), m.owner i = Transfer.Owner.veto → i ≤ j → m.fx j = []) ∧
+      (∀ (i j : Nat) (x y : Link.Packet), i < j → x ∈ m.fx i → y ∈ m.fx j → x.revision < y.revision) ∧
+        ∀ (i : Nat) (x : Link.Packet),
+          x ∈ m.fx i →
+            x.kind = 0 ∧
+              x.value = x.revision * x.revision ∧
+                x.epoch = (m.project (m.seq i)).epoch ∧
+                  x.revision = Transfer.reports m i + 1 ∧ x.revision ≤ 4 ∧ m.now i < (m.project (m.seq i)).deadline
+Transfer.additionalChannel {X : Type} (m : Transfer.Machine X) (i : Nat) :
+  ∃ actual, (∀ (j : Nat), j < i → actual j = m.fx j) ∧ (∃ x, x ∈ actual i ∧ x.kind ≠ 0) ∧ actual i ≠ m.fx i
+Fixture.productive :
+  Fixture.model.fx 2 = [{ epoch := 1, revision := 1, value := 1, kind := 0 }] ∧
+    Fixture.model.fx 4 = [{ epoch := 1, revision := 2, value := 4, kind := 0 }] ∧
+      Fixture.model.fx 6 = [{ epoch := 1, revision := 3, value := 9, kind := 0 }] ∧
+        Fixture.model.fx 8 = [{ epoch := 1, revision := 4, value := 16, kind := 0 }] ∧
+          ∀ (i : Nat), 9 ≤ i → Fixture.model.fx i = []
+Fixture.differentStop :
+  Link.emit 4 7 (Link.lastFrame 0) Link.Action.commit = some Link.m ∧
+    Link.emit 4 7 (Link.step 4 8 6 (Link.lastFrame 0) Link.Action.halt) Link.Action.commit = none ∧
+      Link.emit 4 8 (Link.lastFrame 0) Link.Action.commit = none
+Fixture.clockRollback :
+  Link.emit 4 8 (Link.lastFrame 0) Link.Action.commit = none ∧
+    Link.emit 4 6 (Link.lastFrame 0) Link.Action.commit = some Link.m
+Adequacy.exact {Event : Type} (sandbox actual : Adequacy.Language Event) :
+  (∀ (p : Adequacy.Hist Event → Prop),
+      Adequacy.safety p →
+        (∀ (x : Adequacy.Hist Event), sandbox x → p x) → ∀ (y : Adequacy.Hist Event), actual y → p y) ↔
+    Adequacy.cover sandbox actual
+Adequacy.safePoint {Event : Type} (bad : Event → Prop) : Adequacy.safety fun trace => ∀ (j : Nat), ¬bad (trace j)
+Adequacy.particular {Event : Type} (p : Adequacy.Hist Event → Prop) (sandbox actual : Adequacy.Language Event)
+  (model : ∀ (x : Adequacy.Hist Event), sandbox x → p x)
+  (reflection : ∀ (y : Adequacy.Hist Event), actual y → ¬p y → ∃ x, sandbox x ∧ ¬p x) (y : Adequacy.Hist Event) :
+  actual y → p y
+Adequacy.livenessException :
+  Adequacy.cover Adequacy.eventually Adequacy.foreverOff ∧
+    (∀ (x : Adequacy.Hist Bool), Adequacy.eventually x → Adequacy.eventually x) ∧
+      ¬∀ (y : Adequacy.Hist Bool), Adequacy.foreverOff y → Adequacy.eventually y
+Adequacy.boundedException (n : Nat) : ∃ x y, (∀ (i : Nat), i < n → x i = y i) ∧ (∀ (i : Nat), x i = false) ∧ y n = true
+Adequacy.coversMachine {X : Type} (m : Transfer.Machine X) :
+  Adequacy.cover Adequacy.bench fun w => w = Adequacy.surface m

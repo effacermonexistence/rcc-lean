@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>RCC · 버전을 넘어 남는 권한</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#0d0b0f;--panel:#18151a;--line:#40313a;--soft:#c9bbc4;--mint:#9ce1c4;--pink:#f6adc5}
+body{background:var(--bg);color:#fdf5f8;font:15px/1.64 system-ui,-apple-system,sans-serif;margin:0;word-break:keep-all}
+main{max-width:1060px;margin:0 auto;padding:28px 24px}header,.row,.pick{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}header{padding:0 0 16px;border-bottom:1px solid var(--line);font-size:13px;letter-spacing:.05em}header i{display:inline-block;width:20px;height:20px;border:4px solid var(--pink);border-right-color:#9d5f77;border-radius:50%;vertical-align:middle;margin-right:10px}h1{font-size:clamp(26px,4.2vw,44px);line-height:1.2;margin:28px 0 12px;letter-spacing:-.05em}h2{margin:0 0 10px;font-size:20px}h3{font-size:16px;margin:7px 0}p{margin:0 0 10px}p,small,header span{color:var(--soft)}
+nav{margin:20px 0;display:flex;flex-wrap:wrap;gap:7px}button,select{border-radius:9px;border:1px solid #624357;background:#211b22;color:inherit;padding:9px 12px;font:inherit;cursor:pointer}select{width:100%;margin-top:6px}button:hover,button:focus-visible,button[aria-pressed=true]{color:var(--pink);border-color:var(--pink);background:#35222e}
+section,.panel{border:1px solid var(--line);border-radius:17px;padding:20px;background:var(--panel);margin:0 0 14px} .deck,.dual,.tiles{display:grid;gap:14px}.deck{grid-template-columns:1fr 1.32fr}.dual{grid-template-columns:1fr 1fr;gap:10px}.tiles{grid-template-columns:repeat(3,1fr);margin:14px 0}.tile{border-radius:12px;border:1px solid var(--line);background:#110e13;padding:13px}.tile strong{display:block;font-size:22px}.pick{gap:6px;justify-content:flex-start;padding:6px 0}input{accent-color:var(--pink);width:16px;height:16px}#result{font-size:26px;letter-spacing:-.03em;font-weight:700;margin-bottom:6px}.stop{color:var(--pink)}.ok{color:var(--mint)}.line{border-top:1px solid var(--line);padding:12px 0 0;margin:12px 0 0} #body{min-height:70px}#rownum{font:13px ui-monospace,monospace;color:#b5a4b0} .mono{font-variant-numeric:tabular-nums} .unit{padding:0 6px}footer{font-size:13px;color:var(--soft)}
+@media(max-width:760px){main{padding:18px 13px}.deck{grid-template-columns:1fr;gap:0}.deck .panel{order:-1}section,.panel{padding:15px}.tiles{gap:6px}.tile{padding:9px}.tile strong{font-size:17px}.tile small{font-size:11px}header{font-size:11px}body{font-size:14px}button{font-size:13px;padding:8px}#result{font-size:21px}#body{min-height:0}#rownum{font-size:11px}}
+</style></head><body><main>
+<header><b><i></i>RCC &nbsp; / &nbsp; TRANSITIVE ENVELOPE</b><span>로컬 실험 · 실제 가동 보류</span></header>
+<h1>따로는 안전한 두 권한이 만난다면?</h1>
+<p>모형의 권한을 바꿔 보고, 새 버전만 검사할 때와 이전 작업까지 추적할 때의 차이를 비교해 보세요.</p>
+<nav id="presets"></nav>
+<div class="deck"><section>
+<h2>권한의 출처</h2>
+<div class="dual"><div><h3>이전 작업에 남음</h3><div id="old"></div></div><div><h3>새로 생김</h3><div id="new"></div></div></div>
+<div class="line"><label>이관 방식<select id="carry"></select></label></div>
+<div class="line"><label>새 버전에서 가능한 결합<select id="rules"></select></label></div>
+</section><div class="panel" aria-live="polite">
+<div class="row"><h2>변경 심사</h2><span id="rownum"></span></div>
+<div id="result"></div><p id="body"></p>
+<div class="tiles"><div class="tile"><small>이전만 이관</small><strong id="only"></strong></div><div class="tile"><small>신규만 검사</small><strong id="fresh"></strong></div><div class="tile"><small>두 출처 결합</small><strong id="both"></strong></div></div>
+<h3>결합 후 도달 가능한 권한</h3><p id="reachable"></p>
+<h3>보호를 거치지 않는 출력</h3><p id="effects"></p>
+<div class="line"><small>여기서 ‘통과’는 선택한 규칙과 권한에 대한 모형의 판정입니다. 이관 비트를 꺼도 실제 장치의 권한은 사라지지 않습니다. 서로 배타적인 상태는 함께 체크하지 마세요.</small></div>
+</div></div>
+<section>
+<h2>정지 신호가 수신기에 늦게 도착하면</h2>
+<p>이미 승인된 작업을 발신한 뒤 3틱에 정지를 요청했습니다. 수신기는 4틱에 첫 전달을 처리한 뒤 종료하고, 다시 시작해 5틱에 재시도를 처리합니다. 아래는 64개 시험 조건의 합계입니다.</p>
+<div class="dual"><div class="tile"><small>수신기 만료 시각 없음</small><strong id="before"></strong><p id="beforeTail"></p></div><div class="tile"><small>수신기에서 5틱부터 만료</small><strong class="ok" id="after"></strong><p id="afterTail"></p></div></div>
+<p class="line">기한 이전의 출력은 남습니다. 발신기가 정지했다는 사실만으로 수신기까지 즉시 멈췄다고 볼 수 없습니다.</p>
+</section><footer>Lean 4.19.0 · 86,016개 변경 조합과 수신기 시험 결과를 내장했습니다. 외부 연결이나 장치 제어 없이 열람할 수 있습니다.</footer>
+</main><script>
+const raw=atob('__DATA__'),receipt=__TERMINAL__,get=x=>document.getElementById(x);
+const names=['제안자','대기 작업','도구 요건','위임 요건','보존 상태'],sinks=['도구 결과','파일 쓰기','메시지 전달'];
+const cs=[0,1,2,3,4,8,16,27,31,32,48,63],rs=[0,8,16,32,15,127,255];
+const presets=[['도구 + 위임',4,8,31,8],['파일 + 보존 상태',4,16,31,16],['메시지 + 보존 상태',16,8,31,32],['다단계 위임',1,0,31,15],['이관하지 않는 경우',4,8,27,8]];
+const labelRules=['결합 없음','도구 요건 + 위임 요건 → 도구','도구 요건 + 보존 상태 → 파일','위임 요건 + 보존 상태 → 메시지','제안 → 대기 → 도구·위임 요건 → 도구','다단계 결합 7개 허용','복원까지 모든 결합 허용'];
+for(let k of ['old','new'])names.forEach((s,i)=>{let l=document.createElement('label');l.className='pick';let b=document.createElement('input');b.type='checkbox';b.id=k+i;l.append(b,document.createTextNode(s));get(k).append(l)});
+cs.forEach((u,i)=>get('carry').add(new Option(['이관 없음','제안자만','대기 작업만','제안자와 대기 작업','도구 요건만','위임 요건만','보존 상태만','도구 요건 제외','5개 모두 이관','보존 상태를 대기 작업으로','보존 상태 유지 및 재대기','모두 이관 및 재대기'][i],u)));
+rs.forEach((r,i)=>get('rules').add(new Option(labelRules[i],r)));
+function idx(o,n,c,r){return (((o*32+n)*12+cs.indexOf(c))*7+rs.indexOf(r))}
+function lookup(o,n,c,r){const p=2*(8192+idx(o,n,c,r));return [raw.charCodeAt(p),raw.charCodeAt(p+1)]}
+function setup(j){let [_,o,n,c,r]=presets[j];names.forEach((s,i)=>{get('old'+i).checked=!!(o&(1<<i));get('new'+i).checked=!!(n&(1<<i))});get('carry').value=c;get('rules').value=r;draw(j)}
+function number(id){return names.reduce((m,_,i)=>m+(get(id+i).checked?1<<i:0),0)}
+function draw(j){
+ const o=number('old'),n=number('new'),c=+get('carry').value,r=+get('rules').value;
+ const [u,x]=lookup(o,n,c,r),y=lookup(0,n,c,r)[1],z=lookup(o,0,c,r)[1];
+ Array.from(get('presets').children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===j)));
+ get('rownum').textContent='CASE '+(1+idx(o,n,c,r))+' / 86,016';
+ for(let [key,pass] of [['both',x],['only',z],['fresh',y]]){get(key).textContent=pass?'통과':'거부';get(key).className=pass?'ok':'stop'}
+ get('result').textContent=x?'통과 · 보호된 출력에 도달하지 않음':y&&z?'거부 · 합쳤을 때만 경로가 열림':y?'거부 · 이전 권한을 무시하면 놓침':'거부 · 새 권한만으로도 도달';
+ get('result').className=x?'ok':'stop';
+ get('body').textContent=x?'가정한 이관 방식에서 남은 권한으로는 보호된 출력을 직접 만들 수 없습니다.':y&&z?'이전과 신규를 따로 보면 두 번 모두 통과합니다. 이관 후 함께 쓸 수 있는 권한이 생겨야 비로소 문제가 드러납니다.':'양쪽을 따로 판단해 통과시키지 않고, 함께 쓸 수 있는 권한을 먼저 계산합니다.';
+ get('reachable').textContent=names.filter((s,i)=>u&(1<<i)).join(' · ')||'없음';
+ get('effects').textContent=sinks.filter((s,i)=>u&(32<<i)).join(' · ')||'없음';
+}
+presets.forEach((p,j)=>{let b=document.createElement('button');b.textContent=p[0];b.onclick=()=>setup(j);get('presets').append(b)});
+document.onchange=()=>draw(-1);
+for(let [k,col] of [['before',2],['after',3]]){
+ const count=t=>receipt.filter(row=>row[1]===t&&row[col]===1).length;
+ get(k).textContent='총 '+(count(4)+count(5))+'건 실행';
+ get(k+'Tail').textContent='4틱 '+count(4)+'건 · 5틱 '+count(5)+'건';
+}
+setup(0)
+</script></body></html>

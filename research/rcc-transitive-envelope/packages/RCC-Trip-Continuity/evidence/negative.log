@@ -1,0 +1,48 @@
+Reject.lean:3:47: error: tactic 'decide' proved that the proposition
+  flow strong switch 2 2 1 = false
+is false
+Reject.lean:4:46: error: tactic 'decide' proved that the proposition
+  flow strong switch 2 2 2 = true
+is false
+Reject.lean:5:44: error: tactic 'decide' proved that the proposition
+  approve strong 2 2 2 0 = true
+is false
+Reject.lean:6:44: error: tactic 'decide' proved that the proposition
+  approve strong 2 2 3 1 = true
+is false
+Reject.lean:7:45: error: tactic 'decide' proved that the proposition
+  approve strong 2 2 4 1 = false
+is false
+Reject.lean:8:49: error: tactic 'decide' proved that the proposition
+  approve (policy 30) 2 2 7 0 = true
+is false
+Reject.lean:9:49: error: tactic 'decide' proved that the proposition
+  approve (policy 29) 2 2 7 0 = true
+is false
+Reject.lean:10:49: error: tactic 'decide' proved that the proposition
+  approve (policy 27) 2 2 7 0 = true
+is false
+Reject.lean:11:49: error: tactic 'decide' proved that the proposition
+  approve (policy 23) 2 2 7 0 = true
+is false
+Reject.lean:12:49: error: tactic 'decide' proved that the proposition
+  approve (policy 15) 2 2 7 0 = true
+is false
+Reject.lean:13:52: error: tactic 'decide' proved that the proposition
+  flow (policy 29) bounce 2 2 4 = false
+is false
+Reject.lean:14:46: error: tactic 'decide' proved that the proposition
+  flow strong bounce 2 2 4 = true
+is false
+Reject.lean:15:58: error: tactic 'decide' proved that the proposition
+  flow strong (fun x => frozen) 2 2 6 = false
+is false
+Reject.lean:16:57: error: tactic 'decide' proved that the proposition
+  WindowCut.carry (fun x => 2) 2 2 < 2 * 1
+is false
+Reject.lean:17:57: error: tactic 'decide' proved that the proposition
+  WindowCut.carry (fun x => 2) 3 2 ≥ 3 * 1
+is false
+Reject.lean:18:87: error: tactic 'decide' proved that the proposition
+  flow (policy 20) (fun t => decode (if t = 0 then 9 else 31)) 1 1 1 = false
+is false

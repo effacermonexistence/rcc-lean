@@ -1,0 +1,593 @@
+{
+  "WindowCut.Row": {
+    "file": "proof/ServiceWindow.lean",
+    "line": 6,
+    "kind": "abbrev",
+    "axioms": []
+  },
+  "WindowCut.Matrix": {
+    "file": "proof/ServiceWindow.lean",
+    "line": 7,
+    "kind": "abbrev",
+    "axioms": []
+  },
+  "WindowCut.mass": {
+    "file": "proof/ServiceWindow.lean",
+    "line": 9,
+    "kind": "def",
+    "axioms": []
+  },
+  "WindowCut.additive": {
+    "file": "proof/ServiceWindow.lean",
+    "line": 13,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "WindowCut.constMass": {
+    "file": "proof/ServiceWindow.lean",
+    "line": 19,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "WindowCut.mono": {
+    "file": "proof/ServiceWindow.lean",
+    "line": 24,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "WindowCut.swap": {
+    "file": "proof/ServiceWindow.lean",
+    "line": 31,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "WindowCut.shift": {
+    "file": "proof/ServiceWindow.lean",
+    "line": 39,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "WindowCut.strip": {
+    "file": "proof/ServiceWindow.lean",
+    "line": 45,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "WindowCut.slack": {
+    "file": "proof/ServiceWindow.lean",
+    "line": 59,
+    "kind": "def",
+    "axioms": []
+  },
+  "WindowCut.carry": {
+    "file": "proof/ServiceWindow.lean",
+    "line": 60,
+    "kind": "def",
+    "axioms": []
+  },
+  "WindowCut.quotient": {
+    "file": "proof/ServiceWindow.lean",
+    "line": 61,
+    "kind": "def",
+    "axioms": []
+  },
+  "WindowCut.rotate": {
+    "file": "proof/ServiceWindow.lean",
+    "line": 62,
+    "kind": "def",
+    "axioms": []
+  },
+  "WindowCut.quotientStep": {
+    "file": "proof/ServiceWindow.lean",
+    "line": 65,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "WindowCut.column": {
+    "file": "proof/ServiceWindow.lean",
+    "line": 79,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "WindowCut.row": {
+    "file": "proof/ServiceWindow.lean",
+    "line": 90,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "WindowCut.available": {
+    "file": "proof/ServiceWindow.lean",
+    "line": 97,
+    "kind": "def",
+    "axioms": []
+  },
+  "WindowCut.opens": {
+    "file": "proof/ServiceWindow.lean",
+    "line": 99,
+    "kind": "def",
+    "axioms": []
+  },
+  "WindowCut.exactEscape": {
+    "file": "proof/ServiceWindow.lean",
+    "line": 103,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "WindowCut.exactCut": {
+    "file": "proof/ServiceWindow.lean",
+    "line": 126,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "WindowCut.paid": {
+    "file": "proof/ContinuityCut.lean",
+    "line": 5,
+    "kind": "def",
+    "axioms": []
+  },
+  "WindowCut.denies": {
+    "file": "proof/ContinuityCut.lean",
+    "line": 6,
+    "kind": "def",
+    "axioms": []
+  },
+  "WindowCut.enough": {
+    "file": "proof/ContinuityCut.lean",
+    "line": 9,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "WindowCut.keep": {
+    "file": "proof/ContinuityCut.lean",
+    "line": 18,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "WindowCut.clock": {
+    "file": "proof/ContinuityCut.lean",
+    "line": 28,
+    "kind": "def",
+    "axioms": []
+  },
+  "WindowCut.slow": {
+    "file": "proof/ContinuityCut.lean",
+    "line": 31,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "WindowCut.wall": {
+    "file": "proof/ContinuityCut.lean",
+    "line": 34,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "WindowCut.changing": {
+    "file": "proof/ContinuityCut.lean",
+    "line": 58,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "WindowCut.possible": {
+    "file": "proof/ContinuityCut.lean",
+    "line": 79,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "WindowCut.equalLatency": {
+    "file": "proof/ContinuityCut.lean",
+    "line": 89,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "ShiftRig.Rule": {
+    "file": "proof/ShiftRig.lean",
+    "line": 8,
+    "kind": "structure",
+    "axioms": []
+  },
+  "ShiftRig.policy": {
+    "file": "proof/ShiftRig.lean",
+    "line": 16,
+    "kind": "def",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "ShiftRig.strong": {
+    "file": "proof/ShiftRig.lean",
+    "line": 18,
+    "kind": "def",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "ShiftRig.Input": {
+    "file": "proof/ShiftRig.lean",
+    "line": 19,
+    "kind": "structure",
+    "axioms": []
+  },
+  "ShiftRig.decode": {
+    "file": "proof/ShiftRig.lean",
+    "line": 28,
+    "kind": "def",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "ShiftRig.State": {
+    "file": "proof/ShiftRig.lean",
+    "line": 30,
+    "kind": "structure",
+    "axioms": []
+  },
+  "ShiftRig.boot": {
+    "file": "proof/ShiftRig.lean",
+    "line": 36,
+    "kind": "def",
+    "axioms": []
+  },
+  "ShiftRig.wiped": {
+    "file": "proof/ShiftRig.lean",
+    "line": 37,
+    "kind": "def",
+    "axioms": []
+  },
+  "ShiftRig.add": {
+    "file": "proof/ShiftRig.lean",
+    "line": 40,
+    "kind": "def",
+    "axioms": []
+  },
+  "ShiftRig.advance": {
+    "file": "proof/ShiftRig.lean",
+    "line": 42,
+    "kind": "def",
+    "axioms": []
+  },
+  "ShiftRig.step": {
+    "file": "proof/ShiftRig.lean",
+    "line": 44,
+    "kind": "def",
+    "axioms": []
+  },
+  "ShiftRig.blackout": {
+    "file": "proof/ShiftRig.lean",
+    "line": 46,
+    "kind": "def",
+    "axioms": []
+  },
+  "ShiftRig.conducts": {
+    "file": "proof/ShiftRig.lean",
+    "line": 47,
+    "kind": "def",
+    "axioms": []
+  },
+  "ShiftRig.atStep": {
+    "file": "proof/ShiftRig.lean",
+    "line": 51,
+    "kind": "def",
+    "axioms": []
+  },
+  "ShiftRig.flow": {
+    "file": "proof/ShiftRig.lean",
+    "line": 54,
+    "kind": "def",
+    "axioms": []
+  },
+  "ShiftRig.slots": {
+    "file": "proof/ShiftRig.lean",
+    "line": 57,
+    "kind": "def",
+    "axioms": []
+  },
+  "ShiftRig.durable": {
+    "file": "proof/ShiftRig.lean",
+    "line": 61,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "ShiftRig.accounting": {
+    "file": "proof/ShiftRig.lean",
+    "line": 71,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "ShiftRig.sustained": {
+    "file": "proof/ShiftRig.lean",
+    "line": 87,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "ShiftRig.switch": {
+    "file": "proof/ShiftRig.lean",
+    "line": 113,
+    "kind": "def",
+    "axioms": []
+  },
+  "ShiftRig.moving": {
+    "file": "proof/ShiftRig.lean",
+    "line": 114,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "ShiftRig.fresh": {
+    "file": "proof/ShiftRig.lean",
+    "line": 120,
+    "kind": "def",
+    "axioms": []
+  },
+  "ShiftRig.loss": {
+    "file": "proof/ShiftRig.lean",
+    "line": 121,
+    "kind": "def",
+    "axioms": []
+  },
+  "ShiftRig.bounce": {
+    "file": "proof/ShiftRig.lean",
+    "line": 122,
+    "kind": "def",
+    "axioms": []
+  },
+  "ShiftRig.powerReturn": {
+    "file": "proof/ShiftRig.lean",
+    "line": 123,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "ShiftRig.usefulDelay": {
+    "file": "proof/ShiftRig.lean",
+    "line": 128,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "ShiftRig.allBlackouts": {
+    "file": "proof/ShiftRig.lean",
+    "line": 130,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "ShiftRig.frozen": {
+    "file": "proof/ShiftRig.lean",
+    "line": 137,
+    "kind": "def",
+    "axioms": []
+  },
+  "ShiftRig.starved": {
+    "file": "proof/ShiftRig.lean",
+    "line": 138,
+    "kind": "theorem",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "ShiftRig.Safe": {
+    "file": "proof/ExactRig.lean",
+    "line": 6,
+    "kind": "def",
+    "axioms": []
+  },
+  "ShiftRig.slow": {
+    "file": "proof/ExactRig.lean",
+    "line": 11,
+    "kind": "def",
+    "axioms": []
+  },
+  "ShiftRig.slowCount": {
+    "file": "proof/ExactRig.lean",
+    "line": 15,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "ShiftRig.under": {
+    "file": "proof/ExactRig.lean",
+    "line": 23,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "ShiftRig.sharp": {
+    "file": "proof/ExactRig.lean",
+    "line": 38,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "ShiftRig.breakAt": {
+    "file": "proof/ExactRig.lean",
+    "line": 58,
+    "kind": "def",
+    "axioms": []
+  },
+  "ShiftRig.servedPrefix": {
+    "file": "proof/ExactRig.lean",
+    "line": 61,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "ShiftRig.mustCarry": {
+    "file": "proof/ExactRig.lean",
+    "line": 73,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "ShiftRig.powerCycle": {
+    "file": "proof/ExactRig.lean",
+    "line": 87,
+    "kind": "def",
+    "axioms": []
+  },
+  "ShiftRig.mustPersist": {
+    "file": "proof/ExactRig.lean",
+    "line": 90,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "ShiftRig.mustExpire": {
+    "file": "proof/ExactRig.lean",
+    "line": 104,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "ShiftRig.migrated": {
+    "file": "proof/ExactRig.lean",
+    "line": 126,
+    "kind": "def",
+    "axioms": []
+  },
+  "ShiftRig.mustCover": {
+    "file": "proof/ExactRig.lean",
+    "line": 127,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "ShiftRig.exactRig": {
+    "file": "proof/ExactRig.lean",
+    "line": 145,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "ShiftRig.approve": {
+    "file": "proof/ExactRig.lean",
+    "line": 164,
+    "kind": "def",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "ShiftRig.judge": {
+    "file": "proof/ExactRig.lean",
+    "line": 166,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "ShiftRig.snapshot": {
+    "file": "proof/ExactRig.lean",
+    "line": 172,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "ShiftRig.snapshotFails": {
+    "file": "proof/ExactRig.lean",
+    "line": 183,
+    "kind": "theorem",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

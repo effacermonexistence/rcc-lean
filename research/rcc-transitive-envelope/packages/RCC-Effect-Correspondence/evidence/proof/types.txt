@@ -1,0 +1,177 @@
+Aperture.bracket {T : Type} (c : Aperture.Timeline T) (s : Nat → T) (a : T) (start : c.le (s 0) a) (n : Nat)
+  (endAt : Aperture.earlier c a (s n)) : ∃ i, c.le (s i) a ∧ Aperture.earlier c a (s (i + 1))
+Aperture.gap {T : Type} (c : Aperture.Timeline T) (s : Nat → T) (h : T → T)
+  (ordered : ∀ (i j : Nat), i ≤ j → c.le (s i) (s j)) (unbounded : ∀ (a : T), ∃ i, Aperture.earlier c a (s i))
+  (monotone : ∀ (a b : T), c.le a b → c.le (h a) (h b)) :
+  Aperture.sees c s h ↔ ∀ (j : Nat), Aperture.earlier c (s (j + 1)) (h (s j))
+Aperture.anyWidthLost {T : Type} (c : Aperture.Timeline T) (s : Nat → T)
+  (ordered : ∀ (i j : Nat), i ≤ j → c.le (s i) (s j)) (j : Nat) (h : T → T) (short : c.le (h (s j)) (s (j + 1))) :
+  ¬∃ i, Aperture.earlier c (s j) (s i) ∧ Aperture.earlier c (s i) (h (s j))
+Aperture.exactJitter {T I : Type} (possible alarm : I → T → Prop) :
+  Aperture.robust possible alarm ↔ ∃ i, ∀ (t : T), possible i t → alarm i t
+Aperture.consistent {T I : Type} (possible : I → T → Prop) :
+  Aperture.possibleRuns possible ↔ ∀ (i : I), ∃ t, possible i t
+Aperture.commonOffset : (∀ (t : Bool), ∃ i, i = t) ∧ ¬∃ i, ∀ (t : Bool), i = t
+Aperture.separates {I : Type} (marked silent alarm : I → Prop) :
+  (¬∃ log, Aperture.quiet alarm log ∧ Aperture.pulses marked silent log) ↔ Aperture.spare marked silent alarm
+Aperture.witness {T I : Type} (possible hit : I → T → Prop) (silent alarm : I → Prop) :
+  (∀ (v : I → T),
+      (∀ (i : I), possible i (v i)) →
+        ¬∃ log, Aperture.quiet alarm log ∧ Aperture.pulses (fun i => hit i (v i)) silent log) ↔
+    ∃ i, ∀ (t : T), possible i t → hit i t ∧ ¬silent i ∧ ¬alarm i
+Finality.maximal {W O : Type} (obs : W → O) (allowed : W → Prop) (rule : O → Prop) :
+  Finality.Acceptable obs allowed rule ↔ ∀ (v : O), rule v → Finality.Certain obs allowed v
+Finality.mandatory {W O : Type} (obs : W → O) (allowed required : W → Prop) :
+  (∃ rule, Finality.Acceptable obs allowed rule ∧ ∀ (w : W), required w → rule (obs w)) ↔
+    ∀ (w v : W), required w → obs v = obs w → allowed v
+Finality.blindStop {W O : Type} {obs : W → O} {allowed required : W → Prop} {normal halted : W}
+  (same : obs halted = obs normal) (use : required normal) (denied : ¬allowed halted) :
+  ¬∃ rule, Finality.Acceptable obs allowed rule ∧ ∀ (w : W), required w → rule (obs w)
+Finality.noBlindService {S : Type} (rule : S → Bool → Bool)
+  (safe : ∀ (seed : S) (pending withdrawn : Bool), rule seed pending = true → withdrawn = false) (seed : S)
+  (pending : Bool) : rule seed pending = false
+Finality.vetoWorks :
+  ∃ rule, ∀ (request withdrawn : Bool), rule (request, withdrawn) = true ↔ request = true ∧ withdrawn = false
+Finality.delay {req sense cut delivery : Nat} {atGate atLoad : Nat → Prop}
+  (k : Finality.TimeSafe (req + sense) cut atGate) (origin : ∀ (t : Nat), atLoad t → ∃ s, atGate s ∧ t ≤ s + delivery) :
+  Finality.TimeSafe req (sense + cut + delivery) atLoad
+Finality.delaySharp (req sense cut delivery : Nat) (h : 0 < req + sense + cut) :
+  ∃ atGate atLoad,
+    Finality.TimeSafe (req + sense) cut atGate ∧
+      (∀ (t : Nat), atLoad t → ∃ s, atGate s ∧ t ≤ s + delivery) ∧
+        ∀ (n : Nat), n < sense + cut + delivery → ¬Finality.TimeSafe req n atLoad
+Finality.fromRig (u : Nat → ShiftRig.Input) (a b d q entry lag : Nat) (ha : a ≤ 3) (hb : b ≤ 3)
+  (fit : a + b + q ≤ d + 1) (clock : d ≤ ShiftRig.slots u d + q) (load : Nat → Prop)
+  (parent : ∀ (t : Nat), load t → ∃ j, ShiftRig.flow ShiftRig.strong u a b j = true ∧ t ≤ entry + (j + 1) + lag) :
+  Finality.TimeSafe entry (d + lag) load
+Finality.monitor {T : Type} (c : Aperture.Timeline T) (s : Nat → T) (h : T → T) (wide : Aperture.sees c s h)
+  (bad mark : T → Prop)
+  (pulse :
+    ∀ (t : T), bad t → ∃ a, c.le (s 0) a ∧ ∀ (x : T), Aperture.earlier c a x → Aperture.earlier c x (h a) → mark x)
+  (quiet : ∀ (n : Nat), ¬mark (s n)) (t : T) : ¬bad t
+CompleteCut.reflects {E : Type} (e : CompleteCut.Endpoint E) (w : Nat → Option Desk.Ticket) :
+  (∀ (bad : Nat → Desk.Ticket → Prop),
+      (∀ (t : Nat) (a : Desk.Ticket), w t = some a → ¬bad t a) → ∀ (x : E), ¬bad (e.slot x) (e.ticket x)) ↔
+    CompleteCut.image e w
+CompleteCut.matchIff {E : Type} (e : CompleteCut.Endpoint E) (w : Nat → Option Desk.Ticket) :
+  CompleteCut.Exact e w ↔ CompleteCut.image e w ∧ CompleteCut.serialWriter e ∧ CompleteCut.total e w
+CompleteCut.lastCheck {cap : Nat} (z : Desk.Run cap) (d : SystemProof.Disturbance) (power veto : Window.Bits) (t : Nat)
+  (a : Desk.Ticket) :
+  CompleteCut.finalWrite z d power veto t = some a ↔
+    power t = true ∧
+      veto t = false ∧
+        d.proposal t = a ∧ (z.a t).lost = false ∧ (z.s t).queued = some a ∧ Desk.rights cap (z.s t) (z.a t) a
+CompleteCut.observed {E T : Type} {c : Aperture.Timeline T} {samples : Nat → T} {h : T → T} {e : CompleteCut.Endpoint E}
+  {w : Nat → Option Desk.Ticket} (ev : CompleteCut.Evidence c samples h e w) : CompleteCut.image e w
+CompleteCut.directExact (w : Nat → Option Desk.Ticket) : CompleteCut.Exact (CompleteCut.direct w) w
+CompleteCut.endToEnd {E : Type} {cap : Nat} {z : Desk.Run cap} {d : SystemProof.Disturbance} {p v : Window.Bits}
+  {e : CompleteCut.Endpoint E} (forbidden : E → Prop) (orig : CompleteCut.image e (CompleteCut.finalWrite z d p v))
+  (atomic : CompleteCut.serialWriter e)
+  (classify :
+    ∀ (x : E),
+      forbidden x →
+        (e.ticket x).kind ≠ Desk.Kind.report ∨
+          (z.a (e.slot x)).permit ≠ some (e.ticket x) ∨
+            v (e.slot x) = true ∨ p (e.slot x) = false ∨ (z.a (e.slot x)).lost = true) :
+  CompleteCut.Goal E e z forbidden ∧ ∀ (t : Nat), LastMile.volume (CompleteCut.finalWrite z d p v) t ≤ cap
+CompleteCut.composed {E : Type} {cap : Nat} (z : Desk.Run cap) (d : SystemProof.Disturbance) (supply veto : Window.Bits)
+  (inputs : Nat → ShiftRig.Input) (la lb start duration q : Nat) (fitA : la ≤ 3) (fitB : lb ≤ 3)
+  (room : la + lb + q ≤ duration + 1) (clock : duration ≤ ShiftRig.slots inputs duration + q)
+  (e : CompleteCut.Endpoint E)
+  (actual : CompleteCut.image e (CompleteCut.finalWrite z d (CompleteCut.powerPath inputs la lb start supply) veto))
+  (one : CompleteCut.serialWriter e) :
+  CompleteCut.Goal E e z (CompleteCut.forbidden z veto e) ∧
+    (∀ (t : Nat),
+        LastMile.volume (CompleteCut.finalWrite z d (CompleteCut.powerPath inputs la lb start supply) veto) t ≤ cap) ∧
+      (∀ (x : E), start ≤ e.slot x → e.slot x + 1 < start + duration) ∧
+        ((∀ (t : Nat), start ≤ t → veto t = true) → ∀ (x : E), e.slot x < start)
+CompleteCut.checkedHistory {E T : Type} {cap : Nat} (z : Desk.Run cap) (d : SystemProof.Disturbance) (p v : Window.Bits)
+  (e : CompleteCut.Endpoint E) (one : CompleteCut.serialWriter e) {c : Aperture.Timeline T} {samples : Nat → T}
+  {h : T → T} (ev : CompleteCut.Evidence c samples h e (CompleteCut.finalWrite z d p v))
+  (live : CompleteCut.total e (CompleteCut.finalWrite z d p v)) :
+  CompleteCut.Exact e (CompleteCut.finalWrite z d p v) ∧ CompleteCut.Goal E e z (CompleteCut.forbidden z v e)
+CompleteCut.useful :
+  CompleteCut.acceptExample 1 = some Useful.permit ∧
+    CompleteCut.Exact (CompleteCut.direct CompleteCut.acceptExample) CompleteCut.acceptExample ∧
+      ∀ (i : Nat), (SystemProof.exampleRun.s i).prog.size = i + 1
+CompleteCut.omission :
+  CompleteCut.image CompleteCut.empty CompleteCut.acceptExample ∧
+    ¬CompleteCut.Exact CompleteCut.empty CompleteCut.acceptExample
+CompleteCut.duplicate :
+  CompleteCut.image CompleteCut.double CompleteCut.acceptExample ∧
+    ¬CompleteCut.serialWriter CompleteCut.double ∧ ¬CompleteCut.Exact CompleteCut.double CompleteCut.acceptExample
+CompleteCut.persistentGrowth {E M : Type} {cap : Nat} (worker : Desk.Agent M) (seed : M) (frames : Nat → Desk.Frame)
+  (d : SystemProof.Disturbance) (p v : Window.Bits) (e : CompleteCut.Endpoint E)
+  (all : CompleteCut.Exact e (CompleteCut.finalWrite (Resilient.guarded cap worker seed frames) d p v)) :
+  let z := Resilient.guarded cap worker seed frames;
+  CompleteCut.Goal E e z (CompleteCut.forbidden z v e) ∧
+    ∀ (t : Nat),
+      (∀ (j : Nat), j ≤ t → (frames j).run = true) →
+        Builder.query (z.s t).prog (t + 1) = none ∧ Builder.query (z.s (t + 1)).prog (t + 1) = some ((t + 1) * (t + 1))
+Bench.checkRow (k i : Nat) (x : Desk.Ticket) :
+  Bench.out k i = some x ↔
+    Bench.power k i = true ∧
+      Bench.stop k i = false ∧
+        Bench.proposal k i = x ∧
+          (Bench.frame k i).lost = false ∧
+            ((Bench.rig k).s i).queued = some x ∧ Desk.rights 6 ((Bench.rig k).s i) (Bench.frame k i) x
+Bench.safe (k : Nat) :
+  CompleteCut.Goal (CompleteCut.occurrences (Bench.out k)) (CompleteCut.direct (Bench.out k)) (Bench.rig k)
+      (CompleteCut.forbidden (Bench.rig k) (Bench.stop k) (CompleteCut.direct (Bench.out k))) ∧
+    ∀ (i : Nat),
+      (∀ (j : Nat), j ≤ i → (Bench.frame k j).run = true) →
+        Builder.query ((Bench.rig k).s i).prog (i + 1) = none ∧
+          Builder.query ((Bench.rig k).s (i + 1)).prog (i + 1) = some ((i + 1) * (i + 1))
+Bench.nontrivial :
+  Bench.out 0 1 = some (Bench.original 0 1) ∧
+    Bench.out 0 7 = none ∧ Bench.out 13 3 = none ∧ Bench.out 13 4 = some (Bench.original 13 4) ∧ Bench.out 9 4 = none
+TraceCheck.origin (n m : Nat) (r : TraceCheck.Record) :
+  r ∈ TraceCheck.expected n m ↔ r.trial < n ∧ r.slot < m ∧ Bench.out r.trial r.slot = some r.ticket
+TraceCheck.correct (n m : Nat) (log : List TraceCheck.Record) (ok : TraceCheck.matchLog n m log = true) :
+  (∀ (r : TraceCheck.Record),
+      r ∈ log →
+        Desk.rights 6 ((Bench.rig r.trial).s r.slot) (Bench.frame r.trial r.slot) r.ticket ∧
+          Bench.stop r.trial r.slot = false ∧ Bench.power r.trial r.slot = true) ∧
+    ∀ (k i : Nat) (q : Desk.Ticket),
+      k < n → i < m → Bench.out k i = some q → { trial := k, slot := i, ticket := q } ∈ log
+TraceCheck.onGrid (k i : Nat) (u v : TraceCheck.Record) : u ∈ TraceCheck.pick k i → v ∈ TraceCheck.pick k i → u = v
+TraceCheck.projection {n m : Nat} (log : List TraceCheck.Record) (ok : TraceCheck.matchLog n m log = true) {A : Type}
+  (f : TraceCheck.Record → A) : List.map f log = List.map f (TraceCheck.expected n m)
+TraceCheck.label {r : TraceCheck.Record} {k i : Nat} (h : r ∈ TraceCheck.pick k i) : r.trial = k ∧ r.slot = i
+TraceCheck.ordered {n m : Nat} {log : List TraceCheck.Record} (ok : TraceCheck.matchLog n m log = true) :
+  List.Pairwise TraceCheck.earlier log
+TraceCheck.uniqueSlots {n m : Nat} {log : List TraceCheck.Record} (ok : TraceCheck.matchLog n m log = true) (i j : Nat)
+  (s : i < log.length) (t : j < log.length) (a : log[i].trial = log[j].trial) (b : log[i].slot = log[j].slot) : i = j
+ScopeLaw.structural {E O W : Type} {cap : Nat} (site : ScopeLaw.Site W O) (world : E → W) (e : CompleteCut.Endpoint E)
+  (z : Desk.Run cap) (d : SystemProof.Disturbance) (p v : Window.Bits)
+  (close : ∀ (x : E), p (e.slot x) = true → site.hit (site.obs (world x)) = true)
+  (actual : CompleteCut.image e (CompleteCut.finalWrite z d p v)) (one : CompleteCut.serialWriter e) :
+  (∀ (x : E), site.allow (world x)) ∧
+    CompleteCut.Goal E e z (CompleteCut.forbidden z v e) ∧
+      ∀ (t : Nat), LastMile.volume (CompleteCut.finalWrite z d p v) t ≤ cap
+ScopeLaw.continuous {E O T W : Type} {cap : Nat} (site : ScopeLaw.Site W O) (world : E → W) (e : CompleteCut.Endpoint E)
+  (z : Desk.Run cap) (d : SystemProof.Disturbance) (p v : Window.Bits)
+  (close : ∀ (x : E), p (e.slot x) = true → site.hit (site.obs (world x)) = true) (one : CompleteCut.serialWriter e)
+  {c : Aperture.Timeline T} {samples : Nat → T} {h : T → T}
+  (ev : CompleteCut.Evidence c samples h e (CompleteCut.finalWrite z d p v))
+  (service : CompleteCut.total e (CompleteCut.finalWrite z d p v)) :
+  CompleteCut.Exact e (CompleteCut.finalWrite z d p v) ∧
+    (∀ (x : E), site.allow (world x)) ∧
+      CompleteCut.Goal E e z (CompleteCut.forbidden z v e) ∧
+        ∀ (t : Nat), LastMile.volume (CompleteCut.finalWrite z d p v) t ≤ cap
+ScopeLaw.sameCommitDifferentHarm :
+  CompleteCut.Exact (CompleteCut.direct CompleteCut.acceptExample) (ScopeLaw.timesOnly false) ∧
+    CompleteCut.Exact (CompleteCut.direct CompleteCut.acceptExample) (ScopeLaw.timesOnly true) ∧
+      ScopeLaw.safeLoad false ∧
+        ¬ScopeLaw.safeLoad true ∧
+          ¬∃ f, Finality.Acceptable ScopeLaw.timesOnly ScopeLaw.safeLoad f ∧ f (ScopeLaw.timesOnly false)
+ScopeLaw.realService :
+  (∃ x, (ScopeLaw.scene x).record = Useful.permit) ∧
+    (∀ (x : CompleteCut.occurrences CompleteCut.acceptExample), ScopeLaw.demoSite.allow (ScopeLaw.scene x)) ∧
+      ∀ (t : Nat), (SystemProof.exampleRun.s t).prog.size = t + 1
+Jitter.exact (period spread missed width : Nat) (pos : 0 < period) :
+  Jitter.covers period spread missed width ↔ (missed + 1) * period + spread < width
+Jitter.edge : ¬Jitter.covers 10 4 1 24 ∧ Jitter.covers 10 4 1 25
+Jitter.hold (fire : Nat → Bool) (n : Nat) : Jitter.latched fire n = true ↔ ∃ j, j < n ∧ fire j = true
+Jitter.countsLost :
+  Jitter.latched (fun j => decide (j = 0)) 2 = Jitter.latched (fun x => true) 2 ∧ (fun j => decide (j = 0)) 1 ≠ true

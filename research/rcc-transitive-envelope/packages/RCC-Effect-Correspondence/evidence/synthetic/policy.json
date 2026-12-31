@@ -1,0 +1,32 @@
+{
+  "schema": "RCC-E1",
+  "target": "dummy-single-retired-scope",
+  "configuration": "6e6e18552cf1f901ad794a8f5d6822771c6d3cff2ca8d2f5d9ff5b709cde26ec",
+  "epoch": 4,
+  "maximum_stop_delay": 20,
+  "period": 10,
+  "spread": 4,
+  "missed": 1,
+  "minimum_duration": 25,
+  "cap": 2,
+  "expected": [
+    {
+      "slot": 0,
+      "serial": 1,
+      "ticket": "b5d6a735958dc4f2f3d25f4b20ed3ea778120c24e1c0dfee2496728afa0d4d3e",
+      "window": [
+        1,
+        100
+      ]
+    },
+    {
+      "slot": 1,
+      "serial": 2,
+      "ticket": "b0fd67f58866d3a833c5fb2bfb5edeb22a3fda26d0ab25bd9bbe09f4d6a48bd1",
+      "window": [
+        1,
+        100
+      ]
+    }
+  ]
+}

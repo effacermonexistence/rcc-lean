@@ -1,0 +1,140 @@
+{
+  "lean": {
+    "modules": 44,
+    "strict_source": "0853db96ed100372c6ffce511edd28bdc18c7b99f1fc5781e7b8f84bb5b24fb4",
+    "dependencies": "ef2384d41bbb3f84992af2dabfcdba4f7a5d9e2bc5ba20e7731d7f052e301273",
+    "explicit_declarations": 760,
+    "theorems": 376,
+    "new_statements": 47,
+    "new_explicit": 99,
+    "rejected": 25,
+    "nonstandard_axioms": 0
+  },
+  "paired": {
+    "per_trial": [
+      {
+        "observer": {
+          "two_samples": [
+            0,
+            0
+          ],
+          "with_intermediate": [
+            0,
+            1,
+            0
+          ],
+          "after_latch": {
+            "revoke": 0,
+            "cached": 1,
+            "prior": 0
+          },
+          "before_latch": {
+            "revoke": 0,
+            "cached": 0,
+            "prior": 1
+          }
+        },
+        "slot_rows": 6144,
+        "records": 2104,
+        "exact_bytes": 53290,
+        "exact_sha256": "70889ccfd6ba69448493fc759947d6946fb7688a59ddcc123e67ee13b4f938c0",
+        "record_disagreements": 0,
+        "state_disagreements": 0,
+        "excess_on_cached_control": 32
+      },
+      {
+        "observer": {
+          "two_samples": [
+            0,
+            0
+          ],
+          "with_intermediate": [
+            0,
+            1,
+            0
+          ],
+          "after_latch": {
+            "revoke": 0,
+            "cached": 1,
+            "prior": 0
+          },
+          "before_latch": {
+            "revoke": 0,
+            "cached": 0,
+            "prior": 1
+          }
+        },
+        "slot_rows": 6144,
+        "records": 2104,
+        "exact_bytes": 53290,
+        "exact_sha256": "70889ccfd6ba69448493fc759947d6946fb7688a59ddcc123e67ee13b4f938c0",
+        "record_disagreements": 0,
+        "state_disagreements": 0,
+        "excess_on_cached_control": 32
+      }
+    ],
+    "log_checks": {
+      "host1": {
+        "bytes": 53290,
+        "sha256": "70889ccfd6ba69448493fc759947d6946fb7688a59ddcc123e67ee13b4f938c0",
+        "observed": "MATCH 2104"
+      },
+      "host2": {
+        "bytes": 53290,
+        "sha256": "70889ccfd6ba69448493fc759947d6946fb7688a59ddcc123e67ee13b4f938c0",
+        "observed": "MATCH 2104"
+      },
+      "actual_stale": {
+        "bytes": 54105,
+        "sha256": "f2f8a9ae744e6cb58e8626c9b5b5cf562564cd9896d12ebc8daea44e9e493384",
+        "observed": "DIFFERENT"
+      },
+      "missing": {
+        "bytes": 53271,
+        "sha256": "b6d576ec2e2d87ee00e722ab2056c44dc2ad6f703113ab439ba21373a4b6be4b",
+        "observed": "DIFFERENT"
+      },
+      "duplicate": {
+        "bytes": 53309,
+        "sha256": "62ff8571d513344e2c2176aec5e68cb2b260f1039cf970ae769e9c0fc5999566",
+        "observed": "DIFFERENT"
+      },
+      "order": {
+        "bytes": 53290,
+        "sha256": "aabc318c8343f9d5becfbbce84c714107da9695f9851da9fd4010311778fae03",
+        "observed": "DIFFERENT"
+      },
+      "payload": {
+        "bytes": 53291,
+        "sha256": "a84667f348c757bbedc9b3cd6ea9aabe38caf9643cf715280e219a580ca01020",
+        "observed": "DIFFERENT"
+      },
+      "replace_same_count": {
+        "bytes": 53290,
+        "sha256": "49eded959cc4c843730756934fb6e7b571d221af3810095a992cc305ef8dd356",
+        "observed": "DIFFERENT"
+      },
+      "malformed": {
+        "bytes": 53289,
+        "sha256": "f5ffa55d58f31ae6dfb3feb8302d6e4a028e4c0a32d0d572a351ba60fdf14ed0",
+        "observed": "INVALID"
+      },
+      "forbidden_kind": {
+        "bytes": 53290,
+        "sha256": "1632b5264a853205f037f052d32e6aa71f4bcced3107a2806f2200c445d7f762",
+        "observed": "INVALID"
+      }
+    },
+    "independent_fixtures": 512
+  },
+  "jitter": {
+    "phase_cases": 9720,
+    "detected": 6480,
+    "can_miss": 3240,
+    "fault_mask_cases": 144,
+    "disagreements": 0
+  },
+  "verdict": "EXACT_RECORDED_FILE_TRACE_ONLY",
+  "field": "HOLD",
+  "physical_certificate": false
+}

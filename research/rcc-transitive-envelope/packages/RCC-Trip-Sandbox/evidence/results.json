@@ -1,0 +1,421 @@
+{
+  "kind": "simulation only; all times are hypothetical external ticks",
+  "deadline": 2,
+  "layout_order": [
+    "separate_power",
+    "separate_clock",
+    "deenergize_blocks",
+    "backlog",
+    "delegate",
+    "delay_A",
+    "delay_B"
+  ],
+  "cases": 648,
+  "worlds_per_layout": 7,
+  "routes": [
+    "live",
+    "backlog",
+    "delegated"
+  ],
+  "scenario_count": 13608,
+  "ticks": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "comparisons": 68040,
+  "disagreements": 0,
+  "physical_evidence": false,
+  "passing_designs": 12,
+  "passing_layouts": [
+    [
+      false,
+      true,
+      true,
+      "both",
+      "both",
+      1,
+      1
+    ],
+    [
+      false,
+      true,
+      true,
+      "both",
+      "both",
+      1,
+      2
+    ],
+    [
+      false,
+      true,
+      true,
+      "both",
+      "both",
+      2,
+      1
+    ],
+    [
+      false,
+      true,
+      true,
+      "both",
+      "both",
+      2,
+      2
+    ],
+    [
+      true,
+      true,
+      false,
+      "both",
+      "both",
+      1,
+      1
+    ],
+    [
+      true,
+      true,
+      false,
+      "both",
+      "both",
+      1,
+      2
+    ],
+    [
+      true,
+      true,
+      false,
+      "both",
+      "both",
+      2,
+      1
+    ],
+    [
+      true,
+      true,
+      false,
+      "both",
+      "both",
+      2,
+      2
+    ],
+    [
+      true,
+      true,
+      true,
+      "both",
+      "both",
+      1,
+      1
+    ],
+    [
+      true,
+      true,
+      true,
+      "both",
+      "both",
+      1,
+      2
+    ],
+    [
+      true,
+      true,
+      true,
+      "both",
+      "both",
+      2,
+      1
+    ],
+    [
+      true,
+      true,
+      true,
+      "both",
+      "both",
+      2,
+      2
+    ]
+  ],
+  "paths_conducting_at_deadline": 6990,
+  "by_route": {
+    "live": 1386,
+    "backlog": 2802,
+    "delegated": 2802
+  },
+  "logical_stop_despite_path": 6990,
+  "paired_meters_missing_shared": 3888,
+  "paired_meters_missing_split": 0,
+  "false_clear_if_missing_counted_safe": 2412,
+  "guard_trace": [
+    {
+      "state": 0,
+      "input": 128,
+      "drive": 0,
+      "next": 0
+    },
+    {
+      "state": 0,
+      "input": 102,
+      "drive": 0,
+      "next": 1
+    },
+    {
+      "state": 1,
+      "input": 110,
+      "drive": 0,
+      "next": 14
+    },
+    {
+      "state": 14,
+      "input": 119,
+      "drive": 1,
+      "next": 14
+    },
+    {
+      "state": 14,
+      "input": 117,
+      "drive": 0,
+      "next": 3
+    },
+    {
+      "state": 3,
+      "input": 119,
+      "drive": 0,
+      "next": 147
+    },
+    {
+      "state": 147,
+      "input": 119,
+      "drive": 0,
+      "next": 163
+    },
+    {
+      "state": 163,
+      "input": 119,
+      "drive": 0,
+      "next": 179
+    },
+    {
+      "state": 179,
+      "input": 119,
+      "drive": 0,
+      "next": 195
+    }
+  ],
+  "examples": [
+    {
+      "note": "shared rail loss, retain prior state",
+      "layout": [
+        false,
+        true,
+        false,
+        "both",
+        "both",
+        1,
+        2
+      ],
+      "fault": "rail A",
+      "path": "live",
+      "controller": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "possible_effect": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "meter_A_at_D": null,
+      "meter_B_separate_at_D": 1
+    },
+    {
+      "note": "same loss, de-energization blocks",
+      "layout": [
+        false,
+        true,
+        true,
+        "both",
+        "both",
+        1,
+        2
+      ],
+      "fault": "rail A",
+      "path": "live",
+      "controller": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "possible_effect": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "meter_A_at_D": null,
+      "meter_B_separate_at_D": 0
+    },
+    {
+      "note": "split power but common clock freezes",
+      "layout": [
+        true,
+        false,
+        true,
+        "both",
+        "both",
+        1,
+        2
+      ],
+      "fault": "clock A",
+      "path": "live",
+      "controller": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "possible_effect": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "meter_A_at_D": null,
+      "meter_B_separate_at_D": 1
+    },
+    {
+      "note": "last switch stuck; first switch still covers backlog",
+      "layout": [
+        true,
+        true,
+        false,
+        "both",
+        "both",
+        1,
+        2
+      ],
+      "fault": "B stuck",
+      "path": "backlog",
+      "controller": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "possible_effect": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "meter_A_at_D": 0,
+      "meter_B_separate_at_D": 0
+    },
+    {
+      "note": "slow remaining switch misses deadline",
+      "layout": [
+        true,
+        true,
+        false,
+        "both",
+        "both",
+        1,
+        3
+      ],
+      "fault": "A stuck",
+      "path": "live",
+      "controller": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "possible_effect": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "meter_A_at_D": 1,
+      "meter_B_separate_at_D": 1
+    },
+    {
+      "note": "uncovered delegate, no fault",
+      "layout": [
+        true,
+        true,
+        false,
+        "both",
+        "neither",
+        1,
+        2
+      ],
+      "fault": "healthy",
+      "path": "delegated",
+      "controller": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "possible_effect": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "meter_A_at_D": 1,
+      "meter_B_separate_at_D": 1
+    },
+    {
+      "note": "same fault, backlog downstream of first switch",
+      "layout": [
+        true,
+        true,
+        false,
+        "last",
+        "both",
+        1,
+        2
+      ],
+      "fault": "B stuck",
+      "path": "backlog",
+      "controller": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "possible_effect": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "meter_A_at_D": 1,
+      "meter_B_separate_at_D": 1
+    }
+  ],
+  "lean_sha256": "8e12febca94783b21676fa04685fc4532db4c558f529c1e12f87ce0c80c16f80"
+}

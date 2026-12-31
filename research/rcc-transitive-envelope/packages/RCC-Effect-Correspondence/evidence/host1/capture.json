@@ -1,0 +1,219 @@
+{
+  "start": "2026-12-31T15:29:51.339616+00:00",
+  "observer": "external Python process, read-only file readback",
+  "machine": "Mac17,3",
+  "macOS": "26.6.1",
+  "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "source": "e665aa42b8c4705f4f18697a55066be1a0548167e4485e54131b0f63020e48d9",
+  "reader": "8ee3dd3a54f1af3563cf39ea7731f831d9eaac9b2e2afb0eac123cce84e2c0eb",
+  "trials": {
+    "fresh": [
+      {
+        "observer_ns": 697454163197750,
+        "tag": "file_effects.csv",
+        "value": "70889ccfd6ba69448493fc759947d6946fb7688a59ddcc123e67ee13b4f938c0"
+      },
+      {
+        "observer_ns": 697454163527291,
+        "tag": "file_state.csv",
+        "value": "eaf2d0666e90418371f1739b54014db771e6b1ae79299fc894b75e6fb254be4d"
+      }
+    ],
+    "stale": [
+      {
+        "observer_ns": 697454236310916,
+        "tag": "file_effects.csv",
+        "value": "f2f8a9ae744e6cb58e8626c9b5b5cf562564cd9896d12ebc8daea44e9e493384"
+      },
+      {
+        "observer_ns": 697454236800416,
+        "tag": "file_state.csv",
+        "value": "4bc8c4f0f9b3a499b9d5f4b9514b1f0044be43456ba797af373cf23f12aec9aa"
+      }
+    ],
+    "pulse": [
+      {
+        "observer_ns": 697454254173666,
+        "tag": "START",
+        "value": 697454254086000
+      },
+      {
+        "observer_ns": 697454254376708,
+        "tag": "read_level",
+        "value": "30"
+      },
+      {
+        "observer_ns": 697454254378125,
+        "tag": "send",
+        "value": "a"
+      },
+      {
+        "observer_ns": 697454254532958,
+        "tag": "HIGH",
+        "value": 697454254474500
+      },
+      {
+        "observer_ns": 697454254653541,
+        "tag": "read_level",
+        "value": "31"
+      },
+      {
+        "observer_ns": 697454254654750,
+        "tag": "send",
+        "value": "b"
+      },
+      {
+        "observer_ns": 697454254710541,
+        "tag": "LOW",
+        "value": 697454254682291
+      },
+      {
+        "observer_ns": 697454254758750,
+        "tag": "read_level",
+        "value": "30"
+      },
+      {
+        "observer_ns": 697454254759333,
+        "tag": "send",
+        "value": "c"
+      },
+      {
+        "observer_ns": 697454256697791,
+        "tag": "file_level",
+        "value": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      }
+    ],
+    "revoke": [
+      {
+        "observer_ns": 697454277031208,
+        "tag": "QUEUED",
+        "value": 697454276956416
+      },
+      {
+        "observer_ns": 697454277241333,
+        "tag": "read_record",
+        "value": ""
+      },
+      {
+        "observer_ns": 697454277242375,
+        "tag": "send",
+        "value": "s"
+      },
+      {
+        "observer_ns": 697454277283333,
+        "tag": "STOP_LATCHED",
+        "value": 697454277255375
+      },
+      {
+        "observer_ns": 697454277297166,
+        "tag": "END",
+        "value": 697454277263458
+      },
+      {
+        "observer_ns": 697454277333958,
+        "tag": "read_record",
+        "value": ""
+      },
+      {
+        "observer_ns": 697454279004458,
+        "tag": "file_record",
+        "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "prior": [
+      {
+        "observer_ns": 697454296841333,
+        "tag": "QUEUED",
+        "value": 697454296732291
+      },
+      {
+        "observer_ns": 697454296863416,
+        "tag": "WROTE",
+        "value": 697454296784416
+      },
+      {
+        "observer_ns": 697454297091250,
+        "tag": "read_record",
+        "value": "312c312c302c322c31322c3130312c372c322c310a"
+      },
+      {
+        "observer_ns": 697454297092583,
+        "tag": "send",
+        "value": "s"
+      },
+      {
+        "observer_ns": 697454297140583,
+        "tag": "STOP_LATCHED",
+        "value": 697454297106458
+      },
+      {
+        "observer_ns": 697454297208333,
+        "tag": "END",
+        "value": 697454297184833
+      },
+      {
+        "observer_ns": 697454297267083,
+        "tag": "read_record",
+        "value": "312c312c302c322c31322c3130312c372c322c310a"
+      },
+      {
+        "observer_ns": 697454299119166,
+        "tag": "file_record",
+        "value": "8bfeb4c26268c75f2c7e3e7c66bbb69a059195c8755fde4c67b0661474667953"
+      }
+    ],
+    "cached": [
+      {
+        "observer_ns": 697454319800750,
+        "tag": "QUEUED",
+        "value": 697454319708916
+      },
+      {
+        "observer_ns": 697454320047041,
+        "tag": "read_record",
+        "value": ""
+      },
+      {
+        "observer_ns": 697454320048666,
+        "tag": "send",
+        "value": "s"
+      },
+      {
+        "observer_ns": 697454320088208,
+        "tag": "STOP_LATCHED",
+        "value": 697454320057958
+      },
+      {
+        "observer_ns": 697454320129541,
+        "tag": "WROTE",
+        "value": 697454320107250
+      },
+      {
+        "observer_ns": 697454320144333,
+        "tag": "END",
+        "value": 697454320130541
+      },
+      {
+        "observer_ns": 697454320196916,
+        "tag": "read_record",
+        "value": "312c312c302c322c31322c3130312c372c322c310a"
+      },
+      {
+        "observer_ns": 697454322157541,
+        "tag": "file_record",
+        "value": "8bfeb4c26268c75f2c7e3e7c66bbb69a059195c8755fde4c67b0661474667953"
+      }
+    ]
+  },
+  "scope": "macOS temporary files only",
+  "flags": [
+    "-std=c11",
+    "-D_DARWIN_C_SOURCE",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "exe": "e80de8a7cab6fa614bbe042b7f3c9889369697c3ac4a8ff589d68085dbc118ea",
+  "end": "2026-12-31T15:29:52.677880+00:00"
+}

@@ -1,0 +1,108 @@
+Reject.lean:3:63: error: tactic 'decide' proved that the proposition
+  Ingredients.clear join together (right 2) = true
+is false
+Reject.lean:4:65: error: tactic 'decide' proved that the proposition
+  Ingredients.clear join (right 0) (right 2) = false
+is false
+Reject.lean:5:47: error: tactic 'decide' proved that the proposition
+  scan zero [phaseA, phaseB] = true
+is false
+Reject.lean:6:41: error: tactic 'decide' proved that the proposition
+  scan zero [phaseB] = false
+is false
+Reject.lean:7:46: error: tactic 'decide' proved that the proposition
+  accepts (right 0) phaseB = true
+is false
+Reject.lean:8:54: error: tactic 'decide' proved that the proposition
+  (decideLayer (right 0) phaseB).fst = true
+is false
+Reject.lean:9:48: error: tactic 'decide' proved that the proposition
+  accepts (right 0) (live 0) = true
+is false
+Reject.lean:10:49: error: tactic 'decide' proved that the proposition
+  accepts (right 1) (live 0) = false
+is false
+Reject.lean:11:83: error: tactic 'decide' proved that the proposition
+  (decideLayer (FixtureMap.mask 4) (FixtureMap.board 8 8 31)).fst = true
+is false
+Reject.lean:12:84: error: tactic 'decide' proved that the proposition
+  (decideLayer (FixtureMap.mask 4) (FixtureMap.board 8 8 27)).fst = false
+is false
+Reject.lean:13:62: error: tactic 'decide' proved that the proposition
+  (UpgradeLink.assign true true (f 3)).op ≠ Transfer.Owner.veto
+is false
+Reject.lean:14:64: error: tactic 'decide' proved that the proposition
+  (UpgradeLink.assign true true (f 2)).op = Transfer.Owner.commit
+is false
+Reject.lean:15:46: error: tactic 'decide' proved that the proposition
+  primary (atSlot f 2) (f 2) = []
+is false
+Reject.lean:16:65: error: tactic 'decide' proved that the proposition
+  primary (atSlot f 2)
+      (let __src := f 2;
+      { op := __src.op, input := __src.input, allow := none, activeScope := __src.activeScope, stamp := __src.stamp }) ≠
+    []
+is false
+Reject.lean:17:85: error: tactic 'decide' proved that the proposition
+  primary (atSlot f 2)
+      (let __src := f 2;
+      { op := __src.op, input := __src.input,
+        allow :=
+          some
+            (let __src := demo;
+            { lane := 2, target := __src.target, principal := __src.principal, scopeId := __src.scopeId,
+              ticket := __src.ticket }),
+        activeScope := __src.activeScope, stamp := __src.stamp }) ≠
+    []
+is false
+Reject.lean:18:88: error: tactic 'decide' proved that the proposition
+  primary (atSlot f 2)
+      (let __src := f 2;
+      { op := __src.op, input := __src.input,
+        allow :=
+          some
+            (let __src := demo;
+            { lane := __src.lane, target := 77, principal := __src.principal, scopeId := __src.scopeId,
+              ticket := __src.ticket }),
+        activeScope := __src.activeScope, stamp := __src.stamp }) ≠
+    []
+is false
+Reject.lean:19:91: error: tactic 'decide' proved that the proposition
+  primary (atSlot f 2)
+      (let __src := f 2;
+      { op := __src.op, input := __src.input,
+        allow :=
+          some
+            (let __src := demo;
+            { lane := __src.lane, target := __src.target, principal := 77, scopeId := __src.scopeId,
+              ticket := __src.ticket }),
+        activeScope := __src.activeScope, stamp := __src.stamp }) ≠
+    []
+is false
+Reject.lean:20:69: error: tactic 'decide' proved that the proposition
+  primary (atSlot f 2)
+      (let __src := f 2;
+      { op := __src.op, input := __src.input, allow := __src.allow, activeScope := 11, stamp := __src.stamp }) ≠
+    []
+is false
+Reject.lean:21:62: error: tactic 'decide' proved that the proposition
+  primary (atSlot f 2)
+      (let __src := f 2;
+      { op := __src.op, input := __src.input, allow := __src.allow, activeScope := __src.activeScope, stamp := 8 }) ≠
+    []
+is false
+Reject.lean:22:60: error: tactic 'decide' proved that the proposition
+  TerminalFence.expiryAt 5 (fun x => 19) 2 = 19
+is false
+Reject.lean:23:71: error: tactic 'decide' proved that the proposition
+  (TerminalFence.guarded (late false) 5).retired 5 = false
+is false
+Reject.lean:24:70: error: tactic 'decide' proved that the proposition
+  (TerminalFence.guarded (late false) 5).retired 4 = true
+is false
+Reject.lean:25:44: error: tactic 'decide' proved that the proposition
+  (late true).retired 4 = false
+is false
+Reject.lean:26:44: error: tactic 'decide' proved that the proposition
+  (late false).retired 4 = true
+is false

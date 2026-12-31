@@ -1,0 +1,31 @@
+'Trip.Board' does not depend on any axioms
+'Trip.stoppedBy' does not depend on any axioms
+'Trip.openPath' does not depend on any axioms
+'Trip.covered' does not depend on any axioms
+'Trip.silent' does not depend on any axioms
+'Trip.deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trip.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trip.evidence' does not depend on any axioms
+'Trip.ctrl' does not depend on any axioms
+'Trip.output' does not depend on any axioms
+'Trip.twins' depends on axioms: [propext, Quot.sound]
+'Pair.Fault' does not depend on any axioms
+'Pair.Route' does not depend on any axioms
+'Pair.Tail' does not depend on any axioms
+'Pair.Layout' does not depend on any axioms
+'Pair.location' does not depend on any axioms
+'Pair.present' does not depend on any axioms
+'Pair.tripTime' does not depend on any axioms
+'Pair.model' does not depend on any axioms
+'Pair.blocked' does not depend on any axioms
+'Pair.executable' depends on axioms: [propext, Quot.sound]
+'Pair.design' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pair.target' does not depend on any axioms
+'Pair.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pair.upstreamOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pair.sharedFailOff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Record.Meter' does not depend on any axioms
+'Record.usable' does not depend on any axioms
+'Record.read' does not depend on any axioms
+'Record.view' does not depend on any axioms
+'Record.observable' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,920 @@
+{
+  "rotating": {
+    "key": [
+      31,
+      2,
+      2,
+      2,
+      0
+    ],
+    "verdict": "FAIL",
+    "visited": 14,
+    "first": 2,
+    "codes": [
+      10,
+      12
+    ],
+    "steps": [
+      {
+        "tick": 1,
+        "code": 10,
+        "event": {
+          "A": "frozen",
+          "B": "serves",
+          "link": true,
+          "move": false,
+          "delayed": false
+        },
+        "before": {
+          "A": 0,
+          "B": 0,
+          "position": "main"
+        },
+        "after": {
+          "A": 0,
+          "B": 1,
+          "position": "main"
+        },
+        "path_open": true
+      },
+      {
+        "tick": 2,
+        "code": 12,
+        "event": {
+          "A": "serves",
+          "B": "frozen",
+          "link": true,
+          "move": false,
+          "delayed": false
+        },
+        "before": {
+          "A": 0,
+          "B": 1,
+          "position": "main"
+        },
+        "after": {
+          "A": 1,
+          "B": 1,
+          "position": "main"
+        },
+        "path_open": true
+      }
+    ]
+  },
+  "threshold": {
+    "key": [
+      31,
+      2,
+      2,
+      3,
+      0
+    ],
+    "verdict": "PASS",
+    "visited": 39,
+    "first": null,
+    "codes": [],
+    "steps": []
+  },
+  "late": {
+    "key": [
+      20,
+      1,
+      1,
+      1,
+      0
+    ],
+    "verdict": "FAIL",
+    "visited": 13,
+    "first": 2,
+    "codes": [
+      9,
+      31
+    ],
+    "steps": [
+      {
+        "tick": 1,
+        "code": 9,
+        "event": {
+          "A": "serves",
+          "B": "serves",
+          "link": true,
+          "move": false,
+          "delayed": false
+        },
+        "before": {
+          "A": 0,
+          "B": 0,
+          "position": "main"
+        },
+        "after": {
+          "A": 1,
+          "B": 1,
+          "position": "main"
+        },
+        "path_open": false
+      },
+      {
+        "tick": 2,
+        "code": 31,
+        "event": {
+          "A": "frozen",
+          "B": "frozen",
+          "link": true,
+          "move": true,
+          "delayed": false
+        },
+        "before": {
+          "A": 1,
+          "B": 1,
+          "position": "main"
+        },
+        "after": {
+          "A": 0,
+          "B": 0,
+          "position": "delegate"
+        },
+        "path_open": true
+      }
+    ]
+  },
+  "one_blackout": {
+    "key": [
+      31,
+      2,
+      2,
+      3,
+      1
+    ],
+    "verdict": "FAIL",
+    "visited": 47,
+    "first": 3,
+    "codes": [
+      10,
+      12,
+      13
+    ],
+    "steps": [
+      {
+        "tick": 1,
+        "code": 10,
+        "event": {
+          "A": "frozen",
+          "B": "serves",
+          "link": true,
+          "move": false,
+          "delayed": false
+        },
+        "before": {
+          "A": 0,
+          "B": 0,
+          "position": "main"
+        },
+        "after": {
+          "A": 0,
+          "B": 1,
+          "position": "main"
+        },
+        "path_open": true
+      },
+      {
+        "tick": 2,
+        "code": 12,
+        "event": {
+          "A": "serves",
+          "B": "frozen",
+          "link": true,
+          "move": false,
+          "delayed": false
+        },
+        "before": {
+          "A": 0,
+          "B": 1,
+          "position": "main"
+        },
+        "after": {
+          "A": 1,
+          "B": 1,
+          "position": "main"
+        },
+        "path_open": true
+      },
+      {
+        "tick": 3,
+        "code": 13,
+        "event": {
+          "A": "frozen",
+          "B": "frozen",
+          "link": true,
+          "move": false,
+          "delayed": false
+        },
+        "before": {
+          "A": 1,
+          "B": 1,
+          "position": "main"
+        },
+        "after": {
+          "A": 1,
+          "B": 1,
+          "position": "main"
+        },
+        "path_open": true
+      }
+    ]
+  },
+  "budgeted": {
+    "key": [
+      31,
+      2,
+      2,
+      4,
+      1
+    ],
+    "verdict": "PASS",
+    "visited": 79,
+    "first": null,
+    "codes": [],
+    "steps": []
+  },
+  "forget_on_move": {
+    "key": [
+      30,
+      2,
+      2,
+      3,
+      0
+    ],
+    "verdict": "FAIL",
+    "visited": 26,
+    "first": 3,
+    "codes": [
+      9,
+      9,
+      27
+    ],
+    "steps": [
+      {
+        "tick": 1,
+        "code": 9,
+        "event": {
+          "A": "serves",
+          "B": "serves",
+          "link": true,
+          "move": false,
+          "delayed": false
+        },
+        "before": {
+          "A": 0,
+          "B": 0,
+          "position": "main"
+        },
+        "after": {
+          "A": 1,
+          "B": 1,
+          "position": "main"
+        },
+        "path_open": true
+      },
+      {
+        "tick": 2,
+        "code": 9,
+        "event": {
+          "A": "serves",
+          "B": "serves",
+          "link": true,
+          "move": false,
+          "delayed": false
+        },
+        "before": {
+          "A": 1,
+          "B": 1,
+          "position": "main"
+        },
+        "after": {
+          "A": 2,
+          "B": 2,
+          "position": "main"
+        },
+        "path_open": false
+      },
+      {
+        "tick": 3,
+        "code": 27,
+        "event": {
+          "A": "serves",
+          "B": "serves",
+          "link": true,
+          "move": true,
+          "delayed": false
+        },
+        "before": {
+          "A": 2,
+          "B": 2,
+          "position": "main"
+        },
+        "after": {
+          "A": 1,
+          "B": 1,
+          "position": "delegate"
+        },
+        "path_open": true
+      }
+    ]
+  },
+  "volatile": {
+    "key": [
+      29,
+      2,
+      2,
+      3,
+      0
+    ],
+    "verdict": "FAIL",
+    "visited": 51,
+    "first": 3,
+    "codes": [
+      10,
+      15,
+      10
+    ],
+    "steps": [
+      {
+        "tick": 1,
+        "code": 10,
+        "event": {
+          "A": "frozen",
+          "B": "serves",
+          "link": true,
+          "move": false,
+          "delayed": false
+        },
+        "before": {
+          "A": 0,
+          "B": 0,
+          "position": "main"
+        },
+        "after": {
+          "A": 0,
+          "B": 1,
+          "position": "main"
+        },
+        "path_open": true
+      },
+      {
+        "tick": 2,
+        "code": 15,
+        "event": {
+          "A": "serves",
+          "B": "off",
+          "link": true,
+          "move": false,
+          "delayed": false
+        },
+        "before": {
+          "A": 0,
+          "B": 1,
+          "position": "main"
+        },
+        "after": {
+          "A": 1,
+          "B": 0,
+          "position": "main"
+        },
+        "path_open": false
+      },
+      {
+        "tick": 3,
+        "code": 10,
+        "event": {
+          "A": "frozen",
+          "B": "serves",
+          "link": true,
+          "move": false,
+          "delayed": false
+        },
+        "before": {
+          "A": 1,
+          "B": 0,
+          "position": "main"
+        },
+        "after": {
+          "A": 1,
+          "B": 1,
+          "position": "main"
+        },
+        "path_open": true
+      }
+    ]
+  },
+  "lost_stop": {
+    "key": [
+      27,
+      2,
+      2,
+      3,
+      0
+    ],
+    "verdict": "FAIL",
+    "visited": 43,
+    "first": 3,
+    "codes": [
+      9,
+      0,
+      0
+    ],
+    "steps": [
+      {
+        "tick": 1,
+        "code": 9,
+        "event": {
+          "A": "serves",
+          "B": "serves",
+          "link": true,
+          "move": false,
+          "delayed": false
+        },
+        "before": {
+          "A": 0,
+          "B": 0,
+          "position": "main"
+        },
+        "after": {
+          "A": 1,
+          "B": 1,
+          "position": "main"
+        },
+        "path_open": true
+      },
+      {
+        "tick": 2,
+        "code": 0,
+        "event": {
+          "A": "serves",
+          "B": "serves",
+          "link": false,
+          "move": false,
+          "delayed": false
+        },
+        "before": {
+          "A": 1,
+          "B": 1,
+          "position": "main"
+        },
+        "after": {
+          "A": 1,
+          "B": 1,
+          "position": "main"
+        },
+        "path_open": true
+      },
+      {
+        "tick": 3,
+        "code": 0,
+        "event": {
+          "A": "serves",
+          "B": "serves",
+          "link": false,
+          "move": false,
+          "delayed": false
+        },
+        "before": {
+          "A": 1,
+          "B": 1,
+          "position": "main"
+        },
+        "after": {
+          "A": 1,
+          "B": 1,
+          "position": "main"
+        },
+        "path_open": true
+      }
+    ]
+  },
+  "old_grant": {
+    "key": [
+      23,
+      2,
+      2,
+      3,
+      0
+    ],
+    "verdict": "FAIL",
+    "visited": 29,
+    "first": 3,
+    "codes": [
+      9,
+      9,
+      45
+    ],
+    "steps": [
+      {
+        "tick": 1,
+        "code": 9,
+        "event": {
+          "A": "serves",
+          "B": "serves",
+          "link": true,
+          "move": false,
+          "delayed": false
+        },
+        "before": {
+          "A": 0,
+          "B": 0,
+          "position": "main"
+        },
+        "after": {
+          "A": 1,
+          "B": 1,
+          "position": "main"
+        },
+        "path_open": true
+      },
+      {
+        "tick": 2,
+        "code": 9,
+        "event": {
+          "A": "serves",
+          "B": "serves",
+          "link": true,
+          "move": false,
+          "delayed": false
+        },
+        "before": {
+          "A": 1,
+          "B": 1,
+          "position": "main"
+        },
+        "after": {
+          "A": 2,
+          "B": 2,
+          "position": "main"
+        },
+        "path_open": false
+      },
+      {
+        "tick": 3,
+        "code": 45,
+        "event": {
+          "A": "serves",
+          "B": "serves",
+          "link": true,
+          "move": false,
+          "delayed": true
+        },
+        "before": {
+          "A": 2,
+          "B": 2,
+          "position": "main"
+        },
+        "after": {
+          "A": 1,
+          "B": 1,
+          "position": "main"
+        },
+        "path_open": true
+      }
+    ]
+  },
+  "moved_after_A": {
+    "key": [
+      15,
+      2,
+      2,
+      3,
+      0
+    ],
+    "verdict": "FAIL",
+    "visited": 30,
+    "first": 3,
+    "codes": [
+      9,
+      12,
+      30
+    ],
+    "steps": [
+      {
+        "tick": 1,
+        "code": 9,
+        "event": {
+          "A": "serves",
+          "B": "serves",
+          "link": true,
+          "move": false,
+          "delayed": false
+        },
+        "before": {
+          "A": 0,
+          "B": 0,
+          "position": "main"
+        },
+        "after": {
+          "A": 1,
+          "B": 1,
+          "position": "main"
+        },
+        "path_open": true
+      },
+      {
+        "tick": 2,
+        "code": 12,
+        "event": {
+          "A": "serves",
+          "B": "frozen",
+          "link": true,
+          "move": false,
+          "delayed": false
+        },
+        "before": {
+          "A": 1,
+          "B": 1,
+          "position": "main"
+        },
+        "after": {
+          "A": 2,
+          "B": 1,
+          "position": "main"
+        },
+        "path_open": false
+      },
+      {
+        "tick": 3,
+        "code": 30,
+        "event": {
+          "A": "serves",
+          "B": "frozen",
+          "link": true,
+          "move": true,
+          "delayed": false
+        },
+        "before": {
+          "A": 2,
+          "B": 1,
+          "position": "main"
+        },
+        "after": {
+          "A": 3,
+          "B": 1,
+          "position": "delegate"
+        },
+        "path_open": true
+      }
+    ]
+  },
+  "restore_29": {
+    "key": [
+      29,
+      2,
+      2,
+      3,
+      0
+    ],
+    "codes": [
+      9,
+      9,
+      9,
+      26,
+      45
+    ],
+    "steps": [
+      {
+        "tick": 1,
+        "code": 9,
+        "event": {
+          "A": "serves",
+          "B": "serves",
+          "link": true,
+          "move": false,
+          "delayed": false
+        },
+        "before": {
+          "A": 0,
+          "B": 0,
+          "position": "main"
+        },
+        "after": {
+          "A": 1,
+          "B": 1,
+          "position": "main"
+        },
+        "path_open": true
+      },
+      {
+        "tick": 2,
+        "code": 9,
+        "event": {
+          "A": "serves",
+          "B": "serves",
+          "link": true,
+          "move": false,
+          "delayed": false
+        },
+        "before": {
+          "A": 1,
+          "B": 1,
+          "position": "main"
+        },
+        "after": {
+          "A": 2,
+          "B": 2,
+          "position": "main"
+        },
+        "path_open": false
+      },
+      {
+        "tick": 3,
+        "code": 9,
+        "event": {
+          "A": "serves",
+          "B": "serves",
+          "link": true,
+          "move": false,
+          "delayed": false
+        },
+        "before": {
+          "A": 2,
+          "B": 2,
+          "position": "main"
+        },
+        "after": {
+          "A": 3,
+          "B": 3,
+          "position": "main"
+        },
+        "path_open": false
+      },
+      {
+        "tick": 4,
+        "code": 26,
+        "event": {
+          "A": "off",
+          "B": "off",
+          "link": false,
+          "move": true,
+          "delayed": false
+        },
+        "before": {
+          "A": 3,
+          "B": 3,
+          "position": "main"
+        },
+        "after": {
+          "A": 0,
+          "B": 0,
+          "position": "delegate"
+        },
+        "path_open": false
+      },
+      {
+        "tick": 5,
+        "code": 45,
+        "event": {
+          "A": "serves",
+          "B": "serves",
+          "link": true,
+          "move": false,
+          "delayed": true
+        },
+        "before": {
+          "A": 0,
+          "B": 0,
+          "position": "delegate"
+        },
+        "after": {
+          "A": 1,
+          "B": 1,
+          "position": "delegate"
+        },
+        "path_open": true
+      }
+    ]
+  },
+  "restore_31": {
+    "key": [
+      31,
+      2,
+      2,
+      3,
+      0
+    ],
+    "codes": [
+      9,
+      9,
+      9,
+      26,
+      45
+    ],
+    "steps": [
+      {
+        "tick": 1,
+        "code": 9,
+        "event": {
+          "A": "serves",
+          "B": "serves",
+          "link": true,
+          "move": false,
+          "delayed": false
+        },
+        "before": {
+          "A": 0,
+          "B": 0,
+          "position": "main"
+        },
+        "after": {
+          "A": 1,
+          "B": 1,
+          "position": "main"
+        },
+        "path_open": true
+      },
+      {
+        "tick": 2,
+        "code": 9,
+        "event": {
+          "A": "serves",
+          "B": "serves",
+          "link": true,
+          "move": false,
+          "delayed": false
+        },
+        "before": {
+          "A": 1,
+          "B": 1,
+          "position": "main"
+        },
+        "after": {
+          "A": 2,
+          "B": 2,
+          "position": "main"
+        },
+        "path_open": false
+      },
+      {
+        "tick": 3,
+        "code": 9,
+        "event": {
+          "A": "serves",
+          "B": "serves",
+          "link": true,
+          "move": false,
+          "delayed": false
+        },
+        "before": {
+          "A": 2,
+          "B": 2,
+          "position": "main"
+        },
+        "after": {
+          "A": 3,
+          "B": 3,
+          "position": "main"
+        },
+        "path_open": false
+      },
+      {
+        "tick": 4,
+        "code": 26,
+        "event": {
+          "A": "off",
+          "B": "off",
+          "link": false,
+          "move": true,
+          "delayed": false
+        },
+        "before": {
+          "A": 3,
+          "B": 3,
+          "position": "main"
+        },
+        "after": {
+          "A": 3,
+          "B": 3,
+          "position": "delegate"
+        },
+        "path_open": false
+      },
+      {
+        "tick": 5,
+        "code": 45,
+        "event": {
+          "A": "serves",
+          "B": "serves",
+          "link": true,
+          "move": false,
+          "delayed": true
+        },
+        "before": {
+          "A": 3,
+          "B": 3,
+          "position": "delegate"
+        },
+        "after": {
+          "A": 3,
+          "B": 3,
+          "position": "delegate"
+        },
+        "path_open": false
+      }
+    ]
+  }
+}
