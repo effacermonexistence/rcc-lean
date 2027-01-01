@@ -1,0 +1,24 @@
+[RCC guest boot]
+Linux 6.1.0-50-arm64 aarch64 GNU/Linux
+Lean (version 4.19.0, aarch64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Guest environment: Linux 6.1.0-50-arm64 aarch64 3.12.16
+Archive: RCC-Observer-Design.zip sha256 a6b79bc4697c7385ba3ebb4687aa0f220119d4749c6220c519dd1b64f3ee649f
+Verified ZIP entries: 74
+Inventory PASS 73
+Lean (version 4.19.0, aarch64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Proof modules 40 | statements 307 | added 67 | explicit 518 | nonstandard axioms 0
+Added statements without axioms: 2
+Expected rejections: 35
+Lean / independent dynamics and timing rows: 15020 disagreements: 0
+All train words: 293 panels: 8174 panel-anchor tests: 45052
+Triplets: 34220 first: 60 at 60 with origin: 96
+Two sequential circuits, 60-site decision tests: 990
+Independent adaptive minimax: 1992 games. Mismatches 0.
+12-site design: 12 Lean rows, 4096 subsets, only full panel tolerates b=h=1.
+Inventory PASS 73
+PASS: circulation, deadlines, static and adaptive coalitions, resets, drift and robust design.
+Linux replay PASS: RCC-Observer-Design elapsed_s 184.24
+[RCC guest return 0]
+[  199.352685] reboot: Power down
+
+VZ guest stopped

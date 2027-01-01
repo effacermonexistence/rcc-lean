@@ -1,0 +1,17 @@
+[RCC guest boot]
+Linux 6.1.0-50-arm64 aarch64 GNU/Linux
+Lean (version 4.19.0, aarch64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Guest environment: Linux 6.1.0-50-arm64 aarch64 3.12.16
+Archive: RCC-Observer-Twins.zip sha256 1a273bfe0b5b3ea73914e06a950c5829264cc0299da1a6176f9305e6c478e53f
+Verified ZIP entries: 14
+Inventory PASS 13
+Lean (version 4.19.0, aarch64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Direct minimax: 5 statements | nonstandard axioms 0 | no axiom dependencies
+Expected rejections: 3
+Python: 19302 games; 8182 feasible; 491 feasible forks. Twin costs 3 / 4.
+Inventory PASS 13
+Linux replay PASS: RCC-Observer-Twins elapsed_s 7.2
+[RCC guest return 0]
+[   19.074786] reboot: Power down
+
+VZ guest stopped

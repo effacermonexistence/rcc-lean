@@ -1,0 +1,130 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>RCC · 오류를 견디는 관찰자 설계</title>
+<style>
+:root{color-scheme:dark;--c:#fba9c4;--ok:#9ae6d8;--line:#41404d;--text:#faf2f5;--dim:#c1bdc8}
+*{box-sizing:border-box}
+body{max-width:940px;margin:0 auto;padding:26px clamp(16px,4vw,46px);background:#121117;color:var(--text);font:16px/1.6 system-ui,sans-serif;word-break:keep-all}
+header,small{font:600 12px/1.6 ui-monospace,monospace;color:var(--c);letter-spacing:.08em}
+header{display:flex;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line)}h1,h2{line-height:1.3;letter-spacing:-.05em;margin:24px 0 10px}h1{font-size:clamp(26px,4.5vw,40px)}
+p{color:var(--dim);margin:0 0 14px}.lead{max-width:44em}
+strong{color:var(--ok)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);margin:25px 0 15px;gap:8px}
+.cards div{background:#211f28;border:1px solid #34313e;border-radius:14px;text-align:center;font-size:14px;padding:12px 2px}
+.cards b{display:block;font:500 36px/1.3 Georgia,serif;color:var(--c)}
+.cards div:last-child b{color:var(--ok)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0}
+label{font-size:14px;display:flex;flex-direction:column;gap:6px;flex:1;white-space:nowrap;color:var(--dim)}
+button,select{font:inherit;border:1px solid #57505e;background:#25232d;color:white;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:41px}
+button:focus-visible,select:focus-visible{outline:2px solid var(--ok)}
+button[aria-pressed=true]{color:var(--ok);border-color:var(--ok)}
+#rack{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:14px 0}
+#rack button{display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600;border-radius:10px;padding:8px 1px}
+#rack small{font:12px system-ui,sans-serif;color:var(--dim)}
+#rack .used{color:var(--ok);border-color:var(--ok);background:#1c3434}
+#rack .muted{text-decoration:line-through;color:#8a8698;background:#15151b}
+#rack .hole{color:#ffd38c;border-color:#ffd38c}#rack .lie{color:var(--c);border-color:var(--c)}
+#verdict{border-left:2px solid var(--ok);padding:14px;background:#16272a;margin:8px 0}
+.foot,footer{color:var(--dim);font-size:13px;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;border-bottom:1px solid var(--line);padding:7px 2px}
+th{font-weight:500;color:var(--dim)}tr td:first-child{color:var(--c)}
+section,footer{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
+section b{color:var(--c)}#witness{padding:12px 0}
+@media(max-width:540px){.row{gap:8px}label{min-width:42%}#rack{grid-template-columns:repeat(4,1fr)}body{font-size:15px;padding-top:17px}th,td{font-size:13px}.cards div{font-size:12px}header{font-size:11px}}
+</style>
+<header><span>RCC / OBSERVER DESIGN</span><span>240 CELLS</span></header>
+<main>
+<h1>열두 곳이 필요하지만, 여섯 곳만 읽는다.</h1>
+<p class="lead">한 곳은 틀린 기록을 보내고, 한 곳은 응답하지 않을 수 있다. 같은 12개 센서에서 미리 읽을 자리를 정하는 방식과 답을 보고 다음 센서를 고르는 방식을 비교한다.</p>
+<div class="cards"><div>고정 선택에 필요<b>12</b></div><div>재배치 시 최소 설치<b>8</b></div><div>순차 판독의 최악값<b>6</b></div></div>
+<p class="foot">8은 위치를 처음부터 다시 정할 수 있는 경우다. 이 실험에서는 12개 센서를 그대로 둔다. 한 번은 한 자리에서 한 바퀴 동안 얻은 240비트 기록이다.</p>
+<section>
+<small>01 / ADAPTIVE</small>
+<h2>기록을 바꿔도 방향을 찾을 수 있을까?</h2>
+<div class="row">
+<label>파동 간격<select id="p"><option>4</option><option>3</option><option>5</option><option>8</option><option>12</option><option>15</option><option>20</option><option>60</option><option>240</option></select></label>
+<label>실제 방향<select id="sign"><option value="1">시계 방향</option><option value="-1">반시계 방향</option></select></label>
+<label>잘못된 응답<select id="lie"></select></label>
+<label>미응답<select id="hole"></select></label>
+</div>
+<div id="verdict" aria-live="polite"></div>
+<div id="rack"></div>
+<p class="foot">분홍은 거짓 응답, 노랑은 미응답이다. 채점용 표시이며 판독기는 어느 기록이 거짓인지 모른다. 회색은 이번 판정에서 읽지 않은 센서다.</p>
+<table><thead><tr><th>순서</th><th>위치</th><th>첫 발화</th><th>선택 근거</th></tr></thead><tbody id="steps"></tbody></table>
+<p class="foot">‘두 후보 구별’은 서로 다른 방향의 설명이 둘 다 남았지만, 이제 두 설명이 다른 기록을 내는 곳을 읽어야 횟수 제한을 지킬 수 있다는 뜻이다. 한 번의 거짓 응답은 정상 파동을 한 칸 밀어 만든다.</p>
+</section>
+<section>
+<small>02 / FIXED</small>
+<h2>그렇다면 안 읽은 센서를 떼도 될까?</h2>
+<p>위 센서 중 하나를 눌러 실험 시작 전부터 제외해 보자. 고정 배치가 보장을 잃는 반례가 아래에 표시된다. 위쪽 순차 판정은 원래 12개 배치 기준이다.</p>
+<div id="witness" aria-live="polite"></div>
+<button id="restore">모두 유지</button>
+<p class="foot">틀린 기록 1개와 미응답 1개를 견디려면 두 방향이 적어도 4곳에서 서로 달라야 한다. 차이가 3곳이면 한 곳을 누락시키고 나머지 두 곳의 기록을 한 곳씩 각 방향에서 가져와 양쪽 모두와 양립하는 기록을 만든다.</p>
+</section>
+</main>
+<footer>Ben Bae · Lua (AI collaborator) · Omar AGI<br>지정된 고리와 오류 한도에 대한 판독 실험 · 실제 장치나 사람을 측정한 결과가 아니다.</footer>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), mod=(x,n)=>(x%n+n)%n, sites=[6,10,15,66,70,75,126,130,135,186,190,195]
+for(const id of ['lie','hole'])for(let i=0;i<7;i++)$(id).add(new Option(i?i+'번째':'없음',i))
+$('lie').value=3;$('hole').value=5
+const shift=(s,z)=>s.slice(mod(z,s.length))+s.slice(0,mod(z,s.length))
+const legal=s=>s.includes('1')&&!(/11|101/.test(s+s))
+// The reader sees only the list of installed labels and the past replies.
+function read(available,reply){
+ let hist=[],unused=available.slice(),loss=1
+ for(let time=1;time<=7;time++){
+   const seen=hist.filter(row=>row.data!==null),t=seen.length
+   function candidates(sign){
+     const map=new Map()
+     for(const {i,data} of seen)if(legal(data)){
+       const a=shift(data,sign*i)
+       map.set(a,(map.get(a)||0)+1)
+     }
+     return [...map].map(([w,c])=>({w,l:t-c})).filter(v=>v.l<=loss)
+   }
+   const a=candidates(1),b=candidates(-1)
+   if(t>loss){
+     if(!a.length&&!b.length)throw Error('out of model')
+     if(!a.length||!b.length)return {sign:a.length?1:-1,hist}
+   }
+   if(time===7)throw Error('no answer within bound')
+   let index=0,force=false
+   for(let x of a)for(let y of b)if(t===loss+1+x.l+y.l){
+     index=unused.findIndex(i=>shift(x.w,-i)!==shift(y.w,i))
+     if(index<0)throw Error('no separating site')
+     force=true
+   }
+   const i=unused.splice(index,1)[0]
+   hist.push({i,data:reply(i,time),force,time})
+ }
+}
+function simulate(p,d,lie,hole,a=0){
+ const signal=Array.from({length:240},(_,t)=>+(t%p===a)).join('')
+ return read(sites,(i,t)=>t===hole?null:shift(signal,-d*i+(t===lie?1:0)))
+}
+let omit=-1
+function render(){
+ const p=+$('p').value,d=+$('sign').value,lie=+$('lie').value,hole=+$('hole').value
+ const {hist,sign}=simulate(p,d,lie,hole)
+ $('verdict').textContent='판정: '+(sign===1?'시계':'반시계')+' 방향 · '+hist.length+'회 판독 · '+(sign===d?'정답':'오류')
+ $('steps').innerHTML=hist.map(({time,i,data,force})=>'<tr><td>'+time+'</td><td>'+i+'</td><td>'+(data===null?'누락':data.indexOf('1')+'틱')+'</td><td>'+(force?'두 후보 구별':'남은 첫 자리')+'</td></tr>').join('')
+ $('rack').innerHTML=sites.map(i=>{
+   const r=hist.find(v=>v.i===i)
+   const k=r?r.time===hole?'hole':r.time===lie?'lie':'used':''
+   return '<button data-i="'+i+'" class="'+(omit===i?'muted':k)+'" aria-pressed="'+(omit===i)+'">'+i+'<small>'+(omit===i?'제외':r?r.time+'번째':'미사용')+'</small></button>'
+ }).join('')
+ if(omit===-1){$('witness').textContent='12개 유지 · 어느 두 반대 방향을 골라도 최소 4곳에서 기록이 다르다.';return}
+ let q=[3,4,5].find(x=>2*omit%x!==0)
+ let left=sites.filter(i=>i!==omit&&2*i%q!==0)
+ $('witness').innerHTML='<b>'+omit+'번을 제외하면 보장 불가.</b> '+q+'칸마다 파동이 있고 0번에서 동시에 출발하는 두 방향을 보자. 남은 11곳 중 '+left.join('·')+'번에서만 기록이 다르다. 세 곳으로는 부족하다.'
+}
+$('rack').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;omit=omit===i?-1:i;render()}}
+$('restore').onclick=()=>{omit=-1;render()}
+for(const id of ['p','sign','hole','lie'])$(id).onchange=()=>{
+  if($('hole').value===$('lie').value)$(id==='lie'?'hole':'lie').value='0'
+  render()
+}
+render()
+</script></html>

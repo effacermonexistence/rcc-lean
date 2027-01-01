@@ -1,0 +1,160 @@
+ReadGame.triangle {Y : Type} [DecidableEq Y] (u v z : Y) : ReadGame.miss u v ≤ ReadGame.miss u z + ReadGame.miss v z
+ReadGame.across {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) (x y : W) (s t : List I) :
+  ReadGame.dist C x y (s ++ t) = ReadGame.dist C x y s + ReadGame.dist C x y t
+ReadGame.permutation {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) (x y : W) {s t : List I}
+  (p : s.Perm t) : ReadGame.dist C x y s = ReadGame.dist C x y t
+ReadGame.lengthCap {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) (x y : W) (s : List I) :
+  ReadGame.dist C x y s ≤ s.length
+ReadGame.aligned {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) (x y : W) (s : List I) :
+  ReadGame.dist C x y s = 0 ↔ ∀ (i : I), i ∈ s → C.read i x = C.read i y
+ReadGame.noConfusion {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {b m h : Nat} {s : List I} {l : W → Nat}
+  (w : ReadGame.win C b m s l h) (x y : W) (ne : C.value x ≠ C.value y) (lx : l x ≤ b) (ly : l y ≤ b) :
+  2 * b + h < l x + l y + ReadGame.dist C x y s ∧ 2 * b + h < l x + l y + m
+ReadGame.necessity {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b h m : Nat}
+  (w : ReadGame.can C s b h m) : ReadGame.enough C s b h
+ReadGame.single {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat} {b h a t : Nat}
+  (v : ReadGame.Ledger C s l b h a t) {x y : W} (r : ReadGame.tight C l b a t x y) (z : W) (lz : l z ≤ b) :
+  z = x ∨ z = y
+ReadGame.pick {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat} {b h a t : Nat}
+  (v : ReadGame.Ledger C s l b h a t) (pending : ¬ReadGame.close C b l) :
+  ∃ i u, s.Perm (i :: u) ∧ ReadGame.focus C l b a t i
+ReadGame.answer {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat} {b h a t : Nat}
+  (v : ReadGame.Ledger C s l b h a t) {u : List I} {i : I} (p : s.Perm (i :: u)) (f : ReadGame.focus C l b a t i)
+  (r : Y) : ReadGame.Ledger C u (ReadGame.bump C l i r) b h a (t + 1)
+ReadGame.hole {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat} {b h a t : Nat}
+  (v : ReadGame.Ledger C s l b h a t) {u : List I} {i : I} (p : s.Perm (i :: u)) (k : 0 < h) :
+  ReadGame.Ledger C u l b (h - 1) a t
+ReadGame.finish {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat} {b h a t m : Nat}
+  (v : ReadGame.Ledger C s l b h a t) (room : a + 3 * b + 2 + h ≤ m + t) : ReadGame.win C b m s l h
+ReadGame.budgetIff {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b h a m : Nat}
+  (n : ReadGame.thin C s a) (room : a + 3 * b + 2 + h ≤ m) : ReadGame.can C s b h m ↔ ReadGame.enough C s b h
+ReadGame.lower {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat} {b h m : Nat}
+  (x y z : W) (p : C.value x ≠ C.value y) (q : C.value x ≠ C.value z)
+  (branch : ∀ (i : I), C.read i x = C.read i y ∨ C.read i x = C.read i z) (w : ReadGame.win C b m s l h)
+  (zero : l x = 0) (small : l y + l z ≤ 2 * b + 1) : 3 * b + 2 + h ≤ m + l y + l z
+ReadGame.forkBound {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b h m : Nat}
+  (f : ReadGame.fork C) (w : ReadGame.can C s b h m) : 3 * b + 2 + h ≤ m
+ReadGame.sharp {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} (n : ReadGame.thin C s 0)
+  (f : ReadGame.fork C) (b h m : Nat) : ReadGame.can C s b h m ↔ ReadGame.enough C s b h ∧ 3 * b + 2 + h ≤ m
+Panel.injective {n : Nat} (g : 3 ≤ n) (x y : Panel.World n) (d : x.fst = y.fst) (i : Fin n)
+  (eq : (Panel.channel n).read i x = (Panel.channel n).read i y) : x = y
+Panel.noSlack {n : Nat} (g : 3 ≤ n) (s : List (Fin n)) : ReadGame.thin (Panel.channel n) s 0
+Panel.ringFork {n : Nat} (g : 3 ≤ n) (four : 4 ∣ n) : ReadGame.fork (Panel.channel n)
+Panel.frontier {n : Nat} (g : 3 ≤ n) (four : 4 ∣ n) (s : List (Fin n)) (b h m : Nat) :
+  ReadGame.can (Panel.channel n) s b h m ↔ ReadGame.enough (Panel.channel n) s b h ∧ 3 * b + 2 + h ≤ m
+Panel.size {I : Type} {k : Nat} (f : Fin k → I) : (Panel.block f).length = k
+Panel.member {I : Type} {k : Nat} (f : Fin k → I) (u : I) : u ∈ Panel.block f ↔ ∃ i, f i = u
+Panel.separate {I : Type} {k : Nat} (f : Fin k → I) (unique : ∀ (i j : Fin k), f i = f j → i = j) :
+  (Panel.block f).Nodup
+Panel.cap {I W Y : Type} {k : Nat} [DecidableEq Y] (C : ReadGame.System W I Y) (f : Fin k → I) (r : Fin k) (x y : W)
+  (same : ∀ (i : Fin k), i ≠ r → C.read (f i) x = C.read (f i) y) : ReadGame.dist C x y (Panel.block f) ≤ 1
+Panel.double {n N : Nat} (four : 4 ∣ n) (g : Panel.cover n N) : Panel.cover n (2 * N)
+Panel.wide {n : Nat} (four : 4 ∣ n) (d : Nat) : ∃ N, Panel.cover n N ∧ d * n ≤ N
+Panel.fourWitness (k : Nat) : 4 ∣ (Arrow.Higher.witness k).n
+Panel.contained {k N d : Nat} (L : Arrow.Higher.Layout k) (hd : d * L.n ≤ N) (i : Fin N) (m : i ∈ Panel.array L d hd) :
+  ↑i < d * L.n
+Panel.geometry {k N d : Nat} (L : Arrow.Higher.Layout k) (hd : d * L.n ≤ N) :
+  (Panel.array L d hd).length = d * k ∧ (Panel.array L d hd).Nodup
+Panel.rowWorks {k N : Nat} (L : Arrow.Higher.Layout k) (g : 3 ≤ N) (ok : Panel.cover L.n N) (r : Nat)
+  (h : (r + 1) * L.n ≤ N) (x y : Panel.World N) (ne : (Panel.channel N).value x ≠ (Panel.channel N).value y) :
+  0 < ReadGame.dist (Panel.channel N) x y (Panel.block (Panel.pin L r h))
+Panel.separation {k N d : Nat} (L : Arrow.Higher.Layout k) (g : 3 ≤ N) (ok : Panel.cover L.n N) (hd : d * L.n ≤ N)
+  (x y : Panel.World N) (ne : (Panel.channel N).value x ≠ (Panel.channel N).value y) :
+  d ≤ ReadGame.dist (Panel.channel N) x y (Panel.array L d hd)
+Panel.columnLaw {k N : Nat} (L : Arrow.Higher.Layout k) (g : 3 ≤ N) (ok : Panel.cover L.n N) (j : Fin k) :
+  ∃ x y,
+    (Panel.channel N).value x ≠ (Panel.channel N).value y ∧
+      ∀ (r : Nat) (h : (r + 1) * L.n ≤ N) (i : Fin k),
+        (Panel.channel N).read (Panel.pin L r h i) x = (Panel.channel N).read (Panel.pin L r h i) y ↔ i ≠ j
+Panel.identify {k N d : Nat} (L : Arrow.Higher.Layout k) (hd : d * L.n ≤ N) (i : Fin N) (v : i ∈ Panel.array L d hd) :
+  ∃ r h j, Panel.pin L r h j = i
+Panel.tightColumn {k N d : Nat} (L : Arrow.Higher.Layout k) (hd : d * L.n ≤ N) (x y : Panel.World N) (j : Fin k)
+  (u :
+    ∀ (r : Nat) (h : (r + 1) * L.n ≤ N) (i : Fin k),
+      i ≠ j → (Panel.channel N).read (Panel.pin L r h i) x = (Panel.channel N).read (Panel.pin L r h i) y) :
+  ReadGame.dist (Panel.channel N) x y (Panel.array L d hd) ≤ d
+Panel.indispensable {k N : Nat} (L : Arrow.Higher.Layout k) (g : 3 ≤ N) (ok : Panel.cover L.n N) (b h : Nat)
+  (hd : (2 * b + h + 1) * L.n ≤ N) : Panel.critical (Panel.array L (2 * b + h + 1) hd) b h
+Panel.design (k b h : Nat) :
+  ∃ n s,
+    3 ≤ n ∧
+      4 ∣ n ∧
+        s.Nodup ∧
+          s.length = (2 * b + h + 1) * (k + 2) ∧
+            Panel.critical s b h ∧ ∀ (m : Nat), ReadGame.can (Panel.channel n) s b h m ↔ 3 * b + 2 + h ≤ m
+Panel.forkSize {I W Y : Type} [DecidableEq Y] {b h : Nat} (C : ReadGame.System W I Y) (f : ReadGame.fork C) (s : List I)
+  (ok : ReadGame.enough C s b h) : 2 * (2 * b + h + 1) ≤ s.length
+Panel.insideLine {n d : Nat} (w : 2 * d ≤ n) (i : Fin n) (a : i ∈ Panel.line d w) : ↑i < 2 * d
+Panel.plain {n d : Nat} (w : 2 * d ≤ n) : (Panel.line d w).Nodup ∧ (Panel.line d w).length = 2 * d
+Panel.nearPair {n : Nat} (g : 3 ≤ n) (x y : Panel.World n) (ne : (Panel.channel n).value x ≠ (Panel.channel n).value y)
+  (i j : Fin n) (a : ↑j = ↑i + 1) :
+  (Panel.channel n).read i x ≠ (Panel.channel n).read i y ∨ (Panel.channel n).read j x ≠ (Panel.channel n).read j y
+Panel.lineGap {n : Nat} (g : 3 ≤ n) {d : Nat} (w : 2 * d ≤ n) (x y : Panel.World n)
+  (ne : (Panel.channel n).value x ≠ (Panel.channel n).value y) :
+  d ≤ ReadGame.dist (Panel.channel n) x y (Panel.line d w)
+Panel.finCap {n : Nat} (s : List (Fin n)) (nd : s.Nodup) : s.length ≤ n
+Panel.economic {n : Nat} (g : 3 ≤ n) (four : 4 ∣ n) (b h m installed : Nat) :
+  (∃ s, s.Nodup ∧ s.length ≤ installed ∧ ReadGame.can (Panel.channel n) s b h m) ↔
+    2 * (2 * b + h + 1) ≤ min installed n ∧ 3 * b + 2 + h ≤ m
+ReadGame.forget {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b h : Nat} {l : W → Nat}
+  (v : ReadGame.allReads C b s l h) : ReadGame.win C b s.length s l h
+ReadGame.readAll {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b h : Nat} {l : W → Nat}
+  (gap : ∀ (x y : W), C.value x ≠ C.value y → 2 * b + h < l x + l y + ReadGame.dist C x y s) :
+  ReadGame.allReads C b s l h
+ReadGame.fixedIff {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) (s : List I) (b h : Nat) :
+  ReadGame.fixed C s b h ↔ ReadGame.enough C s b h
+ReadGame.availability {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) (s : List I) (b h : Nat) :
+  (∃ m, ReadGame.can C s b h m) ↔ ReadGame.fixed C s b h
+ReadGame.restricted {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b h : Nat}
+  (w : ReadGame.enough C s b h) {i : I} (z : ∀ (x y : W), C.value x ≠ C.value y → C.read i x = C.read i y) :
+  ReadGame.enough C (i :: s) b h
+Panel.weightPerm {I : Type} (f : I → Nat) {s t : List I} (p : s.Perm t) : Panel.weight f s = Panel.weight f t
+Panel.modDiff (i j q : Nat) (same : 2 * i % q = 2 * j % q) : q ∣ 2 * (j - i)
+Panel.diffMod (i j q : Nat) (a : q ∣ 2 * (j - i)) (b : q ∣ 2 * (i - j)) : 2 * i % q = 2 * j % q
+Panel.pressure {n : Nat} (g : 3 ≤ n) (q r : Nat) (a : 3 ≤ q) (b : q ∣ n) :
+  ∃ x y,
+    (Panel.channel n).value x ≠ (Panel.channel n).value y ∧
+      ∀ (s : List (Fin n)), ReadGame.dist (Panel.channel n) x y s ≤ Panel.weight (Panel.outside q r) s
+Panel.matchClass {n : Nat} {B : List Nat} (g : 3 ≤ n) (c : Panel.basis n B) (x y : Panel.World n)
+  (ne : (Panel.channel n).value x ≠ (Panel.channel n).value y) :
+  ∃ q, q ∈ B ∧ ∃ r, ∀ (i : Fin n), (Panel.channel n).read i x = (Panel.channel n).read i y → 2 * ↑i % q = r
+Panel.residueIff {n : Nat} {B : List Nat} (g : 3 ≤ n) (c : Panel.basis n B) (s : List (Fin n)) (b h : Nat) :
+  ReadGame.enough (Panel.channel n) s b h ↔ Panel.multi s B (2 * b + h + 1)
+Panel.uniqueHeavy {n : Nat} {s : List (Fin n)} {q r z d : Nat} (large : 2 * d < s.length)
+  (a : Panel.weight (Panel.outside q r) s = d) (c : Panel.weight (Panel.outside q z) s = d) : r = z
+Panel.bound {n : Nat} {s : List (Fin n)} (f : Nat → Fin n → Nat) (d : Nat) (B : List Nat)
+  (lim : ∀ (q : Nat), q ∈ B → Panel.weight (f q) s ≤ d) : Panel.weight (Panel.total f B) s ≤ B.length * d
+Panel.assigned {n : Nat} {s : List (Fin n)} {B : List Nat} (f : Nat → Fin n → Nat)
+  (all : ∀ (i : Fin n), i ∈ s → ∃ q, q ∈ B ∧ f q i = 1) : s.length ≤ Panel.weight (Panel.total f B) s
+Panel.ceiling {n b h : Nat} {s : List (Fin n)} {B : List Nat} (g : 3 ≤ n) (c : Panel.basis n B)
+  (good : ReadGame.fixed (Panel.channel n) s b h) (core : Panel.critical s b h) :
+  s.length ≤ max 2 B.length * (2 * b + h + 1)
+Panel.joint {n : Nat} {B : List Nat} (g : 3 ≤ n) (four : 4 ∣ n) (base : Panel.basis n B) (s : List (Fin n))
+  (b h m : Nat) : ReadGame.can (Panel.channel n) s b h m ↔ Panel.multi s B (2 * b + h + 1) ∧ 3 * b + h + 2 ≤ m
+Panel.fixedGap (k b h : Nat) :
+  ∃ n s,
+    3 ≤ n ∧
+      4 ∣ n ∧
+        s.Nodup ∧
+          s.length = (2 * b + h + 1) * (k + 2) ∧
+            ReadGame.fixed (Panel.channel n) s b h ∧
+              (∀ (i : Fin n) (t : List (Fin n)), s.Perm (i :: t) → ¬ReadGame.fixed (Panel.channel n) t b h) ∧
+                ∀ (m : Nat), ReadGame.can (Panel.channel n) s b h m ↔ 3 * b + h + 2 ≤ m
+Panel.liftBasis {n : Nat} {B : List Nat} {N : Nat} (g : Panel.basis n B) (c : Panel.cover n N) : Panel.basis N B
+Panel.smallBasis : Panel.basis 60 [3, 4, 5]
+Panel.medium : Panel.cover 60 240
+Panel.example240 :
+  Panel.sample.Nodup ∧
+    Panel.sample.length = 12 ∧
+      ReadGame.fixed (Panel.channel 240) Panel.sample 1 1 ∧
+        Panel.critical Panel.sample 1 1 ∧
+          (∀ (m : Nat), ReadGame.can (Panel.channel 240) Panel.sample 1 1 m ↔ 6 ≤ m) ∧
+            (∀ (t : List (Fin 240)), ReadGame.fixed (Panel.channel 240) t 1 1 → Panel.critical t 1 1 → t.length ≤ 12) ∧
+              ∀ (budget : Nat),
+                (∃ s, s.Nodup ∧ s.length ≤ budget ∧ ReadGame.can (Panel.channel 240) s 1 1 6) ↔ 8 ≤ budget
+Limits.everyBit {k m : Nat} {s : List (Fin k)} {l : Option (Fin k) → Nat}
+  (w : ReadGame.win (Limits.needles k) 0 m s l 0) (bg : l none = 0) (r : List (Fin k)) (uniq : r.Nodup)
+  (live : ∀ (i : Fin k), i ∈ r → l (some i) = 0) : r.length ≤ m
+Limits.noConstant (k : Nat) :
+  ∃ s, ReadGame.fixed (Limits.needles k) s 0 0 ∧ ∀ (m : Nat), ReadGame.can (Limits.needles k) s 0 0 m → k ≤ m
+Limits.plainIff (s : List Nat) (b h m : Nat) : ReadGame.can Limits.clear s b h m ↔ 2 * b + h < min m s.length
