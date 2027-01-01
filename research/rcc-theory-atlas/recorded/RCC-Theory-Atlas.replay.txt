@@ -1,0 +1,17 @@
+Same-host macOS arm64 extracted replay | RCC-Theory-Atlas.zip | 286bcd1a8f8c4f79e0b2627eba4fb2c6e9bb910fc9110ed721fff50cea5cf677
+LEAN_NUM_THREADS=2 python3 -Bu verify.py
+Fri Jan  1 06:48:32 UTC 2027
+Inventory PASS 163
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Matched 98 parent modules, 1446 inherited index entries and 168 inherited negatives.
+Lean checks: 948 including 193 added; 1787 explicit; 226 expected rejections
+Finite checks: {'rows': 13963, 'grids': {'matrix': 4410, 'switch': 4096, 'paths': 294, 'views': 1024, 'purpose': 64, 'identity': 243, 'motion': 17, 'phase': 1344, 'fit': 1440, 'ensemble': 7, 'density': 1024}, 'disagreements': 0, 'matrix_classes': {'supercritical': 1883, 'critical': 212, 'contracting': 2315}, 'expanding_at_12': 1898, 'dwell3_eligible_prefixes': 82, 'readable_boolean_tasks': [2, 4, 4, 16], 'compatible_engines': 36, 'distinct_scalar_scores': 11}
+Theory slices and conditional switching tests matched.
+Viewer payload verified.
+Inventory PASS 163
+PASS: conditional model only. No field certification.
+Fri Jan  1 06:56:09 UTC 2027
+
+node check-viewer.cjs
+PASS 1090 CSS px; 9 theory tabs, 294 chart points, 1092 stop checks, 17 dual-law pairs and 7 phase ensembles
+PASS 375 CSS px; 9 theory tabs, 294 chart points, 1092 stop checks, 17 dual-law pairs and 7 phase ensembles

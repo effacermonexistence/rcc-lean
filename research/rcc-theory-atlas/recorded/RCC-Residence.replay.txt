@@ -1,0 +1,10 @@
+Same-host macOS arm64 extracted replay | RCC-Residence.zip | 5ccac0b3bba5f03680911f789941c5297b4861bc549d21e7c42f065b3c53c04c
+LEAN_NUM_THREADS=2 python3 -Bu verify.py
+Fri Jan  1 06:56:16 UTC 2027
+Inventory PASS 16
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Theorems 34 explicit 57 nonstandard axioms 0; rejected as intended 8
+Finite checks 6144 pass predicate 2062 fail predicate 4082 discrepancies 0
+Inventory PASS 16
+PASS: integer two-layer criterion, not deployment verification.
+Fri Jan  1 06:56:48 UTC 2027

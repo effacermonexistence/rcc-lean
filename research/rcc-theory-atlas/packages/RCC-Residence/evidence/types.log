@@ -1,0 +1,73 @@
+Residence.compose (A : Residence.Mat) (n j : Nat) (x : Residence.V) :
+  Residence.hold A (n + j) x = Residence.hold A j (Residence.hold A n x)
+Residence.adj (A : Residence.Mat) (x y : Residence.V) :
+  Residence.dot (Residence.op A x) y = Residence.dot x (Residence.op (Residence.tr A) y)
+Residence.adjBlock (A : Residence.Mat) (x y : Residence.V) (n : Nat) :
+  Residence.dot (Residence.hold A n x) y = Residence.dot x (Residence.hold (Residence.tr A) n y)
+Residence.pairIneq (x y : Nat) : x * y + y * x ≤ x * x + y * y
+Residence.schwarz (x y : Residence.V) : Residence.dot x y * Residence.dot x y ≤ Residence.E x * Residence.E y
+Residence.rebound (A : Residence.Mat) (x : Residence.V) (n : Nat) :
+  Residence.E (Residence.hold A n x) * Residence.E (Residence.hold A n x) ≤
+    Residence.E x * Residence.E (Residence.hold (Residence.tr A) n (Residence.hold A n x))
+Residence.operatorBound (A : Residence.Mat) (x : Residence.V) :
+  Residence.E (Residence.op A x) ≤ Residence.budget A * Residence.E x
+Residence.capPos (L : List Residence.Mat) : 0 < Residence.cap L
+Residence.capAll (L : List Residence.Mat) (A : Residence.Mat) (a : A ∈ L) : Residence.budget A ≤ Residence.cap L
+Residence.long {L : List Residence.Mat} {s k : Nat} (hk : 0 < k) (good : Residence.Window L s k) (A : Residence.Mat)
+  (a : A ∈ L) (n : Nat) (h : k ≤ n) (x : Residence.V) : Residence.E (Residence.hold A n x) ≤ s ^ n * Residence.E x
+Residence.bounded {L : List Residence.Mat} {s k : Nat} (hk : 0 < k) (hs : 0 < s) (good : Residence.Window L s k) :
+  Residence.Safe L s k
+Residence.carry (A : Residence.Mat) (x : Residence.V) (n p b : Nat) (pos : 0 < Residence.E x)
+  (h : p * Residence.E x ≤ b * Residence.E (Residence.hold A n x)) :
+  p * Residence.E (Residence.hold A n x) ≤ b * Residence.E (Residence.hold (Residence.tr A) n (Residence.hold A n x))
+Residence.propagation {L : List Residence.Mat} {k : Nat} (hc : Residence.Closed L) (A : Residence.Mat) (a : A ∈ L)
+  (x : Residence.V) (n p b : Nat) (hn : k ≤ n) (pos : 0 < Residence.E x) (hp : 0 < p)
+  (h : p * Residence.E x ≤ b * Residence.E (Residence.hold A n x)) (j : Nat) :
+  ∃ y,
+    Residence.Reach L k x (j * n) y ∧
+      0 < Residence.E y ∧
+        p ^ j * Residence.E x ≤ b ^ j * Residence.E y ∧
+          ∃ B, B ∈ L ∧ p * Residence.E y ≤ b * Residence.E (Residence.hold B n y)
+Residence.overtake (p b C : Nat) (h : b < p) (hb : 0 < b) : ∃ j, C * b ^ j < p ^ j
+Residence.necessary {L : List Residence.Mat} {s k : Nat} (hc : Residence.Closed L) (hs : 0 < s)
+  (ok : Residence.Safe L s k) : Residence.Window L s k
+Residence.finiteWindowIff {L : List Residence.Mat} {s k : Nat} (hc : Residence.Closed L) (hk : 0 < k) (hs : 0 < s) :
+  Residence.Safe L s k ↔ Residence.Window L s k
+Residence.quadratic (l r c : Nat) : (∀ (x y : Nat), c * x * y + c * x * y ≤ l * x * x + r * y * y) ↔ c * c ≤ l * r
+Residence.byColumn (A : Residence.Mat) (n x y : Nat) :
+  Residence.hold A n (x, y) = Residence.mix (Residence.col A n) (Residence.other A n) x y
+Residence.splitEnergy (u v : Residence.V) (x y : Nat) :
+  Residence.E (Residence.mix u v x y) =
+    Residence.E u * x * x + Residence.E v * y * y + (Residence.dot u v * x * y + Residence.dot u v * x * y)
+Residence.compareGram (A : Residence.Mat) (n h : Nat) (a : Residence.E (Residence.col A n) ≤ h)
+  (b : Residence.E (Residence.other A n) ≤ h) (x y : Nat) :
+  Residence.E (Residence.hold A n (x, y)) ≤ h * Residence.E (x, y) ↔
+    let c := Residence.dot (Residence.col A n) (Residence.other A n);
+    c * x * y + c * x * y ≤
+      (h - Residence.E (Residence.col A n)) * x * x + (h - Residence.E (Residence.other A n)) * y * y
+Residence.gramIff (A : Residence.Mat) (n h : Nat) :
+  (∀ (x : Residence.V), Residence.E (Residence.hold A n x) ≤ h * Residence.E x) ↔ Residence.Gram A n h
+Residence.eliminate (L : List Residence.Mat) (s k : Nat) : Residence.check L s k = true ↔ Residence.Window L s k
+Residence.decision {L : List Residence.Mat} {s k : Nat} (hc : Residence.Closed L) (hk : 0 < k) (hs : 0 < s) :
+  Residence.Safe L s k ↔ Residence.check L s k = true
+Residence.paired : Residence.Closed Residence.model
+Residence.checks :
+  Residence.check Residence.model 16 1 = false ∧
+    Residence.check Residence.model 16 2 = false ∧ Residence.check Residence.model 16 3 = true
+Residence.selected :
+  ¬Residence.Safe Residence.model 16 1 ∧ ¬Residence.Safe Residence.model 16 2 ∧ Residence.Safe Residence.model 16 3
+Residence.nullPair (x : Residence.V) (n : Nat) : Residence.hold Residence.burst (n + 2) x = (0, 0)
+Residence.mergeBurst (x y : Residence.V) (t : Nat) (h : Residence.Reach [Residence.burst] 1 x t y) :
+  y = Residence.hold Residence.burst t x
+Residence.missingTranspose :
+  ¬Residence.Closed [Residence.burst] ∧
+    Residence.Safe [Residence.burst] 1 1 ∧ Residence.check [Residence.burst] 1 1 = false
+Residence.equalityMatters : Residence.Safe [{ a := 1, b := 0, c := 0, d := 1 }] 1 1
+Residence.overlooked :
+  Residence.checkBlock Residence.swap 2 16 = true ∧
+    Residence.checkBlock (Residence.tr Residence.swap) 2 16 = true ∧
+      Residence.checkBlock Residence.swap 3 64 = false ∧ Residence.check Residence.parity 4 2 = false
+Residence.evenHold (n : Nat) : Residence.hold Residence.swap (2 * n) (0, 1) = (0, 4 ^ n)
+Residence.oddExcess (n : Nat) :
+  4 ^ (2 * n + 1) * Residence.E (0, 1) < Residence.E (Residence.hold Residence.swap (2 * n + 1) (0, 1))
+Residence.noFiniteResidence (k : Nat) (hk : 0 < k) : ¬Residence.Safe Residence.parity 4 k

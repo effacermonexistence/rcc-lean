@@ -1,0 +1,382 @@
+{
+  "Residence.V": {
+    "kind": "abbrev",
+    "line": 7,
+    "axioms": []
+  },
+  "Residence.Mat": {
+    "kind": "structure",
+    "line": 8,
+    "axioms": []
+  },
+  "Residence.tr": {
+    "kind": "def",
+    "line": 15,
+    "axioms": []
+  },
+  "Residence.dot": {
+    "kind": "def",
+    "line": 16,
+    "axioms": []
+  },
+  "Residence.E": {
+    "kind": "def",
+    "line": 17,
+    "axioms": []
+  },
+  "Residence.op": {
+    "kind": "def",
+    "line": 18,
+    "axioms": []
+  },
+  "Residence.hold": {
+    "kind": "def",
+    "line": 20,
+    "axioms": []
+  },
+  "Residence.compose": {
+    "kind": "theorem",
+    "line": 24,
+    "axioms": []
+  },
+  "Residence.adj": {
+    "kind": "theorem",
+    "line": 30,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "Residence.adjBlock": {
+    "kind": "theorem",
+    "line": 34,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "Residence.pairIneq": {
+    "kind": "theorem",
+    "line": 43,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "Residence.schwarz": {
+    "kind": "theorem",
+    "line": 50,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "Residence.rebound": {
+    "kind": "theorem",
+    "line": 61,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "Residence.budget": {
+    "kind": "def",
+    "line": 67,
+    "axioms": []
+  },
+  "Residence.operatorBound": {
+    "kind": "theorem",
+    "line": 68,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "Residence.cap": {
+    "kind": "def",
+    "line": 71,
+    "axioms": []
+  },
+  "Residence.capPos": {
+    "kind": "theorem",
+    "line": 75,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "Residence.capAll": {
+    "kind": "theorem",
+    "line": 79,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "Residence.Reach": {
+    "kind": "inductive",
+    "line": 88,
+    "axioms": []
+  },
+  "Residence.Safe": {
+    "kind": "def",
+    "line": 93,
+    "axioms": []
+  },
+  "Residence.Window": {
+    "kind": "def",
+    "line": 97,
+    "axioms": []
+  },
+  "Residence.long": {
+    "kind": "theorem",
+    "line": 100,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "Residence.bounded": {
+    "kind": "theorem",
+    "line": 114,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "Residence.Closed": {
+    "kind": "def",
+    "line": 142,
+    "axioms": []
+  },
+  "Residence.carry": {
+    "kind": "theorem",
+    "line": 146,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "Residence.propagation": {
+    "kind": "theorem",
+    "line": 157,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "Residence.overtake": {
+    "kind": "theorem",
+    "line": 181,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Residence.necessary": {
+    "kind": "theorem",
+    "line": 201,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Residence.finiteWindowIff": {
+    "kind": "theorem",
+    "line": 224,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Residence.quadratic": {
+    "kind": "theorem",
+    "line": 228,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "Residence.mix": {
+    "kind": "def",
+    "line": 263,
+    "axioms": []
+  },
+  "Residence.col": {
+    "kind": "def",
+    "line": 264,
+    "axioms": []
+  },
+  "Residence.other": {
+    "kind": "def",
+    "line": 265,
+    "axioms": []
+  },
+  "Residence.byColumn": {
+    "kind": "theorem",
+    "line": 267,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "Residence.splitEnergy": {
+    "kind": "theorem",
+    "line": 276,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "Residence.Gram": {
+    "kind": "def",
+    "line": 281,
+    "axioms": []
+  },
+  "Residence.compareGram": {
+    "kind": "theorem",
+    "line": 286,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "Residence.gramIff": {
+    "kind": "theorem",
+    "line": 302,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "Residence.checkBlock": {
+    "kind": "def",
+    "line": 312,
+    "axioms": []
+  },
+  "Residence.check": {
+    "kind": "def",
+    "line": 317,
+    "axioms": []
+  },
+  "Residence.eliminate": {
+    "kind": "theorem",
+    "line": 320,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "Residence.decision": {
+    "kind": "theorem",
+    "line": 331,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Residence.model": {
+    "kind": "def",
+    "line": 335,
+    "axioms": []
+  },
+  "Residence.paired": {
+    "kind": "theorem",
+    "line": 336,
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Residence.checks": {
+    "kind": "theorem",
+    "line": 341,
+    "axioms": []
+  },
+  "Residence.selected": {
+    "kind": "theorem",
+    "line": 344,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "Residence.burst": {
+    "kind": "def",
+    "line": 352,
+    "axioms": []
+  },
+  "Residence.nullPair": {
+    "kind": "theorem",
+    "line": 353,
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Residence.mergeBurst": {
+    "kind": "theorem",
+    "line": 357,
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Residence.missingTranspose": {
+    "kind": "theorem",
+    "line": 364,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "Residence.equalityMatters": {
+    "kind": "theorem",
+    "line": 380,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "Residence.swap": {
+    "kind": "def",
+    "line": 387,
+    "axioms": []
+  },
+  "Residence.parity": {
+    "kind": "def",
+    "line": 388,
+    "axioms": []
+  },
+  "Residence.overlooked": {
+    "kind": "theorem",
+    "line": 390,
+    "axioms": []
+  },
+  "Residence.evenHold": {
+    "kind": "theorem",
+    "line": 393,
+    "axioms": [
+      "propext"
+    ]
+  },
+  "Residence.oddExcess": {
+    "kind": "theorem",
+    "line": 401,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "Residence.noFiniteResidence": {
+    "kind": "theorem",
+    "line": 413,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

@@ -1,0 +1,434 @@
+AtlasMind.DLCA.row_balance (m a d u v : Nat) (ha : a < m) :
+  a * (m - d + u) + u * (m - a + v) + (m - a) * (m - d) = m * (m - d + u) + u * v
+AtlasMind.DLCA.threshold (m a d u v : Nat) (ha : a < m) (hd : d < m) :
+  AtlasMind.DLCA.contracts m a d u v ↔ AtlasMind.DLCA.below m a d u v
+AtlasMind.DLCA.critical (m a d u v : Nat) (ha : a < m) (hd : d < m) (he : u * v = (m - a) * (m - d)) :
+  ∃ x y, 0 < x ∧ 0 < y ∧ a * x + u * y = m * x ∧ v * x + d * y = m * y
+AtlasMind.DLCA.supercritical (m a d u v : Nat) (ha : a < m) (hd : d < m) (he : (m - a) * (m - d) < u * v) :
+  ∃ x y, 0 < x ∧ 0 < y ∧ m * x < a * x + u * y ∧ m * y < v * x + d * y
+AtlasMind.DLCA.common_factor (m a d u v x y : Nat) (hx : 0 < x) (hy : 0 < y) (h₁ : a * x + u * y < m * x)
+  (h₂ : v * x + d * y < m * y) : ∃ k, k < x * y * m ∧ x * y * (a * x + u * y) ≤ k * x ∧ x * y * (v * x + d * y) ≤ k * y
+AtlasMind.DLCA.row_bound (s t k q a u x y p r : Nat) (hx : s * p ≤ t * x) (hy : s * r ≤ t * y)
+  (h : q * (a * x + u * y) ≤ k * x) : s * q * (a * p + u * r) ≤ t * k * x
+AtlasMind.DLCA.iterate_bound (a d u v x y k q : Nat) (z : Nat × Nat) (hx : z.fst ≤ x) (hy : z.snd ≤ y)
+  (h₁ : q * (a * x + u * y) ≤ k * x) (h₂ : q * (v * x + d * y) ≤ k * y) (n : Nat) :
+  q ^ n * (AtlasMind.DLCA.trajectory a d u v z n).fst ≤ k ^ n * x ∧
+    q ^ n * (AtlasMind.DLCA.trajectory a d u v z n).snd ≤ k ^ n * y
+AtlasMind.DLCA.transient : AtlasMind.DLCA.contracts 10 4 2 8 1 ∧ 10 < (AtlasMind.DLCA.step 4 2 8 1 (1, 1)).fst
+AtlasMind.DLCA.decaying_direction (t : Int) : (4 - 2) * (4 - 2) < 3 * 3 ∧ AtlasMind.DLCA.signedExample t (-t) = (-t, t)
+AtlasMind.ISEI.suffix_eq {S A : Type} (step : S → A → S) (profile : S → AtlasMind.ISEI.Profile)
+  (h : AtlasMind.ISEI.coherent step profile) (s t : S) (e : profile s = profile t) (xs : List A) :
+  profile (AtlasMind.ISEI.replay step s xs) = profile (AtlasMind.ISEI.replay step t xs)
+AtlasMind.ISEI.necessary {S A O : Type} {step : S → A → S} {profile : S → AtlasMind.ISEI.Profile} {observe : S → O}
+  {reset : O → S} (h : AtlasMind.ISEI.restored step profile observe reset) (s t : S) (e : observe s = observe t)
+  (xs : List A) : profile (AtlasMind.ISEI.replay step s xs) = profile (AtlasMind.ISEI.replay step t xs)
+AtlasMind.ISEI.reboot_iff {S A O : Type} (step : S → A → S) (profile : S → AtlasMind.ISEI.Profile) (observe : S → O)
+  (pick : O → S) (rightInv : ∀ (o : O), observe (pick o) = o) :
+  (∃ reset, AtlasMind.ISEI.restored step profile observe reset) ↔
+    ∀ (s t : S),
+      observe s = observe t →
+        ∀ (xs : List A), profile (AtlasMind.ISEI.replay step s xs) = profile (AtlasMind.ISEI.replay step t xs)
+AtlasMind.ISEI.reboot_local_iff {S A O : Type} (step : S → A → S) (profile : S → AtlasMind.ISEI.Profile)
+  (observe : S → O) (pick : O → S) (rightInv : ∀ (o : O), observe (pick o) = o)
+  (h : AtlasMind.ISEI.coherent step profile) :
+  (∃ reset, AtlasMind.ISEI.restored step profile observe reset) ↔
+    ∀ (s t : S), observe s = observe t → profile s = profile t
+AtlasMind.ISEI.additive_collision :
+  AtlasMind.ISEI.score AtlasMind.ISEI.profileA = AtlasMind.ISEI.score AtlasMind.ISEI.profileB ∧
+    AtlasMind.ISEI.profileA ≠ AtlasMind.ISEI.profileB
+AtlasMind.ISEI.insufficient_present :
+  (∀ (s t : Bool × Bool),
+      AtlasMind.ISEI.observe s = AtlasMind.ISEI.observe t → AtlasMind.ISEI.visible s = AtlasMind.ISEI.visible t) ∧
+    ¬∃ reset, AtlasMind.ISEI.restored AtlasMind.ISEI.reveal AtlasMind.ISEI.visible AtlasMind.ISEI.observe reset
+AtlasMind.ISEI.fixed_anchor_fails :
+  ¬∃ reset, AtlasMind.ISEI.restored AtlasMind.ISEI.reveal AtlasMind.ISEI.visible (fun x => ()) reset
+AtlasMind.Talek.unit_phase (n : Nat) : (AtlasMind.Talek.phase n).natAbs = 1
+AtlasMind.Talek.envelope (xs : List Int) (A : Nat) (h : ∀ (x : Int), x ∈ xs → x.natAbs ≤ A) :
+  xs.sum.natAbs ≤ xs.length * A
+AtlasMind.Talek.fixed_count_decay (N k n : Nat) (xs : List Int) (u : ∀ (x : Int), x ∈ xs → x.natAbs ≤ 1)
+  (h : xs.length ≤ N) (late : k * N ≤ n) : k * xs.sum.natAbs < 2 ^ n
+AtlasMind.Talek.copies_sum (x : Int) (n : Nat) : (List.replicate n x).sum = ↑n * x
+AtlasMind.Talek.union_sum (xs ys : List Int) : (xs ++ ys).sum = xs.sum + ys.sum
+AtlasMind.Talek.same_count (n : Nat) : (AtlasMind.Talek.synced n).length = (AtlasMind.Talek.opposite n).length
+AtlasMind.Talek.synchronized_mass (n : Nat) : (AtlasMind.Talek.synced n).sum.natAbs = 2 * 2 ^ n * 2 ^ n
+AtlasMind.Talek.unbounded (cap : Nat) : ∃ n, cap * 2 ^ n < (AtlasMind.Talek.synced n).sum.natAbs
+AtlasMind.Talek.cancellation (n : Nat) : (AtlasMind.Talek.opposite n).sum = 0
+AtlasMind.Talek.arbitrary_divergence (trace slope : Nat → Int) :
+  ∃ field, (∀ (t : Nat), field 0 t = trace t) ∧ ∀ (t : Nat), AtlasMind.Talek.divergenceAtZero field t = slope t
+AtlasMotion.wave_range (j : Nat) : -1 ≤ AtlasMotion.wave j ∧ AtlasMotion.wave j ≤ 1
+AtlasMotion.denominator_pos (q t : Nat) (hq : 0 < q) : 0 < AtlasMotion.denominator q t
+AtlasMotion.raw_abs_bound (a p w f t : Nat) : (AtlasMotion.raw a p w f t).natAbs ≤ t ^ a * p ^ t
+AtlasMotion.raw_block (a p n : Nat) (ha : 1 ≤ a) (hp : 1 ≤ p) :
+  ↑(4 * n + 1) ≤ AtlasMotion.raw a p 1 0 (4 * n + 1) ∧
+    AtlasMotion.raw a p 1 0 (4 * n + 2) = 0 ∧ AtlasMotion.raw a p 1 0 (4 * n + 3) ≤ -↑(4 * n + 3)
+AtlasMotion.raw_tail (a p N M : Nat) (ha : 1 ≤ a) (hp : 1 ≤ p) :
+  ∃ t,
+    t ≥ N ∧ ↑M < AtlasMotion.raw a p 1 0 t ∧ AtlasMotion.raw a p 1 0 (t + 1) = 0 ∧ AtlasMotion.raw a p 1 0 (t + 2) < -↑M
+AtlasMotion.quadratic_bound (n : Nat) (hn : 4 ≤ n) : n * n ≤ 2 ^ n
+AtlasMotion.doubling (p q : Nat) (hp : 0 < p) (hq : p < q) : 2 * p ^ p ≤ q ^ p
+AtlasMotion.poly_ratio_bound (p q d t : Nat) (hp : 0 < p) (hq : p < q) (hd : 0 < d)
+  (ht : (2 * (p * d) + 4) * (p * d) ≤ t) : t ^ d * p ^ t ≤ q ^ t
+AtlasMotion.raw_decay (a p q M : Nat) (hp : 0 < p) (hq : p < q) :
+  ∃ N, ∀ (t : Nat), t ≥ N → ∀ (w f : Nat), M * (AtlasMotion.raw a p w f t).natAbs < AtlasMotion.denominator q t
+AtlasMotion.lifted_band (E b d j : Nat) :
+  ↑E * (↑d - ↑b) ≤ AtlasMotion.lifted E b d j ∧ AtlasMotion.lifted E b d j ≤ ↑E * (↑d + ↑b)
+AtlasMotion.lifted_min (E b d : Nat) : AtlasMotion.lifted E b d 3 = ↑E * (↑d - ↑b)
+AtlasMotion.lifted_max (E b d : Nat) : AtlasMotion.lifted E b d 1 = ↑E * (↑d + ↑b)
+AtlasMotion.all_positive_iff (E b d : Nat) (hE : 0 < E) : (∀ (j : Nat), 0 < AtlasMotion.lifted E b d j) ↔ b < d
+AtlasMotion.exact_reset (E d : Nat) : AtlasMotion.lifted E d d 3 = 0
+AtlasMotion.robust_step_iff (E E' b b' d : Nat) :
+  (∀ (i j : Nat), AtlasMotion.lifted E b d i < AtlasMotion.lifted E' b' d j) ↔ ↑E * (↑d + ↑b) < ↑E' * (↑d - ↑b')
+AtlasMotion.rate_pos (t : Nat) : 0 < AtlasMotion.alternatingRate t
+AtlasMotion.trend_grows_unbounded (M t : Nat) : t ≥ M + 1 → M < AtlasMotion.trend t
+AtlasMotion.trend_recurring_drop (N : Nat) : ∃ t, t ≥ N ∧ AtlasMotion.trend (t + 1) < AtlasMotion.trend t
+AtlasMotion.fading_residual (t : Nat) :
+  AtlasMotion.lifted (AtlasMotion.envelope 1 t) 1 (2 ^ t) 1 =
+    ↑(AtlasMotion.envelope 1 t) * ↑(2 ^ t) + ↑(t ^ 2) * ↑(2 ^ t)
+AtlasMotion.fading_depth (M t : Nat) : t ≥ M + 4 → M < 2 ^ t
+AtlasMotion.gross_step_iff (n a loss : Nat) :
+  AtlasMotion.gross n (a + loss) < AtlasMotion.gross (n + 1) a ↔ n * loss < a
+AtlasMotion.gross_counterfamily (n : Nat) (hn : 2 ≤ n) : 1 < 2 ∧ AtlasMotion.gross (n + 1) 1 < AtlasMotion.gross n 2
+AtlasCosmos.retains_trans {X A B D : Type} {a : X → A} {b : X → B} {d : X → D} (hab : AtlasCosmos.Retains a b)
+  (hbd : AtlasCosmos.Retains b d) : AtlasCosmos.Retains a d
+AtlasCosmos.joint_retains {X A B : Type} (u : X → A) (v : X → B) :
+  AtlasCosmos.Retains (AtlasCosmos.joint u v) u ∧ AtlasCosmos.Retains (AtlasCosmos.joint u v) v
+AtlasCosmos.least_joint {X A B D : Type} (u : X → A) (v : X → B) (f : X → D) :
+  AtlasCosmos.Retains f (AtlasCosmos.joint u v) ↔ AtlasCosmos.Retains f u ∧ AtlasCosmos.Retains f v
+AtlasCosmos.same_view {X A B : Type} {f : X → A} {u : X → B} (h : AtlasCosmos.Retains f u) {x y : X} (e : f x = f y) :
+  u x = u y
+AtlasCosmos.hypothesis_criterion {X A : Type} (f : X → A) (p : X → Bool) :
+  AtlasCosmos.Retains f p ↔ ∀ (x y : X), f x = f y → p x = p y
+AtlasCosmos.coexists_not_fused :
+  AtlasCosmos.Retains (AtlasCosmos.joint AtlasCosmos.firstView AtlasCosmos.secondView) AtlasCosmos.firstView ∧
+    AtlasCosmos.Retains (AtlasCosmos.joint AtlasCosmos.firstView AtlasCosmos.secondView) AtlasCosmos.secondView ∧
+      ¬AtlasCosmos.Retains AtlasCosmos.firstView AtlasCosmos.secondView ∧
+        ¬AtlasCosmos.Retains AtlasCosmos.secondView AtlasCosmos.firstView
+AtlasCosmos.joint_blind_spot :
+  ¬AtlasCosmos.Retains (AtlasCosmos.joint AtlasCosmos.firstView AtlasCosmos.secondView) AtlasCosmos.backstage
+AtlasCosmos.richer_frame_not_minimal :
+  AtlasCosmos.Retains (fun x => x) (AtlasCosmos.joint AtlasCosmos.firstView AtlasCosmos.secondView) ∧
+    ¬AtlasCosmos.Retains (AtlasCosmos.joint AtlasCosmos.firstView AtlasCosmos.secondView) fun x => x
+AtlasCosmos.agreement_readable :
+  AtlasCosmos.Retains (AtlasCosmos.joint AtlasCosmos.firstView AtlasCosmos.secondView) fun x =>
+    AtlasCosmos.firstView x == AtlasCosmos.secondView x
+AtlasCosmos.no_binary_joint (f : AtlasCosmos.Scene → Bool) :
+  ¬(AtlasCosmos.Retains f AtlasCosmos.firstView ∧ AtlasCosmos.Retains f AtlasCosmos.secondView)
+AtlasCosmos.two_updates_iff {W P C R D : Type} (m : AtlasCosmos.Engine W P C R D) (c : C) (r : R) (d : D)
+  (inj : ∀ (a b : W), m.F a d = m.F b d → a = b) :
+  (∀ (w : W), AtlasCosmos.cycleStep m c r d w = m.F w d) ↔ ∀ (w : W), AtlasCosmos.reset m c r w = w
+AtlasCosmos.compatibility_forces_separation {W P C R D : Type} (m : AtlasCosmos.Engine W P C R D) (c : C) (r : R)
+  (d : D) (inj : ∀ (a b : W), m.F a d = m.F b d → a = b) (both : ∀ (w : W), AtlasCosmos.cycleStep m c r d w = m.F w d)
+  (a b : W) : m.G a c = m.G b c → a = b
+AtlasCosmos.full_reset_freezes_samples {W P C R D : Type} (m : AtlasCosmos.Engine W P C R D) (c : C) (r : R) (d : D)
+  (v : W) (erase : ∀ (p : P), m.H p r = v) (w : W) (n : Nat) :
+  AtlasCosmos.run (AtlasCosmos.cycleStep m c r d) w (n + 1) = m.F v d
+AtlasCosmos.no_two_cycle_under_erasure {W P C R D : Type} (m : AtlasCosmos.Engine W P C R D) (c : C) (r : R) (d : D)
+  (v : W) (erase : ∀ (p : P), m.H p r = v) (a b : W) (ab : AtlasCosmos.cycleStep m c r d a = b)
+  (ba : AtlasCosmos.cycleStep m c r d b = a) : a = b
+AtlasCosmos.driven_after_full_reset {W P C R D : Type} (m : AtlasCosmos.Engine W P C R D) (cs : Nat → C) (rs : Nat → R)
+  (ds : Nat → D) (w v : W) (erase : ∀ (p : P) (r : R), m.H p r = v) (n : Nat) :
+  AtlasCosmos.driven m cs rs ds w (n + 1) = m.F v (ds n)
+AtlasCosmos.open_closed_mismatch :
+  AtlasCosmos.cycleStep AtlasCosmos.quietEngine () () AtlasCosmos.calm true ≠
+    AtlasCosmos.quietEngine.F true AtlasCosmos.calm
+AtlasCosmos.no_automatic_reignition (n : Nat) :
+  AtlasCosmos.run (AtlasCosmos.cycleStep AtlasCosmos.quietEngine () () AtlasCosmos.calm) true (n + 1) = false
+AtlasCosmos.reignition_without_sample_motion (n : Nat) :
+  AtlasCosmos.reset AtlasCosmos.relightEngine () () true = false ∧
+    AtlasCosmos.run (AtlasCosmos.cycleStep AtlasCosmos.relightEngine () () AtlasCosmos.calm) true (n + 1) = true
+AtlasCosmos.purpose_not_necessarily_minimal :
+  AtlasCosmos.toyCost false < AtlasCosmos.toyCost (AtlasCosmos.relightEngine.G true ())
+AtlasCosmos.gap_balance (a b : Nat) : AtlasCosmos.gap a b + (a * b + b * a) = a * a + b * b
+AtlasCosmos.row_balance (a : Nat) (t : List Nat) :
+  AtlasCosmos.rowGap a t + (a * AtlasCosmos.events t + AtlasCosmos.events t * a) =
+    t.length * (a * a) + AtlasCosmos.squares t
+AtlasCosmos.spread_balance (r : List Nat) :
+  r.length * AtlasCosmos.squares r = AtlasCosmos.events r * AtlasCosmos.events r + AtlasCosmos.spread r
+AtlasCosmos.gap_zero_iff (a b : Nat) : AtlasCosmos.gap a b = 0 ↔ a = b
+AtlasCosmos.row_zero_iff (a : Nat) (r : List Nat) : AtlasCosmos.rowGap a r = 0 ↔ ∀ (b : Nat), b ∈ r → a = b
+AtlasCosmos.spread_zero_iff (r : List Nat) : AtlasCosmos.spread r = 0 ↔ ∀ (a : Nat), a ∈ r → ∀ (b : Nat), b ∈ r → a = b
+AtlasCosmos.quadratic_floor (r : List Nat) :
+  AtlasCosmos.events r * AtlasCosmos.events r ≤ r.length * AtlasCosmos.squares r ∧
+    (AtlasCosmos.events r * AtlasCosmos.events r = r.length * AtlasCosmos.squares r ↔
+      ∀ (a : Nat), a ∈ r → ∀ (b : Nat), b ∈ r → a = b)
+AtlasCosmos.complexity_order (r s : List Nat) (k : Nat) (hk : 0 < k) (hn : 0 < r.length) (hlen : r.length = s.length)
+  (he : AtlasCosmos.events r = AtlasCosmos.events s) :
+  k * AtlasCosmos.squares r < k * AtlasCosmos.squares s ↔ AtlasCosmos.spread r < AtlasCosmos.spread s
+AtlasCosmos.equal_totals_distinct_complexity (kS kI : Nat) :
+  AtlasCosmos.increments kS kI 1 [1, 1] = (2, kS * 2, kI * 2, 2) ∧
+    AtlasCosmos.increments kS kI 1 [0, 2] = (2, kS * 2, kI * 2, 4)
+AtlasCosmos.pair_cancel (left right : Nat → Int) (opposite : ∀ (i : Nat), right i = -left i) (n : Nat) :
+  AtlasCosmos.pairSum left right n = 0
+AtlasCosmos.pair_growth (n : Nat) : AtlasCosmos.pairSum (fun x => 1) (fun x => 1) n = 2 * ↑n
+AtlasCosmos.growth_without_amplification (wave : Nat → Nat → Int) :
+  (∀ (t : Nat), AtlasCosmos.population t + 1 < AtlasCosmos.population (t + 1)) ∧
+    (∀ (bound : Nat), ∃ t, bound < AtlasCosmos.population t) ∧
+      ∀ (t : Nat), AtlasCosmos.pairSum (wave t) (fun i => -wave t i) (t + 1) = 0
+AtlasProjection.HRS.proper_reversible {A : Type} (zero other : A) (h : other ≠ zero) :
+  (∀ (s : Nat → A), AtlasProjection.HRS.extract (AtlasProjection.HRS.embed zero s) = s) ∧
+    (∀ (s : Nat → A), AtlasProjection.HRS.embed zero s 0 = zero) ∧
+      ∃ y, ∀ (s : Nat → A), AtlasProjection.HRS.embed zero s ≠ y
+AtlasProjection.HRS.proper_projection_loss {X : Type} (p : X → X) (idem : ∀ (x : X), p (p x) = p x)
+  (proper : ∃ x, p x ≠ x) : ∃ a b, a ≠ b ∧ p a = p b
+AtlasProjection.ESL.recover_iff {X Y : Type} (ok : X → Prop) (p : X → Y) (r : Y → X)
+  (chosen : ∀ (x : X), ok x → ok (r (p x)) ∧ p (r (p x)) = p x) :
+  AtlasProjection.ESL.exactOn ok p r ↔ ∀ (x y : X), ok x → ok y → p x = p y → x = y
+AtlasProjection.ESL.collision_obstruction {X Y : Type} {p : X → Y} {x y : X} (ne : x ≠ y) (eq : p x = p y) (r : Y → X) :
+  ¬(r (p x) = x ∧ r (p y) = y)
+AtlasProjection.ESL.ambiguity : ¬∃ r, ∀ (s : Bool × Bool), r (AtlasProjection.ESL.read s) = s
+AtlasProjection.ESL.restricted_exact :
+  AtlasProjection.ESL.exactOn (fun s => s.snd = false) AtlasProjection.ESL.read AtlasProjection.ESL.guess
+AtlasProjection.ESL.history_exact (s : Bool × Bool) : AtlasProjection.ESL.record s = s
+AtlasProjection.ESC.descent_iff {X Y : Type} (p : X → Y) (pick : Y → X) (h : ∀ (y : Y), p (pick y) = y) (g : X → X) :
+  AtlasProjection.ESC.descends p g ↔ AtlasProjection.ESC.preserves p g
+AtlasProjection.ESC.symmetry_iff {X Y : Type} (p : X → Y) (pick : Y → X) (h : ∀ (y : Y), p (pick y) = y) (g gi : X → X)
+  (left : ∀ (x : X), gi (g x) = x) (right : ∀ (x : X), g (gi x) = x) :
+  AtlasProjection.ESC.visibleSymmetry p g gi ↔ ∀ (x y : X), p x = p y ↔ p (g x) = p (g y)
+AtlasProjection.ESC.nontrivial_preserved :
+  AtlasProjection.ESC.visibleSymmetry AtlasProjection.ESL.read AtlasProjection.ESC.flip AtlasProjection.ESC.flip ∧
+    AtlasProjection.ESL.read (AtlasProjection.ESC.flip (false, false)) ≠ false
+AtlasProjection.ESC.invisible_action (s : Bool × Bool) :
+  AtlasProjection.ESL.read (AtlasProjection.ESC.hiddenFlip s) = AtlasProjection.ESL.read s ∧
+    AtlasProjection.ESC.hiddenFlip s ≠ s
+AtlasProjection.ESC.swap_lost :
+  (∀ (s : Bool × Bool), AtlasProjection.ESL.swap (AtlasProjection.ESL.swap s) = s) ∧
+    ¬AtlasProjection.ESC.descends AtlasProjection.ESL.read AtlasProjection.ESL.swap
+AtlasProjection.ESC.faithful_descent :
+  (∀ (s : Bool × Bool), AtlasProjection.ESC.act false s = s) ∧
+    (∀ (j k : Bool) (s : Bool × Bool),
+        AtlasProjection.ESC.act j (AtlasProjection.ESC.act k s) = AtlasProjection.ESC.act (j ^^ k) s) ∧
+      (∀ (j k y : Bool),
+          AtlasProjection.ESC.seen j (AtlasProjection.ESC.seen k y) = AtlasProjection.ESC.seen (j ^^ k) y) ∧
+        (∀ (k : Bool) (s : Bool × Bool),
+            AtlasProjection.ESL.read (AtlasProjection.ESC.act k s) =
+              AtlasProjection.ESC.seen k (AtlasProjection.ESL.read s)) ∧
+          ∀ (j k : Bool), (∀ (y : Bool), AtlasProjection.ESC.seen j y = AtlasProjection.ESC.seen k y) → j = k
+AtlasProjection.ICC.drift_law (e : Nat → Nat) (eps : Nat) (step : ∀ (n : Nat), e (n + 1) = e n + eps) :
+  (∀ (n : Nat), e n = e 0 + n * eps) ∧ ((∀ (n : Nat), e n < e (n + 1)) ↔ 0 < eps)
+AtlasProjection.ICC.persistent_error (n : Nat) :
+  let s := (false, true, true);
+  AtlasProjection.ICC.error (AtlasProjection.ICC.orbit s n) = 1 ∧
+    AtlasProjection.ICC.error (AtlasProjection.ICC.orbit s (n + 1)) =
+      AtlasProjection.ICC.error (AtlasProjection.ICC.orbit s n)
+AtlasProjection.ICC.count_mono {G : Type} (pool : List G) (p q : G → Bool) (h : ∀ (x : G), q x = true → p x = true) :
+  List.countP q pool ≤ List.countP p pool
+AtlasProjection.ICC.strict_count {G : Type} (pool : List G) (p q : G → Bool)
+  (h : AtlasProjection.ICC.shrinks pool p q) : List.countP q pool < List.countP p pool
+AtlasProjection.ICC.shrink_budget {G : Type} (pool : List G) (sym : Nat → G → Bool) (n : Nat)
+  (h : ∀ (i : Nat), i < n → AtlasProjection.ICC.shrinks pool (sym i) (sym (i + 1))) :
+  n + List.countP (sym n) pool ≤ List.countP (sym 0) pool
+AtlasProjection.ICC.no_endless_shrink {G : Type} (pool : List G) (sym : Nat → G → Bool) :
+  ¬∀ (i : Nat), AtlasProjection.ICC.shrinks pool (sym i) (sym (i + 1))
+AtlasGeometry.transform_freedom (goal : Int → Int) (g u e : Int) :
+  AtlasGeometry.nextEnergy (AtlasGeometry.realize goal g u) e = goal e
+AtlasGeometry.additive_step (d g u e : Int) :
+  AtlasGeometry.nextEnergy (AtlasGeometry.additive d g u) e = e + AtlasGeometry.net d g u
+AtlasGeometry.same_increment_iff (d g u h : Int) :
+  (∀ (x : Int), AtlasGeometry.nextEnergy (AtlasGeometry.additive d g u) x = x + h) ↔ AtlasGeometry.net d g u = h
+AtlasGeometry.additive_solution (d g u e : Int) (n : Nat) :
+  AtlasGeometry.additiveOrbit d g u e n = e + ↑n * AtlasGeometry.net d g u
+AtlasGeometry.fixed_exactly_balanced (d g u e : Int) :
+  (∀ (n : Nat), AtlasGeometry.additiveOrbit d g u e n = e) ↔ d + u = g
+AtlasGeometry.positive_net_strict (d g u e : Int) (h : g < d + u) (i j : Nat) (lt : i < j) :
+  AtlasGeometry.additiveOrbit d g u e i < AtlasGeometry.additiveOrbit d g u e j
+AtlasGeometry.nonzero_terms_no_motion (e : Int) (n : Nat) : AtlasGeometry.additiveOrbit 2 3 1 e n = e
+AtlasGeometry.runaway_not_recurrent (e : Int) (n : Nat) : AtlasGeometry.additiveOrbit 2 2 1 e n = e + ↑n
+AtlasGeometry.no_lower_crossing (floor e : Int) (h : floor < e) (n : Nat) :
+  floor < AtlasGeometry.additiveOrbit 2 2 1 e n
+AtlasGeometry.additive_no_merger (d g u x y : Int) (n : Nat) :
+  AtlasGeometry.additiveOrbit d g u x n = AtlasGeometry.additiveOrbit d g u y n ↔ x = y
+AtlasGeometry.two_step_return (x : Int) :
+  AtlasGeometry.nextEnergy AtlasGeometry.alternating (AtlasGeometry.nextEnergy AtlasGeometry.alternating x) = x ∧
+    AtlasGeometry.nextEnergy AtlasGeometry.alternating x ≠ x
+AtlasGeometry.all_windows_iff {X D : Type} (m : AtlasGeometry.Projected X D) (signal : Nat → D) (read : X → Int)
+  (law : AtlasGeometry.Recursion) :
+  AtlasGeometry.Compatible m signal read law ↔
+    ∀ (t : Nat) (x : X) (n : Nat),
+      read (AtlasGeometry.evolve m signal t x n) = AtlasGeometry.orbit (AtlasGeometry.nextEnergy law) (read x) n
+AtlasGeometry.observed_fiber_necessary {X D : Type} (m : AtlasGeometry.Projected X D) (signal : Nat → D)
+  (read : X → Int) (law : AtlasGeometry.Recursion) (h : AtlasGeometry.Compatible m signal read law) (i j : Nat)
+  (x y : X) (same : read x = read y) : read (AtlasGeometry.move m signal i x) = read (AtlasGeometry.move m signal j y)
+AtlasGeometry.autonomous_lift_iff {X D : Type} (m : AtlasGeometry.Projected X D) (signal : Nat → D) (read : X → Int)
+  (choose : Int → X) (complete : ∀ (z : Int), read (choose z) = z) (g u : Int) :
+  (∃ tr, AtlasGeometry.Compatible m signal read { transform := tr, damping := g, residual := u }) ↔
+    ∀ (i j : Nat) (x y : X),
+      read x = read y → read (AtlasGeometry.move m signal i x) = read (AtlasGeometry.move m signal j y)
+AtlasGeometry.projection_stabilizes {X D : Type} (m : AtlasGeometry.Projected X D) (signal : Nat → D)
+  (idle : ∀ (x : X) (d : D), m.collapse x d = x) (t : Nat) (x : X) (n : Nat) :
+  AtlasGeometry.evolve m signal t x (n + 1) = m.project x
+AtlasGeometry.proper_visibility (x : Int) :
+  AtlasGeometry.hide (x, true) ≠ (x, true) ∧ AtlasGeometry.hide (x, true) = AtlasGeometry.hide (x, false)
+AtlasGeometry.sample_constraint (signal : Nat → Int) (d g u : Int) :
+  AtlasGeometry.Compatible AtlasGeometry.integrate signal AtlasGeometry.visible (AtlasGeometry.additive d g u) ↔
+    ∀ (t : Nat), signal t = AtlasGeometry.net d g u
+AtlasGeometry.hidden_yet_steady (x : AtlasGeometry.World) (n : Nat) :
+  AtlasGeometry.visible (AtlasGeometry.evolve AtlasGeometry.integrate (fun x => 0) 0 x n) = AtlasGeometry.visible x
+AtlasGeometry.hidden_bit_obstructs (signal : Nat → Int) (law : AtlasGeometry.Recursion) :
+  ¬AtlasGeometry.Compatible AtlasGeometry.leak signal AtlasGeometry.visible law
+AtlasFit.valid_den (x : AtlasFit.Params) (h : AtlasFit.Valid x) (n : Nat) : 0 < (AtlasFit.sample x n).snd
+AtlasFit.alias_sample (x : AtlasFit.Params) (k : Nat) : AtlasFit.sample (AtlasFit.alias x k) = AtlasFit.sample x
+AtlasFit.alias_under_processing {Y : Type} (process : (Nat → Int × Nat) → Y) (x : AtlasFit.Params) (k : Nat) :
+  process (AtlasFit.sample (AtlasFit.alias x k)) = process (AtlasFit.sample x)
+AtlasFit.no_universal_recovery : ¬∃ fit, ∀ (x : AtlasFit.Params), AtlasFit.Valid x → fit (AtlasFit.sample x) = x
+AtlasFit.blind_grid (a b d e n : Nat) :
+  AtlasFit.equalAt { amp := a, freq := 2, base := d } { amp := b, freq := 2, base := e } n
+AtlasFit.restricted_abs (x : AtlasFit.Params) (hx : AtlasFit.Restricted x) (t : Nat) (ht : t = 1 ∨ t = 3) :
+  (AtlasFit.sample x t).fst.natAbs = x.amp
+AtlasFit.cross_amplitude (x y : AtlasFit.Params) (hx : AtlasFit.Restricted x) (hy : AtlasFit.Restricted y) (t : Nat)
+  (ht : t = 1 ∨ t = 3) (h : AtlasFit.equalAt x y t) : x.amp * y.base ^ t = y.amp * x.base ^ t
+AtlasFit.identify_base_amplitude (a b d e : Nat) (ha : 0 < a) (he : 0 < e) (h₁ : a * e = b * d)
+  (h₃ : a * e ^ 3 = b * d ^ 3) : d = e ∧ a = b
+AtlasFit.identify_iff (x y : AtlasFit.Params) (hx : AtlasFit.Restricted x) (hy : AtlasFit.Restricted y) :
+  AtlasFit.equalAt x y 1 ∧ AtlasFit.equalAt x y 3 ↔ x = y
+AtlasFit.reduce_sample (x : AtlasFit.Params) : AtlasFit.sample (AtlasFit.reprParams x) = AtlasFit.sample x
+AtlasFit.reduced_valid (x : AtlasFit.Params) (hx : AtlasFit.Valid x) (ho : x.freq % 2 = 1) :
+  AtlasFit.Restricted (AtlasFit.reprParams x)
+AtlasFit.odd_equivalence (x y : AtlasFit.Params) (hx : AtlasFit.Valid x) (hy : AtlasFit.Valid y) (ox : x.freq % 2 = 1)
+  (oy : y.freq % 2 = 1) : (∀ (t : Nat), AtlasFit.equalAt x y t) ↔ AtlasFit.reprParams x = AtlasFit.reprParams y
+AtlasFit.single_ambiguity (t : Nat) :
+  ∃ x y, AtlasFit.Restricted x ∧ AtlasFit.Restricted y ∧ x ≠ y ∧ AtlasFit.equalAt x y t
+AtlasFit.passes_iff (score : AtlasFit.Features → Int) (panel : List AtlasFit.Features) :
+  AtlasFit.passes score panel = true ↔ ∀ (x : AtlasFit.Features), x ∈ panel → 0 < score x
+AtlasFit.rule_matters (x : AtlasFit.Features) (rest : List AtlasFit.Features) :
+  AtlasFit.passes (fun x => 1) (x :: rest) = true ∧ AtlasFit.passes (fun x => 0) (x :: rest) = false
+AtlasFit.certification_iff {O : Type} (readout : O → AtlasFit.Features) (panel : List AtlasFit.Features) :
+  (∀ (score : AtlasFit.Features → Int), AtlasFit.passes score panel = true → ∀ (o : O), 0 < score (readout o)) ↔
+    ∀ (o : O), readout o ∈ panel
+AtlasCoupling.trans {m : Nat} {r s t : AtlasCoupling.Row} (h : s.diag < m) (a : AtlasCoupling.dominates m r s)
+  (b : AtlasCoupling.dominates m s t) : AtlasCoupling.dominates m r t
+AtlasCoupling.peak (m : Nat) (xs : List AtlasCoupling.Row) (ok : AtlasCoupling.regular m xs) (e : xs ≠ []) :
+  ∃ r, r ∈ xs ∧ ∀ (s : AtlasCoupling.Row), s ∈ xs → AtlasCoupling.dominates m r s
+AtlasCoupling.ratio (m x y : Nat) (r : AtlasCoupling.Row) :
+  AtlasCoupling.norm m x y r ↔ r.link * y < AtlasCoupling.spare m r * x
+AtlasCoupling.inheritWeight {m x y : Nat} {r s : AtlasCoupling.Row} (regS : s.diag < m)
+  (ok : AtlasCoupling.norm m x y r) (d : AtlasCoupling.dominates m r s) : AtlasCoupling.norm m x y s
+AtlasCoupling.exact (m : Nat) (xs ys : List AtlasCoupling.Row) (hx : AtlasCoupling.regular m xs)
+  (hy : AtlasCoupling.regular m ys) (xok : xs ≠ []) (yok : ys ≠ []) :
+  AtlasCoupling.common m xs ys ↔ AtlasCoupling.mixOK m xs ys
+AtlasCoupling.uniform (m x y : Nat) (i j : AtlasCoupling.Row) (h : AtlasCoupling.norm m x y i)
+  (g : AtlasCoupling.norm m y x j) (p : 0 < x) (q : 0 < y) :
+  let c := x * y;
+  c * (i.diag * x + i.link * y) ≤ (c * m - 1) * x ∧ c * (j.diag * y + j.link * x) ≤ (c * m - 1) * y
+AtlasCoupling.switching {m : Nat} {xs ys : List AtlasCoupling.Row} (ok : AtlasCoupling.common m xs ys) (hm : 0 < m) :
+  ∃ x y c k,
+    0 < x ∧
+      0 < y ∧
+        0 < c ∧
+          k < c * m ∧
+            ∀ (a : Nat → AtlasCoupling.Mode),
+              (∀ (i : Nat), AtlasCoupling.inside xs ys (a i)) →
+                ∀ (z : Nat × Nat),
+                  z.fst ≤ x →
+                    z.snd ≤ y →
+                      ∀ (n : Nat),
+                        c ^ n * (AtlasCoupling.run a z n).fst ≤ k ^ n * x ∧
+                          c ^ n * (AtlasCoupling.run a z n).snd ≤ k ^ n * y
+AtlasCoupling.noDecrease (m : Nat) (r s : AtlasCoupling.Row) (p : r.diag < m) (q : s.diag < m)
+  (bad : AtlasCoupling.spare m r * AtlasCoupling.spare m s ≤ r.link * s.link) :
+  ∃ z,
+    0 < z.fst ∧
+      0 < z.snd ∧
+        ∀ (n : Nat),
+          m ^ n * z.fst ≤ (AtlasCoupling.run (fun x => (r, s)) z n).fst ∧
+            m ^ n * z.snd ≤ (AtlasCoupling.run (fun x => (r, s)) z n).snd
+AtlasSwitch.bridge (m : Nat) (xs ys : List AtlasCoupling.Row) [Nonempty (AtlasSwitch.World xs ys)]
+  (a : AtlasCoupling.regular m xs) (d : AtlasCoupling.regular m ys) :
+  Spine.realizable (OriginSpine.instant (fun x => ()) (AtlasSwitch.weightOK m)) ↔ AtlasCoupling.mixOK m xs ys
+AtlasSwitch.both : AtlasSwitch.individually 4 AtlasSwitch.left ∧ AtlasSwitch.individually 4 AtlasSwitch.right
+AtlasSwitch.recurrentGain (n : Nat) : 2 * 17 ^ n ≤ (AtlasSwitch.pair n).fst ∧ 3 * 17 ^ n ≤ (AtlasSwitch.pair n).snd
+AtlasSwitch.lowerRatio (n : Nat) : (16 + n) * 16 ^ n ≤ 16 * 17 ^ n
+AtlasSwitch.unbounded (B : Nat) : ∃ n, B * 16 ^ n < (AtlasSwitch.pair n).fst
+AtlasSwitch.noCommon : ¬AtlasCoupling.common 10 AtlasSwitch.options AtlasSwitch.options
+AtlasSwitch.twoSteps (b c : Bool) (x y h : Nat) (p : x ≤ h) (q : y ≤ h) :
+  let z := AtlasCoupling.applyM (AtlasSwitch.linked c) (AtlasCoupling.applyM (AtlasSwitch.linked b) (x, y));
+  z.fst ≤ 88 * h ∧ z.snd ≤ 88 * h
+AtlasSwitch.linkedBound (f : Nat → Bool) (z : Nat × Nat) (h : Nat) (hx : z.fst ≤ h) (hy : z.snd ≤ h) (n : Nat) :
+  let r := AtlasCoupling.run (fun j => AtlasSwitch.linked (f j)) z (2 * n);
+  r.fst ≤ 88 ^ n * h ∧ r.snd ≤ 88 ^ n * h
+AtlasDwell.twins (x y : Nat) : x * y + y * x ≤ x * x + y * y
+AtlasDwell.row (a b x y : Nat) : (a * x + b * y) * (a * x + b * y) ≤ (a * a + b * b) * (x * x + y * y)
+AtlasDwell.normBound (a b c d : Nat) (z : AtlasDwell.State) :
+  AtlasDwell.energy (AtlasDwell.lin a b c d z) ≤ (a * a + b * b + (c * c + d * d)) * AtlasDwell.energy z
+AtlasDwell.estimate (a b c d n : Nat) (z : AtlasDwell.State)
+  (p : (a * a + b * b + (c * c + d * d)) * 16 ≤ 15 * 16 ^ n) : AtlasDwell.costs z (AtlasDwell.lin a b c d z) n 1
+AtlasDwell.three (b : Bool) (z : AtlasDwell.State) : AtlasDwell.costs z (AtlasDwell.stay b 3 z) 3 1
+AtlasDwell.four (b : Bool) (z : AtlasDwell.State) : AtlasDwell.costs z (AtlasDwell.stay b 4 z) 4 1
+AtlasDwell.five (b : Bool) (z : AtlasDwell.State) : AtlasDwell.costs z (AtlasDwell.stay b 5 z) 5 1
+AtlasDwell.join {x y z : AtlasDwell.State} {n m u v : Nat} (a : AtlasDwell.costs x y n u)
+  (b : AtlasDwell.costs y z m v) : AtlasDwell.costs x z (n + m) (u + v)
+AtlasDwell.segment (b : Bool) (z : AtlasDwell.State) (n : Nat) (h : 3 ≤ n) :
+  ∃ j, n ≤ 5 * j ∧ AtlasDwell.costs z (AtlasDwell.stay b n z) n j
+AtlasDwell.exact (k : Nat) : AtlasDwell.certified k ↔ 3 ≤ k
+AtlasDwell.twoGrow (n : Nat) : 7 * 257 ^ n ≤ (AtlasDwell.twoPair n).fst ∧ 12 * 257 ^ n ≤ (AtlasDwell.twoPair n).snd
+AtlasBound.short (b : Bool) (t : Nat) (z : AtlasDwell.State) (h : t < 3) :
+  AtlasDwell.energy (AtlasDwell.stay b t z) ≤ 2 * 16 ^ t * AtlasDwell.energy z
+AtlasBound.squeeze {x y : AtlasDwell.State} {t j : Nat} (h : AtlasDwell.costs x y t j) :
+  AtlasDwell.energy y ≤ 16 ^ t * AtlasDwell.energy x
+AtlasBound.enough (k : Nat) (h : 3 ≤ k) : AtlasBound.feasible k
+AtlasBound.legal (k : Nat) (h : k ≤ 2) (n : Nat) : AtlasDwell.Blocks k (7, 12) (AtlasDwell.twoPair n) (4 * n)
+AtlasBound.gain (n : Nat) : (256 + n) * 256 ^ n ≤ 256 * 257 ^ n
+AtlasBound.necessary (k : Nat) (h : AtlasBound.feasible k) : 3 ≤ k
+AtlasBound.sharp (k : Nat) : AtlasBound.feasible k ↔ 3 ≤ k
+AtlasRead.exactTask {X V : Type} [Nonempty X] (p : X → V) (goal : X → Bool) :
+  Spine.realizable (OriginSpine.instant p fun x a => a = goal x) ↔ AtlasCosmos.Retains p goal
+AtlasRead.cannotInfer {X V : Type} (p : X → V) (a b : X) (same : p a = p b) (diff : a ≠ b) :
+  ∃ t, ¬AtlasCosmos.Retains p t
+AtlasRead.derived {X V U A : Type} (p : X → V) (f : V → U) (t : X → A) :
+  AtlasCosmos.Retains (AtlasCosmos.joint p (f ∘ p)) t ↔ AtlasCosmos.Retains p t
+AtlasRead.stableOutput {X V Y : Type} (p : X → V) (f : V → Y) (x y : X) (h : p x = p y) : f (p x) = f (p y)
+AtlasRead.localAgreement :
+  AtlasRead.eyeA ≠ AtlasRead.eyeB ∧
+    (∃ x, AtlasRead.eyeA x = AtlasRead.eyeB x) ∧
+      (∃ x y, AtlasRead.eyeA x = AtlasRead.eyeA y ∧ AtlasRead.eyeB x ≠ AtlasRead.eyeB y) ∧
+        ∃ x y, AtlasRead.eyeB x = AtlasRead.eyeB y ∧ AtlasRead.eyeA x ≠ AtlasRead.eyeA y
+AtlasRead.jointResolves (t : Bool × Bool → Bool) :
+  AtlasCosmos.Retains (AtlasCosmos.joint AtlasRead.eyeA AtlasRead.eyeB) t
+AtlasRead.taskShift :
+  Spine.realizable
+      (OriginSpine.instant (AtlasCosmos.joint AtlasCosmos.firstView AtlasCosmos.secondView) fun x a =>
+        a = (AtlasCosmos.firstView x == AtlasCosmos.secondView x)) ∧
+    ¬Spine.realizable
+        (OriginSpine.instant (AtlasCosmos.joint AtlasCosmos.firstView AtlasCosmos.secondView) fun x a =>
+          a = AtlasCosmos.backstage x)
+AtlasRead.counter :
+  AtlasRead.four RCC.localView RCC.World.hiddenInternal RCC.World.hiddenExternal some ∧
+    (∀ (s : RCC.World), some (RCC.localView s) = some s.publicBit) ∧
+      (∀ (s : RCC.World) (n : Nat), (fun x => RCC.localView s) n = RCC.localView s) ∧
+        ¬AtlasCosmos.Retains RCC.localView RCC.World.hiddenExternal
+AtlasRead.identity {S A O : Type} [Nonempty S] (step : S → A → S) (profile : S → AtlasMind.ISEI.Profile) (cue : S → O)
+  (pick : O → S) (r : ∀ (o : O), cue (pick o) = o) :
+  (∃ restart, AtlasMind.ISEI.restored step profile cue restart) ↔
+    Spine.realizable (OriginSpine.instant cue fun s v => v = AtlasRead.trace step profile s)
+AtlasRead.erasure {S A P C R D : Type} (eng : AtlasCosmos.Engine S P C R D) (c : C) (r : R) (root : S)
+  (blank : ∀ (p : P), eng.H p r = root) (step : S → A → S) (profile : S → AtlasMind.ISEI.Profile) (x y : S)
+  (ne : AtlasRead.trace step profile x ≠ AtlasRead.trace step profile y) :
+  ¬∃ reboot, AtlasMind.ISEI.restored step profile (AtlasCosmos.reset eng c r) reboot
+AtlasGauge.invariance (l : AtlasGauge.Law) (b : Nat → Nat) (t : Nat) : AtlasGauge.same l (AtlasGauge.shift l b) t
+AtlasGauge.observation (t : Nat) :
+  AtlasGauge.num AtlasGauge.growth t = AtlasGauge.curve t * AtlasGauge.den AtlasGauge.growth t ∧
+    AtlasGauge.num AtlasGauge.decline t = AtlasGauge.curve t * AtlasGauge.den AtlasGauge.decline t
+AtlasGauge.opposite (t : Nat) (ht : 2 ≤ t) :
+  AtlasGauge.above AtlasGauge.growth t ∧
+    AtlasGauge.decline.p t < AtlasGauge.decline.q t ∧
+      0 < AtlasGauge.den AtlasGauge.growth t ∧
+        0 < AtlasGauge.den AtlasGauge.decline t ∧ AtlasGauge.same AtlasGauge.growth AtlasGauge.decline t
+AtlasGauge.exactRecord (s : Bool) (n : Nat) : AtlasGauge.record s n = AtlasGauge.curve (n + 2)
+AtlasGauge.identical : AtlasGauge.record false = AtlasGauge.record true
+AtlasGauge.noClassifier : ¬Spine.realizable (OriginSpine.instant AtlasGauge.record fun s b => b = s)
+AtlasGauge.noFullRepair : ¬RCC.REVAS.FullRepair AtlasGauge.problem AtlasGauge.record
+AtlasGauge.namedParametersHelp :
+  AtlasCosmos.Retains (AtlasCosmos.joint AtlasGauge.record fun s => (AtlasGauge.law s).alpha 2) id
+Atlas.joint (priority : Bool) (k R T M : Nat) :
+  Atlas.compatible priority k R T M ↔ 3 ≤ k ∧ Atlas.blocked priority k + R + 1 ≤ T ∧ 2 ≤ M
+Atlas.price (priority : Bool) (R T M : Nat) :
+  (∃ k, Atlas.compatible priority k R T M) ↔ (R + if priority = true then 1 else 3) ≤ T ∧ 2 ≤ M
+Atlas.separate (R : Nat) : (∃ k, Atlas.compatible true k R (R + 1) 2) ∧ ¬∃ k, Atlas.compatible false k R (R + 1) 2
+Atlas.motion (x : Nat × Bool) (n : Nat) : Atlas.visible (Atlas.change x n) = Atlas.visible x + n
+Atlas.noReturn (x : Nat × Bool) (m n : Nat) (h : m < n) :
+  Atlas.visible (Atlas.change x m) < Atlas.visible (Atlas.change x n)
+Atlas.changingHidden (n : Nat) :
+  Atlas.visible (Atlas.change (0, false) n) = Atlas.visible (Atlas.change (0, true) n) ∧
+    (Atlas.change (0, false) n).snd ≠ (Atlas.change (0, true) n).snd
+Atlas.notBoundedWave (A : Nat) : ¬∀ (t : Nat), Atlas.visible (Atlas.change (0, true) t) ≤ A
+Atlas.feedback {X V : Type} (p : X → V) (f : X → X) (ok : AtlasProjection.ESC.preserves p f) (x y : X) (eq : p x = p y)
+  (n : Nat) : p (AtlasCosmos.run f x n) = p (AtlasCosmos.run f y n)

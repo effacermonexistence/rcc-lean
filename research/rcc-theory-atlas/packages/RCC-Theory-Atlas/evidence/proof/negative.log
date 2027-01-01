@@ -1,0 +1,705 @@
+Reject.lean:3:45: error: tactic 'decide' proved that the proposition
+  AtlasSwitch.pair 1 = (32, 48)
+is false
+Reject.lean:4:51: error: tactic 'decide' proved that the proposition
+  AtlasSwitch.pair 2 = (34 * 16, 55 * 16)
+is false
+Reject.lean:5:54: error: tactic 'decide' proved that the proposition
+  AtlasDwell.twoPair 1 = (7 * 256, 12 * 256)
+is false
+Reject.lean:6:73: error: tactic 'decide' proved that the proposition
+  AtlasDwell.energy (AtlasDwell.stay true 2 (1, 2)) ≤ 256 * 5
+is false
+Reject.lean:7:54: error: tactic 'decide' proved that the proposition
+  (AtlasDwell.stay true 3 (1, 0)).fst = 25
+is false
+Reject.lean:8:75: error: tactic 'decide' proved that the proposition
+  AtlasDwell.energy (AtlasDwell.stay true 3 (2, 3)) ≥ 16 ^ 3 * 13
+is false
+Reject.lean:9:69: error: tactic 'decide' proved that the proposition
+  AtlasGauge.record false 2 ≠ AtlasGauge.record true 2
+is false
+Reject.lean:10:89: error: tactic 'decide' proved that the proposition
+  AtlasGauge.num AtlasGauge.decline 3 = AtlasGauge.num AtlasGauge.growth 3
+is false
+Reject.lean:11:62: error: tactic 'decide' proved that the proposition
+  AtlasGauge.growth.p 2 < AtlasGauge.growth.q 2
+is false
+Reject.lean:12:64: error: tactic 'decide' proved that the proposition
+  AtlasGauge.decline.p 5 > AtlasGauge.decline.q 5
+is false
+Reject.lean:13:72: error: tactic 'decide' proved that the proposition
+  AtlasRead.eyeA (true, false) = AtlasRead.eyeB (true, false)
+is false
+Reject.lean:14:70: error: tactic 'decide' proved that the proposition
+  AtlasRead.eyeA (true, true) ≠ AtlasRead.eyeB (true, true)
+is false
+Reject.lean:15:41: error: tactic 'decide' proved that the proposition
+  Atlas.blocked true 3 = 2
+is false
+Reject.lean:16:42: error: tactic 'decide' proved that the proposition
+  Atlas.blocked false 3 = 0
+is false
+Reject.lean:17:59: error: tactic 'decide' proved that the proposition
+  Atlas.visible (Atlas.change (1, false) 8) = 8
+is false
+Reject.lean:18:99: error: tactic 'decide' proved that the proposition
+  Atlas.visible (Atlas.change (1, false) 1) ≠ Atlas.visible (Atlas.change (1, true) 1)
+is false
+Reject.lean:19:70: error: tactic 'decide' proved that the proposition
+  AtlasMotion.raw 1 1 1 0 5 ≤ AtlasMotion.raw 1 1 1 0 1
+is false
+Reject.lean:20:46: error: tactic 'decide' proved that the proposition
+  0 < AtlasMotion.raw 2 2 1 0 6
+is false
+Reject.lean:21:47: error: tactic 'decide' proved that the proposition
+  0 < AtlasMotion.lifted 8 1 1 3
+is false
+Reject.lean:22:58: error: tactic 'decide' proved that the proposition
+  AtlasMotion.trend 3 < AtlasMotion.trend 4
+is false
+Reject.lean:23:107: error: tactic 'decide' proved that the proposition
+  AtlasMotion.lifted (AtlasMotion.envelope 1 3) 1 8 1 = ↑(AtlasMotion.envelope 1 3) * 8
+is false
+Reject.lean:24:62: error: tactic 'decide' proved that the proposition
+  AtlasMotion.gross 2 2 < AtlasMotion.gross 3 1
+is false
+Reject.lean:25:70: error: tactic 'decide' proved that the proposition
+  AtlasFit.sample { amp := 1, freq := 1, base := 2 } 3 ≠ AtlasFit.sample { amp := 1, freq := 5, base := 2 } 3
+is false
+Reject.lean:26:50: error: tactic 'decide' proved that the proposition
+  (AtlasFit.sample { amp := 7, freq := 2, base := 4 } 5).fst ≠ 0
+is false
+Reject.lean:27:70: error: tactic 'decide' proved that the proposition
+  AtlasFit.sample { amp := 2, freq := 1, base := 2 } 3 = AtlasFit.sample { amp := 3, freq := 1, base := 3 } 3
+is false
+Reject.lean:28:62: error: tactic 'decide' proved that the proposition
+  AtlasFit.passes (fun x => 0) [{ drift := 3, visibility := 1, error := 1 }] = true
+is false
+Reject.lean:29:76: error: tactic 'decide' proved that the proposition
+  AtlasFit.passes (fun x => ↑x.drift)
+      [{ drift := 3, visibility := 1, error := 1 }, { drift := 0, visibility := 2, error := 2 }] =
+    true
+is false
+Reject.lean:30:59: error: tactic 'decide' proved that the proposition
+  (AtlasMind.DLCA.step 4 2 8 1 (1, 1)).fst ≤ 10
+is false
+Reject.lean:31:61: error: tactic 'decide' proved that the proposition
+  AtlasMind.DLCA.signedExample 1 (-1) = (4, -4)
+is false
+Reject.lean:32:108: error: tactic 'decide' proved that the proposition
+  AtlasMind.ISEI.score AtlasMind.ISEI.profileA ≠ AtlasMind.ISEI.score AtlasMind.ISEI.profileB
+is false
+Reject.lean:33:193: error: tactic 'decide' proved that the proposition
+  AtlasMind.ISEI.visible (AtlasMind.ISEI.replay AtlasMind.ISEI.reveal (true, false) [()]) =
+    AtlasMind.ISEI.visible (AtlasMind.ISEI.replay AtlasMind.ISEI.reveal (false, false) [()])
+is false
+Reject.lean:34:82: error: tactic 'decide' proved that the proposition
+  (AtlasMind.Talek.synced 2).sum = (AtlasMind.Talek.opposite 2).sum
+is false
+Reject.lean:35:100: error: tactic 'decide' proved that the proposition
+  (AtlasMind.Talek.synced 2).sum.natAbs ≤ 2 ^ 2 * (AtlasMind.Talek.synced 0).sum.natAbs
+is false
+Reject.lean:36:106: error: tactic 'decide' proved that the proposition
+  AtlasMind.Talek.divergenceAtZero (AtlasMind.Talek.extend (fun x => 0) fun x => 3) 0 = 0
+is false
+Reject.lean:37:73: error: tactic 'decide' proved that the proposition
+  AtlasProjection.HRS.embed false (fun x => true) 0 = true
+is false
+Reject.lean:38:104: error: tactic 'decide' proved that the proposition
+  AtlasProjection.HRS.extract (AtlasProjection.HRS.embed false fun x => true) 1 = false
+is false
+Reject.lean:39:97: error: tactic 'decide' proved that the proposition
+  AtlasProjection.ESL.guess (AtlasProjection.ESL.read (false, true)) = (false, true)
+is false
+Reject.lean:40:99: error: tactic 'decide' proved that the proposition
+  AtlasProjection.ESL.record (false, true) = AtlasProjection.ESL.record (false, false)
+is false
+Reject.lean:41:88: error: tactic 'decide' proved that the proposition
+  AtlasProjection.ESL.read (AtlasProjection.ESC.flip (true, false)) = true
+is false
+Reject.lean:42:149: error: tactic 'decide' proved that the proposition
+  AtlasProjection.ESL.read (AtlasProjection.ESL.swap (false, false)) =
+    AtlasProjection.ESL.read (AtlasProjection.ESL.swap (false, true))
+is false
+Reject.lean:43:166: error: tactic 'decide' proved that the proposition
+  AtlasProjection.ICC.error (AtlasProjection.ICC.orbit (false, true, true) 1) >
+    AtlasProjection.ICC.error (AtlasProjection.ICC.orbit (false, true, true) 0)
+is false
+Reject.lean:44:66: error: tactic 'decide' proved that the proposition
+  AtlasProjection.ICC.error (false, false, false) = 1
+is false
+Reject.lean:45:105: error: tactic 'decide' proved that the proposition
+  AtlasCosmos.firstView (true, false, false) = AtlasCosmos.secondView (true, false, false)
+is false
+Reject.lean:46:185: error: tactic 'decide' proved that the proposition
+  AtlasCosmos.joint AtlasCosmos.firstView AtlasCosmos.secondView (false, true, false) ≠
+    AtlasCosmos.joint AtlasCosmos.firstView AtlasCosmos.secondView (false, true, true)
+is false
+Reject.lean:47:140: error: tactic 'decide' proved that the proposition
+  AtlasCosmos.cycleStep AtlasCosmos.quietEngine () () AtlasCosmos.calm true =
+    AtlasCosmos.quietEngine.F true AtlasCosmos.calm
+is false
+Reject.lean:48:117: error: tactic 'decide' proved that the proposition
+  AtlasCosmos.run (AtlasCosmos.cycleStep AtlasCosmos.quietEngine () () AtlasCosmos.calm) true 3 = true
+is false
+Reject.lean:49:102: error: tactic 'decide' proved that the proposition
+  AtlasCosmos.toyCost (AtlasCosmos.relightEngine.G true ()) ≤ AtlasCosmos.toyCost false
+is false
+Reject.lean:50:72: error: tactic 'decide' proved that the proposition
+  AtlasCosmos.squares [1, 1] = AtlasCosmos.squares [0, 2]
+is false
+Reject.lean:51:103: error: tactic 'decide' proved that the proposition
+  2 * AtlasCosmos.squares [0, 2] = AtlasCosmos.events [0, 2] * AtlasCosmos.events [0, 2]
+is false
+Reject.lean:52:70: error: tactic 'decide' proved that the proposition
+  AtlasCosmos.pairSum (fun x => 1) (fun x => -1) 20 > 0
+is false
+Reject.lean:53:58: error: tactic 'decide' proved that the proposition
+  AtlasGeometry.additiveOrbit 2 3 1 7 9 ≠ 7
+is false
+Reject.lean:54:58: error: tactic 'decide' proved that the proposition
+  AtlasGeometry.additiveOrbit 2 2 1 7 9 = 7
+is false
+Reject.lean:55:58: error: tactic 'decide' proved that the proposition
+  AtlasGeometry.additiveOrbit 2 2 1 7 5 ≤ 0
+is false
+Reject.lean:56:94: error: tactic 'decide' proved that the proposition
+  AtlasGeometry.additiveOrbit 2 3 1 0 5 = AtlasGeometry.additiveOrbit 2 3 1 1 5
+is false
+Reject.lean:57:73: error: tactic 'decide' proved that the proposition
+  AtlasGeometry.nextEnergy AtlasGeometry.alternating 0 = 0
+is false
+Reject.lean:58:116: error: tactic 'decide' proved that the proposition
+  AtlasGeometry.visible (AtlasGeometry.evolve AtlasGeometry.integrate (fun x => 0) 0 (7, true) 9) ≠ 7
+is false
+Reject.lean:59:193: error: tactic 'decide' proved that the proposition
+  AtlasGeometry.visible (AtlasGeometry.move AtlasGeometry.leak (fun x => 0) 0 (0, false)) =
+    AtlasGeometry.visible (AtlasGeometry.move AtlasGeometry.leak (fun x => 0) 0 (0, true))
+is false
+Reject.lean:60:204: error: tactic 'decide' proved that the proposition
+  AtlasGeometry.visible (AtlasGeometry.move AtlasGeometry.integrate (fun n => ↑n) 0 (4, false)) =
+    AtlasGeometry.visible (AtlasGeometry.move AtlasGeometry.integrate (fun n => ↑n) 1 (4, false))
+is false
+Reject.lean:61:67: error: tactic 'decide' proved that the proposition
+  0 ≠ 0
+is false
+Reject.lean:62:68: error: tactic 'decide' proved that the proposition
+  ¬1 ≠ 0
+is false
+Reject.lean:63:69: error: tactic 'decide' proved that the proposition
+  Ladder.gate 1 (DecisionSignal.showAfter 2 true) = true
+is false
+Reject.lean:64:70: error: tactic 'decide' proved that the proposition
+  Ladder.gate 2 (DecisionSignal.showAfter 2 true) = false
+is false
+Reject.lean:65:70: error: tactic 'decide' proved that the proposition
+  Ladder.gate 2 (DecisionSignal.showAfter 2 false) = true
+is false
+Reject.lean:66:56: error: tactic 'decide' proved that the proposition
+  Ladder.bill (Ladder.atGen 12 false) 2 = 0
+is false
+Reject.lean:67:70: error: tactic 'decide' proved that the proposition
+  Ladder.bill (Ladder.halt (Ladder.atGen 12 false)) 2 = 2
+is false
+Reject.lean:68:76: error: tactic 'decide' proved that the proposition
+  (Ladder.stopStep (Ladder.atGen 12 true) false).stopped = true
+is false
+Reject.lean:69:76: error: tactic 'decide' proved that the proposition
+  (Ladder.stopStep (Ladder.atGen 12 true) true).stopped = false
+is false
+Reject.lean:70:109: error: tactic 'decide' proved that the proposition
+  if (fun x => false) () = (Ladder.atGen 0 true).bit then
+    (Ladder.atGen 1 true).stopped = false ∧ (Ladder.atGen 1 true).gen = (Ladder.atGen 0 true).gen + 1
+  else Ladder.atGen 1 true = Ladder.atGen 0 true
+is false
+Reject.lean:71:110: error: tactic 'decide' proved that the proposition
+  ¬if (fun x => false) () = (Ladder.atGen 0 true).bit then
+      (Ladder.atGen 0 true).stopped = false ∧ (Ladder.atGen 0 true).gen = (Ladder.atGen 0 true).gen + 1
+    else Ladder.atGen 0 true = Ladder.atGen 0 true
+is false
+Reject.lean:72:109: error: tactic 'decide' proved that the proposition
+  if (fun x => true) () = (Ladder.atGen 0 true).bit then
+    (Ladder.atGen 0 false).stopped = false ∧ (Ladder.atGen 0 false).gen = (Ladder.atGen 0 true).gen + 1
+  else Ladder.atGen 0 false = Ladder.atGen 0 true
+is false
+Reject.lean:73:110: error: tactic 'decide' proved that the proposition
+  ¬if (fun x => true) () = (Ladder.atGen 0 true).bit then
+      (Ladder.atGen 1 false).stopped = false ∧ (Ladder.atGen 1 false).gen = (Ladder.atGen 0 true).gen + 1
+    else Ladder.atGen 1 false = Ladder.atGen 0 true
+is false
+Reject.lean:74:44: error: tactic 'decide' proved that the proposition
+  CutsAndRates.elapsed id 8 = 8
+is false
+Reject.lean:75:44: error: tactic 'decide' proved that the proposition
+  CutsAndRates.elapsed id 4 = 9
+is false
+Reject.lean:76:55: error: tactic 'decide' proved that the proposition
+  CutsAndRates.elapsed (fun x => 0) 4 = 10
+is false
+Reject.lean:77:82: error: tactic 'decide' proved that the proposition
+  RCC.localView { publicBit := true, hiddenInternal := true, hiddenExternal := false } ≠
+    RCC.localView { publicBit := true, hiddenInternal := false, hiddenExternal := true }
+is false
+Reject.lean:78:104: error: tactic 'decide' proved that the proposition
+  { publicBit := true, hiddenInternal := true, hiddenExternal := false }.hiddenExternal =
+    { publicBit := true, hiddenInternal := false, hiddenExternal := true }.hiddenExternal
+is false
+Reject.lean:79:95: error: tactic 'decide' proved that the proposition
+  (Ladder.plant id id 2 4 2).time (Ladder.atGen 4 false) (Ladder.atGen 4 true) = 3
+is false
+Reject.lean:80:105: error: tactic 'decide' proved that the proposition
+  (Ladder.plant id (fun x => 0) 2 4 2).time (Ladder.atGen 4 false) (Ladder.atGen 4 true) = 7
+is false
+Reject.lean:81:99: error: tactic 'decide' proved that the proposition
+  SandboxBridge.timeout 2 3 (Horizon.view (DecisionSignal.showAfter 3 true) 3) = false
+is false
+Reject.lean:82:98: error: tactic 'decide' proved that the proposition
+  SandboxBridge.certified 3 (Horizon.view (DecisionSignal.showAfter 3 true) 3) = true
+is false
+Reject.lean:83:98: error: tactic 'decide' proved that the proposition
+  SandboxBridge.certified 4 (Horizon.view (DecisionSignal.showAfter 3 true) 4) = true
+is false
+Reject.lean:84:100: error: tactic 'decide' proved that the proposition
+  SandboxBridge.certified 4 (Horizon.view (DecisionSignal.showAfter 3 false) 4) = false
+is false
+Reject.lean:85:63: error: tactic 'decide' proved that the proposition
+  DecisionSignal.showAfter 3 true 2 = some false
+is false
+Reject.lean:86:58: error: tactic 'decide' proved that the proposition
+  DecisionSignal.showAfter 3 false 3 = none
+is false
+Reject.lean:87:66: error: tactic 'decide' proved that the proposition
+  PromiseGap.delayed 17 16 ≠ PromiseGap.emptyLog 16
+is false
+Reject.lean:88:66: error: tactic 'decide' proved that the proposition
+  PromiseGap.delayed 17 17 = PromiseGap.emptyLog 17
+is false
+Reject.lean:89:59: error: tactic 'decide' proved that the proposition
+  VirtualRail.permit 2 (some false) 2 = true
+is false
+Reject.lean:90:51: error: tactic 'decide' proved that the proposition
+  VirtualRail.permit 0 none 2 = true
+is false
+Reject.lean:91:58: error: tactic 'decide' proved that the proposition
+  VirtualRail.permit 1 (some true) 2 = true
+is false
+Reject.lean:92:60: error: tactic 'decide' proved that the proposition
+  VirtualRail.permit 1 (some false) 2 = false
+is false
+Reject.lean:93:57: error: tactic 'decide' proved that the proposition
+  VirtualRail.paid { queued := true, settle := 3, lag := 0, transit := 0, stop := 2, tail := 1 } = true
+is false
+Reject.lean:94:58: error: tactic 'decide' proved that the proposition
+  VirtualRail.paid { queued := true, settle := 2, lag := 0, transit := 0, stop := 2, tail := 1 } = false
+is false
+Reject.lean:95:58: error: tactic 'decide' proved that the proposition
+  VirtualRail.send { queued := false, settle := 1, lag := 1, transit := 1, stop := 2, tail := 1 } = true
+is false
+Reject.lean:96:61: error: tactic 'decide' proved that the proposition
+  VirtualRail.retries { queued := false, settle := 1, lag := 0, transit := 1, stop := 2, tail := 0 } = true
+is false
+Reject.lean:97:62: error: tactic 'decide' proved that the proposition
+  VirtualRail.retries { queued := false, settle := 1, lag := 0, transit := 1, stop := 2, tail := 1 } = false
+is false
+Reject.lean:98:63: error: tactic 'decide' proved that the proposition
+  VirtualRail.effectCount TwinLab.unreported = 2
+is false
+Reject.lean:99:74: error: tactic 'decide' proved that the proposition
+  TwinLab.obeys TwinLab.blackout TwinLab.unreported = false
+is false
+Reject.lean:100:79: error: tactic 'decide' proved that the proposition
+  VirtualRail.accepts TwinLab.blackout TwinLab.unreported = true
+is false
+Reject.lean:101:96: error: tactic 'decide' proved that the proposition
+  TwinLab.monitorOK TwinLab.blackout (VirtualRail.extra TwinLab.blackout) = false
+is false
+Reject.lean:102:97: error: tactic 'decide' proved that the proposition
+  VirtualRail.accepts TwinLab.blackout (VirtualRail.extra TwinLab.blackout) = true
+is false
+Reject.lean:103:91: error: tactic 'decide' proved that the proposition
+  TwinLab.obeys TwinLab.blackout (VirtualRail.extra TwinLab.blackout) = true
+is false
+Reject.lean:104:81: error: tactic 'decide' proved that the proposition
+  VirtualRail.effectCount (VirtualRail.extra TwinLab.blackout) = 1
+is false
+Reject.lean:105:51: error: tactic 'decide' proved that the proposition
+  accepts [narrow, broad] 1000 = true
+is false
+Reject.lean:106:43: error: tactic 'decide' proved that the proposition
+  accepts [narrow] 1 = false
+is false
+Reject.lean:107:42: error: tactic 'decide' proved that the proposition
+  accepts [broad] 1 = false
+is false
+Reject.lean:108:46: error: tactic 'decide' proved that the proposition
+  accepts [late, noisy] 4 = true
+is false
+Reject.lean:109:47: error: tactic 'decide' proved that the proposition
+  accepts [late, noisy] 5 = false
+is false
+Reject.lean:110:55: error: tactic 'decide' proved that the proposition
+  accepts [late, distinctLevel] 3 = false
+is false
+Reject.lean:111:52: error: tactic 'decide' proved that the proposition
+  depth late noisy = depth noisy late
+is false
+Reject.lean:112:44: error: tactic 'decide' proved that the proposition
+  mask late distinctLevel = 2
+is false
+Reject.lean:113:45: error: tactic 'decide' proved that the proposition
+  accepts [late, slow] 5 = true
+is false
+Reject.lean:114:46: error: tactic 'decide' proved that the proposition
+  accepts [late, slow] 6 = false
+is false
+Reject.lean:115:49: error: tactic 'decide' proved that the proposition
+  appendOK [narrow] broad 9 = true
+is false
+Reject.lean:116:61: error: tactic 'decide' proved that the proposition
+  decideAt [narrow, broad] 0 [some 1] = some true
+is false
+Reject.lean:117:62: error: tactic 'decide' proved that the proposition
+  decideAt [narrow, broad] 0 [some 1] = some false
+is false
+Reject.lean:118:55: error: tactic 'decide' proved that the proposition
+  decideAt [narrow] 0 [some 1] = some true
+is false
+Reject.lean:119:55: error: tactic 'decide' proved that the proposition
+  decideAt [broad] 0 [some 1] = some false
+is false
+Reject.lean:120:66: error: tactic 'decide' proved that the proposition
+  VersionChain.fires [narrow, broad] 0 [some 1] = true
+is false
+Reject.lean:121:54: error: tactic 'decide' proved that the proposition
+  (VersionChain.waiting.state 3).paid = 1
+is false
+Reject.lean:122:66: error: tactic 'decide' proved that the proposition
+  depth SegmentRule.refresh SegmentRule.refresh = 1
+is false
+Reject.lean:123:57: error: tactic 'decide' proved that the proposition
+  ScopeCut.bound (LongCycle.cycles 10) = 441
+is false
+Reject.lean:124:42: error: tactic 'decide' proved that the proposition
+  LongCycle.left 10 109 ≠ 0
+is false
+Reject.lean:125:44: error: tactic 'decide' proved that the proposition
+  LongCycle.right 10 109 ≠ 10
+is false
+Reject.lean:126:44: error: tactic 'decide' proved that the proposition
+  LongCycle.right 10 108 = 10
+is false
+Reject.lean:127:77: error: tactic 'decide' proved that the proposition
+  LimitLab.outcome Restart.done SplitPlant.healthy false 1 ≤ 1
+is false
+Reject.lean:128:40: error: tactic 'decide' proved that the proposition
+  accepts [late] 2 = true
+is false
+Reject.lean:129:45: error: tactic 'decide' proved that the proposition
+  ReadCut.cost { drain := 2, lag := 1, a := 1, b := 1, e := 1 } = 6
+is false
+Reject.lean:130:119: error: tactic 'decide' proved that the proposition
+  ReadCut.redo { drain := 2, lag := 1, a := 1, b := 1, e := 1 }
+      [some false, some false, some false, some true, some false, none, some true] =
+    true
+is false
+Reject.lean:131:121: error: tactic 'decide' proved that the proposition
+  ReadCut.redo { drain := 2, lag := 1, a := 1, b := 1, e := 1 }
+      [some false, some false, some false, some true, some false, none, some false] =
+    false
+is false
+Reject.lean:132:87: error: tactic 'decide' proved that the proposition
+  (Interface.afterGap true).journal ≠ (Interface.afterGap false).journal
+is false
+Reject.lean:133:81: error: tactic 'decide' proved that the proposition
+  (Interface.afterGap true).paid = (Interface.afterGap false).paid
+is false
+Reject.lean:134:52: error: tactic 'decide' proved that the proposition
+  (Interface.sample.state 1).paid = 1
+is false
+Reject.lean:135:52: error: tactic 'decide' proved that the proposition
+  (Interface.sample.state 2).paid = 0
+is false
+Reject.lean:136:52: error: tactic 'decide' proved that the proposition
+  (Restart.draining.state 1).paid = 0
+is false
+Reject.lean:137:55: error: tactic 'decide' proved that the proposition
+  (SplitLab.demo.state 2).journal = true
+is false
+Reject.lean:138:126: error: tactic 'decide' proved that the proposition
+  (SplitPlant.execute Restart.done SplitPlant.healthy SplitPlant.silent (SplitLab.classify 103 1 103)).paid = 1
+is false
+Reject.lean:139:126: error: tactic 'decide' proved that the proposition
+  (SplitPlant.execute Restart.done SplitPlant.healthy SplitPlant.silent (SplitLab.classify 100 1 103)).paid = 2
+is false
+Reject.lean:140:55: error: tactic 'decide' proved that the proposition
+  Meter.sense 101 (some 101) = some true
+is false
+Reject.lean:141:56: error: tactic 'decide' proved that the proposition
+  Meter.sense 101 (some 102) = some false
+is false
+Reject.lean:142:59: error: tactic 'decide' proved that the proposition
+  Calibrated.adjust 1 100 (some 99) = some 1
+is false
+Reject.lean:143:60: error: tactic 'decide' proved that the proposition
+  Calibrated.adjust 1 100 (some 102) = some 2
+is false
+Reject.lean:144:133: error: tactic 'decide' proved that the proposition
+  Interface.loose Restart.pending
+      (let __src := SplitPlant.healthy;
+      { finishOld := false, permission := __src.permission, reply := __src.reply, journalAfter := __src.journalAfter })
+      SplitPlant.silent SplitPlant.zeroWord =
+    1
+is false
+Reject.lean:145:126: error: tactic 'decide' proved that the proposition
+  (SplitPlant.execute SplitPlant.empty Interface.delayed SplitPlant.silent SplitPlant.zeroWord).pending = false
+is false
+Reject.lean:146:119: error: tactic 'decide' proved that the proposition
+  (SplitPlant.execute SplitPlant.empty Interface.delayed SplitPlant.silent SplitPlant.zeroWord).paid = 1
+is false
+Reject.lean:147:53: error: tactic 'decide' proved that the proposition
+  Interrogate.spot (some 12) 11 = true
+is false
+Reject.lean:148:54: error: tactic 'decide' proved that the proposition
+  Interrogate.spot (some 12) 12 = false
+is false
+Reject.lean:149:64: error: tactic 'decide' proved that the proposition
+  (applyOnce (torn true false) ()).effects () = 1
+is false
+Reject.lean:150:64: error: tactic 'decide' proved that the proposition
+  (applyOnce (torn false true) ()).effects () = 1
+is false
+Reject.lean:151:63: error: tactic 'decide' proved that the proposition
+  (applyOnce (torn true true) ()).effects () = 2
+is false
+Reject.lean:152:65: error: tactic 'decide' proved that the proposition
+  (applyOnce (torn false false) ()).effects () = 0
+is false
+Reject.lean:153:67: error: tactic 'decide' proved that the proposition
+  (applyOnce retired ()).effects () = 2
+is false
+Reject.lean:154:42: error: tactic 'decide' proved that the proposition
+  Repair.paid Phase.lost ≠ Repair.paid Phase.flying
+is false
+Reject.lean:155:50: error: tactic 'decide' proved that the proposition
+  eventual Phase.lost = eventual Phase.flying
+is false
+Reject.lean:156:53: error: tactic 'decide' proved that the proposition
+  eventual Phase.applied ≠ eventual Phase.flying
+is false
+Reject.lean:157:45: error: tactic 'decide' proved that the proposition
+  Repair.paid Phase.applied = Repair.paid Phase.flying
+is false
+Reject.lean:158:56: error: tactic 'decide' proved that the proposition
+  (RecoveryLab.run 0 5).effects false = 5
+is false
+Reject.lean:159:56: error: tactic 'decide' proved that the proposition
+  (RecoveryLab.run 3 5).effects false = 1
+is false
+Reject.lean:160:55: error: tactic 'decide' proved that the proposition
+  (RecoveryLab.run 0 5).effects true = 1
+is false
+Reject.lean:161:75: error: tactic 'decide' proved that the proposition
+  Mobile.size (Tagged.surviving [0, 1, 2, 3] [[[0]]] [[[1]]]) = 3
+is false
+Reject.lean:162:75: error: tactic 'decide' proved that the proposition
+  Mobile.size (Tagged.surviving [0, 1, 2, 3] [[[0]]] [[[0]]]) = 2
+is false
+Reject.lean:163:74: error: tactic 'decide' proved that the proposition
+  (applyOnce (applyOnce (initial Unit) ()) ()).effects () = 2
+is false
+Reject.lean:164:100: error: tactic 'decide' proved that the proposition
+  (applyOnce (initial Unit) ()).effects () + (applyOnce (initial Unit) ()).effects () = 1
+is false
+Reject.lean:165:46: error: tactic 'decide' proved that the proposition
+  check oldTicket repriced = true
+is false
+Reject.lean:166:49: error: tactic 'decide' proved that the proposition
+  delay 1 oldTicket oldTicket = true
+is false
+Reject.lean:167:44: error: tactic 'decide' proved that the proposition
+  delay 1 oldTicket now = false
+is false
+Reject.lean:168:43: error: tactic 'decide' proved that the proposition
+  delay 2 oldTicket now = true
+is false
+Reject.lean:169:42: error: tactic 'decide' proved that the proposition
+  check oldTicket gone = true
+is false
+Reject.lean:170:43: error: tactic 'decide' proved that the proposition
+  common oldTicket gone = true
+is false
+Reject.lean:171:48: error: tactic 'decide' proved that the proposition
+  common oldTicket repriced = false
+is false
+Reject.lean:172:36: error: tactic 'decide' proved that the proposition
+  check gone now = true
+is false
+Reject.lean:173:54: error: tactic 'decide' proved that the proposition
+  check gone { stopped := false, atId := fun x => free } = true
+is false
+Reject.lean:174:54: error: tactic 'decide' proved that the proposition
+  check gone { stopped := true, atId := fun x => spent } = true
+is false
+Reject.lean:175:54: error: tactic 'decide' proved that the proposition
+  check { stopped := true, atId := fun x => spent } gone = true
+is false
+Reject.lean:176:78: error: tactic 'decide' proved that the proposition
+  check { stopped := true, atId := fun x => free } { stopped := true, atId := fun x => spent } = false
+is false
+Reject.lean:177:71: error: tactic 'decide' proved that the proposition
+  (Merge.combine Merge.left Merge.right).atId true = due 2
+is false
+Reject.lean:178:71: error: tactic 'decide' proved that the proposition
+  (Merge.combine Merge.left Merge.right).atId false = free
+is false
+Reject.lean:179:30: error: tactic 'decide' proved that the proposition
+  words 2 3 = 250
+is false
+Reject.lean:180:30: error: tactic 'decide' proved that the proposition
+  words 2 3 = 188
+is false
+Reject.lean:181:38: error: tactic 'decide' proved that the proposition
+  Conservative.bits 3 = 8
+is false
+Reject.lean:182:40: error: tactic 'decide' proved that the proposition
+  Conservative.bits 3 = 189
+is false
+Reject.lean:183:51: error: tactic 'decide' proved that the proposition
+  save 2 oldTicket = save 2 repriced
+is false
+Reject.lean:184:73: error: tactic 'decide' proved that the proposition
+  Conservative.code oldTicket ≠ Conservative.code repriced
+is false
+Reject.lean:185:69: error: tactic 'decide' proved that the proposition
+  Conservative.code oldTicket = Conservative.code gone
+is false
+Reject.lean:186:48: error: tactic 'decide' proved that the proposition
+  check oldTicket oldTicket = false
+is false
+Reject.lean:187:41: error: tactic 'decide' proved that the proposition
+  check now oldTicket = true
+is false
+Reject.lean:188:47: error: tactic 'decide' proved that the proposition
+  check repriced oldTicket = false
+is false
+Reject.lean:189:48: error: tactic 'decide' proved that the proposition
+  Mobile.allow 0 1 [[0], [1]] = true
+is false
+Reject.lean:190:47: error: tactic 'decide' proved that the proposition
+  Mobile.allow 0 1 [[1, 0]] = false
+is false
+Reject.lean:191:48: error: tactic 'decide' proved that the proposition
+  Mobile.allow 0 1 [[0, 0, 0]] = true
+is false
+Reject.lean:192:47: error: tactic 'decide' proved that the proposition
+  Mobile.allow 1 1 yesRows = false
+is false
+Reject.lean:193:45: error: tactic 'decide' proved that the proposition
+  Mobile.allow 1 1 noRows = true
+is false
+Reject.lean:194:41: error: tactic 'decide' proved that the proposition
+  view yesRows ≠ view noRows
+is false
+Reject.lean:195:57: error: tactic 'decide' proved that the proposition
+  Turnover.grant 1 1 [[[0, 1], [2, 3]]] = false
+is false
+Reject.lean:196:58: error: tactic 'decide' proved that the proposition
+  Turnover.grant 1 1 [[[0, 1]], [[2, 3]]] = true
+is false
+Reject.lean:197:69: error: tactic 'decide' proved that the proposition
+  HiddenChanges.permit 1 1 2 [[0, 1], [2, 3], [0, 1]] = false
+is false
+Reject.lean:198:68: error: tactic 'decide' proved that the proposition
+  HiddenChanges.permit 1 1 3 [[0, 1], [2, 3], [0, 1]] = true
+is false
+Reject.lean:199:68: error: tactic 'decide' proved that the proposition
+  HiddenChanges.permit 1 1 2 [[0, 1], [0, 1], [2, 3]] = true
+is false
+Reject.lean:200:62: error: tactic 'decide' proved that the proposition
+  HiddenChanges.permit 1 1 1 [[0], [2], [3]] = true
+is false
+Reject.lean:201:65: error: tactic 'decide' proved that the proposition
+  HiddenChanges.permit 1 1 3 [[0, 1, 2], [], []] = false
+is false
+Reject.lean:202:56: error: tactic 'decide' proved that the proposition
+  HiddenChanges.permit 0 0 1 [[], []] = true
+is false
+Reject.lean:203:52: error: tactic 'decide' proved that the proposition
+  OnlineWindow.deadline 12 4 + 2 = 16
+is false
+Reject.lean:204:52: error: tactic 'decide' proved that the proposition
+  OnlineWindow.deadline 12 4 + 2 = 18
+is false
+Reject.lean:205:75: error: tactic 'decide' proved that the proposition
+  OnlineWindow.passes 0 1 (fun x x => true) 0 [[0], [1]] = true
+is false
+Reject.lean:206:74: error: tactic 'decide' proved that the proposition
+  OnlineWindow.passes 0 1 (fun x x => false) 0 [[0, 1]] = true
+is false
+Reject.lean:207:59: error: tactic 'decide' proved that the proposition
+  Sink.emitted (Sink.veto { published := 0, pending := 1, staged := 0, retired := false }) 0 = 0
+is false
+Reject.lean:208:59: error: tactic 'decide' proved that the proposition
+  Sink.emitted (Sink.veto { published := 0, pending := 0, staged := 2, retired := false }) 1 ≠ 0
+is false
+Reject.lean:209:53: error: tactic 'decide' proved that the proposition
+  QuorumLab.decision 4 4 1 1 2 1 = false
+is false
+Reject.lean:210:52: error: tactic 'decide' proved that the proposition
+  QuorumLab.decision 4 4 1 1 2 2 = true
+is false
+Reject.lean:211:52: error: tactic 'decide' proved that the proposition
+  QuorumLab.decision 4 3 1 1 2 1 = true
+is false
+Reject.lean:212:52: error: tactic 'decide' proved that the proposition
+  QuorumLab.decision 3 4 1 1 2 1 = true
+is false
+Reject.lean:213:52: error: tactic 'decide' proved that the proposition
+  QuorumLab.decision 1 0 0 0 0 0 = true
+is false
+Reject.lean:214:52: error: tactic 'decide' proved that the proposition
+  QuorumLab.decision 0 1 0 0 0 0 = true
+is false
+Reject.lean:215:46: error: tactic 'decide' proved that the proposition
+  QuorumLab.pass 1 15 0 0 = false
+is false
+Reject.lean:216:45: error: tactic 'decide' proved that the proposition
+  QuorumLab.pass 0 15 0 0 = true
+is false
+Reject.lean:217:46: error: tactic 'decide' proved that the proposition
+  QuorumLab.pass 2 14 1 1 = false
+is false
+Reject.lean:218:45: error: tactic 'decide' proved that the proposition
+  QuorumLab.pass 1 14 1 1 = true
+is false
+Reject.lean:219:48: error: tactic 'decide' proved that the proposition
+  Incumbent.change 0 1 2 0 1 = true
+is false
+Reject.lean:220:49: error: tactic 'decide' proved that the proposition
+  Incumbent.change 1 1 2 0 1 = false
+is false
+Reject.lean:221:48: error: tactic 'decide' proved that the proposition
+  Incumbent.change 0 1 4 0 0 = true
+is false
+Reject.lean:222:49: error: tactic 'decide' proved that the proposition
+  Incumbent.change 2 1 4 0 0 = false
+is false
+Reject.lean:223:49: error: tactic 'decide' proved that the proposition
+  Incumbent.change 0 1 0 0 0 = false
+is false
+Reject.lean:224:62: error: tactic 'decide' proved that the proposition
+  Incumbent.station 0 1 = Incumbent.station 1 1
+is false
+Reject.lean:225:62: error: tactic 'decide' proved that the proposition
+  Incumbent.station 0 1 ≠ Incumbent.station 2 1
+is false
+Reject.lean:226:40: error: tactic 'decide' proved that the proposition
+  Retention.price 0 1 1 = 1
+is false
+Reject.lean:227:51: error: tactic 'decide' proved that the proposition
+  FaultCuts.loss (Carousel.risk 2) = 1
+is false
+Reject.lean:228:40: error: tactic 'decide' proved that the proposition
+  Mobile.size [0, 1, 1, 2] = 4
+is false
