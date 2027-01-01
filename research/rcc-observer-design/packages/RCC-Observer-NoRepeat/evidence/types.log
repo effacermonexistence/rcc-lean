@@ -1,0 +1,42 @@
+Panel.privatePair {n : Nat} (g : 3 ≤ n) (i j : Fin n) (hi : 2 * ↑i < n) (hj : 2 * ↑j < n) (ne : i ≠ j) :
+  ∃ x y,
+    x.fst ≠ y.fst ∧
+      (Panel.channel n).read i x = (Panel.channel n).read i y ∧ (Panel.channel n).read j x ≠ (Panel.channel n).read j y
+Panel.minimumWithoutCopies (b h : Nat) :
+  let d := 2 * b + h + 1;
+  ∃ s,
+    s.Nodup ∧
+      s.length = 2 * d ∧
+        Panel.noCopies s ∧
+          (∀ (m : Nat), ReadGame.can (Panel.channel (4 * d)) s b h m ↔ 3 * b + h + 2 ≤ m) ∧
+            ∀ (t : List (Fin (4 * d))), ReadGame.fixed (Panel.channel (4 * d)) t b h → 2 * d ≤ t.length
+Panel.Small.signal (i : Panel.Small.Seat) (d : Bool) (a : Panel.Small.Phase) (t : Fin 12) :
+  (Panel.channel 12).read (Panel.Small.site i) (Panel.Small.pulse d a) t = decide (↑t % 3 = Panel.Small.arrive i d a)
+Panel.Small.paired (i : Panel.Small.Seat) (a : Panel.Small.Phase) :
+  (Panel.channel 12).read (Panel.Small.site i) (Panel.Small.pulse true a) =
+    (Panel.channel 12).read (Panel.Small.site i) (Panel.Small.pulse false (Panel.Small.matchAt i a))
+Panel.Small.bridge (i j k : Panel.Small.Seat) :
+  i ≠ j →
+    i ≠ k →
+      j ≠ k →
+        ∀ (a b : Panel.Small.Phase),
+          a = b ∨
+            Panel.Small.matchAt i a = Panel.Small.matchAt j b ∨
+              Panel.Small.matchAt i a = Panel.Small.matchAt k b ∨
+                Panel.Small.matchAt j a = Panel.Small.matchAt i b ∨
+                  Panel.Small.matchAt j a = Panel.Small.matchAt k b ∨
+                    Panel.Small.matchAt k a = Panel.Small.matchAt i b ∨
+                      Panel.Small.matchAt k a = Panel.Small.matchAt j b
+Panel.Small.common {A : Type} {u : Panel.World 12 → A} {i : Panel.Small.Seat} (h : Panel.Small.extract u i)
+  (a : Panel.Small.Phase) : u (Panel.Small.pulse true a) = u (Panel.Small.pulse false (Panel.Small.matchAt i a))
+Panel.Small.constant {A : Type} {u : Panel.World 12 → A} (i j k : Panel.Small.Seat) (ij : i ≠ j) (ik : i ≠ k)
+  (jk : j ≠ k) (f : Panel.Small.extract u i) (g : Panel.Small.extract u j) (h : Panel.Small.extract u k)
+  (a b : Panel.Small.Phase) : u (Panel.Small.pulse true a) = u (Panel.Small.pulse true b)
+Panel.Small.blocked {A : Type} {u : Panel.World 12 → A} (i j k : Panel.Small.Seat) (ij : i ≠ j) (ik : i ≠ k)
+  (jk : j ≠ k) (f : Panel.Small.extract u i) (g : Panel.Small.extract u j) (h : Panel.Small.extract u k)
+  (pick : A → Panel.Small.Seat) (decode : A → Arrow.Trains.Frame 12 → Bool) :
+  ¬∀ (x : Panel.World 12), decode (u x) ((Panel.channel 12).read (Panel.Small.site (pick (u x))) x) = x.fst
+Panel.Small.six :
+  Panel.Small.menu = [4, 5, 2, 3, 0, 1] ∧
+    Panel.Small.menu.Nodup ∧
+      Panel.noCopies Panel.Small.menu ∧ ∀ (m : Nat), ReadGame.can (Panel.channel 12) Panel.Small.menu 1 0 m ↔ 5 ≤ m

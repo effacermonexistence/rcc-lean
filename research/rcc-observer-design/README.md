@@ -3,6 +3,18 @@
 **RCC · Designing collective decisions under faults**  
 Ben Bae · Lua (AI collaborator) · Omar AGI
 
+## Read first · prior-art correction
+
+**The number $3b+2$ and its basic lower-bound argument are not new.** Maharjan and Watson (FSTTCS 2022, Lemma 2 and Observation 3) already obtain this value with repeatable queries. The [updated reduction and citation](packages/RCC-Observer-NoRepeat/README.md) supersedes the earlier priority discussion. The remaining candidate is the sharp guarantee for a *single-use* inventory under a same-answer agreement constraint, and its realization with no duplicate tests. Historical priority is unresolved.
+
+On a 12-cell ring with six installed sites and one possible lie, five reads are exact. Yet no common first statistic independently extractable at three of those sites, followed by one clean chosen site, suffices even without lies. The standard fixed-repetition implementation cannot just be assumed. [Obstruction](packages/RCC-Observer-NoRepeat/proof/NoRepeat.lean#L70) · [Full-record non-replication for all budgets](packages/RCC-Observer-NoRepeat/proof/NoCopies.lean#L48)
+
+[한국어 · 독창성 재판정](packages/RCC-Observer-NoRepeat/REPORT.ko.md) · [Extended Lean archive](archives/RCC-Observer-NoRepeat.zip?raw=true) · [SHA-256](archives/RCC-Observer-NoRepeat.zip.sha256) · [Replay](recorded/RCC-Observer-NoRepeat.replay.txt)
+
+The extended bundle has **316** statements: all 307 design statements plus 9, not 307 + 316. The separate finite twins study adds 5. The original packages below remain byte-identical.
+
+## Design paper and lab
+
 [한국어 보고서](packages/RCC-Observer-Design/REPORT.ko.md) · [English paper](packages/RCC-Observer-Design/README.md) · [Mathematical reductions](packages/RCC-Observer-Design/REDUCTIONS.md) · [Download ZIP](archives/RCC-Observer-Design.zip?raw=true) · [SHA-256](archives/RCC-Observer-Design.zip.sha256)
 
 ## A twelve-sensor example
@@ -26,7 +38,7 @@ For nonempty co-propagating trains on a synchronized, stable ring with circumfer
 - **Arbitrarily large gaps.** For every $k\ge2$ some ring has a panel of $k(2b+h+1)$ sites, all indispensable in advance, still with the same adaptive cost. [Construction](packages/RCC-Observer-Design/proof/DesignLaw.lean#L14)
 - **Beyond the ring.** An upper bound under limited agreement within each answer and an exact lower obstruction for binary decisions. [Policy](packages/RCC-Observer-Design/proof/Policy.lean#L126) · [Sharpness](packages/RCC-Observer-Design/proof/Fork.lean#L43) · [Failure without structure](packages/RCC-Observer-Design/proof/Limits.lean#L44)
 
-These are conditional statements. Static feasibility reduces to error correction, the geometry to covering residue classes, and the general problem to adaptive class determination. Priority for the sharp bound and its realization is unresolved.
+These are conditional statements. Static feasibility reduces to error correction, the geometry to covering residue classes, and the general problem to adaptive class determination. See the corrected scope above for the repeatable-query reduction.
 
 ## Reproduction
 

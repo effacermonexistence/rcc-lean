@@ -1,0 +1,325 @@
+# Addendum index · 9 additions, 307 inherited
+
+[New types](evidence/types.log) · [Full dependencies](evidence/axioms.log) · [Rebuild](VERIFY.md)
+
+## New
+
+- [Panel.privatePair](proof/NoCopies.lean#L15) · propext, Classical.choice, Quot.sound
+- [Panel.minimumWithoutCopies](proof/NoCopies.lean#L48) · propext, Classical.choice, Quot.sound
+- [Panel.Small.signal](proof/NoRepeat.lean#L14) · propext, Classical.choice, Quot.sound
+- [Panel.Small.paired](proof/NoRepeat.lean#L25) · propext, Classical.choice, Quot.sound
+- [Panel.Small.bridge](proof/NoRepeat.lean#L37) · propext, Quot.sound
+- [Panel.Small.common](proof/NoRepeat.lean#L48) · propext, Classical.choice, Quot.sound
+- [Panel.Small.constant](proof/NoRepeat.lean#L53) · propext, Classical.choice, Quot.sound
+- [Panel.Small.blocked](proof/NoRepeat.lean#L70) · propext, Classical.choice, Quot.sound
+- [Panel.Small.six](proof/NoRepeat.lean#L94) · propext, Classical.choice, Quot.sound
+
+## Inherited
+
+- [RCC.noUniformGuarantee](proof/RCCBoundary.lean#L22) · none
+- [RCC.someTaskCannotBeGuaranteed](proof/RCCBoundary.lean#L38) · propext, Classical.choice, Quot.sound
+- [RCC.exactCriterion](proof/RCCBoundary.lean#L53) · propext, Classical.choice, Quot.sound
+- [RCC.partialAccessCanStillBeExact](proof/RCCBoundary.lean#L98) · none
+- [RCC.hiddenTargetCannotBeGuaranteed](proof/RCCBoundary.lean#L107) · none
+- [AtlasMind.DLCA.row_balance](proof/Mind.lean#L15) · propext, Quot.sound
+- [AtlasMind.DLCA.threshold](proof/Mind.lean#L24) · propext, Classical.choice, Quot.sound
+- [AtlasMind.DLCA.critical](proof/Mind.lean#L54) · propext, Quot.sound
+- [AtlasMind.DLCA.supercritical](proof/Mind.lean#L63) · propext, Quot.sound
+- [AtlasMind.DLCA.common_factor](proof/Mind.lean#L72) · propext, Quot.sound
+- [AtlasMind.DLCA.row_bound](proof/Mind.lean#L101) · propext, Quot.sound
+- [AtlasMind.DLCA.iterate_bound](proof/Mind.lean#L112) · propext, Quot.sound
+- [AtlasMind.DLCA.transient](proof/Mind.lean#L127) · propext, Classical.choice, Quot.sound
+- [AtlasMind.DLCA.decaying_direction](proof/Mind.lean#L138) · propext, Quot.sound
+- [AtlasMind.ISEI.suffix_eq](proof/Mind.lean#L172) · none
+- [AtlasMind.ISEI.necessary](proof/Mind.lean#L180) · none
+- [AtlasMind.ISEI.reboot_iff](proof/Mind.lean#L189) · none
+- [AtlasMind.ISEI.reboot_local_iff](proof/Mind.lean#L200) · propext
+- [AtlasMind.ISEI.additive_collision](proof/Mind.lean#L211) · none
+- [AtlasMind.ISEI.insufficient_present](proof/Mind.lean#L219) · none
+- [AtlasMind.ISEI.fixed_anchor_fails](proof/Mind.lean#L230) · none
+- [AtlasMind.Talek.unit_phase](proof/Mind.lean#L245) · none
+- [AtlasMind.Talek.envelope](proof/Mind.lean#L250) · propext
+- [AtlasMind.Talek.fixed_count_decay](proof/Mind.lean#L259) · propext
+- [AtlasMind.Talek.copies_sum](proof/Mind.lean#L267) · propext
+- [AtlasMind.Talek.union_sum](proof/Mind.lean#L275) · propext
+- [AtlasMind.Talek.same_count](proof/Mind.lean#L284) · propext, Quot.sound
+- [AtlasMind.Talek.synchronized_mass](proof/Mind.lean#L288) · propext
+- [AtlasMind.Talek.unbounded](proof/Mind.lean#L293) · propext, Quot.sound
+- [AtlasMind.Talek.cancellation](proof/Mind.lean#L299) · propext
+- [AtlasMind.Talek.arbitrary_divergence](proof/Mind.lean#L306) · propext, Quot.sound
+- [AtlasCosmos.retains_trans](proof/Cosmos.lean#L13) · none
+- [AtlasCosmos.joint_retains](proof/Cosmos.lean#L19) · none
+- [AtlasCosmos.least_joint](proof/Cosmos.lean#L23) · none
+- [AtlasCosmos.same_view](proof/Cosmos.lean#L31) · none
+- [AtlasCosmos.hypothesis_criterion](proof/Cosmos.lean#L38) · propext, Classical.choice, Quot.sound
+- [AtlasCosmos.coexists_not_fused](proof/Cosmos.lean#L60) · none
+- [AtlasCosmos.joint_blind_spot](proof/Cosmos.lean#L72) · none
+- [AtlasCosmos.richer_frame_not_minimal](proof/Cosmos.lean#L77) · none
+- [AtlasCosmos.agreement_readable](proof/Cosmos.lean#L85) · none
+- [AtlasCosmos.no_binary_joint](proof/Cosmos.lean#L89) · propext
+- [AtlasCosmos.two_updates_iff](proof/Cosmos.lean#L115) · none
+- [AtlasCosmos.compatibility_forces_separation](proof/Cosmos.lean#L127) · none
+- [AtlasCosmos.full_reset_freezes_samples](proof/Cosmos.lean#L143) · none
+- [AtlasCosmos.no_two_cycle_under_erasure](proof/Cosmos.lean#L150) · none
+- [AtlasCosmos.driven_after_full_reset](proof/Cosmos.lean#L162) · none
+- [AtlasCosmos.open_closed_mismatch](proof/Cosmos.lean#L184) · none
+- [AtlasCosmos.no_automatic_reignition](proof/Cosmos.lean#L187) · none
+- [AtlasCosmos.reignition_without_sample_motion](proof/Cosmos.lean#L191) · none
+- [AtlasCosmos.purpose_not_necessarily_minimal](proof/Cosmos.lean#L198) · none
+- [AtlasCosmos.gap_balance](proof/Cosmos.lean#L227) · propext, Quot.sound
+- [AtlasCosmos.row_balance](proof/Cosmos.lean#L239) · propext, Quot.sound
+- [AtlasCosmos.spread_balance](proof/Cosmos.lean#L248) · propext, Quot.sound
+- [AtlasCosmos.gap_zero_iff](proof/Cosmos.lean#L257) · propext, Classical.choice, Quot.sound
+- [AtlasCosmos.row_zero_iff](proof/Cosmos.lean#L261) · propext, Classical.choice, Quot.sound
+- [AtlasCosmos.spread_zero_iff](proof/Cosmos.lean#L267) · propext, Classical.choice, Quot.sound
+- [AtlasCosmos.quadratic_floor](proof/Cosmos.lean#L284) · propext, Classical.choice, Quot.sound
+- [AtlasCosmos.complexity_order](proof/Cosmos.lean#L290) · propext, Classical.choice, Quot.sound
+- [AtlasCosmos.equal_totals_distinct_complexity](proof/Cosmos.lean#L299) · none
+- [AtlasCosmos.pair_cancel](proof/Cosmos.lean#L313) · propext, Quot.sound
+- [AtlasCosmos.pair_growth](proof/Cosmos.lean#L321) · propext, Quot.sound
+- [AtlasCosmos.growth_without_amplification](proof/Cosmos.lean#L329) · propext, Quot.sound
+- [Nine.RCC.cutoffIff](proof/HorizonR.lean#L13) · propext, Classical.choice, Quot.sound
+- [Nine.RCC.recurringIff](proof/HorizonR.lean#L34) · propext, Classical.choice, Quot.sound
+- [Nine.RCC.finiteMax](proof/HorizonR.lean#L58) · propext, Quot.sound
+- [Nine.RCC.countable](proof/HorizonR.lean#L69) · propext, Classical.choice, Quot.sound
+- [Nine.RCC.pairwise](proof/HorizonR.lean#L94) · propext, Classical.choice, Quot.sound
+- [Nine.RCC.actual](proof/HorizonR.lean#L110) · propext, Quot.sound
+- [Nine.RCC.everyTick](proof/HorizonR.lean#L123) · propext, Quot.sound
+- [Nine.RCC.splitBoundary](proof/HorizonR.lean#L130) · propext, Classical.choice, Quot.sound
+- [Nine.ISEI.block](proof/Rhythm.lean#L7) · propext, Quot.sound
+- [Nine.ISEI.periodic](proof/Rhythm.lean#L20) · propext
+- [Nine.ISEI.fill](proof/Rhythm.lean#L24) · propext, Quot.sound
+- [Nine.ISEI.shrink](proof/Rhythm.lean#L44) · propext, Quot.sound
+- [Nine.ISEI.fineWilf](proof/Rhythm.lean#L68) · propext, Quot.sound
+- [Nine.ISEI.reconstruct](proof/Rhythm.lean#L90) · propext, Quot.sound
+- [Nine.ISEI.repeatRhythm](proof/Rhythm.lean#L99) · propext
+- [Nine.ISEI.short](proof/Rhythm.lean#L102) · propext, Quot.sound
+- [Nine.ISEI.sameIdle](proof/Rhythm.lean#L112) · none
+- [Nine.ISEI.challenge](proof/Rhythm.lean#L124) · none
+- [Nine.Sep.translate](proof/Separation.lean#L6) · none
+- [Nine.Sep.cycles](proof/Separation.lean#L11) · propext
+- [Nine.Sep.modulo](proof/Separation.lean#L17) · propext
+- [Nine.Sep.shiftedNe](proof/Separation.lean#L23) · propext, Quot.sound
+- [Nine.Sep.sym](proof/Separation.lean#L43) · propext
+- [Nine.Sep.join](proof/Separation.lean#L48) · propext
+- [Nine.Sep.mono](proof/Separation.lean#L56) · propext
+- [Nine.Sep.charge](proof/Separation.lean#L62) · propext
+- [Nine.Sep.clean](proof/Separation.lean#L65) · propext, Quot.sound
+- [Nine.Sep.double](proof/Separation.lean#L73) · propext, Quot.sound
+- [Nine.Sep.triple](proof/Separation.lean#L86) · propext, Classical.choice, Quot.sound
+- [Nine.Sep.rotate](proof/Separation.lean#L99) · propext, Classical.choice, Quot.sound
+- [Nine.Sep.pairBlocks](proof/Separation.lean#L133) · propext, Classical.choice, Quot.sound
+- [Nine.Sep.threeResidues](proof/ThreeBlocks.lean#L6) · propext, Classical.choice, Quot.sound
+- [Nine.Sep.tripleBlocks](proof/ThreeBlocks.lean#L24) · propext, Classical.choice, Quot.sound
+- [Nine.Sep.kBlocks](proof/ThreeBlocks.lean#L77) · propext, Classical.choice, Quot.sound
+- [Nine.Sep.separate](proof/ThreeBlocks.lean#L92) · propext, Classical.choice, Quot.sound
+- [Nine.Sep.budget](proof/RepairCode.lean#L14) · propext, Quot.sound
+- [Nine.Sep.patch](proof/RepairCode.lean#L27) · propext, Quot.sound
+- [Nine.Sep.overlapIff](proof/RepairCode.lean#L45) · propext, Quot.sound
+- [Nine.Sep.periodicPulse](proof/RepairCode.lean#L87) · propext
+- [Nine.Sep.periodicFlat](proof/RepairCode.lean#L90) · none
+- [Nine.Sep.before](proof/RepairCode.lean#L92) · propext, Quot.sound
+- [Nine.Sep.countPulse](proof/RepairCode.lean#L99) · propext, Quot.sound
+- [Nine.Sep.noisyLength](proof/RepairCode.lean#L119) · propext, Classical.choice, Quot.sound
+- [Nine.Bridge.shortBound](proof/AtlasBridge.lean#L7) · propext, Quot.sound
+- [Nine.Bridge.edgeAgreement](proof/AtlasBridge.lean#L17) · propext, Classical.choice, Quot.sound
+- [Nine.Bridge.prefixZero](proof/AtlasBridge.lean#L43) · propext, Quot.sound
+- [Nine.Bridge.cleanLength](proof/AtlasBridge.lean#L50) · propext, Classical.choice, Quot.sound
+- [Nine.Bridge.locality](proof/AtlasBridge.lean#L84) · propext, Quot.sound
+- [Nine.Bridge.decoderIff](proof/AtlasBridge.lean#L96) · propext, Classical.choice, Quot.sound
+- [Nine.Bridge.exactWindow](proof/AtlasBridge.lean#L112) · propext, Classical.choice, Quot.sound
+- [Nine.Bridge.noUniform](proof/AtlasBridge.lean#L123) · propext, Quot.sound
+- [Nine.TDR.least](proof/Renewal.lean#L6) · propext, Classical.choice, Quot.sound
+- [Nine.TDR.optimize](proof/Renewal.lean#L19) · propext, Classical.choice, Quot.sound
+- [Nine.TDR.shift](proof/Renewal.lean#L34) · none
+- [Nine.TDR.add](proof/Renewal.lean#L40) · none
+- [Nine.TDR.countdown](proof/Renewal.lean#L46) · propext, Classical.choice, Quot.sound
+- [Nine.TDR.recurrenceIff](proof/Renewal.lean#L60) · propext, Classical.choice, Quot.sound
+- [Nine.TDR.positive](proof/Renewal.lean#L88) · propext, Classical.choice, Quot.sound
+- [Nine.TDR.wait](proof/Renewal.lean#L95) · propext, Quot.sound
+- [Nine.TDR.firstReturn](proof/Renewal.lean#L103) · propext, Quot.sound
+- [Nine.TDR.notUniform](proof/Renewal.lean#L115) · propext, Quot.sound
+- [Arrow.symmetric](proof/Circulation.lean#L25) · propext
+- [Arrow.neighbors](proof/Circulation.lean#L28) · propext, Classical.choice, Quot.sound
+- [Arrow.inv](proof/Circulation.lean#L31) · propext, Quot.sound
+- [Arrow.different](proof/Circulation.lean#L41) · propext, Classical.choice, Quot.sound
+- [Arrow.stepMod](proof/Circulation.lean#L45) · propext, Quot.sound
+- [Arrow.successor](proof/Circulation.lean#L51) · propext, Quot.sound
+- [Arrow.advance](proof/Circulation.lean#L58) · propext, Classical.choice, Quot.sound
+- [Arrow.ordered](proof/Circulation.lean#L93) · propext, Quot.sound
+- [Arrow.moves](proof/Circulation.lean#L108) · propext, Classical.choice, Quot.sound
+- [Arrow.orbit](proof/Circulation.lean#L128) · propext, Classical.choice, Quot.sound
+- [Arrow.repeats](proof/Circulation.lean#L139) · propext, Classical.choice, Quot.sound
+- [Arrow.nearby](proof/Birth.lean#L13) · propext, Classical.choice, Quot.sound
+- [Arrow.frontAdvance](proof/Birth.lean#L20) · propext, Classical.choice, Quot.sound
+- [Arrow.lone](proof/Birth.lean#L45) · propext, Classical.choice, Quot.sound
+- [Arrow.fade](proof/Birth.lean#L58) · propext, Classical.choice, Quot.sound
+- [Arrow.noTrigger](proof/Birth.lean#L64) · propext, Classical.choice, Quot.sound
+- [Arrow.seed](proof/Birth.lean#L80) · propext, Classical.choice, Quot.sound
+- [Arrow.combined](proof/Birth.lean#L96) · propext, Classical.choice, Quot.sound
+- [Arrow.visits](proof/Birth.lean#L100) · propext, Classical.choice, Quot.sound
+- [Arrow.interactionIff](proof/Birth.lean#L114) · propext, Classical.choice, Quot.sound
+- [Arrow.hot](proof/Sight.lean#L12) · propext
+- [Arrow.actual](proof/Sight.lean#L17) · propext, Classical.choice, Quot.sound
+- [Arrow.atOrigin](proof/Sight.lean#L24) · propext
+- [Arrow.traces](proof/Sight.lean#L34) · propext, Classical.choice, Quot.sound
+- [Arrow.blindSpot](proof/Sight.lean#L49) · propext, Classical.choice, Quot.sound
+- [Arrow.noOne](proof/Sight.lean#L59) · propext, Classical.choice, Quot.sound
+- [Arrow.uniquePhase](proof/Sight.lean#L67) · propext, Quot.sound
+- [Arrow.oneFire](proof/Sight.lean#L86) · propext, Classical.choice, Quot.sound
+- [Arrow.even](proof/Tape.lean#L10) · propext
+- [Arrow.odd](proof/Tape.lean#L12) · propext, Quot.sound
+- [Arrow.decompose](proof/Tape.lean#L16) · propext, Quot.sound
+- [Arrow.prefixCost](proof/Tape.lean#L29) · propext, Classical.choice, Quot.sound
+- [Arrow.window](proof/Tape.lean#L48) · propext, Classical.choice, Quot.sound
+- [Arrow.correctIff](proof/Tape.lean#L76) · propext, Classical.choice, Quot.sound
+- [Arrow.arith](proof/Spacing.lean#L23) · propext, Classical.choice, Quot.sound
+- [Arrow.joint](proof/Spacing.lean#L29) · propext, Classical.choice, Quot.sound
+- [Arrow.stepCases](proof/Spacing.lean#L37) · propext, Quot.sound
+- [Arrow.wrap](proof/Spacing.lean#L46) · propext, Quot.sound
+- [Arrow.hidden](proof/Spacing.lean#L56) · propext, Quot.sound
+- [Arrow.lower](proof/Spacing.lean#L75) · propext, Quot.sound
+- [Arrow.align](proof/Spacing.lean#L103) · propext, Quot.sound
+- [Arrow.tight](proof/Spacing.lean#L141) · propext, Classical.choice, Quot.sound
+- [Arrow.pairwise](proof/Deadline.lean#L16) · propext, Classical.choice, Quot.sound
+- [Arrow.threshold](proof/Deadline.lean#L35) · propext, Classical.choice, Quot.sound
+- [Arrow.deadlineIff](proof/Deadline.lean#L52) · propext, Classical.choice, Quot.sound
+- [Arrow.synced](proof/Deadline.lean#L69) · propext, Classical.choice, Quot.sound
+- [Arrow.errors](proof/Deadline.lean#L75) · propext, Quot.sound
+- [Arrow.oddErrors](proof/Deadline.lean#L80) · propext, Quot.sound
+- [Arrow.sensorBridge](proof/Deadline.lean#L89) · propext, Classical.choice, Quot.sound
+- [Arrow.dynamicsIff](proof/Deadline.lean#L110) · propext, Classical.choice, Quot.sound
+- [Arrow.splitBand](proof/Calibration.lean#L14) · propext, Quot.sound
+- [Arrow.leastCut](proof/Calibration.lean#L20) · propext, Classical.choice, Quot.sound
+- [Arrow.goodBill](proof/Calibration.lean#L38) · propext, Classical.choice, Quot.sound
+- [Arrow.collision](proof/Calibration.lean#L53) · propext, Classical.choice, Quot.sound
+- [Arrow.blindBand](proof/Calibration.lean#L73) · propext, Classical.choice, Quot.sound
+- [Arrow.robustIff](proof/Calibration.lean#L83) · propext, Classical.choice, Quot.sound
+- [Arrow.transfer](proof/Calibration.lean#L90) · propext, Classical.choice, Quot.sound
+- [Arrow.enoughRoom](proof/Design.lean#L9) · propext, Classical.choice, Quot.sound
+- [Arrow.feasible](proof/Design.lean#L16) · propext, Classical.choice, Quot.sound
+- [Arrow.maximum](proof/Design.lean#L20) · propext, Quot.sound
+- [Arrow.fastest](proof/Design.lean#L26) · propext, Classical.choice, Quot.sound
+- [Arrow.third](proof/Design.lean#L37) · propext, Classical.choice, Quot.sound
+- [Arrow.quarter](proof/Design.lean#L52) · propext, Classical.choice, Quot.sound
+- [Arrow.reversal](proof/Design.lean#L71) · propext, Classical.choice, Quot.sound
+- [Arrow.Trains.fires](proof/Trains.lean#L14) · none
+- [Arrow.Trains.advance](proof/Trains.lean#L21) · propext, Quot.sound
+- [Arrow.Trains.nextTime](proof/Trains.lean#L44) · propext, Quot.sound
+- [Arrow.Trains.prevTime](proof/Trains.lean#L50) · propext, Quot.sound
+- [Arrow.Trains.localRule](proof/Trains.lean#L56) · propext, Classical.choice, Quot.sound
+- [Arrow.Trains.propagates](proof/Trains.lean#L79) · propext, Classical.choice, Quot.sound
+- [Arrow.Trains.tap](proof/Trains.lean#L89) · propext, Classical.choice, Quot.sound
+- [Arrow.Trains.shifted](proof/Trains.lean#L97) · propext, Quot.sound
+- [Arrow.Trains.primitive](proof/Coalition.lean#L8) · propext, Classical.choice, Quot.sound
+- [Arrow.Trains.scale](proof/Coalition.lean#L37) · propext
+- [Arrow.Trains.regularPeriod](proof/Coalition.lean#L44) · propext
+- [Arrow.Trains.legalRegular](proof/Coalition.lean#L47) · propext, Quot.sound
+- [Arrow.Trains.projection](proof/Coalition.lean#L74) · propext, Classical.choice, Quot.sound
+- [Arrow.Trains.sound](proof/Coalition.lean#L89) · propext, Classical.choice, Quot.sound
+- [Arrow.Trains.everlasting](proof/Coalition.lean#L111) · propext, Classical.choice, Quot.sound
+- [Arrow.Trains.coalitionIff](proof/Coalition.lean#L128) · propext, Classical.choice, Quot.sound
+- [Arrow.Higher.located](proof/Higher.lean#L19) · none
+- [Arrow.Higher.allWork](proof/Higher.lean#L24) · propext, Classical.choice, Quot.sound
+- [Arrow.Higher.anyOmission](proof/Higher.lean#L33) · propext, Classical.choice, Quot.sound
+- [Arrow.Higher.irreducible](proof/Higher.lean#L50) · propext, Classical.choice, Quot.sound
+- [Arrow.Higher.distinct](proof/Higher.lean#L67) · propext, Classical.choice, Quot.sound
+- [Arrow.Higher.threeWay](proof/Higher.lean#L143) · propext, Classical.choice, Quot.sound
+- [Arrow.Higher.enclosed](proof/Orders.lean#L9) · propext, Quot.sound
+- [Arrow.Higher.force](proof/Orders.lean#L23) · propext, Quot.sound
+- [Arrow.Higher.erase](proof/Orders.lean#L51) · propext
+- [Arrow.Higher.arbitraryOrder](proof/Orders.lean#L88) · propext, Classical.choice, Quot.sound
+- [Arrow.Trains.hidden](proof/Distrust.lean#L16) · propext, Classical.choice, Quot.sound
+- [Arrow.Trains.maskLaw](proof/Distrust.lean#L27) · propext, Classical.choice, Quot.sound
+- [Arrow.Trains.resonant](proof/Distrust.lean#L60) · propext, Classical.choice, Quot.sound
+- [Arrow.Trains.priceOfSpeed](proof/Distrust.lean#L73) · propext, Classical.choice, Quot.sound
+- [Arrow.Trains.adjacent](proof/Distrust.lean#L80) · propext, Classical.choice, Quot.sound
+- [Arrow.Trains.determines](proof/Adaptive.lean#L8) · propext, Classical.choice, Quot.sound
+- [Arrow.Trains.discriminator](proof/Adaptive.lean#L26) · propext, Classical.choice, Quot.sound
+- [Arrow.Trains.adaptiveIff](proof/Adaptive.lean#L55) · propext, Classical.choice, Quot.sound
+- [Arrow.Trains.oneReadFails](proof/Adaptive.lean#L73) · propext, Classical.choice, Quot.sound
+- [Arrow.Trains.unboundedGap](proof/Adaptive.lean#L89) · propext, Classical.choice, Quot.sound
+- [Arrow.Trains.online](proof/Adaptive.lean#L102) · propext, Classical.choice, Quot.sound
+- [Arrow.Trains.possibleRotation](proof/Reset.lean#L16) · propext, Quot.sound
+- [Arrow.Trains.center](proof/Reset.lean#L22) · propext, Classical.choice, Quot.sound
+- [Arrow.Trains.resetTrap](proof/Reset.lean#L41) · propext, Classical.choice, Quot.sound
+- [Arrow.Trains.noSerial](proof/Reset.lean#L48) · propext, Classical.choice, Quot.sound
+- [Arrow.Trains.concurrent](proof/Reset.lean#L57) · propext, Classical.choice, Quot.sound
+- [Arrow.Drift.decision](proof/Drift.lean#L33) · propext, Classical.choice, Quot.sound
+- [Arrow.Drift.one](proof/Drift.lean#L48) · none
+- [Arrow.Drift.two](proof/Drift.lean#L53) · propext, Classical.choice, Quot.sound
+- [Arrow.Drift.badRegime](proof/Drift.lean#L65) · propext, Classical.choice, Quot.sound
+- [Arrow.Drift.requiresPair](proof/Drift.lean#L84) · propext, Classical.choice, Quot.sound
+- [Arrow.Drift.three](proof/Drift.lean#L92) · propext, Classical.choice, Quot.sound
+- [Arrow.Drift.trichotomy](proof/Drift.lean#L105) · propext, Classical.choice, Quot.sound
+- [Arrow.Drift.boundedEdge](proof/Thousand.lean#L21) · none
+- [Arrow.Drift.pairs](proof/Thousand.lean#L29) · none
+- [Arrow.Drift.needThree](proof/Thousand.lean#L31) · propext, Classical.choice, Quot.sound
+- [Arrow.Drift.cleanTwo](proof/Thousand.lean#L43) · propext, Classical.choice, Quot.sound
+- [ReadGame.triangle](proof/ReadGame.lean#L15) · propext, Quot.sound
+- [ReadGame.across](proof/ReadGame.lean#L25) · propext
+- [ReadGame.permutation](proof/ReadGame.lean#L31) · propext, Quot.sound
+- [ReadGame.lengthCap](proof/ReadGame.lean#L39) · propext, Quot.sound
+- [ReadGame.aligned](proof/ReadGame.lean#L44) · propext, Quot.sound
+- [ReadGame.noConfusion](proof/ReadGame.lean#L71) · propext, Classical.choice, Quot.sound
+- [ReadGame.necessity](proof/ReadGame.lean#L103) · propext, Classical.choice, Quot.sound
+- [ReadGame.single](proof/Policy.lean#L22) · propext, Classical.choice, Quot.sound
+- [ReadGame.pick](proof/Policy.lean#L40) · propext, Classical.choice, Quot.sound
+- [ReadGame.answer](proof/Policy.lean#L71) · propext, Quot.sound
+- [ReadGame.hole](proof/Policy.lean#L94) · propext, Quot.sound
+- [ReadGame.finish](proof/Policy.lean#L109) · propext, Classical.choice, Quot.sound
+- [ReadGame.budgetIff](proof/Policy.lean#L126) · propext, Classical.choice, Quot.sound
+- [ReadGame.lower](proof/Fork.lean#L12) · propext, Classical.choice, Quot.sound
+- [ReadGame.forkBound](proof/Fork.lean#L39) · propext, Classical.choice, Quot.sound
+- [ReadGame.sharp](proof/Fork.lean#L43) · propext, Classical.choice, Quot.sound
+- [Panel.injective](proof/RingRead.lean#L11) · propext, Classical.choice, Quot.sound
+- [Panel.noSlack](proof/RingRead.lean#L20) · propext, Classical.choice, Quot.sound
+- [Panel.ringFork](proof/RingRead.lean#L29) · propext, Classical.choice, Quot.sound
+- [Panel.frontier](proof/RingRead.lean#L53) · propext, Classical.choice, Quot.sound
+- [Panel.size](proof/Lift.lean#L12) · propext
+- [Panel.member](proof/Lift.lean#L17) · propext
+- [Panel.separate](proof/Lift.lean#L32) · propext
+- [Panel.cap](proof/Lift.lean#L43) · propext, Quot.sound
+- [Panel.double](proof/Lift.lean#L64) · propext, Quot.sound
+- [Panel.wide](proof/Lift.lean#L87) · propext, Quot.sound
+- [Panel.fourWitness](proof/Lift.lean#L97) · propext, Quot.sound
+- [Panel.contained](proof/Array.lean#L13) · propext, Quot.sound
+- [Panel.geometry](proof/Array.lean#L25) · propext, Classical.choice, Quot.sound
+- [Panel.rowWorks](proof/Array.lean#L44) · propext, Classical.choice, Quot.sound
+- [Panel.separation](proof/Array.lean#L78) · propext, Classical.choice, Quot.sound
+- [Panel.columnLaw](proof/Critical.lean#L7) · propext, Classical.choice, Quot.sound
+- [Panel.identify](proof/Critical.lean#L47) · propext, Quot.sound
+- [Panel.tightColumn](proof/Critical.lean#L57) · propext, Classical.choice, Quot.sound
+- [Panel.indispensable](proof/Critical.lean#L72) · propext, Classical.choice, Quot.sound
+- [Panel.design](proof/Critical.lean#L85) · propext, Classical.choice, Quot.sound
+- [Panel.forkSize](proof/Economy.lean#L8) · propext, Quot.sound
+- [Panel.insideLine](proof/Economy.lean#L28) · propext, Classical.choice, Quot.sound
+- [Panel.plain](proof/Economy.lean#L39) · propext, Classical.choice, Quot.sound
+- [Panel.nearPair](proof/Economy.lean#L57) · propext, Classical.choice, Quot.sound
+- [Panel.lineGap](proof/Economy.lean#L83) · propext, Classical.choice, Quot.sound
+- [Panel.finCap](proof/Economy.lean#L94) · propext, Classical.choice, Quot.sound
+- [Panel.economic](proof/Economy.lean#L113) · propext, Classical.choice, Quot.sound
+- [ReadGame.forget](proof/Static.lean#L15) · none
+- [ReadGame.readAll](proof/Static.lean#L23) · propext, Classical.choice, Quot.sound
+- [ReadGame.fixedIff](proof/Static.lean#L51) · propext, Classical.choice, Quot.sound
+- [ReadGame.availability](proof/Static.lean#L54) · propext, Classical.choice, Quot.sound
+- [ReadGame.restricted](proof/Static.lean#L62) · none
+- [Panel.weightPerm](proof/Residue.lean#L11) · propext, Quot.sound
+- [Panel.modDiff](proof/Residue.lean#L24) · propext, Quot.sound
+- [Panel.diffMod](proof/Residue.lean#L32) · propext, Quot.sound
+- [Panel.pressure](proof/Residue.lean#L40) · propext, Classical.choice, Quot.sound
+- [Panel.matchClass](proof/Residue.lean#L62) · propext, Classical.choice, Quot.sound
+- [Panel.residueIff](proof/Residue.lean#L90) · propext, Classical.choice, Quot.sound
+- [Panel.uniqueHeavy](proof/Ceiling.lean#L7) · propext, Classical.choice, Quot.sound
+- [Panel.bound](proof/Ceiling.lean#L25) · propext, Quot.sound
+- [Panel.assigned](proof/Ceiling.lean#L47) · propext, Quot.sound
+- [Panel.ceiling](proof/Ceiling.lean#L64) · propext, Classical.choice, Quot.sound
+- [Panel.joint](proof/DesignLaw.lean#L7) · propext, Classical.choice, Quot.sound
+- [Panel.fixedGap](proof/DesignLaw.lean#L14) · propext, Classical.choice, Quot.sound
+- [Panel.liftBasis](proof/DesignLaw.lean#L28) · propext
+- [Panel.smallBasis](proof/DesignLaw.lean#L37) · propext, Quot.sound
+- [Panel.medium](proof/DesignLaw.lean#L50) · propext, Quot.sound
+- [Panel.example240](proof/DesignLaw.lean#L55) · propext, Classical.choice, Quot.sound
+- [Limits.everyBit](proof/Limits.lean#L12) · propext, Quot.sound
+- [Limits.noConstant](proof/Limits.lean#L44) · propext, Classical.choice, Quot.sound
+- [Limits.plainIff](proof/Limits.lean#L72) · propext, Classical.choice, Quot.sound
