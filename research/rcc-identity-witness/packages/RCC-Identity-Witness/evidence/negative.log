@@ -1,0 +1,42 @@
+Reject.lean:3:48: error: tactic 'decide' proved that the proposition
+  bitLab 2 1 (initial 2 1) = true
+is false
+Reject.lean:4:58: error: tactic 'decide' proved that the proposition
+  bitLab 2 1 (List.drop 1 (initial 2 1)) = false
+is false
+Reject.lean:5:46: error: tactic 'decide' proved that the proposition
+  triLab 2 1 (seeds 2 1) = true
+is false
+Reject.lean:6:56: error: tactic 'decide' proved that the proposition
+  triLab 2 1 (List.drop 1 (seeds 2 1)) = false
+is false
+Reject.lean:7:46: error: tactic 'decide' proved that the proposition
+  newLab 2 1 (seeds 2 1) = true
+is false
+Reject.lean:8:56: error: tactic 'decide' proved that the proposition
+  newLab 2 1 (List.drop 1 (seeds 2 1)) = false
+is false
+Reject.lean:9:65: error: tactic 'decide' proved that the proposition
+  Shadow.answer 0 ([0], true) = some true
+is false
+Reject.lean:10:61: error: tactic 'decide' proved that the proposition
+  Shadow.answer 1 ([0], false) = none
+is false
+Reject.lean:11:65: error: tactic 'decide' proved that the proposition
+  Shadow.twoReads 0 1 ([0], true) = false
+is false
+Reject.lean:12:99: error: tactic 'decide' proved that the proposition
+  Shadow.tag ⋯ ([0], true) ≠ Shadow.tag ⋯ ([0], false)
+is false
+Reject.lean:13:66: error: tactic 'decide' proved that the proposition
+  (Mutation.update ([1], true) 0).snd = true
+is false
+Reject.lean:14:57: error: tactic 'decide' proved that the proposition
+  Identity.mark true = Identity.mark false
+is false
+Reject.lean:15:32: error: tactic 'decide' proved that the proposition
+  (2 + 1) * 2 ^ 2 = 2 * 2 ^ 3
+is false
+Reject.lean:16:110: error: tactic 'decide' proved that the proposition
+  TwoReply.test 0 (TwoReply.World.active [] (some 0)) ≠ TwoReply.test 0 (TwoReply.World.active [] none)
+is false

@@ -1,0 +1,215 @@
+IW.weaken {W Q O A : Type} {g : IW.Lab W Q O A} {d : Nat} {C D : IW.Cell W} (incl : ∀ (w : W), C w → D w)
+  (ok : IW.can g d D) : IW.can g d C
+IW.zero {W Q O A : Type} (g : IW.Lab W Q O A) (C : IW.Cell W) : IW.can g 0 C ↔ ∃ a, ∀ (w : W), C w → g.ok w a
+IW.split {W Q O A : Type} (g : IW.Lab W Q O A) (d : Nat) (C : IW.Cell W) :
+  IW.can g (d + 1) C ↔ ∃ q, IW.live g C q ∧ ∀ (z : O), IW.can g d (IW.post g C q z)
+IW.leafExact {W Q O A : Type} [Nonempty A] (g : IW.Lab W Q O A) (target : W → A)
+  (matchLaw : ∀ (w : W) (a : A), g.ok w a ↔ a = target w) : IW.small g 0 2
+IW.leafActions {W Q O : Type} {h : Nat} (g : IW.Lab W Q O (Fin h)) : IW.small g 0 h
+IW.slotParts {r h : Nat} (hr : 0 < r) (q : Fin r) (j : Fin h) :
+  IW.headQ hr (IW.slot q j) = q ∧ IW.tailQ hr (IW.slot q j) = j
+IW.rebuild {r h : Nat} (hr : 0 < r) (i : Fin (h * r)) : IW.slot (IW.headQ hr i) (IW.tailQ hr i) = i
+IW.perQuery {W O A : Type} {r d n : Nat} {g : IW.Lab W (Fin r) O A} (hn : 0 < n) (sub : IW.small g d n) {C : IW.Cell W}
+  (bad : ¬IW.can g (d + 1) C) (q : Fin r) :
+  ∃ f,
+    (∀ (i : Fin n), C (f i)) ∧
+      ∀ (D : IW.Cell W), (∀ (i : Fin n), D (f i)) → IW.live g D q → (∀ (z : O), IW.can g d (IW.post g D q z)) → False
+IW.iterate {W O A : Type} {r h : Nat} {g : IW.Lab W (Fin r) O A} (hr : 0 < r) (hh : 0 < h) {offset : Nat}
+  (base : IW.small g offset h) (d : Nat) : IW.small g (offset + d) (h * r ^ d)
+IW.upper {W O A : Type} {r h : Nat} {g : IW.Lab W (Fin r) O A} (hr : 0 < r) (hh : 0 < h) (base : IW.small g 0 h)
+  (d : Nat) : IW.small g d (h * r ^ d)
+IW.Shadow.blanks {Q T A : Type} [DecidableEq Q] (b : IW.Shadow.Task T A) (q : Q) (C : IW.Cell (IW.Shadow.State Q T))
+  (d : Nat) (full : IW.Shadow.allAt C (d + 1)) : IW.Shadow.allAt (IW.post (IW.Shadow.lab Q b) C q none) d
+IW.Shadow.impossible {Q T A : Type} [DecidableEq Q] (b : IW.Shadow.Task T A) (d : Nat)
+  (C : IW.Cell (IW.Shadow.State Q T)) (full : IW.Shadow.allAt C d) : ¬IW.can (IW.Shadow.lab Q b) d C
+IW.Shadow.known {Q T A : Type} [DecidableEq Q] [Nonempty Q] (b : IW.Shadow.Task T A) (d : Nat)
+  (C : IW.Cell (IW.Shadow.State Q T)) (t : T) (same : ∀ (x : IW.Shadow.State Q T), C x → x.snd = t) :
+  IW.can (IW.Shadow.lab Q b) d C
+IW.Shadow.absent {Q T A : Type} [DecidableEq Q] [Nonempty Q] (b : IW.Shadow.Task T A) (d : Nat)
+  (C : IW.Cell (IW.Shadow.State Q T)) (lev : ∀ (x : IW.Shadow.State Q T), C x → IW.Shadow.level d x) (xs : List Q)
+  (t : T) (len : xs.length = d) (missing : ¬C (xs, t)) : IW.can (IW.Shadow.lab Q b) d C
+IW.Shadow.missingIff {Q T A : Type} [DecidableEq Q] [Nonempty Q] (b : IW.Shadow.Task T A) (d : Nat)
+  (C : IW.Cell (IW.Shadow.State Q T)) (lev : ∀ (x : IW.Shadow.State Q T), C x → IW.Shadow.level d x) :
+  IW.can (IW.Shadow.lab Q b) d C ↔ ¬IW.Shadow.allAt C d
+IW.Shadow.enumerate {T : Type} {r h : Nat} (hr : 0 < r) (labels : Fin h → T)
+  (inj : ∀ (i j : Fin h), labels i = labels j → i = j) (onto : ∀ (t : T), ∃ i, labels i = t) (d : Nat) :
+  ∃ e, IW.Shadow.Counts d e
+IW.Shadow.lower {T A : Type} {r h : Nat} (hr : 0 < r) (b : IW.Shadow.Task T A) (d : Nat)
+  {e : Fin (h * r ^ d) → IW.Shadow.State (Fin r) T} (ct : IW.Shadow.Counts d e) {m : Nat}
+  (s : IW.small (IW.Shadow.lab (Fin r) b) d m) : h * r ^ d ≤ m
+IW.Shadow.boolCount {r : Nat} (hr : 0 < r) (d : Nat) : ∃ e, IW.Shadow.Counts d e
+IW.Shadow.sharpBinary {r : Nat} (hr : 0 < r) (d : Nat) :
+  IW.small (IW.Shadow.lab (Fin r) IW.Shadow.binary) d (2 * r ^ d) ∧
+    ∀ (m : Nat), IW.small (IW.Shadow.lab (Fin r) IW.Shadow.binary) d m → 2 * r ^ d ≤ m
+IW.Shadow.sharpActions {r h : Nat} (hr : 0 < r) (hh : 2 ≤ h) (d : Nat) :
+  IW.small (IW.Shadow.lab (Fin r) (IW.Shadow.forbidden h hh)) d (h * r ^ d) ∧
+    ∀ (m : Nat), IW.small (IW.Shadow.lab (Fin r) (IW.Shadow.forbidden h hh)) d m → h * r ^ d ≤ m
+IW.Binary.oneIff {W : Type} {r : Nat} {g : IW.Lab W (Fin r) Bool Bool} {t : W → Bool} (l : IW.Binary.Law g t)
+  (C : IW.Cell W) : IW.can g 1 C ↔ ∃ q p, ∀ (w : W), C w → ∀ (z : Bool), IW.Binary.reply g w q z → p z = t w
+IW.Binary.collision {W : Type} {r : Nat} {g : IW.Lab W (Fin r) Bool Bool} {t : W → Bool} (l : IW.Binary.Law g t)
+  {C : IW.Cell W} (bad : ¬IW.can g 1 C) (q : Fin r) :
+  ∃ x y z, C x ∧ C y ∧ IW.Binary.reply g x q z ∧ IW.Binary.reply g y q z ∧ t x ≠ t y
+IW.Binary.forced (p : Bool → Bool) (z v : Bool) (n : p z ≠ p v) (u : Bool) : p u = IW.Binary.orient (p z) z u
+IW.Binary.one {W : Type} {r : Nat} {g : IW.Lab W (Fin r) Bool Bool} {t : W → Bool} (hr : 0 < r)
+  (l : IW.Binary.Law g t) : IW.small g 1 (r + 1)
+IW.Binary.upperBits {W : Type} {r : Nat} {g : IW.Lab W (Fin r) Bool Bool} {t : W → Bool} (hr : 0 < r)
+  (l : IW.Binary.Law g t) (d : Nat) : IW.small g (d + 1) ((r + 1) * r ^ d)
+IW.TwoReply.law (r : Nat) : IW.Binary.Law (IW.TwoReply.sys r) IW.TwoReply.value
+IW.TwoReply.bad {r : Nat} (d : Nat) (C : IW.Cell (IW.TwoReply.World r)) (full : IW.TwoReply.covers C d) :
+  ¬IW.can (IW.TwoReply.sys r) (d + 1) C
+IW.TwoReply.publicWorks {r : Nat} (hr : 0 < r) (d : Nat) (C : IW.Cell (IW.TwoReply.World r))
+  (only : ∀ (w : IW.TwoReply.World r), C w → ∃ t, w = IW.TwoReply.World.publicBit t) :
+  IW.can (IW.TwoReply.sys r) (d + 1) C
+IW.TwoReply.recover {r : Nat} (hr : 0 < r) (d : Nat) (C : IW.Cell (IW.TwoReply.World r))
+  (sub : ∀ (w : IW.TwoReply.World r), C w → IW.TwoReply.cohort r d w) (xs : List (Fin r)) (len : xs.length = d)
+  (t : IW.TwoReply.Mark r) (miss : ¬C (IW.TwoReply.World.active xs t)) : IW.can (IW.TwoReply.sys r) (d + 1) C
+IW.TwoReply.classify {r : Nat} (hr : 0 < r) (d : Nat) (C : IW.Cell (IW.TwoReply.World r))
+  (sub : ∀ (w : IW.TwoReply.World r), C w → IW.TwoReply.cohort r d w) :
+  IW.can (IW.TwoReply.sys r) (d + 1) C ↔ ¬IW.TwoReply.covers C d
+IW.TwoReply.tagBij (r : Nat) :
+  (∀ (i j : Fin (r + 1)), IW.TwoReply.tag i = IW.TwoReply.tag j → i = j) ∧
+    ∀ (t : IW.TwoReply.Mark r), ∃ i, IW.TwoReply.tag i = t
+IW.TwoReply.sharp {r : Nat} (hr : 0 < r) (d : Nat) :
+  IW.small (IW.TwoReply.sys r) (d + 1) ((r + 1) * r ^ d) ∧
+    ∀ (m : Nat), IW.small (IW.TwoReply.sys r) (d + 1) m → (r + 1) * r ^ d ≤ m
+IW.perCell {W Q O A E V K : Type} (g : IW.Lab W Q O A) (d : Nat) (start : E → IW.Cell W) (cue : E → W → V)
+  (code : V → K) : IW.route g d start cue code ↔ ∀ (e : E) (k : K), IW.can g d fun w => start e w ∧ code (cue e w) = k
+IW.reduction {W Q O A E V K : Type} {g : IW.Lab W Q O A} {d N : Nat} (width : IW.small g d N) (start : E → IW.Cell W)
+  (cue : E → W → V) (code : V → K) : IW.route g d start cue code ↔ IW.avoids g d start cue code N
+IW.Shadow.represent {A E V K : Type} {r : Nat} {T : Type} (hr : 0 < r) (d : Nat) (b : IW.Shadow.Task T A)
+  (edge : E → IW.Shadow.State (Fin r) T → V) (code : V → K) :
+  IW.route (IW.Shadow.lab (Fin r) b) d (fun x => IW.Shadow.level d) edge code ↔
+    ∀ (e : E) (k : K), ¬∀ (x : IW.Shadow.State (Fin r) T), IW.Shadow.level d x → code (edge e x) = k
+IW.Shadow.universal {A E V K : Type} {r : Nat} {T : Type} {h : Nat} (hr : 0 < r) (d : Nat) (b : IW.Shadow.Task T A)
+  (hh : 0 < h) {table : Fin (h * r ^ d) → IW.Shadow.State (Fin r) T} (ct : IW.Shadow.Counts d table)
+  (edges : E → Fin (h * r ^ d) → V) :
+  ∃ cue,
+    ∀ (code : V → K), IW.route (IW.Shadow.lab (Fin r) b) d (fun x => IW.Shadow.level d) cue code ↔ IW.proper edges code
+IW.Shadow.binaryRepresentation {E V K : Type} {r : Nat} (hr : 0 < r) (d : Nat) (edges : E → Fin (2 * r ^ d) → V) :
+  ∃ cue,
+    ∀ (code : V → K),
+      IW.route (IW.Shadow.lab (Fin r) IW.Shadow.binary) d (fun x => IW.Shadow.level d) cue code ↔ IW.proper edges code
+IW.TwoReply.represent {E V K : Type} {r : Nat} (hr : 0 < r) (d : Nat) (edge : E → IW.TwoReply.World r → V)
+  (code : V → K) :
+  IW.route (IW.TwoReply.sys r) (d + 1) (fun x => IW.TwoReply.cohort r d) edge code ↔
+    ∀ (e : E) (k : K),
+      ¬∀ (xs : List (Fin r)),
+          xs.length = d → ∀ (t : IW.TwoReply.Mark r), code (edge e (IW.TwoReply.World.active xs t)) = k
+IW.TwoReply.bitRepresentation {E V K : Type} {r : Nat} (hr : 0 < r) (d : Nat) (edges : E → Fin ((r + 1) * r ^ d) → V) :
+  ∃ cue,
+    ∀ (code : V → K),
+      IW.route (IW.TwoReply.sys r) (d + 1) (fun x => IW.TwoReply.cohort r d) cue code ↔ IW.proper edges code
+IW.Identity.interiorIff {S I H : Type} [Nonempty H] (step : S → I → S) (read : S → AtlasMind.ISEI.Profile)
+  (hyp : S → H) :
+  (∃ f, RCC.UniformlyCorrect (IW.Identity.behavior step read) hyp f) ↔
+    ∀ (x y : S),
+      (∀ (u : List I), read (AtlasMind.ISEI.replay step x u) = read (AtlasMind.ISEI.replay step y u)) → hyp x = hyp y
+IW.Identity.sameBehavior {S I : Type} (step : S → I → S) (read : S → AtlasMind.ISEI.Profile) (x : S) (b : Bool) :
+  IW.Identity.behavior (IW.Identity.double step) (IW.Identity.surface read) (x, b) = IW.Identity.behavior step read x
+IW.Identity.hiddenLabel {S I : Type} (step : S → I → S) (read : S → AtlasMind.ISEI.Profile) (x : S) :
+  ¬∃ f, RCC.UniformlyCorrect (IW.Identity.behavior (IW.Identity.double step) (IW.Identity.surface read)) Prod.snd f
+IW.Identity.rebootWithoutLabel {S I : Type} (step : S → I → S) (read : S → AtlasMind.ISEI.Profile) :
+  AtlasMind.ISEI.restored (IW.Identity.double step) (IW.Identity.surface read) Prod.fst fun x => (x, false)
+IW.Identity.constantIff {S I : Type} (step : S → I → S) (read : S → AtlasMind.ISEI.Profile) (base : S) :
+  (∃ r, AtlasMind.ISEI.restored step read (fun x => ()) r) ↔
+    ∀ (x : S), IW.Identity.behavior step read x = IW.Identity.behavior step read base
+IW.Identity.endPair {S I W Q O : Type} (step : S → I → S) (read : S → AtlasMind.ISEI.Profile) (orig : W → S)
+  (edge : W → Q → O → W → Prop) [Nonempty S] : IW.small (IW.Identity.restoreLab step read orig edge) 0 2
+IW.Identity.identityAudit {S I W O : Type} {r : Nat} (hr : 0 < r) (d : Nat) [Nonempty S] (step : S → I → S)
+  (read : S → AtlasMind.ISEI.Profile) (orig : W → S) (edge : W → Fin r → O → W → Prop) :
+  IW.small (IW.Identity.restoreLab step read orig edge) d (2 * r ^ d)
+IW.Identity.faithful (x y : Bool) :
+  IW.Identity.behavior IW.Identity.still IW.Identity.mark x =
+      IW.Identity.behavior IW.Identity.still IW.Identity.mark y ↔
+    x = y
+IW.Identity.sameDecision {W Q O : Type} {g : IW.Lab W Q O Bool} (orig : W → Bool)
+  (fixed : ∀ (w : W) (a : Bool), g.ok w a ↔ a = orig w) :
+  IW.Identity.restoreLab IW.Identity.still IW.Identity.mark orig g.step = g
+IW.Identity.sharpProfiles {r : Nat} (hr : 0 < r) (d : Nat) :
+  let g := IW.Shadow.lab (Fin r) IW.Shadow.binary;
+  let test := IW.Identity.restoreLab IW.Identity.still IW.Identity.mark Prod.snd g.step;
+  IW.small test d (2 * r ^ d) ∧ ∀ (m : Nat), IW.small test d m → 2 * r ^ d ≤ m
+IW.Identity.sharpProfilesBit {r : Nat} (hr : 0 < r) (d : Nat) :
+  let g := IW.TwoReply.sys r;
+  let test := IW.Identity.restoreLab IW.Identity.still IW.Identity.mark IW.TwoReply.value g.step;
+  IW.small test (d + 1) ((r + 1) * r ^ d) ∧ ∀ (m : Nat), IW.small test (d + 1) m → (r + 1) * r ^ d ≤ m
+IW.Shadow.bitPersists {r : Nat} (x : IW.Shadow.Witness r) (q : Fin r) (z : Option Bool) (y : IW.Shadow.Witness r)
+  (e : (IW.Shadow.lab (Fin r) IW.Shadow.binary).step x q z y) : y.snd = x.snd
+IW.Shadow.noTime {r : Nat} (hr : 0 < r) (d n : Nat) (C : IW.Cell (IW.Shadow.Witness r)) (full : IW.Shadow.allAt C d) :
+  ¬IW.can (IW.Shadow.lab (Fin r) IW.Shadow.binary) n C
+IW.Shadow.tagIndependent {r : Nat} (hr : 2 ≤ r) (xs : List (Fin r)) :
+  IW.Shadow.tag hr (xs, false) = IW.Shadow.tag hr (xs, true)
+IW.Shadow.addressHelps {r : Nat} (hr : 2 ≤ r) (d : Nat) :
+  IW.route (IW.Shadow.lab (Fin r) IW.Shadow.binary) (d + 1) (fun x => IW.Shadow.level (d + 1))
+    (fun x => IW.Shadow.tag hr) id
+IW.Shadow.separateCopies {r : Nat} (a b : Fin r) (diff : a ≠ b) (xs : List (Fin r)) (v : Bool) (pos : 0 < xs.length) :
+  IW.Shadow.twoReads a b (xs, v) = v
+IW.Shadow.gap {r : Nat} (hr : 2 ≤ r) (d : Nat) :
+  (∃ f, ∀ (x : IW.Shadow.Witness r), IW.Shadow.level (d + 1) x → (f fun q => IW.Shadow.answer q x) = x.snd) ∧
+    ∀ (n : Nat), ¬IW.can (IW.Shadow.lab (Fin r) IW.Shadow.binary) n (IW.Shadow.level (d + 1))
+IW.Mutation.lost {r : Nat} (a b : Fin r) (ne : a ≠ b) :
+  (IW.Mutation.sys r).step ([a], true) b true ([], false) ∧ (IW.Mutation.sys r).step ([a], false) b true ([], false)
+IW.Mutation.failAll {r : Nat} (d : Nat) (C : IW.Cell (IW.Shadow.Witness r)) (full : IW.Shadow.allAt C d) :
+  ¬IW.can (IW.Mutation.sys r) d C
+IW.Mutation.falsePreserved {r : Nat} (hr : 0 < r) (d : Nat) (C : IW.Cell (IW.Shadow.Witness r))
+  (f : ∀ (w : IW.Shadow.Witness r), C w → w.snd = false) : IW.can (IW.Mutation.sys r) d C
+IW.Mutation.dropOne {r : Nat} (hr : 0 < r) (d : Nat) (C : IW.Cell (IW.Shadow.Witness r))
+  (sub : ∀ (w : IW.Shadow.Witness r), C w → IW.Shadow.level d w) (xs : List (Fin r)) (len : xs.length = d) (b : Bool)
+  (miss : ¬C (xs, b)) : IW.can (IW.Mutation.sys r) d C
+IW.Mutation.changedSharp {r : Nat} (hr : 0 < r) (d : Nat) :
+  IW.small (IW.Mutation.sys r) d (2 * r ^ d) ∧ ∀ (m : Nat), IW.small (IW.Mutation.sys r) d m → 2 * r ^ d ≤ m
+IW.Mutation.strictPrice {r : Nat} (hr : 2 ≤ r) (d : Nat) : (r + 1) * r ^ d < 2 * r ^ (d + 1)
+IW.Census.reads {Q O : Type} {d : Nat} (p : IW.Plan Q O Bool d) (x : IW.Census.Example Q O) :
+  IW.succeeds (IW.Census.reader Q O) p x ↔ IW.Census.eval p x.fst = x.snd
+IW.Census.sameWidth (Q O : Type) (d m : Nat) : IW.Census.helly Q O d m ↔ IW.small (IW.Census.reader Q O) d m
+IW.Census.pull {X Q O : Type} {g : IW.Lab X Q O Bool} {d m : Nat} (v : X → IW.Census.Example Q O)
+  (agrees : ∀ (p : IW.Plan Q O Bool d) (x : X), IW.succeeds g p x ↔ IW.succeeds (IW.Census.reader Q O) p (v x))
+  (h : IW.Census.helly Q O d m) : IW.small g d m
+IW.Census.simulate {X Q O : Type} (next : X → Q → X) (emit : X → Q → O) (t : X → Bool)
+  (fixed : ∀ (x : X) (q : Q), t (next x q) = t x) {d : Nat} (p : IW.Plan Q O Bool d) (x : X) :
+  IW.succeeds { step := fun x q z y => z = emit x q ∧ y = next x q, ok := fun x a => a = t x } p x ↔
+    IW.succeeds (IW.Census.reader Q O) p (IW.Census.record next emit t x)
+IW.Census.sharpTwo {r : Nat} (hr : 0 < r) (d : Nat) :
+  IW.Census.helly (Fin r) Bool (d + 1) ((r + 1) * r ^ d) ∧
+    ∀ (m : Nat), IW.Census.helly (Fin r) Bool (d + 1) m → (r + 1) * r ^ d ≤ m
+IW.Census.sharpThree {r : Nat} (hr : 0 < r) (d : Nat) :
+  IW.Census.helly (Fin r) (Option Bool) d (2 * r ^ d) ∧
+    ∀ (m : Nat), IW.Census.helly (Fin r) (Option Bool) d m → 2 * r ^ d ≤ m
+IW.Census.singleton {Q : Type} {d : Nat} (p : IW.Plan Q Unit Bool d) (x y : IW.Census.Table Q Unit) :
+  IW.Census.eval p x = IW.Census.eval p y
+IW.Profiles.three {W S I : Type} {r : Nat} {edge : W → Fin r → Bool → W → Prop} {orig : W → S}
+  (stable : IW.Profiles.Stable orig edge) (step : S → I → S) (profile : S → AtlasMind.ISEI.Profile) (C : IW.Cell W)
+  {x y z : W} (a : C x) (b : C y) (c : C z)
+  (xy : IW.Identity.behavior step profile (orig x) ≠ IW.Identity.behavior step profile (orig y))
+  (xz : IW.Identity.behavior step profile (orig x) ≠ IW.Identity.behavior step profile (orig z))
+  (yz : IW.Identity.behavior step profile (orig y) ≠ IW.Identity.behavior step profile (orig z)) :
+  ¬IW.can (IW.Identity.restoreLab step profile orig edge) 1 C
+IW.Profiles.first {W S I : Type} {r : Nat} {edge : W → Fin r → Bool → W → Prop} {orig : W → S} (hr : 2 ≤ r)
+  (stable : IW.Profiles.Stable orig edge) (step : S → I → S) (profile : S → AtlasMind.ISEI.Profile) [Nonempty S] :
+  IW.small (IW.Identity.restoreLab step profile orig edge) 1 (r + 1)
+IW.Profiles.upper {W S I : Type} {r : Nat} {edge : W → Fin r → Bool → W → Prop} {orig : W → S} (hr : 0 < r)
+  (stable : IW.Profiles.Stable orig edge) (step : S → I → S) (profile : S → AtlasMind.ISEI.Profile) [Nonempty S]
+  (d : Nat) : IW.small (IW.Identity.restoreLab step profile orig edge) (d + 1) ((r + 1) * r ^ d)
+IW.padding {W Q O A : Type} [Nonempty Q] (g : IW.Lab W Q O A) (total : ∀ (w : W) (q : Q), ∃ z v, g.step w q z v)
+  (keep : ∀ (w : W) (q : Q) (z : O) (v : W), g.step w q z v → ∀ (a : A), g.ok w a → g.ok v a) (d : Nat)
+  (C : IW.Cell W) : IW.early g d C ↔ IW.can g d C
+IW.Passive.exhaustive {W Q O A : Type} (view : W → Q → O) (value : W → A) (xs : List Q) (C : IW.Cell W) [Nonempty A]
+  (same : ∀ (x y : W), C x → C y → (∀ (q : Q), q ∈ xs → view x q = view y q) → value x = value y) :
+  IW.can (IW.Passive.lab view value) xs.length C
+IW.Passive.collision {W Q O A : Type} (view : W → Q → O) (value : W → A) (x y : W) (v : view x = view y)
+  (t : value x ≠ value y) (d : Nat) (C : IW.Cell W) (a : C x) (b : C y) : ¬IW.can (IW.Passive.lab view value) d C
+IW.Passive.pairs {W Q O A : Type} (view : W → Q → O) (value : W → A) (xs : List Q) (all : ∀ (q : Q), q ∈ xs)
+  [Nonempty A] : IW.small (IW.Passive.lab view value) xs.length 2
+IW.Census.commute {Q O P : Type} (i : O → P) {d : Nat} (p : IW.Plan Q P Bool d) (x : IW.Census.Table Q O) :
+  IW.Census.eval (IW.Census.relabel i p) x = IW.Census.eval p (IW.Census.embed i x)
+IW.Census.mono {Q O P : Type} (i : O → P) (j : P → O) (rev : ∀ (z : O), j (i z) = z) {d m : Nat}
+  (h : IW.Census.helly Q P d m) : IW.Census.helly Q O d m
+IW.Census.large {O : Type} {r : Nat} (hr : 0 < r) (d : Nat) (i : Option Bool → O) (j : O → Option Bool)
+  (rev : ∀ (z : Option Bool), j (i z) = z) : IW.Census.sharp (Fin r) O d (2 * r ^ d)
+IW.Census.constantClass {O : Type} {r : Nat} (hr : 0 < r) [Nonempty O] (d : Nat)
+  (constant :
+    ∀ (p : IW.Plan (Fin r) O Bool d) (x y : IW.Census.Table (Fin r) O), IW.Census.eval p x = IW.Census.eval p y) :
+  IW.Census.sharp (Fin r) O d 2
+IW.Census.exactAlphabet {r : Nat} (hr : 0 < r) (d m : Nat) (hm : 0 < m) :
+  IW.Census.sharp (Fin r) (Fin m) (d + 1) (if m = 1 then 2 else if m = 2 then (r + 1) * r ^ d else 2 * r ^ (d + 1))
+IW.Census.depthZero {r : Nat} (hr : 0 < r) (O : Type) [Nonempty O] : IW.Census.sharp (Fin r) O 0 2

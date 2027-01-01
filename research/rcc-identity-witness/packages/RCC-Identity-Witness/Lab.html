@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>RCC · 하나의 관찰자와 세 가지 과거</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#120f14;color:#fff7f9;--p:#ffadc5;--g:#99ebcc;--g2:#c5b3be;font:16px/1.65 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:900px;padding:26px 5% 54px;margin:auto}header,.pair,.hero,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer,small{font:12px/1.5 ui-monospace,monospace;color:var(--g2)}header{border-bottom:1px solid #483541;padding-bottom:16px}
+i{display:inline-block;width:1.1em;height:1.1em;border:3px solid var(--p);border-radius:50%;margin-right:10px;vertical-align:-2px}
+section{margin-top:36px}h1,h2{line-height:1.26;letter-spacing:-.045em}h1{font-size:clamp(32px,5vw,49px);margin:16px 0}h2{font-size:24px;margin:.4em 0}
+p{margin:.4em 0}.hint{color:var(--g2);font-size:.91em}b,.safe{color:var(--g)}.rose,small,a{color:var(--p)}
+article{border-radius:17px;background:#211a22;padding:1.35em;margin:18px 0}button,select{font:inherit;border:1px solid #735869;background:#19151c;color:#fff;border-radius:10px;padding:9px 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--p);border-color:var(--p);color:#2a1323;font-weight:650}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--g)}
+button:hover{border-color:var(--p)}input{width:18px;height:18px;vertical-align:middle;margin-right:7px;accent-color:var(--p)}
+table{width:100%;border-collapse:collapse;text-align:center;margin:14px 0}td,th{border-bottom:1px solid #49333f;padding:.7em .1em}th{font-size:13px;color:var(--g2);font-weight:500}
+tr.dim{opacity:.52}tr.dim label{color:#fff}td.light{background:#432938;color:var(--p);font-weight:650}td strong{color:var(--g)}
+#note,#mix{min-height:2.7em}#mix{font-size:.93em;color:var(--g2)}.tally{text-align:center;flex:1;border-left:1px solid #583745}.tally:first-child{border:0}.tally span{display:block;font-size:14px;color:var(--g2)}
+.tally output{font:clamp(27px,5vw,42px) Georgia,serif;color:var(--p)}
+footer{margin-top:32px;border-top:1px solid #483541;padding-top:18px}a{text-underline-offset:4px}
+@media(max-width:540px){body{font-size:15px}article{padding:1em}button,select{padding:8px 10px}td{padding:.6em .1em}th{font-size:12px}.tally span{font-size:12px}.pair{gap:6px}}
+</style><main>
+<header><span><i></i>RCC / IDENTITY WITNESS</span><span>ISEI · 01</span></header>
+<h1>둘씩 보면 풀리는데,<br>셋을 모으면 왜 안 될까?</h1>
+<p>재시작 전 행동 유형은 <b>0 또는 1</b>이다. 지금은 A·B·C 중 어떤 과거였는지 모른다. 질문 하나만 고를 수 있다. 응답을 보고 유형을 정확히 복원해 보자.</p>
+<article>
+<div class="pair"><div><button id="q0" aria-pressed="true">질문 Ⅰ</button> <button id="q1" aria-pressed="false">질문 Ⅱ</button></div><button id="reset">전체 선택</button></div>
+<table><thead><tr><th>가능한 과거</th><th>응답 Ⅰ</th><th>응답 Ⅱ</th><th>원래 유형</th></tr></thead><tbody id="grid"></tbody></table>
+<div aria-live="polite"><h2 id="title"></h2><p id="note"></p><p id="mix"></p></div>
+<small>과거 하나를 제외해 보세요. 남은 집합에 따라 질문을 바꿀 수 있습니다.</small>
+</article>
+<p class="hint">표는 연구자가 후보들을 비교하는 용도다. 복원기는 고른 질문의 응답 하나만 본다. 질문마다 다시 시작할 수 있다면 두 열을 모두 읽을 수 있지만, 여기서는 첫 응답 뒤 단서가 사라진다.</p>
+<section>
+<small>02 / EXACT CERTIFICATE SIZE</small>
+<h2>실패를 입증하려면 몇 가지 과거가 필요할까?</h2>
+<p>질문에 따라 다음에 읽을 수 있는 정보가 달라진다고 하자. 목표는 처음의 행동 유형을 맞히는 것이다.</p>
+<article><div class="pair">
+<label>질문 종류 r <select id="r"></select></label><label>허용 횟수 d <select id="d"></select></label>
+</div>
+<div class="pair" style="margin:28px 0">
+<div class="tally"><span>응답 1종</span><output>2</output></div><div class="tally"><span>응답 2종</span><output id="two"></output></div><div class="tally"><span>응답 3종 이상</span><output id="three"></output></div>
+</div><p id="example"></p></article>
+<p>숫자는 가능한 가장 큰 <b>최소 반례의 크기</b>다. 검사를 몇 번 해야 한다는 뜻도, 응답 종류가 많을수록 개별 시스템이 악화된다는 뜻도 아니다.</p>
+</section>
+<section><small>03 / BEHAVIOR ≠ INTERIOR</small><h2>무엇을 복원했는가?</h2>
+<p>행동 유형이 같다는 것은 정한 입력과 관측 기준에서 반응이 같다는 뜻이다. 그 기준으로 구별할 수 없는 두 상태에 서로 다른 내면 표지를 허용하면 어떤 행동 판정기로도 둘을 항상 맞히지 못한다. 이 명제는 주관적 경험의 유무를 정하지 않는다.</p>
+</section>
+<footer><span>Ben Bae · Lua (AI collaborator) · Omar AGI</span>
+<span><a href="REPORT.ko.md">한국어</a> / <a href="README.md">English</a> / <a href="INDEX.md">Lean</a></span></footer></main>
+<script>
+const $=x=>document.getElementById(x), put=(id,t)=>$(id).textContent=t;
+const data=[[1,1,1],[1,0,0],[0,1,0]],names="ABC";let q=0;
+data.forEach((row,j)=>{
+ const tr=$('grid').insertRow();
+ tr.insertCell().innerHTML='<label><input id="w'+j+'" type="checkbox" checked>'+names[j]+'</label>';
+ row.forEach(z=>tr.insertCell().textContent=z);
+ $("w"+j).onchange=paint;
+});
+function paint(){
+ const ids=[0,1,2].filter(j=>$("w"+j).checked);
+ const clash=p=>ids.find(i=>ids.find(j=>data[i][p]===data[j][p]&&data[i][2]!==data[j][2])!==undefined);
+ const a=clash(q),ok=a===undefined;
+ const b=ok?undefined:ids.find(j=>data[a][q]===data[j][q]&&data[a][2]!==data[j][2]);
+ for(let j=0;j<3;j++){let row=$('grid').rows[j];row.className=ids.includes(j)?'':'dim';for(let p=0;p<2;p++)row.cells[p+1].className=(p===q&&[a,b].includes(j))?'light':'';}
+ for(let p=0;p<2;p++)$('q'+p).setAttribute('aria-pressed',String(p===q));
+ put('title',!ids.length?'후보를 선택하세요':ok?'현재 질문으로 복원 가능':'현재 질문으로 복원 불가');
+ $('title').className=ok?'safe':'rose';
+ put('note',!ids.length?'':ok?ids.map(i=>data[i][q]+' → 유형 '+data[i][2]).filter((v,i,a)=>a.indexOf(v)===i).join('  /  '):names[a]+'와 '+names[b]+'의 응답은 '+data[a][q]+'로 같지만, 원래 유형은 다르다.');
+ put('mix',!ids.length?'':clash(1-q)===undefined?'다른 질문으로도 가능하다. 단, 같은 응답을 두 유형으로 해석할 수는 없다.':ok?'다른 질문을 골랐다면 구별하지 못한다.':'다른 질문으로 바꿔도 다른 두 과거가 겹친다. 세 후보를 함께 처리할 방법이 없다.');
+ if(!ok&&clash(1-q)===undefined)put('mix','다른 질문으로 바꾸면 남아 있는 과거에서 유형이 구별된다.');
+}
+$('q0').onclick=()=>{q=0;paint()};$('q1').onclick=()=>{q=1;paint()};
+$('reset').onclick=()=>{for(let j=0;j<3;j++)$('w'+j).checked=true;q=0;paint()};paint();
+for(let i=1;i<=6;i++)$('r').add(new Option(i,i));for(let i=0;i<=6;i++)$('d').add(new Option(i,i));
+$('r').value=2;$('d').value=3;
+function counts(){let r=+$('r').value,d=+$('d').value;
+const s=d===0?2:(r+1)*r**(d-1),t=2*r**d;put('two',s);put('three',t);
+put('example','응답 2종에서는 '+s+'개가 모여야 처음 실패하고, 그중 어느 하나를 빼도 성공하는 예가 있다.');}
+$('r').onchange=$('d').onchange=counts;counts();
+</script></html>

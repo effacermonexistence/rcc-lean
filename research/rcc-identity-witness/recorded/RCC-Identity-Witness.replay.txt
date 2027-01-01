@@ -1,0 +1,17 @@
+Same-host macOS arm64 extracted replay | RCC-Identity-Witness.zip | 96545160d47816891c57a6e8d4eb02edba13cce0ee6048c72de379735e501eae
+LEAN_NUM_THREADS=2 python3 -Bu verify.py
+Fri Jan  1 07:30:53 UTC 2027
+Inventory PASS 41
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Proof modules 15 | statements 114 | added 82 | explicit 204 | nonstandard axioms 0
+Added statements without axioms: 4
+Expected rejections: 14
+Cross-check: 9930 rows, 0 discrepancies; 33 minimal full cohorts
+Additional one-query census: 26325 partial samples; maxima 3,4,4
+Inventory PASS 41
+PASS: exact obstruction bounds for the specified mathematical tasks.
+Fri Jan  1 07:31:09 UTC 2027
+
+node check-viewer.cjs
+PASS 1090 CSS px; offline; 16 history selections, reset, 42 bound comparisons
+PASS 375 CSS px; offline; 16 history selections, reset, 42 bound comparisons
