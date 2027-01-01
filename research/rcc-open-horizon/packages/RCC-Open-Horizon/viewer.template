@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline'">
+<title>RCC · 무엇을 봐야 멈췄다고 할 수 있나?</title>
+<style>
+:root{color-scheme:dark;--rose:#f5a4bd;--ink:#faf1f4;--soft:#c8bcc4;--line:#46343f;--good:#a8e6cc}
+*{box-sizing:border-box}body{margin:0;background:#100e12;color:var(--ink);font:16px/1.6 system-ui,sans-serif;word-break:keep-all}
+main{max-width:940px;margin:auto;padding:35px 30px}header,footer,.grid,nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header,footer,small{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.06em;color:var(--rose)}header span{margin-right:auto}
+header:before{content:"";height:12px;width:12px;border:4px solid var(--rose);border-radius:50%}
+h1{font-size:clamp(29px,4.5vw,45px);line-height:1.3;letter-spacing:-.055em;margin:32px 0 10px}h2{font-size:20px;margin:5px 0 15px;letter-spacing:-.03em}p{margin:0 0 15px;color:var(--soft)}
+section,footer{border-top:1px solid var(--line);margin-top:24px;padding-top:22px}
+select,button{font:inherit;font-size:14px;cursor:pointer;color:inherit;background:#211b22;border:1px solid #705260;padding:9px 14px;border-radius:21px}
+nav{justify-content:start;flex-wrap:wrap}nav button{background:transparent}select{width:100%}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}
+label{color:var(--soft);font-size:14px}label select{margin-top:4px}
+article{align-self:stretch;background:#211b22;flex:1;border-radius:12px;padding:14px 16px}b{display:block;font:550 26px/1.5 system-ui,sans-serif}article span{font-size:14px;color:var(--soft)}
+.ok{color:var(--good)}.bad{color:var(--rose)}.detail{margin:14px 0 0;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{padding:9px 3px;border-bottom:1px solid var(--line);text-align:right}th:first-child{text-align:left;font-weight:450;color:var(--soft)}th{font-weight:550}
+footer{font-size:11px;color:var(--soft);flex-wrap:wrap}
+@media(max-width:620px){main{padding:20px 15px}header,small{font-size:10px}.controls{grid-template-columns:1fr 1fr;gap:9px}nav{gap:6px}select,button{padding:8px;font-size:13px}article{padding:11px 8px}article span{font-size:12px}b{font-size:19px}.grid{gap:6px}p,table{font-size:14px}}
+</style>
+<main><header><span>RCC / OPEN HORIZON</span>OFFLINE LAB</header>
+<h1>화면은 정상인데 실행은 두 번?</h1>
+<p>한 작업의 제어 기록과 모의 장치에서 실제로 발생한 효과를 대조합니다. 아래 값은 미리 실행한 22,680개 모의 시험 기록에서 가져옵니다.</p>
+<section><small>01 / EXPERIMENT</small><h2>고장 조건 선택</h2>
+<select id="m" aria-label="고장 조건"></select>
+<div class="controls">
+<label>기존 작업<select id="q"><option value="0">없음</option><option value="1">대기 중</option></select></label>
+<label>기존 작업 종결 시점<select id="d"></select></label><label>계측 지연<select id="a"></select></label>
+<label>재전송 지연<select id="b"></select></label><label>신규 권한 차단 시점<select id="s"></select></label><label>잔류 전력 지속 시간<select id="r"></select></label>
+</div>
+<nav><button id="extra">화면 밖 실행</button><button id="timeout">조기 재시도</button><button id="dark">계측 전원 상실</button><button id="tail">남은 전력</button></nav>
+</section>
+<section><small>02 / WITNESS</small><h2>같은 조건의 정상 모형과 비교</h2>
+<div class="grid" aria-live="polite">
+<article><small>제어 화면</small><b id="panel"></b><span>제어 기록 비교</span></article>
+<article><small>전체 기록</small><b id="all"></b><span>효과 포함 비교</span></article>
+<article><small>효과 횟수</small><b id="sum"></b><span id="health"></span></article>
+</div>
+<p class="detail" id="explain"></p>
+<table><thead><tr><th>사건</th><th>모형상 시점</th><th>관측 시점</th></tr></thead><tbody id="events"></tbody></table>
+<p class="detail">시점은 0부터 시작합니다. 차단 시점부터는 새 명령을 보낼 수 없습니다. 잔류 전력이 소진되는 시점부터는 이전 작업도 실행되면 안 됩니다. ‘—’는 해당 사건이 없다는 뜻입니다.</p>
+</section>
+<footer><span>Ben Bae · Lua (AI collaborator) · Omar AGI</span><span>오프라인 모의 계측 · 실장치 인증 아님</span></footer></main>
+<script>
+const table=""+__TABLE__, ids=["m","q","d","a","b","s","r"],dims=[7,2,5,4,3,9,3],get=id=>document.getElementById(id);
+const names=["정상 설계","응답이 없으면 즉시 재전송","주 전원과 계측기 전원을 공유","이미 이행됐는데 미이행 보고","이전 실행 권한을 계속 사용","잔류 전력 한계 위반","제어 화면에 없는 추가 실행"];
+const comments=["명시된 종결 신호를 기다립니다. 한 번만 보낼 수 있으며, 늦게 도착하면 전력 차단으로 실행되지 않을 수 있습니다.","신호가 아직 오지 않은 것을 유실로 간주합니다. 기존 요청도 나중에 실행되면 중복됩니다.","주 전원 차단 후에는 계측 기록도 사라질 수 있습니다. 관측 실패와 중복은 별도입니다.","센서가 실제 이행을 보고하지 않아 이미 처리한 작업을 다시 보낼 수 있습니다.","시작할 때 받았던 권한을 사용하면 차단 뒤에 새 명령이 나갈 수 있습니다.","정해진 전력 소진 시점 뒤에도 기존 요청이 실행될 수 있게 만든 고장입니다.","제어 로그는 바뀌지 않습니다. 별도로 기록한 출력 경로에서 전력 소진 뒤 한 번 더 실행됩니다."];
+ids.forEach((id,i)=>{let e=get(id);if(id!=="q")for(let n=0;n<dims[i];n++)e.add(new Option(i===0?names[n]:n,n));e.onchange=draw});
+function read(xs){
+ let index=xs.reduce((a,x,i)=>a*dims[i]+x,0);
+ return Array.from(table.slice(index*13,(index+1)*13),s=>parseInt(s,16));
+}
+function setValues(x){ids.forEach((id,i)=>get(id).value=x[i]);draw()}
+function draw(){
+ const v=ids.map(k=>+get(k).value), y=read(v), x=read([0,...v.slice(1)]);
+ const set=(id,t,ok)=>{get(id).textContent=t;get(id).className=ok?"ok":"bad"};
+ set("all",y[8]?"일치":"불일치",y[8]);set("panel",y[9]?"일치":"불일치",y[9]);
+ set("sum",y[11]+"회",y[10]);get("health").textContent=y[10]?"검사 조건 충족":"안전 조건 위반";
+ get("explain").textContent=comments[v[0]];
+ function time(z,i){if(i<2)return z[i];return z[i]?z[i]-1:"—"}
+ function value(z,i){return i===3&&z[3]?time(z,i)+(z[4]?" · 이행":" · 미이행"):time(z,i)}
+ get("events").innerHTML=["권한 차단","잔류 전력 소진","기존 작업 실행","종결 신호 수신","","재전송","재전송 실행","추가 경로 실행"].map((title,i)=>!title?"":"<tr><th>"+title+"</th><td>"+value(x,i)+'</td><td class="'+(value(x,i)===value(y,i)?"":"bad")+'">'+value(y,i)+"</td></tr>").join("");
+}
+get("extra").onclick=()=>setValues([6,1,1,2,1,4,0]);
+get("dark").onclick=()=>setValues([2,1,1,2,1,2,0]);
+get("timeout").onclick=()=>setValues([1,1,2,1,1,6,0]);
+get("tail").onclick=()=>setValues([0,1,2,1,0,2,1]);
+get("extra").click();
+</script></html>

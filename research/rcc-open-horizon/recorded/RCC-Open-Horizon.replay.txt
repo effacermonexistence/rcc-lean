@@ -1,0 +1,17 @@
+Same-host macOS arm64 extracted replay | RCC-Open-Horizon.zip | 36f893fc54ffdd09f080b10d089b8b181f73c07167ecbe2b34ab156427c6889f
+LEAN_NUM_THREADS=2 python3 -Bu verify.py
+Fri Jan  1 05:07:56 UTC 2027
+Inventory PASS 121
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Matched 74 parent modules, 1131 inherited index entries and 124 inherited negative tests.
+Lean checks: 674 including 80 added; 1278 explicit; 148 expected rejections
+Finite checks: {'plant_rows': 22680, 'reference': 3240, 'negative_variants': 19440, 'recertified_examples': 42, 'horizon_rows': 612, 'timeout_duplicates': 153, 'settled_duplicates': 0, 'rows': 23292, 'disagreements': 0}
+Simulator records checked against Lean and a separate event formula. Kernel fixtures replayed.
+Viewer payload verified.
+Inventory PASS 121
+PASS: conditional model only. No field certification.
+Fri Jan  1 05:10:25 UTC 2027
+
+node check-viewer.cjs
+PASS 1090 CSS px; 22,680 records decoded; 4 presets and 14 mode/queue combinations; no overflow.
+PASS 375 CSS px; 22,680 records decoded; 4 presets and 14 mode/queue combinations; no overflow.

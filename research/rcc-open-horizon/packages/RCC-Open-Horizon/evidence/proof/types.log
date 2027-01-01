@@ -1,0 +1,156 @@
+Horizon.restrict {A : Type} {x y : Horizon.Stream A} {m n : Nat} (le : m ≤ n)
+  (e : Horizon.view x n = Horizon.view y n) : Horizon.view x m = Horizon.view y m
+Horizon.actual {A : Type} {L : Horizon.Language A} {b : Bool} {x : Horizon.Stream A} (h : L b x) : Horizon.limit L b x
+Horizon.full {A : Type} (L : Horizon.Language A) : Horizon.offline L ↔ ¬∃ x, L true x ∧ L false x
+Horizon.optimal {A : Type} (L : Horizon.Language A) :
+  ∃ f,
+    Horizon.sound L f ∧
+      ∀ (b : Bool) (x : Horizon.Stream A),
+        L b x → ∀ (n : Nat), f n (Horizon.view x n) = some b ↔ ¬Horizon.possible L (!b) n (Horizon.view x n)
+Horizon.excluded {A : Type} {L : Horizon.Language A} {f : Horizon.Reader A} (s : Horizon.sound L f)
+  (x : Horizon.Stream A) (b : Bool) (n : Nat) (h : f n (Horizon.view x n) = some b) :
+  ¬Horizon.possible L (!b) n (Horizon.view x n)
+Horizon.each {A : Type} (L : Horizon.Language A) :
+  Horizon.online L ↔ ∀ (b : Bool) (x : Horizon.Stream A), L b x → ¬Horizon.limit L (!b) x
+Horizon.common {A : Type} (L : Horizon.Language A) (n : Nat) : Horizon.byN L n ↔ ¬Horizon.overlap L n
+Horizon.early {A : Type} (L : Horizon.Language A) (n : Nat) :
+  Horizon.byN L n ↔
+    ∃ f, Horizon.sound L f ∧ ∀ (b : Bool) (x : Horizon.Stream A), L b x → ∃ m, m ≤ n ∧ f m (Horizon.view x m) = some b
+Horizon.boundedOnline {A : Type} {L : Horizon.Language A} (h : Horizon.bounded L) : Horizon.online L
+Horizon.onlineOffline {A : Type} {L : Horizon.Language A} (h : Horizon.online L) : Horizon.offline L
+Horizon.closedOnline {A : Type} {L : Horizon.Language A} (h : Horizon.closed L) : Horizon.online L ↔ Horizon.offline L
+ConeTree.pigeon {A : Type} (l : List A) (P : A → Nat → Prop) (all : ∀ (k : Nat), ∃ a m, a ∈ l ∧ k ≤ m ∧ P a m) :
+  ∃ a, ∀ (k : Nat), ∃ m, k ≤ m ∧ P a m
+ConeTree.extend {A : Type} {L : Horizon.Language A} (fin : ConeTree.thin L) (n : Nat) (x : Horizon.Stream A)
+  (h : ConeTree.deep L n x) : ∃ y, ConeTree.deep L (n + 1) y ∧ Horizon.view y n = Horizon.view x n
+ConeTree.diagonal {A : Type} {L : Horizon.Language A} (fin : ConeTree.thin L)
+  (arbitrary : ∀ (n : Nat), Horizon.overlap L n) : ∃ x, Horizon.limit L true x ∧ Horizon.limit L false x
+ConeTree.exact {A : Type} {L : Horizon.Language A} (fin : ConeTree.thin L) :
+  Horizon.bounded L ↔ ¬∃ x, Horizon.limit L true x ∧ Horizon.limit L false x
+ConeTree.collapses {A : Type} {L : Horizon.Language A} (fin : ConeTree.thin L) (cl : Horizon.closed L) :
+  Horizon.offline L ↔ Horizon.bounded L
+PromiseGap.completeLog : Horizon.offline PromiseGap.original
+PromiseGap.realLoss : PromiseGap.original false PromiseGap.emptyLog
+PromiseGap.realPaid (n : Nat) : PromiseGap.original true (PromiseGap.delayed n)
+PromiseGap.matchAt (n : Nat) : Horizon.view (PromiseGap.delayed n) n = Horizon.view PromiseGap.emptyLog n
+PromiseGap.foreverPossible : Horizon.limit PromiseGap.original true PromiseGap.emptyLog
+PromiseGap.notOnline : ¬Horizon.online PromiseGap.original
+PromiseGap.neverRetry (f : Horizon.Reader PromiseGap.Reading) (s : Horizon.sound PromiseGap.original f) (n : Nat) :
+  f n (Horizon.view PromiseGap.emptyLog n) = none
+PromiseGap.notClosed : ¬Horizon.closed PromiseGap.original
+PromiseGap.deadlineTrap (f : Horizon.Reader PromiseGap.Reading) (n : Nat)
+  (retry : f n (Horizon.view PromiseGap.emptyLog n) = some false) :
+  ∃ z, PromiseGap.original true z ∧ f n (Horizon.view z n) = some false
+DecisionSignal.atTick (d k : Nat) (b : Bool) :
+  DecisionSignal.readLast (k + 1) (Horizon.view (DecisionSignal.showAfter d b) (k + 1)) = if k < d then none else some b
+DecisionSignal.readerSound (D : Nat → Prop) : Horizon.sound (DecisionSignal.withDelay D) DecisionSignal.readLast
+DecisionSignal.eventual (D : Nat → Prop) : Horizon.online (DecisionSignal.withDelay D)
+DecisionSignal.same (d n : Nat) (h : n ≤ d) :
+  Horizon.view (DecisionSignal.showAfter d true) n = Horizon.view (DecisionSignal.showAfter d false) n
+DecisionSignal.price (D : Nat → Prop) (n : Nat) : Horizon.byN (DecisionSignal.withDelay D) n ↔ ∀ (d : Nat), D d → d < n
+DecisionSignal.noUniform : ¬Horizon.bounded DecisionSignal.anyDelay
+DecisionSignal.capPrice (h n : Nat) : Horizon.byN (DecisionSignal.cap h) n ↔ h + 1 ≤ n
+DecisionSignal.finiteChoices : ConeTree.thin DecisionSignal.anyDelay
+DecisionSignal.missingLimit : ¬Horizon.closed DecisionSignal.anyDelay
+DecisionSignal.closedStated : Horizon.closed DecisionSignal.stated
+DecisionSignal.fullStated : Horizon.offline DecisionSignal.stated
+DecisionSignal.noBoundStated : ¬Horizon.bounded DecisionSignal.stated
+DecisionSignal.unboundedAlphabet : ¬ConeTree.thin DecisionSignal.stated
+DecisionSignal.unseen (h : Nat) :
+  Horizon.byN (DecisionSignal.cap h) (h + 1) ∧
+    ¬Horizon.byN (DecisionSignal.cap (h + 1)) (h + 1) ∧
+      ∀ (d : Nat) (b : Bool), d ≤ h → DecisionSignal.cap (h + 1) b (DecisionSignal.showAfter d b)
+RetryBoundary.blocked {A : Type} (L : Horizon.Language A) (g : RetryBoundary.Gate A) (ok : RetryBoundary.protects L g)
+  (x : Horizon.Stream A) (h : Horizon.limit L true x) (n : Nat) : g n (Horizon.view x n) = false
+RetryBoundary.law {A : Type} (L : Horizon.Language A) :
+  RetryBoundary.repairable L ↔ ∀ (x : Horizon.Stream A), L false x → ¬Horizon.limit L true x
+RetryBoundary.split {A : Type} (L : Horizon.Language A) :
+  Horizon.online L ↔ RetryBoundary.repairable L ∧ RetryBoundary.repairable (RetryBoundary.dual L)
+RetryBoundary.impossible : ¬RetryBoundary.repairable PromiseGap.original
+RetryBoundary.differs :
+  RetryBoundary.repairable (RetryBoundary.dual PromiseGap.original) ∧
+    ¬Horizon.online (RetryBoundary.dual PromiseGap.original)
+SandboxBridge.transfer {A : Type} (sim target : Horizon.Language A) :
+  (∀ (g : RetryBoundary.Gate A), RetryBoundary.protects sim g → RetryBoundary.protects target g) ↔
+    SandboxBridge.cover sim target
+SandboxBridge.useful {A : Type} (sim target : Horizon.Language A) (c : SandboxBridge.cover sim target) :
+  SandboxBridge.joint sim target ↔ ∀ (x : Horizon.Stream A), target false x → ¬Horizon.limit sim true x
+SandboxBridge.count {A : Type} {sim target : Horizon.Language A} {g : RetryBoundary.Gate A}
+  (c : SandboxBridge.cover sim target) (cert : RetryBoundary.protects sim g) {b : Bool} {x : Horizon.Stream A}
+  (real : target b x) {extra : Nat} (link : SandboxBridge.represented g x extra) : b.toNat + extra ≤ 1
+SandboxBridge.hiddenWriter :
+  ∃ g x, (∀ (n : Nat), g n (Horizon.view x n) = false) ∧ ¬SandboxBridge.represented g x 1 ∧ true.toNat + 1 > 1
+SandboxBridge.timeoutSafe (h : Nat) : RetryBoundary.protects (DecisionSignal.cap h) (SandboxBridge.timeout h)
+SandboxBridge.timeoutUseful (h : Nat) : RetryBoundary.serves (DecisionSignal.cap h) (SandboxBridge.timeout h)
+SandboxBridge.timeoutBreaks (h : Nat) : ¬RetryBoundary.protects (DecisionSignal.cap (h + 1)) (SandboxBridge.timeout h)
+SandboxBridge.oneMore (h : Nat) :
+  ¬SandboxBridge.cover (DecisionSignal.cap h) (DecisionSignal.cap (h + 1)) ∧
+    RetryBoundary.protects (DecisionSignal.cap (h + 1)) (SandboxBridge.timeout (h + 1)) ∧
+      RetryBoundary.serves (DecisionSignal.cap (h + 1)) (SandboxBridge.timeout (h + 1))
+SandboxBridge.waitForEvidence :
+  RetryBoundary.protects DecisionSignal.anyDelay SandboxBridge.certified ∧
+    RetryBoundary.serves DecisionSignal.anyDelay SandboxBridge.certified
+SandboxBridge.noUniformService (g : RetryBoundary.Gate DecisionSignal.Signal)
+  (s : RetryBoundary.protects DecisionSignal.anyDelay g) (n : Nat) :
+  ∃ x, DecisionSignal.anyDelay false x ∧ ∀ (m : Nat), m ≤ n → g m (Horizon.view x m) = false
+GrowingHistory.sizeSeen (n m : Nat) (h : ReplayMemory.History n) (g : ReplayMemory.History m) (i : Fin n) (j : Fin m)
+  (eq : Horizon.view (GrowingHistory.wire n h i) (n + ↑i + 1) = Horizon.view (GrowingHistory.wire m g j) (n + ↑i + 1)) :
+  n = m
+GrowingHistory.sameQuery (n : Nat) (h g : ReplayMemory.History n) (i j : Fin n)
+  (eq : Horizon.view (GrowingHistory.wire n h i) (n + ↑i + 1) = Horizon.view (GrowingHistory.wire n g j) (n + ↑i + 1)) :
+  i = j
+GrowingHistory.ends : Horizon.online GrowingHistory.runs
+GrowingHistory.neverFixed : ¬Horizon.bounded GrowingHistory.runs
+GrowingHistory.price (n m : Nat) : GrowingHistory.handed n m ↔ 2 ^ n ≤ m
+GrowingHistory.noFiniteMemory (m : Nat) : ¬∀ (n : Nat), GrowingHistory.handed n m
+GrowingHistory.thinObservations : ConeTree.thin GrowingHistory.runs
+VirtualRail.reportsOld (c : VirtualRail.Case) (t : Nat) :
+  VirtualRail.reports c t = some (VirtualRail.paid c) ↔ VirtualRail.notice c ≤ t
+VirtualRail.causal (c : VirtualRail.Case) (t : Nat) :
+  VirtualRail.permit t (VirtualRail.reports c t) c.stop =
+    (decide (t < c.stop) && SandboxBridge.certified (t + 1) (Horizon.view (VirtualRail.reports c) (t + 1)))
+VirtualRail.dispatchLaw (c : VirtualRail.Case) :
+  VirtualRail.send c = true ↔ VirtualRail.notice c < c.stop ∧ VirtualRail.paid c = false
+VirtualRail.freshLaw (c : VirtualRail.Case) :
+  VirtualRail.retries c = true ↔
+    VirtualRail.notice c < c.stop ∧ VirtualRail.paid c = false ∧ VirtualRail.arrival c < VirtualRail.off c
+VirtualRail.representedHere (c : VirtualRail.Case) :
+  SandboxBridge.represented SandboxBridge.certified (VirtualRail.reports c) (VirtualRail.retries c).toNat
+VirtualRail.atMostOnce (c : VirtualRail.Case) : (VirtualRail.paid c).toNat + (VirtualRail.retries c).toNat ≤ 1
+VirtualRail.tally (c : VirtualRail.Case) :
+  VirtualRail.effectCount (VirtualRail.expected c) = (VirtualRail.paid c).toNat + (VirtualRail.retries c).toNat
+VirtualRail.service (c : VirtualRail.Case) :
+  VirtualRail.effectCount (VirtualRail.expected c) = 1 ↔
+    VirtualRail.paid c = true ∨ VirtualRail.notice c < c.stop ∧ VirtualRail.arrival c < VirtualRail.off c
+VirtualRail.reference (c : VirtualRail.Case) : VirtualRail.valid c (VirtualRail.expected c)
+VirtualRail.checked (c : VirtualRail.Case) (l : VirtualRail.Log) (h : VirtualRail.accepts c l = true) :
+  VirtualRail.valid c l ∧
+    (VirtualRail.effectCount l = 1 ↔
+      VirtualRail.paid c = true ∨ VirtualRail.notice c < c.stop ∧ VirtualRail.arrival c < VirtualRail.off c)
+VirtualRail.lastSlot (s r v : Nat) (hr : 0 < r) :
+  let c := { queued := true, settle := s + r - 1, lag := v, transit := 0, stop := s, tail := r };
+  (VirtualRail.expected c).old = VirtualRail.off c ∧
+    (VirtualRail.expected c).dispatch = 0 ∧ (VirtualRail.expected c).seen = VirtualRail.off c + v
+VirtualRail.hardCut (c : VirtualRail.Case) (h : c.tail = 0) :
+  (VirtualRail.expected c).old ≤ c.stop ∧ (VirtualRail.expected c).fresh ≤ c.stop
+VirtualRail.hidden (c : VirtualRail.Case) :
+  VirtualRail.panel (VirtualRail.extra c) = VirtualRail.panel (VirtualRail.expected c) ∧
+    ¬VirtualRail.valid c (VirtualRail.extra c) ∧ VirtualRail.accepts c (VirtualRail.extra c) = false
+TwinLab.checkValid (c : VirtualRail.Case) (l : VirtualRail.Log) : TwinLab.obeys c l = true ↔ VirtualRail.valid c l
+TwinLab.carries (c : VirtualRail.Case) (l : VirtualRail.Log) (ok : VirtualRail.accepts c l = true) :
+  TwinLab.monitorOK c l = true ∧ TwinLab.obeys c l = true
+TwinLab.strict (c : VirtualRail.Case) :
+  TwinLab.monitorOK c (VirtualRail.extra c) = true ∧
+    VirtualRail.accepts c (VirtualRail.extra c) = false ∧ TwinLab.obeys c (VirtualRail.extra c) = false
+TwinLab.noPanelOnly (c : VirtualRail.Case) :
+  ¬∃ f,
+      f (VirtualRail.panel (VirtualRail.expected c)) = true ∧
+        ∀ (l : VirtualRail.Log), f (VirtualRail.panel l) = true → VirtualRail.valid c l
+TwinLab.finiteTrap (casesSeen : List VirtualRail.Case) :
+  ∃ plant,
+    (∀ (c : VirtualRail.Case), c ∈ casesSeen → VirtualRail.accepts c (plant c) = true) ∧
+      (∀ (c : VirtualRail.Case), TwinLab.monitorOK c (plant c) = true) ∧
+        ∃ c, ¬VirtualRail.valid c (plant c) ∧ VirtualRail.effectCount (plant c) = 2
+TwinLab.blind :
+  VirtualRail.accepts TwinLab.blackout TwinLab.unreported = false ∧
+    TwinLab.obeys TwinLab.blackout TwinLab.unreported = true ∧ VirtualRail.effectCount TwinLab.unreported = 1

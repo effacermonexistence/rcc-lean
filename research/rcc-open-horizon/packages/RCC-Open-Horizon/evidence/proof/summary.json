@@ -1,0 +1,90 @@
+{
+  "disagreements": 0,
+  "horizon_rows": 612,
+  "negative_variants": 19440,
+  "plant_rows": 22680,
+  "recertified_examples": 42,
+  "reference": 3240,
+  "rows": 23292,
+  "settled_duplicates": 0,
+  "timeout_duplicates": 153,
+  "variant_counts": {
+    "extra_route": {
+      "duplicates": 1979,
+      "full_match": 0,
+      "late_effect": 3240,
+      "panel_match": 3240,
+      "panel_missed_violation": 3240,
+      "signal_absent": 0,
+      "stop_violation": 0,
+      "tested": 3240,
+      "violations": 3240
+    },
+    "false_clear": {
+      "duplicates": 731,
+      "full_match": 1992,
+      "late_effect": 0,
+      "panel_match": 1992,
+      "panel_missed_violation": 0,
+      "signal_absent": 0,
+      "stop_violation": 0,
+      "tested": 3240,
+      "violations": 731
+    },
+    "reference": {
+      "duplicates": 0,
+      "full_match": 3240,
+      "late_effect": 0,
+      "panel_match": 3240,
+      "panel_missed_violation": 0,
+      "signal_absent": 0,
+      "stop_violation": 0,
+      "tested": 3240,
+      "violations": 0
+    },
+    "residual_violation": {
+      "duplicates": 0,
+      "full_match": 2868,
+      "late_effect": 372,
+      "panel_match": 2868,
+      "panel_missed_violation": 0,
+      "signal_absent": 0,
+      "stop_violation": 0,
+      "tested": 3240,
+      "violations": 372
+    },
+    "shared_power": {
+      "duplicates": 0,
+      "full_match": 1620,
+      "late_effect": 0,
+      "panel_match": 1620,
+      "panel_missed_violation": 0,
+      "signal_absent": 1620,
+      "stop_violation": 0,
+      "tested": 3240,
+      "violations": 0
+    },
+    "stale_grant": {
+      "duplicates": 0,
+      "full_match": 2382,
+      "late_effect": 0,
+      "panel_match": 2382,
+      "panel_missed_violation": 0,
+      "signal_absent": 0,
+      "stop_violation": 858,
+      "tested": 3240,
+      "violations": 858
+    },
+    "timeout": {
+      "duplicates": 1120,
+      "full_match": 504,
+      "late_effect": 0,
+      "panel_match": 504,
+      "panel_missed_violation": 0,
+      "signal_absent": 0,
+      "stop_violation": 0,
+      "tested": 3240,
+      "violations": 1120
+    }
+  }
+}

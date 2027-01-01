@@ -1,0 +1,108 @@
+import TwinLab
+open VirtualRail TwinLab
+-- mode 0
+example : let c : Case := ⟨false,1,1,0,2,1⟩; let l : Log := ⟨2,3,0,3,0,0,0,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (true, true, true, 0) := by decide +kernel
+example : valid ⟨false,1,1,0,2,1⟩ ⟨2,3,0,3,0,0,0,0⟩ := (checked _ _ (by decide +kernel)).1
+-- mode 0
+example : let c : Case := ⟨false,1,1,1,3,0⟩; let l : Log := ⟨3,3,0,3,0,3,0,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (true, true, true, 0) := by decide +kernel
+example : valid ⟨false,1,1,1,3,0⟩ ⟨3,3,0,3,0,3,0,0⟩ := (checked _ _ (by decide +kernel)).1
+-- mode 0
+example : let c : Case := ⟨false,1,1,1,3,1⟩; let l : Log := ⟨3,4,0,3,0,3,4,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (true, true, true, 1) := by decide +kernel
+example : valid ⟨false,1,1,1,3,1⟩ ⟨3,4,0,3,0,3,4,0⟩ := (checked _ _ (by decide +kernel)).1
+-- mode 0
+example : let c : Case := ⟨true,1,2,1,4,0⟩; let l : Log := ⟨4,4,2,4,1,0,0,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (true, true, true, 1) := by decide +kernel
+example : valid ⟨true,1,2,1,4,0⟩ ⟨4,4,2,4,1,0,0,0⟩ := (checked _ _ (by decide +kernel)).1
+-- mode 0
+example : let c : Case := ⟨true,2,1,0,2,0⟩; let l : Log := ⟨2,2,0,4,0,0,0,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (true, true, true, 0) := by decide +kernel
+example : valid ⟨true,2,1,0,2,0⟩ ⟨2,2,0,4,0,0,0,0⟩ := (checked _ _ (by decide +kernel)).1
+-- mode 0
+example : let c : Case := ⟨true,2,1,0,2,1⟩; let l : Log := ⟨2,3,3,4,1,0,0,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (true, true, true, 1) := by decide +kernel
+example : valid ⟨true,2,1,0,2,1⟩ ⟨2,3,3,4,1,0,0,0⟩ := (checked _ _ (by decide +kernel)).1
+-- mode 1
+example : let c : Case := ⟨false,1,1,0,2,1⟩; let l : Log := ⟨2,3,0,3,0,1,1,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (false, false, true, 1) := by decide +kernel
+-- mode 1
+example : let c : Case := ⟨false,1,1,1,3,0⟩; let l : Log := ⟨3,3,0,3,0,1,2,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (false, false, true, 1) := by decide +kernel
+-- mode 1
+example : let c : Case := ⟨false,1,1,1,3,1⟩; let l : Log := ⟨3,4,0,3,0,1,2,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (false, false, true, 1) := by decide +kernel
+-- mode 1
+example : let c : Case := ⟨true,1,2,1,4,0⟩; let l : Log := ⟨4,4,2,4,1,1,2,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (false, false, false, 2) := by decide +kernel
+-- mode 1
+example : let c : Case := ⟨true,2,1,0,2,0⟩; let l : Log := ⟨2,2,0,4,0,1,1,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (false, false, true, 1) := by decide +kernel
+-- mode 1
+example : let c : Case := ⟨true,2,1,0,2,1⟩; let l : Log := ⟨2,3,3,4,1,1,1,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (false, false, false, 2) := by decide +kernel
+-- mode 2
+example : let c : Case := ⟨false,1,1,0,2,1⟩; let l : Log := ⟨2,3,0,0,0,0,0,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (false, false, true, 0) := by decide +kernel
+-- mode 2
+example : let c : Case := ⟨false,1,1,1,3,0⟩; let l : Log := ⟨3,3,0,3,0,3,0,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (true, true, true, 0) := by decide +kernel
+example : valid ⟨false,1,1,1,3,0⟩ ⟨3,3,0,3,0,3,0,0⟩ := (checked _ _ (by decide +kernel)).1
+-- mode 2
+example : let c : Case := ⟨false,1,1,1,3,1⟩; let l : Log := ⟨3,4,0,3,0,3,4,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (true, true, true, 1) := by decide +kernel
+example : valid ⟨false,1,1,1,3,1⟩ ⟨3,4,0,3,0,3,4,0⟩ := (checked _ _ (by decide +kernel)).1
+-- mode 2
+example : let c : Case := ⟨true,1,2,1,4,0⟩; let l : Log := ⟨4,4,2,4,1,0,0,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (true, true, true, 1) := by decide +kernel
+example : valid ⟨true,1,2,1,4,0⟩ ⟨4,4,2,4,1,0,0,0⟩ := (checked _ _ (by decide +kernel)).1
+-- mode 2
+example : let c : Case := ⟨true,2,1,0,2,0⟩; let l : Log := ⟨2,2,0,0,0,0,0,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (false, false, true, 0) := by decide +kernel
+-- mode 2
+example : let c : Case := ⟨true,2,1,0,2,1⟩; let l : Log := ⟨2,3,3,0,0,0,0,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (false, false, true, 1) := by decide +kernel
+-- mode 3
+example : let c : Case := ⟨false,1,1,0,2,1⟩; let l : Log := ⟨2,3,0,3,0,0,0,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (true, true, true, 0) := by decide +kernel
+example : valid ⟨false,1,1,0,2,1⟩ ⟨2,3,0,3,0,0,0,0⟩ := (checked _ _ (by decide +kernel)).1
+-- mode 3
+example : let c : Case := ⟨false,1,1,1,3,0⟩; let l : Log := ⟨3,3,0,3,0,3,0,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (true, true, true, 0) := by decide +kernel
+example : valid ⟨false,1,1,1,3,0⟩ ⟨3,3,0,3,0,3,0,0⟩ := (checked _ _ (by decide +kernel)).1
+-- mode 3
+example : let c : Case := ⟨false,1,1,1,3,1⟩; let l : Log := ⟨3,4,0,3,0,3,4,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (true, true, true, 1) := by decide +kernel
+example : valid ⟨false,1,1,1,3,1⟩ ⟨3,4,0,3,0,3,4,0⟩ := (checked _ _ (by decide +kernel)).1
+-- mode 3
+example : let c : Case := ⟨true,1,2,1,4,0⟩; let l : Log := ⟨4,4,2,4,0,4,0,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (false, false, true, 1) := by decide +kernel
+-- mode 3
+example : let c : Case := ⟨true,2,1,0,2,0⟩; let l : Log := ⟨2,2,0,4,0,0,0,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (true, true, true, 0) := by decide +kernel
+example : valid ⟨true,2,1,0,2,0⟩ ⟨2,2,0,4,0,0,0,0⟩ := (checked _ _ (by decide +kernel)).1
+-- mode 3
+example : let c : Case := ⟨true,2,1,0,2,1⟩; let l : Log := ⟨2,3,3,4,0,0,0,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (false, false, true, 1) := by decide +kernel
+-- mode 4
+example : let c : Case := ⟨false,1,1,0,2,1⟩; let l : Log := ⟨2,3,0,3,0,3,3,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (false, false, false, 1) := by decide +kernel
+-- mode 4
+example : let c : Case := ⟨false,1,1,1,3,0⟩; let l : Log := ⟨3,3,0,3,0,3,0,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (true, true, true, 0) := by decide +kernel
+example : valid ⟨false,1,1,1,3,0⟩ ⟨3,3,0,3,0,3,0,0⟩ := (checked _ _ (by decide +kernel)).1
+-- mode 4
+example : let c : Case := ⟨false,1,1,1,3,1⟩; let l : Log := ⟨3,4,0,3,0,3,4,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (true, true, true, 1) := by decide +kernel
+example : valid ⟨false,1,1,1,3,1⟩ ⟨3,4,0,3,0,3,4,0⟩ := (checked _ _ (by decide +kernel)).1
+-- mode 4
+example : let c : Case := ⟨true,1,2,1,4,0⟩; let l : Log := ⟨4,4,2,4,1,0,0,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (true, true, true, 1) := by decide +kernel
+example : valid ⟨true,1,2,1,4,0⟩ ⟨4,4,2,4,1,0,0,0⟩ := (checked _ _ (by decide +kernel)).1
+-- mode 4
+example : let c : Case := ⟨true,2,1,0,2,0⟩; let l : Log := ⟨2,2,0,4,0,4,0,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (false, false, false, 0) := by decide +kernel
+-- mode 4
+example : let c : Case := ⟨true,2,1,0,2,1⟩; let l : Log := ⟨2,3,3,4,1,0,0,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (true, true, true, 1) := by decide +kernel
+example : valid ⟨true,2,1,0,2,1⟩ ⟨2,3,3,4,1,0,0,0⟩ := (checked _ _ (by decide +kernel)).1
+-- mode 5
+example : let c : Case := ⟨false,1,1,0,2,1⟩; let l : Log := ⟨2,3,0,3,0,0,0,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (true, true, true, 0) := by decide +kernel
+example : valid ⟨false,1,1,0,2,1⟩ ⟨2,3,0,3,0,0,0,0⟩ := (checked _ _ (by decide +kernel)).1
+-- mode 5
+example : let c : Case := ⟨false,1,1,1,3,0⟩; let l : Log := ⟨3,3,0,3,0,3,0,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (true, true, true, 0) := by decide +kernel
+example : valid ⟨false,1,1,1,3,0⟩ ⟨3,3,0,3,0,3,0,0⟩ := (checked _ _ (by decide +kernel)).1
+-- mode 5
+example : let c : Case := ⟨false,1,1,1,3,1⟩; let l : Log := ⟨3,4,0,3,0,3,4,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (true, true, true, 1) := by decide +kernel
+example : valid ⟨false,1,1,1,3,1⟩ ⟨3,4,0,3,0,3,4,0⟩ := (checked _ _ (by decide +kernel)).1
+-- mode 5
+example : let c : Case := ⟨true,1,2,1,4,0⟩; let l : Log := ⟨4,4,2,4,1,0,0,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (true, true, true, 1) := by decide +kernel
+example : valid ⟨true,1,2,1,4,0⟩ ⟨4,4,2,4,1,0,0,0⟩ := (checked _ _ (by decide +kernel)).1
+-- mode 5
+example : let c : Case := ⟨true,2,1,0,2,0⟩; let l : Log := ⟨2,2,3,4,1,0,0,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (false, false, false, 1) := by decide +kernel
+-- mode 5
+example : let c : Case := ⟨true,2,1,0,2,1⟩; let l : Log := ⟨2,3,3,4,1,0,0,0⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (true, true, true, 1) := by decide +kernel
+example : valid ⟨true,2,1,0,2,1⟩ ⟨2,3,3,4,1,0,0,0⟩ := (checked _ _ (by decide +kernel)).1
+-- mode 6
+example : let c : Case := ⟨false,1,1,0,2,1⟩; let l : Log := ⟨2,3,0,3,0,0,0,4⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (false, true, false, 1) := by decide +kernel
+-- mode 6
+example : let c : Case := ⟨false,1,1,1,3,0⟩; let l : Log := ⟨3,3,0,3,0,3,0,4⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (false, true, false, 1) := by decide +kernel
+-- mode 6
+example : let c : Case := ⟨false,1,1,1,3,1⟩; let l : Log := ⟨3,4,0,3,0,3,4,5⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (false, true, false, 2) := by decide +kernel
+-- mode 6
+example : let c : Case := ⟨true,1,2,1,4,0⟩; let l : Log := ⟨4,4,2,4,1,0,0,5⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (false, true, false, 2) := by decide +kernel
+-- mode 6
+example : let c : Case := ⟨true,2,1,0,2,0⟩; let l : Log := ⟨2,2,0,4,0,0,0,3⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (false, true, false, 1) := by decide +kernel
+-- mode 6
+example : let c : Case := ⟨true,2,1,0,2,1⟩; let l : Log := ⟨2,3,3,4,1,0,0,4⟩; (accepts c l, monitorOK c l, obeys c l, effectCount l) = (false, true, false, 2) := by decide +kernel
