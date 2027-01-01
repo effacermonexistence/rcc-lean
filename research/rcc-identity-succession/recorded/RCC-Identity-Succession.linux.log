@@ -1,0 +1,21 @@
+[RCC guest boot]
+Linux 6.1.0-50-arm64 aarch64 GNU/Linux
+Lean (version 4.19.0, aarch64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Guest environment: Linux 6.1.0-50-arm64 aarch64 3.12.16
+Archive: RCC-Identity-Succession.zip sha256 8b895eddedf0a282f5c162bbd111b17d26ebd2bc8c20a401118d51bef395896e
+Verified ZIP entries: 54
+Inventory PASS 53
+Lean (version 4.19.0, aarch64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Proof modules 26 | statements 205 | added 91 | explicit 372 | nonstandard axioms 0
+Added statements without axioms: 16
+Expected rejections: 17
+Separate coordinate check: 442 masks across 9 cohorts
+Lean/Python: 81 full cohorts, 6278 menu rows, 2816 transition rows, 0 mismatches
+Separate one-question census: 400102 subsets size 1..6; maximal minimal sizes 5 and 6 within scan
+Inventory PASS 53
+PASS: continuity and finite obstruction theorems for the specified model.
+Linux replay PASS: RCC-Identity-Succession elapsed_s 11.82
+[RCC guest return 0]
+[   16.772681] reboot: Power down
+
+VZ guest stopped

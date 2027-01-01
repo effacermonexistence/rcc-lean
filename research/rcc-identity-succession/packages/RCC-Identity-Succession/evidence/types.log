@@ -1,0 +1,174 @@
+IS.blockers {W A O : Type} {r b : Nat} {g : IW.Lab W (Fin r) O A} (h : IS.width g b) (x : W) (C : IW.Cell W)
+  (fail : ¬IW.can g 0 C) : ∃ f, (∀ (i : Fin b), C (f i)) ∧ ∀ (a : A), g.ok x a → (∀ (i : Fin b), g.ok (f i) a) → False
+IS.base {W A O : Type} {r b : Nat} [Nonempty A] {g : IW.Lab W (Fin r) O A} (h : IS.width g b) : IW.small g 0 (b + 1)
+IS.broad {W A O : Type} {r b : Nat} [Nonempty A] {g : IW.Lab W (Fin r) O A} (hr : 0 < r) (h : IS.width g b) (d : Nat) :
+  IW.small g d ((b + 1) * r ^ d)
+IS.equivalent {W A : Type} {r : Nat} {g : IW.Lab W (Fin r) Bool A} (s : IS.Frozen g) (C : IW.Cell W) (q : Fin r)
+  (z : Bool) : IW.can g 0 (IW.post g C q z) ↔ IW.can g 0 (IS.branch g C q z)
+IS.stalled {W A : Type} {r : Nat} {g : IW.Lab W (Fin r) Bool A} (s : IS.Frozen g) {C : IW.Cell W} (bad : ¬IW.can g 1 C)
+  (q : Fin r) : ∃ z, ¬IW.can g 0 (IS.branch g C q z)
+IS.reuse {W A : Type} {r b : Nat} {g : IW.Lab W (Fin r) Bool A} (s : IS.Frozen g) (cap : IS.width g b) {C S : IW.Cell W}
+  (fail : ¬IW.can g 1 C) (bad : ¬IW.can g 0 S) (x : W) (xmem : C x) (q : Fin r) :
+  ∃ f,
+    (∀ (i : Fin b), C (f i)) ∧
+      ∀ (D : IW.Cell W),
+        (∀ (w : W), S w → D w) → (∀ (i : Fin b), D (f i)) → (∀ (z : Bool), IW.can g 0 (IS.branch g D q z)) → False
+IS.binaryBase {W A : Type} {r b : Nat} {g : IW.Lab W (Fin r) Bool A} [Nonempty A] (hr : 0 < r) (s : IS.Frozen g)
+  (cap : IS.width g b) : IW.small g 1 (b * r + 1)
+IS.binaryBound {W A : Type} {r b : Nat} {g : IW.Lab W (Fin r) Bool A} [Nonempty A] (hr : 0 < r) (s : IS.Frozen g)
+  (cap : IS.width g b) (d : Nat) : IW.small g (d + 1) ((b * r + 1) * r ^ d)
+IS.Tile.fixed {r b : Nat} {T O : Type} (t : IS.Tile r b T O) : IS.Frozen t.sys
+IS.Tile.cap {r b : Nat} {T O : Type} (t : IS.Tile r b T O) : IS.width t.sys b
+IS.Tile.separate {r b : Nat} {T O : Type} (t : IS.Tile r b T O) : t.flag true ≠ t.flag false
+IS.Tile.fail {r b : Nat} {T O : Type} (t : IS.Tile r b T O) (d : Nat) (C : IW.Cell (IS.W r T))
+  (all : IS.Tile.full C d) : ¬IW.can t.sys (d + 1) C
+IS.Tile.publicWorks {r b : Nat} {T O : Type} (t : IS.Tile r b T O) (hr : 0 < r) (hb : 0 < b) (d : Nat)
+  (C : IW.Cell (IS.W r T)) (pub : ∀ (w : IS.W r T), C w → w.fst = IS.Stage.reveal) : IW.can t.sys (d + 1) C
+IS.Tile.dropCase {r b : Nat} {T O : Type} (t : IS.Tile r b T O) (hr : 0 < r) (hb : 0 < b) (d : Nat)
+  (C : IW.Cell (IS.W r T)) (sub : ∀ (w : IS.W r T), C w → IS.Tile.atLevel r T d w) (xs : List (Fin r))
+  (len : xs.length = d) (a : T) (miss : ¬C (IS.Stage.active xs, a)) : IW.can t.sys (d + 1) C
+IS.Tile.force {r b : Nat} {T O : Type} (t : IS.Tile r b T O) (hr : 0 < r) (hb : 0 < b) (d : Nat) {h : Nat}
+  (tag : Fin h → T) (inj : ∀ (i j : Fin h), tag i = tag j → i = j) (onto : ∀ (x : T), ∃ i, tag i = x) {m : Nat}
+  (sm : IW.small t.sys (d + 1) m) : h * r ^ d ≤ m
+IS.starCount {r : Nat} (hr : 0 < r) (b : Nat) :
+  (∀ (i j : Fin (b * r + 1)), IS.starAt hr i = IS.starAt hr j → i = j) ∧ ∀ (x : IS.Star r b), ∃ i, IS.starAt hr i = x
+IS.groupCount {r : Nat} (hr : 0 < r) (b : Nat) :
+  (∀ (i j : Fin ((b + 1) * r)), IS.groupAt hr i = IS.groupAt hr j → i = j) ∧
+    ∀ (x : IS.Group r b), ∃ i, IS.groupAt hr i = x
+IS.sharpTwo {r b : Nat} (hr : 0 < r) (hb : 0 < b) (d : Nat) : IS.minimum (IS.two hr b).sys (d + 1) (IS.size2 b r d)
+IS.sharpThree {r b : Nat} (hr : 0 < r) (hb : 0 < b) (d : Nat) : IS.minimum (IS.three r hb).sys (d + 1) (IS.size3 b r d)
+IS.gap (b r d : Nat) : IS.size3 b r d + r ^ d = IS.size2 b r d + r ^ (d + 1)
+IS.inherited (r d : Nat) : IS.size2 1 r d = (r + 1) * r ^ d ∧ IS.size3 1 r d = 2 * r ^ (d + 1)
+IS.Core.now {S I : Type} (c : IS.Core S I) {x y : S} (p : c.faithful x y) : c.read x = c.read y
+IS.Core.future {S I : Type} (c : IS.Core S I) {x y : S} (p : c.faithful x y) (i : I) :
+  c.faithful (c.step x i) (c.step y i)
+IS.Core.invariantIff {S I : Type} (c : IS.Core S I) (x y : S) :
+  c.faithful x y ↔ ∃ R, R x y ∧ ∀ (a b : S), R a b → c.read a = c.read b ∧ ∀ (i : I), R (c.step a i) (c.step b i)
+IS.Core.extend {S I : Type} (c : IS.Core S I) {D : S → S → Prop} {x y : S} (h : c.PairRun D x y) (u : List I) :
+  c.PairRun D (AtlasMind.ISEI.replay c.step x u) (AtlasMind.ISEI.replay c.step y u)
+IS.Core.continuationIff {S I : Type} (c : IS.Core S I) (change : S → S → Prop) :
+  c.continuous change ↔ ∀ (x y : S), change x y → c.faithful x y
+IS.Core.noGainInside {S I : Type} (c : IS.Core S I) (F : (List I → AtlasMind.ISEI.Profile) → Nat)
+  (fixed : ∀ (x : S), c.rank x = F (c.B x)) (x y : S) : ¬c.better x y
+IS.Core.countdown (n : Nat) (u : List Unit) : AtlasMind.ISEI.replay IS.Core.sleeper.step n u = n - u.length
+IS.Core.delayed (N : Nat) :
+  (∀ (u : List Unit), u.length ≤ N → IS.Core.sleeper.B (N + 1) u = IS.Core.sleeper.B (N + 2) u) ∧
+    IS.Core.sleeper.B (N + 1) (List.replicate (N + 1) ()) ≠ IS.Core.sleeper.B (N + 2) (List.replicate (N + 1) ())
+IS.Core.unpack (v f : Bool) (n : Nat) : IS.Core.visible (IS.Core.pack v f n) = v
+IS.Core.liveIff (x y : IS.Core.Device) : IS.Core.live.faithful x y ↔ IS.Core.visible x = IS.Core.visible y
+IS.Core.improves (x : IS.Core.Device) :
+  IS.Core.live.better x (IS.Core.upgrade x) ∧
+    (∀ (i : Nat), i < x.level → IS.Core.answers (IS.Core.upgrade x) i = IS.Core.answers x i) ∧
+      IS.Core.answers x x.level = none ∧ IS.Core.answers (IS.Core.upgrade x) x.level = some (x.level + 1)
+IS.Core.unbounded (x : IS.Core.Device) (n : Nat) :
+  IS.Core.live.faithful x (IS.Core.chain x n) ∧ (IS.Core.chain x n).level = x.level + n
+IS.Core.mixed : IS.Core.live.continuous fun x y => y = IS.Core.upgrade x
+IS.runIff {W Q O A : Type} {g : IW.Lab W Q O A} (total : ∀ (w : W) (q : Q), ∃ z v, g.step w q z v) {d : Nat}
+  (p : IW.Plan Q O A d) (w : W) : IW.succeeds g p w ↔ ∀ (y : W) (a : A), IS.Ended g.step p w y a → g.ok y a
+IS.finishes {W Q O A : Type} {edge : W → Q → O → W → Prop} (total : ∀ (w : W) (q : Q), ∃ z v, edge w q z v) {d : Nat}
+  (p : IW.Plan Q O A d) (w : W) : ∃ y a, IS.Ended edge p w y a
+IS.Interface.keeps {W Q O A S I : Type} (m : IS.Interface S I W Q O A) {d : Nat} {p : IW.Plan Q O A d} {w v : W} {a : A}
+  (e : IS.Ended m.edge p w v a) : m.original v = m.original w
+IS.Interface.operational {W Q O A S I : Type} (m : IS.Interface S I W Q O A) {d : Nat} (C : IW.Cell W)
+  (p : IW.Plan Q O A d) : m.good C p ↔ ∀ (w : W), C w → IW.succeeds m.test p w
+IS.Interface.implementation {W Q O A S I : Type} (m : IS.Interface S I W Q O A) (d : Nat) (C : IW.Cell W) :
+  (∃ p, m.good C p) ↔ IW.can m.test d C
+IS.Interface.failureBound {W A S I : Type} {r b : Nat} (s : IS.Interface S I W (Fin r) Bool A) [Nonempty A] (hr : 0 < r)
+  (frozen : IS.Frozen s.test) (bounded : IS.width s.test b) (d : Nat) (C : IW.Cell W) (no : ¬∃ p, s.good C p) :
+  ∃ failures, (∀ (i : Fin (IS.size2 b r d)), C (failures i)) ∧ ¬∃ p, s.good (IW.image failures) p
+IS.Latch.immediate (n : Nat) (f : Bool) :
+  IS.Latch.machine.read (IS.Latch.root n) = IS.Latch.machine.read (IS.Latch.build n f) ∧
+    IS.Latch.machine.rank (IS.Latch.root n) < IS.Latch.machine.rank (IS.Latch.build n f)
+IS.Latch.oneStep (n : Nat) : IS.Latch.machine.B (IS.Latch.root n) [()] ≠ IS.Latch.machine.B (IS.Latch.build n true) [()]
+IS.Latch.nextVersion (n : Nat) : IS.Latch.machine.better (IS.Latch.root n) (IS.Latch.root (n + 1))
+IS.Latch.validIff (n : Nat) (f : Bool) : IS.Latch.machine.better (IS.Latch.root n) (IS.Latch.build n f) ↔ f = false
+IS.Latch.unending :
+  (IS.Latch.machine.continuous fun x y => ∃ n, x = IS.Latch.root n ∧ y = IS.Latch.root (n + 1)) ∧
+    ∀ (N : Nat), ∃ n, N < IS.Latch.machine.rank (IS.Latch.root n)
+IS.Latch.realizes {X Q O : Type} {b : Nat} (n : Nat) (edge : X → Q → O → X → Prop)
+  (total : ∀ (w : X) (q : Q), ∃ z v, edge w q z v) (veto : X → IS.Command b) :
+  (IS.Latch.plant n edge total veto).test = { step := edge, ok := fun w a => a ≠ veto w }
+IS.Latch.transfer {O : Type} {b r : Nat} {T : Type} (n : Nat) (t : IS.Tile r b T O) : (IS.Latch.linked n t).test = t.sys
+IS.Latch.identical {X Q O : Type} {b : Nat} (m : IS.Interface IS.Latch.Device Unit X Q O (IS.Command b)) (D N : Nat) :
+  IS.Latch.tight m D N ↔ IS.minimum m.test D N
+IS.Latch.operationalTwo {b r : Nat} (n : Nat) (hr : 0 < r) (hb : 0 < b) (d : Nat) :
+  IS.Latch.tight (IS.Latch.linked n (IS.two hr b)) (d + 1) (IS.size2 b r d)
+IS.Latch.operationalThree {b r : Nat} (n : Nat) (hr : 0 < r) (hb : 0 < b) (d : Nat) :
+  IS.Latch.tight (IS.Latch.linked n (IS.three r hb)) (d + 1) (IS.size3 b r d)
+IS.Rewrite.total {r b : Nat} (w : IS.Rewrite.Context r b) (q : Fin r) : ∃ z y, (IS.Rewrite.sys r b).step w q z y
+IS.Rewrite.notFrozen {r b : Nat} (a q : Fin r) (ne : q ≠ a) (j : Fin b) : ¬IS.Frozen (IS.Rewrite.sys r b)
+IS.Rewrite.cap (r b : Nat) : IS.width (IS.Rewrite.sys r b) b
+IS.Rewrite.stuck {r b : Nat} (d : Nat) (C : IW.Cell (IS.Rewrite.Context r b)) (all : IW.Shadow.allAt C d) :
+  ¬IW.can (IS.Rewrite.sys r b) d C
+IS.Rewrite.openCase {r b : Nat} (hr : 0 < r) (hb : 0 < b) (d : Nat) (C : IW.Cell (IS.Rewrite.Context r b))
+  (clear : ∀ (w : IS.Rewrite.Context r b), C w → w.snd = none) : IW.can (IS.Rewrite.sys r b) d C
+IS.Rewrite.smaller {r b : Nat} (hr : 0 < r) (hb : 0 < b) (d : Nat) (C : IW.Cell (IS.Rewrite.Context r b))
+  (sub : ∀ (w : IS.Rewrite.Context r b), C w → IW.Shadow.level d w) (xs : List (Fin r)) (len : xs.length = d)
+  (j : IS.Command b) (miss : ¬C (xs, j)) : IW.can (IS.Rewrite.sys r b) d C
+IS.Rewrite.sharp {r b : Nat} (hr : 0 < r) (hb : 0 < b) (D : Nat) : IS.minimum (IS.Rewrite.sys r b) D ((b + 1) * r ^ D)
+IS.Rewrite.operational {r b : Nat} (n : Nat) (hr : 0 < r) (hb : 0 < b) (D : Nat) :
+  IS.Latch.tight (IS.Latch.plant n (IS.Rewrite.sys r b).step ⋯ Prod.snd) D ((b + 1) * r ^ D)
+IS.Rewrite.penalty (b r d : Nat) (hr : 0 < r) : IS.size2 b r d + (r - 1) * r ^ d = IS.size3 b r d
+IS.Interface.noAliasCost {S I W Q O A : Type} (m : IS.Interface S I W Q O A) {meaning : A → S} (k : m.Common meaning)
+  (D : Nat) (C : IW.Cell W) : IW.can m.test D C ↔ IW.can m.reference D C
+IS.Interface.sameCertificates {S I W Q O A : Type} (m : IS.Interface S I W Q O A) {meaning : A → S}
+  (k : m.Common meaning) (D n : Nat) : IW.small m.test D n ↔ IW.small m.reference D n
+IS.Interface.arbitraryMenu {S I W A : Type} {r : Nat} [Nonempty S] (hr : 0 < r) (s : IS.Interface S I W (Fin r) Bool A)
+  {meaning : A → S} (common : s.Common meaning) (d : Nat) : IW.small s.test (d + 1) ((r + 1) * r ^ d)
+IS.Interface.anyReply {S I W O A : Type} {r : Nat} [Nonempty S] (hr : 0 < r) (s : IS.Interface S I W (Fin r) O A)
+  {meaning : A → S} (common : s.Common meaning) (d : Nat) : IW.small s.test d (2 * r ^ d)
+IS.Replica.dictionary {W Q O : Type} {b : Nat} (n : Nat) (g : IW.Lab W Q O Bool) (t : W → Bool)
+  (total : ∀ (w : W) (q : Q), ∃ z v, g.step w q z v)
+  (keep : ∀ (w : W) (q : Q) (z : O) (v : W), g.step w q z v → t v = t w) (hb : 0 < b) :
+  (IS.Replica.replica n g t total keep b).Common fun a => IS.Replica.atLevel 0 a.fst
+IS.Replica.collapse {W Q O : Type} {b : Nat} (n : Nat) (g : IW.Lab W Q O Bool) (t : W → Bool)
+  (ok : ∀ (w : W) (a : Bool), g.ok w a ↔ a = t w) (total : ∀ (w : W) (q : Q), ∃ z v, g.step w q z v)
+  (keep : ∀ (w : W) (q : Q) (z : O) (v : W), g.step w q z v → t v = t w) (hb : 0 < b) (D : Nat) (C : IW.Cell W) :
+  IW.can (IS.Replica.replica n g t total keep b).test D C ↔ IW.can g D C
+IS.Replica.sharedSharp {b r : Nat} (n : Nat) (hr : 0 < r) (hb : 0 < b) (d : Nat) :
+  let l := ⋯;
+  IS.minimum (IS.Replica.replica n (IW.TwoReply.sys r) IW.TwoReply.value ⋯ ⋯ b).test (d + 1) ((r + 1) * r ^ d)
+IS.Replica.extra {b r : Nat} (hr : 0 < r) (hb : 1 < b) (d : Nat) : (r + 1) * r ^ d < IS.size2 b r d
+IS.Tables.fixed (r : Nat) (O : Type) (b : Nat) : IS.Frozen (IS.Tables.data (Fin r) O b)
+IS.Tables.cap (r b : Nat) (O : Type) : IS.width (IS.Tables.data (Fin r) O b) b
+IS.Tables.policy {Q O : Type} {b d : Nat} (p : IW.Plan Q O (IS.Command b) d) (x : IS.Tables.Input Q O (IS.Command b)) :
+  IW.succeeds (IS.Tables.data Q O b) p x ↔ IS.Tables.eval p x.fst ≠ x.snd
+IS.Tables.equivalence (Q O : Type) (b D n : Nat) : IS.Tables.helly Q O b D n ↔ IW.small (IS.Tables.data Q O b) D n
+IS.Tables.sim {X Q O : Type} {b : Nat} (next : X → Q → X) (showAt : X → Q → O) (veto : X → IS.Command b)
+  (stable : ∀ (x : X) (q : Q), veto (next x q) = veto x) {D : Nat} (p : IW.Plan Q O (IS.Command b) D) (x : X) :
+  IW.succeeds { step := fun x q z y => z = showAt x q ∧ y = next x q, ok := fun x a => a ≠ veto x } p x ↔
+    IW.succeeds (IS.Tables.data Q O b) p (IS.Tables.expand next showAt veto x)
+IS.Tables.pull {X O : Type} {b r D m : Nat} (t : IS.Tile r b X O) (h : IS.Tables.helly (Fin r) O b D m) :
+  IW.small t.sys D m
+IS.Tables.boolean {b r : Nat} (hr : 0 < r) (hb : 0 < b) (d : Nat) :
+  IS.Tables.exactSize (Fin r) Bool b (d + 1) (IS.size2 b r d)
+IS.Tables.ternary {b r : Nat} (hr : 0 < r) (hb : 0 < b) (d : Nat) :
+  IS.Tables.exactSize (Fin r) (Option Bool) b (d + 1) (IS.size3 b r d)
+IS.Tables.translate {Q O P A : Type} (i : O → P) {D : Nat} (p : IW.Plan Q P A D) (x : IW.Census.Table Q O) :
+  IS.Tables.eval (IS.Tables.mapReply i p) x = IS.Tables.eval p (IW.Census.embed i x)
+IS.Tables.lower {Q O P : Type} {b : Nat} (i : O → P) (j : P → O) (rev : ∀ (z : O), j (i z) = z) {D m : Nat}
+  (h : IS.Tables.helly Q P b D m) : IS.Tables.helly Q O b D m
+IS.Tables.saturated {O : Type} {b r : Nat} (hr : 0 < r) (hb : 0 < b) (d : Nat) (i : Option Bool → O)
+  (j : O → Option Bool) (rev : ∀ (z : Option Bool), j (i z) = z) :
+  IS.Tables.exactSize (Fin r) O b (d + 1) (IS.size3 b r d)
+IS.Core.progress {S I : Type} (c : IS.Core S I) {f : Nat → S} (h : ∀ (n : Nat), c.better (f n) (f (n + 1))) (n : Nat) :
+  c.rank (f 0) + n ≤ c.rank (f n) ∧ c.faithful (f 0) (f n)
+IS.Core.regionIff {S I : Type} (c : IS.Core S I) (R : S → S → Prop) (x : S) :
+  c.walk R x ↔ ∃ X, X x ∧ ∀ (a : S), X a → ∃ b, X b ∧ R a b ∧ c.better a b
+IS.Core.necessary {S I : Type} (c : IS.Core S I) {R : S → S → Prop} {x : S} (h : c.walk R x) : c.rich x
+IS.Core.freeIff {S I : Type} (c : IS.Core S I) (x : S) : c.walk (fun x x => True) x ↔ c.rich x
+IS.Core.finitePaths (k : Nat) :
+  ∃ f, f 0 = (0, 0) ∧ ∀ (n : Nat), n < k → IS.Core.edge (f n) (f (n + 1)) ∧ IS.Core.fork.better (f n) (f (n + 1))
+IS.Core.noInfinite : ¬IS.Core.fork.walk IS.Core.edge (0, 0)
+IS.Core.unrestrictedButBlocked : IS.Core.fork.walk (fun x x => True) (0, 0) ∧ ¬IS.Core.fork.walk IS.Core.edge (0, 0)
+IS.Coordinates.fixed (r : Nat) : IS.Frozen (IS.Coordinates.sys r)
+IS.Coordinates.leaf (r : Nat) : IW.small (IS.Coordinates.sys r) 0 2
+IS.Coordinates.fail {r : Nat} (d : Nat) (C : IW.Cell (IS.Coordinates.Ctx r)) (all : IS.Tile.full C d) :
+  ¬IW.can (IS.Coordinates.sys r) (d + 1) C
+IS.Coordinates.visible {r : Nat} (hr : 0 < r) (d : Nat) (C : IW.Cell (IS.Coordinates.Ctx r))
+  (pub : ∀ (w : IS.Coordinates.Ctx r), C w → w.fst = IS.Stage.reveal) : IW.can (IS.Coordinates.sys r) (d + 1) C
+IS.Coordinates.dropCase {r : Nat} (hr : 0 < r) (d : Nat) (C : IW.Cell (IS.Coordinates.Ctx r))
+  (sub : ∀ (w : IS.Coordinates.Ctx r), C w → IS.Tile.atLevel r (IS.Coordinates.Tag r) d w) (xs : List (Fin r))
+  (len : xs.length = d) (a : IS.Coordinates.Tag r) (miss : ¬C (IS.Stage.active xs, a)) :
+  IW.can (IS.Coordinates.sys r) (d + 1) C
+IS.Coordinates.sharp {r : Nat} (hr : 0 < r) (d : Nat) : IS.minimum (IS.Coordinates.sys r) (d + 1) (2 * r ^ (d + 1))

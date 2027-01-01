@@ -1,0 +1,41 @@
+[RCC guest boot]
+Linux 6.1.0-50-arm64 aarch64 GNU/Linux
+Lean (version 4.19.0, aarch64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Guest environment: Linux 6.1.0-50-arm64 aarch64 3.12.16
+Archive: RCC-Identity-Witness.zip sha256 96545160d47816891c57a6e8d4eb02edba13cce0ee6048c72de379735e501eae
+Verified ZIP entries: 42
+Inventory PASS 41
+Lean (version 4.19.0, aarch64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Proof modules 15 | statements 114 | added 82 | explicit 204 | nonstandard axioms 0
+Added statements without axioms: 4
+Expected rejections: 14
+Cross-check: 9930 rows, 0 discrepancies; 33 minimal full cohorts
+Additional one-query census: 26325 partial samples; maxima 3,4,4
+Inventory PASS 41
+PASS: exact obstruction bounds for the specified mathematical tasks.
+Linux replay PASS: RCC-Identity-Witness elapsed_s 7.09
+Archive: RCC-Residence.zip sha256 5ccac0b3bba5f03680911f789941c5297b4861bc549d21e7c42f065b3c53c04c
+Verified ZIP entries: 17
+Inventory PASS 16
+Lean (version 4.19.0, aarch64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Theorems 34 explicit 57 nonstandard axioms 0; rejected as intended 8
+Finite checks 6144 pass predicate 2062 fail predicate 4082 discrepancies 0
+Inventory PASS 16
+PASS: integer two-layer criterion, not deployment verification.
+Linux replay PASS: RCC-Residence elapsed_s 2.37
+Archive: RCC-Theory-Atlas.zip sha256 286bcd1a8f8c4f79e0b2627eba4fb2c6e9bb910fc9110ed721fff50cea5cf677
+Verified ZIP entries: 164
+Inventory PASS 163
+Lean (version 4.19.0, aarch64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Matched 98 parent modules, 1446 inherited index entries and 168 inherited negatives.
+Lean checks: 948 including 193 added; 1787 explicit; 226 expected rejections
+Finite checks: {'rows': 13963, 'grids': {'matrix': 4410, 'switch': 4096, 'paths': 294, 'views': 1024, 'purpose': 64, 'identity': 243, 'motion': 17, 'phase': 1344, 'fit': 1440, 'ensemble': 7, 'density': 1024}, 'disagreements': 0, 'matrix_classes': {'supercritical': 1883, 'critical': 212, 'contracting': 2315}, 'expanding_at_12': 1898, 'dwell3_eligible_prefixes': 82, 'readable_boolean_tasks': [2, 4, 4, 16], 'compatible_engines': 36, 'distinct_scalar_scores': 11}
+Theory slices and conditional switching tests matched.
+Viewer payload verified.
+Inventory PASS 163
+PASS: conditional model only. No field certification.
+Linux replay PASS: RCC-Theory-Atlas elapsed_s 61.44
+[RCC guest return 0]
+[   75.852999] reboot: Power down
+
+VZ guest stopped

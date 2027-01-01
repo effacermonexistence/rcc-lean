@@ -1,0 +1,51 @@
+Reject.lean:3:31: error: tactic 'decide' proved that the proposition
+  size2 2 2 2 = 12
+is false
+Reject.lean:4:31: error: tactic 'decide' proved that the proposition
+  size3 2 2 2 = 20
+is false
+Reject.lean:5:63: error: tactic 'decide' proved that the proposition
+  star ⋯ 2 1 (start2 2 2 0) = true
+is false
+Reject.lean:6:73: error: tactic 'decide' proved that the proposition
+  star ⋯ 2 1 (List.drop 1 (start2 2 2 0)) = false
+is false
+Reject.lean:7:66: error: tactic 'decide' proved that the proposition
+  grouped 2 ⋯ 1 (start3 2 2 0) = true
+is false
+Reject.lean:8:76: error: tactic 'decide' proved that the proposition
+  grouped 2 ⋯ 1 (List.drop 1 (start3 2 2 0)) = false
+is false
+Reject.lean:9:53: error: tactic 'decide' proved that the proposition
+  changing 2 2 1 (contexts 2 2 1) = true
+is false
+Reject.lean:10:63: error: tactic 'decide' proved that the proposition
+  changing 2 2 1 (List.drop 1 (contexts 2 2 1)) = false
+is false
+Reject.lean:11:92: error: tactic 'decide' proved that the proposition
+  Latch.machine.read (Latch.root 0) ≠ Latch.machine.read (Latch.build 0 true)
+is false
+Reject.lean:12:96: error: tactic 'decide' proved that the proposition
+  Latch.machine.B (Latch.root 0) [()] = Latch.machine.B (Latch.build 0 true) [()]
+is false
+Reject.lean:13:96: error: tactic 'decide' proved that the proposition
+  Core.sleeper.B 6 (List.replicate 6 ()) = Core.sleeper.B 7 (List.replicate 6 ())
+is false
+Reject.lean:14:76: error: tactic 'decide' proved that the proposition
+  Core.visible (Core.upgrade (Core.pack true true 4)) = false
+is false
+Reject.lean:15:78: error: tactic 'decide' proved that the proposition
+  Core.answers (Core.chain (Core.pack true false 0) 8) 7 = none
+is false
+Reject.lean:16:78: error: tactic 'decide' proved that the proposition
+  Core.answers (Core.chain (Core.pack true false 0) 8) 8 ≠ none
+is false
+Reject.lean:17:75: error: tactic 'decide' proved that the proposition
+  Rewrite.pass ([0], some 0) 1 = ([], some 0)
+is false
+Reject.lean:18:44: error: tactic 'decide' proved that the proposition
+  coord 2 1 (keys 2 1) = true
+is false
+Reject.lean:19:54: error: tactic 'decide' proved that the proposition
+  coord 2 1 (List.drop 1 (keys 2 1)) = false
+is false
