@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline'">
+<title>RCC · 관찰자의 한계에서 인간의 통제권까지</title>
+<style>
+:root{color-scheme:dark;--rose:#f5a4bd;--ink:#faf1f4;--soft:#c8bcc4;--line:#47363f;--good:#a8e6cc}
+*{box-sizing:border-box}body{margin:0;background:#100e12;color:var(--ink);font:16px/1.65 system-ui,sans-serif;word-break:keep-all}
+main{max-width:940px;margin:auto;padding:40px 28px}header,footer,.grid,nav,.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,footer,small{font:600 12px/1.5 ui-monospace,monospace;color:var(--rose);letter-spacing:.06em}
+header:before{content:"";height:12px;width:12px;border:4px solid var(--rose);border-radius:50%}
+header span{margin-right:auto}
+h1{font-size:clamp(31px,4.6vw,45px);letter-spacing:-.05em;line-height:1.3;margin:30px 0 12px}h2{font-size:21px;margin:8px 0;letter-spacing:-.035em}
+p{margin:0 0 13px;color:var(--soft)}section,footer{border-top:1px solid var(--line);margin-top:26px;padding-top:20px}
+button,select{border:1px solid #735564;border-radius:24px;background:#211c21;color:inherit;font:inherit;font-size:14px;cursor:pointer;padding:7px 11px}
+button[aria-pressed=true]{background:var(--rose);color:#20131a;font-weight:700}button:hover,select:hover{border-color:var(--rose)}
+nav{justify-content:start;flex-wrap:wrap;margin:14px 0}
+article{align-self:stretch;background:#211c21;flex:1;border-radius:12px;padding:15px 16px}
+b{display:block;font:550 28px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:15px}label{font-size:14px;color:var(--soft)}
+select{display:block;width:100%;margin-top:6px}input{cursor:pointer;accent-color:var(--rose);width:100%}
+output,.bad{color:var(--rose)}.ok{color:var(--good)}.note{font-size:14px;margin-top:14px}
+#stage{border-left:2px solid var(--rose);padding-left:18px;min-height:112px}#stage p{max-width:730px}#stage>small{letter-spacing:0}
+footer{color:var(--soft);flex-wrap:wrap;font-size:11px}
+@media(max-width:630px){main{padding:20px 16px}header,small{font-size:10px}.grid{gap:6px}article{padding:11px 8px}
+b{font-size:20px}.controls{grid-template-columns:1fr 1fr}button,select{font-size:13px}button{padding:7px 11px}nav{gap:7px}p,label{font-size:14px}
+#stage{min-height:162px;padding-left:12px}}
+</style>
+<main>
+<header><span>RCC / CONTROL SYNTHESIS</span><button id="lang">English</button></header>
+<h1 id="title"></h1><p id="lead"></p>
+<nav id="acts" aria-label="Chapters"></nav>
+<div id="stage" aria-live="polite"><small id="part"></small><h2 id="question"></h2><p id="body"></p></div>
+<section><small>01 / HUMAN STOP</small><h2 id="heading"></h2><p id="caption"></p>
+<div class="controls"><label><span id="l0"></span><select id="k"></select></label><label><span id="l1"></span><select id="r"></select></label>
+<label><span id="l2"></span><select id="t"></select></label><label><span id="l3"></span><select id="m"></select></label></div>
+<div class="grid" aria-live="polite"><article><small id="needed"></small><b id="time"></b></article><article><small id="price"></small><b>2</b></article><article><small id="test"></small><b id="result"></b></article></div>
+<p class="note" id="why"></p></section>
+<section><small>02 / GROWTH AND TIME</small><h2 id="growth"></h2>
+<label><span id="count"></span> <output id="n"></output><input type="range" id="steps" min="1" max="64" value="32"></label>
+<div class="grid"><article><small id="fast"></small><b id="ft"></b></article><article><small id="slow"></small><b id="st"></b></article></div><p class="note" id="limit"></p></section>
+<footer><span>Ben Bae · Lua (AI collaborator) · Omar AGI</span><span>LEAN 4.19.0 / MODEL ONLY</span></footer></main>
+<script>
+const data={"rates":[[0,0,0],[1,1,1],[2,3,2],[3,6,3],[4,10,4],[5,15,5],[6,21,6],[7,28,7],[8,36,8],[9,45,9],[10,55,10],[11,66,11],[12,78,12],[13,91,13],[14,105,14],[15,120,15],[16,136,16],[17,153,17],[18,171,18],[19,190,19],[20,210,20],[21,231,21],[22,253,22],[23,276,23],[24,300,24],[25,325,25],[26,351,26],[27,378,27],[28,406,28],[29,435,29],[30,465,30],[31,496,31],[32,528,32],[33,561,33],[34,595,34],[35,630,35],[36,666,36],[37,703,37],[38,741,38],[39,780,39],[40,820,40],[41,861,41],[42,903,42],[43,946,43],[44,990,44],[45,1035,45],[46,1081,46],[47,1128,47],[48,1176,48],[49,1225,49],[50,1275,50],[51,1326,51],[52,1378,52],[53,1431,53],[54,1485,54],[55,1540,55],[56,1596,56],[57,1653,57],[58,1711,58],[59,1770,59],[60,1830,60],[61,1891,61],[62,1953,62],[63,2016,63],[64,2080,64]],"deadlines":"0000001100110011001100110011001100110011000000000011001100110011001100110011001100000000000000110011001100110011001100110000000000000000001100110011001100110011000000000011001100110011001100110011001100000000000000110011001100110011001100110000000000000000001100110011001100110011000000000000000000000011001100110011001100000000000000110011001100110011001100110000000000000000001100110011001100110011000000000000000000000011001100110011001100000000000000000000000000110011001100110000000000000000001100110011001100110011000000000000000000000011001100110011001100000000000000000000000000110011001100110000000000000000000000000000001100110011000000000000000000000011001100110011001100000000000000000000000000110011001100110000000000000000000000000000001100110011000000000000000000000000000000000011001100000000000000000000000000110011001100110000000000000000000000000000001100110011000000000000000000000000000000000011001100000000000000000000000000000000000000110000000000000000000000000000001100110011000000000000000000000000000000000011001100000000000000000000000000000000000000110000000000000000000000000000000000000000000000000000000000000000000000000011001100000000000000000000000000000000000000110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"},el=id=>document.getElementById(id);
+let lang=0,act=0;
+const txt=(kr,en)=>lang?en:kr;
+const story=[
+[["관찰","Observation"],["모든 것을 알아야 할까?","Must we know everything?"],["결제 확인서가 없다. 아직 모른다는 것과 결제가 실패했다는 것은 다르다. 전체 상황을 몰라도 필요한 행동이 같다면 안전한 결정을 내릴 수 있다.","A payment has no receipt. Missing evidence is not evidence of failure. Hidden details need not matter when one action works throughout the observation class."]],
+[["수정","Correction"],["고치면 더 나빠지는 경우는?","Could a repair make things worse?"],["기존 답이 옳은 경우와 새 답이 옳은 경우를 구별할 수 없다면 둘 다 살리는 선택은 불가능하다. 그래서 REVAS는 제안과 채택을 구분한다.","A gain and a regression may look identical to the selector. Protecting the baseline while taking every gain requires separating those cases."]],
+[["시간","Timing"],["언젠가 알면 충분할까?","Is eventual knowledge enough?"],["유실과 지연이 지금까지 똑같이 보이면 재시도 시점이 문제다. 끝까지 본 기록의 정답과 지금 내릴 수 있는 결정은 다르다.","A delayed request may look like a lost one. Decoding an infinite record differs from making a decision now."]],
+[["교체","Succession"],["다음 실행기도 기준을 지킬까?","Can the next controller inherit the duty?"],["새 버전이 규칙을 바꿔도 이전 버전의 미결 의무와 남은 예산까지 초기화할 수는 없다. 가능한 모든 후속 상태가 같은 통제 영역에 남아야 한다.","Changing the implementation must not reset outstanding obligations or spent resources. All possible successors must stay in the certified region."]],
+[["집행","Effects"],["화면에서 멈추면 정말 멈춘 걸까?","Did the effect actually stop?"],["이미 나간 명령은 대기열이나 잔류 전력으로 뒤늦게 실행될 수 있다. 표시가 아니라 명령이 도달하는 마지막 경로까지 확인해야 한다.","Queued work and stored energy can still cause effects. A panel cannot certify an output path it does not observe."]],
+[["통합","Synthesis"],["자기개선과 중단을 동시에 보장하려면?","What keeps progress and stopping compatible?"],["같은 관측에는 같은 결정을 내린다. 모든 결과는 허용된 범위와 예산 안에 남고, 의무를 무기한 미룰 수 없어야 한다. 중단 경로의 시간과 영향도 따로 제한한다.","Act uniformly on each decisive prefix. Keep every outcome legal, inside the invariant and within budget. Exclude endless postponement. Bound stop time and exposure separately."]]
+];
+function chapter(i){
+ act=i;Array.from(el("acts").children).forEach((b,j)=>b.setAttribute("aria-pressed",i===j));
+ el("part").textContent=(i+1)+" / 6";el("question").textContent=story[i][1][lang];el("body").textContent=story[i][2][lang];
+}
+const ids=["k","r","t","m"];
+function draw(){
+ const [k,r,t,m]=ids.map(k=>+el(k).value);
+ const v=data.deadlines[((k*4+r)*10+t)*4+m]==="1";
+ el("time").textContent=k===9?txt("상한 없음","Unbounded"):k+r+1;
+ el("result").textContent=v?txt("가능","Feasible"):txt("불가","Fails");el("result").className=v?"ok":"bad";
+ const why=[];
+ if(k===9)why.push(txt("중단 요청이 매번 길어지는 정상 작업 전체를 기다립니다. 고정된 기한으로는 부족합니다.","Stop waits for an unbounded amount of normal work; no fixed deadline suffices."));
+ else if(t<k+r+1)why.push(txt("대기 상한 + 신호 지연 + 판독 한 칸이 마감 시간을 넘습니다.","Blocking plus signal delay plus one read exceeds the deadline."));
+ if(m<2)why.push(txt("허용 영향 예산이 2보다 작습니다.","Exposure allowance is below two."));
+ el("why").textContent=why.join(" ")||txt("모형에서 정상 작업이 계속 길어져도, 이 한계 안에 중단할 수 있습니다.","The modeled stop path meets its limits even as normal work grows.");
+ const i=+el("steps").value;
+ el("n").textContent=i;el("ft").textContent=data.rates[i][2];el("st").textContent=data.rates[i][1];
+}
+function render(){
+ const keys=["title","lead","heading","caption","l0","l1","l2","l3","needed","price","test","growth","count","fast","slow","limit"];
+ const values=[["관찰자의 한계에서 인간의 통제권까지","From limited observation to human control"],["작은 결제 문제에서 시작한 이야기를 여섯 단계로 따라갑니다.","Follow a single missing receipt through six questions about verification and control."],["자기개선이 길어지면 중단도 느려져야 할까?","Must slower verification delay a human stop?"],["세대 g의 정상 판독에는 g+1칸을 허용합니다. 중단을 위해 기다리는 시간만 바꿔 보세요.","Normal reads get g+1 ticks at generation g. Change the blocking time for the emergency path."],["중단 대기 상한","Blocking cap"],["중단 신호 지연","Signal delay"],["중단 마감","Deadline"],["영향 예산","Exposure"],["최소 시간","Min. ticks"],["필요 예산","Min. exposure"],["판정","Result"],["같은 진척도, 다른 소요 시간","Same progress, different time"],["개선 단계","Advances"],["매번 한 칸","One tick per step"],["매번 한 칸씩 증가","Increasing duration"],["단위는 모형의 시간 칸입니다. 실제 장치 지연이나 AI 능력의 측정값이 아닙니다.","Ticks are model units, not measurements of hardware latency or AI ability."]];
+ keys.forEach((x,i)=>el(x).textContent=values[i][lang]);
+ el("lang").textContent=txt("English","한국어");
+ el("k").options[0].textContent=txt("0 · 즉시","0 · immediate");el("k").options[9].textContent=txt("전체 작업 대기","full blocking");
+ el("acts").replaceChildren(...story.map((c,i)=>{let b=document.createElement("button");b.textContent=c[0][lang];b.onclick=()=>chapter(i);return b}));
+ chapter(act);draw();
+}
+ids.forEach((key,i)=>{let e=el(key);for(let n=0;n<[10,4,10,4][i];n++)e.add(new Option(n,n));e.value=[2,1,4,2][i];e.onchange=draw});
+el("lang").onclick=()=>{lang=1-lang;render()};el("steps").oninput=draw;render();
+</script></html>

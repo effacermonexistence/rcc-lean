@@ -1,0 +1,17 @@
+Same-host macOS arm64 extracted replay | RCC-Control-Synthesis.zip | b496b033fc94f0eb416d341d255906c4adce3c0ca4757728d682a5e210958255
+LEAN_NUM_THREADS=2 python3 -Bu verify.py
+Fri Jan  1 05:45:40 UTC 2027
+Inventory PASS 137
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Matched 83 parent modules, 1278 inherited index entries, 7 archive modules and 148 inherited negatives.
+Lean checks: 755 including 46 added; 1446 explicit; 168 expected rejections
+Finite checks: {'rows': 10369, 'controllers': 8192, 'feasible': 1868, 'infeasible': 6324, 'controlled_comparisons': {'lost_visibility': 134, 'progress_required': 1500, 'zero_credit': 460}, 'menus': 512, 'pairwise_only': 6, 'deadlines': 1600, 'deadline_passes': 260, 'timings': 65, 'disagreements': 0}
+Controller search, menus, response times and elapsed-cost examples match.
+Viewer payload verified.
+Inventory PASS 137
+PASS: conditional model only. No field certification.
+Fri Jan  1 05:50:31 UTC 2027
+
+node check-viewer.cjs
+PASS 1090 CSS px; English and Korean; 6 chapters, 1,600 stop settings and 64 time examples per language
+PASS 375 CSS px; English and Korean; 6 chapters, 1,600 stop settings and 64 time examples per language

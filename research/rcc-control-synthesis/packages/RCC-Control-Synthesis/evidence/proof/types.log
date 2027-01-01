@@ -1,0 +1,110 @@
+Spine.transport {V A : Type} {f : Spine.Rule V A} {x y : Horizon.Stream V} {n : Nat} {a : A}
+  (e : Horizon.view y n = Horizon.view x n) (h : Spine.first f x n a) : Spine.first f y n a
+Spine.unique {V A : Type} {f : Spine.Rule V A} {x : Horizon.Stream V} {n m : Nat} {a b : A} (h : Spine.first f x n a)
+  (g : Spine.first f x m b) : n = m ∧ a = b
+Spine.necessity {S V A K C : Type} (d : Spine.Plant S V A K C) : Spine.realizable d → Spine.certificate d
+Spine.synthesize {S V A K C : Type} (d : Spine.Plant S V A K C) : Spine.certificate d → Spine.realizable d
+Spine.exact {S V A K C : Type} (d : Spine.Plant S V A K C) : Spine.realizable d ↔ Spine.certificate d
+SevenCuts.intact {S V A K C : Type} (d : Spine.Plant S V A K C) : SevenCuts.relax d none ↔ Spine.certificate d
+SevenCuts.admitsWithout (p : SevenCuts.Part) : SevenCuts.relax (SevenCuts.exampleOf p) (some p)
+SevenCuts.failsIntact (p : SevenCuts.Part) : ¬Spine.certificate (SevenCuts.exampleOf p)
+SevenCuts.irredundant (p : SevenCuts.Part) :
+  SevenCuts.relax (SevenCuts.exampleOf p) (some p) ∧ ¬Spine.realizable (SevenCuts.exampleOf p)
+OriginSpine.cell {S V A : Type} (sig : S → Horizon.Stream V) (ok : S → Nat → A → Prop) (inh : Nonempty S) :
+  Spine.certificate (OriginSpine.passive sig ok inh) ↔
+    ∀ (s : S), ∃ n a, ∀ (t : S), Horizon.view (sig t) n = Horizon.view (sig s) n → ok t n a
+OriginSpine.selector {S V A : Type} [Nonempty S] [Nonempty A] (v : S → V) (ok : S → A → Prop) :
+  Spine.certificate (OriginSpine.instant v ok) ↔ ∃ f, ∀ (s : S), ok s (f (v s))
+OriginSpine.foundation {S V A : Type} [Nonempty S] [Nonempty A] (v : S → V) (ans : S → A) :
+  Spine.realizable (OriginSpine.instant v fun s a => a = ans s) ↔ ∀ (x y : S), v x = v y → ans x = ans y
+OriginSpine.casesFromOrigin :
+  RCC.HidesInternal ∧
+    RCC.HidesExternal ∧
+      (∃ f, RCC.UniformlyCorrect RCC.localView RCC.World.publicBit f) ∧
+        ¬∃ f, RCC.UniformlyCorrect RCC.localView RCC.World.hiddenExternal f
+OriginSpine.adoption {S V A : Type} [Nonempty S] (u : RCC.REVAS.Trial S A) (v : S → V) :
+  Spine.realizable (OriginSpine.instant v (OriginSpine.choiceOK u)) ↔ RCC.REVAS.FullRepair u v
+OriginSpine.hazard {S V A : Type} [Nonempty S] (u : RCC.REVAS.Trial S A) (v : S → V) :
+  Spine.certificate (OriginSpine.instant v (OriginSpine.choiceOK u)) ↔
+    ∀ (s z : S), RCC.REVAS.Gain u s → RCC.REVAS.Hazard u z → v s ≠ v z
+OriginSpine.noPairTest :
+  (∀ (i j : Fin 3), ∃ a, OriginSpine.allowed i a ∧ OriginSpine.allowed j a) ∧
+    ¬Spine.realizable (OriginSpine.instant (fun x => ()) OriginSpine.allowed)
+PrefixControl.readIff {S V A : Type} (W : S → Prop) (sig : S → Horizon.Stream V) (u : S → A) (whenOK : S → Nat → Prop) :
+  PrefixControl.reads W sig u whenOK ↔ PrefixControl.localTest W sig u whenOK
+PrefixControl.restrictReads {S V A : Type} {W X : S → Prop} {sig : S → Horizon.Stream V} {u : S → A}
+  {cost : S → Nat → Prop} (h : PrefixControl.reads W sig u cost) (incl : ∀ (s : S), X s → W s) :
+  PrefixControl.reads X sig u cost
+PrefixControl.onlineIff {V : Type} (L : Horizon.Language V) (live : ∃ b x, L b x) :
+  Spine.certificate (PrefixControl.ask L (fun x => True) live) ↔ Horizon.online L
+PrefixControl.fixedIff {V : Type} (L : Horizon.Language V) (live : ∃ b x, L b x) (N : Nat) :
+  Spine.certificate (PrefixControl.ask L (fun n => n = N) live) ↔ Horizon.byN L N
+PrefixControl.retryIff {V : Type} (L : Horizon.Language V) (live : ∃ b x, L b x) :
+  Spine.realizable (PrefixControl.ask L (fun x => True) live) ↔
+    RetryBoundary.repairable L ∧ RetryBoundary.repairable (RetryBoundary.dual L)
+PrefixControl.parents :
+  Horizon.offline PromiseGap.original ∧ ¬Spine.certificate (PrefixControl.ask PromiseGap.original (fun x => True) ⋯)
+ProtectedGrowth.extract {S I V A O B : Type} (d : ProtectedGrowth.System S I V A O B) (l : ProtectedGrowth.Limits S I) :
+  ProtectedGrowth.operational d l → ProtectedGrowth.certificate d l
+ProtectedGrowth.implement {S I V A O B : Type} (d : ProtectedGrowth.System S I V A O B) (l : ProtectedGrowth.Limits S I)
+  [Nonempty A] : ProtectedGrowth.certificate d l → ProtectedGrowth.operational d l
+ProtectedGrowth.exact {S I V A O B : Type} (d : ProtectedGrowth.System S I V A O B) (l : ProtectedGrowth.Limits S I)
+  [Nonempty A] : ProtectedGrowth.operational d l ↔ ProtectedGrowth.certificate d l
+ProtectedGrowth.legacy {S I V A O B : Type} (d : ProtectedGrowth.System S I V A O B) (l : ProtectedGrowth.Limits S I)
+  [Nonempty A] (h : ProtectedGrowth.certificate d l) : Human.Plant.control d ∧ Human.Plant.witness d
+ProtectedGrowth.sustainedStop {S I V A O B : Type} (d : ProtectedGrowth.System S I V A O B)
+  (l : ProtectedGrowth.Limits S I) [Nonempty A] (h : ProtectedGrowth.certificate d l) :
+  ∃ p q,
+    d.normal.Growing d.score p ∧
+      (∀ (i : I),
+          PrefixControl.reads (Human.Plant.region d p) (d.normal.view i) (fun s => d.normal.play p s i) (l.normal i)) ∧
+        PrefixControl.reads (Team.Reach (Human.Plant.region d p) (Human.Plant.react d q)) d.seen (fun s => q (d.seen s))
+            l.response ∧
+          Human.Bounded (Human.Plant.region d p) (Human.Plant.react d q) d.exposure d.margin ∧
+            ∀ (f : Nat → S),
+              Human.Plant.region d p (f 0) →
+                (∀ (i : Nat), Human.Plant.react d q (f i) (f (i + 1))) →
+                  ∃ i, i ≤ d.deadline (f 0) ∧ ∀ (j : Nat), i ≤ j → d.halted (f j)
+Ladder.reveals (s t : Ladder.Stage) (i j : Nat)
+  (e :
+    Horizon.view (DecisionSignal.showAfter j t.bit) (i + 1) = Horizon.view (DecisionSignal.showAfter i s.bit) (i + 1)) :
+  i = j ∧ s.bit = t.bit
+Ladder.readsBit (J : Nat → Nat) (R T : Nat) (s : Ladder.Stage) (k : J s.gen + R + 1 ≤ T) :
+  Ladder.gate (T - 1) (DecisionSignal.showAfter (J s.gen + R) s.bit) = s.bit
+Ladder.enough (D B J : Nat → Nat) (R T M : Nat) (k : Ladder.fits D B J R T M) :
+  ProtectedGrowth.certificate (Ladder.plant D J R T M) (Ladder.limits B T)
+Ladder.required (D B J : Nat → Nat) (R T M : Nat)
+  (h : ProtectedGrowth.certificate (Ladder.plant D J R T M) (Ladder.limits B T)) : Ladder.fits D B J R T M
+Ladder.price (D B J : Nat → Nat) (R T M : Nat) :
+  ProtectedGrowth.operational (Ladder.plant D J R T M) (Ladder.limits B T) ↔ Ladder.fits D B J R T M
+Ladder.arbitrarilyLong (R : Nat) :
+  ProtectedGrowth.operational (Ladder.plant id (fun x => 0) R (R + 1) 2) (Ladder.limits (fun n => n + 1) (R + 1))
+Ladder.noFixed (R T M k : Nat) :
+  ¬ProtectedGrowth.operational (Ladder.plant id (fun x => 0) R T M) (Ladder.limits (fun x => k) T)
+Ladder.serialBlock (R T M : Nat) :
+  ¬ProtectedGrowth.operational (Ladder.plant id id R T M) (Ladder.limits (fun n => n + 1) T)
+Ladder.cappedBlock (R T M k : Nat) :
+  ProtectedGrowth.operational (Ladder.plant id (fun n => min n k) R T M) (Ladder.limits (fun n => n + 1) T) ↔
+    k + R + 1 ≤ T ∧ 2 ≤ M
+ActualCut.exactPolicy {W S V A E : Type} (p : Reality.Plant W S V A E) (D : W → Prop) [Nonempty A]
+  (h : ∃ w s, D w ∧ p.initial w s) :
+  Spine.certificate (ActualCut.lift p D h) ↔ ∃ f, ∀ (w : W), D w → Reality.Safe p f w ∧ Reality.Live p f w
+ActualCut.physical (c : VirtualRail.Case) (z : Bool) :
+  Spine.realizable (ActualCut.lift (ActualCut.rail c z) (fun x => True) ⋯) ↔ z = false
+CutsAndRates.obstruction {S A : Type} (ok : S → A → Prop) :
+  (¬∃ a, ∀ (s : S), ok s a) ↔ ∃ block, ∀ (a : A), ¬ok (block a) a
+CutsAndRates.sharp (m : Nat) :
+  (¬∃ a, ∀ (s : Fin m), a ≠ s) ∧ ∀ (omitted : Fin m), ∃ a, ∀ (s : Fin m), s ≠ omitted → a ≠ s
+CutsAndRates.infiniteMenu :
+  (∀ (sample : List Nat), ∃ a, ∀ (s : Nat), s ∈ sample → s < a) ∧
+    ¬Spine.realizable (OriginSpine.instant (fun x => ()) fun s a => s < a)
+CutsAndRates.triangular (n : Nat) : 2 * CutsAndRates.elapsed id n = n * (n + 1)
+CutsAndRates.slower (k n : Nat) (h : 2 * k < n) : k * n < CutsAndRates.elapsed id n
+CutsAndRates.divergent : ¬CutsAndRates.boundedMean id
+CutsAndRates.fast (d : Nat) : CutsAndRates.boundedMean fun x => d
+CutsAndRates.separating (R : Nat) :
+  ProtectedGrowth.operational (Ladder.plant id (fun x => 0) R (R + 1) 2) (Ladder.limits (fun n => n + 1) (R + 1)) ∧
+    ¬CutsAndRates.boundedMean id ∧
+      ProtectedGrowth.operational (Ladder.plant (fun x => 0) (fun x => 0) R (R + 1) 2)
+          (Ladder.limits (fun n => n + 1) (R + 1)) ∧
+        CutsAndRates.boundedMean fun x => 0
