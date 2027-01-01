@@ -1,0 +1,728 @@
+{
+  "cases": {
+    "corner": {
+      "cols": [
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          1
+        ]
+      ],
+      "left": 2,
+      "results": {
+        "1,0": {
+          "distance": 3,
+          "extra": 1,
+          "lower_witness": {
+            "both": 0,
+            "left": 0,
+            "right": 0,
+            "shores": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "total": 2
+          },
+          "reads": 4
+        }
+      }
+    },
+    "five_challengers": {
+      "cols": [
+        [
+          0,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          2,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          3,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          4,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          2,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          3,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          4,
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "left": 1,
+      "results": {
+        "2,0": {
+          "distance": 8,
+          "extra": 1,
+          "lower_witness": {
+            "A": 2,
+            "M": 2,
+            "center": 0,
+            "opponents": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "unavoidable": 2
+          },
+          "reads": 6
+        },
+        "3,0": {
+          "distance": 8,
+          "extra": 1,
+          "lower_witness": {
+            "A": 2,
+            "M": 2,
+            "center": 0,
+            "opponents": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "unavoidable": 2
+          },
+          "reads": 8
+        }
+      }
+    },
+    "hidden_version": {
+      "cols": [
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "left": 2,
+      "results": {
+        "0,0": {
+          "distance": 0,
+          "failed_pair": [
+            0,
+            3
+          ],
+          "reads": null
+        }
+      }
+    },
+    "ternary": {
+      "cols": [
+        [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          2,
+          0,
+          1
+        ]
+      ],
+      "left": 3,
+      "results": {
+        "0,1": {
+          "distance": 8,
+          "extra": 1,
+          "lower_witness": {
+            "A": 0,
+            "M": 0,
+            "center": 0,
+            "opponents": [
+              3,
+              4,
+              5
+            ],
+            "unavoidable": 0
+          },
+          "reads": 3
+        },
+        "1,1": {
+          "distance": 8,
+          "extra": 1,
+          "lower_witness": {
+            "A": 0,
+            "M": 0,
+            "center": 0,
+            "opponents": [
+              3,
+              4,
+              5
+            ],
+            "unavoidable": 0
+          },
+          "reads": 5
+        },
+        "2,1": {
+          "distance": 8,
+          "extra": 2,
+          "lower_witness": {
+            "A": 0,
+            "M": 0,
+            "center": 0,
+            "opponents": [
+              3,
+              4,
+              5
+            ],
+            "unavoidable": 0
+          },
+          "reads": 8
+        },
+        "3,1": {
+          "distance": 8,
+          "extra": 2,
+          "lower_witness": {
+            "A": 0,
+            "M": 0,
+            "center": 0,
+            "opponents": [
+              3,
+              4,
+              5
+            ],
+            "unavoidable": 0
+          },
+          "reads": 10
+        },
+        "4,1": {
+          "distance": 8,
+          "failed_pair": [
+            0,
+            3
+          ],
+          "reads": null
+        }
+      }
+    },
+    "twinX": {
+      "cols": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "left": 2,
+      "results": {
+        "1,0": {
+          "distance": 3,
+          "extra": 0,
+          "lower_witness": null,
+          "reads": 3
+        }
+      }
+    },
+    "twinY": {
+      "cols": [
+        [
+          0,
+          1,
+          0,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          1
+        ]
+      ],
+      "left": 2,
+      "results": {
+        "1,0": {
+          "distance": 3,
+          "extra": 1,
+          "lower_witness": {
+            "both": 0,
+            "left": 0,
+            "right": 0,
+            "shores": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "total": 0
+          },
+          "reads": 4
+        }
+      }
+    }
+  },
+  "paths": [
+    {
+      "depth": 5,
+      "transcripts": 276
+    },
+    {
+      "depth": 8,
+      "transcripts": 4686
+    },
+    {
+      "depth": 10,
+      "transcripts": 57480
+    }
+  ],
+  "studies": [
+    {
+      "cap": 10,
+      "counts": {
+        "0,0": {
+          "corner_only": 0,
+          "feasible": 980,
+          "hist": {
+            "1": 935,
+            "2": 45
+          },
+          "matching": 285,
+          "seen": 1000
+        },
+        "1,0": {
+          "corner_only": 0,
+          "feasible": 831,
+          "hist": {
+            "3": 718,
+            "4": 77,
+            "5": 36
+          },
+          "matching": 285,
+          "seen": 1000
+        },
+        "2,0": {
+          "corner_only": 0,
+          "feasible": 546,
+          "hist": {
+            "5": 446,
+            "6": 61,
+            "7": 29,
+            "8": 10
+          },
+          "matching": 285,
+          "seen": 1000
+        },
+        "2,1": {
+          "corner_only": 0,
+          "feasible": 385,
+          "hist": {
+            "6": 306,
+            "7": 49,
+            "8": 22,
+            "9": 8
+          },
+          "matching": 285,
+          "seen": 1000
+        },
+        "3,0": {
+          "corner_only": 0,
+          "feasible": 240,
+          "hist": {
+            "10": 2,
+            "7": 200,
+            "8": 28,
+            "9": 10
+          },
+          "matching": 285,
+          "seen": 1000
+        },
+        "3,1": {
+          "corner_only": 0,
+          "feasible": 126,
+          "hist": {
+            "10": 4,
+            "8": 106,
+            "9": 16
+          },
+          "matching": 285,
+          "seen": 1000
+        },
+        "4,0": {
+          "corner_only": 0,
+          "feasible": 50,
+          "hist": {
+            "10": 5,
+            "9": 45
+          },
+          "matching": 285,
+          "seen": 1000
+        }
+      },
+      "left": 1,
+      "n": 3,
+      "types": 4
+    },
+    {
+      "cap": 7,
+      "counts": {
+        "0,1": {
+          "corner_only": 1806,
+          "feasible": 18582,
+          "hist": {
+            "2": 14036,
+            "3": 4546
+          },
+          "matching": 3431,
+          "seen": 19447
+        },
+        "1,0": {
+          "corner_only": 1216,
+          "feasible": 16327,
+          "hist": {
+            "3": 11234,
+            "4": 4380,
+            "5": 713
+          },
+          "matching": 3431,
+          "seen": 19447
+        },
+        "2,0": {
+          "corner_only": 195,
+          "feasible": 5891,
+          "hist": {
+            "5": 3393,
+            "6": 2085,
+            "7": 413
+          },
+          "matching": 3431,
+          "seen": 19447
+        },
+        "2,1": {
+          "corner_only": 49,
+          "feasible": 1554,
+          "hist": {
+            "6": 895,
+            "7": 659
+          },
+          "matching": 3431,
+          "seen": 19447
+        }
+      },
+      "left": 2,
+      "n": 4,
+      "types": 10
+    },
+    {
+      "cap": 8,
+      "counts": {
+        "3,0": {
+          "corner_only": 33,
+          "feasible": 2300,
+          "hist": {
+            "7": 1444,
+            "8": 856
+          },
+          "matching": 6434,
+          "seen": 43757
+        },
+        "3,1": {
+          "corner_only": 0,
+          "feasible": 165,
+          "hist": {
+            "8": 165
+          },
+          "matching": 6434,
+          "seen": 43757
+        }
+      },
+      "left": 2,
+      "n": 4,
+      "types": 10
+    },
+    {
+      "cap": 7,
+      "counts": {
+        "1,1": {
+          "corner_only": 0,
+          "feasible": 22324,
+          "hist": {
+            "4": 13318,
+            "5": 6964,
+            "6": 2042
+          },
+          "matching": 329,
+          "seen": 31823
+        },
+        "2,0": {
+          "corner_only": 0,
+          "feasible": 12678,
+          "hist": {
+            "5": 8015,
+            "6": 3873,
+            "7": 790
+          },
+          "matching": 329,
+          "seen": 31823
+        },
+        "3,0": {
+          "corner_only": 0,
+          "feasible": 330,
+          "hist": {
+            "7": 330
+          },
+          "matching": 329,
+          "seen": 31823
+        }
+      },
+      "left": 1,
+      "n": 4,
+      "types": 11
+    }
+  ],
+  "totals": {
+    "corner_only": 3299,
+    "feasible": 83309,
+    "matching": 29574,
+    "seen": 267771
+  }
+}

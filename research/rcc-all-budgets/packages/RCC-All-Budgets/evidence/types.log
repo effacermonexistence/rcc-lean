@@ -1,0 +1,269 @@
+Depth.singletons {W I Y : Type} (C : ReadGame.System W I Y) {s : List I} {b h r : Nat} (v : Depth.stars C s b h r)
+  (x y : W) : Inverse.opposed C x y → h + 2 * b < Inverse.count s (Depth.away C x y [])
+Depth.supports {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b h r : Nat}
+  (v : Depth.stars C s b h r) : ReadGame.enough C s b h
+Depth.updateTotal {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) (l : W → Nat) (i : I) (a : Y) (y : W)
+  (T : List W) : Depth.total (ReadGame.bump C l i a) y T = Depth.total l y T + Depth.total (Depth.charge C i a) y T
+Depth.constant {W : Type} (l : W → Nat) (T : List W) (v : Nat) (h : ∀ (z : W), z ∈ T → l z = v) :
+  Panel.weight l T = T.length * v
+Depth.survives {W : Type} {y : W} {T : List W} (l : W → Nat) (b : Nat)
+  (u : Depth.total l y T < (T.length + 1) * (b + 1)) : ∃ z, z ∈ y :: T ∧ l z ≤ b
+Depth.zeroCharge {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {i : I} {y : W} {T : List W} (a : Y)
+  (u : ∀ (z : W), z ∈ y :: T → C.read i z = a) : Depth.total (Depth.charge C i a) y T = 0
+Depth.hitCharge {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {i : I} {y : W} {T : List W} (a : Y)
+  (u : ∃ z, z ∈ y :: T ∧ C.read i z = a) : Depth.total (Depth.charge C i a) y T ≤ T.length
+Depth.fullCharge {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {i : I} {y : W} {T : List W} (a : Y)
+  (u : ∀ (z : W), z ∈ y :: T → C.read i z ≠ a) : Depth.total (Depth.charge C i a) y T = T.length + 1
+Depth.soloCharge {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {i : I} {x y : W} {T : List W}
+  (v : Triangular.dispersed C s) (m : i ∈ s) (p : Depth.peers C x y T) :
+  T.length ≤ Depth.total (Depth.charge C i (C.read i x)) y T
+Depth.sustain {b r t o k : Nat} (u : t ≤ b + r + 1) (v : o + k * r ≤ b) : k * t + o < (k + 1) * (b + 1)
+Depth.stalled {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat} {b h r m t o : Nat}
+  {x y : W} {T : List W} (p : Depth.peers C x y T) (w : ReadGame.win C b m s l h)
+  (clock : m + t + l x = 2 * b + h + 1 + r) (live : l x ≤ b) (age : t ≤ b + r + 1) (spent : o + T.length * r ≤ b)
+  (mass : Depth.total l y T ≤ T.length * t + o) (a : Inverse.count s (Depth.mixed C x y T) + o + T.length * r ≤ h + b)
+  (d : Inverse.count s (Depth.away C x y T) + o + T.length * r + l x ≤ h + 2 * b) : False
+Depth.necessary {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b h r : Nat}
+  (w : ReadGame.can C s b h (2 * b + h + 1 + r)) : Depth.stars C s b h r
+Depth.toll {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {i : I} {x y : W} {T : List W}
+  (p : Depth.peers C x y T) (v : Triangular.dispersed C s) (m : i ∈ s) (a : Y) :
+  let w := Depth.total (Depth.charge C i a) y T;
+  let f := ReadGame.miss (C.read i x) a;
+  T.length ≤ w + T.length * f ∧
+    T.length + Inverse.ind (Depth.mixed C x y T) i ≤ w + T.length * f ∧
+      T.length + Inverse.ind (Depth.away C x y T) i ≤ w + T.length * f + f
+Depth.bankInit {W I Y : Type} (C : ReadGame.System W I Y) {s : List I} {b h r : Nat} (v : Depth.stars C s b h r) :
+  Depth.bank C s (fun x => 0) b h r 0
+Depth.bankStep {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s u : List I} {l : W → Nat} {b h r t : Nat}
+  {i : I} (v : Depth.bank C s l b h r t) (good : Triangular.dispersed C s) (p : s.Perm (i :: u)) (a : Y) :
+  Depth.bank C u (ReadGame.bump C l i a) b h r (t + 1)
+Depth.bankHole {W I Y : Type} (C : ReadGame.System W I Y) {s u : List I} {l : W → Nat} {b h r t : Nat} {i : I}
+  (v : Depth.bank C s l b h r t) (p : s.Perm (i :: u)) (k : 0 < h) : Depth.bank C u l b (h - 1) r t
+Depth.crowd {W I Y : Type} (C : ReadGame.System W I Y) {s : List I} {l : W → Nat} {b h r t : Nat} {x y : W} {T : List W}
+  (v : Depth.bank C s l b h r t) (p : Depth.peers C x y T)
+  (crit : ∀ (z : W), z ∈ y :: T → Inverse.urgent C l b r t x z) : ∃ i, i ∈ s ∧ Depth.away C x y T i
+Depth.balance {W I Y : Type} (C : ReadGame.System W I Y) (s : List I) (P Q : Depth.Side W) :
+  Inverse.count s (Depth.spl C P Q) + Inverse.count s (Depth.spr C P Q) ≤
+    Inverse.count s (Depth.separates C P Q) + Inverse.count s (Depth.both C P Q)
+Depth.spendSlot {W I Y : Type} (C : ReadGame.System W I Y) {P Q : Depth.Side W} {s u : List I} {a c h : Nat} {i : I}
+  (p : s.Perm (i :: u)) (e : Depth.separates C P Q i) (v : Depth.jam C s P Q a c h) :
+  0 < h ∧ Depth.jam C u P Q a c (h - 1) ∨
+    Depth.flat C Q i ∧ 0 < a ∧ Depth.jam C u P Q (a - 1) c h ∨ Depth.flat C P i ∧ 0 < c ∧ Depth.jam C u P Q a (c - 1) h
+Depth.plusSlot {W I Y : Type} (C : ReadGame.System W I Y) {P Q : Depth.Side W} {s u : List I} {a c h : Nat} {i : I}
+  (p : s.Perm (i :: u))
+  (v :
+    0 < h ∧ Depth.jam C u P Q a c (h - 1) ∨
+      Depth.flat C Q i ∧ 0 < a ∧ Depth.jam C u P Q (a - 1) c h ∨
+        Depth.flat C P i ∧ 0 < c ∧ Depth.jam C u P Q a (c - 1) h) :
+  Depth.jam C s P Q a c h
+Depth.usable {W I Y : Type} (C : ReadGame.System W I Y) {P Q : Depth.Side W} {s : List I} {a c h : Nat}
+  (v : ¬Depth.jam C s P Q a c h) : ∃ j, j ∈ s ∧ Depth.separates C P Q j
+Depth.jamLoses {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {P Q : Depth.Side W} {s : List I}
+  {l : W → Nat} {a c b h m : Nat} (p : Depth.big P) (q : Depth.big Q)
+  (e : ∀ (x y : W), P x → Q y → Inverse.opposed C x y) (v : Depth.jam C s P Q a c h) (w : ReadGame.win C b m s l h)
+  (A : ∀ (x : W), P x → a + l x = b) (B : ∀ (y : W), Q y → c + l y = b) (clock : m = a + c + h + 1) : False
+Depth.noJam {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b h : Nat}
+  (w : ReadGame.can C s b h (2 * b + h + 1)) : Depth.corners C s b h
+Depth.cross {W I Y : Type} (C : ReadGame.System W I Y) {l : W → Nat} {b t r : Nat} (v : Inverse.safe C l b r t)
+  {x y u z : W} (a : Inverse.urgent C l b r t x y) (d : Inverse.urgent C l b r t u z) (f : C.value x = C.value u) :
+  l x = l u ∧ l y = l z
+Depth.shieldStart {W I Y : Type} (C : ReadGame.System W I Y) {s : List I} {b h r : Nat}
+  (a : r = 0 → Depth.corners C s b h) : Depth.shield C s (fun x => 0) b h r 0
+Depth.shieldHole {W I Y : Type} (C : ReadGame.System W I Y) {s u : List I} {i : I} {l : W → Nat} {b h r t : Nat}
+  (a : Depth.shield C s l b h r t) (d : s.Perm (i :: u)) (pos : 0 < h) : Depth.shield C u l b (h - 1) r t
+Depth.pattern {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {P Q : Depth.Side W} {s : List I} {i : I}
+  {l : W → Nat} {b r t : Nat} (p : Depth.big P) (q : Depth.big Q) (g : Triangular.dispersed C s)
+  (v : Inverse.safe C l b r t) (m : i ∈ s) (a : Y)
+  (e : ∀ (x y : W), P x → Q y → Inverse.urgent C (ReadGame.bump C l i a) b r (t + 1) x y) :
+  ((∀ (x : W), P x → C.read i x = a) ∧ ∀ (y : W), Q y → C.read i y ≠ a) ∨
+    (∀ (x : W), P x → C.read i x ≠ a) ∧ ∀ (y : W), Q y → C.read i y = a
+Depth.shieldStep {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s u : List I} {i : I} {l : W → Nat}
+  {b h r t : Nat} (a : Depth.shield C s l b h r t) (d : s.Perm (i :: u)) (g : Triangular.dispersed C s)
+  (v : Inverse.safe C l b r t) (z : Y) : Depth.shield C u (ReadGame.bump C l i z) b h r (t + 1)
+Depth.flipEdge {W I Y : Type} (C : ReadGame.System W I Y) {l : W → Nat} {b r t : Nat} {x y : W}
+  (e : Inverse.urgent C l b r t x y) : Inverse.urgent C l b r t y x
+Depth.representative {W I Y : Type} (C : ReadGame.System W I Y) {s : List I} (D : Depth.Side W) (x y : W) (e : D y)
+  (bad : ∀ (i : I), i ∈ s → ∃ z, D z ∧ C.read i x = C.read i z) :
+  ∃ T, (y :: T).Nodup ∧ (∀ (z : W), z ∈ y :: T → D z) ∧ ∀ (i : I), i ∈ s → ∃ z, z ∈ y :: T ∧ C.read i x = C.read i z
+Depth.singleCut {W I Y : Type} (C : ReadGame.System W I Y) {s : List I} {l : W → Nat} {b h r t : Nat}
+  (v : Depth.bank C s l b h r t) (B : Depth.Side W) {x y : W} (p : B y)
+  (a : ∀ (z : W), B z → Inverse.urgent C l b r t x z) : ∃ i, i ∈ s ∧ ∀ (z : W), B z → C.read i x ≠ C.read i z
+Depth.cutAll {W I Y : Type} (C : ReadGame.System W I Y) {s : List I} {l : W → Nat} {b h r t : Nat}
+  (v : Depth.bank C s l b h r t) (k : Depth.shield C s l b h r t) {A B : Depth.Side W} {x y : W} (p : A x) (q : B y)
+  (g : ∀ (a d : W), A a → B d → Inverse.urgent C l b r t a d) : ∃ i, i ∈ s ∧ Depth.separates C A B i
+Depth.select {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat} {b h r t : Nat}
+  (v : Depth.bank C s l b h r t) (k : Depth.shield C s l b h r t) (clock : Inverse.safe C l b r t)
+  (res : Inverse.ready C s l b h) (pending : ¬ReadGame.close C b l) : ∃ i, i ∈ s ∧ Inverse.permitted C l b r t i
+Depth.run {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat} {b h r t m : Nat}
+  (g : Triangular.dispersed C s) (res : Inverse.ready C s l b h) (v : Depth.bank C s l b h r t)
+  (k : Depth.shield C s l b h r t) (clock : Inverse.safe C l b r t) (f : 2 * b + h + 1 + r ≤ m + t) :
+  ReadGame.win C b m s l h
+Depth.allSlack {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} (g : Triangular.dispersed C s)
+  (b h r : Nat) : ReadGame.can C s b h (2 * b + h + 1 + r) ↔ Depth.check C s b h r
+Depth.allBudgets {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} (g : Triangular.dispersed C s)
+  (ne : Inverse.nontrivial C) (b h m : Nat) :
+  ReadGame.can C s b h m ↔ 2 * b + h + 1 ≤ m ∧ Depth.check C s b h (m - (2 * b + h + 1))
+Depth.feeIff (k A M b h r : Nat) (pos : 0 < k) :
+  Depth.fee k A M b h ≤ r ↔ k * r ≤ b → h + b < A + k * r ∨ h + 2 * b < M + k * r
+Depth.feeCap (k A M b h : Nat) (pos : 0 < k) : Depth.fee k A M b h ≤ b + 1
+Depth.priceForm {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) (s : List I) (b h r : Nat) :
+  Depth.check C s b h r ↔ ReadGame.enough C s b h ∧ Depth.ceilingAt C s b h r
+Depth.top {W I Y : Type} (C : ReadGame.System W I Y) (s : List I) (b h : Nat) : Depth.ceilingAt C s b h (b + 1)
+Depth.increase {W I Y : Type} (C : ReadGame.System W I Y) {s : List I} {b h r : Nat} (v : Depth.ceilingAt C s b h r)
+  {q : Nat} (e : r ≤ q) : Depth.ceilingAt C s b h q
+Depth.existsFee {W I Y : Type} (C : ReadGame.System W I Y) (s : List I) (b h : Nat) :
+  ∃ R, Depth.leastFee C s b h R ∧ R ≤ b + 1
+Depth.optimum {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} (g : Triangular.dispersed C s)
+  (ne : Inverse.nontrivial C) (b h R : Nat) (F : Depth.leastFee C s b h R) (m : Nat) :
+  ReadGame.can C s b h m ↔ ReadGame.enough C s b h ∧ 2 * b + h + 1 + R ≤ m
+Depth.globalLaw {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} (g : Triangular.dispersed C s)
+  (ne : Inverse.nontrivial C) (b h : Nat) :
+  ∃ R,
+    Depth.leastFee C s b h R ∧
+      R ≤ b + 1 ∧ ∀ (m : Nat), ReadGame.can C s b h m ↔ ReadGame.enough C s b h ∧ 2 * b + h + 1 + R ≤ m
+Depth.inverse {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) (ways : List I → Prop)
+  (ok : ∀ (s : List I), ways s → Triangular.dispersed C s) (ne : Inverse.nontrivial C) (b h m : Nat) :
+  (∃ s, ways s ∧ ReadGame.can C s b h m) ↔
+    ∃ s, ways s ∧ ReadGame.enough C s b h ∧ 2 * b + h + 1 ≤ m ∧ Depth.ceilingAt C s b h (m - (2 * b + h + 1))
+Depth.monoCount {I : Type} {s : List I} {p q : I → Prop} (v : ∀ (j : I), j ∈ s → p j → q j) :
+  Inverse.count s p ≤ Inverse.count s q
+Depth.paid {W I Y : Type} (C : ReadGame.System W I Y) {s : List I} {b h : Nat} (g : Inverse.distinctAt C s)
+  (G : h < Inverse.count s (Inverse.fullAt C)) : Depth.corners C s b h
+Depth.noShared {W I Y : Type} (C : ReadGame.System W I Y) {s : List I} {x y : W} {T : List W}
+  (g : Inverse.distinctAt C s) (p : Depth.peers C x y T) (pos : 0 < T.length) :
+  Inverse.count s (Depth.mixed C x y T) = Inverse.count s (Depth.away C x y T)
+Depth.countMatches {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) (s : List I) (x y : W) :
+  Depth.agreeCount C s x y = Inverse.count s fun i => C.read i x = C.read i y
+Depth.hist {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {x y : W} {T : List W}
+  (v : Triangular.dispersed C s) (p : Depth.peers C x y T) :
+  Inverse.count s (Depth.away C x y T) + Panel.weight (Depth.agreeCount C s x) (y :: T) = s.length
+Depth.matchLaw {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} (g : ReadGame.thin C s 0)
+  (ne : Inverse.nontrivial C) (b h r : Nat) :
+  ReadGame.can C s b h (2 * b + h + 1 + r) ↔
+    ReadGame.enough C s b h ∧ (r = 0 → h < Inverse.count s (Inverse.fullAt C)) ∧ Depth.tails C s b h r
+Depth.compressed {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} (g : ReadGame.thin C s 0)
+  (ne : Inverse.nontrivial C) (b h m : Nat) :
+  ReadGame.can C s b h m ↔
+    2 * b + h + 1 ≤ m ∧
+      ReadGame.enough C s b h ∧
+        (m = 2 * b + h + 1 → h < Inverse.count s (Inverse.fullAt C)) ∧ Depth.tails C s b h (m - (2 * b + h + 1))
+Depth.oldOpening {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {h : Nat}
+  (g : ReadGame.thin C s 0) (ne : Inverse.nontrivial C) (d : ReadGame.enough C s 1 h) :
+  Inverse.opening C s h ↔ h < Inverse.count s (Inverse.fullAt C) ∧ Depth.tails C s 1 h 0
+Depth.oldTriples {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b h : Nat}
+  (g : Triangular.dispersed C s) (pos : 0 < b) (d : ReadGame.enough C s b h) :
+  Triangular.robust C s b h ↔ Depth.stars C s b h b
+Depth.simple {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} (g : ReadGame.thin C s 0)
+  (b h r : Nat) : Depth.stars C s b h r ↔ ReadGame.enough C s b h ∧ Depth.manyCut C s b h r
+Depth.shrink {W : Type} (s : List W) : ∃ u, u.Nodup ∧ u.length ≤ s.length ∧ ∀ (x : W), x ∈ u ↔ x ∈ s
+Depth.extension {W I Y : Type} (C : ReadGame.System W I Y) {s : List I} {b h r : Nat} (g : Depth.manyCut C s b h r)
+  (x y : W) (T : List W) (d : ∀ (z : W), z ∈ y :: T → Inverse.opposed C x z) (cap : T.length * r ≤ b) :
+  h + b < Inverse.count s (Depth.away C x y T) + T.length * r
+RingPrice.exactSpread {n : Nat} {B : List Nat} {s : List (Fin n)} {b h r : Nat} (g : 3 ≤ n) (base : Panel.basis n B) :
+  Depth.manyCut (Panel.channel n) s b h r ↔ RingPrice.spread s B b h r
+RingPrice.law {n : Nat} {B : List Nat} (g : 3 ≤ n) (base : Panel.basis n B) (s : List (Fin n)) (b h m : Nat) :
+  ReadGame.can (Panel.channel n) s b h m ↔
+    2 * b + h + 1 < m ∧ Panel.multi s B (2 * b + h + 1) ∧ RingPrice.spread s B b h (m - (2 * b + h + 1))
+Rounds.stage {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) (s : List I) (b h m : Nat) (nd : s.Nodup)
+  (g : Triangular.dispersed C s) (v : Inverse.nontrivial C) :
+  (∃ p, Rounds.certified C s b h m p) ↔ 2 * b + h + 1 ≤ m ∧ Depth.check C s b h (m - (2 * b + h + 1))
+Rounds.honest {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) (b : Nat) (w : W)
+  (p : Blueprint.Tree I (Option Y) Bool) (z : (W → Nat) × Nat) :
+  ∃ f a, Blueprint.Lands (Blueprint.reader C b) p z f a ∧ f.fst w = z.fst w
+Rounds.scheduleIff {W I Y X : Type} [DecidableEq Y] (D : Rounds.Spec X W I Y) (v : Rounds.regime D) :
+  (∃ q, ∀ (x : X), D.safeState x → Rounds.packet D x (q x)) ↔ ∀ (x : X), D.safeState x → Rounds.bounded D x
+Rounds.contractIff {W I Y X : Type} [DecidableEq Y] (D : Rounds.Spec X W I Y) (q : X → Blueprint.Tree I (Option Y) Bool)
+  (p : ∀ (x : X), D.safeState x → Rounds.packet D x (q x)) :
+  Rounds.contract D ↔
+    ∀ (x : X),
+      D.safeState x → ∀ (w : W) (a : Bool) (x' : X), Rounds.admits D (q x) x w a → D.effect x w a x' → D.safeState x'
+Rounds.invariant {W I Y X : Type} [DecidableEq Y] (D : Rounds.Spec X W I Y) (q : X → Blueprint.Tree I (Option Y) Bool)
+  (p : ∀ (x : X), D.safeState x → Rounds.packet D x (q x)) (k : Rounds.contract D) (run : Nat → X)
+  (start : D.safeState (run 0))
+  (executed : ∀ (t : Nat), ∃ w a, Rounds.admits D (q (run t)) (run t) w a ∧ D.effect (run t) w a (run (t + 1)))
+  (t : Nat) : D.safeState (run t)
+Rounds.exactGate {W I Y X : Type} [DecidableEq Y] (D : Rounds.Spec X W I Y) (v : Rounds.regime D) :
+  (∃ q,
+      (∀ (x : X), D.safeState x → Rounds.packet D x (q x)) ∧
+        ∀ (x : X),
+          D.safeState x →
+            ∀ (w : W) (a : Bool) (x' : X), Rounds.admits D (q x) x w a → D.effect x w a x' → D.safeState x') ↔
+    (∀ (x : X), D.safeState x → Rounds.bounded D x) ∧ Rounds.contract D
+Rounds.known (v : Bool) (s : List Nat) (b h : Nat) :
+  ReadGame.can (Rounds.version v) s b h (2 * b + h + 1) ↔ 2 * b + h + 1 ≤ s.length
+Rounds.unsignaled (s : List Nat) (b h m : Nat) : ¬ReadGame.can Rounds.hidden s b h m
+Rounds.viable (v : Bool) :
+  Rounds.regime (Rounds.plant v) ∧ ∀ (x : Bool), (Rounds.plant v).safeState x → Rounds.bounded (Rounds.plant v) x
+Rounds.bypassBoundary (v : Bool) : Rounds.contract (Rounds.plant v) ↔ v = false
+Rounds.vetoIff (v : Bool) :
+  (∃ q,
+      (∀ (x : Bool), (Rounds.plant v).safeState x → Rounds.packet (Rounds.plant v) x (q x)) ∧
+        ∀ (x : Bool),
+          (Rounds.plant v).safeState x →
+            ∀ (w a y : Bool),
+              Rounds.admits (Rounds.plant v) (q x) x w a →
+                (Rounds.plant v).effect x w a y → (Rounds.plant v).safeState y) ↔
+    v = false
+RingPrice.twoCount {n : Nat} (s : List (Fin n)) (a c : Nat) :
+  Inverse.count s (RingPrice.exterior 3 [a, c]) = Panel.weight (Geometry.faces n 3 a c) s
+RingPrice.firstCount {n : Nat} (s : List (Fin n)) (a : Nat) :
+  Inverse.count s (RingPrice.exterior 3 [a]) = Panel.weight (Panel.outside 3 a) s
+RingPrice.tri {n b h r : Nat} {s : List (Fin n)} (d : Panel.multi s [3] (2 * b + h + 1)) :
+  RingPrice.spread s [3] b h r ↔
+    b < 2 * r ∧ (r ≤ b → ∀ (a c : Nat), b + h < Panel.weight (Geometry.faces n 3 a c) s + r)
+RingPrice.concrete {n : Nat} (g : 3 ≤ n) (base : Panel.basis n [3]) (s : List (Fin n)) (V : Nat)
+  (lo : ∀ (a c : Nat), V ≤ Panel.weight (Geometry.faces n 3 a c) s)
+  (hi : ∃ a c, Panel.weight (Geometry.faces n 3 a c) s = V) (b h m : Nat) :
+  ReadGame.can (Panel.channel n) s b h m ↔
+    Panel.multi s [3] (2 * b + h + 1) ∧ 2 * b + h + 1 + max (b / 2 + 1) (b + 1 - (V - h)) ≤ m
+RingPrice.basis27 : Panel.basis 27 [3]
+RingPrice.exactTwelve (b h m : Nat) :
+  ReadGame.can (Panel.channel 27) RingPrice.twelve b h m ↔
+    2 * b + h + 1 ≤ 8 ∧ 2 * b + h + 1 + max (b / 2 + 1) (b + 1 - (4 - h)) ≤ m
+RingPrice.milestones (m : Nat) :
+  (ReadGame.can (Panel.channel 27) RingPrice.twelve 1 1 m ↔ 5 ≤ m) ∧
+    (ReadGame.can (Panel.channel 27) RingPrice.twelve 2 1 m ↔ 8 ≤ m) ∧
+      (ReadGame.can (Panel.channel 27) RingPrice.twelve 3 1 m ↔ 10 ≤ m) ∧
+        ¬ReadGame.can (Panel.channel 27) RingPrice.twelve 4 1 m
+Depth.universalLower {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b h m R : Nat}
+  (ne : Inverse.nontrivial C) (F : Depth.leastFee C s b h R) (w : ReadGame.can C s b h m) : 2 * b + h + 1 + R ≤ m
+Depth.constantLabel {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) (z : ¬Inverse.nontrivial C) (s : List I)
+  (b h m : Nat) : ReadGame.can C s b h m
+Depth.interval {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b h R : Nat} (nd : s.Nodup)
+  (ne : Inverse.nontrivial C) (F : Depth.leastFee C s b h R) {a : Nat} (cap : Inverse.sparse C s a)
+  (d : ReadGame.enough C s b h) :
+  ∃ N,
+    2 * b + h + 1 + R ≤ N ∧
+      N ≤ min s.length (a + 3 * b + h + 2) ∧
+        (∀ (j : Nat), ReadGame.can C s b h j ↔ N ≤ j) ∧
+          ∀ (j : Nat), Reduction.lookup C j s (Reduction.expand C b h s fun x => 0) ↔ N ≤ j
+Depth.allTables {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {R : Nat} (nd : s.Nodup)
+  (ne : Inverse.nontrivial C) (b h m : Nat) (F : Depth.leastFee C s b h R) :
+  ReadGame.can C s b h m ↔
+    ReadGame.enough C s b h ∧
+      2 * b + h + 1 + R ≤ m ∧ (¬Triangular.dispersed C s → Reduction.lookup C m s (Reduction.expand C b h s fun x => 0))
+Depth.wideFailure :
+  ∃ s,
+    ReadGame.fixed (Limits.needles 3) s 0 0 ∧
+      ∀ (R : Nat),
+        Depth.leastFee (Limits.needles 3) s 0 0 R → ¬ReadGame.can (Limits.needles 3) s 0 0 (2 * 0 + 0 + 1 + R)
+Depth.splitCounts {W I Y : Type} (C : ReadGame.System W I Y) {s : List I} {x y : W} {T : List W}
+  (v : Triangular.dispersed C s) (p : Depth.peers C x y T) (pos : 0 < T.length) :
+  Inverse.count s (Depth.mixed C x y T) + Inverse.count s (Depth.unanimous C y T) = Inverse.count s (Depth.away C x y T)
+Depth.statistic {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {x y : W} {T : List W}
+  (v : Triangular.dispersed C s) (p : Depth.peers C x y T) (pos : 0 < T.length) (b h : Nat) :
+  Depth.price C s b h x y T = Depth.compressedFee C s b h x y T
+Depth.positive {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b h r : Nat}
+  (v : Triangular.dispersed C s) (pos : 0 < r) :
+  ReadGame.can C s b h (2 * b + h + 1 + r) ↔
+    ReadGame.enough C s b h ∧
+      ∀ (x y : W) (T : List W), Depth.peers C x y T → 0 < T.length → Depth.compressedFee C s b h x y T ≤ r
+Depth.policy {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b h r m t : Nat} {l : W → Nat}
+  (g : Triangular.dispersed C s) (d : Inverse.ready C s l b h) (v : Depth.bank C s l b h r t)
+  (k : Depth.shield C s l b h r t) (clk : Inverse.safe C l b r t) (time : m + 1 + t = 2 * b + h + 1 + r)
+  (active : ¬ReadGame.close C b l) :
+  (∃ i, i ∈ s ∧ Inverse.permitted C l b r t i) ∧
+    ∀ (i : I) (u : List I),
+      s.Perm (i :: u) →
+        (Inverse.permitted C l b r t i ↔
+          (∀ (a : Y), ReadGame.win C b m u (ReadGame.bump C l i a) h) ∧ (0 < h → ReadGame.win C b m u l (h - 1)))

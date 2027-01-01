@@ -1,0 +1,119 @@
+<!doctype html><html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline'">
+<title>RCC · 거짓을 몇 번까지 견딜 수 있을까?</title>
+<style>
+:root{color-scheme:dark;--ink:#f8f4f0;--line:#403e4b;--soft:#bbb8ca;--mint:#9ce8d4;--pink:#ffb2cc}
+*{box-sizing:border-box}body{max-width:970px;margin:auto;padding:24px clamp(15px,4vw,40px);background:#131319;color:var(--ink);font:15px/1.6 system-ui,sans-serif;word-break:keep-all}
+header,small{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.09em;color:var(--pink)}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:12px}h1,h2{line-height:1.25;letter-spacing:-.047em;margin:17px 0 9px}h1{font-size:clamp(25px,4.6vw,42px)}h2{font-size:22px}p,label,footer{color:var(--soft);margin:3px 0 14px}
+label{flex:1;min-width:125px;font-size:14px}b{color:var(--pink)}strong{color:var(--mint)}select,button{background:#25232d;border:1px solid #555063;border-radius:9px;color:var(--ink);font:inherit;min-height:41px;padding:7px 12px;cursor:pointer}
+select{width:100%;display:block;margin-top:6px}button:hover,:focus-visible{outline:1px solid var(--mint)}
+button:disabled{opacity:.35;cursor:auto}button.go{background:var(--mint);border-color:var(--mint);color:#152e2b;font-weight:700}
+.box,.out{padding:17px 19px;border:1px solid var(--line);border-radius:15px;background:#1c1b22;min-width:0}
+.out{border-color:#335e56;background:#172926}.out.bad{border-color:#714757;background:#35242f}
+.out h2{margin-top:0}.out p{color:var(--ink);margin-bottom:0}.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:17px 0}
+.rack{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.pin{font:15px/1.65 ui-monospace,monospace;text-align:center;border:1px solid #555060;padding:8px 2px;border-radius:9px;background:#282731}.pin.sel{color:var(--mint);border-color:var(--mint)}.pin.seen{color:#1b2222;background:var(--mint)}.pin.hole{background:var(--pink);color:#36202b}
+#opts{display:flex;gap:8px;flex-wrap:wrap}#trail{margin:10px 0;white-space:pre-line;font:14px/1.8 ui-monospace,monospace;color:#d1cddd;word-break:break-word}
+.note{font-size:13px;margin-top:10px}
+section,footer{margin-top:23px;padding-top:17px;border-top:1px solid var(--line)}
+table{font-size:14px;border-collapse:collapse;width:100%;text-align:center}td,th{border-bottom:1px solid var(--line);padding:8px 4px}th{font-weight:500;color:var(--soft)}.on td{color:var(--mint);background:#233836}
+footer{font-size:13px}
+@media(max-width:650px){.duo{grid-template-columns:1fr}.box,.out{padding:13px}.row{gap:8px}body{padding-top:14px}header,small{font-size:10px}label{min-width:100px}}
+</style>
+<header><span>RCC / ALL BUDGETS</span><span>SIMULATION · OFFLINE</span></header>
+<h1>거짓이 늘면 몇 번을 읽어야 할까?</h1>
+<p>서로 다른 12개 확인 지점에서 한 번씩만 응답을 받는다. 실제 상태 6개 중 A·B·C는 보류, D·E·F는 승인이다. 정상 응답값 하나만으로는 두 결론이 모두 가능하다.</p>
+<div class="row">
+<label>거짓 한도 b<select id="b"></select></label>
+<label>미응답 한도 h<select id="h"></select></label>
+<label>허용 판독 횟수<select id="m"></select></label>
+</div>
+<div id="verdict" aria-live="polite" class="out"><h2 id="best"></h2><p id="why"></p></div>
+<div class="duo">
+<div class="box"><small>01 / POLICY</small><h2 id="next"></h2>
+<p id="possible"></p>
+<div id="opts"></div><p class="note">응답을 직접 선택해 봐. 판독기는 거짓이 언제 나왔는지 모른다. 한도가 최적 비용보다 낮아도 아래에서 더 긴 정책을 실험할 수 있다.</p>
+<div class="row"><button id="step" class="go">최악 경로 한 단계</button><button id="reset">초기화</button></div>
+<div id="trail"></div></div>
+<div class="box"><small>02 / AVAILABLE TESTS</small><h2>다음에 읽어도 되는 위치</h2>
+<div class="rack" id="rack"></div><p class="note">민트 테두리는 선택 가능한 곳, 채운 칸은 사용한 곳이다. 분홍 칸은 미응답이다. 한도 초과 분기에는 판정을 내리지 않는다.</p>
+<table><thead><tr><th>위치</th><th>A B C</th><th>D E F</th></tr></thead>
+<tbody><tr><td>01–04</td><td>0 1 2</td><td>0 1 2</td></tr><tr><td>05–08</td><td>0 1 2</td><td>1 2 0</td></tr><tr><td>09–12</td><td>0 1 2</td><td>2 0 1</td></tr></tbody></table>
+<p class="note">실제 AI나 장비 측정값이 아닌, 세 가지 판정 방식에 각각 네 곳을 배정한 수학 모형이다. 아래 27칸 고리의 3칸 주기 파동에서 나오는 부분 문제와 좌표 이름만 다르다.</p></div>
+</div>
+<section><small>03 / FORMAL RESULT</small><h2>27칸 고리 · 12개 관찰 위치</h2>
+<p>12개 연속 위치에서 전체 순환 기록을 읽어 방향을 결정한다. 한 바퀴 동안 정렬된 파동 하나 이상이 같은 방향으로 돌며, 같은 자리에서 두 발화 사이에는 최소 두 번의 비발화가 있다. 판독 사이에 리듬과 방향은 바뀌지 않는다.</p>
+<table><thead><tr><th>거짓</th><th>미응답</th><th>기본 비용</th><th>추가 비용</th><th>최적 횟수</th></tr></thead><tbody id="sweep"></tbody></table>
+</section>
+<section><small>04 / RSI GATE</small><h2>판독과 집행은 서로 다른 조건이다.</h2>
+<div class="row">
+<label>버전 정보<select id="version"><option>확인됨</option><option>모름 / 의미 반전 가능</option></select></label>
+<label>거부 신호 집행<select id="veto"><option>집행</option><option>무시</option></select></label></div>
+<p id="scope"></p><p class="note">두 개의 별도 Lean 반례를 설명하는 독립 설정이다. 위의 판독 실험이나 실제 장치를 제어하지 않는다.</p></section>
+<footer>Ben Bae · Lua (AI collaborator) · Omar AGI<br>RCC 연구용 예시 · 절대 안전 인증이나 실제 배포 도구가 아니다.</footer>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),put=(id,s)=>$(id).textContent=s,names='ABCDEF',num=i=>('0'+(i+1)).slice(-2)
+for(const [id,cap,v] of [['b',8,2],['h',9,1],['m',12,8]]){for(let j=0;j<=cap;j++)$(id).add(new Option(j+'회',j));$(id).value=v}
+const cols=Array.from({length:12},(_,i)=>[0,1,2,...[0,1,2].map(z=>(z+Math.floor(i/4))%3)])
+let hist=[],b,h,menu
+function price(b,h){
+ const d=2*b+h+1,r=Math.max(Math.floor(b/2)+1,b+1-Math.max(0,4-h))
+ return {d,r,q:d<=8?d+r:null}
+}
+function now(){
+ const {q,r}=price(b,h)
+ const L=[0,0,0,0,0,0],U=cols.map((_,i)=>i)
+ let t=0,g=0
+ for(let [i,y] of hist){
+   U.splice(U.indexOf(i),1)
+   if(y===null)g++
+   else{t++;cols[i].forEach((c,w)=>L[w]+=Number(y!==c))}
+ }
+ let p=L.map((l,i)=>l<=b?i:-1).filter(i=>i>=0)
+ let A=p.filter(x=>x<3),B=p.filter(x=>x>=3)
+ const urgent=A.flatMap(x=>B.filter(y=>t===r+L[x]+L[y]).map(y=>[x,y]))
+ let choices=U.filter(i=>urgent.every(([x,y])=>cols[i][x]!==cols[i][y]))
+ let leaf=q===null?'판정 보장 불가':(!p.length||g>h)?'허용 범위 밖':!A.length?'승인':!B.length?'보류':null
+ if(leaf)choices=[]
+ return {leaf,p,choices,g,t,urgent,L}
+}
+function draw(){
+ const {q,r,d}=price(b,h), m=+$('m').value
+ $('verdict').classList.toggle('bad',q===null||m<q)
+ put('best',q===null?'전체를 읽어도 보장 불가':(q<=m?'한도 충족':'한도 부족')+' · 정확한 최악 비용 '+q+'회')
+ put('why',q===null?'반대 결론 사이 최소 거리는 8이다. 현재 조건에서는 '+d+' 이상이어야 한다.':'기본 '+d+'회 + 구조에 따른 추가 '+r+'회. '+(m>=q?'최악에도 '+(m-q)+'회가 남는다.':'한도를 '+(q-m)+'회 더 늘려야 한다.'))
+ const f=now();menu=f.choices[0]
+ put('next',f.leaf||'다음 위치 '+num(menu)+'번')
+ put('possible','남은 후보: '+(f.p.map(x=>names[x]).join(' · ')||'없음')+' / 사용 '+hist.length+'회')
+ $('opts').replaceChildren()
+ if(!f.leaf)for(const y of [0,1,2,3,null]){
+   const el=document.createElement('button')
+   el.textContent=y===null?'미응답':y===3?'기타':y
+   el.disabled=y===null&&f.g>=h
+   el.onclick=()=>{hist.push([menu,y]);draw()}
+   $('opts').append(el)
+ }
+ $('step').disabled=!!f.leaf||hist.length>0
+ put('trail',hist.map(([i,y])=>num(i)+' → '+(y===null?'미응답':y===3?'기타':y)).join('   '))
+ $('rack').innerHTML=cols.map((_,i)=>{
+   const a=hist.find(p=>p[0]===i)
+   return '<span class="pin '+(a?a[1]===null?'hole':'seen':f.choices.includes(i)?'sel':'')+'">'+num(i)+'</span>'
+ }).join('')
+ $('sweep').innerHTML=Array.from({length:9},(_,k)=>{
+   const p=price(k,h)
+   return '<tr class="'+(k===b?'on':'')+'"><td>'+k+'</td><td>'+h+'</td><td>'+p.d+'</td><td>'+(p.q?p.r:'–')+'</td><td>'+(p.q||'불가능')+'</td></tr>'
+ }).join('')
+}
+function reset(){b=+$('b').value;h=+$('h').value;hist=[];draw()}
+function scope(){put('scope',$('version').selectedIndex?'버전마다 응답의 의미가 반대인데 버전을 모르면, 오류가 없어도 같은 응답이 서로 반대 판정을 요구할 수 있다.':$('veto').selectedIndex?'정확한 보류 판정을 내려도 실제 효과가 이를 무시하면 안전 조건은 깨진다.':'버전별 판독 조건과 실제 집행의 보존 조건을 각각 충족해야 여러 단계에서 안전 조건을 유지할 수 있다.')}
+$('b').onchange=$('h').onchange=$('reset').onclick=reset;$('m').onchange=draw
+$('version').onchange=$('veto').onchange=scope
+$('step').textContent='최악 경로 보기'
+$('step').onclick=()=>{hist=worst[b+','+h]||[];draw()}
+const worst={"0,0":[[0,0],[4,0]],"0,1":[[0,null],[1,0],[4,0]],"0,2":[[0,null],[1,null],[2,0],[4,0]],"0,3":[[0,null],[1,null],[2,null],[3,0],[4,0]],"0,4":[[0,null],[1,null],[2,null],[3,null],[4,0],[8,0]],"0,5":[[0,null],[1,null],[2,null],[3,null],[4,null],[5,0],[8,0]],"0,6":[[0,null],[1,null],[2,null],[3,null],[4,null],[5,null],[6,0],[8,0]],"0,7":[[0,null],[1,null],[2,null],[3,null],[4,null],[5,null],[6,null],[7,0],[8,0]],"1,0":[[0,0],[4,0],[8,1],[1,0]],"1,1":[[0,null],[1,0],[4,0],[8,1],[2,0]],"1,2":[[0,null],[1,null],[2,0],[4,0],[8,1],[3,0]],"1,3":[[0,null],[1,null],[2,null],[3,0],[4,0],[8,1],[9,0]],"1,4":[[0,null],[1,null],[2,null],[3,null],[4,0],[5,0],[8,0],[9,1],[10,0]],"1,5":[[0,null],[1,null],[2,null],[3,null],[4,null],[5,0],[6,0],[8,0],[9,1],[10,0]],"2,0":[[0,0],[1,0],[4,0],[5,0],[8,1],[2,2],[3,0]],"2,1":[[0,null],[1,0],[2,0],[4,0],[5,0],[8,1],[3,2],[9,0]],"2,2":[[0,null],[1,null],[2,0],[3,0],[4,0],[5,0],[8,1],[9,1],[10,0]],"2,3":[[0,null],[1,null],[2,null],[3,0],[4,0],[5,0],[8,0],[9,1],[10,1],[11,0]],"3,0":[[0,0],[1,0],[4,0],[5,0],[8,0],[9,1],[2,2],[3,2],[10,0]],"3,1":[[0,null],[1,0],[2,0],[4,0],[5,0],[8,0],[9,1],[3,2],[10,1],[11,0]]}
+reset();scope()
+</script></html>
