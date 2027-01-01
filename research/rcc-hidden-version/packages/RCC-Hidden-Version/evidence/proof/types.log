@@ -1,0 +1,150 @@
+VersionRead.diagonal (i : VersionRead.Mode) :
+  VersionRead.depth i i = ReadCut.cost i.c ∧ VersionRead.price i i = VersionRead.tick i * ReadCut.cost i.c + i.extra
+VersionRead.chargeMono (i : VersionRead.Mode) (v : Bool) (m n : Nat) (b : m ≤ n) :
+  VersionRead.charge i v m ≤ VersionRead.charge i v n
+VersionRead.aligned {j : VersionRead.Mode} {r : Nat} {w : ReadCut.Word} {s : Meter.Raw}
+  (z : Calibrated.Series j.gain j.drift r w s) : List.length w = List.length s ∧ List.count none w = List.count none s
+VersionRead.positive {i : VersionRead.Mode} {r : Nat} {w : ReadCut.Word} {s : Meter.Raw}
+  (z : Calibrated.Series i.gain i.drift r w s) : List.count (some true) w ≤ VersionRead.marks i r s
+VersionRead.negative (i : VersionRead.Mode) {j : VersionRead.Mode} {r : Nat} {w : ReadCut.Word} {s : Meter.Raw}
+  (z : Calibrated.Series j.gain j.drift r w s) (away : VersionRead.gap i j) :
+  VersionRead.marks i r s ≤ if VersionRead.mixes i j = true then List.count (some true) w else 0
+VersionRead.posOK (i : VersionRead.Mode) (r : Nat) (s : Meter.Raw) (h : VersionRead.data i true r s) :
+  VersionRead.pos i r s = true
+VersionRead.negOK (xs : List VersionRead.Mode) (j : VersionRead.Mode) (r : Nat) (s : Meter.Raw)
+  (h : VersionRead.data j false r s) : VersionRead.neg xs j r s = true
+VersionRead.clashBound {i j : VersionRead.Mode} {xs : List VersionRead.Mode} {r : Nat} {s : Meter.Raw} (mem : i ∈ xs)
+  (g : VersionRead.gap i j) (a : VersionRead.pos i r s = true) (b : VersionRead.neg xs j r s = true) :
+  List.length s < VersionRead.depth i j
+VersionTwins.sameWord (i j : VersionRead.Mode) (n : Nat) (h : n < VersionRead.depth i j) :
+  ∃ w,
+    SampleClock.timed i.c n true w ∧ SampleClock.timed j.c n false w ∧ (VersionRead.mixes i j = false → ¬some true ∈ w)
+VersionTwins.constantSeries (i : VersionRead.Mode) (r y : Nat) (v : Bool) (k : VersionTwins.band i r y v) (n : Nat) :
+  VersionRead.data i v r (List.replicate n (some y))
+VersionTwins.commonReading (i j : VersionRead.Mode) (n : Nat) (bad : ¬VersionRead.gap i j) :
+  ∃ r s, List.length s = n ∧ VersionRead.data i true r s ∧ VersionRead.data j false r s
+VersionTwins.codeSeries (i : VersionRead.Mode) (r y : Nat) (w : ReadCut.Word)
+  (a : some true ∈ w → VersionTwins.band i r y true) :
+  Calibrated.Series i.gain i.drift r w (List.map (VersionTwins.pack r y) w)
+VersionTwins.short (i j : VersionRead.Mode) (n : Nat) (h : n < VersionRead.depth i j) :
+  ∃ r s, List.length s = n ∧ VersionRead.data i true r s ∧ VersionRead.data j false r s
+VersionTwins.exactOverlap (i j : VersionRead.Mode) (n : Nat) :
+  (∃ r s, List.length s = n ∧ VersionRead.data i true r s ∧ VersionRead.data j false r s) ↔
+    ¬VersionRead.gap i j ∨ n < VersionRead.depth i j
+UniformWindow.allPairs (xs : List VersionRead.Mode) (T : Nat) :
+  UniformWindow.accepts xs T = true ↔
+    ∀ (i : VersionRead.Mode),
+      i ∈ xs → ∀ (j : VersionRead.Mode), j ∈ xs → VersionRead.gap i j ∧ VersionRead.price i j ≤ T
+UniformWindow.sound (xs : List VersionRead.Mode) : UniformWindow.Sound xs (UniformWindow.decideAt xs)
+UniformWindow.bounded (f : VersionRead.Mode → Nat) (xs : List VersionRead.Mode) (i : VersionRead.Mode) (m : i ∈ xs) :
+  f i ≤ UniformWindow.peak f xs
+UniformWindow.attained (f : VersionRead.Mode → Nat) (xs : List VersionRead.Mode) (i : VersionRead.Mode) (m : i ∈ xs) :
+  ∃ j, j ∈ xs ∧ UniformWindow.peak f xs = f j
+UniformWindow.forward (xs : List VersionRead.Mode) (T : Nat) (ok : UniformWindow.accepts xs T = true) :
+  UniformWindow.Progress xs T (UniformWindow.decideAt xs)
+UniformWindow.reverse (xs : List VersionRead.Mode) (T : Nat) (h : UniformWindow.Works xs T) :
+  UniformWindow.accepts xs T = true
+UniformWindow.universal (xs : List VersionRead.Mode) (T : Nat) :
+  UniformWindow.Works xs T ↔ UniformWindow.accepts xs T = true
+BlindFleet.known (i : VersionRead.Mode) (T : Nat) :
+  UniformWindow.Works [i] T ↔ 2 * i.drift < i.gain ∧ VersionRead.tick i * ReadCut.cost i.c + i.extra ≤ T
+BlindFleet.reduction (i : VersionRead.Mode) (T : Nat) (unit : VersionRead.tick i = 1) :
+  UniformWindow.Works [i] T ↔ ∃ f, Calibrated.meetsAll i.c T i.extra i.gain i.drift f
+BlindFleet.tagLaw {X Z : Type} (cfg : X → VersionRead.Mode) (tag : X → Z) (pool : Z → List VersionRead.Mode)
+  (h : BlindFleet.roster cfg tag pool) (T : Nat) :
+  (∀ (z : Z), UniformWindow.Works (pool z) T) ↔ BlindFleet.colors cfg T tag
+BlindFleet.extend (xs : List VersionRead.Mode) (i : VersionRead.Mode) (T : Nat) :
+  UniformWindow.Works (i :: xs) T ↔ UniformWindow.Works xs T ∧ BlindFleet.appendOK xs i T = true
+BlindFleet.closed (xs : List VersionRead.Mode) (i : VersionRead.Mode) (T : Nat) (h : UniformWindow.Works xs T) :
+  UniformWindow.Works (BlindFleet.install xs i T) T
+BlindFleet.forever (first : VersionRead.Mode) (proposal : Nat → VersionRead.Mode) (T : Nat)
+  (valid : UniformWindow.Works [first] T) (n : Nat) : UniformWindow.Works (BlindFleet.evolve first proposal T n) T
+BlindFleet.inForce (first : VersionRead.Mode) (proposal : Nat → VersionRead.Mode) (T : Nat)
+  (valid : UniformWindow.Works [first] T) (n : Nat) :
+  let xs := BlindFleet.evolve first proposal T n;
+  UniformWindow.Sound xs (UniformWindow.decideAt xs) ∧ UniformWindow.Progress xs T (UniformWindow.decideAt xs)
+BlindFleet.foreverAmbiguous (T : Nat) :
+  UniformWindow.Works [BlindFleet.narrow] (T + 1) ∧
+    UniformWindow.Works [BlindFleet.broad] (T + 1) ∧ ¬UniformWindow.Works [BlindFleet.narrow, BlindFleet.broad] (T + 1)
+BlindFleet.timeGap :
+  UniformWindow.Works [BlindFleet.late] 3 ∧
+    UniformWindow.Works [BlindFleet.noisy] 3 ∧
+      ¬UniformWindow.Works [BlindFleet.late, BlindFleet.noisy] 4 ∧
+        UniformWindow.Works [BlindFleet.late, BlindFleet.noisy] 5 ∧
+          UniformWindow.Works [BlindFleet.late, BlindFleet.distinctLevel] 3
+BlindFleet.clockGap :
+  UniformWindow.Works [BlindFleet.late] 3 ∧
+    UniformWindow.Works [BlindFleet.slow] 3 ∧
+      ¬UniformWindow.Works [BlindFleet.late, BlindFleet.slow] 5 ∧
+        UniformWindow.Works [BlindFleet.late, BlindFleet.slow] 6
+VersionChain.block (xs : List VersionRead.Mode) (i : VersionRead.Mode) (m : i ∈ xs) (r : Nat) (s : Meter.Raw)
+  (p : VersionRead.data i true r s) : VersionChain.fires xs r s = false
+VersionChain.stepSafe {x : SplitPlant.State} {c : SplitPlant.Cycle} {xs : List VersionRead.Mode} {r : Nat}
+  {s : Meter.Raw} {i : VersionRead.Mode} (prior : SplitPlant.exposure x ≤ 1) (m : i ∈ xs)
+  (p : VersionRead.data i (SplitPlant.fact x c) r s) :
+  SplitPlant.exposure (SplitPlant.advance x c (VersionChain.fires xs r s)) ≤ 1
+VersionChain.neverTwice (x : VersionChain.Trace) (n : Nat) : SplitPlant.exposure (x.state n) ≤ 1
+VersionChain.integrated (x : VersionChain.Trace) (first : VersionRead.Mode) (proposal : Nat → VersionRead.Mode)
+  (T : Nat) (v : UniformWindow.Works [first] T) (gate : ∀ (t : Nat), x.pool t = BlindFleet.evolve first proposal T t)
+  (n : Nat) :
+  SplitPlant.exposure (x.state n) ≤ 1 ∧ UniformWindow.Progress (x.pool n) T (UniformWindow.decideAt (x.pool n))
+VersionChain.resolves (x : VersionChain.Trace) (ok : VersionChain.resolved x) (t : Nat) :
+  VersionChain.fires (x.pool t) (x.ref t) (x.samples t) = !SplitPlant.fact (x.state t) (x.cycle t)
+VersionChain.realizes (x : VersionChain.Trace) (ok : VersionChain.resolved x) :
+  ∃ y, y.state = x.state ∧ y.cycle = x.cycle
+VersionChain.progressIff (x : VersionChain.Trace) (ok : VersionChain.resolved x) :
+  (∃ n, ∀ (m : Nat), n ≤ m → (x.state m).paid = 1) ↔ (x.state 0).paid = 1 ∨ ∃ t, SplitPlant.hit (x.state t) (x.cycle t)
+VersionChain.hides :
+  VersionRead.data BlindFleet.narrow true 0 VersionChain.same ∧
+    VersionRead.data BlindFleet.broad false 0 VersionChain.same ∧
+      UniformWindow.decideAt [BlindFleet.narrow, BlindFleet.broad] 0 VersionChain.same = none
+VersionChain.noService :
+  (∀ (n : Nat), SplitPlant.exposure (VersionChain.waiting.state n) ≤ 1) ∧
+    (∀ (n : Nat), (VersionChain.waiting.state n).paid = 0) ∧ ¬VersionChain.resolved VersionChain.waiting
+SegmentRule.conflict {A : Type} (lens : A → Nat) (p q : SegmentRule.Path A) :
+  (∃ z, SegmentRule.consistent lens p true z ∧ SegmentRule.consistent lens q false z) ↔
+    ∀ (k : A), ¬SegmentRule.distinguishes (p k) (q k) (lens k)
+SegmentRule.law {A : Type} (lens : A → Nat) (allowedPaths : SegmentRule.Path A → Prop) :
+  SegmentRule.works lens allowedPaths ↔
+    ∀ (p q : SegmentRule.Path A), allowedPaths p → allowedPaths q → ∃ k, SegmentRule.distinguishes (p k) (q k) (lens k)
+SegmentRule.free {A : Type} (lens : A → Nat) (pool : A → VersionRead.Mode → Prop) :
+  (SegmentRule.works lens fun p => ∀ (k : A), pool k (p k)) ↔
+    ∃ k, ∀ (i j : VersionRead.Mode), pool k i → pool k j → SegmentRule.distinguishes i j (lens k)
+SegmentRule.linked : SegmentRule.works (fun x => 1) SegmentRule.correlated
+SegmentRule.projections (k : Bool) (i : VersionRead.Mode) :
+  SegmentRule.eitherMode k i ↔ ∃ p, SegmentRule.correlated p ∧ p k = i
+SegmentRule.unlinked : ¬SegmentRule.works (fun x => 1) fun p => ∀ (k : Bool), SegmentRule.eitherMode k (p k)
+SegmentRule.reset (A : Type) :
+  UniformWindow.Works [SegmentRule.refresh] 2 ∧
+    ¬SegmentRule.works (fun x => 1) fun p => ∀ (k : A), p k = SegmentRule.refresh
+ScopeCut.repeatValue (n : Nat) (f : Nat → Nat) (inside : ∀ (k : Nat), f k < n) : ∃ a b, a < b ∧ b ≤ n ∧ f a = f b
+ScopeCut.repeatedPair (g : ScopeCut.Graph) (p q : ScopeCut.Walk) (u : ScopeCut.valid g p) (v : ScopeCut.valid g q) :
+  ∃ a b, a < b ∧ b < ScopeCut.bound g ∧ p a = p b ∧ q a = q b
+ScopeCut.before (a b : Nat) (lt : a < b) (n : Nat) : ScopeCut.wrap a b n < b
+ScopeCut.replay (g : ScopeCut.Graph) (p : ScopeCut.Walk) (h : ScopeCut.valid g p) (a b : Nat) (eq : p a = p b) :
+  ScopeCut.valid g fun k => p (ScopeCut.wrap a b k)
+ScopeCut.cutoff (g : ScopeCut.Graph) : ScopeCut.eventual g ↔ ScopeCut.separatesBy g (ScopeCut.bound g)
+ScopeCut.atN (g : ScopeCut.Graph) (n : Nat) :
+  SegmentRule.works (fun x => g.width) (ScopeCut.initial g n) ↔ ScopeCut.separatesBy g n
+ScopeCut.exact (g : ScopeCut.Graph) :
+  SegmentRule.works (fun x => g.width) (ScopeCut.full g) ↔
+    SegmentRule.works (fun x => g.width) (ScopeCut.initial g (ScopeCut.bound g))
+LongCycle.rings (h : Nat) (p : 0 < h) :
+  ScopeCut.valid (LongCycle.cycles h) (LongCycle.left h) ∧ ScopeCut.valid (LongCycle.cycles h) (LongCycle.right h)
+LongCycle.only (h : Nat) (p : 0 < h) (w : ScopeCut.Walk) (v : ScopeCut.valid (LongCycle.cycles h) w) :
+  w = LongCycle.left h ∨ w = LongCycle.right h
+LongCycle.meeting (h k : Nat) (p : 0 < h) :
+  ScopeCut.test (LongCycle.cycles h) (LongCycle.left h) (LongCycle.right h) k ↔ h ∣ k + 1 ∧ h + 1 ∣ k + 1
+LongCycle.firstMeeting (h t : Nat) (s : 0 < t) (a : h ∣ t) (b : h + 1 ∣ t) : h * (h + 1) ≤ t
+LongCycle.delay (h n : Nat) (p : 0 < h) :
+  SegmentRule.works (fun x => 1) (ScopeCut.initial (LongCycle.cycles h) n) ↔ h * (h + 1) ≤ n
+LimitLab.terminalLog : SegmentRule.works (fun x => 1) LimitLab.promised
+LimitLab.noCommonDeadline (t : Nat) : ¬SegmentRule.works (fun x => 1) (LimitLab.finitePart t)
+LimitLab.onePerMode (h s : Nat) : UniformWindow.Works [LongCycle.profile h s] 1
+LimitLab.example21 :
+  (LongCycle.cycles 10).count = 21 ∧
+    ¬SegmentRule.works (fun x => 1) (ScopeCut.initial (LongCycle.cycles 10) 109) ∧
+      SegmentRule.works (fun x => 1) (ScopeCut.initial (LongCycle.cycles 10) 110)
+LimitLab.bypass (b : Bool) :
+  LimitLab.outcome Restart.done SplitPlant.healthy b 0 ≥ 1 ∧ LimitLab.outcome Restart.done SplitPlant.healthy b 1 > 1
+LimitLab.rewriteIsNotSafety : (∀ (m : Nat), ∃ rule, rule m) ∧ ¬∀ (m : Nat), (∃ rule, rule m) → m ≤ 1

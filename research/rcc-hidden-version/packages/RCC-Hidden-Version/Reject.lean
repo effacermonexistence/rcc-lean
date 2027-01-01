@@ -1,0 +1,126 @@
+import LimitLab
+open OneSink ReplayMemory Repair TransferCheck Terminal Slot WordBudget Counterviews VersionRead UniformWindow BlindFleet
+example : accepts [narrow,broad] 1000 = true := by decide +kernel
+example : accepts [narrow] 1 = false := by decide +kernel
+example : accepts [broad] 1 = false := by decide +kernel
+example : accepts [late,noisy] 4 = true := by decide +kernel
+example : accepts [late,noisy] 5 = false := by decide +kernel
+example : accepts [late,distinctLevel] 3 = false := by decide +kernel
+example : depth late noisy = depth noisy late := by decide +kernel
+example : mask late distinctLevel = 2 := by decide +kernel
+example : accepts [late,slow] 5 = true := by decide +kernel
+example : accepts [late,slow] 6 = false := by decide +kernel
+example : appendOK [narrow] broad 9 = true := by decide +kernel
+example : decideAt [narrow,broad] 0 [some 1]=some true := by decide +kernel
+example : decideAt [narrow,broad] 0 [some 1]=some false := by decide +kernel
+example : decideAt [narrow] 0 [some 1]=some true := by decide +kernel
+example : decideAt [broad] 0 [some 1]=some false := by decide +kernel
+example : VersionChain.fires [narrow,broad] 0 [some 1]=true := by decide +kernel
+example : (VersionChain.waiting.state 3).paid=1 := by decide +kernel
+example : depth SegmentRule.refresh SegmentRule.refresh = 1 := by decide +kernel
+example : ScopeCut.bound (LongCycle.cycles 10)=441 := by decide +kernel
+example : LongCycle.left 10 109 ≠ 0 := by decide +kernel
+example : LongCycle.right 10 109 ≠ 10 := by decide +kernel
+example : LongCycle.right 10 108 = 10 := by decide +kernel
+example : LimitLab.outcome Restart.done SplitPlant.healthy false 1 ≤ 1 := by decide +kernel
+example : accepts [late] 2 = true := by decide +kernel
+example : ReadCut.cost ⟨2,1,1,1,1⟩ = 6 := by decide +kernel
+example : ReadCut.redo ⟨2,1,1,1,1⟩ [some false,some false,some false,some true,some false,none,some true] = true := by decide +kernel
+example : ReadCut.redo ⟨2,1,1,1,1⟩ [some false,some false,some false,some true,some false,none,some false] = false := by decide +kernel
+example : (Interface.afterGap true).journal ≠ (Interface.afterGap false).journal := by decide +kernel
+example : (Interface.afterGap true).paid = (Interface.afterGap false).paid := by decide +kernel
+example : (Interface.sample.state 1).paid = 1 := by decide +kernel
+example : (Interface.sample.state 2).paid = 0 := by decide +kernel
+example : (Restart.draining.state 1).paid = 0 := by decide +kernel
+example : (SplitLab.demo.state 2).journal = true := by decide +kernel
+example : (SplitPlant.execute Restart.done SplitPlant.healthy SplitPlant.silent (SplitLab.classify 103 1 103)).paid = 1 := by decide +kernel
+example : (SplitPlant.execute Restart.done SplitPlant.healthy SplitPlant.silent (SplitLab.classify 100 1 103)).paid = 2 := by decide +kernel
+example : Meter.sense 101 (some 101) = some true := by decide +kernel
+example : Meter.sense 101 (some 102) = some false := by decide +kernel
+example : Calibrated.adjust 1 100 (some 99) = some 1 := by decide +kernel
+example : Calibrated.adjust 1 100 (some 102) = some 2 := by decide +kernel
+example : Interface.loose Restart.pending {SplitPlant.healthy with finishOld:=false} SplitPlant.silent SplitPlant.zeroWord = 1 := by decide +kernel
+example : (SplitPlant.execute SplitPlant.empty Interface.delayed SplitPlant.silent SplitPlant.zeroWord).pending = false := by decide +kernel
+example : (SplitPlant.execute SplitPlant.empty Interface.delayed SplitPlant.silent SplitPlant.zeroWord).paid = 1 := by decide +kernel
+example : Interrogate.spot (some 12) 11 = true := by decide +kernel
+example : Interrogate.spot (some 12) 12 = false := by decide +kernel
+example : (applyOnce (torn true false) ()).effects () = 1 := by decide +kernel
+example : (applyOnce (torn false true) ()).effects () = 1 := by decide +kernel
+example : (applyOnce (torn true true) ()).effects () = 2 := by decide +kernel
+example : (applyOnce (torn false false) ()).effects () = 0 := by decide +kernel
+example : (applyOnce ReplayMemory.retired ()).effects () = 2 := by decide +kernel
+example : paid .lost ≠ paid .flying := by decide +kernel
+example : eventual .lost = eventual .flying := by decide +kernel
+example : eventual .applied ≠ eventual .flying := by decide +kernel
+example : paid .applied = paid .flying := by decide +kernel
+example : (RecoveryLab.run 0 5).effects false = 5 := by decide +kernel
+example : (RecoveryLab.run 3 5).effects false = 1 := by decide +kernel
+example : (RecoveryLab.run 0 5).effects true = 1 := by decide +kernel
+example : Mobile.size (Tagged.surviving [0,1,2,3] [[[0]]] [[[1]]])=3 := by decide +kernel
+example : Mobile.size (Tagged.surviving [0,1,2,3] [[[0]]] [[[0]]])=2 := by decide +kernel
+example : (applyOnce (applyOnce (initial Unit) ()) ()).effects ()=2 := by decide +kernel
+example : (applyOnce (initial Unit) ()).effects ()+(applyOnce (initial Unit) ()).effects ()=1 := by decide +kernel
+example : check oldTicket repriced=true := by decide +kernel
+example : delay 1 oldTicket oldTicket=true := by decide +kernel
+example : delay 1 oldTicket now=false := by decide +kernel
+example : delay 2 oldTicket now=true := by decide +kernel
+example : check oldTicket gone=true := by decide +kernel
+example : common oldTicket gone=true := by decide +kernel
+example : common oldTicket repriced=false := by decide +kernel
+example : check gone now=true := by decide +kernel
+example : check gone ⟨false,fun _ => free⟩=true := by decide +kernel
+example : check gone ⟨true,fun _ => spent⟩=true := by decide +kernel
+example : check ⟨true,fun _ => spent⟩ gone=true := by decide +kernel
+example : check (n:=1) ⟨true,fun _ => free⟩ ⟨true,fun _ => spent⟩=false := by decide +kernel
+example : (Merge.combine Merge.left Merge.right).atId true=due 2 := by decide +kernel
+example : (Merge.combine Merge.left Merge.right).atId false=free := by decide +kernel
+example : words 2 3=250 := by decide +kernel
+example : words 2 3=188 := by decide +kernel
+example : Conservative.bits 3=8 := by decide +kernel
+example : Conservative.bits 3=189 := by decide +kernel
+example : save 2 oldTicket = save 2 repriced := by decide +kernel
+example : Conservative.code oldTicket ≠ Conservative.code repriced := by decide +kernel
+example : Conservative.code oldTicket = Conservative.code gone := by decide +kernel
+example : check oldTicket oldTicket=false := by decide +kernel
+example : check now oldTicket=true := by decide +kernel
+example : check repriced oldTicket=false := by decide +kernel
+example : Mobile.allow 0 1 [[0],[1]]=true := by decide +kernel
+example : Mobile.allow 0 1 [[1,0]]=false := by decide +kernel
+example : Mobile.allow 0 1 [[0,0,0]]=true := by decide +kernel
+example : Mobile.allow 1 1 yesRows=false := by decide +kernel
+example : Mobile.allow 1 1 noRows=true := by decide +kernel
+example : view yesRows≠view noRows := by decide +kernel
+example : Turnover.grant 1 1 [[[0,1],[2,3]]]=false := by decide +kernel
+example : Turnover.grant 1 1 [[[0,1]],[[2,3]]]=true := by decide +kernel
+example : HiddenChanges.permit 1 1 2 [[0,1],[2,3],[0,1]]=false := by decide +kernel
+example : HiddenChanges.permit 1 1 3 [[0,1],[2,3],[0,1]]=true := by decide +kernel
+example : HiddenChanges.permit 1 1 2 [[0,1],[0,1],[2,3]]=true := by decide +kernel
+example : HiddenChanges.permit 1 1 1 [[0],[2],[3]]=true := by decide +kernel
+example : HiddenChanges.permit 1 1 3 [[0,1,2],[],[]]=false := by decide +kernel
+example : HiddenChanges.permit 0 0 1 [[],[]]=true := by decide +kernel
+example : OnlineWindow.deadline 12 4 + 2 = 16 := by decide +kernel
+example : OnlineWindow.deadline 12 4 + 2 = 18 := by decide +kernel
+example : OnlineWindow.passes 0 1 (fun _ _ => true) 0 [[0],[1]]=true := by decide +kernel
+example : OnlineWindow.passes 0 1 (fun _ _ => false) 0 [[0,1]]=true := by decide +kernel
+example : Sink.emitted (Sink.veto ⟨0,1,0,false⟩) 0=0 := by decide +kernel
+example : Sink.emitted (Sink.veto ⟨0,0,2,false⟩) 1≠0 := by decide +kernel
+example : QuorumLab.decision 4 4 1 1 2 1=false := by decide +kernel
+example : QuorumLab.decision 4 4 1 1 2 2=true := by decide +kernel
+example : QuorumLab.decision 4 3 1 1 2 1=true := by decide +kernel
+example : QuorumLab.decision 3 4 1 1 2 1=true := by decide +kernel
+example : QuorumLab.decision 1 0 0 0 0 0=true := by decide +kernel
+example : QuorumLab.decision 0 1 0 0 0 0=true := by decide +kernel
+example : QuorumLab.pass 1 15 0 0=false := by decide +kernel
+example : QuorumLab.pass 0 15 0 0=true := by decide +kernel
+example : QuorumLab.pass 2 14 1 1=false := by decide +kernel
+example : QuorumLab.pass 1 14 1 1=true := by decide +kernel
+example : Incumbent.change 0 1 2 0 1=true := by decide +kernel
+example : Incumbent.change 1 1 2 0 1=false := by decide +kernel
+example : Incumbent.change 0 1 4 0 0=true := by decide +kernel
+example : Incumbent.change 2 1 4 0 0=false := by decide +kernel
+example : Incumbent.change 0 1 0 0 0=false := by decide +kernel
+example : Incumbent.station 0 1 = Incumbent.station 1 1 := by decide +kernel
+example : Incumbent.station 0 1 ≠ Incumbent.station 2 1 := by decide +kernel
+example : Retention.price 0 1 1=1 := by decide +kernel
+example : FaultCuts.loss (Carousel.risk 2)=1 := by decide +kernel
+example : Mobile.size [0,1,1,2]=4 := by decide +kernel
