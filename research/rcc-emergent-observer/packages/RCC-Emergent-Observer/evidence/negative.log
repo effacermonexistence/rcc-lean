@@ -1,0 +1,75 @@
+Reject.lean:3:48: error: tactic 'decide' proved that the proposition
+  rule Cell.quiet Cell.cool Cell.fire = Cell.fire
+is false
+Reject.lean:4:50: error: tactic 'decide' proved that the proposition
+  rule Cell.fire Cell.quiet Cell.quiet = Cell.quiet
+is false
+Reject.lean:5:38: error: tactic 'decide' proved that the proposition
+  front 12 7 6 = Cell.quiet
+is false
+Reject.lean:6:37: error: tactic 'decide' proved that the proposition
+  front 12 8 6 = Cell.fire
+is false
+Reject.lean:7:44: error: tactic 'decide' proved that the proposition
+  wave 12 true 0 1 1 = Cell.quiet
+is false
+Reject.lean:8:57: error: tactic 'decide' proved that the proposition
+  wave 12 true 0 1 1 = wave 12 false 0 1 1
+is false
+Reject.lean:9:35: error: tactic 'decide' proved that the proposition
+  limit 12 4 4 0 = 7
+is false
+Reject.lean:10:35: error: tactic 'decide' proved that the proposition
+  limit 12 3 3 0 ≤ 8
+is false
+Reject.lean:11:36: error: tactic 'decide' proved that the proposition
+  limit 12 4 4 2 ≤ 18
+is false
+Reject.lean:12:36: error: tactic 'decide' proved that the proposition
+  limit 12 3 3 2 < 18
+is false
+Reject.lean:13:48: error: tactic 'decide' proved that the proposition
+  limit 12 3 3 1 = limit 12 3 3 2
+is false
+Reject.lean:14:36: error: tactic 'decide' proved that the proposition
+  limit 12 3 3 3 < 24
+is false
+Reject.lean:15:48: error: tactic 'decide' proved that the proposition
+  limit 12 1 4 0 = limit 12 1 1 0
+is false
+Reject.lean:16:46: error: tactic 'decide' proved that the proposition
+  bill 12 4 1 0 = bill 12 4 0 0
+is false
+Reject.lean:17:46: error: tactic 'decide' proved that the proposition
+  choose 12 0 0 = choose 12 0 1
+is false
+Reject.lean:18:34: error: tactic 'decide' proved that the proposition
+  choose 12 1 0 = 4
+is false
+Reject.lean:19:38: error: tactic 'decide' proved that the proposition
+  floorD 12 4 4 1 7 > 2
+is false
+Reject.lean:20:44: error: tactic 'decide' proved that the proposition
+  Trains.regular 5 60 = false
+is false
+Reject.lean:21:42: error: tactic 'decide' proved that the proposition
+  Trains.regular 5 6 = true
+is false
+Reject.lean:22:29: error: tactic 'decide' proved that the proposition
+  4 ∣ 2 * (15 - 6)
+is false
+Reject.lean:23:29: error: tactic 'decide' proved that the proposition
+  3 ∣ 2 * (10 - 6)
+is false
+Reject.lean:24:29: error: tactic 'decide' proved that the proposition
+  5 ∣ 2 * (10 - 6)
+is false
+Reject.lean:25:71: error: tactic 'decide' proved that the proposition
+  Drift.report 0 true 0 1 0 ≠ Drift.report 0 false 0 1 2
+is false
+Reject.lean:26:71: error: tactic 'decide' proved that the proposition
+  Drift.report 1 true 0 2 1 = Drift.report 1 false 0 2 1
+is false
+Reject.lean:27:71: error: tactic 'decide' proved that the proposition
+  Drift.report 2 true 0 1 1 = Drift.report 2 false 0 1 1
+is false

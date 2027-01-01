@@ -1,0 +1,22 @@
+[RCC guest boot]
+Linux 6.1.0-50-arm64 aarch64 GNU/Linux
+Lean (version 4.19.0, aarch64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Guest environment: Linux 6.1.0-50-arm64 aarch64 3.12.16
+Archive: RCC-Emergent-Observer.zip sha256 e32947bd6c32ed678b3b8ab7c5b7e5d0a108c8a0646f513badd522a3bb023bf7
+Verified ZIP entries: 58
+Inventory PASS 57
+Lean (version 4.19.0, aarch64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Proof modules 27 | statements 240 | added 117 | explicit 420 | nonstandard axioms 0
+Added statements without axioms: 5
+Expected rejections: 25
+Lean / independent dynamics and timing rows: 15020 disagreements: 0
+All train words: 293 panels: 8174 panel-anchor tests: 45052
+Triplets: 34220 first: 60 at 60 with origin: 96
+Two sequential circuits, 60-site decision tests: 990
+Inventory PASS 57
+PASS: circulation, deadlines, static and adaptive coalitions, resets and bounded drift.
+Linux replay PASS: RCC-Emergent-Observer elapsed_s 63.47
+[RCC guest return 0]
+[   76.656487] reboot: Power down
+
+VZ guest stopped

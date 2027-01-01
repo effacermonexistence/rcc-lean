@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>RCC · 보이지 않는 방향</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--rose:#ffa6c7;--mint:#88edd5;--ink:#f7f3f5;--dim:#b6afbb;--line:#38353e;--bg:#111016}
+body{margin:auto;max-width:980px;padding:32px clamp(16px,5vw,48px) 40px;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif;word-break:keep-all}
+header,nav,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px}
+small,header{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.095em;color:var(--rose)}header small{color:var(--dim)}
+h1,h2{letter-spacing:-.052em;line-height:1.27;margin:20px 0 10px}
+h1{font-size:clamp(29px,4.8vw,48px)} h2{font-size:clamp(24px,3.7vw,36px);margin:8px 0}
+p{margin:0 0 16px;color:var(--dim);max-width:46em}
+button,select{font:inherit;font-size:14px;line-height:1.2;color:var(--ink);background:#211f29;border:1px solid #484550;border-radius:9px;min-height:41px;padding:9px 13px;cursor:pointer}
+button:hover,select:hover{border-color:var(--mint)}
+button[aria-pressed=true]{border-color:var(--rose);color:var(--rose);background:#37232e}
+button:focus-visible,select:focus-visible{outline:2px solid white;outline-offset:1px}
+.twins{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;margin:15px 0}
+figure{margin:0;border:1px solid var(--line);border-radius:15px;background:radial-gradient(#191621,#141319);padding:8px 4px}
+svg{width:100%;max-width:258px;display:block;margin:auto;overflow:visible}
+figcaption,.legend,.note,footer{font-size:13px;color:var(--dim)}
+.legend{display:flex;justify-content:center;gap:14px;margin-bottom:12px}
+b,em{color:var(--rose);font-style:normal}strong,.ok{color:var(--mint)}
+.traces{margin:12px 0 14px}
+.strip{display:grid;grid-template-columns:50px 1fr 78px;align-items:center;border-top:1px solid var(--line);padding:9px 0;font-size:14px}
+.strip>span:last-child{text-align:right;font-weight:650}
+.tape{display:grid;grid-template-columns:repeat(30,1fr);gap:2px;padding:2px 0}
+.tape i{height:9px;background:#363440;border-radius:1px}
+.tape i.hot{background:var(--rose)}.tape+i{display:none}.tape:nth-child(2) i.hot{background:var(--mint)}
+aside{border-left:2px solid var(--mint);background:#192325;color:#e2fff7;font-size:15px;line-height:1.65;padding:12px 15px;margin:14px 0}
+section{border-top:1px solid var(--line);padding-top:25px;margin-top:32px}
+#seed{display:grid;grid-template-columns:200px 1fr;align-items:center;gap:16px}
+#tick{font:15px ui-monospace,monospace;margin-left:auto;color:var(--dim)}
+.bar{display:grid;grid-template-columns:52px 1fr 72px;gap:8px;align-items:center;font-size:14px;margin:9px 0}
+.bar div{height:12px;border-radius:3px;background:#2c2b36}.bar i{display:block;border-radius:3px;background:var(--rose);height:100%}
+.bar.fast i{background:var(--mint)}.bar.fast{color:var(--mint);font-weight:700}.bar>span:last-child{text-align:right}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-top:18px}
+@media(max-width:560px){body{padding-top:17px;font-size:15px}.twins{gap:6px}button,select{padding:8px 10px}.strip{grid-template-columns:45px 1fr 62px;font-size:13px}#seed{display:flex;flex-direction:column;gap:2px}#tiny{width:175px}.row{gap:5px}.tape{gap:1px}.legend{gap:10px}header,header small{font-size:10px}.note{margin-bottom:10px}}
+</style>
+<header>RCC / OBSERVER LAB <small>01 — 03 · OFFLINE</small></header>
+<main>
+<h1>반대로 도는데, 똑같이 보인다.</h1>
+<p>60칸 고리에서 6번, 10번, 15번 자리를 관찰한다. 아래에서 한 자리를 빼면, 남은 두 곳에서는 영원히 같은 기록을 남기는 두 세계가 나타난다.</p>
+<nav id="omit" aria-label="관찰에서 제외할 자리"><button data-v="6">6번 제외</button><button data-v="10">10번 제외</button><button data-v="15">15번 제외</button></nav>
+<div class="twins">
+<figure><svg id="right" viewBox="-130 -130 260 260" role="img" aria-label="시계 방향으로 가는 파동"></svg><figcaption><b>↻</b> 시계 방향</figcaption></figure>
+<figure><svg id="left" viewBox="-130 -130 260 260" role="img" aria-label="반시계 방향으로 가는 파동"></svg><figcaption><strong>↺</strong> 반시계 방향</figcaption></figure>
+</div>
+<div class="legend"><span>● 활성</span><span>○ 회복</span><span>· 휴지</span><span>사각형 = 관찰 위치</span></div>
+<div class="row"><button id="play">재생</button><button id="step">한 칸</button><button id="reset">처음</button><span id="tick"></span></div>
+<div id="traces" class="traces"></div>
+<p class="note">위는 시계, 아래는 반시계 방향의 발화 기록이다. 처음 30칸을 표시하고 60칸 전체를 비교했다. 이 두 세계는 같은 상태로 주기적으로 돌아온다.</p>
+<button id="add">빠진 한 곳 확인</button>
+<aside id="why" aria-live="polite"></aside>
+<section>
+<small>01 / ADAPTIVE</small>
+<h2>처음부터 셋 다 읽어야 할까?</h2>
+<p>첫 자리의 기록을 한 바퀴 읽은 다음, 방향이 다르면 기록이 달라질 자리를 고른다. 그 자리에서 다음 한 바퀴를 관찰한다.</p>
+<div class="row">
+<label>첫 자리 <select id="anchor"><option>6</option><option>10</option><option>15</option></select></label>
+<label>입력 <select id="sign"><option value="1">시계</option><option value="-1">반시계</option></select></label>
+<button id="pick">두 번째 자리 선택</button></div>
+<aside id="strategy" aria-live="polite"></aside>
+<p class="note">같은 세 자리에 접근할 수 있어야 한다. 읽는 위치는 두 곳이고 관찰 시간은 두 바퀴다. 방향 선택기는 첫 기록과 센서 위치만으로 다음 위치를 고른다.</p>
+</section>
+<section>
+<small>02 / BIRTH</small>
+<h2>따로 놓으면 꺼지고, 붙이면 돈다.</h2>
+<p>같은 규칙으로 매번 12칸을 동시에 갱신한다. 회복 중인 칸은 바로 옆의 활성을 한 번 막는다. 시작 뒤에는 자극을 넣지 않는다.</p>
+<div id="seed"><svg id="tiny" viewBox="-130 -130 260 260" role="img" aria-label="초기 조건에 따른 12칸 모형"></svg>
+<div><nav id="treat" aria-label="초기 조건"><button data-v="1">활성만</button><button data-v="2">회복만</button><button data-v="3">둘 다</button><button data-v="4">좌우 반전</button></nav>
+<div class="row" style="margin:12px 0"><button id="once">한 칸</button><button id="after">24칸 뒤</button><button id="back">처음</button></div>
+<div id="status" aria-live="polite"></div></div></div>
+</section>
+<section>
+<small>03 / DESIGN</small>
+<h2>오류 하나가 관찰 위치를 바꾼다.</h2>
+<p>활성 하나만 도는 12칸 고리. 두 위치의 간격별로 방향 판정을 보장하는 최소 시간을 비교한다. 막대가 짧을수록 빠르다.</p>
+<nav id="noise" aria-label="틀릴 수 있는 비트 수"><button data-v="0">오류 없음</button><button data-v="1">한 번 오류</button><button data-v="2">두 번 오류</button></nav>
+<div id="bars" class="traces"></div>
+<aside id="optimal" aria-live="polite"></aside>
+<p class="note">오류는 두 센서 전체에서 뒤집힌 개별 발화 값의 수다. 정반대인 6칸 간격은 오류 없이도 구별할 수 없다.</p>
+</section>
+</main>
+<footer>Ben Bae · Lua (AI collaborator) · Omar AGI<br>실제 두뇌·우주·AI가 아닌, 명시한 동기식 고리 모형의 실험이다.</footer>
+<script>
+'use strict'
+const $=s=>document.getElementById(s), sites=[6,10,15], pink='#ffa6c7',green='#88edd5'
+const mod=(i,n)=>((i%n)+n)%n
+const tick=x=>x.map((q,i)=>q?(q+1)%3:+(x[mod(i-1,x.length)]===1||x[(i+1)%x.length]===1))
+function ring(id,x,tag,c,marks=[]){
+ let a='',n=x.length
+ x.forEach((q,i)=>{
+  const t=i*2*Math.PI/n,u=94*Math.sin(t),v=-94*Math.cos(t),r=n===60?3.7:10
+  if(marks.includes(i))a+='<rect x="'+(u-r-3)+'" y="'+(v-r-3)+'" width="'+(2*r+6)+'" height="'+(2*r+6)+'" fill="none" stroke="#eee" rx="2"/><text fill="white" font-size="15" x="'+u*1.24+'" y="'+(v*1.24+5)+'" text-anchor="middle">'+i+'</text>'
+  a+='<circle cx="'+u+'" cy="'+v+'" r="'+(q===0?r*.62:r)+'" fill="'+(q===1?c:q===2?'none':'#595561')+'" stroke="'+(q===2?c:'none')+'"/>'
+ })
+ $(id).innerHTML=a+'<text text-anchor="middle" y="7" fill="'+c+'" font-size="21">'+tag+'</text>'
+}
+let timer=null, omitted=6, period, add=false,t=0,A,B
+function history(d){
+ let x=Array.from({length:60},(_,i)=>mod(-d*i,period)===0?1:mod(-1-d*i,period)===0?2:0)
+ const out=[];for(let i=0;i<120;i++){out.push(x);x=tick(x)}
+ return out
+}
+function mark(id,v){for(const b of $(id).children)b.setAttribute('aria-pressed',String(+b.dataset.v===v))}
+function bind(id,f){$(id).onclick=e=>{if(e.target.tagName==='BUTTON')f(+e.target.dataset.v)}}
+const taps=()=>sites.filter(i=>add||i!==omitted)
+function frame(){
+ ring('right',A[t%60],'주기 '+period,pink,taps());ring('left',B[t%60],'주기 '+period,green,taps());$('tick').textContent='t = '+t
+}
+const tape=(V,i,k=0)=>V.slice(k,k+60).map(row=>+(row[i]===1))
+const equal=(a,b)=>a.every((v,i)=>v===b[i])
+function show(){
+ frame()
+ $('traces').innerHTML=taps().map(i=>{
+   let a=tape(A,i),b=tape(B,i),eq=equal(a,b)
+   let html=r=>'<div class="tape">'+r.slice(0,30).map(v=>'<i class="'+(v?'hot':'')+'"></i>').join('')+'</div>'
+   return '<div class="strip"><span>'+i+'번</span><div>'+html(a)+html(b)+'</div><span class="'+(eq?'':'ok')+'">'+(eq?'동일':'다름')+'</span></div>'
+ }).join('')
+ $('add').textContent=add?'다시 두 곳만 보기':omitted+'번도 확인'
+ $('why').textContent=add?omitted+'번에서 두 기록이 갈린다. 다른 자리를 빼면, 그때는 다른 주기의 파동이 남은 두 곳을 속인다.':'간격 '+period+'칸의 파동에서는 '+taps().join('번과 ')+'번만 봐서는 방향을 알 수 없다. 빠진 '+omitted+'번을 다시 보자.'
+}
+function playing(run){clearInterval(timer);timer=run?setInterval(()=>{t++;frame()},380):null;$('play').textContent=run?'정지':'재생'}
+function change(i){playing(false);omitted=i;mark('omit',i);period=({6:5,10:3,15:4})[i];t=1;add=false;A=history(1);B=history(-1);show();strategy()}
+bind('omit',change);$('add').onclick=()=>{add=!add;show()}
+$('play').onclick=()=>playing(timer===null);$('reset').onclick=()=>{playing(false);t=0;frame()};$('step').onclick=()=>{playing(false);t++;frame()}
+function next(first,r){
+ for(const j of sites){
+   const shift=d=>first.map((_,i)=>first[mod(i-d*(j-r),first.length)])
+   let f=shift(1),b=shift(-1)
+   if(!equal(f,b))return [j,f]
+ }
+ throw Error('ambiguous')
+}
+function strategy(){
+ const r=+$('anchor').value,V=+$('sign').value===1?A:B
+ const [j,f]=next(tape(V,r),r)
+ const dir=equal(tape(V,j,60),f)?'시계':'반시계'
+ $('strategy').textContent=r+'번 → '+j+'번. 다음 바퀴의 기록이 '+dir+' 방향 예측과 일치한다.'
+}
+$('pick').onclick=strategy;$('anchor').onchange=$('sign').onchange=()=>$('strategy').textContent='두 번째 자리 선택을 눌러 판정하기.'
+let treatment,seed,tau
+function draw(){
+ ring('tiny',seed,'t = '+tau,pink)
+ $('status').textContent='활성 '+seed.filter(v=>v===1).length+'개 · '+(seed.some(Boolean)?treatment>2?(treatment===3?'시계':'반시계')+' 방향 순환':'소멸 과정':'전부 휴지')
+}
+function setSeed(v){mark('treat',v);treatment=v;tau=0;seed=Array(12).fill(0);if(v!==2)seed[0]=1;if(v!==1)seed[v===4?1:11]=2;draw()}
+bind('treat',setSeed);$('back').onclick=()=>setSeed(treatment)
+function move(k){for(let j=0;j<k;j++)seed=tick(seed);tau+=k;draw()}
+$('after').onclick=()=>move(24);$('once').onclick=()=>move(1)
+function compare(e){
+ mark('noise',e)
+ const cost=Array.from({length:5},(_,i)=>12*(e+1)-Math.min((e?2:1)*(i+1),12-2*(i+1)))
+ let best=Math.min(...cost)
+ $('bars').innerHTML=cost.map((v,i)=>'<div class="bar '+(v===best?'fast':'')+'"><span>'+(i+1)+'칸</span><div><i style="width:'+v/36*100+'%"></i></div><span>'+v+'틱</span></div>').join('')
+ $('optimal').textContent='최단 시간 '+best+'틱 · 최적 간격 '+(cost.indexOf(best)+1)+'칸. 여러 파동을 허용하면 이 최적 배치도 방향을 보장하지 못한다.'
+}
+bind('noise',compare)
+change(6);setSeed(3);compare(0)
+</script></html>

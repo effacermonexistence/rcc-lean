@@ -1,0 +1,299 @@
+Arrow.symmetric (l x r : Arrow.Cell) : Arrow.rule l x r = Arrow.rule r x l
+Arrow.neighbors {n i : Nat} (h : i < n) : Arrow.prev n i < n ∧ Arrow.next n i < n
+Arrow.inv {n i : Nat} (h : i < n) : Arrow.next n (Arrow.prev n i) = i ∧ Arrow.prev n (Arrow.next n i) = i
+Arrow.different {n i : Nat} (h : i < n) (g : 3 ≤ n) :
+  Arrow.next n i ≠ i ∧ Arrow.prev n i ≠ i ∧ Arrow.next n i ≠ Arrow.prev n i
+Arrow.stepMod {n i : Nat} (h : i < n) : (i + 1) % n = Arrow.next n i
+Arrow.successor {n : Nat} (hn : 0 < n) (t : Nat) : (t + 1) % n = Arrow.next n (t % n)
+Arrow.advance {n i t : Nat} (hn : 3 ≤ n) (hi : i < n) (ht : t < n) :
+  Arrow.rule (Arrow.tone n (Arrow.prev n i) t) (Arrow.tone n i t) (Arrow.tone n (Arrow.next n i) t) =
+    Arrow.tone n i (Arrow.next n t)
+Arrow.ordered {n i : Nat} (hi : i < n) (a : Nat) :
+  Arrow.schedule n true a (Arrow.next n i) = Arrow.next n (Arrow.schedule n true a i) ∧
+    Arrow.schedule n false a i = Arrow.next n (Arrow.schedule n false a (Arrow.next n i))
+Arrow.moves {n : Nat} (g : 3 ≤ n) (f : Bool) (a t i : Nat) (hi : i < n) :
+  Arrow.tick n (Arrow.wave n f a t) i = Arrow.wave n f a (t + 1) i
+Arrow.orbit {n : Nat} (g : 3 ≤ n) {x : Arrow.Ring} (f : Bool) (a : Nat)
+  (init : ∀ (i : Nat), i < n → x i = Arrow.wave n f a 0 i) (t i : Nat) (hi : i < n) :
+  Arrow.atTime n x t i = Arrow.wave n f a t i
+Arrow.repeats {n : Nat} (g : 3 ≤ n) (f : Bool) (a t i : Nat) (h : i < n) :
+  Arrow.atTime n (Arrow.wave n f a 0) (t + n) i = Arrow.atTime n (Arrow.wave n f a 0) t i
+Arrow.nearby {n i : Nat} (h : i < n) :
+  Arrow.radius n i ≤ Arrow.radius n (Arrow.prev n i) + 1 ∧
+    Arrow.radius n (Arrow.prev n i) ≤ Arrow.radius n i + 1 ∧
+      Arrow.radius n i ≤ Arrow.radius n (Arrow.next n i) + 1 ∧
+        Arrow.radius n (Arrow.next n i) ≤ Arrow.radius n i + 1 ∧
+          (0 < Arrow.radius n i →
+            Arrow.radius n (Arrow.prev n i) + 1 = Arrow.radius n i ∨
+              Arrow.radius n (Arrow.next n i) + 1 = Arrow.radius n i)
+Arrow.frontAdvance {n i : Nat} (h : i < n) (t : Nat) : Arrow.tick n (Arrow.front n t) i = Arrow.front n (t + 1) i
+Arrow.lone {n : Nat} (t i : Nat) (h : i < n) (f : Bool) :
+  Arrow.atTime n (Arrow.start n true false f) t i = Arrow.front n t i
+Arrow.fade {n : Nat} (f : Bool) {t : Nat} (late : n / 2 + 2 ≤ t) (i : Nat) (h : i < n) :
+  Arrow.atTime n (Arrow.start n true false f) t i = Arrow.Cell.quiet
+Arrow.noTrigger {n : Nat} (f cool : Bool) (t i : Nat) (h : i < n) :
+  Arrow.atTime n (Arrow.start n false cool f) (t + 1) i = Arrow.Cell.quiet
+Arrow.seed {n i : Nat} (g : 3 ≤ n) (f : Bool) (h : i < n) : Arrow.start n true true f i = Arrow.wave n f 0 0 i
+Arrow.combined {n : Nat} (g : 3 ≤ n) (f : Bool) (t i : Nat) (h : i < n) :
+  Arrow.atTime n (Arrow.start n true true f) t i = Arrow.wave n f 0 t i
+Arrow.visits {n : Nat} (g : 3 ≤ n) (f : Bool) (i : Nat) (h : i < n) (N : Nat) :
+  ∃ t, t ≥ N ∧ Arrow.atTime n (Arrow.start n true true f) t i = Arrow.Cell.fire
+Arrow.interactionIff {n : Nat} (g : 3 ≤ n) (a b f : Bool) :
+  Arrow.persistent n (Arrow.start n a b f) ↔ a = true ∧ b = true
+Arrow.hot (n i t : Nat) : Arrow.tone n i t = Arrow.Cell.fire ↔ t = i
+Arrow.actual {n i : Nat} (g : 3 ≤ n) (hi : i < n) (f : Bool) (x : Nat) :
+  Arrow.listen n (Arrow.wave n f x 0) i = Arrow.lamp n (Arrow.schedule n f x i)
+Arrow.atOrigin (n : Nat) (f : Bool) (x : Nat) (h : x < n) : Arrow.schedule n f x 0 = x
+Arrow.traces {n s : Nat} (g : 3 ≤ n) (l : s < n) (a b : Nat) (ha : a < n) (hb : b < n) :
+  Arrow.pair n s (Arrow.forward n a) = (Arrow.lamp n a, Arrow.lamp n (Arrow.add n a s)) ∧
+    Arrow.pair n s (Arrow.backward n s b) = (Arrow.lamp n (Arrow.add n b s), Arrow.lamp n b)
+Arrow.blindSpot {n i : Nat} (g : 3 ≤ n) (h : i < n) :
+  ∃ a b,
+    a < n ∧
+      b < n ∧ ∀ (t : Nat), Arrow.atTime n (Arrow.wave n true a 0) t i = Arrow.atTime n (Arrow.wave n false b 0) t i
+Arrow.noOne {n i : Nat} (g : 3 ≤ n) (h : i < n) :
+  ¬∃ f, ∀ (d : Bool) (a : Nat), a < n → (f fun t => Arrow.atTime n (Arrow.wave n d a 0) t i) = d
+Arrow.uniquePhase {n i j : Nat} (hi : i < n) (hj : j < n) (f : Bool) (a : Nat)
+  (eq : Arrow.schedule n f a i = Arrow.schedule n f a j) : i = j
+Arrow.oneFire {n i j : Nat} (g : 3 ≤ n) (hi : i < n) (hj : j < n) (f : Bool) (a t : Nat)
+  (x : Arrow.atTime n (Arrow.wave n f a 0) t i = Arrow.Cell.fire)
+  (y : Arrow.atTime n (Arrow.wave n f a 0) t j = Arrow.Cell.fire) : i = j
+Arrow.even (p : Arrow.Pair) (j : Nat) : Arrow.weave p (2 * j) = p.fst j
+Arrow.odd (p : Arrow.Pair) (j : Nat) : Arrow.weave p (2 * j + 1) = p.snd j
+Arrow.decompose (m : Nat) (p q : Arrow.Pair) :
+  Arrow.distance m p q = Nine.Sep.dist p.fst q.fst m + Nine.Sep.dist p.snd q.snd m
+Arrow.prefixCost {n x y : Nat} (ne : x ≠ y) (t : Nat) (lt : t ≤ n) :
+  Nine.Sep.dist (Arrow.lamp n x) (Arrow.lamp n y) t = Arrow.seen x t + Arrow.seen y t
+Arrow.window {n x y : Nat} (hx : x < n) (hy : y < n) (k t : Nat) (ht : t < n) :
+  Nine.Sep.dist (Arrow.lamp n x) (Arrow.lamp n y) (k * n + t) = Arrow.cost k t x y
+Arrow.correctIff (pos neg : Arrow.Pair → Prop) (L e s : Nat) :
+  Arrow.selects pos neg L e s ↔ ∀ (x y : Arrow.Pair), pos x → neg y → 2 * e + s < Arrow.distance L x y
+Arrow.arith {n a b : Nat} (g : Arrow.Split n a b) :
+  0 < Arrow.matched n a b ∧ Arrow.matched n a b < n ∧ 0 < Arrow.cleanCut n a b ∧ Arrow.cleanCut n a b < n
+Arrow.joint {n a b x y k t : Nat} (u : t < n) (hx : x < n) (hy : y < n) :
+  Arrow.distance (k * n + t) (Arrow.pos n a x) (Arrow.neg n b y) = Arrow.jointCost n a b k t x y
+Arrow.stepCases {n a x : Nat} (hx : x < n) (ha : a < n) : Arrow.add n x a = x + a ∨ Arrow.add n x a + n = x + a
+Arrow.wrap {n a x : Nat} (hx : x < n) (ha : a < n) (ap : 0 < a) :
+  Arrow.add n x a ≠ x ∧ ∀ (t : Nat), n ≤ t + Arrow.gap n a → 1 ≤ Arrow.seen x t + Arrow.seen (Arrow.add n x a) t
+Arrow.hidden {n a b x y : Nat} (g : Arrow.Split n a b) (k t : Nat) (hx : x < n) (hy : y < n)
+  (left : x ≠ Arrow.add n y b) (right : Arrow.add n x a ≠ y) : Arrow.floorD n a b k t ≤ Arrow.jointCost n a b k t x y
+Arrow.lower {n a b x y : Nat} (g : Arrow.Split n a b) (k t : Nat) (hx : x < n) (hy : y < n) :
+  Arrow.floorD n a b k t ≤ Arrow.jointCost n a b k t x y
+Arrow.align {n a b : Nat} (g : Arrow.Split n a b) (k t : Nat) (ht : t < n) :
+  ∃ x y, x < n ∧ y < n ∧ Arrow.jointCost n a b k t x y ≤ 2 * k + if n ≤ t + Arrow.matched n a b then 1 else 0
+Arrow.tight {n a b : Nat} (g : Arrow.Split n a b) (k t : Nat) (ht : t < n) :
+  ∃ x y, x < n ∧ y < n ∧ Arrow.jointCost n a b k t x y = Arrow.floorD n a b k t
+Arrow.pairwise {n : Nat} (A B : Arrow.Menu) (ok : ∀ (a b : Nat), A a → B b → Arrow.Split n a b) (k t e h : Nat)
+  (ht : t < n) : Arrow.possible n A B (k * n + t) e h ↔ ∀ (a b : Nat), A a → B b → 2 * e + h < Arrow.floorD n a b k t
+Arrow.threshold {n a b : Nat} (g : Arrow.Split n a b) (k t u : Nat) (ht : t < n) :
+  u < Arrow.floorD n a b k t ↔ Arrow.limit n a b u ≤ k * n + t
+Arrow.deadlineIff {n : Nat} (A B : Arrow.Menu) (hn : 0 < n) (ok : ∀ (a b : Nat), A a → B b → Arrow.Split n a b)
+  (L e h : Nat) : Arrow.possible n A B L e h ↔ ∀ (a b : Nat), A a → B b → Arrow.limit n a b (2 * e + h) ≤ L
+Arrow.synced {n a : Nat} (g : Arrow.Split n a a) (L e h : Nat) :
+  Arrow.possible n (Arrow.named a) (Arrow.named a) L e h ↔ Arrow.limit n a a (2 * e + h) ≤ L
+Arrow.errors (n a b e : Nat) : Arrow.limit n a b (2 * e) = (e + 1) * n - Arrow.cut n a b e
+Arrow.oddErrors (n a b k : Nat) : Arrow.limit n a b (2 * k + 1) = (k + 1) * n
+Arrow.sensorBridge {n s : Nat} (hn : 3 ≤ n) (hs : s < n) (L e h : Nat) :
+  Arrow.genuine n s L e h ↔ Arrow.possible n (Arrow.named s) (Arrow.named s) L e h
+Arrow.dynamicsIff {n a : Nat} (hn : 3 ≤ n) (g : Arrow.Split n a a) (L e h : Nat) :
+  Arrow.genuine n a L e h ↔ Arrow.limit n a a (2 * e + h) ≤ L
+Arrow.splitBand {n s u a b : Nat} (v : Arrow.usable n s u) (aa : Arrow.band s u a) (bb : Arrow.band s u b) :
+  Arrow.Split n a b
+Arrow.leastCut {n s u : Nat} (v : Arrow.usable n s u) (k : Nat) :
+  (∀ (a b : Nat), Arrow.band s u a → Arrow.band s u b → Arrow.margin n s u k ≤ Arrow.cut n a b k) ∧
+    ∃ a, Arrow.band s u a ∧ Arrow.margin n s u k = Arrow.cut n a a k
+Arrow.goodBill {n s u : Nat} (v : Arrow.usable n s u) (L e : Nat) : Arrow.robust n s u L e 0 ↔ Arrow.bill n s u e ≤ L
+Arrow.collision {n a b : Nat} (A B : Arrow.Menu) (p : 0 < n) (ha : A a) (hb : B b) (hb' : b < n)
+  (same : a + b = 0 ∨ a + b = n) (L e h : Nat) : ¬Arrow.possible n A B L e h
+Arrow.blindBand {n s u : Nat} (p : 0 < n) (short : 2 * s ≤ n) (v : ¬Arrow.usable n s u) (L e h : Nat) :
+  ¬Arrow.robust n s u L e h
+Arrow.robustIff {n s u : Nat} (p : 0 < n) (short : 2 * s ≤ n) (L e : Nat) :
+  Arrow.robust n s u L e 0 ↔ Arrow.usable n s u ∧ Arrow.bill n s u e ≤ L
+Arrow.transfer {n s : Nat} (g : 3 ≤ n) (short : 2 * s ≤ n) (L e : Nat) :
+  Arrow.genuine n s L e 0 ↔ Arrow.usable n s 0 ∧ Arrow.bill n s 0 e ≤ L
+Arrow.enoughRoom (n u : Nat) : (∃ s, Arrow.usable n s u) ↔ 4 * u + 3 ≤ n
+Arrow.feasible {n u : Nat} (h : 4 * u + 3 ≤ n) (e : Nat) : Arrow.usable n (Arrow.choose n u e) u
+Arrow.maximum {n s u : Nat} (v : Arrow.usable n s u) (e : Nat) :
+  Arrow.margin n s u e ≤ Arrow.margin n (Arrow.choose n u e) u e
+Arrow.fastest {n u : Nat} (h : 4 * u + 3 ≤ n) (L e : Nat) :
+  (∃ s, 2 * s ≤ n ∧ Arrow.robust n s u L e 0) ↔ Arrow.bill n (Arrow.choose n u e) u e ≤ L
+Arrow.third (m : Nat) (h : 0 < m) :
+  Arrow.bill (12 * m) (4 * m) 0 0 = 8 * m ∧
+    (∀ (s : Nat), 2 * s ≤ 12 * m → (Arrow.genuine (12 * m) s (8 * m) 0 0 ↔ s = 4 * m)) ∧
+      ¬∃ s, 2 * s ≤ 12 * m ∧ Arrow.genuine (12 * m) s (8 * m - 1) 0 0
+Arrow.quarter (m e : Nat) (h : 0 < m) (hot : 0 < e) :
+  let deadline := e * (12 * m) + 6 * m;
+  Arrow.bill (12 * m) (3 * m) 0 e = deadline ∧
+    (∀ (s : Nat), 2 * s ≤ 12 * m → (Arrow.genuine (12 * m) s deadline e 0 ↔ s = 3 * m)) ∧
+      ¬∃ s, 2 * s ≤ 12 * m ∧ Arrow.genuine (12 * m) s (deadline - 1) e 0
+Arrow.reversal (m : Nat) (h : 0 < m) :
+  Arrow.genuine (12 * m) (4 * m) (8 * m) 0 0 ∧
+    ¬Arrow.genuine (12 * m) (3 * m) (8 * m) 0 0 ∧
+      Arrow.genuine (12 * m) (3 * m) (18 * m) 1 0 ∧ ¬Arrow.genuine (12 * m) (4 * m) (18 * m) 1 0
+Arrow.Trains.fires (n : Nat) (x : Arrow.Bits) (i : Nat) : Arrow.Trains.color n x i = Arrow.Cell.fire ↔ x i = true
+Arrow.Trains.advance {n : Nat} {x : Arrow.Bits} (g : 3 ≤ n) (v : Arrow.Trains.Legal n x) (l r : Arrow.Cell) (j : Nat)
+  (neighbor : l = Arrow.Cell.fire ∨ r = Arrow.Cell.fire ↔ x (j + 1) = true ∨ x (j + (n - 1)) = true) :
+  Arrow.rule l (Arrow.Trains.color n x j) r = Arrow.Trains.color n x (j + 1)
+Arrow.Trains.nextTime {n : Nat} {x : Arrow.Bits} (_g : 3 ≤ n) (v : Arrow.Trains.Legal n x) (t : Nat) {i : Nat}
+  (h : i < n) : x (t + Arrow.next n i) = x (t + i + 1)
+Arrow.Trains.prevTime {n : Nat} {x : Arrow.Bits} (_g : 3 ≤ n) (v : Arrow.Trains.Legal n x) (t : Nat) {i : Nat}
+  (_h : i < n) : x (t + Arrow.prev n i) = x (t + i + (n - 1))
+Arrow.Trains.localRule {n : Nat} {x : Arrow.Bits} (g : 3 ≤ n) (v : Arrow.Trains.Legal n x) (d : Bool) (t i : Nat)
+  (h : i < n) : Arrow.tick n (Arrow.Trains.row n x d t) i = Arrow.Trains.row n x d (t + 1) i
+Arrow.Trains.propagates {n : Nat} {x : Arrow.Bits} (g : 3 ≤ n) (v : Arrow.Trains.Legal n x) (d : Bool) (t i : Nat)
+  (h : i < n) : Arrow.atTime n (Arrow.Trains.row n x d 0) t i = Arrow.Trains.row n x d t i
+Arrow.Trains.tap {n : Nat} {x : Arrow.Bits} (g : 3 ≤ n) (v : Arrow.Trains.Legal n x) (d : Bool) (t i : Nat)
+  (h : i < n) : Arrow.listen n (Arrow.Trains.row n x d 0) i t = x (t + if d = true then n - i else i)
+Arrow.Trains.shifted {n : Nat} {x : Arrow.Bits} (pos : 0 < n) (v : Arrow.Trains.Legal n x) (k : Nat) :
+  Arrow.Trains.Legal n (Nine.Sep.skip x k)
+Arrow.Trains.primitive {n : Nat} {x : Arrow.Bits} (g : 3 ≤ n) (h : Arrow.Trains.Legal n x) :
+  ∃ p, 3 ≤ p ∧ p ∣ n ∧ ∀ (k : Nat), Arrow.Trains.period x k → p ∣ k
+Arrow.Trains.scale {p k : Nat} {x : Arrow.Bits} (h : Arrow.Trains.period x p) (e : p ∣ k) : Arrow.Trains.period x k
+Arrow.Trains.regularPeriod (p : Nat) : Arrow.Trains.period (Arrow.Trains.regular p) p
+Arrow.Trains.legalRegular {n p : Nat} (d : 3 ≤ p) (u : p ∣ n) : Arrow.Trains.Legal n (Arrow.Trains.regular p)
+Arrow.Trains.projection {n : Nat} {x y : Arrow.Bits} (g : 3 ≤ n) (h : Arrow.Trains.Legal n x)
+  (l : Arrow.Trains.Legal n y) (i : Nat) (hi : i < n)
+  (eq :
+    ∀ (t : Nat),
+      t < n → Arrow.listen n (Arrow.Trains.row n x true 0) i t = Arrow.listen n (Arrow.Trains.row n y false 0) i t)
+  (t : Nat) : x t = y (t + 2 * i)
+Arrow.Trains.sound {n : Nat} {x y : Arrow.Bits} {S : Nat → Prop} (g : 3 ≤ n) (valid : ∀ (i : Nat), S i → i < n)
+  (h : Arrow.Trains.Legal n x) (l : Arrow.Trains.Legal n y)
+  (eq : Arrow.Trains.view n S x true = Arrow.Trains.view n S y false) : Arrow.Trains.aliases n S
+Arrow.Trains.everlasting {n : Nat} {S : Nat → Prop} (g : 3 ≤ n) (valid : ∀ (i : Nat), S i → i < n) (root : Nat)
+  (mem : S root) (minimal : ∀ (i : Nat), S i → root ≤ i) (bad : Arrow.Trains.aliases n S) :
+  ∃ x y,
+    Arrow.Trains.Legal n x ∧
+      Arrow.Trains.Legal n y ∧
+        ∀ (i : Nat),
+          S i →
+            ∀ (t : Nat),
+              Arrow.listen n (Arrow.Trains.row n x true 0) i t = Arrow.listen n (Arrow.Trains.row n y false 0) i t
+Arrow.Trains.coalitionIff {n : Nat} {S : Nat → Prop} (g : 3 ≤ n) (valid : ∀ (i : Nat), S i → i < n)
+  (member : ∃ j, S j) : Arrow.Trains.solves n S ↔ ¬Arrow.Trains.aliases n S
+Arrow.Higher.located {k : Nat} (L : Arrow.Higher.Layout k) (keep : Fin k → Prop) (x : Nat)
+  (h : Arrow.Higher.roster L keep x) : x < L.n
+Arrow.Higher.allWork {k : Nat} (L : Arrow.Higher.Layout k) (pos : 0 < k) :
+  Arrow.Trains.solves L.n (Arrow.Higher.roster L fun x => True)
+Arrow.Higher.anyOmission {k : Nat} (L : Arrow.Higher.Layout k) (keep : Fin k → Prop) (omitOne : ∃ i, ¬keep i) :
+  ∃ x y,
+    Arrow.Trains.Legal L.n x ∧
+      Arrow.Trains.Legal L.n y ∧
+        ∀ (i : Nat),
+          Arrow.Higher.roster L keep i →
+            ∀ (t : Nat),
+              Arrow.listen L.n (Arrow.Trains.row L.n x true 0) i t =
+                Arrow.listen L.n (Arrow.Trains.row L.n y false 0) i t
+Arrow.Higher.irreducible {k : Nat} (L : Arrow.Higher.Layout k) (pos : 0 < k) (keep : Fin k → Prop) :
+  Arrow.Trains.solves L.n (Arrow.Higher.roster L keep) ↔ ∀ (i : Fin k), keep i
+Arrow.Higher.distinct {k : Nat} (L : Arrow.Higher.Layout k) (i j : Fin k) (same : L.site i = L.site j) : i = j
+Arrow.Higher.threeWay (keep : Fin 3 → Prop) :
+  Arrow.Trains.solves 60 (Arrow.Higher.roster Arrow.Higher.triad keep) ↔ ∀ (i : Fin 3), keep i
+Arrow.Higher.enclosed {k : Nat} (L : Arrow.Higher.Layout k) (i : Fin (k + 1)) :
+  0 < Arrow.Higher.position L i ∧ Arrow.Higher.position L i < L.n * (L.n + 1)
+Arrow.Higher.force {k : Nat} (L : Arrow.Higher.Layout k) (pos : 0 < k) (p c : Nat) (total : p ∣ c * (L.n * (L.n + 1)))
+  (data : ∀ (i j : Fin (k + 1)), p ∣ c * (Arrow.Higher.position L j - Arrow.Higher.position L i)) : p ∣ c
+Arrow.Higher.erase {k : Nat} (L : Arrow.Higher.Layout k) (i : Fin (k + 1)) :
+  ∃ p, 3 ≤ p ∧ p ∣ L.n * (L.n + 1) ∧ ∀ (j : Fin (k + 1)), j ≠ i → p ∣ 2 * Arrow.Higher.position L j
+Arrow.Higher.arbitraryOrder (k : Nat) :
+  ∃ L,
+    (∀ (i j : Fin (k + 2)), L.site i = L.site j → i = j) ∧
+      Arrow.Trains.solves L.n (Arrow.Higher.roster L fun x => True) ∧
+        ∀ (keep : Fin (k + 2) → Prop),
+          (∃ i, ¬keep i) →
+            ∃ x y,
+              Arrow.Trains.Legal L.n x ∧
+                Arrow.Trains.Legal L.n y ∧
+                  ∀ (i : Nat),
+                    Arrow.Higher.roster L keep i →
+                      ∀ (t : Nat),
+                        Arrow.listen L.n (Arrow.Trains.row L.n x true 0) i t =
+                          Arrow.listen L.n (Arrow.Trains.row L.n y false 0) i t
+Arrow.Trains.hidden {n : Nat} {S : Nat → Prop} (g : 3 ≤ n) (valid : ∀ (i : Nat), S i → i < n)
+  (bad : Arrow.Trains.aliases n S) :
+  ∃ x y,
+    Arrow.Trains.Legal n x ∧
+      Arrow.Trains.Legal n y ∧
+        ∀ (i : Nat),
+          S i →
+            ∀ (t : Nat),
+              Arrow.listen n (Arrow.Trains.row n x true 0) i t = Arrow.listen n (Arrow.Trains.row n y false 0) i t
+Arrow.Trains.maskLaw {n : Nat} {S : Nat → Prop} (g : 3 ≤ n) (valid : ∀ (i : Nat), S i → i < n)
+  (F : Arrow.Trains.Family) :
+  Arrow.Trains.resilient n S F ↔
+    ∀ (U V : Arrow.Trains.Mask), F U → F V → ¬Arrow.Trains.aliases n (Arrow.Trains.common S U V)
+Arrow.Trains.resonant {n s : Nat} (g : 3 ≤ n) (small : s < n) (hs : 3 ≤ s) (part : s ∣ n) :
+  ¬Arrow.Trains.solves n (Arrow.Trains.duo s)
+Arrow.Trains.priceOfSpeed (m : Nat) (p : 0 < m) :
+  (Arrow.genuine (12 * m) (4 * m) (8 * m) 0 0 ∧ ¬Arrow.Trains.solves (12 * m) (Arrow.Trains.duo (4 * m))) ∧
+    Arrow.genuine (12 * m) (3 * m) (18 * m) 1 0 ∧ ¬Arrow.Trains.solves (12 * m) (Arrow.Trains.duo (3 * m))
+Arrow.Trains.adjacent {n : Nat} (g : 3 ≤ n) : Arrow.Trains.solves n (Arrow.Trains.duo 1)
+Arrow.Trains.determines {n : Nat} {S : Nat → Prop} (g : 3 ≤ n) (valid : ∀ (i : Nat), S i → i < n)
+  (r : Arrow.Trains.Site S) (x y : Arrow.Bits) (d : Bool) (a : Arrow.Trains.Legal n x) (b : Arrow.Trains.Legal n y)
+  (h : Arrow.Trains.view n S x d r = Arrow.Trains.view n S y d r) : x = y
+Arrow.Trains.discriminator {n : Nat} {S : Nat → Prop} (g : 3 ≤ n) (valid : ∀ (i : Nat), S i → i < n)
+  (r : Arrow.Trains.Site S) (ok : Arrow.Trains.solves n S) (o : Arrow.Trains.Frame n) :
+  ∃ j, Arrow.Trains.separatesAt n S r j o
+Arrow.Trains.adaptiveIff {n : Nat} {S : Nat → Prop} (g : 3 ≤ n) (valid : ∀ (i : Nat), S i → i < n)
+  (r : Arrow.Trains.Site S) : Arrow.Trains.twoReads n S r ↔ Arrow.Trains.solves n S
+Arrow.Trains.oneReadFails {n : Nat} {S : Nat → Prop} (g : 3 ≤ n) (valid : ∀ (i : Nat), S i → i < n)
+  (r : Arrow.Trains.Site S) :
+  ¬∃ f, ∀ (x : Arrow.Bits) (d : Bool), Arrow.Trains.Legal n x → f (Arrow.Trains.view n S x d r) = d
+Arrow.Trains.unboundedGap (k : Nat) :
+  ∃ L,
+    (∀ (keep : Fin (k + 2) → Prop),
+        Arrow.Trains.solves L.n (Arrow.Higher.roster L keep) ↔ ∀ (i : Fin (k + 2)), keep i) ∧
+      (∃ r, Arrow.Trains.twoReads L.n (Arrow.Higher.roster L fun x => True) r) ∧
+        ∀ (r : Arrow.Trains.Site (Arrow.Higher.roster L fun x => True)),
+          Arrow.Trains.twoReads L.n (Arrow.Higher.roster L fun x => True) r
+Arrow.Trains.online {n : Nat} {S : Nat → Prop} (g : 3 ≤ n) (valid : ∀ (i : Nat), S i → i < n)
+  (r : Arrow.Trains.Site S) :
+  Arrow.Trains.solves n S ↔
+    ∃ pick f,
+      ∀ (x : Arrow.Bits) (d : Bool),
+        Arrow.Trains.Legal n x →
+          f (Arrow.Trains.view n S x d r) (Arrow.Trains.later n S x d (pick (Arrow.Trains.view n S x d r))) = d
+Arrow.Trains.possibleRotation {n : Nat} (g : 3 ≤ n) (u : Fin n) :
+  Arrow.Trains.Legal n (Nine.Sep.skip (Arrow.Trains.regular n) ↑u)
+Arrow.Trains.center {n : Nat} {S : Arrow.Trains.Mask} (g : 3 ≤ n) (valid : ∀ (i : Nat), S i → i < n) (d : Bool)
+  (j : Arrow.Trains.Site S) :
+  ∃ u, Arrow.Trains.view n S (Nine.Sep.skip (Arrow.Trains.regular n) ↑u) d j = Arrow.Trains.zeroFrame n
+Arrow.Trains.resetTrap {n : Nat} {S : Arrow.Trains.Mask} (g : 3 ≤ n) (valid : ∀ (i : Nat), S i → i < n)
+  (q : Arrow.Trains.Policy n S) : ∃ o, ∀ (d : Bool), ∃ phase, Arrow.Trains.encounter n S q d phase o
+Arrow.Trains.noSerial {n : Nat} {S : Arrow.Trains.Mask} (g : 3 ≤ n) (valid : ∀ (i : Nat), S i → i < n) :
+  ¬∃ q f,
+      ∀ (d : Bool) (phase : Nat → Fin n) (o : Nat → Arrow.Trains.Frame n),
+        Arrow.Trains.encounter n S q d phase o → f o = d
+Arrow.Trains.concurrent {n : Nat} (g : 3 ≤ n) :
+  ∃ f,
+    ∀ (d : Bool) (phase : Nat → Fin n) (t : Nat),
+      f (Arrow.Trains.view n (Arrow.Trains.duo 1) (Nine.Sep.skip (Arrow.Trains.regular n) ↑(phase t)) d) = d
+Arrow.Drift.decision {I P Y : Type} (R : Arrow.Drift.Channel I P Y) (m : Nat) :
+  Arrow.Drift.solvesIn R m ↔
+    ∃ q,
+      ∀ (p : P) (l : List Y),
+        l.length = m → Arrow.Drift.feasible R q p true l → Arrow.Drift.feasible R q p false l → False
+Arrow.Drift.one {I P Y : Type} (R : Arrow.Drift.Channel I P Y) [Nonempty P] : ¬Arrow.Drift.solvesIn R 0
+Arrow.Drift.two {I P Y : Type} (R : Arrow.Drift.Channel I P Y) : Arrow.Drift.solvesIn R 1 ↔ Arrow.Drift.hub R
+Arrow.Drift.badRegime {I P Y : Type} (R : Arrow.Drift.Channel I P Y) (p : P) (bad : ¬∃ i j, Arrow.Drift.edge R p i j)
+  (q : Arrow.Drift.Plan I P Y) :
+  ∃ tape,
+    tape 0 = [] ∧
+      (∀ (t : Nat), ∃ y, tape (t + 1) = y :: tape t) ∧
+        ∀ (t : Nat),
+          (tape t).length = t ∧ Arrow.Drift.feasible R q p true (tape t) ∧ Arrow.Drift.feasible R q p false (tape t)
+Arrow.Drift.requiresPair {I P Y : Type} (R : Arrow.Drift.Channel I P Y) (m : Nat) (ok : Arrow.Drift.solvesIn R m) :
+  Arrow.Drift.covered R
+Arrow.Drift.three {I P Y : Type} (R : Arrow.Drift.Channel I P Y) [Nonempty I] :
+  Arrow.Drift.solvesIn R 2 ↔ Arrow.Drift.covered R
+Arrow.Drift.trichotomy {I P Y : Type} (R : Arrow.Drift.Channel I P Y) [Nonempty I] [Nonempty P] :
+  ¬Arrow.Drift.solvesIn R 0 ∧
+    (Arrow.Drift.solvesIn R 1 ↔ Arrow.Drift.hub R) ∧
+      (Arrow.Drift.solvesIn R 2 ↔ Arrow.Drift.covered R) ∧ ((∃ m, Arrow.Drift.solvesIn R m) ↔ Arrow.Drift.solvesIn R 2)
+Arrow.Drift.boundedEdge (p i j : Arrow.Drift.Three) :
+  Arrow.Drift.edge Arrow.Drift.bounded p i j ↔ Arrow.Drift.diff p i j
+Arrow.Drift.pairs (p i j : Arrow.Drift.Three) : Arrow.Drift.diff p i j ↔ i ≠ j ∧ i ≠ p ∧ j ≠ p
+Arrow.Drift.needThree :
+  ¬Arrow.Drift.solvesIn Arrow.Drift.bounded 0 ∧
+    ¬Arrow.Drift.solvesIn Arrow.Drift.bounded 1 ∧ Arrow.Drift.solvesIn Arrow.Drift.bounded 2
+Arrow.Drift.cleanTwo : ¬Arrow.Drift.solvesIn Arrow.Drift.clean 0 ∧ Arrow.Drift.solvesIn Arrow.Drift.clean 1

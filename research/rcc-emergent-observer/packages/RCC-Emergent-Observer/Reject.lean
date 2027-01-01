@@ -1,0 +1,27 @@
+import Grid
+open Arrow
+example : rule .quiet .cool .fire = .fire := by decide +kernel
+example : rule .fire .quiet .quiet = .quiet := by decide +kernel
+example : front 12 7 6 = .quiet := by decide +kernel
+example : front 12 8 6 = .fire := by decide +kernel
+example : wave 12 true 0 1 1 = .quiet := by decide +kernel
+example : wave 12 true 0 1 1 = wave 12 false 0 1 1 := by decide +kernel
+example : limit 12 4 4 0 = 7 := by decide +kernel
+example : limit 12 3 3 0 ≤ 8 := by decide +kernel
+example : limit 12 4 4 2 ≤ 18 := by decide +kernel
+example : limit 12 3 3 2 < 18 := by decide +kernel
+example : limit 12 3 3 1 = limit 12 3 3 2 := by decide +kernel
+example : limit 12 3 3 3 < 24 := by decide +kernel
+example : limit 12 1 4 0 = limit 12 1 1 0 := by decide +kernel
+example : bill 12 4 1 0 = bill 12 4 0 0 := by decide +kernel
+example : choose 12 0 0 = choose 12 0 1 := by decide +kernel
+example : choose 12 1 0 = 4 := by decide +kernel
+example : floorD 12 4 4 1 7 > 2 := by decide +kernel
+example : Trains.regular 5 60 = false := by decide +kernel
+example : Trains.regular 5 6 = true := by decide +kernel
+example : 4 ∣ 2*(15-6) := by decide +kernel
+example : 3 ∣ 2*(10-6) := by decide +kernel
+example : 5 ∣ 2*(10-6) := by decide +kernel
+example : Drift.report 0 true 0 1 0 ≠ Drift.report 0 false 0 1 2 := by decide +kernel
+example : Drift.report 1 true 0 2 1 = Drift.report 1 false 0 2 1 := by decide +kernel
+example : Drift.report 2 true 0 1 1 = Drift.report 2 false 0 1 1 := by decide +kernel
