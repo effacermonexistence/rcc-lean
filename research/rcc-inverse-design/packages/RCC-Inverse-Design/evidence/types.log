@@ -1,0 +1,309 @@
+Inverse.shift {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s u : List I} {l : W → Nat} {i : I}
+  {b h : Nat} (p : s.Perm (i :: u)) (v : Inverse.ready C s l b h) (z : Y) :
+  Inverse.ready C u (ReadGame.bump C l i z) b h
+Inverse.discard {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s u : List I} {l : W → Nat} {i : I}
+  {b h : Nat} (p : s.Perm (i :: u)) (v : Inverse.ready C s l b h) (k : 0 < h) : Inverse.ready C u l b (h - 1)
+Inverse.spend {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {l : W → Nat} {i : I} {b r t : Nat}
+  (v : Inverse.safe C l b r t) (p : Inverse.permitted C l b r t i) (z : Y) :
+  Inverse.safe C (ReadGame.bump C l i z) b r (t + 1)
+Inverse.spent {W I Y : Type} (C : ReadGame.System W I Y) {l : W → Nat} {b r t : Nat} (v : Inverse.safe C l b r t)
+  (k : r + 2 * b + 1 ≤ t) : ReadGame.close C b l
+Inverse.splitSite {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat} {b h : Nat}
+  (v : Inverse.ready C s l b h) (x y : W) (ne : Inverse.opposed C x y) (hx : l x ≤ b) (hy : l y ≤ b) :
+  ∃ i, i ∈ s ∧ C.read i x ≠ C.read i y
+Inverse.anySite {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat} {b h : Nat}
+  (v : Inverse.ready C s l b h) (z : ¬ReadGame.close C b l) : ∃ i, i ∈ s
+Inverse.mono {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {l : W → Nat} (s : List I) (b h m m' : Nat)
+  (w : ReadGame.win C b m s l h) (le : m ≤ m') : ReadGame.win C b m' s l h
+Inverse.mandatory {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {u : List I} {l : W → Nat} {i : I}
+  {b h r t m : Nat} (e : t + (m + 1) = r + 2 * b + h + 1)
+  (w : ∀ (z : Y), ReadGame.win C b m u (ReadGame.bump C l i z) h) : Inverse.permitted C l b r t i
+Inverse.relax {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {a : Nat}
+  (v : ReadGame.thin C s a) : Inverse.sparse C s a
+Inverse.threeStep {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s u : List I} {l : W → Nat} {i : I}
+  {a t : Nat} (v : Inverse.three C s l a t) (p : s.Perm (i :: u)) (r : Y) :
+  Inverse.three C u (ReadGame.bump C l i r) a (t + 1)
+Inverse.threeErase {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s u : List I} {l : W → Nat} {i : I}
+  {a t : Nat} (v : Inverse.three C s l a t) (p : s.Perm (i :: u)) : Inverse.three C u l a t
+Inverse.threePolicy {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat}
+  {b h a t : Nat} (v : Inverse.three C s l a t) (d : Inverse.ready C s l b h) (z : ¬ReadGame.close C b l) :
+  ∃ i, i ∈ s ∧ Inverse.permitted C l b (a + b + 1) t i
+Inverse.threeWin {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat} {b h a t m : Nat}
+  (v : Inverse.three C s l a t) (d : Inverse.ready C s l b h) (p : Inverse.safe C l b (a + b + 1) t)
+  (time : a + 3 * b + h + 2 ≤ m + t) : ReadGame.win C b m s l h
+Inverse.tripleLaw {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b h a m : Nat}
+  (g : Inverse.sparse C s a) (room : a + 3 * b + h + 2 ≤ m) : ReadGame.can C s b h m ↔ ReadGame.enough C s b h
+Inverse.erasedLower {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat} {b h m : Nat}
+  (x y z : W) (p : Inverse.opposed C x y) (q : Inverse.opposed C x z) (w : ReadGame.win C b m s l h) (zero : l x = 0)
+  (small : l y + l z ≤ 2 * b + 1) (bad : Panel.weight (Inverse.outsideBoth C x y z) s ≤ h) :
+  3 * b + 2 + h ≤ m + l y + l z
+Inverse.necessaryEscape {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b h : Nat}
+  (w : ReadGame.can C s b h (3 * b + h + 1)) : Inverse.escape C s h
+Inverse.unpack {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} (v : ReadGame.thin C s 0) :
+  Inverse.distinctAt C s
+Inverse.otherLabel {W I Y : Type} (C : ReadGame.System W I Y) {x y z : W} (p : Inverse.opposed C x y)
+  (q : Inverse.opposed C x z) : C.value y = C.value z
+Inverse.sumIdentity {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} (v : Inverse.distinctAt C s)
+  (x y z : W) (p : Inverse.opposed C x y) (q : Inverse.opposed C x z) (ne : y ≠ z) :
+  Panel.weight (Inverse.outsideBoth C x y z) s + s.length = ReadGame.dist C x y s + ReadGame.dist C x z s
+Inverse.beginAt {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b h : Nat}
+  (v : ReadGame.thin C s 0) (d : ReadGame.enough C s b h) (e : Inverse.escape C s h) :
+  Inverse.Moment C s (fun x => 0) b h 0
+Inverse.twoLoss {Y : Type} [DecidableEq Y] {x y : Y} (z : Y) (e : x ≠ y) : 1 ≤ ReadGame.miss x z + ReadGame.miss y z
+Inverse.moreLoss {Y : Type} [DecidableEq Y] {x y z : Y} (r : Y) (e : x ≠ y) (f : x ≠ z) (k : y ≠ z) :
+  2 ≤ ReadGame.miss x r + ReadGame.miss y r + ReadGame.miss z r
+Inverse.dropOne {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s u : List I} {l : W → Nat} {i : I}
+  {b h t : Nat} (m : Inverse.Moment C s l b h t) (p : s.Perm (i :: u)) (j : 0 < h) : Inverse.Moment C u l b (h - 1) t
+Inverse.addOne {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s u : List I} {l : W → Nat} {i : I}
+  {b h t : Nat} (m : Inverse.Moment C s l b h t) (p : s.Perm (i :: u)) (w : Inverse.permitted C l b b t i) (r : Y) :
+  Inverse.Moment C u (ReadGame.bump C l i r) b h (t + 1)
+Inverse.reverseUrgent {W I Y : Type} (C : ReadGame.System W I Y) {l : W → Nat} {b t : Nat} {x y : W}
+  (e : Inverse.urgent C l b b t x y) : Inverse.urgent C l b b t y x
+Inverse.star {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat} {b h t : Nat}
+  {x y : W} (v : Inverse.Moment C s l b h t) (pos : 0 < b) (u : Inverse.urgent C l b b t x y) (order : l x ≤ l y)
+  (i : I) (disc : ∀ (z : W), Inverse.urgent C l b b t x z → C.read i x ≠ C.read i z) : Inverse.permitted C l b b t i
+Inverse.tension {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat} {b h t : Nat}
+  {x y z : W} (v : Inverse.Moment C s l b h t) (u : Inverse.urgent C l b b t x y) (a : Inverse.urgent C l b b t x z)
+  (d : y ≠ z) : t = 2 * b ∧ l x = 0 ∧ l y = b ∧ l z = b
+Inverse.leaves {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat} {b h t : Nat}
+  {x y z : W} (v : Inverse.Moment C s l b h t) (pos : 0 < b) (u : Inverse.urgent C l b b t x y)
+  (a : Inverse.urgent C l b b t x z) (d : y ≠ z) (w : W) (k : Inverse.urgent C l b b t x w) : w = y ∨ w = z
+Inverse.select {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat} {b h t : Nat}
+  (v : Inverse.Moment C s l b h t) (pos : 0 < b) (pending : ¬ReadGame.close C b l) :
+  ∃ i, i ∈ s ∧ Inverse.permitted C l b b t i
+Inverse.attain {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat} {b h t m : Nat}
+  (v : Inverse.Moment C s l b h t) (pos : 0 < b) (time : 3 * b + h + 1 ≤ m + t) : ReadGame.win C b m s l h
+Inverse.oneLess {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b : Nat}
+  (v : ReadGame.thin C s 0) (pos : 0 < b) (h : Nat) :
+  ReadGame.can C s b h (3 * b + h + 1) ↔ ReadGame.enough C s b h ∧ Inverse.escape C s h
+Inverse.spectrum {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b : Nat}
+  (v : ReadGame.thin C s 0) (pos : 0 < b) (h : Nat) :
+  ReadGame.can C s b h (3 * b + h + 1) ↔
+    ReadGame.enough C s b h ∧
+      ∀ (x y z : W),
+        Inverse.opposed C x y →
+          Inverse.opposed C x z → y ≠ z → s.length + h < ReadGame.dist C x y s + ReadGame.dist C x z s
+Inverse.sharpIff {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b h : Nat}
+  (v : ReadGame.thin C s 0) (pos : 0 < b) (d : ReadGame.enough C s b h) :
+  ReadGame.can C s b h (3 * b + h + 2) ∧ ¬ReadGame.can C s b h (3 * b + h + 1) ↔ ¬Inverse.escape C s h
+Inverse.hit {I : Type} {p : I → Prop} {i : I} (h : p i) : Inverse.ind p i = 1
+Inverse.fail {I : Type} {p : I → Prop} {i : I} (h : ¬p i) : Inverse.ind p i = 0
+Inverse.atMost {I : Type} (p : I → Prop) (i : I) : Inverse.ind p i ≤ 1
+Inverse.cut {I : Type} {s u : List I} {i : I} (e : s.Perm (i :: u)) (p : I → Prop) :
+  Inverse.count s p = Inverse.ind p i + Inverse.count u p
+Inverse.obtainSite {I : Type} {s : List I} {p : I → Prop} (v : 0 < Inverse.count s p) : ∃ i u, s.Perm (i :: u) ∧ p i
+Inverse.many {I W Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b h t : Nat} {l : W → Nat}
+  {m r : Nat} (time : t + m = r + 2 * b + 1) (w : ReadGame.win C b (h + m) s l h) (pending : ¬ReadGame.close C b l)
+  (p : I → Prop) (needs : ∀ (i : I), Inverse.permitted C l b r t i → p i) : h < Inverse.count s p
+Inverse.findOther {I W Y : Type} (C : ReadGame.System W I Y) (ne : Inverse.nontrivial C) (x : W) :
+  ∃ y, Inverse.opposed C x y
+Inverse.fullNecessary {I W Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b h : Nat}
+  (ne : Inverse.nontrivial C) (w : ReadGame.can C s b h (2 * b + h + 1)) : h < Inverse.count s (Inverse.fullAt C)
+Inverse.localNecessary {I W Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {h : Nat}
+  (ne : Inverse.nontrivial C) (w : ReadGame.can C s 1 h (h + 3)) (x : W) : h + 2 ≤ Inverse.count s (Inverse.clearAt C x)
+Inverse.harder {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l l' : W → Nat} {h m b : Nat}
+  (v : ReadGame.win C b m s l h) (e : ∀ (x : W), l x ≤ l' x) : ReadGame.win C b m s l' h
+Inverse.meet {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {l : W → Nat} {b : Nat} (p : I → Prop)
+  (s : List I) (h : Nat) (bound : h < Inverse.count s p)
+  (finish : ∀ (j : I), j ∈ s → p j → ∀ (r : Y), ReadGame.close C b (ReadGame.bump C l j r)) :
+  ReadGame.win C b (h + 1) s l h
+Inverse.remDist {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat} {h : Nat}
+  (x y : W) (p : Inverse.opposed C x y) (v : Inverse.ready C s l 1 h) (a : l x ≤ 1) (b' : l y ≤ 1) :
+  h < Inverse.count s fun j => C.read j x ≠ C.read j y
+Inverse.endGame {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat} {h : Nat}
+  (v : Inverse.ready C s l 1 h) (x y : W) (p : Inverse.opposed C x y) (a : l x = 1) (b' : l y = 1)
+  (side : ∀ (z : W), l z ≤ 1 → Inverse.opposed C x z → z = y) (spent' : ∀ (z : W), l z ≤ 1 → l z = 1)
+  (backup : (∃ z, l z ≤ 1 ∧ C.value x = C.value z ∧ x ≠ z) → h < Inverse.count s (Inverse.clearAt C y)) :
+  ReadGame.win C 1 (h + 1) s l h
+Inverse.lastChoice {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s u : List I} {l : W → Nat} {h : Nat}
+  (v : Inverse.distinctAt C s) (reserve : Inverse.ready C s l 1 h) (x : W) (loss : l x = 0)
+  (others : ∀ (y : W), y ≠ x → l y = 1) (pool : ∀ (y : W), h < Inverse.count s (Inverse.clearAt C y)) (i : I)
+  (p : s.Perm (i :: u)) (q : Inverse.clearAt C x i) (r : Y) : ReadGame.win C 1 (h + 1) u (ReadGame.bump C l i r) h
+Inverse.secondChoice {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat} {h : Nat}
+  (v : Inverse.distinctAt C s) (reserve : Inverse.ready C s l 1 h) (x : W) (loss : l x = 0)
+  (others : ∀ (y : W), y ≠ x → l y = 1) (pool : ∀ (y : W), h < Inverse.count s (Inverse.clearAt C y)) :
+  ReadGame.win C 1 (h + 2) s l h
+Inverse.firstReply {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s u : List I} {h : Nat}
+  (v : Inverse.distinctAt C s) (ne : Inverse.nontrivial C) (d : ReadGame.enough C s 1 h)
+  (pool : ∀ (x : W), h + 2 ≤ Inverse.count s (Inverse.clearAt C x)) (i : I) (p : s.Perm (i :: u))
+  (q : Inverse.fullAt C i) (r : Y) : ReadGame.win C 1 (h + 2) u (ReadGame.bump C (fun x => 0) i r) h
+Inverse.firstChoice {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {h : Nat}
+  (v : Inverse.distinctAt C s) (ne : Inverse.nontrivial C) (d : ReadGame.enough C s 1 h)
+  (global : h < Inverse.count s (Inverse.fullAt C)) (pool : ∀ (x : W), h + 2 ≤ Inverse.count s (Inverse.clearAt C x)) :
+  ReadGame.win C 1 (h + 3) s (fun x => 0) h
+Inverse.threeReads {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} (ne : Inverse.nontrivial C)
+  (v : ReadGame.thin C s 0) (h : Nat) : ReadGame.can C s 1 h (h + 3) ↔ ReadGame.enough C s 1 h ∧ Inverse.opening C s h
+Inverse.allOne {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} (ne : Inverse.nontrivial C)
+  (v : ReadGame.thin C s 0) (h m : Nat) :
+  ReadGame.can C s 1 h m ↔
+    ReadGame.enough C s 1 h ∧ (h + 3 ≤ m ∧ Inverse.opening C s h ∨ h + 4 ≤ m ∧ Inverse.escape C s h ∨ h + 5 ≤ m)
+Blueprint.semantics {I R A Z : Type} (G : Blueprint.Game I R A Z) [Inhabited A] (m : Nat) (z : Z)
+  (S : Blueprint.Pool I) : Blueprint.realizes G z m S ↔ Blueprint.win G m z S
+Blueprint.exactDemand {I R A Z : Type} (G : Blueprint.Game I R A Z) (m : Nat) (z : Z) (S U : Blueprint.Pool I)
+  (h : Blueprint.sub S U) : Blueprint.win G m z S ↔ ∃ P, Blueprint.req G m z U P ∧ Blueprint.sub P S
+Blueprint.inverse {I R A Z : Type} (G : Blueprint.Game I R A Z) [Inhabited A] (m : Nat) (z : Z) (U : Blueprint.Pool I)
+  (permitted : Blueprint.Pool I → Prop) :
+  (∃ S, Blueprint.sub S U ∧ permitted S ∧ Blueprint.realizes G z m S) ↔
+    ∃ P, Blueprint.req G m z U P ∧ ∃ S, Blueprint.sub P S ∧ Blueprint.sub S U ∧ permitted S
+Blueprint.prune {I : Type} (F K : Blueprint.Pool I → Prop) (small : ∀ (P : Blueprint.Pool I), K P → F P)
+  (below : ∀ (P : Blueprint.Pool I), F P → ∃ Q, K Q ∧ Blueprint.sub Q P) : Blueprint.generates F K
+Blueprint.dual {I R A Z : Type} (G : Blueprint.Game I R A Z) (n : Nat) (z : Z) (S : Blueprint.Pool I) :
+  Blueprint.deny G n z S ↔ ¬Blueprint.win G n z S
+Blueprint.label {I W Y : Type} (C : ReadGame.System W I Y) (b : Nat) (l : W → Nat) :
+  ReadGame.close C b l ↔ ∃ a, ∀ (x : W), l x ≤ b → C.value x = a
+Blueprint.removal {I : Type} {s t : List I} {i : I} (d : s.Nodup) (p : s.Perm (i :: t)) :
+  Blueprint.minus (Blueprint.stock s) i = Blueprint.stock t
+Blueprint.compile {I W Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) (b m h : Nat) (l : W → Nat) (s : List I)
+  (d : s.Nodup) : ReadGame.win C b m s l h ↔ Blueprint.win (Blueprint.reader C b) m (l, h) (Blueprint.stock s)
+Blueprint.recover {I W Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) (b m h : Nat) (s : List I) (d : s.Nodup)
+  (U : Blueprint.Pool I) (p : Blueprint.sub (Blueprint.stock s) U) :
+  ReadGame.can C s b h m ↔
+    ∃ D, Blueprint.req (Blueprint.reader C b) m (fun x => 0, h) U D ∧ Blueprint.sub D (Blueprint.stock s)
+Blueprint.target {I A W Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) [Inhabited A] (ok : W → A → Prop)
+  (b m h : Nat) (U : Blueprint.Pool I) (permitted : Blueprint.Pool I → Prop) :
+  (∃ S, Blueprint.sub S U ∧ permitted S ∧ Blueprint.realizes (Blueprint.actions C ok b) (fun x => 0, h) m S) ↔
+    ∃ D,
+      Blueprint.req (Blueprint.actions C ok b) m (fun x => 0, h) U D ∧
+        ∃ S, Blueprint.sub D S ∧ Blueprint.sub S U ∧ permitted S
+Geometry.singleClass {n : Nat} {B : List Nat} (g : 3 ≤ n) (c : Panel.basis n B) (x : Panel.World n) :
+  ∃ q,
+    q ∈ B ∧
+      ∀ (y : Panel.World n),
+        Inverse.opposed (Panel.channel n) x y →
+          ∃ r, ∀ (i : Fin n), (Panel.channel n).read i x = (Panel.channel n).read i y → 2 * ↑i % q = r
+Geometry.twoPhases {n q : Nat} (g : 3 ≤ n) (a : 3 ≤ q) (d : q ∣ n) :
+  ∃ x,
+    ∀ (r : Nat),
+      ∃ y,
+        Inverse.opposed (Panel.channel n) x y ∧
+          ∀ (i : Fin n), 2 * ↑i % q = r → (Panel.channel n).read i x = (Panel.channel n).read i y
+Geometry.weightLE {I : Type} {f k : I → Nat} (l : List I) (h : ∀ (i : I), f i ≤ k i) :
+  Panel.weight f l ≤ Panel.weight k l
+Geometry.equalFace {n : Nat} (x y : Panel.World n) (s : List (Fin n)) :
+  Panel.weight (Inverse.outsideBoth (Panel.channel n) x y y) s = ReadGame.dist (Panel.channel n) x y s
+Geometry.equivalence {n : Nat} {B : List Nat} {s : List (Fin n)} (g : 3 ≤ n) (c : Panel.basis n B) {b h : Nat}
+  (d : ReadGame.enough (Panel.channel n) s b h) : Inverse.escape (Panel.channel n) s h ↔ Geometry.doubleCover s B h
+Geometry.realTask {n : Nat} (g : 3 ≤ n) : Inverse.nontrivial (Panel.channel n)
+Geometry.notFull {n : Nat} (g : 3 ≤ n) (i : Fin n) : ¬Inverse.fullAt (Panel.channel n) i
+Geometry.noOpening {n : Nat} (g : 3 ≤ n) (s : List (Fin n)) (h : Nat) : ¬Inverse.opening (Panel.channel n) s h
+Geometry.fastBand {n : Nat} {B : List Nat} {s : List (Fin n)} (g : 3 ≤ n) (c : Panel.basis n B) {b h : Nat}
+  (p : 0 < b) :
+  ReadGame.can (Panel.channel n) s b h (3 * b + h + 1) ↔ Panel.multi s B (2 * b + h + 1) ∧ Geometry.doubleCover s B h
+Geometry.allDeadlines {n : Nat} {B : List Nat} (g : 3 ≤ n) (c : Panel.basis n B) (s : List (Fin n)) (h m : Nat) :
+  ReadGame.can (Panel.channel n) s 1 h m ↔
+    Panel.multi s B (h + 3) ∧ (h + 4 ≤ m ∧ Geometry.doubleCover s B h ∨ h + 5 ≤ m)
+Geometry.installIff {n : Nat} {B : List Nat} (g : 3 ≤ n) (c : Panel.basis n B) (h m : Nat)
+  (allow : List (Fin n) → Prop) :
+  (∃ s, s.Nodup ∧ allow s ∧ ReadGame.can (Panel.channel n) s 1 h m) ↔
+    ∃ s, s.Nodup ∧ allow s ∧ Panel.multi s B (h + 3) ∧ (h + 4 ≤ m ∧ Geometry.doubleCover s B h ∨ h + 5 ≤ m)
+Geometry.basis9 : Panel.basis 9 [3]
+Geometry.budgets3 {n : Nat} (s : List (Fin n)) :
+  Panel.weight (Panel.outside 3 0) s + Panel.weight (Panel.outside 3 1) s + Panel.weight (Panel.outside 3 2) s =
+      2 * s.length ∧
+    Panel.weight (Geometry.faces n 3 0 1) s + Panel.weight (Geometry.faces n 3 0 2) s +
+        Panel.weight (Geometry.faces n 3 1 2) s =
+      s.length
+Geometry.sizeFloor {n : Nat} (s : List (Fin n)) (h : Nat) (a : Panel.multi s [3] (h + 3)) : 3 * (h + 3) ≤ 2 * s.length
+Geometry.fastFloor {n : Nat} (s : List (Fin n)) (h : Nat) (a : Geometry.doubleCover s [3] h) : 3 * (h + 1) ≤ s.length
+Geometry.mod3 (s : List (Fin 9)) (h : Nat) (ok : ∀ (r : Fin 3), h + 3 ≤ Panel.weight (Panel.outside 3 ↑r) s) :
+  Panel.multi s [3] (h + 3)
+Geometry.fastNine : Geometry.doubleCover Geometry.nine [3] 2
+Geometry.exchange (K m : Nat) :
+  (∃ s, s.Nodup ∧ s.length ≤ K ∧ ReadGame.can (Panel.channel 9) s 1 2 m) ↔ 8 ≤ K ∧ 7 ≤ m ∨ 9 ≤ K ∧ 6 ≤ m
+Triangular.sameCondition {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) (s : List I) :
+  Inverse.sparse C s 0 ↔ Triangular.dispersed C s
+Triangular.init {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b h : Nat}
+  (p : Triangular.dispersed C s) (d : ReadGame.enough C s b h) (r : Triangular.robust C s b h) :
+  Triangular.State C s (fun x => 0) b h 0
+Triangular.charges {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {i : I}
+  (d : Triangular.dispersed C s) (m : i ∈ s) (a : Y) (x y z : W) (p : Inverse.opposed C x y) (u : z ≠ x) (v : z ≠ y) :
+  1 ≤ ReadGame.miss (C.read i x) a + ReadGame.miss (C.read i y) a + ReadGame.miss (C.read i z) a
+Triangular.carry {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s u : List I} {l : W → Nat} {i : I}
+  {b h t : Nat} (v : Triangular.State C s l b h t) (e : s.Perm (i :: u)) (k : 0 < h) :
+  Triangular.State C u l b (h - 1) t
+Triangular.update {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s u : List I} {l : W → Nat} {i : I}
+  {b h t : Nat} (v : Triangular.State C s l b h t) (e : s.Perm (i :: u)) (k : Inverse.permitted C l b b t i) (r : Y) :
+  Triangular.State C u (ReadGame.bump C l i r) b h (t + 1)
+Triangular.touch {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat} {b h t : Nat}
+  {x y f g : W} (v : Triangular.State C s l b h t) (pos : 0 < b) (u : Inverse.urgent C l b b t x y)
+  (w : Inverse.urgent C l b b t f g) : f = x ∨ f = y ∨ g = x ∨ g = y
+Triangular.forcedCosts {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat}
+  {b h t : Nat} {x y z : W} (v : Triangular.State C s l b h t) (u : Inverse.urgent C l b b t x y)
+  (w : Inverse.urgent C l b b t x z) (d : y ≠ z) : l y = b ∧ l z = b ∧ t = 2 * b + l x
+Triangular.chooseBoth {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat}
+  {b h t : Nat} {x y z : W} (v : Triangular.State C s l b h t) (pos : 0 < b) (u : Inverse.urgent C l b b t x y)
+  (w : Inverse.urgent C l b b t x z) (d : y ≠ z) : ∃ i, i ∈ s ∧ Inverse.permitted C l b b t i
+Triangular.selectSite {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat}
+  {b h t : Nat} (v : Triangular.State C s l b h t) (pos : 0 < b) (pending : ¬ReadGame.close C b l) :
+  ∃ i, i ∈ s ∧ Inverse.permitted C l b b t i
+Triangular.finish {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat} {b h t m : Nat}
+  (v : Triangular.State C s l b h t) (pos : 0 < b) (time : 3 * b + h + 1 ≤ m + t) : ReadGame.win C b m s l h
+Triangular.counter {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {l : W → Nat} {b h m : Nat}
+  (x y z : W) (a : Inverse.opposed C x y) (e : Inverse.opposed C x z) (w : ReadGame.win C b m s l h) (live : l x ≤ b)
+  (notYet : l y + l z ≤ 2 * b + 1) (red : Panel.weight (Triangular.rainbow C x y z) s ≤ h)
+  (blue : Panel.weight (Inverse.outsideBoth C x y z) s + l x ≤ b + h) : 3 * b + h + 2 ≤ m + l x + l y + l z
+Triangular.forced {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b h : Nat}
+  (w : ReadGame.can C s b h (3 * b + h + 1)) : Triangular.robust C s b h
+Triangular.exactCost {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b : Nat}
+  (v : Inverse.sparse C s 0) (pos : 0 < b) (h : Nat) :
+  ReadGame.can C s b h (3 * b + h + 1) ↔ ReadGame.enough C s b h ∧ Triangular.robust C s b h
+Triangular.endpoint {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b h : Nat}
+  (v : Inverse.sparse C s 0) (pos : 0 < b) (d : ReadGame.enough C s b h) :
+  ReadGame.can C s b h (3 * b + h + 2) ∧ ¬ReadGame.can C s b h (3 * b + h + 1) ↔ ¬Triangular.robust C s b h
+Triangular.threeDistances {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I}
+  (v : Triangular.dispersed C s) (x y z : W) (p : Inverse.opposed C x y) (q : Inverse.opposed C x z) (e : y ≠ z) :
+  Panel.weight (Inverse.outsideBoth C x y z) s + s.length = ReadGame.dist C x y s + ReadGame.dist C x z s ∧
+    Panel.weight (Triangular.rainbow C x y z) s + 2 * s.length =
+      ReadGame.dist C x y s + ReadGame.dist C x z s + ReadGame.dist C y z s
+Triangular.reduction {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I}
+  (v : Triangular.dispersed C s) (b h : Nat) : Triangular.robust C s b h ↔ Triangular.spectral C s b h
+Triangular.deadlineIff {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b : Nat}
+  (v : Inverse.sparse C s 0) (pos : 0 < b) (h : Nat) :
+  ReadGame.can C s b h (3 * b + h + 1) ↔ ReadGame.enough C s b h ∧ Triangular.spectral C s b h
+Triangular.synthesize {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {b : Nat} (allowed : List I → Prop)
+  (pos : 0 < b) (h : Nat) (clean : ∀ (s : List I), allowed s → Inverse.sparse C s 0) :
+  (∃ s, allowed s ∧ ReadGame.can C s b h (3 * b + h + 1)) ↔
+    ∃ s, allowed s ∧ ReadGame.enough C s b h ∧ Triangular.spectral C s b h
+Inverse.cleanFirst {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} (h : Nat)
+  (v : h < Inverse.count s (Inverse.fullAt C)) : ReadGame.can C s 0 h (h + 1)
+Inverse.allClean {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} (ne : Inverse.nontrivial C)
+  (v : ReadGame.thin C s 0) (h m : Nat) :
+  ReadGame.can C s 0 h m ↔ ReadGame.enough C s 0 h ∧ (h + 1 ≤ m ∧ h < Inverse.count s (Inverse.fullAt C) ∨ h + 2 ≤ m)
+Inverse.inverseOne {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) (ne : Inverse.nontrivial C) (h m : Nat)
+  (allowed : List I → Prop) (cert : ∀ (u : List I), allowed u → ReadGame.thin C u 0) :
+  (∃ u, allowed u ∧ ReadGame.can C u 1 h m) ↔
+    ∃ u,
+      allowed u ∧
+        ReadGame.enough C u 1 h ∧ (h + 3 ≤ m ∧ Inverse.opening C u h ∨ h + 4 ≤ m ∧ Inverse.escape C u h ∨ h + 5 ≤ m)
+Examples.mixed (s : List Examples.W) : Inverse.sparse Examples.table s 0
+Examples.weaker : Inverse.sparse Examples.table Examples.hard 0 ∧ ¬ReadGame.thin Examples.table Examples.hard 0
+Examples.passDistance (s : List Examples.W) (v : s = Examples.hard ∨ s = Examples.easy) :
+  ReadGame.enough Examples.table s 1 0
+Examples.hardFive : ReadGame.can Examples.table Examples.hard 1 0 5 ∧ ¬ReadGame.can Examples.table Examples.hard 1 0 4
+Examples.easyFour : ReadGame.can Examples.table Examples.easy 1 0 4
+Reduction.agree {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {v w : Reduction.Word I Y}
+  (x : W) (a : ∀ (i : I), i ∈ s → w i = v i) :
+  Panel.weight (Reduction.err C x w) s = Panel.weight (Reduction.err C x v) s ∧
+    Panel.weight (Reduction.hole w) s = Panel.weight (Reduction.hole v) s
+Reduction.start {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) (b h : Nat) (s : List I) (l : W → Nat) :
+  Reduction.projects C b h s l (Reduction.expand C b h s l)
+Reduction.existsWord {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {D : Reduction.Catalog W I Y}
+  {s : List I} {l : W → Nat} {b h : Nat} (r : Reduction.projects C b h s l D) (x : W) : (∃ v, D x v) ↔ l x ≤ b
+Reduction.terminal {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {D : Reduction.Catalog W I Y} {s : List I}
+  {l : W → Nat} {b h : Nat} (r : Reduction.projects C b h s l D) : Reduction.uniform C D ↔ ReadGame.close C b l
+Reduction.update {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {D : Reduction.Catalog W I Y} {s u : List I}
+  {i : I} {l : W → Nat} {b h : Nat} (r : Reduction.projects C b h s l D) (nd : s.Nodup) (p : s.Perm (i :: u))
+  (a : Option Y) (valid : a = none → 0 < h) :
+  Reduction.projects C b (if a.isSome = true then h else h - 1) u
+    (match (motive := (a : Option Y) → (a = none → 0 < h) → W → Nat) a, valid with
+    | none, valid => l
+    | some y, valid => ReadGame.bump C l i y)
+    (Reduction.slice D i a)
+Reduction.emptyErase {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {D : Reduction.Catalog W I Y}
+  {s u : List I} {i : I} {l : W → Nat} {b : Nat} (r : Reduction.projects C b 0 s l D) (p : s.Perm (i :: u)) (m : Nat) :
+  Reduction.lookup C m u (Reduction.slice D i none)
+Reduction.preservation {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {D : Reduction.Catalog W I Y}
+  {s : List I} {l : W → Nat} {b h : Nat} (r : Reduction.projects C b h s l D) (nd : s.Nodup) (m : Nat) :
+  Reduction.lookup C m s D ↔ ReadGame.win C b m s l h
+Reduction.toDFEP {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) (s : List I) (nd : s.Nodup) (b h m : Nat) :
+  ReadGame.can C s b h m ↔ Reduction.lookup C m s (Reduction.expand C b h s fun x => 0)

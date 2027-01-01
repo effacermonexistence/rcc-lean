@@ -1,0 +1,55 @@
+{
+  "worlds": [
+    "w0",
+    "w1",
+    "w2"
+  ],
+  "actions": [
+    [
+      "L",
+      "R"
+    ],
+    [
+      "R",
+      "S"
+    ],
+    [
+      "S",
+      "L"
+    ]
+  ],
+  "sensors": [
+    {
+      "id": "north",
+      "cost": 4,
+      "reports": [
+        "0",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "south",
+      "cost": 1,
+      "reports": [
+        "0",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "id": "east",
+      "cost": 2,
+      "reports": [
+        "0",
+        "1",
+        "0"
+      ]
+    }
+  ],
+  "lies": 0,
+  "erasures": 0,
+  "reads": 1,
+  "max_sites": 2,
+  "max_cost": 5
+}

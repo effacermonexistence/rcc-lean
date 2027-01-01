@@ -1,0 +1,27 @@
+[RCC guest boot]
+Linux 6.1.0-50-arm64 aarch64 GNU/Linux
+Lean (version 4.19.0, aarch64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Guest environment: Linux 6.1.0-50-arm64 aarch64 3.12.16
+Archive: RCC-Inverse-Design.zip sha256 438a630d56618c27b7e0b444bb843f8ee246090784906c6ec9dcaf65b0f4e459
+Verified ZIP entries: 112
+Inventory PASS 111
+Lean (version 4.19.0, aarch64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Proof modules 61 | statements 430 | added 114 | explicit 706 | nonstandard axioms 0
+Added statements without axioms: 5
+Expected rejections: 48
+Lean / independent dynamics and timing rows: 15020 disagreements: 0
+All train words: 293 panels: 8174 panel-anchor tests: 45052
+Triplets: 34220 first: 60 at 60 with origin: 96
+Two sequential circuits, 60-site decision tests: 990
+Independent adaptive minimax: 1992 games. Mismatches 0.
+12-site design: 12 Lean rows, 4096 subsets, only full panel tolerates b=h=1.
+Independent full-sheet audit: 11 specs, 273 subsets, 802 sheets; bad witness rejected
+Ring 9, all 512 subsets, optimal read counts: {'infeasible': 502, '7': 9, '6': 1}
+Direct games: 347001 feasible: 140284 sharp tests: 13100 disagreements: 0
+Inventory PASS 111
+PASS: circulation, deadlines, static and adaptive coalitions, drift, robust sensing, compilation and inverse design.
+Linux replay PASS: RCC-Inverse-Design elapsed_s 128.7
+[RCC guest return 0]
+[  134.298382] reboot: Power down
+
+VZ guest stopped
