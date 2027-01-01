@@ -1,0 +1,253 @@
+Nine.RCC.cutoffIff {X V : Type} (p : Nat → X → V) (g : Nat → X → Bool) :
+  Nine.RCC.learns p g ↔ ∃ cut, Nine.RCC.shield p g cut
+Nine.RCC.recurringIff {X V : Type} (p : Nat → X → V) (g : Nat → X → Bool) :
+  (∀ (f : Nat → V → Bool), ∃ x, ∀ (N : Nat), ∃ n, n ≥ N ∧ f n (p n x) ≠ g n x) ↔ ¬∃ cut, Nine.RCC.shield p g cut
+Nine.RCC.finiteMax (v : Nat → Nat) (k : Nat) : ∃ M, ∀ (i : Nat), i ≤ k → v i ≤ M
+Nine.RCC.countable {V : Type} (p : Nat → Nat → V) (g : Nat → Nat → Bool) :
+  Nine.RCC.learns p g ↔ ∀ (x y : Nat), ∃ N, ∀ (n : Nat), n ≥ N → Nine.RCC.harmless p g x y n
+Nine.RCC.pairwise (x y : Nine.RCC.Bits) : ∃ N, ∀ (n : Nat), n ≥ N → Nine.RCC.harmless Nine.RCC.past Nine.RCC.goal x y n
+Nine.RCC.actual (f : Nat → Nine.RCC.Bits → Bool) (n : Nat) : Nine.RCC.past n (Nine.RCC.blind f) = Nine.RCC.stage f n
+Nine.RCC.everyTick (f : Nat → Nine.RCC.Bits → Bool) : ∃ x, ∀ (n : Nat), f n (Nine.RCC.past n x) ≠ Nine.RCC.goal n x
+Nine.RCC.splitBoundary :
+  (∀ (x y : Nine.RCC.Bits), ∃ N, ∀ (n : Nat), n ≥ N → Nine.RCC.harmless Nine.RCC.past Nine.RCC.goal x y n) ∧
+    ¬Nine.RCC.learns Nine.RCC.past Nine.RCC.goal ∧ ∃ f x, ∀ (n : Nat), f n (Nine.RCC.past n x) = Nine.RCC.goal n x
+Nine.DLCA.within {m c k s n x : Nat} (cp : 0 < c) (lt : k < c * m) (h : c ^ n * s ≤ k ^ n * x) : s ≤ m ^ n * x
+Nine.DLCA.robust (m a d u v : Nat) (ha : a < m) (hd : d < m) : Nine.DLCA.law m a d u v ↔ u * v < (m - a) * (m - d)
+Nine.DLCA.indistinguishable (n : Nat) (z : Nine.DLCA.Pair) (h : Nine.DLCA.inside 2 1 1 n z) :
+  Nine.DLCA.abrupt n z = Nine.DLCA.mild n z
+Nine.DLCA.localOnly : Nine.DLCA.controlled 2 1 1 0 0 1 1 Nine.DLCA.abrupt
+Nine.DLCA.outside (n : Nat) :
+  Nine.DLCA.orbit Nine.DLCA.mild (2, 0) n = (2, 0) ∧ Nine.DLCA.orbit Nine.DLCA.abrupt (2, 0) n = (4 ^ n * 2, 0)
+Nine.DLCA.transfer {X Y : Type} (a : X → X) (b : Y → Y) (p : X → Y) (h : ∀ (x : X), p (a x) = b (p x)) (x : X)
+  (n : Nat) : p (Nat.rec x (fun x y => a y) n) = Nat.rec (p x) (fun x y => b y) n
+Nine.UCEQ.quadrature (j : Nat) : (AtlasMotion.wave j).natAbs + (AtlasMotion.wave (j + 1)).natAbs = 1
+Nine.UCEQ.recover (a p w f n : Nat) : Nine.UCEQ.paired a p w f n = n ^ a * p ^ n
+Nine.UCEQ.observed (A a p w f n : Nat) : A * Nine.UCEQ.paired a p w f n = Nine.UCEQ.E A a p n
+Nine.UCEQ.geom (A a p n : Nat) :
+  Nine.UCEQ.E A a p n * Nine.UCEQ.E A a p (4 * n) = Nine.UCEQ.E A a p (2 * n) * Nine.UCEQ.E A a p (2 * n) * p ^ n
+Nine.UCEQ.pos (A a p n : Nat) (hA : 0 < A) (hp : 0 < p) (hn : 0 < n) :
+  0 < Nine.UCEQ.E A a p (2 * n) * Nine.UCEQ.E A a p (2 * n)
+Nine.UCEQ.power (p q n : Nat) (hn : 0 < n) : p ^ n < q ^ n ↔ p < q
+Nine.UCEQ.sign (A a p q n : Nat) (hA : 0 < A) (hp : 0 < p) (hn : 0 < n) :
+  (Nine.UCEQ.outer A a p n < Nine.UCEQ.middle A a p q n ↔ p < q) ∧
+    (Nine.UCEQ.outer A a p n = Nine.UCEQ.middle A a p q n ↔ p = q) ∧
+      (Nine.UCEQ.outer A a p n > Nine.UCEQ.middle A a p q n ↔ q < p)
+Nine.UCEQ.twoNotEnough :
+  Nine.UCEQ.E 1 0 2 1 * 2 ^ 1 = Nine.UCEQ.E 4 2 1 1 ∧
+    Nine.UCEQ.E 1 0 2 2 * 2 ^ 2 = Nine.UCEQ.E 4 2 1 2 ∧ Nine.UCEQ.E 1 0 2 4 * 2 ^ 4 ≠ Nine.UCEQ.E 4 2 1 4
+Nine.UCEQ.silentPositive :
+  (∀ (t : Nat), AtlasMotion.raw 2 2 0 0 t = 0) ∧ ∀ (t : Nat), 0 < t → 0 < Nine.UCEQ.paired 2 2 0 0 t
+Nine.UCEQ.neutralPlateau (A a : Nat) (hA : 0 < A) : (∀ (n : Nat), 0 < n → Nine.UCEQ.E A a 1 n = A) ↔ a = 0
+Nine.UCT.riseIff (A a p q n lo hi : Nat) (hA : 0 < A) (hp : 0 < p) (hn : 0 < n) (bounds : lo ≤ hi) :
+  Nine.UCT.forcedRise A a p q n lo hi ↔ q ^ n * (hi * hi) < p ^ n * (lo * lo)
+Nine.UCT.fallIff (A a p q n lo hi : Nat) (hA : 0 < A) (hp : 0 < p) (hn : 0 < n) (bounds : lo ≤ hi) :
+  Nine.UCT.forcedFall A a p q n lo hi ↔ p ^ n * (hi * hi) < q ^ n * (lo * lo)
+Nine.UCT.transition : ¬Nine.UCT.forcedRise 1 2 2 1 3 1 3 ∧ Nine.UCT.forcedRise 1 2 2 1 4 1 3
+Nine.UCT.phaseLimit (e b d q : Nat → Nat) :
+  (∀ (path : Nat → Nat), Nine.UCT.escapes (fun n => AtlasMotion.lifted (e n) (b n) (d n) (path n)) fun n => d n * q n) ↔
+    Nine.UCT.escapes (fun n => ↑(e n) * (↑(d n) - ↑(b n))) fun n => d n * q n
+Nine.UCT.phaseIII (e b d q : Nat → Nat) (amp : ∀ (n : Nat), 2 * b n ≤ d n) (env : ∀ (n : Nat), n * q n ≤ e n)
+  (den : ∀ (n : Nat), 0 < d n ∧ 0 < q n) (path : Nat → Nat) :
+  Nine.UCT.escapes (fun n => AtlasMotion.lifted (e n) (b n) (d n) (path n)) fun n => d n * q n
+Nine.UCT.positiveCollision :
+  (∀ (j : Nat), 0 < AtlasMotion.lifted 2 1 2 j) ∧
+    (∀ (j : Nat), 0 < AtlasMotion.lifted 1 1 2 j) ∧ AtlasMotion.lifted 2 1 2 3 = AtlasMotion.lifted 1 1 2 0
+Nine.OUFT.oneValue {V A : Type} (G : Nine.OUFT.Net V A) (root : V) (reach : ∀ (y : V), ∃ f, G.path root y f) (a : A) :
+  Nine.OUFT.compatible G root a ↔ ∀ (k : A → A), G.path root root k → k a = a
+Nine.OUFT.allValues {V A : Type} (G : Nine.OUFT.Net V A) (root : V) (reach : ∀ (y : V), ∃ f, G.path root y f) :
+  (∀ (a : A), Nine.OUFT.compatible G root a) ↔ ∀ (k : A → A), G.path root root k → k = id
+Nine.OUFT.unique {V A : Type} (G : Nine.OUFT.Net V A) (root : V) (reach : ∀ (y : V), ∃ f, G.path root y f) (l m : V → A)
+  (hl : Nine.OUFT.sectionAt G l) (hm : Nine.OUFT.sectionAt G m) (e : l root = m root) : l = m
+Nine.OUFT.triangle :
+  (∃ x y z, x = y ∧ y = z) ∧ (∃ x y z, x = y ∧ z = !x) ∧ (∃ x y z, y = z ∧ z = !x) ∧ ¬∃ x y z, x = y ∧ y = z ∧ z = !x
+Nine.OUFT.twice (x : Option Bool) : Nine.OUFT.flip (Nine.OUFT.flip x) = x
+Nine.OUFT.oneNotAll : Nine.OUFT.compatible Nine.OUFT.loop () none ∧ ¬Nine.OUFT.compatible Nine.OUFT.loop () (some true)
+Nine.OUFT.noExtra {X U V T : Type} (u : X → U) (v : X → V) (f : U × V → T) (h : X → Bool)
+  (missing : ¬AtlasCosmos.Retains (AtlasCosmos.joint u v) h) : ¬AtlasCosmos.Retains (f ∘ AtlasCosmos.joint u v) h
+Nine.TDR.least (P : Nat → Prop) (someHit : ∃ n, P n) : ∃ n, P n ∧ ∀ (j : Nat), P j → n ≤ j
+Nine.TDR.optimize {X A : Type} (allowed : X → A → Prop) (cost : X → A → Nat) (live : ∀ (x : X), ∃ a, allowed x a) :
+  ∃ G, ∀ (x : X), allowed x (G x) ∧ ∀ (a : A), allowed x a → cost x (G x) ≤ cost x a
+Nine.TDR.shift {X : Type} (f : X → X) (x : X) (n : Nat) : AtlasCosmos.run f (f x) n = AtlasCosmos.run f x (n + 1)
+Nine.TDR.add {X : Type} (f : X → X) (x : X) (n m : Nat) :
+  AtlasCosmos.run f (AtlasCosmos.run f x n) m = AtlasCosmos.run f x (n + m)
+Nine.TDR.countdown {X : Type} (f : X → X) (event : X → Prop) (r : X → Nat) (cert : Nine.TDR.rank f event r) (x : X) :
+  ∃ j, j ≤ r x ∧ event (AtlasCosmos.run f x j)
+Nine.TDR.recurrenceIff {X : Type} (f : X → X) (event : X → Prop) :
+  Nine.TDR.recurrent f event ↔ ∃ r, Nine.TDR.rank f event r
+Nine.TDR.positive (L : Nat) : Nine.TDR.recurrent (Nine.TDR.tick L) fun x => x = 0
+Nine.TDR.wait (L j : Nat) (h : j ≤ L) : AtlasCosmos.run (Nine.TDR.tick L) L j = L - j
+Nine.TDR.firstReturn (L : Nat) :
+  AtlasCosmos.run (Nine.TDR.tick L) 0 (L + 1) = 0 ∧
+    ∀ (j : Nat), 0 < j → j ≤ L → AtlasCosmos.run (Nine.TDR.tick L) 0 j ≠ 0
+Nine.TDR.notUniform (M : Nat) : ∃ x, ∀ (j : Nat), j ≤ M → AtlasCosmos.run (Nine.TDR.tick 3) x j ≠ 0
+Nine.ISEI.block {A : Type} {p : Nat} {x y : Nat → A} (per : Nine.ISEI.repeats x p) (other : Nine.ISEI.repeats y p)
+  (pos : 0 < p) (same : Nine.ISEI.prefixEq x y p) : x = y
+Nine.ISEI.periodic {A : Type} (x : Nat → A) (p : Nat) : Nine.ISEI.repeats (Nine.ISEI.repeatBlock x p) p
+Nine.ISEI.fill {A : Type} {p n : Nat} {x : Nat → A} (hp : 0 < p)
+  (matchPrev : ∀ (i : Nat), i + p < n → x (i + p) = x i) : Nine.ISEI.prefixEq x (Nine.ISEI.repeatBlock x p) n
+Nine.ISEI.shrink {A : Type} {p q : Nat} {x y : Nat → A} (hp : 0 < p) (lt : p < q) (px : Nine.ISEI.repeats x p)
+  (qy : Nine.ISEI.repeats y q) (e : Nine.ISEI.prefixEq x y (Nine.ISEI.span p q))
+  (smaller : ∀ (z : Nat → A), Nine.ISEI.repeats z (q - p) → Nine.ISEI.prefixEq x z (Nine.ISEI.span p (q - p)) → x = z) :
+  x = y
+Nine.ISEI.fineWilf {A : Type} {p q : Nat} {x y : Nat → A} (hp : 0 < p) (hq : 0 < q) (px : Nine.ISEI.repeats x p)
+  (qy : Nine.ISEI.repeats y q) (e : Nine.ISEI.prefixEq x y (Nine.ISEI.span p q)) : x = y
+Nine.ISEI.reconstruct {A S : Type} (period : S → Nat) (signal : S → Nat → A)
+  (ok : ∀ (s : S), 0 < period s ∧ Nine.ISEI.repeats (signal s) (period s)) (n : Nat)
+  (cover : ∀ (s t : S), Nine.ISEI.span (period s) (period t) ≤ n) (s t : S)
+  (eq : Nine.ISEI.cue (signal s) n = Nine.ISEI.cue (signal t) n) : signal s = signal t
+Nine.ISEI.repeatRhythm (p : Nat) : Nine.ISEI.repeats (Nine.ISEI.rhythm p) p
+Nine.ISEI.short :
+  Nine.ISEI.span 2 3 = 4 ∧
+    Nine.ISEI.prefixEq (Nine.ISEI.rhythm 2) (Nine.ISEI.rhythm 3) 3 ∧ Nine.ISEI.rhythm 2 3 ≠ Nine.ISEI.rhythm 3 3
+Nine.ISEI.sameIdle (x : Bool) (n : Nat) :
+  (AtlasMind.ISEI.replay Nine.ISEI.step (x, false) (List.replicate n false)).snd =
+    (AtlasMind.ISEI.replay Nine.ISEI.step (false, false) (List.replicate n false)).snd
+Nine.ISEI.challenge :
+  AtlasMind.ISEI.visible (AtlasMind.ISEI.replay Nine.ISEI.step (true, false) [true]) ≠
+    AtlasMind.ISEI.visible (AtlasMind.ISEI.replay Nine.ISEI.step (false, false) [true])
+Nine.TALEK.envelope {f : Nat → Int} {B : Nat} (h : ∀ (n : Nat), (f n).natAbs ≤ B) (n : Nat) :
+  (Nine.TALEK.mass f n).natAbs ≤ 2 * B * 2 ^ n
+Nine.TALEK.difference (f : Nat → Int) (n : Nat) :
+  2 ^ (n + 1) * (f (n + 1)).natAbs ≤ (Nine.TALEK.mass f (n + 1)).natAbs + (Nine.TALEK.mass f n).natAbs
+Nine.TALEK.criterion (f : Nat → Int) : Nine.TALEK.bounded f ↔ Nine.TALEK.netBounded f
+Nine.TALEK.decayIff (f : Nat → Int) : Nine.TALEK.fades f ↔ Nine.TALEK.balanced f
+Nine.TALEK.oneNew (n : Nat) : Nine.TALEK.mass (fun x => 1) n + 1 = ↑(2 ^ (n + 1))
+Nine.TALEK.amplification : ¬Nine.TALEK.bounded Nine.TALEK.surge
+Nine.TALEK.cancel (n : Nat) : Nine.TALEK.mass (fun j => ↑(j + 1) - ↑(j + 1)) n = 0
+Nine.Cosmology.linear (xs : Nine.Cosmology.Grid) :
+  AtlasCosmos.events (Nine.Cosmology.fine xs) = AtlasCosmos.events (Nine.Cosmology.coarse xs)
+Nine.Cosmology.splitBill (a b : Nat) : 2 * (a * a + b * b) = (a + b) * (a + b) + AtlasCosmos.gap a b
+Nine.Cosmology.resolution (xs : Nine.Cosmology.Grid) :
+  2 * AtlasCosmos.squares (Nine.Cosmology.fine xs) =
+    AtlasCosmos.squares (Nine.Cosmology.coarse xs) + Nine.Cosmology.loss xs
+Nine.Cosmology.exactEquality (xs : Nine.Cosmology.Grid) :
+  2 * AtlasCosmos.squares (Nine.Cosmology.fine xs) = AtlasCosmos.squares (Nine.Cosmology.coarse xs) ↔
+    ∀ (p : Nat × Nat), p ∈ xs → p.fst = p.snd
+Nine.Cosmology.multiscale {h c : Nat} {x y : List Nat} {L : Nat} (r : Nine.Cosmology.Refined h x c y L) :
+  AtlasCosmos.events y = AtlasCosmos.events x ∧ c * AtlasCosmos.squares y = h * AtlasCosmos.squares x + L
+Nine.Cosmology.minimum (a b : Nat) :
+  (a + b) % 2 ≤ AtlasCosmos.gap a b ∧ (AtlasCosmos.gap a b = (a + b) % 2 ↔ a ≤ b + 1 ∧ b ≤ a + 1)
+Nine.Cosmology.telescopes (a : Int) (xs : List Int) : (Nine.Cosmology.jumps a xs).sum = Nine.Cosmology.endpoint a xs - a
+Nine.Cosmology.localFlux (a : Int) (xs : List Int) :
+  (Nine.Cosmology.endpoint a xs - a).natAbs ≤ AtlasCosmos.events (Nine.Cosmology.density a xs)
+Nine.Cosmology.balancedFlux (m : Nat) :
+  (Nine.Cosmology.jumps 0 [↑m, 0]).sum = 0 ∧ AtlasCosmos.events (Nine.Cosmology.density 0 [↑m, 0]) = 2 * m
+Nine.Sep.translate {A : Type} {x : Nat → A} {p : Nat} (per : Nine.ISEI.repeats x p) (k : Nat) :
+  Nine.ISEI.repeats (Nine.Sep.skip x k) p
+Nine.Sep.cycles {A : Type} {x : Nat → A} {p : Nat} (per : Nine.ISEI.repeats x p) (n j : Nat) : x (n + j * p) = x n
+Nine.Sep.modulo {A : Type} {x : Nat → A} {p : Nat} (per : Nine.ISEI.repeats x p) (n : Nat) : x (n % p) = x n
+Nine.Sep.shiftedNe {A : Type} {x y : Nat → A} {p q : Nat} (px : Nine.ISEI.repeats x p) (qy : Nine.ISEI.repeats y q)
+  (hp : 0 < p) (hq : 0 < q) (diff : x ≠ y) (k : Nat) : Nine.Sep.skip x k ≠ Nine.Sep.skip y k
+Nine.Sep.sym {A : Type} [DecidableEq A] (x y : Nat → A) (n : Nat) : Nine.Sep.dist x y n = Nine.Sep.dist y x n
+Nine.Sep.join {A : Type} [DecidableEq A] (x y : Nat → A) (m n : Nat) :
+  Nine.Sep.dist x y (m + n) = Nine.Sep.dist x y m + Nine.Sep.dist (Nine.Sep.skip x m) (Nine.Sep.skip y m) n
+Nine.Sep.mono {A : Type} [DecidableEq A] (x y : Nat → A) {m n : Nat} (h : m ≤ n) :
+  Nine.Sep.dist x y m ≤ Nine.Sep.dist x y n
+Nine.Sep.charge {A : Type} [DecidableEq A] (x y : Nat → A) {i : Nat} (bad : x i ≠ y i) :
+  Nine.Sep.dist x y (i + 1) = Nine.Sep.dist x y i + 1
+Nine.Sep.clean {A : Type} [DecidableEq A] (x y : Nat → A) {n : Nat} (h : Nine.Sep.dist x y n = 0) :
+  Nine.ISEI.prefixEq x y n
+Nine.Sep.double {A : Type} [DecidableEq A] {x y : Nat → A} {i j n : Nat} (hi : i < n) (hj : j < n) (dif : i ≠ j)
+  (a : x i ≠ y i) (b : x j ≠ y j) : 2 ≤ Nine.Sep.dist x y n
+Nine.Sep.triple {A : Type} [DecidableEq A] {x y : Nat → A} {i j k n : Nat} (hi : i < n) (hj : j < n) (hk : k < n)
+  (ij : i ≠ j) (jk : j ≠ k) (ik : i ≠ k) (a : x i ≠ y i) (b : x j ≠ y j) (c : x k ≠ y k) : 3 ≤ Nine.Sep.dist x y n
+Nine.Sep.rotate {A : Type} [DecidableEq A] {x : Nat → A} {p q : Nat} (px : Nine.ISEI.repeats x p) (hp : 0 < p)
+  (notq : ¬Nine.ISEI.repeats x q) : 2 ≤ Nine.Sep.dist x (Nine.Sep.skip x q) p
+Nine.Sep.pairBlocks {A : Type} [DecidableEq A] {x y : Nat → A} {p q : Nat} (px : Nine.ISEI.repeats x p)
+  (qy : Nine.ISEI.repeats y q) (hp : 0 < p) (le : p ≤ q) (diff : x ≠ y) : 2 ≤ Nine.Sep.dist x y (q + q)
+Nine.Sep.threeResidues (i p q : Nat) (hi : i < q) (l : 0 < p) (h : p < q) (ne : p + p ≠ q) :
+  i ≠ (i + p) % q ∧ (i + p) % q ≠ (i + p + p) % q ∧ i ≠ (i + p + p) % q
+Nine.Sep.tripleBlocks {A : Type} [DecidableEq A] {p q : Nat} {x y : Nat → A} (px : Nine.ISEI.repeats x p)
+  (qy : Nine.ISEI.repeats y q) (hp : 0 < p) (le : p ≤ q) (diff : x ≠ y) : 3 ≤ Nine.Sep.dist x y (q + q + q)
+Nine.Sep.kBlocks {A : Type} [DecidableEq A] {p q : Nat} {x y : Nat → A} (px : Nine.ISEI.repeats x p)
+  (qy : Nine.ISEI.repeats y q) (hp : 0 < p) (le : p ≤ q) (diff : x ≠ y) (k : Nat) (h : 2 ≤ k) :
+  k ≤ Nine.Sep.dist x y (k * q)
+Nine.Sep.separate {A : Type} [DecidableEq A] {p q : Nat} {x y : Nat → A} (px : Nine.ISEI.repeats x p)
+  (qy : Nine.ISEI.repeats y q) (hp : 0 < p) (hq : 0 < q) (diff : x ≠ y) {k n : Nat} (h : 2 ≤ k) (a : k * p ≤ n)
+  (b : k * q ≤ n) : k ≤ Nine.Sep.dist x y n
+Nine.Sep.budget {A : Type} [DecidableEq A] (x y : Nat → A) (z : Nat → Option A) (n : Nat) :
+  Nine.Sep.dist x y n ≤ Nine.Sep.wrong x z n + Nine.Sep.wrong y z n + Nine.Sep.deleted z n
+Nine.Sep.patch {A : Type} [DecidableEq A] (x : Nat → A) (z : Nat → Option A) (n : Nat) (v : Option A) :
+  let w := fun i => if i = n then v else z i;
+  Nine.Sep.wrong x w n = Nine.Sep.wrong x z n ∧ Nine.Sep.deleted w n = Nine.Sep.deleted z n
+Nine.Sep.overlapIff {A : Type} [DecidableEq A] (x y : Nat → A) (n e f s : Nat) :
+  Nine.Sep.share x y n e f s ↔ Nine.Sep.dist x y n ≤ e + f + s
+Nine.Sep.periodicPulse (p : Nat) : Nine.ISEI.repeats (Nine.Sep.pulse p) p
+Nine.Sep.periodicFlat (p : Nat) : Nine.ISEI.repeats Nine.Sep.flat p
+Nine.Sep.before (p n : Nat) (h : n < p) : Nine.Sep.dist Nine.Sep.flat (Nine.Sep.pulse p) n = 0
+Nine.Sep.countPulse (p k : Nat) (hp : 0 < p) : Nine.Sep.dist Nine.Sep.flat (Nine.Sep.pulse p) (k * p + (p - 1)) = k
+Nine.Sep.noisyLength (P n e s : Nat) (hp : 0 < P) (noise : 0 < 2 * e + s) :
+  Nine.Sep.unique P n e s ↔ (2 * e + s + 1) * P ≤ n
+Nine.Bridge.shortBound (P p q : Nat) (hp : 0 < p) (hq : 0 < q) (a : p ≤ P) (b : q ≤ P) :
+  Nine.ISEI.span p q ≤ Nine.Bridge.plainLength P
+Nine.Bridge.edgeAgreement (P : Nat) (hp : 2 ≤ P) :
+  Nine.ISEI.prefixEq (Nine.Bridge.shiftedPulse P) (Nine.Sep.pulse (P - 1)) (2 * P - 3) ∧
+    Nine.Bridge.shiftedPulse P (2 * P - 3) ≠ Nine.Sep.pulse (P - 1) (2 * P - 3)
+Nine.Bridge.prefixZero {x y : Nat → Bool} {n : Nat} (h : Nine.ISEI.prefixEq x y n) : Nine.Sep.dist x y n = 0
+Nine.Bridge.cleanLength (P n : Nat) (hp : 0 < P) : Nine.Sep.unique P n 0 0 ↔ Nine.Bridge.plainLength P ≤ n
+Nine.Bridge.locality (x : Nat → Bool) (z v : Nat → Option Bool) (n : Nat) (h : Nine.ISEI.cue z n = Nine.ISEI.cue v n) :
+  Nine.Sep.wrong x z n = Nine.Sep.wrong x v n ∧ Nine.Sep.deleted z n = Nine.Sep.deleted v n
+Nine.Bridge.decoderIff (P n e s : Nat) : Nine.Bridge.recover P n e s ↔ Nine.Sep.unique P n e s
+Nine.Bridge.exactWindow (P n e s : Nat) (hp : 0 < P) : Nine.Bridge.recover P n e s ↔ Nine.Bridge.needed P e s ≤ n
+Nine.Bridge.noUniform (n : Nat) :
+  ∃ x y,
+    Nine.ISEI.repeats x 1 ∧ Nine.ISEI.repeats y (n + 2) ∧ Nine.ISEI.cue x n = Nine.ISEI.cue y n ∧ x (n + 1) ≠ y (n + 1)
+Nine.Regime.sameData {I : Type} (b : I → Nine.Regime.Budget) (n : Nat) :
+  Nine.Regime.unified b n ↔ ∀ (i j : I), Nine.Regime.separates (b i) (b j) n
+Nine.Regime.crossLower (a b : Nine.Regime.Budget) (ha : 0 < a.period) (hb : 0 < b.period) (n : Nat)
+  (ok : Nine.Regime.separates a b n) : Nine.Regime.charge a b ≤ n
+Nine.Regime.cleanLower (a : Nine.Regime.Budget) (ha : 0 < a.period) (n : Nat) (ok : Nine.Regime.separates a a n) :
+  Nine.Bridge.plainLength a.period ≤ n
+Nine.Regime.crossUpper (a b : Nine.Regime.Budget) (n : Nat) (left : Nine.Regime.price a b ≤ n)
+  (right : Nine.Regime.price b a ≤ n) : Nine.Regime.separates a b n
+Nine.Regime.unannouncedIff {I : Type} (b : I → Nine.Regime.Budget) (hp : ∀ (i : I), 0 < (b i).period) (n : Nat) :
+  Nine.Regime.unified b n ↔ ∀ (i j : I), Nine.Regime.price (b i) (b j) ≤ n
+Nine.Regime.twoModes (P e n : Nat) (p : 0 < P) :
+  Nine.Regime.unified (Nine.Regime.demo P e) n ↔ Nine.Bridge.plainLength P ≤ n ∧ 2 * e + 1 ≤ n ∧ (e + 1) * P ≤ n
+Nine.Regime.disclosureGap :
+  Nine.Bridge.recover 5 8 0 0 ∧
+    Nine.Bridge.recover 1 8 1 0 ∧
+      ¬Nine.Regime.unified (Nine.Regime.demo 5 1) 8 ∧ Nine.Regime.unified (Nine.Regime.demo 5 1) 10
+Nine.Repair.noFixedFactor (c : Nat) :
+  ∃ P N,
+    0 < P ∧
+      Nine.Bridge.recover P N 0 0 ∧
+        Nine.Bridge.recover 1 N P 0 ∧
+          ¬Nine.Regime.unified (Nine.Regime.demo P P) (c * N) ∧ Nine.Regime.unified (Nine.Regime.demo P P) ((P + 1) * P)
+Nine.Repair.eventually :
+  ∃ f,
+    ∀ (k : Nat),
+      0 < k →
+        ∀ (x : Nat → Bool) (z : Nat → Option Bool),
+          Nine.Sep.admitted k x →
+            (∀ (n : Nat), Nine.Bridge.faithful x z n k k) →
+              ∀ (n : Nat), n ≥ Nine.Bridge.needed k k k → f n (Nine.ISEI.cue z n) = x
+Nine.Repair.actionBridge {S A : Type} [Nonempty S] (step : S → A → S) (read : S → AtlasMind.ISEI.Profile)
+  (signature : S → Nine.Regime.Bit)
+  (sufficesFor :
+    ∀ (x y : S),
+      signature x = signature y →
+        ∀ (u : List A), read (AtlasMind.ISEI.replay step x u) = read (AtlasMind.ISEI.replay step y u))
+  {I : Type} (b : I → Nine.Regime.Budget) (pos : ∀ (i : I), 0 < (b i).period) (n : Nat)
+  (enough : ∀ (i j : I), Nine.Regime.price (b i) (b j) ≤ n) :
+  ∃ boot,
+    ∀ (i : I) (x : S) (z : Nine.Regime.Tape),
+      Nine.Regime.fits (b i) n (signature x) z →
+        ∀ (u : List A),
+          read (AtlasMind.ISEI.replay step (boot (Nine.ISEI.cue z n)) u) = read (AtlasMind.ISEI.replay step x u)
+Nine.Action.paths (x : Nine.Regime.Bit) (u : List Unit) (j : Nat) :
+  AtlasMind.ISEI.replay Nine.Action.tick x u j = x (j + u.length)
+Nine.Action.visibleBit (x : Nine.Regime.Bit) (u : List Unit) :
+  Nine.Action.read (AtlasMind.ISEI.replay Nine.Action.tick x u) = Nine.Action.flag (x u.length)
+Nine.Action.difference (a b : Bool) : Nine.Action.flag a = Nine.Action.flag b ↔ a = b
+Nine.Action.scalarLoss (x y : Nine.Regime.Bit) (u : List Unit) :
+  AtlasMind.ISEI.score (Nine.Action.read (AtlasMind.ISEI.replay Nine.Action.tick x u)) =
+    AtlasMind.ISEI.score (Nine.Action.read (AtlasMind.ISEI.replay Nine.Action.tick y u))
+Nine.Action.meansIdentity (x y : Nine.Regime.Bit) : Nine.Action.same x y ↔ x = y
+Nine.Action.operational {I : Type} (b : I → Nine.Regime.Budget) (hp : ∀ (i : I), 0 < (b i).period) (n : Nat) :
+  Nine.Action.works b n ↔ ∀ (i j : I), Nine.Regime.price (b i) (b j) ≤ n
+Nine.Action.demoThreshold (n : Nat) : Nine.Action.works (Nine.Regime.demo 5 1) n ↔ 10 ≤ n
+Nine.Action.ambiguity :
+  Nine.Regime.fits (Nine.Regime.demo 5 1 true) 9 (Nine.Sep.pulse 5) Nine.Action.record ∧
+    Nine.Regime.fits (Nine.Regime.demo 5 1 false) 9 Nine.Sep.flat Nine.Action.record ∧
+      ¬Nine.Action.same (Nine.Sep.pulse 5) Nine.Sep.flat

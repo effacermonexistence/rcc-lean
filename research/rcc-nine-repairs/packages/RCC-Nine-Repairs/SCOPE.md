@@ -1,0 +1,34 @@
+# Scope, counterexamples and research priority
+
+[Main paper](README.md) · [English revision copy](REVISIONS.en.md) · [한국어](REPORT.ko.md) · [Index](INDEX.md)
+
+## Strongest reduction found
+
+1. **Clean periodic records.** [Fine–Wilf periodicity, Lemma 1 in this proof](https://www.csd.uwo.ca/~ilie/JCTA00.pdf#page=2) controls agreement of two periodic strings. The uniform upper bound is obtained by maximizing p+q−gcd(p,q) for p,q at most P. For the equality boundary use a shifted pulse of period P and a pulse of period P−1. This is a classical theorem plus an extremal example.
+2. **Corrupted records.** The directly relevant earlier result is [Amir, Boneh, Itzhaki & Kondratovsky, ESA 2020, §5, Lemma 7, Corollaries 9–10 and Theorem 4](https://drops.dagstuhl.de/storage/00lipics/lipics-vol173-esa2020/LIPIcs.ESA.2020.5/LIPIcs.ESA.2020.5.pdf#page=7). At least k whole repetitions, k≥2, force k mismatches for distinct periodic continuations. As in their argument, two- and three-block bounds cover even and odd counts. For nonminimal generating periods one may pass to primitive periods, only increasing the number of complete blocks. Equal primitive lengths with different words differ at least once per whole block. Lean works directly with any stated periods, without selecting primitive seeds. The substitution-only upper bound follows from the prior distance theorem and the triangle inequality. **Do not claim these results as new.** Related work: [Alzamel et al. 2018](https://link.springer.com/chapter/10.1007/978-3-319-92016-0_16), publisher abstract on primitive periods and Hamming distance; full chapter not inspected.
+3. **Unequal budgets and hidden regimes.** The overlap condition is the ordinary error/erasure argument with unequal radii. In one common record, the erased set is common; this is why the smaller budget, not the sum, enters. If a cross-regime error allowance a is positive, apply the known distance theorem at k=a+1 to both period caps. For necessity a pulse vs a constant meets the lower bound. If a=0 use the larger clean diagonal threshold. Pairwise separation suffices because the decoder's output must identify a single **sequence**, not choose among sets of admissible actions. The unbounded price ratio follows by direct substitution. This is a derivation from earlier mathematics with a different quantifier structure, not evidence of a new mathematical foundation.
+4. **What to check next for priority.** Does a prior source state or directly parameterize the same ordered-pair minimax window for a union of bounded-period families, with branch-specific upper budgets for aligned errors and marked erasures, where the state of the channel is not disclosed? A general coding theorem plus this extremal distance computation may subsume the formulation. No exhaustive search or independent priority judgment is claimed. The strongest defensible contribution here is an explicit proof and checkable formulation. The exact expression as a prior publication is unresolved.
+
+## Other reductions
+
+- The cutoff argument is factorization on the already-active subfamily at each tick. For numbered worlds it uses finite priority; compare [Gold, Identification by enumeration](https://www.cs.famaf.unc.edu.ar/~gabriel/files/gold67limit.pdf). The present criterion permits changing targets and views and does not require learning a language index. The all-stream construction is deterministic diagonalization. No stochastic recurrence claim follows.
+- DLCA-U uses the earlier positive comparison estimate and a forward invariant box, not a new general stability theorem. Compare the distinct input-output conditions of [Local small gain for discrete-time systems](https://eeam.cnam.fr/medias/fichier/r19_1330344037019.pdf?ID_FICHE=356076&INLINE=FALSE). Our necessity direction uses inclusion of the comparison map, not an assertion about the stability of any single nonlinear plant.
+- The envelope contrast is a second difference at geometric time points after taking logs. Robustness is endpoint optimization under independent choices. The OUFT path condition is the fixed-point criterion for reversible transport, not new physics. TDR uses the hitting-time rank for deterministic dynamics. TALEK uses a stable first-order filter and its inverse plus integer spacing. The resolution identity is the two-bin variance decomposition with the cell width restored.
+
+## What was not smuggled into the formalization
+
+These are proposed mathematical readings of the nine main articles, not a claim of formalizing every sentence. The [source manifest](SOURCES.json) pins the reading. What remains outside the proofs:
+
+| Text | Unresolved or explicitly excluded | What an empirical or stronger mathematical study needs |
+|---|---|---|
+| RCC | Simultaneous appearance of seven signatures, all-trajectory or almost-sure failure | Separate predicates for each event, distribution or adversary and recurrence assumptions |
+| DLCA-U | Brain-to-AI homology, optimal growth, behavior outside the comparison box | Measured variables, invariant region, calibrated update maps and actual correspondence |
+| UCEQ | All phases in every system; raw signal as a universal predictor | Signal units, sampling protocol, competing model, independent observations |
+| UCT | Inferring freely varying exponents from one curve, universal information conservation | Constrain fields or add independent measurements; specify what is preserved and how to recover it |
+| OUFT | Unification of physical theories or conscious experience | Neither is the reversible translation problem studied here |
+| TDR | Human motivation, universal optimality, necessity of every proposed layer | Cost, feasible set, event timing and an intervention separating mechanisms |
+| ISEI | Identification of a particular mind, feeling or self from a rhythm | A validated link from signals to the particular property; independent evidence even if a transcript matches |
+| TALEK | Arbitrary phases, continuous superposition and spontaneous harmonic behavior | Geometry, common clock, damping convention and observed arrival process |
+| Collapse Cosmology | Physical spacetime, thermodynamic entropy and expansion | Exposure-normalized data, density measurement and independent dynamics |
+
+The [earlier countermodels](https://github.com/effacermonexistence/rcc-lean/tree/3944432a6a984530d07928f164a381c1be5abfe6/research/rcc-theory-atlas) remain in force. A repaired conditional statement does not retroactively validate the original unrestricted statement. The separate [self-modification study](https://github.com/effacermonexistence/rcc-lean/tree/f7b2d34fccc9cb0ca49c2187d52dd90678e898f3/research/rcc-identity-succession) applies only when its protected behavior is specified. No hardware, biological observer or frontier model was tested.

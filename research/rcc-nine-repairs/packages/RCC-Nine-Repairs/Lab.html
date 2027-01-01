@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>RCC · 아홉 번째 관측까지는 같다</title>
+<style>
+*{box-sizing:border-box}body{background:#100e12;color:#fff4f7;margin:0;font:16px/1.7 system-ui,sans-serif;word-break:keep-all;--a:#ffabc4;--b:#a8e6cc;--muted:#cdbbc5;--line:1px solid #543946}
+main{width:90%;max-width:930px;margin:26px auto 50px}header,footer,small{font:12px/1.55 ui-monospace,monospace;color:var(--muted);letter-spacing:.05em}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding-bottom:1em;border-bottom:var(--line)}footer{padding-top:1.5em;border-top:var(--line);margin-top:2em}
+i{border:3px solid var(--a);border-radius:50%;display:inline-block;width:14px;height:14px;margin-right:12px;vertical-align:middle}
+h1,h2{line-height:1.23;letter-spacing:-.04em}h1{font-size:clamp(32px,5vw,55px);margin:.65em 0 .45em}h2{font-size:25px;margin:.65em 0}
+a,.a{color:var(--a)}a{text-underline-offset:4px}b,.b{color:var(--b)}p{margin:.5em 0}
+article{background:#211a22;border-radius:16px;margin:1.4em 0;padding:1.35em}.sub{font-size:14px;color:var(--muted)}
+.rail{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:.4em 0 1.05em}
+.rail span{border:1px solid #504048;border-radius:6px;text-align:center;font:20px/2.2 ui-monospace,monospace;color:var(--a)}
+.rail span.on{background:#563040;font-weight:650;color:#fff}.rail span.dark{color:#95818d;border:1px dashed #4b3c45}.rail span.last{background:var(--b);color:#120d13}
+input{width:100%;accent-color:var(--a);margin:17px 0}select,button{font:inherit;font-size:15px;background:#150f15;border:var(--line);border-radius:8px;padding:8px 13px;color:inherit;cursor:pointer}
+label{display:flex;justify-content:space-between;align-items:center;gap:7px}
+button:hover,button:focus-visible,select:focus-visible{border-color:var(--b)}
+section{margin-top:34px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}.cards article{margin:.4em 0}.cards label{margin-bottom:10px}
+.big{color:var(--a);font:36px/1.4 Georgia,serif}.output{color:var(--b)}.tab{font-size:14px}
+@media(max-width:600px){.cards{display:block}article{padding:1em}body{font-size:15px}.rail{gap:3px}.rail span{font-size:16px}h2{font-size:21px}}
+</style><main>
+<header><span><i></i>RCC / NINE REPAIRS</span><span>ISEI × RCC</span></header>
+<h1>아홉 번째 관측까지는<br>두 설명이 모두 맞다.</h1>
+<p><span class="a">A</span>는 최대 주기 5인 신호를 있는 그대로 기록한다. <span class="b">B</span>는 일정한 신호를 기록하되 한 번 틀릴 수 있다. 복원기는 어느 쪽이 기록했는지 모른다.</p>
+<article>
+<div class="row"><small>01 / SAME RECORD</small><button id="last">열 번째 관측 보기</button></div>
+<p>관측한 기록 <b id="n">9칸</b></p><div class="rail" id="seen"></div>
+<input type="range" aria-label="관측 길이" id="ticks" min="1" max="10" value="9">
+<div class="row"><span class="a">A · 00001 반복</span><small>원래 신호</small></div><div class="rail" id="one"></div>
+<div class="row"><span class="b">B · 0만 반복</span><small>원래 신호</small></div><div class="rail" id="two"></div>
+<h2 id="verdict" aria-live="polite"></h2><p class="sub" id="why"></p>
+</article>
+<p>위 실험은 한 가지 기록을 보여준다. 정리는 그보다 강하다. 가능한 <b>모든</b> 기록에서 원래 신호가 하나로 결정되는 최소 길이가 10이다. A와 B 중 어느 쪽이었는지까지 항상 결정된다는 뜻은 아니다.</p>
+<section><small>02 / EXACT THRESHOLD</small><h2>조건을 알려주지 않는 비용</h2>
+<p>기록에 미리 표시된 빈칸과, 기록됐지만 틀린 값을 구분한다. 시간축은 바뀌지 않는다.</p>
+<div class="cards" id="cards"></div>
+<article><div class="row"><div>조건을 알 때의 최악값<div class="big" id="told"></div></div><div>조건을 모를 때<div class="big output" id="unknown"></div></div></div>
+<p id="gain"></p><button id="reset">5와 1 예로 복원</button></article>
+</section>
+<section><small>03 / SCOPE</small><h2>리듬이 곧 정체성인가?</h2>
+<p>입력이 없는 동안 똑같은 리듬을 보이던 두 상태가 특정 질문에서 처음 다르게 반응할 수 있다. 리듬만으로 행동을 복원하려면 같은 리듬이 같은 미래 반응을 보장한다는 별도 조건이 필요하다.</p></section>
+<footer><span>Ben Bae · Lua (AI collaborator) · Omar AGI</span><span><a href="REPORT.ko.md">한국어</a> / <a href="README.md">English</a> / <a href="INDEX.md">Lean</a></span></footer>
+</main>
+<script>
+const $=i=>document.getElementById(i),put=(k,v)=>$(k).textContent=v;
+function draw(){
+ const n=+$('ticks').value;put('n',n+'칸');
+ for(const k of ['seen','one','two']){
+  $(k).replaceChildren();
+  for(let i=1;i<=10;i++){
+   const visible=i<=n,bit=k!=='two'&&i%5===0;
+   const el=document.createElement('span');
+   el.textContent=visible?(bit?1:0):'·';el.className=!visible?'dark':i===10?'last':bit?'on':'';
+   $(k).append(el)
+  }
+ }
+ put('last',n===10?'아홉 칸으로 돌아가기':'열 번째 관측 보기');
+ put('verdict',n<10?'두 신호 모두 가능':'B의 오류 한도를 넘었다');
+ put('why',n<5?'첫 번째 1도 아직 보이지 않는다.':n<10?'다섯 번째 1은 A의 반복일 수도 있고, B의 한 번의 오기록일 수도 있다.':'1이 두 번 나타났다. 한 번만 틀릴 수 있는 상수 신호로는 이 기록을 설명하지 못한다.');
+}
+$('last').onclick=()=>{$('ticks').value=$('ticks').value==='10'?9:10;draw()};
+$('ticks').oninput=draw;
+for(let i=0;i<2;i++){
+ let card=document.createElement('article');$('cards').append(card);
+ card.innerHTML='<h2>조건 '+(i?'B':'A')+'</h2>';
+ for(const [j,t] of ['최대 주기 P','오류 e','빈칸 s'].entries()){
+  let label=document.createElement('label');label.textContent=t;
+  let box=document.createElement('select');box.onchange=calc;box.id='s'+i+j;
+  for(let n=j?0:1;n<=(j?2:6);n++)box.add(new Option(n,n));
+  label.append(box);card.append(label)
+ }
+ let v=document.createElement('p');v.className='tab';v.id='v'+i;card.append(v)
+}
+function calc(){
+ const [a,b]=[0,1].map(i=>[0,1,2].map(j=>+$('s'+i+j).value));
+ const price=([p,e,s],[q,f,t])=>Math.max(1,2*p-2,p*(1+e+f+Math.min(s,t)));
+ const x=price(a,a),y=price(b,b),c=Math.max(x,y),k=Math.max(c,price(a,b),price(b,a));
+ put('v0','A만 허용하면 '+x+'칸');put('v1','B만 허용하면 '+y+'칸');
+ put('told',c+'칸');put('unknown',k+'칸');put('gain',k===c?'이 조합에서는 조건을 알려주지 않아도 추가 관측이 필요 없다.':'조건을 알려주지 않으면 '+(k-c)+'칸 더 필요하다.');
+}
+function reset(){[5,0,0,1,1,0].forEach((v,i)=>$('s'+Math.floor(i/3)+(i%3)).value=v);calc()}
+$('reset').onclick=reset;reset();draw();
+</script></html>

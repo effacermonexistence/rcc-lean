@@ -1,0 +1,19 @@
+[RCC guest boot]
+Linux 6.1.0-50-arm64 aarch64 GNU/Linux
+Lean (version 4.19.0, aarch64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Guest environment: Linux 6.1.0-50-arm64 aarch64 3.12.16
+Archive: RCC-Nine-Repairs.zip sha256 f3d93d381877a502f5801667d09c81779623503c45a19511695f0498569993b3
+Verified ZIP entries: 54
+Inventory PASS 53
+Lean (version 4.19.0, aarch64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Proof modules 20 | statements 208 | added 124 | explicit 349 | nonstandard axioms 0
+Added statements without axioms: 17
+Expected rejections: 21
+Finite comparison: {'windows': 128, 'regimes': 2916, 'channels': 1280, 'state': 2048, 'density': 4096} mismatches 0; direct tape thresholds [8, 3, 10]
+Inventory PASS 53
+PASS: nine model audits, including the common-decoder criterion.
+Linux replay PASS: RCC-Nine-Repairs elapsed_s 14.67
+[RCC guest return 0]
+[   19.555558] reboot: Power down
+
+VZ guest stopped
