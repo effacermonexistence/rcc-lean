@@ -1,0 +1,25 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'Hybrid.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hybrid.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Combine.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Combine.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Combine.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Combine.perWorld' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Combine.readFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.cover' depends on axioms: [propext]
+'Routes.capacity' depends on axioms: [propext, Quot.sound]
+'Routes.build' depends on axioms: [propext, Quot.sound]
+'Routes.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.example16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceJoint.ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceJoint.ringCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceJoint.noSubstitute' depends on axioms: [propext, Quot.sound]
+'PriceJoint.informed' does not depend on any axioms
+16 routes 0 lies 0 omissions {'frontier': [[0, 16], [1, 8], [2, 4], [3, 2], [4, 1]], 'minimum_worst_cost': 13}
+16 routes 1 lies 0 omissions {'frontier': [[0, 16], [2, 12], [3, 8], [4, 5]], 'minimum_worst_cost': 22}
+16 routes 0 lies 1 omissions {'frontier': [[0, 16], [2, 8], [3, 4], [4, 2]], 'minimum_worst_cost': 16}
+16 routes 1 lies 1 omissions {'frontier': [[0, 16], [3, 12], [4, 8]], 'minimum_worst_cost': 28}
+432 instances, 8192 feasible policy paths checked

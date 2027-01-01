@@ -1,0 +1,64 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'Continuity.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Continuity.upper' does not depend on any axioms
+'Continuity.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Continuity.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Continuity.finiteOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Continuity.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+5120 graph/stop-set cases match exhaustive subset oracle
+deadline 5 guarded 13, fast-only infeasible, deadline 6 fast-only 16: PASS
+{
+  "frontier": [
+    {
+      "reads": 3,
+      "acts": 2,
+      "cost": 13,
+      "policy": {
+        "base": "guarded",
+        "stable": "checked"
+      },
+      "removed": [
+        [
+          "expanded"
+        ],
+        [
+          "preview"
+        ]
+      ]
+    },
+    {
+      "reads": 4,
+      "acts": 1,
+      "cost": 14,
+      "policy": {
+        "base": "guarded",
+        "stable": "checked"
+      },
+      "removed": [
+        [
+          "expanded"
+        ],
+        [
+          "preview"
+        ]
+      ]
+    }
+  ],
+  "minimum": {
+    "reads": 3,
+    "acts": 2,
+    "cost": 13,
+    "policy": {
+      "base": "guarded",
+      "stable": "checked"
+    },
+    "removed": [
+      [
+        "expanded"
+      ],
+      [
+        "preview"
+      ]
+    ]
+  }
+}

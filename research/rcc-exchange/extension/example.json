@@ -1,0 +1,9 @@
+{
+ "start":"base", "read":3,"act":2,"deadline":5,
+ "states":{
+   "base":{"routes":4,"updates":{"fast":["base","preview"],"guarded":["stable"]}},
+   "preview":{"routes":4,"updates":{"auto":["expanded"]}},
+   "expanded":{"routes":32,"updates":{"auto":["expanded"]}},
+   "stable":{"routes":16,"updates":{"checked":["base","stable"]}}
+ }
+}
