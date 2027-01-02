@@ -1,0 +1,29 @@
+# Scope, reductions and falsifiers
+
+[Paper](README.md) · [Measurements](LAB.md) · [한국어](REPORT.ko.md)
+
+## What remains trusted?
+
+The human's target has to mean something independently of the program that claims to implement it. An effective path includes the final physical coupling, old work, alternative paths, delays before a request becomes authoritative and whatever resources can actually trigger the outcome. We require bounded, enumerated causal powers, not an assumption that one preferred software actor always behaves. The kernel and wiring are part of the trusted **experiment**, not entities proved infallible. On one host a common failure can affect every nominal domain.
+
+A distribution of actors is not proof of a distribution of authority. Multiple processes under one control plane cannot simply be counted as separate physical domains. The experiment's external grant is already sampled. If a hidden process controls delivery, can alter every required contact, replace the end condition or directly actuate the endpoint, include that ability in the adverse set. A genuine unilateral release under refusal kills the guarantee. No recursive chain of monitoring programs fixes this without changing what can cause the effect.
+
+There is a difference between holding a veto and guaranteeing useful work. The numerical result includes mandatory service despite d missing domains. If the job itself only exists in a noncooperating agent, a relay cannot make the missing job exist. A positive case requires the externally specified task to be ready and available. The timer is a logical count. No real-time clock, physical energy budget, physical authentication or independent power channel was verified.
+
+## Which results reduce to existing ideas?
+
+1. **Directed separation.** With a fixed mode, remove direct positive rows and reject direct negatives. The rest is a partially specified Boolean function. Positive monotone extension exists iff no required positive vector lies below a negative one, precisely the order test in [Lejeune, Definition 13 and Lemma 14](https://optimization-online.org/wp-content/uploads/2010/08/2710.pdf#page=13), which attributes the criterion to Boros et al. The least network is the upward closure of positives. The arbitrary-logic case is consistency on equal inputs. The panel criterion is hitting those difference sets. These are reductions, not new foundations.
+2. **Reach and time.** The ideal-cone proof is substitution on a reachable invariant plus the parent [bounded pending-rank law](proof/Mandate.lean#L94). If an edit has an extra effect not parameterized by the release bit, include that effect or the edit identity in the common transition model. Otherwise the pointwise extrema theorem need not apply.
+3. **Availability versus correlated faults.** The set test becomes “no missing-service set and veto coalition together cover the inventory.” Compare [Malkhi and Reiter's Byzantine quorum systems](https://www.cs.cornell.edu/courses/cs5414/2017fa/papers/bquorum-dc.pdf) and [dynamic quorum systems](https://reitermk.github.io/papers/2000/DSN.pdf). Their objects include consistency and intersection of replicated quorums. Our model has one binary physical effect and a separately specified grant; no consensus, service replication or asynchronous agreement theorem follows from it.
+4. **Parallel paths.** A path is a minimal sufficient combination after redundant paths are removed. This is ordinary fault-tree/structure-function reasoning; see the [Fault Tree Handbook](https://www.govinfo.gov/content/pkg/GOVPUB-Y3_N88-PURL-gpo80924/pdf/GOVPUB-Y3_N88-PURL-gpo80924.pdf). The positive-side count is a covering multiplicity requirement. At the domain boundary it reduces to enumerating every subset of one size and retaining a+1 copies.
+5. **Moving faults.** The cumulative contact calculation is a union bound with a matching construction. It is tight because every permitted location combination can occur and unexpired effects can overlap. It is not a claim that all moving faults maximize coverage, that roles are probabilistically independent or that a per-epoch budget follows from the size of an AI model. The single-layout cross-version test is intersection of the allowed threshold intervals.
+
+The package's contribution is the explicit composition of these checks with replaceable authorities, exact fault regimes, adversarial schedules, kernel-level measurements and machine-checked propositions. Mathematical priority is not claimed. No absence of search hits is used as evidence.
+
+## Ways to challenge the result
+
+- Supply the same **actual** effect inputs under two required results. If the controller receives no extra distinction, even nonmonotone classification cannot satisfy both.
+- For a proposed board, identify a route that can be fully closed at veto or a required service mask with too few surviving routes. Test stock, old and handover configurations, not just nominal revisions.
+- A claimed coverage result must include every simultaneously live path. If previous and current supports cannot coexist, avoid an overly pessimistic Cartesian product. If they can coexist, individually safe designs may still be unsafe together.
+- In the saturated model, challenge the n bound by giving a working design for a collided mask, or a missing/extra effect for the explicit construction without exceeding any budget. Restricted placement, distinct topology tags, correlated exclusions, or strict expiry are different models.
+- The experimental control mode can be deliberately violated. An unregistered direct reference, a forged grant, simultaneous loss of writer processes, administrative interference, or an actuator outside the measured channel changes the causal model. A new physical application needs its own correspondence audit before borrowing a guarantee.

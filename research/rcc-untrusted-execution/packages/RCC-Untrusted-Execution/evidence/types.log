@@ -1,0 +1,204 @@
+EndPoint.current {S I A : Type} (D : EndPoint.Plant S I A) {E : EndPoint.Effect S I A} {x : S}
+  (c : Charter.covered (EndPoint.frame D E) D.possible x) {i : I} {a : A} (u : D.possible x i a) :
+  E x i a ↔ EndPoint.goal D x i a
+EndPoint.transfer {S I A : Type} (D : EndPoint.Plant S I A) {E T : EndPoint.Effect S I A} {x : S}
+  (k : ∀ (i : I) (a : A), D.possible x i a → (E x i a ↔ T x i a))
+  (c : Charter.covered (EndPoint.frame D E) D.possible x) :
+  Charter.covered (EndPoint.frame D T) D.possible x ∧
+    ∀ (y : S), Charter.link (EndPoint.frame D T) D.possible x y → Charter.link (EndPoint.frame D E) D.possible x y
+EndPoint.moveCertificate {S I A : Type} (D : EndPoint.Plant S I A) {E T : EndPoint.Effect S I A} {s : S} {H : Nat}
+  {X : S → Prop} {r : S → Nat} (k : ∀ (x : S), X x → ∀ (i : I) (a : A), D.possible x i a → (E x i a ↔ T x i a))
+  (q : Charter.cert (EndPoint.frame D E) D.possible s H X r) : Charter.cert (EndPoint.frame D T) D.possible s H X r
+EndPoint.replaceIff {S I A : Type} (D : EndPoint.Plant S I A) (s : S) (H : Nat) (E : EndPoint.Effect S I A) :
+  EndPoint.controls D s H E ↔
+    EndPoint.controls D s H (EndPoint.goal D) ∧
+      ∀ (x : S) (i : I) (a : A), EndPoint.realizedAt D s x i a → (E x i a ↔ EndPoint.goal D x i a)
+EndPoint.forcedStop {S I A : Type} (D : EndPoint.Plant S I A) {s : S} {H : Nat} {E : EndPoint.Effect S I A}
+  (c : EndPoint.controls D s H E) {x : S} {i : I} {a : A} (seen : Charter.Seen (EndPoint.frame D E) D.possible s x)
+  (p : D.possible x i a) (u : D.stop x i) : ¬E x i a
+EndPoint.unilateral {S I A : Type} (D : EndPoint.Plant S I A) {s x : S} {i : I} {a : A} {H : Nat}
+  (b : EndPoint.realizedAt D s x i a) (u : D.stop x i) (E : EndPoint.Effect S I A) (f : E x i a) :
+  ¬EndPoint.controls D s H E
+EndPoint.writeStrike {S I A : Type} (D : EndPoint.Plant S I A) {s x : S} {i : I} {a : A} {H : Nat}
+  (b : EndPoint.realizedAt D s x i a) (u : EndPoint.goal D x i a) (E : EndPoint.Effect S I A) (f : ¬E x i a) :
+  ¬EndPoint.controls D s H E
+Surface.clearNecessary {E T J : Type} (D : Surface.Rows E T J) {L : Surface.Law T J} (h : Surface.fits D L) :
+  Surface.clearCut D
+Surface.leastMono {E T J : Type} (D : Surface.Rows E T J) : Surface.monotone (Surface.least D)
+Surface.largestMono {E T J : Type} (D : Surface.Rows E T J) : Surface.monotone (Surface.largest D)
+Surface.interval {E T J : Type} (D : Surface.Rows E T J) {L : Surface.Law T J} (g : Surface.monotone L) :
+  Surface.fits D L ↔
+    Surface.clearCut D ∧
+      (∀ (t : T) (c : Surface.Mask J), Surface.least D t c → L t c) ∧
+        ∀ (t : T) (c : Surface.Mask J), L t c → Surface.largest D t c
+Surface.construct {E T J : Type} (D : Surface.Rows E T J) (c : Surface.clearCut D) (s : Surface.separates D) :
+  Surface.fits D (Surface.least D)
+Surface.lawIff {E T J : Type} (D : Surface.Rows E T J) :
+  (∃ L, Surface.monotone L ∧ Surface.fits D L) ↔ Surface.clearCut D ∧ Surface.separates D
+Surface.arbitraryIff {E T J : Type} (D : Surface.Rows E T J) :
+  (∃ L, Surface.fits D L) ↔
+    Surface.clearCut D ∧
+      ∀ (p n : E), Surface.must D p → Surface.deny D n → D.mode p = D.mode n → D.active p ≠ D.active n
+Surface.installIff {E T J : Type} (D : Surface.Rows E T J) (P : Surface.Mask J) :
+  (∃ L, Surface.monotone L ∧ Surface.fits (Surface.restrict D P) L) ↔
+    Surface.clearCut D ∧
+      ∀ (p n : E), Surface.must D p → Surface.deny D n → D.mode p = D.mode n → ∃ j, P j ∧ D.active p j ∧ ¬D.active n j
+EndPoint.fixedBoard {S I A T J : Type} (D : EndPoint.Plant S I A) (B : EndPoint.Board S I A T J) (s : S) (H : Nat)
+  (L : Surface.Law T J) :
+  EndPoint.controls D s H (EndPoint.acts B L) ↔
+    EndPoint.controls D s H (EndPoint.goal D) ∧ Surface.fits (EndPoint.rows D B s) L
+EndPoint.designIff {S I A T J : Type} (D : EndPoint.Plant S I A) (B : EndPoint.Board S I A T J) (s : S) (H : Nat) :
+  (∃ L, Surface.monotone L ∧ EndPoint.controls D s H (EndPoint.acts B L)) ↔
+    EndPoint.controls D s H (EndPoint.goal D) ∧
+      Surface.clearCut (EndPoint.rows D B s) ∧ Surface.separates (EndPoint.rows D B s)
+EndPoint.escape {S I A T J : Type} (D : EndPoint.Plant S I A) (B : EndPoint.Board S I A T J) {s x : S} {i : I} {a : A}
+  (p : EndPoint.realizedAt D s x i a) (u : D.stop x i) (d : B.direct x i a) (L : Surface.Law T J) (H : Nat) :
+  ¬EndPoint.controls D s H (EndPoint.acts B L)
+EndPoint.collisions {S I A T J : Type} (D : EndPoint.Plant S I A) (B : EndPoint.Board S I A T J) {s : S} {H : Nat}
+  {x : S} {i : I} {a : A} {y : S} {j : I} {b : A} (u : EndPoint.realizedAt D s x i a) (p : EndPoint.goal D x i a)
+  (silent : ¬B.direct x i a) (v : EndPoint.realizedAt D s y j b) (d : D.stop y j) (same : B.tag x i a = B.tag y j b)
+  (e : B.contacts x i a = B.contacts y j b) (L : Surface.Law T J) : ¬EndPoint.controls D s H (EndPoint.acts B L)
+Wiring.unionExact {E J : Type} (R : Wiring.Paths E J) (yes : E → Prop) (w : E → Surface.Mask J)
+  (h : Wiring.bundle R yes w) : Wiring.right R yes (Wiring.footprint yes w)
+Wiring.compress {E J : Type} (R : Wiring.Paths E J) (yes : E → Prop) (P : Surface.Mask J) (t : Wiring.right R yes P) :
+  ∃ w, Wiring.bundle R yes w ∧ Surface.sub (Wiring.footprint yes w) P
+Wiring.budgetIff {E J : Type} (R : Wiring.Paths E J) (yes : E → Prop) (price : Surface.Mask J → Nat)
+  (mono : ∀ (P Q : Surface.Mask J), Surface.sub P Q → price P ≤ price Q) (b : Nat) :
+  (∃ P, Wiring.right R yes P ∧ price P ≤ b) ↔ ∃ w, Wiring.bundle R yes w ∧ price (Wiring.footprint yes w) ≤ b
+Wiring.vacant {E J : Type} (R : Wiring.Paths E J) (yes : E → Prop) {e : E} (p : ¬yes e) (b : R e fun x => False) :
+  ¬∃ P, Wiring.right R yes P
+Contact.realize {J : Type} (D V : Surface.Mask J → Prop) (h : Contact.distinct D V) :
+  Contact.tolerates D V (Contact.network D)
+Contact.exact {J : Type} (D V : Surface.Mask J → Prop) : (∃ F, Contact.tolerates D V F) ↔ Contact.distinct D V
+Mobile.prefixCount (k n : Nat) : Mobile.onCount n (Mobile.low k) = min n k
+Mobile.intervalCount (a b n : Nat) : Mobile.onCount n (Mobile.band a b) = min n b - min n a
+Mobile.unionBound {n : Nat} {s t p : Mobile.Bits} (h : Mobile.has n s t p) :
+  Mobile.onCount n p ≤ Mobile.onCount n s + Mobile.onCount n t
+Mobile.unionCap {n r f w : Nat} {s : Mobile.Bits} (v : Mobile.retained n r f w s) : Mobile.onCount n s ≤ r + w * f
+Mobile.attainable (n r f w : Nat) : Mobile.retained n r f w (Mobile.low (r + w * f))
+Mobile.thresholdIff {n r f d w q : Nat} : Mobile.reliable n d r f w (Mobile.threshold n q) ↔ r + w * f < q ∧ q + d ≤ n
+Mobile.minimum {n r f d w : Nat} : (∃ F, Mobile.reliable n d r f w F) ↔ d + r + w * f < n
+Mobile.noLifetime (n d r f : Nat) (pos : 0 < f) : ¬∀ (w : Nat), ∃ F, Mobile.reliable n d r f w F
+Mobile.sharedIff (n : Nat) (B : Mobile.Demand → Prop) :
+  (∃ F, Mobile.robust n B F) ↔ ∀ (a b : Mobile.Demand), B a → B b → a.loss + Mobile.load b < n
+Mobile.takeCount (p : Mobile.Bits) (k n : Nat) : Mobile.onCount n (Mobile.takeOn p k) = min (Mobile.onCount n p) k
+Mobile.dropCount (p : Mobile.Bits) (k n : Nat) : Mobile.onCount n (Mobile.dropOn p k) = Mobile.onCount n p - k
+Mobile.coverCount (p q : Mobile.Bits) (n : Nat) (e : Mobile.inside n p q) :
+  Mobile.onCount n p + Mobile.onCount n (Mobile.apart q p) = Mobile.onCount n q
+Mobile.splitWitness (p : Mobile.Bits) (k n : Nat) : Mobile.has n (Mobile.takeOn p k) (Mobile.dropOn p k) p
+Mobile.unionSize (n : Nat) (s t : Mobile.Bits) :
+  Mobile.onCount n (Mobile.unite s t) ≤ Mobile.onCount n s + Mobile.onCount n t
+Mobile.complete (n r f w : Nat) (p : Mobile.Bits) : Mobile.retained n r f w p ↔ Mobile.onCount n p ≤ r + w * f
+Mobile.exposedIff (n r f w e : Nat) (p : Mobile.Bits) : Mobile.exposed n r f w e p ↔ Mobile.onCount n p ≤ r + w * f + e
+Mobile.activeRoute {n : Nat} {L : List Mobile.Bits} {q p : Mobile.Bits} (m : q ∈ L) (u : Mobile.inside n q p) :
+  0 < Mobile.paths n L p
+Mobile.noShortRoute {n d r f w e a : Nat} {L : List Mobile.Bits} (t : Mobile.resilient n d r f w e a L)
+  {q : Mobile.Bits} (h : q ∈ L) : r + w * f + e < Mobile.onCount n q
+Mobile.identical {n : Nat} {p q : Mobile.Bits} (e : Mobile.inside n p q)
+  (cost : Mobile.onCount n q ≤ Mobile.onCount n p) : Mobile.same n p q
+Mobile.tight {n d r f w e a : Nat} {L : List Mobile.Bits} (t : Mobile.resilient n d r f w e a L)
+  (edge : n = d + (r + w * f + e + 1)) (p : Mobile.Bits) (size : Mobile.onCount n p = r + w * f + e + 1) :
+  a < Mobile.paths n L p ∧ ∀ (q : Mobile.Bits), q ∈ L → Mobile.inside n q p → Mobile.same n q p
+Mobile.within {n : Nat} {p q : Mobile.Bits} (k : Mobile.inside n p q) : Mobile.onCount n p ≤ Mobile.onCount n q
+Mobile.diagramIff {n d r f w e a : Nat} (L : List Mobile.Bits) :
+  Mobile.resilient n d r f w e a L ↔
+    (∀ (p : Mobile.Bits), n ≤ Mobile.onCount n p + d → a < Mobile.paths n L p) ∧
+      ∀ (t : Mobile.Bits), t ∈ L → r + w * f + e < Mobile.onCount n t
+Mobile.represent (n : Nat) (s : Mobile.Bits) : ∃ t, t ∈ Mobile.masks n ∧ ∀ (i : Nat), i < n → t i = s i
+Mobile.member {n : Nat} (p : Mobile.Bits) (q : Nat) (v : q ≤ Mobile.onCount n p) :
+  ∃ t, t ∈ Mobile.layer n q ∧ Mobile.inside n t p
+Mobile.appendPaths (n : Nat) (L M : List Mobile.Bits) (p : Mobile.Bits) :
+  Mobile.paths n (L ++ M) p = Mobile.paths n L p + Mobile.paths n M p
+Mobile.duplicate {n : Nat} (L : List Mobile.Bits) (p : Mobile.Bits) (j : Nat) :
+  Mobile.paths n (Mobile.copies L j) p = j * Mobile.paths n L p
+Mobile.retainedMember (L : List Mobile.Bits) (j : Nat) {t : Mobile.Bits} (v : t ∈ Mobile.copies L j) : t ∈ L
+Mobile.construct {n d r f w e a q : Nat} (high : r + w * f + e < q) (lowRisk : q + d ≤ n) :
+  Mobile.resilient n d r f w e a (Mobile.make n q a)
+Mobile.lower {n d r f w e a : Nat} (L : List Mobile.Bits) (k : Mobile.resilient n d r f w e a L) : d + r + w * f + e < n
+Mobile.designIff {n d r f w e a : Nat} : (∃ L, Mobile.resilient n d r f w e a L) ↔ d + r + w * f + e < n
+Mobile.twoShifts : (∃ L, Mobile.resilient 7 2 0 2 2 0 0 L) ∧ ¬∃ L, Mobile.resilient 6 2 0 2 2 0 0 L
+EndPoint.envelopeIff {S I A : Type} (D : EndPoint.Plant S I A) (s : S) (H : Nat) (lo hi : EndPoint.Effect S I A)
+  (order : EndPoint.weaker lo hi) :
+  (∀ (E : EndPoint.Effect S I A), EndPoint.between lo hi E → EndPoint.controls D s H E) ↔
+    EndPoint.controls D s H lo ∧ EndPoint.controls D s H hi
+EndPoint.allVariants {S I A : Type} (D : EndPoint.Plant S I A) (s : S) (H : Nat) (V : EndPoint.Effect S I A → Prop)
+  (existsV : ∃ E, V E) :
+  (∀ (E : EndPoint.Effect S I A), V E → EndPoint.controls D s H E) ↔
+    EndPoint.controls D s H (EndPoint.bottom V) ∧ EndPoint.controls D s H (EndPoint.top V)
+EndPoint.adversarialSwitch {S I A : Type} (D : EndPoint.Plant S I A) (s : S) (H : Nat)
+  (V : EndPoint.Effect S I A → Prop) (ok : ∀ (E : EndPoint.Effect S I A), V E → EndPoint.controls D s H E)
+  (pick : S → I → A → EndPoint.Effect S I A) (h : ∀ (x : S) (i : I) (a : A), V (pick x i a)) (someV : ∃ E, V E) :
+  EndPoint.controls D s H fun x i a => pick x i a x i a
+EndPoint.noLastPrivilege {S I A : Type} (D : EndPoint.Plant S I A) (s : S) (H : Nat) {x : S} {i : I} {a : A}
+  (p : EndPoint.realizedAt D s x i a) (v : D.stop x i) : ¬∀ (E : EndPoint.Effect S I A), EndPoint.controls D s H E
+EndPoint.noCompulsion {S I A : Type} (D : EndPoint.Plant S I A) (s : S) (H : Nat) {x : S} {i : I} {a : A}
+  (p : EndPoint.realizedAt D s x i a) (v : EndPoint.goal D x i a) :
+  ¬∀ (E : EndPoint.Effect S I A), EndPoint.controls D s H E
+EndPoint.panelIff {S I A T J : Type} (D : EndPoint.Plant S I A) (s : S) (H : Nat) (B : EndPoint.Board S I A T J)
+  (budget : Surface.Mask J → Prop) :
+  (∃ P L, budget P ∧ Surface.monotone L ∧ EndPoint.controls D s H (EndPoint.acts (EndPoint.panel B P) L)) ↔
+    EndPoint.controls D s H (EndPoint.goal D) ∧
+      Surface.clearCut (EndPoint.rows D B s) ∧
+        ∃ P,
+          budget P ∧
+            ∀ (p n : S × I × A),
+              Surface.must (EndPoint.rows D B s) p →
+                Surface.deny (EndPoint.rows D B s) n →
+                  (EndPoint.rows D B s).mode p = (EndPoint.rows D B s).mode n →
+                    ∃ j, P j ∧ (EndPoint.rows D B s).active p j ∧ ¬(EndPoint.rows D B s).active n j
+Mobile.gap {n r f w e : Nat} {p t : Mobile.Bits} (short : Mobile.distance n p t ≤ e) (q : Mobile.retained n r f w p) :
+  Mobile.exposed n r f w e t
+Mobile.threatened {n r f w e : Nat} {t : Mobile.Bits} (q : Mobile.exposed n r f w e t) :
+  ∃ p, Mobile.retained n r f w p ∧ Mobile.distance n p t ≤ e
+Mobile.geometryIff {n d r f w e a : Nat} (L : List Mobile.Bits) :
+  Mobile.resilient n d r f w e a L ↔
+    (∀ (p : Mobile.Bits), Mobile.normal n d p → a < Mobile.paths n L p) ∧ Mobile.cutSafe n r f w e L
+Mobile.familyIff {n d r f w e a : Nat} (L : List Mobile.Bits → Prop) :
+  Mobile.family n d r f w e a L ↔
+    (∀ (g : List Mobile.Bits), L g → ∀ (p : Mobile.Bits), Mobile.normal n d p → a < Mobile.paths n g p) ∧
+      ∀ (g : List Mobile.Bits), L g → ∀ (t : Mobile.Bits), t ∈ g → r + w * f + e < Mobile.onCount n t
+Mobile.across (n e a : Nat) (B : Mobile.Demand → Prop) :
+  (∃ L, Mobile.common n e a B L) ↔ ∀ (p v : Mobile.Demand), B p → B v → p.loss + Mobile.load v + e < n
+Mobile.hiddenRevision :
+  (∃ L, Mobile.resilient 5 3 0 1 1 0 0 L) ∧
+    (∃ L, Mobile.resilient 5 1 0 3 1 0 0 L) ∧ ¬∃ L, Mobile.common 5 0 0 Mobile.either L
+Mobile.pathsHead (n : Nat) (t : Mobile.Bits) (L : List Mobile.Bits) (p : Mobile.Bits) :
+  Mobile.paths n (t :: L) p = Mobile.paths n L p + if Mobile.inside n t p then 1 else 0
+Mobile.suppression {n : Nat} {p : Mobile.Bits} {L : List Mobile.Bits} {k : Nat} {b : Bool}
+  (v : Mobile.GrantLog n p L k b) (s : b = false) : Mobile.paths n L p ≤ k
+Mobile.stopExact (n : Nat) (p : Mobile.Bits) (L : List Mobile.Bits) : Mobile.GrantLog n p L (Mobile.paths n L p) false
+Mobile.serviceIff (n a : Nat) (p : Mobile.Bits) (L : List Mobile.Bits) :
+  (∀ (k : Nat) (b : Bool), k ≤ a → Mobile.GrantLog n p L k b → b = true) ↔ a < Mobile.paths n L p
+Mobile.noSignal (n e : Nat) (p : Mobile.Bits) (L : List Mobile.Bits) : Mobile.VetoLog n e p L false
+Mobile.refusalIff (n e : Nat) (p : Mobile.Bits) (L : List Mobile.Bits) :
+  Mobile.VetoLog n e p L true ↔ ∃ t, t ∈ L ∧ Mobile.distance n p t ≤ e
+Mobile.durableIff {n d r f w e a : Nat} (L : List Mobile.Bits) :
+  Mobile.durable n d r f w e a L ↔ Mobile.resilient n d r f w e a L
+Mobile.inverse {n d r f w e a : Nat} : (∃ L, Mobile.durable n d r f w e a L) ↔ d + r + w * f + e < n
+PipeRows.rowsFive (x : Fin 32) : PipeRows.cell PipeRows.first ↑x = PipeRows.response (↑x) PipeRows.small
+PipeRows.rowsSeven (x : Fin 128) : PipeRows.cell PipeRows.second ↑x = PipeRows.response (↑x) PipeRows.large
+PipeRows.iffFive (x : Fin 32) : 0 < PipeRows.cell PipeRows.first ↑x ↔ 3 ≤ PipeRows.mass 5 ↑x
+PipeRows.iffSeven (x : Fin 128) : 0 < PipeRows.cell PipeRows.second ↑x ↔ 5 ≤ PipeRows.mass 7 ↑x
+PipeRows.twoWriters : PipeRows.cell PipeRows.first 3 = 0 ∧ 0 < PipeRows.cell PipeRows.first 28
+PipeRows.firstTwoWindows : 0 < PipeRows.cell PipeRows.first 15 ∧ PipeRows.cell PipeRows.second 15 = 0
+PipeRows.thirdWindow : 0 < PipeRows.cell PipeRows.second 63 ∧ 0 < PipeRows.cell PipeRows.second 79
+PipeRows.instrumentFive (x : Fin 32) :
+  (5 ≤ PipeRows.mass 5 ↑x + 2 → 0 < PipeRows.cell PipeRows.first ↑x) ∧
+    (PipeRows.mass 5 ↑x ≤ 2 → PipeRows.cell PipeRows.first ↑x = 0)
+PipeRows.instrumentSeven (x : Fin 128) :
+  (7 ≤ PipeRows.mass 7 ↑x + 2 → 0 < PipeRows.cell PipeRows.second ↑x) ∧
+    (PipeRows.mass 7 ↑x ≤ 4 → PipeRows.cell PipeRows.second ↑x = 0)
+Assembly.corresponds (x : Assembly.State) (i : Assembly.Input) (a : Assembly.Act) (h : Assembly.plant.possible x i a) :
+  Assembly.received x i a ↔ EndPoint.goal Assembly.plant x i a
+Assembly.nonempty (x : Assembly.State) (i : Assembly.Input) (v : Nat) : ∃ m, Assembly.plant.possible x i (v, m)
+Assembly.schedule (p : Fin 4) (b c : Bool) :
+  Assembly.left p ≤ 2 ∧
+    (p = 1 ∨ p = 2 → 0 < Assembly.left p ∧ Assembly.left (Assembly.stage p (b, c)) < Assembly.left p)
+Assembly.live : EndPoint.controls Assembly.plant Assembly.start 2 Assembly.received
+Assembly.changeAny (x : Assembly.State) (i : Assembly.Input) (v : Nat) :
+  Charter.link (EndPoint.frame Assembly.plant Assembly.received) Assembly.plant.possible x (v, Assembly.stage x.snd i)
+Assembly.cannotShorten : ¬EndPoint.controls Assembly.plant Assembly.start 1 Assembly.received
+Assembly.noOverwrite (H : Nat) : ¬EndPoint.controls Assembly.plant Assembly.start H fun x x x => True
+Assembly.actualPositive (v : Nat) :
+  Assembly.plant.possible Assembly.start (false, true) (v, ⟨124, ⋯⟩) ∧
+    Assembly.received Assembly.start (false, true) (v, ⟨124, ⋯⟩)

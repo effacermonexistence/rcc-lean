@@ -1,0 +1,55 @@
+Experiment: RCC-Untrusted-Execution | same host, two kernels, independent extractions | f8856c3294d0f12c2661f0041ca8a1c8295b8798fc4d4633d82d1f6a0888869b
+LEAN_NUM_THREADS=2 python3 -Bu verify.py
+
+macOS ARM64
+Sat Jan  2 03:43:02 UTC 2027
+Inventory PASS 52
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Proof modules 13 | statements 101 | added 93 | explicit 201 | nonstandard axioms 0
+Added statements without axioms: 11
+Expected rejections: 18
+Kernel EOF: contacts 160 unique route checks 3008 mismatches 0; additional scenarios 18
+PipeRows.lean byte match to measured OS results
+Parent last-writer defect reproduced: .!.
+separation {'pairs': 65536, 'monotone_laws': 20, 'min_panel_histogram': [511, 649, 580, 180], 'arbitrary_but_not_monotone': 4641}
+installation {'compared': 1600, 'viable': 401, 'unsafe_union_tuples': 1946}
+ages {'parameters': 2112, 'feasible': 956, 'revision_pairs': 2892, 'hidden_conflicts': 924}
+dynamic {'plants': 1024, 'ideal_viable': 133, 'comparisons': 16384, 'viable': 15}
+Inventory PASS 52
+PASS: correspondence, changing topology, mobile exposure, measured EOF experiments
+Sat Jan  2 03:43:19 UTC 2027
+
+Mac full chain prior to packaging
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Full chain PASS | 116 modules flattened | 706 + 93 = 799 statements | 1414 matching axiom reports
+FullChain.lean SHA-256: 387a2c0a675cdb5bccf02b54f05d76a52fe4b283ba5f2b434c3f0ad27261c5b8
+
+Linux ARM64 / offline guest, no host share, also chain.py
+[RCC guest boot]
+Linux 6.1.0-50-arm64 aarch64 GNU/Linux
+Lean (version 4.19.0, aarch64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Guest environment: Linux 6.1.0-50-arm64 aarch64 3.12.16
+Archive: RCC-Untrusted-Execution.zip sha256 f8856c3294d0f12c2661f0041ca8a1c8295b8798fc4d4633d82d1f6a0888869b
+Verified ZIP entries: 53
+Inventory PASS 52
+Lean (version 4.19.0, aarch64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Proof modules 13 | statements 101 | added 93 | explicit 201 | nonstandard axioms 0
+Added statements without axioms: 11
+Expected rejections: 18
+Kernel EOF: contacts 160 unique route checks 3008 mismatches 0; additional scenarios 18
+PipeRows.lean byte match to measured OS results
+Parent last-writer defect reproduced: .!.
+separation {'pairs': 65536, 'monotone_laws': 20, 'min_panel_histogram': [511, 649, 580, 180], 'arbitrary_but_not_monotone': 4641}
+installation {'compared': 1600, 'viable': 401, 'unsafe_union_tuples': 1946}
+ages {'parameters': 2112, 'feasible': 956, 'revision_pairs': 2892, 'hidden_conflicts': 924}
+dynamic {'plants': 1024, 'ideal_viable': 133, 'comparisons': 16384, 'viable': 15}
+Inventory PASS 52
+PASS: correspondence, changing topology, mobile exposure, measured EOF experiments
+Lean (version 4.19.0, aarch64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Full chain PASS | 116 modules flattened | 706 + 93 = 799 statements | 1414 matching axiom reports
+FullChain.lean SHA-256: 387a2c0a675cdb5bccf02b54f05d76a52fe4b283ba5f2b434c3f0ad27261c5b8
+Linux replay PASS: RCC-Untrusted-Execution elapsed_s 64.31
+[RCC guest return 0]
+[   71.406679] reboot: Power down
+
+VZ guest stopped

@@ -1,0 +1,54 @@
+Reject.lean:3:49: error: tactic 'decide' proved that the proposition
+  PipeRows.cell PipeRows.first 3 > 0
+is false
+Reject.lean:4:50: error: tactic 'decide' proved that the proposition
+  PipeRows.cell PipeRows.first 28 = 0
+is false
+Reject.lean:5:50: error: tactic 'decide' proved that the proposition
+  PipeRows.cell PipeRows.first 15 = 0
+is false
+Reject.lean:6:51: error: tactic 'decide' proved that the proposition
+  PipeRows.cell PipeRows.second 15 > 0
+is false
+Reject.lean:7:51: error: tactic 'decide' proved that the proposition
+  PipeRows.cell PipeRows.second 63 = 0
+is false
+Reject.lean:8:51: error: tactic 'decide' proved that the proposition
+  PipeRows.cell PipeRows.second 79 = 0
+is false
+Reject.lean:9:52: error: tactic 'decide' proved that the proposition
+  PipeRows.cell PipeRows.second 124 = 0
+is false
+Reject.lean:10:50: error: tactic 'decide' proved that the proposition
+  Mobile.onCount 7 (Mobile.low 9) = 9
+is false
+Reject.lean:11:53: error: tactic 'decide' proved that the proposition
+  Mobile.onCount 7 (Mobile.band 2 4) = 3
+is false
+Reject.lean:12:68: error: tactic 'decide' proved that the proposition
+  Mobile.onCount 7 (Mobile.dropOn (Mobile.low 6) 4) = 3
+is false
+Reject.lean:13:66: error: tactic 'decide' proved that the proposition
+  Mobile.distance 7 (Mobile.low 4) (Mobile.low 5) = 0
+is false
+Reject.lean:14:43: error: tactic 'decide' proved that the proposition
+  Mobile.load Mobile.night = 1
+is false
+Reject.lean:15:48: error: tactic 'decide' proved that the proposition
+  Assembly.stage 1 (true, false) = 1
+is false
+Reject.lean:16:47: error: tactic 'decide' proved that the proposition
+  Assembly.stage 3 (true, true) = 0
+is false
+Reject.lean:17:47: error: tactic 'decide' proved that the proposition
+  Assembly.stage 0 (true, true) = 0
+is false
+Reject.lean:18:48: error: tactic 'decide' proved that the proposition
+  Assembly.stage 2 (false, true) = 0
+is false
+Reject.lean:19:34: error: tactic 'decide' proved that the proposition
+  Assembly.left 1 = 1
+is false
+Reject.lean:20:34: error: tactic 'decide' proved that the proposition
+  Assembly.left 2 = 2
+is false
