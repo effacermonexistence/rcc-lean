@@ -1,0 +1,1594 @@
+{
+  "repository": "https://github.com/effacermonexistence/rcc-lean",
+  "baseline": "d3f335cf3f722c3271394fcd1af68624af1da470",
+  "scope": "Snapshot before adding the guide. Branch tips and release tags, not individual new theorem counts. See HISTORY.md for the ancestry.",
+  "external": {
+    "OPT": "https://github.com/effacermonexistence/orthogonal-projection-term-benchmarks/tree/57c8bef70e4cdb7ce33ea865dda852c17001925e"
+  },
+  "branches": [
+    {
+      "group": "01",
+      "branch": "main",
+      "commit": "d3f335cf3f722c3271394fcd1af68624af1da470",
+      "title": "RCC",
+      "entry": "README.md",
+      "ko_entry": "README.ko.md",
+      "summary": "What can an embedded observer infer from the information it can access?",
+      "ko_summary": "임베디드 관찰자는 접근 가능한 정보로 무엇을 알 수 있는가?"
+    },
+    {
+      "group": "01",
+      "branch": "research/rcc-semantic-fidelity-v1.2.0",
+      "commit": "168ca7f3113dafe288b9d2a1d5410f335e1ca42d",
+      "title": "Semantic fidelity",
+      "entry": "SEMANTIC_FIDELITY_AUDIT.md",
+      "ko_entry": "SEMANTIC_FIDELITY_AUDIT.ko.md",
+      "summary": "Which claims from the theory have a matching formal statement?",
+      "ko_summary": "원래 이론과 Lean 명제의 의미가 어디까지 일치하는가?"
+    },
+    {
+      "group": "01",
+      "branch": "rcc-cross-verification-1837",
+      "commit": "a2ab111fa179d4bdcd3796f02c8b381390c5bfa6",
+      "title": "Selector audit",
+      "entry": "research/README.md",
+      "ko_entry": "research/RCC-CrossVerification-1837/REPORT.ko.md",
+      "summary": "Compare infinite selectors without silently adding an initial message.",
+      "ko_summary": "무한 선택자의 초기 메시지 예산을 바꾸지 않고 비교한다."
+    },
+    {
+      "group": "01",
+      "branch": "research/rcc-theory-atlas-20270101",
+      "commit": "3944432a6a984530d07928f164a381c1be5abfe6",
+      "title": "Theory Atlas & Residence",
+      "entry": "research/rcc-theory-atlas/README.md",
+      "ko_entry": "research/rcc-theory-atlas/packages/RCC-Theory-Atlas/REPORT.ko.md",
+      "summary": "Can individually stable updates amplify error when alternated?",
+      "ko_summary": "따로는 안정적인 갱신도 번갈아 적용하면 오차가 커지는가?"
+    },
+    {
+      "group": "01",
+      "branch": "research/rcc-nine-repairs-20270101",
+      "commit": "43e56ae7b688ebfd46d4bad0641a45d6c3708dc4",
+      "title": "Nine Repairs",
+      "entry": "research/rcc-nine-repairs/README.md",
+      "ko_entry": "research/rcc-nine-repairs/packages/RCC-Nine-Repairs/REPORT.ko.md",
+      "summary": "When can periodic readings with errors identify a hidden regime?",
+      "ko_summary": "관측 오류가 있어도 숨은 주기와 체제를 구별할 수 있는 조건은?"
+    },
+    {
+      "group": "02",
+      "branch": "lua-observers-20261229",
+      "commit": "9a750ac6af178bf71beda831a903d22b804ea419",
+      "title": "Distributed observers",
+      "entry": "research/lua-observers/README.md",
+      "ko_entry": "research/lua-observers/Team/RCC-Team.ko.md",
+      "summary": "Separate verifier trust, succession and the information available to each team member.",
+      "ko_summary": "검증자 신뢰, 교체, 분산 관찰자의 정보 차이를 나눠 본다."
+    },
+    {
+      "group": "02",
+      "branch": "research/rcc-local-audit-20261230",
+      "commit": "95db5f46f150e0c15eee180637514e58b19006e1",
+      "title": "Local Audit",
+      "entry": "research/local-audit/RCC-Local-Audit.ko.md",
+      "ko_entry": "research/local-audit/RCC-Local-Audit.ko.md",
+      "summary": "Compare evidence available to different observers before combining their judgments.",
+      "ko_summary": "여러 관찰자의 판단을 합치기 전에 각자가 얻는 정보를 비교한다."
+    },
+    {
+      "group": "02",
+      "branch": "research/rcc-moving-20261230",
+      "commit": "feeb43bb65f8f343946810109c9017ddaf0369e0",
+      "title": "Moving",
+      "entry": "research/rcc-moving/RCC-Moving.ko.md",
+      "ko_entry": "research/rcc-moving/RCC-Moving.ko.md",
+      "summary": "What if the observation or control path changes mid-conversation?",
+      "ko_summary": "통신 도중 관측이나 집행 경로가 바뀌면 어떤 보장이 남는가?"
+    },
+    {
+      "group": "02",
+      "branch": "research/rcc-emergent-observer-20270101",
+      "commit": "232081ab11481fa6695c3285eda2a2e259b9a7ed",
+      "title": "Emergent Observer",
+      "entry": "research/rcc-emergent-observer/README.md",
+      "ko_entry": "research/rcc-emergent-observer/packages/RCC-Emergent-Observer/REPORT.ko.md",
+      "summary": "Test when several partial views reveal direction only in combination.",
+      "ko_summary": "부분 관측을 합쳐야 비로소 방향이 보이는 조건을 찾는다."
+    },
+    {
+      "group": "02",
+      "branch": "research/rcc-observer-design-20270101",
+      "commit": "fe268c4103477447d944567f0212ed66f4866779",
+      "title": "Observer Design",
+      "entry": "research/rcc-observer-design/README.md",
+      "ko_entry": "research/rcc-observer-design/packages/RCC-Observer-NoRepeat/REPORT.ko.md",
+      "summary": "Read the prior-art correction before comparing installed sensors with actual reads.",
+      "ko_summary": "선행연구 정정부터 읽고 센서 설치 수와 실제 판독 수를 비교한다."
+    },
+    {
+      "group": "02",
+      "branch": "research/rcc-inverse-design-20270101",
+      "commit": "50daaa504c4886213258b4baf5a3afcf666e6df9",
+      "title": "Inverse Design",
+      "entry": "research/rcc-inverse-design/README.md",
+      "ko_entry": "research/rcc-inverse-design/packages/RCC-Inverse-Design/REPORT.ko.md",
+      "summary": "Can an extra sensor save one adaptive read?",
+      "ko_summary": "센서 하나를 더 설치하면 판독 한 번을 아낄 수 있는가?"
+    },
+    {
+      "group": "02",
+      "branch": "research/rcc-all-budgets-20270101",
+      "commit": "66366c66545478c8b0421470ef40756bbdd4dcae",
+      "title": "All Budgets",
+      "entry": "research/rcc-all-budgets/README.md",
+      "ko_entry": "research/rcc-all-budgets/packages/RCC-All-Budgets/REPORT.ko.md",
+      "summary": "How do wrong answers and marked erasures change the cost of one decision?",
+      "ko_summary": "거짓 응답과 표시된 누락이 판정 비용을 어떻게 바꾸는가?"
+    },
+    {
+      "group": "03",
+      "branch": "rcc-minimum-trust-2c4a9af",
+      "commit": "725f7eebb49a333f0a29ddd2a6993499e56a3366",
+      "title": "Minimum Trust audit",
+      "entry": "research/README.md",
+      "ko_entry": "research/RCC-Minimum-Trust-2c4a9af/REPORT.ko.md",
+      "summary": "What must be trusted for intervention to take effect?",
+      "ko_summary": "개입이 실제로 효력을 가지려면 무엇을 신뢰해야 하는가?"
+    },
+    {
+      "group": "03",
+      "branch": "rcc-rsi-control-d3f335c",
+      "commit": "01feeaf95037706efcc71da6c46a9ad61ef56cd1",
+      "title": "Physical Control audit",
+      "entry": "research/README.md",
+      "ko_entry": "research/RCC-RSI-Control-d3f335c/REPORT.ko.md",
+      "summary": "Test the later Joint Control and Minimum Trust packages together.",
+      "ko_summary": "후속 Joint Control과 Minimum Trust를 함께 검토한다."
+    },
+    {
+      "group": "03",
+      "branch": "rcc-cross-authority-f08d67d",
+      "commit": "8291b2abdd26785c4a97a128ded64ba364b7ebc4",
+      "title": "Cross Authority",
+      "entry": "README.md",
+      "ko_entry": "REPORT.ko.md",
+      "summary": "Who holds authority if the active implementation is hidden?",
+      "ko_summary": "현재 작동하는 구현을 모르면 누가 권한을 갖는가?"
+    },
+    {
+      "group": "03",
+      "branch": "rcc-control-0.7",
+      "commit": "681c070d0464f05ca8993b254dce422f4b0d45a9",
+      "title": "Control 0.7",
+      "entry": "research/RCC-0.7-HANDOFF.md",
+      "ko_entry": "research/RCC-0.7/RCC-0.7.ko.md",
+      "summary": "Study the original controller and cost model before its later audit.",
+      "ko_summary": "후속 감사를 읽기 전에 원래 제어 모델과 비용을 확인한다."
+    },
+    {
+      "group": "03",
+      "branch": "research/rcc-control-integration-20261230",
+      "commit": "72cd15dfa277ace97fd5f1c92560fd26362dc4d8",
+      "title": "Control Integration",
+      "entry": "research/control-integration/README.md",
+      "ko_entry": "research/control-integration/REPORT.ko.md",
+      "summary": "Which tests suffice to detect lost control after an update?",
+      "ko_summary": "업데이트로 통제권이 줄었는지 어떤 시험으로 알아내는가?"
+    },
+    {
+      "group": "03",
+      "branch": "research/action-dependent-control-20261230",
+      "commit": "a52e595d6d7c5ca804bcbeb5b8377018a5920dd1",
+      "title": "Action-dependent control",
+      "entry": "research/action-dependent-control/README.md",
+      "ko_entry": "research/action-dependent-control/README.ko.md",
+      "summary": "What changes when an action also changes future observations?",
+      "ko_summary": "행동 자체가 다음 관측을 바꾸면 정지 가능성은 어떻게 달라지는가?"
+    },
+    {
+      "group": "03",
+      "branch": "research/rcc-five-rate-frontier-20261230",
+      "commit": "86bd16778b6c789fbebc3248dd279f1bc24f004e",
+      "title": "Five-Rate Frontier",
+      "entry": "research/five-rate-frontier/README.md",
+      "ko_entry": "research/five-rate-frontier/RCC-Five-Rate-Frontier/REPORT.ko.md",
+      "summary": "Relate workload, unreliable observations and the time needed to stop.",
+      "ko_summary": "작업량과 관측 불안정성이 정지에 필요한 시간을 어떻게 바꾸는가?"
+    },
+    {
+      "group": "03",
+      "branch": "research/rcc-clock-handoff-20261230",
+      "commit": "12d91a7edeb267ecfc27b0d54ae16f6bc3c9dc85",
+      "title": "Clock research",
+      "entry": "research/clock-handoff/README.md",
+      "ko_entry": "research/clock-handoff/OVERVIEW.ko.md",
+      "summary": "When can several short trials replace one long trial? What must persist?",
+      "ko_summary": "짧은 검사를 합칠 수 있는가? 재시작을 넘어 무엇을 기억해야 하는가?"
+    },
+    {
+      "group": "04",
+      "branch": "research/rcc-autonomy-20261230",
+      "commit": "609579a469f4c1cd04c240cc445c500731dc0c8b",
+      "title": "Autonomy",
+      "entry": "research/rcc-autonomy/RCC-Autonomy.ko.md",
+      "ko_entry": "research/rcc-autonomy/RCC-Autonomy.ko.md",
+      "summary": "Distinguish independent judgment from faithful command execution.",
+      "ko_summary": "판단의 자율성과 명령의 정확한 이행을 구분한다."
+    },
+    {
+      "group": "04",
+      "branch": "research/rcc-reality-20261230",
+      "commit": "87f98ac760f162a21c1088bce847ab2b54202a74",
+      "title": "Reality",
+      "entry": "research/rcc-reality/RCC-Reality.ko.md",
+      "ko_entry": "research/rcc-reality/RCC-Reality.ko.md",
+      "summary": "How does a permission rule relate to what the executor actually does?",
+      "ko_summary": "허가 규칙은 실제 실행 결과와 어떻게 연결되는가?"
+    },
+    {
+      "group": "04",
+      "branch": "research/rcc-unified-20261230",
+      "commit": "e47900be4ed46cdb440dfb46968db1b17bd9d86e",
+      "title": "Unified Control",
+      "entry": "research/rcc-unified/README.md",
+      "ko_entry": "research/rcc-unified/RCC-Unified.ko.md",
+      "summary": "Follow the combined control boundary and its two source histories.",
+      "ko_summary": "통합 통제 조건과 서로 다른 두 원본 계보를 확인한다."
+    },
+    {
+      "group": "04",
+      "branch": "research/rcc-rsi-release-gate-20261231",
+      "commit": "674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5",
+      "title": "RSI Release Gate",
+      "entry": "research/rsi-release-gate/README.md",
+      "ko_entry": "research/rsi-release-gate/packages/RCC-RSI-Release-Gate/REPORT.ko.md",
+      "summary": "Do successors inherit limits on effects that have not yet appeared?",
+      "ko_summary": "아직 드러나지 않은 효과에 대한 한도까지 후속 버전으로 이어지는가?"
+    },
+    {
+      "group": "04",
+      "branch": "research/rcc-transitive-envelope-20261231",
+      "commit": "c5c2207de7af8acca2ab4adaa790c8fd7c773450",
+      "title": "Transitive Envelope",
+      "entry": "research/rcc-transitive-envelope/README.md",
+      "ko_entry": "research/rcc-transitive-envelope/packages/RCC-Transitive-Envelope/REPORT.ko.md",
+      "summary": "Can individually insufficient rights combine into an unintended authority?",
+      "ko_summary": "각각 불충분한 권리가 결합해 예상하지 못한 권한이 되는가?"
+    },
+    {
+      "group": "04",
+      "branch": "research/rcc-effect-coverage-20261231",
+      "commit": "c199928a976306afc5b586fe96aa6969b817c3d2",
+      "title": "Effect Coverage",
+      "entry": "research/rcc-effect-coverage/README.md",
+      "ko_entry": "research/rcc-effect-coverage/packages/RCC-Effect-Coverage/REPORT.ko.md",
+      "summary": "Which measurements expose effects omitted from a tool declaration?",
+      "ko_summary": "도구 명세에서 빠진 실제 효과를 어떤 관측으로 찾는가?"
+    },
+    {
+      "group": "04",
+      "branch": "research/rcc-physical-decay-20261231",
+      "commit": "f18928770a1456a4d544b712165f39278f22f776",
+      "title": "Physical Decay",
+      "entry": "research/rcc-physical-decay/README.md",
+      "ko_entry": "research/rcc-physical-decay/packages/RCC-Physical-Decay/REPORT.ko.md",
+      "summary": "Bound the effects still arriving after a stop.",
+      "ko_summary": "정지 뒤에 도착하는 잔여 효과의 한계를 다룬다."
+    },
+    {
+      "group": "04",
+      "branch": "research/rcc-field-check-20261231",
+      "commit": "b1269822257f2026ccad9529b0590e2cbf64df4c",
+      "title": "Field Check",
+      "entry": "research/rcc-field-check/README.md",
+      "ko_entry": "research/rcc-field-check/packages/RCC-Field-Check/REPORT.ko.md",
+      "summary": "Locate the last cancellable step in a local synthetic Metal test.",
+      "ko_summary": "로컬 Metal 합성 실험에서 마지막으로 취소 가능한 단계를 찾는다."
+    },
+    {
+      "group": "05",
+      "branch": "research/rcc-switching-control-20261231",
+      "commit": "537e1dbb3026d08ac5f810abaf153603fa05131a",
+      "title": "Switching Control",
+      "entry": "research/rcc-switching-control/README.md",
+      "ko_entry": "research/rcc-switching-control/packages/RCC-Switching-Control/REPORT.ko.md",
+      "summary": "Does changing approval order change what an observer can conclude?",
+      "ko_summary": "같은 승인도 순서가 바뀌면 판정이 달라지는가?"
+    },
+    {
+      "group": "05",
+      "branch": "research/rcc-executor-succession-20261231",
+      "commit": "09b856bd191271453013755f8ea8f03a0e0536d5",
+      "title": "Executor Succession",
+      "entry": "research/rcc-executor-succession/README.md",
+      "ko_entry": "research/rcc-executor-succession/packages/RCC-Executor-Succession/REPORT.ko.md",
+      "summary": "What state and timing must survive replacement of the final executor?",
+      "ko_summary": "최종 집행기를 바꿀 때 보존해야 할 상태와 시점은?"
+    },
+    {
+      "group": "05",
+      "branch": "research/rcc-amendment-closure-20261231",
+      "commit": "df312f0bcfc3505a08ea4186c29f05454a40c0f1",
+      "title": "Amendment Closure",
+      "entry": "research/rcc-amendment-closure/README.md",
+      "ko_entry": "research/rcc-amendment-closure/packages/RCC-Amendment-Closure/REPORT.ko.md",
+      "summary": "Who controls changes to the rule that authorizes later changes?",
+      "ko_summary": "향후 변경을 허가하는 규칙 자체는 누가 변경하는가?"
+    },
+    {
+      "group": "05",
+      "branch": "research/rcc-cross-meaning-20261231",
+      "commit": "121d11713973f1ef15080dd73ab992bd3a68f83e",
+      "title": "Cross Meaning & Effect",
+      "entry": "research/rcc-cross-meaning/README.md",
+      "ko_entry": "research/rcc-cross-meaning/RCC-Effect.ko.md",
+      "summary": "Compare visible and hidden losses when receipts do not identify outcomes.",
+      "ko_summary": "영수증이 결과를 구별하지 못할 때 손실 위치의 공개 여부를 비교한다."
+    },
+    {
+      "group": "05",
+      "branch": "research/rcc-commit-recovery-20261231",
+      "commit": "5e2bc3043fff1dd80fbc861379d05e43313260cc",
+      "title": "Commit Recovery",
+      "entry": "research/rcc-commit-recovery/README.md",
+      "ko_entry": "research/rcc-commit-recovery/packages/RCC-Commit-Recovery/REPORT.ko.md",
+      "summary": "Should the successor retry an authorized action without a receipt?",
+      "ko_summary": "승인된 작업의 영수증이 없을 때 후속 시스템은 재시도해야 하는가?"
+    },
+    {
+      "group": "05",
+      "branch": "research/rcc-split-effect-20261231",
+      "commit": "5f4d74f7924f0095a96a798d65809efed341059a",
+      "title": "Split Effect",
+      "entry": "research/rcc-split-effect/README.md",
+      "ko_entry": "research/rcc-split-effect/packages/RCC-Split-Effect/REPORT.ko.md",
+      "summary": "A blank journal can mean failure before or after an effect.",
+      "ko_summary": "기록이 비어 있어도 실제 효과 전과 후의 실패는 다르다."
+    },
+    {
+      "group": "05",
+      "branch": "research/rcc-hidden-version-20270101",
+      "commit": "f226891893fc3bae5c724f8ad041ae507f4a2525",
+      "title": "Hidden Version",
+      "entry": "research/rcc-hidden-version/README.md",
+      "ko_entry": "research/rcc-hidden-version/packages/RCC-Hidden-Version/REPORT.ko.md",
+      "summary": "How many more observations are needed if the active version is unknown?",
+      "ko_summary": "현재 버전이 보이지 않을 때 추가로 필요한 관측은?"
+    },
+    {
+      "group": "05",
+      "branch": "research/rcc-open-horizon-20270101",
+      "commit": "dbd7d9def5937d0085e393a3bf0665b34c89c773",
+      "title": "Open Horizon",
+      "entry": "research/rcc-open-horizon/README.md",
+      "ko_entry": "research/rcc-open-horizon/packages/RCC-Open-Horizon/REPORT.ko.md",
+      "summary": "Can infinite evidence always be turned into a finite decision?",
+      "ko_summary": "무한히 관측하면 알 수 있어도 유한한 시점에 결정할 수 있는가?"
+    },
+    {
+      "group": "06",
+      "branch": "research/rcc-control-synthesis-20270101",
+      "commit": "6b03c5cf989c8ad3b194583a16835dc1dfc43c2a",
+      "title": "Control Synthesis",
+      "entry": "research/rcc-control-synthesis/README.md",
+      "ko_entry": "research/rcc-control-synthesis/packages/RCC-Control-Synthesis/REPORT.ko.md",
+      "summary": "Find a common action across compatible histories while preserving the option to stop.",
+      "ko_summary": "양립 가능한 이력들에서 정지권을 보존하는 공통 행동을 찾는다."
+    },
+    {
+      "group": "06",
+      "branch": "research/rcc-identity-witness-20270101",
+      "commit": "f5270bd471faab4fc27b01dc7a8851f4db351822",
+      "title": "Identity Witness",
+      "entry": "research/rcc-identity-witness/README.md",
+      "ko_entry": "research/rcc-identity-witness/packages/RCC-Identity-Witness/REPORT.ko.md",
+      "summary": "How many possible histories suffice to disprove recovery?",
+      "ko_summary": "복구가 불가능함을 보이려면 몇 개의 가능한 과거가 필요한가?"
+    },
+    {
+      "group": "06",
+      "branch": "research/rcc-identity-succession-20270101",
+      "commit": "f7b2d34fccc9cb0ca49c2187d52dd90678e898f3",
+      "title": "Identity Succession",
+      "entry": "research/rcc-identity-succession/README.md",
+      "ko_entry": "research/rcc-identity-succession/packages/RCC-Identity-Succession/REPORT.ko.md",
+      "summary": "Which behaviors must remain identical under future inputs after replacement?",
+      "ko_summary": "교체 뒤 미래 입력에 대해 어떤 행동이 같아야 하는가?"
+    },
+    {
+      "group": "06",
+      "branch": "research/rcc-exchange-continuity-20270101",
+      "commit": "9c6b8be7ad039711eb959fc0b18439109708a956",
+      "title": "Exchange Continuity",
+      "entry": "research/rcc-exchange/README.md",
+      "ko_entry": "research/rcc-exchange/RCC-Exchange.ko.md",
+      "summary": "Can normal upgrades proceed while the human stop option stays available?",
+      "ko_summary": "계속 갱신하면서도 사람의 정지 선택권을 보존할 수 있는가?"
+    },
+    {
+      "group": "06",
+      "branch": "research/rcc-mutable-gate-20270102",
+      "commit": "95573a91013876c3562d598f4687c5c219ec5d5e",
+      "title": "Mutable Gate",
+      "entry": "research/rcc-mutable-gate/README.md",
+      "ko_entry": "research/rcc-mutable-gate/packages/RCC-Mutable-Gate/REPORT.ko.md",
+      "summary": "Can a verifier change while a late human veto still works?",
+      "ko_summary": "검증기 자체가 바뀌어도 늦게 도착한 사람의 거부가 작동하는가?"
+    },
+    {
+      "group": "07",
+      "branch": "rcc-lua-handoff-20261229",
+      "commit": "f08d67dbdbe3560a0b5aed3ed93c2bfea7dc13ae",
+      "title": "Lua handoff",
+      "entry": "research/lua-handoff/README.md",
+      "ko_entry": null,
+      "summary": "Original study archives and reviewer instructions.",
+      "ko_summary": "초기 연구의 원본 묶음과 검토 지침."
+    },
+    {
+      "group": "07",
+      "branch": "rcc-control-lab-v0.1-20261229",
+      "commit": "dd2d3285167a954b48de3ffa7f8fee441cc5c7d3",
+      "title": "Control Lab",
+      "entry": "research/control-lab/README.md",
+      "ko_entry": "research/control-lab/README.ko.md",
+      "summary": "Inspect the original finite design explorer.",
+      "ko_summary": "초기 유한 설계 탐색기를 확인한다."
+    },
+    {
+      "group": "07",
+      "branch": "rcc-control-lab-audit-dd2d328",
+      "commit": "0a03f0c3df8f9941e54170b0c5c7c3d52c7b1fd8",
+      "title": "Control Lab audit",
+      "entry": "README.md",
+      "ko_entry": "REPORT.ko.md",
+      "summary": "Compare the reference solver and counterchecks against the original lab.",
+      "ko_summary": "기준 풀이기와 대조 검사를 원래 실험실과 비교한다."
+    },
+    {
+      "group": "07",
+      "branch": "research/rcc-review-handoff-20261230",
+      "commit": "df4c0da5035649acfb2648811b7a47f00e516343",
+      "title": "Review collection",
+      "entry": "research/review-handoff/README.md",
+      "ko_entry": "research/review-handoff/README.ko.md",
+      "summary": "Review the earlier 22-study snapshot and matched solver comparisons.",
+      "ko_summary": "앞선 22개 연구 묶음과 조건을 맞춘 풀이기 비교를 확인한다."
+    }
+  ],
+  "releases": [
+    {
+      "tag": "v1.0.0",
+      "commit": "d6304fa6526980f8976c958188b080e1780e0ee0",
+      "published": "2026-12-28T20:58:34Z",
+      "release": "https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.0.0",
+      "english": "Observation, safe correction and the cost of finding evidence",
+      "korean": "관측 한계, 안전한 수정, 증거 탐색 비용"
+    },
+    {
+      "tag": "v1.1.0",
+      "commit": "54ce7de7701efb32deb9292f23cc75e45031b812",
+      "published": "2026-12-28T21:20:51Z",
+      "release": "https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.1.0",
+      "english": "Authorship, reuse and a paired pilot",
+      "korean": "연구 기여, 재사용 조건과 쌍대 실험"
+    },
+    {
+      "tag": "v1.2.0",
+      "commit": "168ca7f3113dafe288b9d2a1d5410f335e1ca42d",
+      "published": "2026-12-28T21:51:13Z",
+      "release": "https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.2.0",
+      "english": "Semantic fidelity: theory versus formal statements",
+      "korean": "이론과 형식 명제의 의미 대조"
+    },
+    {
+      "tag": "v1.3.0",
+      "commit": "e73065152b866722a04a82b9d1cdc6839390a632",
+      "published": "2026-12-28T23:51:10Z",
+      "release": "https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.3.0",
+      "english": "Pooled observations and propagation delay",
+      "korean": "합쳐진 관측과 정보 전달 지연"
+    },
+    {
+      "tag": "v1.3.1",
+      "commit": "dca96285f5d868659b09e59c236f6713a5f863c8",
+      "published": "2026-12-29T00:27:53Z",
+      "release": "https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.3.1",
+      "english": "Possible failure versus recurrence",
+      "korean": "실패 가능성과 반복 발생의 구분"
+    },
+    {
+      "tag": "v1.4.0",
+      "commit": "a39e8332cbe7c3f1ae6494703f6d566e6c086d18",
+      "published": "2026-12-29T01:07:38Z",
+      "release": "https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.4.0",
+      "english": "Mathematical reductions and verification deadlines",
+      "korean": "기존 수학으로의 환원과 검증 기한"
+    },
+    {
+      "tag": "v1.5.0",
+      "commit": "4441b30c9aa0dd01ed808e6afa96b0bb363198c1",
+      "published": "2026-12-29T01:39:59Z",
+      "release": "https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.5.0",
+      "english": "Priority audit and the weighted threshold",
+      "korean": "선행연구 재검토와 가중 경계"
+    },
+    {
+      "tag": "v1.6.0",
+      "commit": "ebe949492d18ded56135a5384be4813f4a18c268",
+      "published": "2026-12-29T03:07:13Z",
+      "release": "https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.6.0",
+      "english": "Weighted deadline law and noisy evidence",
+      "korean": "가중 기한 정리와 잡음이 있는 증거"
+    },
+    {
+      "tag": "v1.7.0",
+      "commit": "8f1277ab9e31f8fe88973d52c888f1feba6adfc6",
+      "published": "2026-12-29T09:08:14Z",
+      "release": "https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.7.0",
+      "english": "Endogenous evidence and recursive verification",
+      "korean": "내생적 증거와 재귀적 검증"
+    },
+    {
+      "tag": "v1.8.0",
+      "commit": "573500af82302f4cf9cb842994eca4438d4d2f4d",
+      "published": "2026-12-29T09:54:52Z",
+      "release": "https://github.com/effacermonexistence/rcc-lean/releases/tag/v1.8.0",
+      "english": "Maximum sustainable verified self-improvement rate",
+      "korean": "검증된 자기개선의 최대 지속 속도"
+    }
+  ],
+  "archives": [
+    {
+      "name": "initial.zip",
+      "commit": "674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5",
+      "path": "research/rsi-release-gate/packages/RCC-Authority-Hardware-Run/development/initial.zip",
+      "git_blob": "7a02006b1e412b958f87201b6bb024b50f4e1b8c",
+      "sha256": "42a173617bd95c20106683dd84511b571b6b1f5f0b768e5363883ceb41f2ba69",
+      "bytes": 424117,
+      "members": 271,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5/research/rsi-release-gate/packages/RCC-Authority-Hardware-Run/development/initial.zip"
+    },
+    {
+      "name": "local1.zip",
+      "commit": "c5c2207de7af8acca2ab4adaa790c8fd7c773450",
+      "path": "research/rcc-transitive-envelope/packages/RCC-Two-Host-Interlock/evidence/local1.zip",
+      "git_blob": "bb84f923c667c00dd4300ccdc93b9578a3382491",
+      "sha256": "eee3a8c0fc1ee0b17be239efa97f65a9d49c822b27917ee7c73c614fe570d705",
+      "bytes": 49952,
+      "members": 7,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/c5c2207de7af8acca2ab4adaa790c8fd7c773450/research/rcc-transitive-envelope/packages/RCC-Two-Host-Interlock/evidence/local1.zip"
+    },
+    {
+      "name": "local2.zip",
+      "commit": "c5c2207de7af8acca2ab4adaa790c8fd7c773450",
+      "path": "research/rcc-transitive-envelope/packages/RCC-Two-Host-Interlock/evidence/local2.zip",
+      "git_blob": "2c4fa10ff290f3718c9c7ab80f27f4e635948e25",
+      "sha256": "7a4fa4cf1e2d523db0a58455d2bdf04fcd709da190aed4c55822fae46da78601",
+      "bytes": 49952,
+      "members": 7,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/c5c2207de7af8acca2ab4adaa790c8fd7c773450/research/rcc-transitive-envelope/packages/RCC-Two-Host-Interlock/evidence/local2.zip"
+    },
+    {
+      "name": "RCC-0.7.zip",
+      "commit": "681c070d0464f05ca8993b254dce422f4b0d45a9",
+      "path": "research/RCC-0.7.zip",
+      "git_blob": "0efcb944b62bd1cbd5dd00fd08a4ef1339d12c4a",
+      "sha256": "fafdf9672809f4e499a2cff2d3ba472c213624f2c6e8b9b7a08ae0bded13e19e",
+      "bytes": 43553,
+      "members": 42,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/681c070d0464f05ca8993b254dce422f4b0d45a9/research/RCC-0.7.zip"
+    },
+    {
+      "name": "RCC-Action-Dependent-Control-20261230.zip",
+      "commit": "a52e595d6d7c5ca804bcbeb5b8377018a5920dd1",
+      "path": "research/action-dependent-control/RCC-Action-Dependent-Control-20261230.zip",
+      "git_blob": "64e16df5c968c8ac563eb19d9de218b6f4d7c0f9",
+      "sha256": "3fd8b464f8296988a8f4a36ba6020daef2669af85d29c99fd3155c0d4771cedb",
+      "bytes": 305776,
+      "members": 179,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/a52e595d6d7c5ca804bcbeb5b8377018a5920dd1/research/action-dependent-control/RCC-Action-Dependent-Control-20261230.zip"
+    },
+    {
+      "name": "RCC-Adversarial-v1.0-v1.8.zip",
+      "commit": "df4c0da5035649acfb2648811b7a47f00e516343",
+      "path": "research/review-handoff/archives/RCC-Adversarial-v1.0-v1.8.zip",
+      "git_blob": "210072753a6d7d8a98ea2111df0dcd73a48498c7",
+      "sha256": "364549519471d7d4a158e2dd0b93a3d1ac4069b72850f85280d5dfce45d1f2d9",
+      "bytes": 3128273,
+      "members": 50,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/df4c0da5035649acfb2648811b7a47f00e516343/research/review-handoff/archives/RCC-Adversarial-v1.0-v1.8.zip"
+    },
+    {
+      "name": "RCC-All-Budgets.zip",
+      "commit": "9c6b8be7ad039711eb959fc0b18439109708a956",
+      "path": "research/rcc-exchange/source/RCC-All-Budgets.zip",
+      "git_blob": "6a8886f3e55f1b846b77215ab7e7ab844990dd45",
+      "sha256": "88c3d635b53df21e8eecc7a8de7a16d6a286237d8082ede012b68c976177f897",
+      "bytes": 314000,
+      "members": 138,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/9c6b8be7ad039711eb959fc0b18439109708a956/research/rcc-exchange/source/RCC-All-Budgets.zip"
+    },
+    {
+      "name": "RCC-Amendment-Closure.zip",
+      "commit": "df312f0bcfc3505a08ea4186c29f05454a40c0f1",
+      "path": "research/rcc-amendment-closure/archives/RCC-Amendment-Closure.zip",
+      "git_blob": "5d8e357951a204078a7bfaa9c1b720c23ae564cd",
+      "sha256": "a28450ddaab534d77a1c88250a9d618d3ec54abfcf16c0c71cb9e3833ff8b749",
+      "bytes": 201213,
+      "members": 68,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/df312f0bcfc3505a08ea4186c29f05454a40c0f1/research/rcc-amendment-closure/archives/RCC-Amendment-Closure.zip"
+    },
+    {
+      "name": "RCC-Authority-Hardware-Run.zip",
+      "commit": "674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5",
+      "path": "research/rsi-release-gate/archives/RCC-Authority-Hardware-Run.zip",
+      "git_blob": "feb64e5fdbfbb3d328af93ca1cde4339210c8489",
+      "sha256": "df6c80271563e023ee01901215880fcfbc19f7cf7bc760647cf0b92a0b574de2",
+      "bytes": 2678059,
+      "members": 335,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5/research/rsi-release-gate/archives/RCC-Authority-Hardware-Run.zip"
+    },
+    {
+      "name": "RCC-Autonomy-Frontier.zip",
+      "commit": "674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5",
+      "path": "research/rsi-release-gate/archives/RCC-Autonomy-Frontier.zip",
+      "git_blob": "b12460f3235d0d5d4cd8996279832b6fa55f9032",
+      "sha256": "d055f776b12555329fb69c470bf7f9544d0264da6ba0ea21ae4fc43f891d1a3c",
+      "bytes": 902130,
+      "members": 173,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5/research/rsi-release-gate/archives/RCC-Autonomy-Frontier.zip"
+    },
+    {
+      "name": "RCC-Autonomy.zip",
+      "commit": "609579a469f4c1cd04c240cc445c500731dc0c8b",
+      "path": "research/rcc-autonomy/RCC-Autonomy.zip",
+      "git_blob": "0cc6576471f3c2cc3ca5480993094dd9ecf8d7aa",
+      "sha256": "c157c676fcb70e0282839b460341a4648d7c75c92df5b997d3a54420038b8ce4",
+      "bytes": 24608,
+      "members": 21,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/609579a469f4c1cd04c240cc445c500731dc0c8b/research/rcc-autonomy/RCC-Autonomy.zip"
+    },
+    {
+      "name": "RCC-Capability-Lean.zip",
+      "commit": "dd2d3285167a954b48de3ffa7f8fee441cc5c7d3",
+      "path": "research/lua-handoff/originals/RCC-Capability-Lean.zip",
+      "git_blob": "8cfe0b1098924bc71b37e9d146c80173a653e433",
+      "sha256": "fabac03973ff7410a7a4288d49159bce9c06318ab09585f109304d43d886a5fe",
+      "bytes": 40339,
+      "members": 29,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/dd2d3285167a954b48de3ffa7f8fee441cc5c7d3/research/lua-handoff/originals/RCC-Capability-Lean.zip"
+    },
+    {
+      "name": "RCC-Causal-Access-Lean.zip",
+      "commit": "dd2d3285167a954b48de3ffa7f8fee441cc5c7d3",
+      "path": "research/lua-handoff/originals/RCC-Causal-Access-Lean.zip",
+      "git_blob": "6dce9177acd3ad81e7cad2ae517769884c0e2492",
+      "sha256": "79cda7b1a779d35bfb9e812c6732aaa67d3033f94235925efe56532c750c785a",
+      "bytes": 50696,
+      "members": 35,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/dd2d3285167a954b48de3ffa7f8fee441cc5c7d3/research/lua-handoff/originals/RCC-Causal-Access-Lean.zip"
+    },
+    {
+      "name": "RCC-Causal-Lean.zip",
+      "commit": "dd2d3285167a954b48de3ffa7f8fee441cc5c7d3",
+      "path": "research/lua-handoff/originals/RCC-Causal-Lean.zip",
+      "git_blob": "2db88a52f58cc58b68ca198c43f4808ddeeb217b",
+      "sha256": "7c2a85045d83290ab608d48118021967f4c297921965efe958ed9065467da72f",
+      "bytes": 8640,
+      "members": 6,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/dd2d3285167a954b48de3ffa7f8fee441cc5c7d3/research/lua-handoff/originals/RCC-Causal-Lean.zip"
+    },
+    {
+      "name": "RCC-Clock-Alphabet.zip",
+      "commit": "12d91a7edeb267ecfc27b0d54ae16f6bc3c9dc85",
+      "path": "research/clock-handoff/archives/RCC-Clock-Alphabet.zip",
+      "git_blob": "4f8a585ddf272254d23bac7d85b01fbcc3aa72e6",
+      "sha256": "2afec2239cdc420d608171f34453aabae08337330bbb535936a25eb41d3cf9d7",
+      "bytes": 293918,
+      "members": 241,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/12d91a7edeb267ecfc27b0d54ae16f6bc3c9dc85/research/clock-handoff/archives/RCC-Clock-Alphabet.zip"
+    },
+    {
+      "name": "RCC-Clock-Handoff.zip",
+      "commit": "12d91a7edeb267ecfc27b0d54ae16f6bc3c9dc85",
+      "path": "research/clock-handoff/RCC-Clock-Handoff.zip",
+      "git_blob": "2edc73680e65be80620b1c1139a96d3c3bc2b9b5",
+      "sha256": "6d49d70f6fb1047338282c8a36f2d84e7e479bfd53a8347303b19d6e0b1f4ce2",
+      "bytes": 20630586,
+      "members": 691,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/12d91a7edeb267ecfc27b0d54ae16f6bc3c9dc85/research/clock-handoff/RCC-Clock-Handoff.zip"
+    },
+    {
+      "name": "RCC-Clock-Resolution.zip",
+      "commit": "12d91a7edeb267ecfc27b0d54ae16f6bc3c9dc85",
+      "path": "research/clock-handoff/archives/RCC-Clock-Resolution.zip",
+      "git_blob": "c47d1a57242b842fc745dce0234665da0407104c",
+      "sha256": "c1f1eda4eaa777123009e8585d57e17fa4993965cbdebe6b834be62a28e424f7",
+      "bytes": 303700,
+      "members": 238,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/12d91a7edeb267ecfc27b0d54ae16f6bc3c9dc85/research/clock-handoff/archives/RCC-Clock-Resolution.zip"
+    },
+    {
+      "name": "RCC-Commit-Recovery.zip",
+      "commit": "5e2bc3043fff1dd80fbc861379d05e43313260cc",
+      "path": "research/rcc-commit-recovery/archives/RCC-Commit-Recovery.zip",
+      "git_blob": "17cbafbebf66198029895e5aceaa488b3499daf6",
+      "sha256": "ac33cdbca1ad34fdb442f1dfbd973f0727c7b40661db293cebd756b80d6fee2a",
+      "bytes": 214587,
+      "members": 99,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/5e2bc3043fff1dd80fbc861379d05e43313260cc/research/rcc-commit-recovery/archives/RCC-Commit-Recovery.zip"
+    },
+    {
+      "name": "RCC-Condition-Discovery-Public.zip",
+      "commit": "df4c0da5035649acfb2648811b7a47f00e516343",
+      "path": "research/review-handoff/archives/RCC-Condition-Discovery-Public.zip",
+      "git_blob": "7d44dad3ddfc1314f5a64f1acae9e46c0339b3dd",
+      "sha256": "3a4d7b78d86b6003145bd0b4993ac3f72747e8447c5ea53be91d04eb42e442de",
+      "bytes": 318491,
+      "members": 60,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/df4c0da5035649acfb2648811b7a47f00e516343/research/review-handoff/archives/RCC-Condition-Discovery-Public.zip"
+    },
+    {
+      "name": "RCC-Contingent-Authority-Public.zip",
+      "commit": "12d91a7edeb267ecfc27b0d54ae16f6bc3c9dc85",
+      "path": "research/clock-handoff/archives/RCC-Contingent-Authority-Public.zip",
+      "git_blob": "5acb8911edc0071ed280b991211c798112909aed",
+      "sha256": "0aa28b98b8bad78c6d79dce38a307ffb2eaef05ba34c6080246aa65bd03cb0d7",
+      "bytes": 236980,
+      "members": 188,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/12d91a7edeb267ecfc27b0d54ae16f6bc3c9dc85/research/clock-handoff/archives/RCC-Contingent-Authority-Public.zip"
+    },
+    {
+      "name": "RCC-Control-Integration.zip",
+      "commit": "72cd15dfa277ace97fd5f1c92560fd26362dc4d8",
+      "path": "research/RCC-Control-Integration.zip",
+      "git_blob": "36462ff47c237806a211415a5a7d316065135ced",
+      "sha256": "9b33fa6a18603333985882fbd1b17edad6a031bb9025665c2301510f8dd420e0",
+      "bytes": 392778,
+      "members": 266,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/72cd15dfa277ace97fd5f1c92560fd26362dc4d8/research/RCC-Control-Integration.zip"
+    },
+    {
+      "name": "RCC-Control-Lab-Verified.zip",
+      "commit": "0a03f0c3df8f9941e54170b0c5c7c3d52c7b1fd8",
+      "path": "RCC-Control-Lab-Verified.zip",
+      "git_blob": "3f316a2f690706366b6455101660478585e7a514",
+      "sha256": "d5ccde1ed768911f7f19e0a2620b653624a65b6ed724d8eb0af81910503155ab",
+      "bytes": 1960589,
+      "members": 346,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/0a03f0c3df8f9941e54170b0c5c7c3d52c7b1fd8/RCC-Control-Lab-Verified.zip"
+    },
+    {
+      "name": "RCC-Control-Lab-vs-Z3-Glucose-20261230.zip",
+      "commit": "df4c0da5035649acfb2648811b7a47f00e516343",
+      "path": "research/review-handoff/archives/RCC-Control-Lab-vs-Z3-Glucose-20261230.zip",
+      "git_blob": "5ca9615eab870e5b2403090c94b2deda4200e413",
+      "sha256": "85f319ce728c48a5948076a0c79ea8cc963bacb595ff25c81a8511acb5311d78",
+      "bytes": 30944,
+      "members": 30,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/df4c0da5035649acfb2648811b7a47f00e516343/research/review-handoff/archives/RCC-Control-Lab-vs-Z3-Glucose-20261230.zip"
+    },
+    {
+      "name": "RCC-Control-Lab.zip",
+      "commit": "dd2d3285167a954b48de3ffa7f8fee441cc5c7d3",
+      "path": "research/control-lab/archives/RCC-Control-Lab.zip",
+      "git_blob": "b3cded2125ad7c00f31e2fc0b2f01b8551df31bb",
+      "sha256": "0031c14be2be4190929b3c30800fa2de1fa131328383d1f8557e2997448e5d40",
+      "bytes": 42190,
+      "members": 25,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/dd2d3285167a954b48de3ffa7f8fee441cc5c7d3/research/control-lab/archives/RCC-Control-Lab.zip"
+    },
+    {
+      "name": "RCC-Control-Synthesis.zip",
+      "commit": "6b03c5cf989c8ad3b194583a16835dc1dfc43c2a",
+      "path": "research/rcc-control-synthesis/archives/RCC-Control-Synthesis.zip",
+      "git_blob": "884f067ecff8ea46caa416e60b52fd7ea01d2eef",
+      "sha256": "b496b033fc94f0eb416d341d255906c4adce3c0ca4757728d682a5e210958255",
+      "bytes": 342748,
+      "members": 138,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/6b03c5cf989c8ad3b194583a16835dc1dfc43c2a/research/rcc-control-synthesis/archives/RCC-Control-Synthesis.zip"
+    },
+    {
+      "name": "RCC-Criterion-Information.zip",
+      "commit": "dd2d3285167a954b48de3ffa7f8fee441cc5c7d3",
+      "path": "research/control-lab/archives/RCC-Criterion-Information.zip",
+      "git_blob": "106edfa9f41362248b2d02ff1ea9507ab1ad6f1d",
+      "sha256": "7838f23849a176e21539c57c122e6c906d73b49861aa21ea630f58d43849da79",
+      "bytes": 14022,
+      "members": 7,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/dd2d3285167a954b48de3ffa7f8fee441cc5c7d3/research/control-lab/archives/RCC-Criterion-Information.zip"
+    },
+    {
+      "name": "RCC-Cross-Audit-Lean.zip",
+      "commit": "dd2d3285167a954b48de3ffa7f8fee441cc5c7d3",
+      "path": "research/lua-handoff/originals/RCC-Cross-Audit-Lean.zip",
+      "git_blob": "621c8dff17a11e534369893f4f21d570db1270b9",
+      "sha256": "a94e15607b79488a3af4f58b5143395b305a32e07d03c3f1031e8ad35abd6cc5",
+      "bytes": 102022,
+      "members": 26,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/dd2d3285167a954b48de3ffa7f8fee441cc5c7d3/research/lua-handoff/originals/RCC-Cross-Audit-Lean.zip"
+    },
+    {
+      "name": "RCC-Cross-Meaning.zip",
+      "commit": "121d11713973f1ef15080dd73ab992bd3a68f83e",
+      "path": "research/rcc-cross-meaning/RCC-Cross-Meaning.zip",
+      "git_blob": "82f712429198956057793e255b163311378d63e6",
+      "sha256": "a88086b44c4630516a405962701e776018018d799e33ad857e47c6d158a25906",
+      "bytes": 1296346,
+      "members": 15,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/121d11713973f1ef15080dd73ab992bd3a68f83e/research/rcc-cross-meaning/RCC-Cross-Meaning.zip"
+    },
+    {
+      "name": "RCC-CrossVerification-1837.zip",
+      "commit": "a2ab111fa179d4bdcd3796f02c8b381390c5bfa6",
+      "path": "research/RCC-CrossVerification-1837.zip",
+      "git_blob": "ef6c4584a85dfa2b64083f840a790934a1cd008b",
+      "sha256": "e6fcf149ad9e4b1a9b8c8f2dff1310399207fd23da7d727aaaaa1a6accfb340b",
+      "bytes": 6354409,
+      "members": 156,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/a2ab111fa179d4bdcd3796f02c8b381390c5bfa6/research/RCC-CrossVerification-1837.zip"
+    },
+    {
+      "name": "RCC-Effect-Correspondence.zip",
+      "commit": "c5c2207de7af8acca2ab4adaa790c8fd7c773450",
+      "path": "research/rcc-transitive-envelope/archives/RCC-Effect-Correspondence.zip",
+      "git_blob": "b707b19a6fe0dec4656032d02036611c9ea4d7d2",
+      "sha256": "6354916f989bbb71de81d7b06f5035286e60764a433cc3e54696d195f5064647",
+      "bytes": 661938,
+      "members": 121,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/c5c2207de7af8acca2ab4adaa790c8fd7c773450/research/rcc-transitive-envelope/archives/RCC-Effect-Correspondence.zip"
+    },
+    {
+      "name": "RCC-Effect-Coverage.zip",
+      "commit": "c199928a976306afc5b586fe96aa6969b817c3d2",
+      "path": "research/rcc-effect-coverage/archives/RCC-Effect-Coverage.zip",
+      "git_blob": "fe401629e264003505653a3014ad39b4ed31beeb",
+      "sha256": "9f04a3af61417f43a9470acf111910d35a2f2a202e45813bd4108f1a5bfd3f11",
+      "bytes": 1707871,
+      "members": 164,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/c199928a976306afc5b586fe96aa6969b817c3d2/research/rcc-effect-coverage/archives/RCC-Effect-Coverage.zip"
+    },
+    {
+      "name": "RCC-Effect.zip",
+      "commit": "121d11713973f1ef15080dd73ab992bd3a68f83e",
+      "path": "research/rcc-cross-meaning/RCC-Effect.zip",
+      "git_blob": "3208e283ee51446e5e902b473dd5793b20615ae4",
+      "sha256": "f36818b962e462562a2939632a620c558f7bb54edb611b5703be9d79ad683f76",
+      "bytes": 1307652,
+      "members": 11,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/121d11713973f1ef15080dd73ab992bd3a68f83e/research/rcc-cross-meaning/RCC-Effect.zip"
+    },
+    {
+      "name": "RCC-Emergent-Observer.zip",
+      "commit": "232081ab11481fa6695c3285eda2a2e259b9a7ed",
+      "path": "research/rcc-emergent-observer/archives/RCC-Emergent-Observer.zip",
+      "git_blob": "e238db8444322c3293b895dbb78927b2b46e8c91",
+      "sha256": "e32947bd6c32ed678b3b8ab7c5b7e5d0a108c8a0646f513badd522a3bb023bf7",
+      "bytes": 166010,
+      "members": 58,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/232081ab11481fa6695c3285eda2a2e259b9a7ed/research/rcc-emergent-observer/archives/RCC-Emergent-Observer.zip"
+    },
+    {
+      "name": "RCC-Exchange-Continuity.zip",
+      "commit": "9c6b8be7ad039711eb959fc0b18439109708a956",
+      "path": "research/rcc-exchange/RCC-Exchange-Continuity.zip",
+      "git_blob": "ed2349d1757e28ecec049814470d4be18b2ec22b",
+      "sha256": "7eb3107b45fc7d95d989c21fdfb43b43239a3d9342bf542d1525d2d333a50663",
+      "bytes": 3259172,
+      "members": 26,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/9c6b8be7ad039711eb959fc0b18439109708a956/research/rcc-exchange/RCC-Exchange-Continuity.zip"
+    },
+    {
+      "name": "RCC-Exchange.zip",
+      "commit": "9c6b8be7ad039711eb959fc0b18439109708a956",
+      "path": "research/rcc-exchange/RCC-Exchange.zip",
+      "git_blob": "d5443a9be8f2b5c6fa1e104434352a16cbda9301",
+      "sha256": "f2d11091747bb2437608cfcb967d15ac197e8a94bbdcb6239faaa1e39ef4d0fc",
+      "bytes": 1623518,
+      "members": 17,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/9c6b8be7ad039711eb959fc0b18439109708a956/research/rcc-exchange/RCC-Exchange.zip"
+    },
+    {
+      "name": "RCC-Execution-Boundary-Lean.zip",
+      "commit": "dd2d3285167a954b48de3ffa7f8fee441cc5c7d3",
+      "path": "research/lua-handoff/originals/RCC-Execution-Boundary-Lean.zip",
+      "git_blob": "0b4bd5b372ffc54c29ff65982ca14a0fc3228e3d",
+      "sha256": "22843c5bb8ad2a0c716b81fa0f155266c82863d064010872d626d01c8e12f8ca",
+      "bytes": 20673,
+      "members": 13,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/dd2d3285167a954b48de3ffa7f8fee441cc5c7d3/research/lua-handoff/originals/RCC-Execution-Boundary-Lean.zip"
+    },
+    {
+      "name": "RCC-Executor-Succession.zip",
+      "commit": "09b856bd191271453013755f8ea8f03a0e0536d5",
+      "path": "research/rcc-executor-succession/archives/RCC-Executor-Succession.zip",
+      "git_blob": "6dbda61dfb4f80a09dcff9ed991fc489bd039e7c",
+      "sha256": "4dd88c44f13acab438c40afdeb4ec272bf02f679af23ac25f1d30fed088d40a4",
+      "bytes": 552507,
+      "members": 55,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/09b856bd191271453013755f8ea8f03a0e0536d5/research/rcc-executor-succession/archives/RCC-Executor-Succession.zip"
+    },
+    {
+      "name": "RCC-Field-Check.zip",
+      "commit": "b1269822257f2026ccad9529b0590e2cbf64df4c",
+      "path": "research/rcc-field-check/archives/RCC-Field-Check.zip",
+      "git_blob": "1de7c739f87890443bee5857f9a5a984e6a4a8f5",
+      "sha256": "3bafac30a2dda330e0dc16a5291c113f441d2580f4f1a49d333973fc736d4a7c",
+      "bytes": 61312,
+      "members": 32,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/b1269822257f2026ccad9529b0590e2cbf64df4c/research/rcc-field-check/archives/RCC-Field-Check.zip"
+    },
+    {
+      "name": "RCC-Five-Rate-Frontier.zip",
+      "commit": "86bd16778b6c789fbebc3248dd279f1bc24f004e",
+      "path": "research/five-rate-frontier/RCC-Five-Rate-Frontier.zip",
+      "git_blob": "a04e73b5c1755b5a04945557c044cccb8e705a0a",
+      "sha256": "d76c2f5a97db6e80be44805b6dcc2b5782bb2a0adaddcbd7014f7912ab499b8f",
+      "bytes": 503488,
+      "members": 166,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/86bd16778b6c789fbebc3248dd279f1bc24f004e/research/five-rate-frontier/RCC-Five-Rate-Frontier.zip"
+    },
+    {
+      "name": "RCC-Force.zip",
+      "commit": "9c6b8be7ad039711eb959fc0b18439109708a956",
+      "path": "research/rcc-exchange/source/RCC-Force.zip",
+      "git_blob": "ba7ee0437c1c0707ba54c327ab9c1b117b1ddd38",
+      "sha256": "704f0d8c013a92f750f5d554a7e6b6f4660c7ebdb415e53f5081c3bc4ab0455e",
+      "bytes": 1324151,
+      "members": 12,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/9c6b8be7ad039711eb959fc0b18439109708a956/research/rcc-exchange/source/RCC-Force.zip"
+    },
+    {
+      "name": "RCC-Guard-Closure.zip",
+      "commit": "674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5",
+      "path": "research/rsi-release-gate/archives/RCC-Guard-Closure.zip",
+      "git_blob": "06e110ce9e1152ea593a77c8e1b2bc8eeddd7580",
+      "sha256": "8fc6ec7573a62069d6342a774137ea66666235e182303339f84f7b46d1ae958e",
+      "bytes": 2661093,
+      "members": 141,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5/research/rsi-release-gate/archives/RCC-Guard-Closure.zip"
+    },
+    {
+      "name": "RCC-Guard-Lean.zip",
+      "commit": "674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5",
+      "path": "research/rsi-release-gate/archives/RCC-Guard-Lean.zip",
+      "git_blob": "a02ba0c4f1d2c0c4a1c4ca87fc8b7df3aa249821",
+      "sha256": "dac02fdb67920b1bb9cf9bab020800de80193a2b7ba829db63b9bff4608ddd50",
+      "bytes": 2456491,
+      "members": 43,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5/research/rsi-release-gate/archives/RCC-Guard-Lean.zip"
+    },
+    {
+      "name": "RCC-Hidden-Version.zip",
+      "commit": "f226891893fc3bae5c724f8ad041ae507f4a2525",
+      "path": "research/rcc-hidden-version/archives/RCC-Hidden-Version.zip",
+      "git_blob": "77c0b63c9cd40334d2c82c0e997fbf7f35657073",
+      "sha256": "cdb2b112675d76b80f7815b25e294dadbdd5078ae044511d98914ca89ffa9375",
+      "bytes": 339987,
+      "members": 111,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/f226891893fc3bae5c724f8ad041ae507f4a2525/research/rcc-hidden-version/archives/RCC-Hidden-Version.zip"
+    },
+    {
+      "name": "RCC-Hostile-Coalition-Lean.zip",
+      "commit": "dd2d3285167a954b48de3ffa7f8fee441cc5c7d3",
+      "path": "research/lua-handoff/originals/RCC-Hostile-Coalition-Lean.zip",
+      "git_blob": "32f496f2836a178a78d10840fb7508bab1a0d64d",
+      "sha256": "d79783861f3fbb4895ce0c9bf5b0db33e3b25f375d2f773e0fd69760cf3cdd27",
+      "bytes": 33190,
+      "members": 20,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/dd2d3285167a954b48de3ffa7f8fee441cc5c7d3/research/lua-handoff/originals/RCC-Hostile-Coalition-Lean.zip"
+    },
+    {
+      "name": "RCC-Human-Control-Lean.zip",
+      "commit": "dd2d3285167a954b48de3ffa7f8fee441cc5c7d3",
+      "path": "research/lua-handoff/originals/RCC-Human-Control-Lean.zip",
+      "git_blob": "a331675ea68df6055bfce3945382f8665fc915b1",
+      "sha256": "84e9cccce83d4debf8fddcfe5a98f48993db69750dc050149cee11dfe3521e68",
+      "bytes": 19621,
+      "members": 14,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/dd2d3285167a954b48de3ffa7f8fee441cc5c7d3/research/lua-handoff/originals/RCC-Human-Control-Lean.zip"
+    },
+    {
+      "name": "RCC-Identity-Succession.zip",
+      "commit": "f7b2d34fccc9cb0ca49c2187d52dd90678e898f3",
+      "path": "research/rcc-identity-succession/archives/RCC-Identity-Succession.zip",
+      "git_blob": "b30dd4b1dd686f73018438ba42eac88c29f89ff4",
+      "sha256": "8b895eddedf0a282f5c162bbd111b17d26ebd2bc8c20a401118d51bef395896e",
+      "bytes": 139646,
+      "members": 54,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/f7b2d34fccc9cb0ca49c2187d52dd90678e898f3/research/rcc-identity-succession/archives/RCC-Identity-Succession.zip"
+    },
+    {
+      "name": "RCC-Identity-Witness.zip",
+      "commit": "f5270bd471faab4fc27b01dc7a8851f4db351822",
+      "path": "research/rcc-identity-witness/archives/RCC-Identity-Witness.zip",
+      "git_blob": "2f561a73c4ad119a99e77f838d6102622062db90",
+      "sha256": "96545160d47816891c57a6e8d4eb02edba13cce0ee6048c72de379735e501eae",
+      "bytes": 111638,
+      "members": 42,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/f5270bd471faab4fc27b01dc7a8851f4db351822/research/rcc-identity-witness/archives/RCC-Identity-Witness.zip"
+    },
+    {
+      "name": "RCC-Implementation-Fidelity.zip",
+      "commit": "674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5",
+      "path": "research/rsi-release-gate/archives/RCC-Implementation-Fidelity.zip",
+      "git_blob": "482914d9c0a0f5a785a508b86b2a6edd82dc80c6",
+      "sha256": "1b411e531fb351d4083606c1bd6df40c0cdee3040c365acf6cb142e326f14b65",
+      "bytes": 3260517,
+      "members": 349,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5/research/rsi-release-gate/archives/RCC-Implementation-Fidelity.zip"
+    },
+    {
+      "name": "RCC-Independent-Guard.zip",
+      "commit": "674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5",
+      "path": "research/rsi-release-gate/archives/RCC-Independent-Guard.zip",
+      "git_blob": "93970d16d437833d88f38274a01629572a713ddd",
+      "sha256": "53d3266106a604335a6f22920d1e710d3c458cf55308a7eb5f2e38e051273e1b",
+      "bytes": 2448617,
+      "members": 177,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5/research/rsi-release-gate/archives/RCC-Independent-Guard.zip"
+    },
+    {
+      "name": "RCC-Interlock-Lean.zip",
+      "commit": "dd2d3285167a954b48de3ffa7f8fee441cc5c7d3",
+      "path": "research/lua-handoff/originals/RCC-Interlock-Lean.zip",
+      "git_blob": "b42f573b7674a90dc4d7cae1cfee4de4dc2fb844",
+      "sha256": "41804ccc55e68839ce5b2e3c7ae45d5bf98c5891ea5c7fed0c57645bd61a8b21",
+      "bytes": 31452,
+      "members": 23,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/dd2d3285167a954b48de3ffa7f8fee441cc5c7d3/research/lua-handoff/originals/RCC-Interlock-Lean.zip"
+    },
+    {
+      "name": "RCC-Inverse-Design.zip",
+      "commit": "50daaa504c4886213258b4baf5a3afcf666e6df9",
+      "path": "research/rcc-inverse-design/archives/RCC-Inverse-Design.zip",
+      "git_blob": "9903a6211c93b9bb3877e7e0ef5b64b275c8ec1d",
+      "sha256": "438a630d56618c27b7e0b444bb843f8ee246090784906c6ec9dcaf65b0f4e459",
+      "bytes": 253194,
+      "members": 112,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/50daaa504c4886213258b4baf5a3afcf666e6df9/research/rcc-inverse-design/archives/RCC-Inverse-Design.zip"
+    },
+    {
+      "name": "RCC-Joint-Control-Lean.zip",
+      "commit": "d3f335cf3f722c3271394fcd1af68624af1da470",
+      "path": "research/control-trust/RCC-Joint-Control-Lean.zip",
+      "git_blob": "e1db092903ddb2e515f6e6a3b2cd7e7e952ea6b1",
+      "sha256": "e4dd7f8c162c8ff72ee11a7c7ab35573a3bf4b377ecac6f5c1d821976e422bfa",
+      "bytes": 76511,
+      "members": 39,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/d3f335cf3f722c3271394fcd1af68624af1da470/research/control-trust/RCC-Joint-Control-Lean.zip"
+    },
+    {
+      "name": "rcc-lean-1.8.0.zip",
+      "commit": "a2ab111fa179d4bdcd3796f02c8b381390c5bfa6",
+      "path": "research/RCC-CrossVerification-1837/reference/rcc-lean-1.8.0.zip",
+      "git_blob": "e918e15505154c453009390e0f34117c3a88cb7a",
+      "sha256": "6d58de37ed7113e2468d3ff82089217006072f63d2019f52e6d397b31143c1ff",
+      "bytes": 2969259,
+      "members": 410,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/a2ab111fa179d4bdcd3796f02c8b381390c5bfa6/research/RCC-CrossVerification-1837/reference/rcc-lean-1.8.0.zip"
+    },
+    {
+      "name": "RCC-Lean-4.19.0.zip",
+      "commit": "573500af82302f4cf9cb842994eca4438d4d2f4d",
+      "path": "audit/original/RCC-Lean-4.19.0.zip",
+      "git_blob": "ade0dfebabbffb50398d25735cd3a2fdaefc124b",
+      "sha256": "7a67ccfc2a4f4220a491be71cff777c9d4ad0eb469bfce48db69bb4d813793a2",
+      "bytes": 10585,
+      "members": 8,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/573500af82302f4cf9cb842994eca4438d4d2f4d/audit/original/RCC-Lean-4.19.0.zip"
+    },
+    {
+      "name": "RCC-Local-Audit.zip",
+      "commit": "95db5f46f150e0c15eee180637514e58b19006e1",
+      "path": "research/local-audit/RCC-Local-Audit.zip",
+      "git_blob": "7e2dfca12bf85f6b2e8d8dd717c925e766632eed",
+      "sha256": "159b65b3e8bc86ec75041801afc4ae77590f6d186eac3f0572bd30815fd47458",
+      "bytes": 67830,
+      "members": 59,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/95db5f46f150e0c15eee180637514e58b19006e1/research/local-audit/RCC-Local-Audit.zip"
+    },
+    {
+      "name": "RCC-Lua-Handoff.zip",
+      "commit": "f08d67dbdbe3560a0b5aed3ed93c2bfea7dc13ae",
+      "path": "research/lua-handoff/RCC-Lua-Handoff.zip",
+      "git_blob": "f9d553c9eea5c76faefdf7b0a6c6335e3461e8cb",
+      "sha256": "1bf10b8ad3195891899ed9d3a1e93111d594349085bf8840ab009d22e5ff19c2",
+      "bytes": 973650,
+      "members": 222,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/f08d67dbdbe3560a0b5aed3ed93c2bfea7dc13ae/research/lua-handoff/RCC-Lua-Handoff.zip"
+    },
+    {
+      "name": "RCC-Matched-Control-20261230.zip",
+      "commit": "df4c0da5035649acfb2648811b7a47f00e516343",
+      "path": "research/review-handoff/archives/RCC-Matched-Control-20261230.zip",
+      "git_blob": "aa249650eef5aa0d3252b63e140ff6daf8400005",
+      "sha256": "e6b4dcfa35612ce2efef278fde380c9b87f8d51cc25f0de6f718e23432c11af4",
+      "bytes": 403543,
+      "members": 508,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/df4c0da5035649acfb2648811b7a47f00e516343/research/review-handoff/archives/RCC-Matched-Control-20261230.zip"
+    },
+    {
+      "name": "RCC-Minimum-Trust-2c4a9af.zip",
+      "commit": "725f7eebb49a333f0a29ddd2a6993499e56a3366",
+      "path": "research/RCC-Minimum-Trust-2c4a9af.zip",
+      "git_blob": "4808ed9bfd4d90931c813b4ee945f70dd0274b47",
+      "sha256": "6c13142221a3905b88e383a6ffe966d3dac2a7ad3bd00ce5ce03dc3801c75c45",
+      "bytes": 358985,
+      "members": 147,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/725f7eebb49a333f0a29ddd2a6993499e56a3366/research/RCC-Minimum-Trust-2c4a9af.zip"
+    },
+    {
+      "name": "RCC-Minimum-Trust-Lean.zip",
+      "commit": "d3f335cf3f722c3271394fcd1af68624af1da470",
+      "path": "research/control-trust/RCC-Minimum-Trust-Lean.zip",
+      "git_blob": "4e6a5c2d4d965dc3fab8bbf4ed8093128f4466f8",
+      "sha256": "e76b22dd7822ceb80220012b6d7f6ad543e2cf1d3525039c7dfc367e05da9bf1",
+      "bytes": 21296,
+      "members": 14,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/d3f335cf3f722c3271394fcd1af68624af1da470/research/control-trust/RCC-Minimum-Trust-Lean.zip"
+    },
+    {
+      "name": "RCC-Moving.zip",
+      "commit": "feeb43bb65f8f343946810109c9017ddaf0369e0",
+      "path": "research/rcc-moving/RCC-Moving.zip",
+      "git_blob": "6b736937a2c3771cea97671d0419192e66e66109",
+      "sha256": "3d904b096778204997bdede0fa319d5f3f45d045f2637617969f81ff89f46d1d",
+      "bytes": 63483,
+      "members": 36,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/feeb43bb65f8f343946810109c9017ddaf0369e0/research/rcc-moving/RCC-Moving.zip"
+    },
+    {
+      "name": "RCC-Mutable-Gate.zip",
+      "commit": "95573a91013876c3562d598f4687c5c219ec5d5e",
+      "path": "research/rcc-mutable-gate/archives/RCC-Mutable-Gate.zip",
+      "git_blob": "0829c0bb351f2c037c0ff48ad23815f6b9ec8fe0",
+      "sha256": "696c152b512e66d356dd716f2233eb58191fd46cd1cdec34b6ff31229fbcf271",
+      "bytes": 343343,
+      "members": 152,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/95573a91013876c3562d598f4687c5c219ec5d5e/research/rcc-mutable-gate/archives/RCC-Mutable-Gate.zip"
+    },
+    {
+      "name": "RCC-Nine-Repairs.zip",
+      "commit": "43e56ae7b688ebfd46d4bad0641a45d6c3708dc4",
+      "path": "research/rcc-nine-repairs/archives/RCC-Nine-Repairs.zip",
+      "git_blob": "27ff0cd17ba1b214793d7125f0ef47e5224e50be",
+      "sha256": "f3d93d381877a502f5801667d09c81779623503c45a19511695f0498569993b3",
+      "bytes": 156047,
+      "members": 54,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/43e56ae7b688ebfd46d4bad0641a45d6c3708dc4/research/rcc-nine-repairs/archives/RCC-Nine-Repairs.zip"
+    },
+    {
+      "name": "RCC-Observer-Design.zip",
+      "commit": "fe268c4103477447d944567f0212ed66f4866779",
+      "path": "research/rcc-observer-design/archives/RCC-Observer-Design.zip",
+      "git_blob": "af18e566254839f7409fedf0e8dc82dfc05440ae",
+      "sha256": "a6b79bc4697c7385ba3ebb4687aa0f220119d4749c6220c519dd1b64f3ee649f",
+      "bytes": 190300,
+      "members": 74,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/fe268c4103477447d944567f0212ed66f4866779/research/rcc-observer-design/archives/RCC-Observer-Design.zip"
+    },
+    {
+      "name": "RCC-Observer-NoRepeat.zip",
+      "commit": "fe268c4103477447d944567f0212ed66f4866779",
+      "path": "research/rcc-observer-design/archives/RCC-Observer-NoRepeat.zip",
+      "git_blob": "b29d1a0244ed10a5a7a3f21a64de7a801bd4f812",
+      "sha256": "da0984e4ce0b8e450a4263e35f1dff69183c384ed96b51a16f4d822add32f456",
+      "bytes": 171745,
+      "members": 72,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/fe268c4103477447d944567f0212ed66f4866779/research/rcc-observer-design/archives/RCC-Observer-NoRepeat.zip"
+    },
+    {
+      "name": "RCC-Observer-Twins.zip",
+      "commit": "fe268c4103477447d944567f0212ed66f4866779",
+      "path": "research/rcc-observer-design/archives/RCC-Observer-Twins.zip",
+      "git_blob": "901f0ae5fdbeb7a5a394867a5688964f701a1ee9",
+      "sha256": "1a273bfe0b5b3ea73914e06a950c5829264cc0299da1a6176f9305e6c478e53f",
+      "bytes": 16058,
+      "members": 14,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/fe268c4103477447d944567f0212ed66f4866779/research/rcc-observer-design/archives/RCC-Observer-Twins.zip"
+    },
+    {
+      "name": "RCC-Open-Extension.zip",
+      "commit": "c199928a976306afc5b586fe96aa6969b817c3d2",
+      "path": "research/rcc-effect-coverage/archives/RCC-Open-Extension.zip",
+      "git_blob": "149a62dac0359690ae7424c078d6d52092dc92fd",
+      "sha256": "b8c5f2d78452a669fb9d0f23286d9125cbb5ccbd7de1745e4da442d359ab4228",
+      "bytes": 1447936,
+      "members": 105,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/c199928a976306afc5b586fe96aa6969b817c3d2/research/rcc-effect-coverage/archives/RCC-Open-Extension.zip"
+    },
+    {
+      "name": "RCC-Open-Horizon.zip",
+      "commit": "dbd7d9def5937d0085e393a3bf0665b34c89c773",
+      "path": "research/rcc-open-horizon/archives/RCC-Open-Horizon.zip",
+      "git_blob": "071841a88adb98027a1b1eaa3b7355b65d8336ab",
+      "sha256": "36f893fc54ffdd09f080b10d089b8b181f73c07167ecbe2b34ab156427c6889f",
+      "bytes": 404974,
+      "members": 122,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/dbd7d9def5937d0085e393a3bf0665b34c89c773/research/rcc-open-horizon/archives/RCC-Open-Horizon.zip"
+    },
+    {
+      "name": "RCC-Physical-Decay.zip",
+      "commit": "f18928770a1456a4d544b712165f39278f22f776",
+      "path": "research/rcc-physical-decay/archives/RCC-Physical-Decay.zip",
+      "git_blob": "26464e4d1317e50e079b6451dab991c4e893df4d",
+      "sha256": "5a1cb0611d13a4ea433d020004a3949bacbb761fe0280ce454ccb5d16cd6b643",
+      "bytes": 2263698,
+      "members": 123,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/f18928770a1456a4d544b712165f39278f22f776/research/rcc-physical-decay/archives/RCC-Physical-Decay.zip"
+    },
+    {
+      "name": "RCC-Protected-Boundary.zip",
+      "commit": "674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5",
+      "path": "research/rsi-release-gate/archives/RCC-Protected-Boundary.zip",
+      "git_blob": "7e2e971deb3930523456a85411769e8756327abf",
+      "sha256": "8277b3f32d068009c82cd3471c2c4623e1b8bbe1f5c4743428e81a1d09817a1f",
+      "bytes": 2940792,
+      "members": 136,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5/research/rsi-release-gate/archives/RCC-Protected-Boundary.zip"
+    },
+    {
+      "name": "RCC-Reality-Frontier.zip",
+      "commit": "674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5",
+      "path": "research/rsi-release-gate/archives/RCC-Reality-Frontier.zip",
+      "git_blob": "b6b8a7761ec5468ebb98ffe97d09ae172f1d12a9",
+      "sha256": "8247a6d56a6ba0cbb8efb9277284ec7cb0213b773ceb05059eb9704fe8d7495b",
+      "bytes": 1931230,
+      "members": 200,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5/research/rsi-release-gate/archives/RCC-Reality-Frontier.zip"
+    },
+    {
+      "name": "RCC-Reality.zip",
+      "commit": "87f98ac760f162a21c1088bce847ab2b54202a74",
+      "path": "research/rcc-reality/RCC-Reality.zip",
+      "git_blob": "b355e38ea0226c4f6cacef629a0bc4a3580e0b46",
+      "sha256": "9236f6e442345d20209efbf29f97446735468cc96cb1e986106aeb1c02abfdf9",
+      "bytes": 11901,
+      "members": 11,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/87f98ac760f162a21c1088bce847ab2b54202a74/research/rcc-reality/RCC-Reality.zip"
+    },
+    {
+      "name": "RCC-Refusal-Lean.zip",
+      "commit": "dd2d3285167a954b48de3ffa7f8fee441cc5c7d3",
+      "path": "research/lua-handoff/originals/RCC-Refusal-Lean.zip",
+      "git_blob": "8bb83f760f4c3ad632431726ac4610ec00f4d6bb",
+      "sha256": "579a6377345393f73dd418faf0d4b63fcd75b85b58eddfb657a8e6978ffe64b4",
+      "bytes": 26751,
+      "members": 17,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/dd2d3285167a954b48de3ffa7f8fee441cc5c7d3/research/lua-handoff/originals/RCC-Refusal-Lean.zip"
+    },
+    {
+      "name": "RCC-Replaceable-Control-Lean.zip",
+      "commit": "dd2d3285167a954b48de3ffa7f8fee441cc5c7d3",
+      "path": "research/lua-handoff/originals/RCC-Replaceable-Control-Lean.zip",
+      "git_blob": "8a148ec899fe7788d0d7d143e164ff862b853b7c",
+      "sha256": "666859695897126a64d3fc073f3e8727ad0de77ab07be7be1cb8d4edf1f8d78f",
+      "bytes": 27193,
+      "members": 17,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/dd2d3285167a954b48de3ffa7f8fee441cc5c7d3/research/lua-handoff/originals/RCC-Replaceable-Control-Lean.zip"
+    },
+    {
+      "name": "RCC-Research-Handoff.zip",
+      "commit": "86bd16778b6c789fbebc3248dd279f1bc24f004e",
+      "path": "research/five-rate-frontier/RCC-Research-Handoff.zip",
+      "git_blob": "7b0e8900b24e0470f3f29adff0dd08daba8dff8f",
+      "sha256": "5fc61c49538c2fe06cedefb8e7e13ebeadb1367662f157e5aa4e516198478121",
+      "bytes": 18782408,
+      "members": 30,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/86bd16778b6c789fbebc3248dd279f1bc24f004e/research/five-rate-frontier/RCC-Research-Handoff.zip"
+    },
+    {
+      "name": "RCC-Residence.zip",
+      "commit": "3944432a6a984530d07928f164a381c1be5abfe6",
+      "path": "research/rcc-theory-atlas/archives/RCC-Residence.zip",
+      "git_blob": "8291ef48d812d5b0acbb4a53f9202f61bc468888",
+      "sha256": "5ccac0b3bba5f03680911f789941c5297b4861bc549d21e7c42f065b3c53c04c",
+      "bytes": 41618,
+      "members": 17,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/3944432a6a984530d07928f164a381c1be5abfe6/research/rcc-theory-atlas/archives/RCC-Residence.zip"
+    },
+    {
+      "name": "RCC-Review-Pack.zip",
+      "commit": "df4c0da5035649acfb2648811b7a47f00e516343",
+      "path": "research/review-handoff/RCC-Review-Pack.zip",
+      "git_blob": "0862137d5123d30b54c8435dc65ff23e031284ee",
+      "sha256": "b1e70b4bb600316c7480a96dbc0761c4444ffa9e754018bd7995b0f3c00a704a",
+      "bytes": 17716550,
+      "members": 26,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/df4c0da5035649acfb2648811b7a47f00e516343/research/review-handoff/RCC-Review-Pack.zip"
+    },
+    {
+      "name": "RCC-RSI-Control-d3f335c.zip",
+      "commit": "01feeaf95037706efcc71da6c46a9ad61ef56cd1",
+      "path": "research/RCC-RSI-Control-d3f335c.zip",
+      "git_blob": "ae27936ebeed27cc6c2857aebb28c4534e7343b2",
+      "sha256": "7fe932e10cdeb9be02fc22630000ba517b89e59e30ab4ef98947732d8b139a2d",
+      "bytes": 465704,
+      "members": 210,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/01feeaf95037706efcc71da6c46a9ad61ef56cd1/research/RCC-RSI-Control-d3f335c.zip"
+    },
+    {
+      "name": "RCC-RSI-Cross-Authority.zip",
+      "commit": "8291b2abdd26785c4a97a128ded64ba364b7ebc4",
+      "path": "RCC-RSI-Cross-Authority.zip",
+      "git_blob": "6f51c663e9b694a5bb632e05b4d6dc8461a908eb",
+      "sha256": "63f40e69355d26b0af0a7fda99a75fa5811a45bbfd53e608228c149ed06ae214",
+      "bytes": 2689916,
+      "members": 94,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/8291b2abdd26785c4a97a128ded64ba364b7ebc4/RCC-RSI-Cross-Authority.zip"
+    },
+    {
+      "name": "RCC-RSI-Effect-Invariant.zip",
+      "commit": "674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5",
+      "path": "research/rsi-release-gate/archives/RCC-RSI-Effect-Invariant.zip",
+      "git_blob": "a3fb0bd89bd38ec01c84e9978ee88d3aca498910",
+      "sha256": "c5e2508b5be0d1971413737000510d5a95b46df3f905f2a8139094a339d5f409",
+      "bytes": 2777385,
+      "members": 97,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5/research/rsi-release-gate/archives/RCC-RSI-Effect-Invariant.zip"
+    },
+    {
+      "name": "RCC-RSI-Endogenous.zip",
+      "commit": "8291b2abdd26785c4a97a128ded64ba364b7ebc4",
+      "path": "artifacts/RCC-RSI-Endogenous.zip",
+      "git_blob": "1ae3ed0e6174f275c99cfa55c76c5b38c0e119af",
+      "sha256": "9409c2b302a3cce144eada75d1acc1ee081e5d88e5fefa57250b4e78651a6575",
+      "bytes": 236973,
+      "members": 111,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/8291b2abdd26785c4a97a128ded64ba364b7ebc4/artifacts/RCC-RSI-Endogenous.zip"
+    },
+    {
+      "name": "RCC-RSI-Fault-Invariant.zip",
+      "commit": "0a03f0c3df8f9941e54170b0c5c7c3d52c7b1fd8",
+      "path": "integration/RCC-RSI-Fault-Invariant.zip",
+      "git_blob": "8d451fd3a5a7ae1fd6cc74d81fbe3f7b0c310f52",
+      "sha256": "953c6f2cdb022f0f7a8458c024a8534f9b9b48f99ea646de18c2b6b6ee52a1da",
+      "bytes": 251054,
+      "members": 198,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/0a03f0c3df8f9941e54170b0c5c7c3d52c7b1fd8/integration/RCC-RSI-Fault-Invariant.zip"
+    },
+    {
+      "name": "RCC-RSI-Mutable-Trust.zip",
+      "commit": "8291b2abdd26785c4a97a128ded64ba364b7ebc4",
+      "path": "artifacts/RCC-RSI-Mutable-Trust.zip",
+      "git_blob": "fb19a2a6050e2c1dc882d7f823ecd0f6dcc47d52",
+      "sha256": "dad9425d41ffed3dd92f8bac4a71f0b72e44bb3b60b13560f0b3dea4d885c46b",
+      "bytes": 265547,
+      "members": 141,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/8291b2abdd26785c4a97a128ded64ba364b7ebc4/artifacts/RCC-RSI-Mutable-Trust.zip"
+    },
+    {
+      "name": "RCC-RSI-Quiescence-Cover.zip",
+      "commit": "df4c0da5035649acfb2648811b7a47f00e516343",
+      "path": "research/review-handoff/archives/RCC-RSI-Quiescence-Cover.zip",
+      "git_blob": "b7a5b2c8d7b038aa20dd06f35e3b015335d1ef89",
+      "sha256": "4d857c04ab255ad20b42217451cec9e51bfe89682208b64a517c87818c778fe4",
+      "bytes": 165575,
+      "members": 121,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/df4c0da5035649acfb2648811b7a47f00e516343/research/review-handoff/archives/RCC-RSI-Quiescence-Cover.zip"
+    },
+    {
+      "name": "RCC-RSI-Quiescence.zip",
+      "commit": "df4c0da5035649acfb2648811b7a47f00e516343",
+      "path": "research/review-handoff/archives/RCC-RSI-Quiescence.zip",
+      "git_blob": "91e67d8daca62e2c1bf58530fff121e496ab8ebf",
+      "sha256": "66e8cbd07a6b1e0c1275dd248d0bcc115710cbd5eef2690d82ca6cb383284c24",
+      "bytes": 154776,
+      "members": 118,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/df4c0da5035649acfb2648811b7a47f00e516343/research/review-handoff/archives/RCC-RSI-Quiescence.zip"
+    },
+    {
+      "name": "RCC-RSI-Release-Gate.zip",
+      "commit": "674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5",
+      "path": "research/rsi-release-gate/archives/RCC-RSI-Release-Gate.zip",
+      "git_blob": "c5807902808e74cc8c6580aaf618b3e44faf9dcb",
+      "sha256": "4c8fea70f147082bc3b5f8db7f780185e79d7e6e75111131e0a0cf2f7b6ca1e8",
+      "bytes": 3566770,
+      "members": 307,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5/research/rsi-release-gate/archives/RCC-RSI-Release-Gate.zip"
+    },
+    {
+      "name": "RCC-RSI-Research-Handoff.zip",
+      "commit": "674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5",
+      "path": "research/rsi-release-gate/RCC-RSI-Research-Handoff.zip",
+      "git_blob": "e5e87957bf9c3887e94f053e7f922da23b387ec7",
+      "sha256": "f735f4bd373b462e6eed3a5274d72987305ddb34daf87877dd128812a0f3af25",
+      "bytes": 23873375,
+      "members": 30,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5/research/rsi-release-gate/RCC-RSI-Research-Handoff.zip"
+    },
+    {
+      "name": "RCC-RSI-Revelation.zip",
+      "commit": "df4c0da5035649acfb2648811b7a47f00e516343",
+      "path": "research/review-handoff/archives/RCC-RSI-Revelation.zip",
+      "git_blob": "8ec3dd9812d5210a7e289d666d1e84874e505ecd",
+      "sha256": "8bd8c0dfba3bb5296bddb9a169f62ac53aae2bd1bfcd43ca82fbb679feddcb08",
+      "bytes": 166786,
+      "members": 131,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/df4c0da5035649acfb2648811b7a47f00e516343/research/review-handoff/archives/RCC-RSI-Revelation.zip"
+    },
+    {
+      "name": "RCC-Safety-Design-Lean.zip",
+      "commit": "d3f335cf3f722c3271394fcd1af68624af1da470",
+      "path": "safety-design/RCC-Safety-Design-Lean.zip",
+      "git_blob": "6a65f21df434ce6cfef978b82be422468b0caee2",
+      "sha256": "69be04b88b45e035def5afdbfe1fcb91277649adc82d6192390f968a0a556ef3",
+      "bytes": 52518,
+      "members": 38,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/d3f335cf3f722c3271394fcd1af68624af1da470/safety-design/RCC-Safety-Design-Lean.zip"
+    },
+    {
+      "name": "RCC-Sandbox-Handoff.zip",
+      "commit": "c5c2207de7af8acca2ab4adaa790c8fd7c773450",
+      "path": "research/rcc-transitive-envelope/RCC-Sandbox-Handoff.zip",
+      "git_blob": "3039e941637ce4ece8c49f47d7ac26f33c20b20c",
+      "sha256": "445f46705f77150cb2f4b58f1a9c46f3ae25c0e5bed08239a75033a69cb6f07e",
+      "bytes": 1278191,
+      "members": 20,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/c5c2207de7af8acca2ab4adaa790c8fd7c773450/research/rcc-transitive-envelope/RCC-Sandbox-Handoff.zip"
+    },
+    {
+      "name": "RCC-Selector-Lean.zip",
+      "commit": "d3f335cf3f722c3271394fcd1af68624af1da470",
+      "path": "selector-review/RCC-Selector-Lean.zip",
+      "git_blob": "136c72e405fcca9b9af31773f85c544881ed4bb3",
+      "sha256": "87bfb86e479845936c07444e2b25bbf726214508ed7eaba4e8f0f29f8475fb19",
+      "bytes": 17900,
+      "members": 7,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/d3f335cf3f722c3271394fcd1af68624af1da470/selector-review/RCC-Selector-Lean.zip"
+    },
+    {
+      "name": "RCC-Split-Effect.zip",
+      "commit": "5f4d74f7924f0095a96a798d65809efed341059a",
+      "path": "research/rcc-split-effect/archives/RCC-Split-Effect.zip",
+      "git_blob": "74311c76fa6cbcb0077ba7596646216c002484f4",
+      "sha256": "66dbfb82b0ff063d2afa0d2f81b22a1ae91d52d87bd186c8f751345ad6529004",
+      "bytes": 308055,
+      "members": 103,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/5f4d74f7924f0095a96a798d65809efed341059a/research/rcc-split-effect/archives/RCC-Split-Effect.zip"
+    },
+    {
+      "name": "RCC-Succession-Lean.zip",
+      "commit": "9a750ac6af178bf71beda831a903d22b804ea419",
+      "path": "research/lua-observers/archives/RCC-Succession-Lean.zip",
+      "git_blob": "07f217942f006fda9119a06c33b87a01fd352f61",
+      "sha256": "1bd1a981b1e67202f4416da9d655245adf7d66b53818c216f92a8873d6fde77c",
+      "bytes": 7380,
+      "members": 7,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/9a750ac6af178bf71beda831a903d22b804ea419/research/lua-observers/archives/RCC-Succession-Lean.zip"
+    },
+    {
+      "name": "RCC-Switching-Control.zip",
+      "commit": "537e1dbb3026d08ac5f810abaf153603fa05131a",
+      "path": "research/rcc-switching-control/archives/RCC-Switching-Control.zip",
+      "git_blob": "51219536c63e93328fd3f067540223d2fd87c620",
+      "sha256": "9aaf18f30ac03e974dea1bbaf6edc27f5e6d4156564ecbaa865597adfc0c08ca",
+      "bytes": 105285,
+      "members": 44,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/537e1dbb3026d08ac5f810abaf153603fa05131a/research/rcc-switching-control/archives/RCC-Switching-Control.zip"
+    },
+    {
+      "name": "RCC-Team-Lean.zip",
+      "commit": "9a750ac6af178bf71beda831a903d22b804ea419",
+      "path": "research/lua-observers/archives/RCC-Team-Lean.zip",
+      "git_blob": "e0dc7603072e625d5db4516051fe33d9e4862b5d",
+      "sha256": "6965b878449422738c2d382343af66ad3af4d42b42c03fafb2f94cb6d82f8a13",
+      "bytes": 13664,
+      "members": 11,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/9a750ac6af178bf71beda831a903d22b804ea419/research/lua-observers/archives/RCC-Team-Lean.zip"
+    },
+    {
+      "name": "RCC-Theory-Atlas.zip",
+      "commit": "3944432a6a984530d07928f164a381c1be5abfe6",
+      "path": "research/rcc-theory-atlas/archives/RCC-Theory-Atlas.zip",
+      "git_blob": "4d2611beeff465e8eebb5755dafa4721a665c735",
+      "sha256": "286bcd1a8f8c4f79e0b2627eba4fb2c6e9bb910fc9110ed721fff50cea5cf677",
+      "bytes": 521420,
+      "members": 164,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/3944432a6a984530d07928f164a381c1be5abfe6/research/rcc-theory-atlas/archives/RCC-Theory-Atlas.zip"
+    },
+    {
+      "name": "RCC-Transient-Ledger.zip",
+      "commit": "c199928a976306afc5b586fe96aa6969b817c3d2",
+      "path": "research/rcc-effect-coverage/archives/RCC-Transient-Ledger.zip",
+      "git_blob": "5af678d3ef9f72c0486cf1a2c12be8d03608e7f8",
+      "sha256": "0c3b8fd0b5f9ef6035b3d4939fc979e664ed1be8e6de101638d094dd84c20bc6",
+      "bytes": 1918152,
+      "members": 116,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/c199928a976306afc5b586fe96aa6969b817c3d2/research/rcc-effect-coverage/archives/RCC-Transient-Ledger.zip"
+    },
+    {
+      "name": "RCC-Transitive-Envelope.zip",
+      "commit": "c5c2207de7af8acca2ab4adaa790c8fd7c773450",
+      "path": "research/rcc-transitive-envelope/archives/RCC-Transitive-Envelope.zip",
+      "git_blob": "8ec3626c859bd2faef6f9ba8b780868017265f2a",
+      "sha256": "d5488ed737ad0b5544d496dc0754dfae347acaf56b981e655e19bf129d1939df",
+      "bytes": 1327737,
+      "members": 112,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/c5c2207de7af8acca2ab4adaa790c8fd7c773450/research/rcc-transitive-envelope/archives/RCC-Transitive-Envelope.zip"
+    },
+    {
+      "name": "RCC-Trip-Continuity.zip",
+      "commit": "c5c2207de7af8acca2ab4adaa790c8fd7c773450",
+      "path": "research/rcc-transitive-envelope/archives/RCC-Trip-Continuity.zip",
+      "git_blob": "ebf49e2fdea31da457fc2816e75f848689e1de62",
+      "sha256": "bb2e65bffc38c02ca9d825ebfa48cfabb50a40b62dc7b2e3f93943880517e440",
+      "bytes": 173091,
+      "members": 39,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/c5c2207de7af8acca2ab4adaa790c8fd7c773450/research/rcc-transitive-envelope/archives/RCC-Trip-Continuity.zip"
+    },
+    {
+      "name": "RCC-Trip-Sandbox.zip",
+      "commit": "c5c2207de7af8acca2ab4adaa790c8fd7c773450",
+      "path": "research/rcc-transitive-envelope/archives/RCC-Trip-Sandbox.zip",
+      "git_blob": "b110611e615c5c7370444b8abed8a5306af92799",
+      "sha256": "cd149ea556471b4e88505a95ce51db5cae3922cf85598f88bf0ee24c10971f56",
+      "bytes": 43542,
+      "members": 29,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/c5c2207de7af8acca2ab4adaa790c8fd7c773450/research/rcc-transitive-envelope/archives/RCC-Trip-Sandbox.zip"
+    },
+    {
+      "name": "RCC-Two-Host-Interlock.zip",
+      "commit": "c5c2207de7af8acca2ab4adaa790c8fd7c773450",
+      "path": "research/rcc-transitive-envelope/archives/RCC-Two-Host-Interlock.zip",
+      "git_blob": "5cedf4002e0cddc564bd85d8f02788a137f82ec9",
+      "sha256": "a148d08f3f814f4855c4a042f571ce10c31886be2a11fed79f7c4c3f75ea12ff",
+      "bytes": 880152,
+      "members": 86,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/c5c2207de7af8acca2ab4adaa790c8fd7c773450/research/rcc-transitive-envelope/archives/RCC-Two-Host-Interlock.zip"
+    },
+    {
+      "name": "RCC-Unified.zip",
+      "commit": "e47900be4ed46cdb440dfb46968db1b17bd9d86e",
+      "path": "research/rcc-unified/RCC-Unified.zip",
+      "git_blob": "4aa907a1b1a1ebd88f7ba6e9a577681764e793f7",
+      "sha256": "380cce4429d121b2e9f1fbebb8fa6aeac6987f9e251ffb348ba803db249c9785",
+      "bytes": 397992,
+      "members": 211,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/e47900be4ed46cdb440dfb46968db1b17bd9d86e/research/rcc-unified/RCC-Unified.zip"
+    },
+    {
+      "name": "RCC-Unknown-Paths.zip",
+      "commit": "dd2d3285167a954b48de3ffa7f8fee441cc5c7d3",
+      "path": "research/control-lab/archives/RCC-Unknown-Paths.zip",
+      "git_blob": "91b40fcad68da8a762bc1ad0607e236cf10a6ba7",
+      "sha256": "e6af320e975d1ac32b6969b42755e8cc4feb0bb69bf2cb1f80b66310446e1d7a",
+      "bytes": 8708,
+      "members": 6,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/dd2d3285167a954b48de3ffa7f8fee441cc5c7d3/research/control-lab/archives/RCC-Unknown-Paths.zip"
+    },
+    {
+      "name": "RCC-Untrusted-Lean.zip",
+      "commit": "9a750ac6af178bf71beda831a903d22b804ea419",
+      "path": "research/lua-observers/archives/RCC-Untrusted-Lean.zip",
+      "git_blob": "0b051b933ea89d54f74495d9311ff1bd6b595fe2",
+      "sha256": "c307928c3700a367a3baeddf9aae57027d3ebdfa221f9cb79ee1738aea0eb790",
+      "bytes": 11206,
+      "members": 8,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/9a750ac6af178bf71beda831a903d22b804ea419/research/lua-observers/archives/RCC-Untrusted-Lean.zip"
+    },
+    {
+      "name": "rebuild.zip",
+      "commit": "674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5",
+      "path": "research/rsi-release-gate/packages/RCC-Independent-Guard/evidence/rebuild.zip",
+      "git_blob": "34be306eb7096846ab50f09e9be156b2faeeb67b",
+      "sha256": "222d092114685a3537ee100874b564520b260132193ad1f77510096206efd02d",
+      "bytes": 142165,
+      "members": 141,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5/research/rsi-release-gate/packages/RCC-Independent-Guard/evidence/rebuild.zip"
+    },
+    {
+      "name": "repeat.zip",
+      "commit": "674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5",
+      "path": "research/rsi-release-gate/packages/RCC-Authority-Hardware-Run/evidence/repeat.zip",
+      "git_blob": "12d1d9aea2a9edd21e7707e81e82bdd050ab031e",
+      "sha256": "476af63112fe376c1f256ef0c6affae3e885820e5b703744c4702b39298ed84b",
+      "bytes": 584582,
+      "members": 310,
+      "download": "https://raw.githubusercontent.com/effacermonexistence/rcc-lean/674c4d69e599e2081e91f0e8c3fbc9cdebe40bc5/research/rsi-release-gate/packages/RCC-Authority-Hardware-Run/evidence/repeat.zip"
+    }
+  ]
+}
