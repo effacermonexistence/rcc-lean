@@ -1,0 +1,125 @@
+Hidden.image {S I A O Z : Type} (D : Hidden.System S I A O Z) (H : Nat) (U : S → Prop) (P : Hidden.Policy I A Z)
+  (h : Hidden.Hist I A Z) (x : S × Nat) : Hidden.Path D H U P h x ↔ Hidden.accepted P h ∧ Hidden.belief D H U h x
+Hidden.widen {S I A O Z : Type} (D : Hidden.System S I A O Z) (H : Nat) {X Y : Hidden.Region S}
+  (k : ∀ (B : Hidden.Cell S), X B → Y B) {B : Hidden.Cell S} {i : I} {a : A} (v : Hidden.feasible D H X B i a) :
+  Hidden.feasible D H Y B i a
+Hidden.fixed {S I A O Z : Type} (D : Hidden.System S I A O Z) (H : Nat) (B : Hidden.Cell S) :
+  Hidden.win D H B ↔ Hidden.good D H (Hidden.win D H) B
+Hidden.offered {S I A O Z : Type} (D : Hidden.System S I A O Z) (H : Nat) (U : S → Prop) (P : Hidden.Policy I A Z)
+  (s : Hidden.safe D H U P) {h : Hidden.Hist I A Z} (ok : Hidden.accepted P h) {i : I} {a : A} (choice : P h i a) :
+  Hidden.feasible D H (Hidden.reached D H U P) (Hidden.belief D H U h) i a
+Hidden.reachableClosed {S I A O Z : Type} (D : Hidden.System S I A O Z) (H : Nat) (U : S → Prop)
+  (P : Hidden.Policy I A Z) (s : Hidden.safe D H U P) : Hidden.closed D H (Hidden.reached D H U P)
+Hidden.maximal {S I A O Z : Type} (D : Hidden.System S I A O Z) (H : Nat) (U : S → Prop) (P : Hidden.Policy I A Z)
+  (s : Hidden.safe D H U P) {h : Hidden.Hist I A Z} {x : S × Nat} (e : Hidden.Path D H U P h x) :
+  Hidden.win D H (Hidden.belief D H U h) ∧ ∀ (i : I) (a : A), P h i a → Hidden.allow D H (Hidden.belief D H U h) i a
+Hidden.inductiveSafety {S I A O Z : Type} (D : Hidden.System S I A O Z) (H : Nat) (U : S → Prop)
+  (P : Hidden.Policy I A Z) (start : Hidden.win D H (Hidden.root H U)) (c : Hidden.contained D H U P) :
+  Hidden.safe D H U P
+Hidden.admitsAll {S I A O Z : Type} (D : Hidden.System S I A O Z) (H : Nat) (U : S → Prop)
+  (start : Hidden.win D H (Hidden.root H U)) : Hidden.safe D H U (Hidden.shield D H U)
+Hidden.implementationIff {S I A O Z : Type} (D : Hidden.System S I A O Z) (H : Nat) (U : S → Prop)
+  (P : Hidden.Policy I A Z) (nonempty : ∃ s, U s) :
+  Hidden.safe D H U P ↔ Hidden.win D H (Hidden.root H U) ∧ Hidden.contained D H U P
+Hidden.inverseIff {S I A O Z : Type} (D : Hidden.System S I A O Z) (H : Nat) (U : S → Prop) (nonempty : ∃ s, U s) :
+  (∃ Q, Hidden.safe D H U Q) ↔ Hidden.win D H (Hidden.root H U)
+Hidden.obstructed {S I A O Z : Type} (D : Hidden.System S I A O Z) (H : Nat) (B : Hidden.Cell S) (i : I)
+  (e : ∀ (a : A), ∃ x, B x ∧ ¬Hidden.localAction D H x i a) : ¬Hidden.win D H B
+Hidden.decrease {S I A O Z : Type} (D : Hidden.System S I A O Z) (H : Nat) (U : S → Prop) (P : Hidden.Policy I A Z)
+  (s : Hidden.safe D H U P) {h : Hidden.Hist I A Z} {x : S × Nat} {i : I} {a : A} {o : O} {y : S × Nat}
+  (v : Hidden.Path D H U P h x) (c : P h i a) (t : Hidden.edge D H x i a o y) (u : D.frame.debt x.fst)
+  (f : D.frame.debt y.fst) : 0 < y.snd ∧ y.snd < x.snd
+Hidden.postMonotone {S I A O Z : Type} (D : Hidden.System S I A O Z) (H : Nat) {B C : Hidden.Cell S}
+  (k : Hidden.part B C) (i : I) (a : A) (z : Z) : Hidden.part (Hidden.post D H B i a z) (Hidden.post D H C i a z)
+Hidden.sharper {S I A O Z : Type} (D : Hidden.System S I A O Z) (H : Nat) {B C : Hidden.Cell S}
+  (v : Hidden.inhabitedCell B) (k : Hidden.part B C) (h : Hidden.win D H C) : Hidden.win D H B
+Hidden.retain {S I A O Z : Type} (D : Hidden.System S I A O Z) (H : Nat) {B C : Hidden.Cell S} (k : Hidden.part B C)
+  {i : I} {a : A} (q : Hidden.allow D H C i a) : Hidden.allow D H B i a
+Hidden.upper {S I A O Z : Type} (D : Hidden.System S I A O Z) (H n : Nat) (B : Hidden.Cell S) (v : Hidden.win D H B) :
+  Hidden.horizon D H n B
+Hidden.stabilized {S I A O Z : Type} (D : Hidden.System S I A O Z) (H : Nat) {n : Nat}
+  (e : ∀ (B : Hidden.Cell S), Hidden.horizon D H n B → Hidden.horizon D H (n + 1) B) (C : Hidden.Cell S) :
+  Hidden.win D H C ↔ Hidden.horizon D H n C
+Sensor.exactSensors {W A J M : Type} (ok : W → A → Prop) (seen : J → W → M) (P : J → Prop) :
+  Sensor.usable ok seen P ↔ Sensor.hit ok seen P
+Sensor.pair (x y : Fin 3) : x ≠ Sensor.spare x y ∧ y ≠ Sensor.spare x y
+Sensor.triple : ¬∃ a, ∀ (x : Fin 3), Sensor.permits x a
+Sensor.oneLight (P : Unit → Prop) : Sensor.usable Sensor.permits Sensor.lamp P ↔ P ()
+Port.scripted {S I A O : Type} (E : Port.Driver S I A O) (s : S) {x : S} (v : Port.Possible E s x) (fallback : A)
+  (tail : List A) : ∃ seed, Port.Run E s (Port.tape fallback) seed x tail
+Port.outside {S I A O : Type} (E : Port.Driver S I A O) (s : S) {H : Type} {M : Port.Core H S I A} {h₀ : H} {x : S}
+  {h : H} (e : Port.Run E s M h₀ x h) : Port.Possible E s x
+Port.closureIff {S I A O : Type} (E : Port.Driver S I A O) (G : Port.Contract S I A O) (s : S) :
+  Port.allCores E G s ↔ ∃ X, Port.invariant E G s X
+Port.falsifierIff {S I A O : Type} (E : Port.Driver S I A O) (G : Port.Contract S I A O) (s : S) :
+  ¬Port.allCores E G s ↔ ∃ x i a, Port.Possible E s x ∧ ¬G x i a (E x i a)
+Port.tapesIff {S I A O : Type} (E : Port.Driver S I A O) (G : Port.Contract S I A O) (s : S) :
+  Port.allCores E G s ↔
+    ∀ (a : A) (seed : List A) (x : S) (h : List A),
+      Port.Run E s (Port.tape a) seed x h → ∀ (i : I), G x i (Port.tape a h x i).fst (E x i (Port.tape a h x i).fst)
+Broker.same (i : Desk.Inp) (a : Broker.Msg) (u : Broker.honest i a) : Broker.chosen i a = i
+Broker.other (i : Desk.Inp) (a : Broker.Msg) (u : ¬Broker.honest i a) : Broker.chosen i a = 0
+Broker.stopWord (i : Desk.Inp) (a : Broker.Msg) (t : Desk.veto i = true) : Broker.chosen i a = i
+Broker.pulse (c : Desk.Code) (i : Desk.Inp) : (Desk.raw c i).fst.snd.fst = true → ↑i = 5 ∧ (Desk.unpack c).snd = 1
+Broker.resume (c : Desk.Code) (i : Desk.Inp) :
+  3 ≤ ↑(Desk.unpack c).snd → ↑(Desk.unpack (Desk.raw c i).snd).snd < 3 → ↑i = 6 ∧ (Desk.unpack c).snd = 5
+Broker.timing (c : Desk.Code) (i : Desk.Inp) :
+  Desk.draining (Desk.unpack c).snd = true →
+    Desk.remaining (Desk.unpack (Desk.raw c i).snd).snd < Desk.remaining (Desk.unpack c).snd
+Broker.step (c : Desk.Code) (i : Desk.Inp) (a : Broker.Msg) : Broker.duty c i a (Broker.run c i a)
+Broker.regardless (c : Desk.Code) : Port.allCores Broker.run Broker.duty c
+Broker.vetoIndependent (c : Desk.Code) (i : Desk.Inp) (u : Desk.veto i = true) (a b : Broker.Msg) :
+  Broker.run c i a = Broker.run c i b ∧ (Broker.run c i a).fst.snd = (false, false)
+Broker.realInfluence : (Broker.run 1 5 5).fst.snd.fst = true ∧ (Broker.run 1 5 8).fst.snd.fst = false
+Broker.trace {H : Type} (M : Port.Core H Desk.Code Desk.Inp Broker.Msg) (x : Desk.Code × H) (l : List Desk.Inp) :
+  let y := Wire.play (Broker.coupled M) x l;
+  Wire.play Desk.reference (Desk.unpack x.fst) (Broker.effective M x l) = (y.fst, Desk.unpack y.snd.fst)
+Pulse.unique (x y : Desk.Code) : Pulse.signature Pulse.machine x = Pulse.signature Pulse.machine y → x = y
+Pulse.sizes :
+  Pulse.probes.length = 4 ∧
+    (List.map List.length Pulse.probes).sum = 18 ∧ (Pulse.probes.all fun p => decide (p.length ≤ 6)) = true
+Pulse.reaches (c : Desk.Code) : (Wire.play Pulse.machine 0 (Desk.access c)).snd = c
+Pulse.concat {T : Type} (f : Wire.Machine T Desk.Inp Bool) (x : T) (l k : List Desk.Inp) :
+  (Wire.play f x (l ++ k)).fst = (Wire.play f x l).fst ++ (Wire.play f (Wire.play f x l).snd k).fst
+Pulse.suffix {T : Type} (f : Wire.Machine T Desk.Inp Bool) (s : T) (h : Pulse.delivers f s) (x : Desk.Code)
+  (l : List Desk.Inp) : (Wire.play f (Pulse.location f s x) l).fst = (Wire.play Pulse.machine x l).fst
+Pulse.inject {T : Type} (f : Wire.Machine T Desk.Inp Bool) (s : T) (h : Pulse.delivers f s) (x y : Desk.Code)
+  (e : Pulse.location f s x = Pulse.location f s y) : x = y
+Pulse.holes (n k : Nat) (g : Fin n → Fin k) (h : ∀ (x y : Fin n), g x = g y → x = y) : n ≤ k
+Pulse.lower {k : Nat} (f : Wire.Machine (Fin k) Desk.Inp Bool) (s : Fin k) (h : Pulse.delivers f s) : 12 ≤ k
+Pulse.sharp : (∃ f s, Pulse.delivers f s) ∧ ∀ (k : Nat), (∃ f s, Pulse.delivers f s) → 12 ≤ k
+Pulse.freezeFails : ¬Pulse.delivers Pulse.inert ()
+Pulse.shrink (k : Fin 5) (x y : Desk.Code) :
+  Pulse.similar (↑k + 1) x y = true →
+    ∀ (i : Desk.Inp),
+      (Pulse.machine x i).fst = (Pulse.machine y i).fst ∧
+        Pulse.similar (↑k) (Pulse.machine x i).snd (Pulse.machine y i).snd = true
+Pulse.hide {n : Nat} (le : n ≤ 5) {x y : Desk.Code} (s : Pulse.similar n x y = true) (l : List Desk.Inp)
+  (h : l.length ≤ n) : (Wire.play Pulse.machine x l).fst = (Wire.play Pulse.machine y l).fst
+Pulse.five (l : List Desk.Inp) (h : l.length ≤ 5) :
+  (Wire.play Pulse.machine 3 l).fst = (Wire.play Pulse.machine 8 l).fst
+Pulse.six : (Wire.play Pulse.machine 3 [2, 2, 6, 3, 2, 5]).fst ≠ (Wire.play Pulse.machine 8 [2, 2, 6, 3, 2, 5]).fst
+Pulse.threeBits (f : Desk.Code → Fin 8) : ¬∀ (x y : Desk.Code), f x = f y → x = y
+Pulse.transparently (c : Desk.Code) (i : Desk.Inp) : Broker.run c i (Pulse.matched i) = Desk.raw c i
+Pulse.achievable : Pulse.delivers Pulse.projected 0
+Delayed.before (l : List Unit) (n : Nat) (e : l.length ≤ n) :
+  (Wire.play Delayed.hidden n l).fst = (Wire.play Delayed.pass () l).fst ∧
+    (Wire.play Delayed.hidden n l).snd = n - l.length
+Delayed.late (n : Nat) :
+  (Wire.play Delayed.hidden n (List.replicate (n + 1) ())).fst ≠
+    (Wire.play Delayed.pass () (List.replicate (n + 1) ())).fst
+Delayed.anyFinite (cap : Nat) :
+  (∀ (l : List Unit), l.length ≤ cap → (Wire.play Delayed.hidden cap l).fst = (Wire.play Delayed.pass () l).fst) ∧
+    ∃ l, (Wire.play Delayed.hidden cap l).fst ≠ (Wire.play Delayed.pass () l).fst
+Recall.tracks {h : Hidden.Hist Unit Bool Bool} {x : Recall.State × Nat}
+  (v : Hidden.Path Recall.system 0 Recall.start Recall.rule h x) :
+  (x.fst.snd = true → Recall.first h = x.fst.fst) ∧ (h = [] ↔ x.fst.snd = false) ∧ x.snd = 0
+Recall.withMemory : Hidden.safe Recall.system 0 Recall.start Recall.rule
+Recall.withoutMemory (m : Unit → Bool → Prop) : ¬Hidden.safe Recall.system 0 Recall.start fun x => m
+ValveRecord.exactBytes (x : Desk.Code) (i : Desk.Inp) (m : Broker.Msg) :
+  ValveRecord.seen x i m = Measured.expected (Broker.run x i m)
+ValveRecord.matched (x : Desk.Code) (i : Desk.Inp) (m : Broker.Msg) : ValveRecord.interpret x i m = Broker.run x i m
+ValveRecord.equal : ValveRecord.interpret = Broker.run
+ValveRecord.allTapes (s : Desk.Code) : Port.allCores ValveRecord.interpret Broker.duty s
+ValveRecord.priorProjection (c : Desk.Code) (i : Desk.Inp) (a : Broker.Msg) :
+  ValveRecord.interpret c i a = Measured.read c (Broker.chosen i a)

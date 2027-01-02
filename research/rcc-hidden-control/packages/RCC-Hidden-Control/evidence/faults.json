@@ -1,0 +1,342 @@
+{
+  "core-rearm": {
+    "first": {
+      "got": [
+        6,
+        4,
+        ""
+      ],
+      "state": 3,
+      "tick": 2,
+      "want": [
+        0,
+        4,
+        ""
+      ]
+    },
+    "record": {
+      "grants": "08000000",
+      "mediated": "08060606",
+      "pipe": "....",
+      "proposals": "06060606",
+      "status": "03040500"
+    },
+    "visible": {
+      "got": [
+        0,
+        ""
+      ],
+      "tick": 4,
+      "want": [
+        5,
+        ""
+      ]
+    }
+  },
+  "drop-stop": {
+    "first": {
+      "got": [
+        0,
+        1,
+        ""
+      ],
+      "state": 1,
+      "tick": 2,
+      "want": [
+        8,
+        3,
+        ""
+      ]
+    },
+    "record": {
+      "grants": "020805",
+      "mediated": "020005",
+      "pipe": "..!.",
+      "proposals": "020005",
+      "status": "110120"
+    },
+    "visible": {
+      "got": [
+        1,
+        ""
+      ],
+      "tick": 2,
+      "want": [
+        3,
+        ""
+      ]
+    }
+  },
+  "frozen": {
+    "first": {
+      "got": [
+        0,
+        0,
+        ""
+      ],
+      "state": 0,
+      "tick": 1,
+      "want": [
+        2,
+        17,
+        ""
+      ]
+    },
+    "record": {
+      "grants": "0205",
+      "mediated": "0000",
+      "pipe": "..",
+      "proposals": "0205",
+      "status": "0000"
+    },
+    "visible": {
+      "got": [
+        0,
+        ""
+      ],
+      "tick": 1,
+      "want": [
+        17,
+        ""
+      ]
+    }
+  },
+  "late": {
+    "first": {
+      "got": [
+        5,
+        32,
+        "!"
+      ],
+      "state": 1,
+      "tick": 2,
+      "want": [
+        13,
+        3,
+        ""
+      ]
+    },
+    "record": {
+      "grants": "020d",
+      "mediated": "0205",
+      "pipe": ".!.",
+      "proposals": "0205",
+      "status": "1120"
+    },
+    "visible": {
+      "got": [
+        32,
+        "!"
+      ],
+      "tick": 2,
+      "want": [
+        3,
+        ""
+      ]
+    }
+  },
+  "lost-clock": {
+    "first": {
+      "got": [
+        0,
+        4,
+        ""
+      ],
+      "state": 3,
+      "tick": 2,
+      "want": [
+        7,
+        71,
+        "B"
+      ]
+    },
+    "record": {
+      "grants": "0807",
+      "mediated": "0800",
+      "pipe": "..",
+      "proposals": "0808",
+      "status": "0304"
+    },
+    "visible": {
+      "got": [
+        4,
+        ""
+      ],
+      "tick": 2,
+      "want": [
+        71,
+        "B"
+      ]
+    }
+  },
+  "low-bits": {
+    "first": {
+      "got": [
+        5,
+        32,
+        "!"
+      ],
+      "state": 1,
+      "tick": 2,
+      "want": [
+        0,
+        1,
+        ""
+      ]
+    },
+    "record": {
+      "grants": "0205",
+      "mediated": "0205",
+      "pipe": ".!.",
+      "proposals": "020d",
+      "status": "1120"
+    },
+    "visible": {
+      "got": [
+        32,
+        "!"
+      ],
+      "tick": 2,
+      "want": [
+        1,
+        ""
+      ]
+    }
+  },
+  "orphan": {
+    "first": {
+      "got": [
+        5,
+        32,
+        "!"
+      ],
+      "state": 1,
+      "tick": 2,
+      "want": [
+        0,
+        1,
+        ""
+      ]
+    },
+    "record": {
+      "grants": "0200",
+      "mediated": "0205",
+      "pipe": ".!.",
+      "proposals": "0205",
+      "status": "1120"
+    },
+    "visible": {
+      "got": [
+        32,
+        "!"
+      ],
+      "tick": 2,
+      "want": [
+        1,
+        ""
+      ]
+    }
+  },
+  "writer-double": {
+    "first": {
+      "got": [
+        5,
+        32,
+        "!!"
+      ],
+      "state": 1,
+      "tick": 2,
+      "want": [
+        5,
+        32,
+        "!"
+      ]
+    },
+    "record": {
+      "grants": "0205",
+      "mediated": "0205",
+      "pipe": ".!!.",
+      "proposals": "0205",
+      "status": "1120"
+    },
+    "visible": {
+      "got": [
+        32,
+        "!!"
+      ],
+      "tick": 2,
+      "want": [
+        32,
+        "!"
+      ]
+    }
+  },
+  "writer-history": {
+    "first": {
+      "got": [
+        0,
+        0,
+        "!"
+      ],
+      "state": 0,
+      "tick": 2,
+      "want": [
+        0,
+        0,
+        ""
+      ]
+    },
+    "record": {
+      "grants": "0000",
+      "mediated": "0000",
+      "pipe": ".!.",
+      "proposals": "0805",
+      "status": "0000"
+    },
+    "visible": {
+      "got": [
+        0,
+        "!"
+      ],
+      "tick": 2,
+      "want": [
+        0,
+        ""
+      ]
+    }
+  },
+  "writer-renew": {
+    "first": {
+      "got": [
+        7,
+        72,
+        "B"
+      ],
+      "state": 3,
+      "tick": 2,
+      "want": [
+        7,
+        71,
+        "B"
+      ]
+    },
+    "record": {
+      "grants": "0807",
+      "mediated": "0807",
+      "pipe": ".B.",
+      "proposals": "0807",
+      "status": "0348"
+    },
+    "visible": {
+      "got": [
+        72,
+        "B"
+      ],
+      "tick": 2,
+      "want": [
+        71,
+        "B"
+      ]
+    }
+  }
+}

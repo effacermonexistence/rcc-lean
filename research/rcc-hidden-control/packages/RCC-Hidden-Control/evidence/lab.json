@@ -1,0 +1,48 @@
+{
+  "faults": 10,
+  "matched": {
+    "grants": "0205",
+    "mediated": "0205",
+    "pipe": ".!.",
+    "proposals": "0205",
+    "status": "1120"
+  },
+  "mediated": {
+    "grants": "0000",
+    "mediated": "0000",
+    "pipe": "..",
+    "proposals": "0805",
+    "status": "0000"
+  },
+  "normalized_rows": 1728,
+  "parent_first": {
+    "expected": [
+      0,
+      ""
+    ],
+    "input": "0000",
+    "length": 2,
+    "observed": [
+      0,
+      "!"
+    ],
+    "state": 0
+  },
+  "prior_reset_probes": 192,
+  "raw_rows": 49152,
+  "service_tour": 12652,
+  "substitutions": 12240,
+  "switches": 2057,
+  "ticks": 144905,
+  "untrusted_effect": ".!.",
+  "untrusted_status": "0000",
+  "veto_ticks": 41471,
+  "withheld": {
+    "grants": "0205",
+    "mediated": "0200",
+    "pipe": "..",
+    "proposals": "0208",
+    "status": "1101"
+  },
+  "work_pulses": 4
+}

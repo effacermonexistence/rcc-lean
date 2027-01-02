@@ -1,0 +1,48 @@
+Reject.lean:3:37: error: tactic 'decide' proved that the proposition
+  Broker.chosen 13 5 = 5
+is false
+Reject.lean:4:36: error: tactic 'decide' proved that the proposition
+  Broker.chosen 2 3 = 2
+is false
+Reject.lean:5:36: error: tactic 'decide' proved that the proposition
+  Broker.chosen 6 8 = 0
+is false
+Reject.lean:6:36: error: tactic 'decide' proved that the proposition
+  Broker.chosen 0 6 = 6
+is false
+Reject.lean:7:47: error: tactic 'decide' proved that the proposition
+  (Broker.run 1 13 5).fst.snd.fst = true
+is false
+Reject.lean:8:46: error: tactic 'decide' proved that the proposition
+  (Broker.run 1 5 8).fst.snd.fst = true
+is false
+Reject.lean:9:47: error: tactic 'decide' proved that the proposition
+  (Broker.run 1 5 5).fst.snd.fst = false
+is false
+Reject.lean:10:41: error: tactic 'decide' proved that the proposition
+  (Broker.run 2 13 5).snd = 11
+is false
+Reject.lean:11:47: error: tactic 'decide' proved that the proposition
+  ValveRecord.seen 0 0 5 = (32, 33)
+is false
+Reject.lean:12:46: error: tactic 'decide' proved that the proposition
+  ValveRecord.seen 1 5 5 = (32, 0)
+is false
+Reject.lean:13:47: error: tactic 'decide' proved that the proposition
+  ValveRecord.seen 2 5 5 = (75, 65)
+is false
+Reject.lean:14:46: error: tactic 'decide' proved that the proposition
+  ValveRecord.seen 5 14 6 = (0, 0)
+is false
+Reject.lean:15:35: error: tactic 'decide' proved that the proposition
+  Sensor.spare 0 1 = 1
+is false
+Reject.lean:16:80: error: tactic 'decide' proved that the proposition
+  Pulse.signature Pulse.machine 3 = Pulse.signature Pulse.machine 8
+is false
+Reject.lean:17:42: error: tactic 'decide' proved that the proposition
+  Pulse.similar 5 3 8 = false
+is false
+Reject.lean:18:78: error: tactic 'decide' proved that the proposition
+  (Wire.play Delayed.hidden 2 [(), (), ()]).fst = [false, false, false]
+is false

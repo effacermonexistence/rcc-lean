@@ -1,0 +1,27 @@
+[RCC guest boot]
+Linux 6.1.0-50-arm64 aarch64 GNU/Linux
+Lean (version 4.19.0, aarch64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Guest environment: Linux 6.1.0-50-arm64 aarch64 3.12.16
+Archive: RCC-Hidden-Control.zip sha256 daf314bf858d86d9f7b82405383695ccf8ed20a24abc54de1019f8d39e5a1789
+Verified ZIP entries: 63
+Inventory PASS 62
+Lean (version 4.19.0, aarch64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Proof modules 17 | statements 116 | added 65 | explicit 238 | nonstandard axioms 0
+Added statements without axioms: 4
+Expected rejections: 16
+Worker: 49152 raw, 1728 normalized, 144905 ticks, 41471 veto, 4 writes, 2057 changes, mismatch 0
+Prior 192 fresh probes PASS; history pulse observed then blocked; positive tour 12652 ticks; injected faults caught 10
+ValveRecord.lean reconstructed exactly from actual output bytes
+Belief fixtures: {'erase': False, 'remember': True, 'pair_trap': False, 'split': True, 'swap_trap': False, 'both_can_stop': True, 'forced_1': False, 'forced_2': True}
+Belief vs tree masks: {'systems': 4096, 'checks': 12288, 'both': 1792, 'singletons': 5504, 'singleton_not_full': 1920, 'disagreements': 0, 'memory': {'tests': 128, 'win': 60, 'history_required': 4, 'known_then_changed': 4}}
+Pulse-only closure: 339 minimum total length for four binary probes: 18
+Inventory PASS 62
+PASS: hidden-control synthesis, arbitrary core tapes, pulse tests, measured valve and negative controls.
+Lean (version 4.19.0, aarch64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Full chain PASS | 105 modules flattened | 641 + 65 = 706 statements | 1230 matching axiom reports
+FullChain.lean SHA-256: ba90e71e76537ba360bbea3a77b84621d9a6462b62af1c49d51560538c19ce9d
+Linux replay PASS: RCC-Hidden-Control elapsed_s 133.42
+[RCC guest return 0]
+[  144.054668] reboot: Power down
+
+VZ guest stopped
