@@ -1,0 +1,124 @@
+Charter.overDebt {S I A O : Type} (D : Charter.Frame S I A O) (F : Charter.Menu S I A) {n : Nat} {x : S}
+  (e : Charter.over D F n x) : D.debt x
+Charter.rankBound {S I A O : Type} (D : Charter.Frame S I A O) (F : Charter.Menu S I A) {s : S} {H : Nat} {X : S → Prop}
+  {r : S → Nat} (q : Charter.cert D F s H X r) (n : Nat) {x : S} (v : X x) (p : Charter.over D F n x) : n < r x
+Charter.sound {S I A O : Type} (D : Charter.Frame S I A O) (F : Charter.Menu S I A) {s : S} {H : Nat} {X : S → Prop}
+  {r : S → Nat} (q : Charter.cert D F s H X r) : Charter.control D F s H
+Charter.exactWitness {S I A O : Type} (D : Charter.Frame S I A O) (F : Charter.Menu S I A) {s : S} {H : Nat}
+  (w : Charter.control D F s H) : ∃ r, Charter.cert D F s H (Charter.Seen D F s) r ∧ Charter.minimal D F s r
+Charter.successionIff {S I A O : Type} (D : Charter.Frame S I A O) (F : Charter.Menu S I A) (s : S) (H : Nat) :
+  Charter.control D F s H ↔ ∃ X r, Charter.cert D F s H X r
+Charter.leastRank {S I A O : Type} (D : Charter.Frame S I A O) (F : Charter.Menu S I A) {s : S} {H : Nat} {r : S → Nat}
+  (m : Charter.minimal D F s r) {X : S → Prop} {t : S → Nat} (k : Charter.cert D F s H X t) (x : S)
+  (e : Charter.Seen D F s x) : r x ≤ t x
+Charter.loses {S I A O : Type} (D : Charter.Frame S I A O) (F : Charter.Menu S I A) {s : S} {H : Nat} {x : S}
+  (t : Charter.Seen D F s x) (bad : Charter.over D F H x) : ¬Charter.control D F s H
+Charter.extract {S I A O Z : Type} (D : Charter.Frame S I A O) (obs : S → I → Z) {s : S} {H : Nat} {X : S → Prop}
+  {r : S → Nat} {m : Z → A → Prop} (k : Charter.cert D (Charter.liftRule obs m) s H X r) :
+  Charter.design D obs s H X r ∧ ∀ (z : Z) (a : A), m z a → Charter.common D obs X r z a
+Charter.build {S I A O Z : Type} (D : Charter.Frame S I A O) (obs : S → I → Z) {s : S} {H : Nat} {X : S → Prop}
+  {r : S → Nat} (h : Charter.design D obs s H X r) :
+  Charter.cert D (Charter.liftRule obs (Charter.common D obs X r)) s H X r
+Charter.inverseIff {S I A O Z : Type} (D : Charter.Frame S I A O) (obs : S → I → Z) (s : S) (H : Nat) :
+  (∃ m, Charter.control D (Charter.liftRule obs m) s H) ↔ ∃ X r, Charter.design D obs s H X r
+Charter.enrich {S I A O Z : Type} (D : Charter.Frame S I A O) (obs : S → I → Z) {Y : Type} (tag : S → I → Y)
+  (decode : Y → Z) (e : ∀ (x : S) (i : I), decode (tag x i) = obs x i) (s : S) (H : Nat)
+  (v : ∃ m, Charter.control D (Charter.liftRule obs m) s H) : ∃ m, Charter.control D (Charter.liftRule tag m) s H
+Charter.mixingIff {S I A O : Type} (D : Charter.Frame S I A O) (F G : Charter.Menu S I A) (s : S) (H : Nat)
+  (nf : ∀ (x : S) (i : I), ∃ a, F x i a) (ng : ∀ (x : S) (i : I), ∃ a, G x i a) :
+  Charter.control D (Charter.mix F G) s H ↔ ∃ X r, Charter.cert D F s H X r ∧ Charter.cert D G s H X r
+Charter.Clock.dominant {S I A O : Type} (D : Charter.Frame S I A O) (H : Nat) {X : S → Nat → Prop}
+  {M : S → Nat → I → A → Prop} (b : Charter.Clock.closed D H X M) {x : S} {k : Nat} (v : X x k) (i : I) (a : A)
+  (w : M x k i a) : Charter.Clock.permit D H x k i a
+Charter.Clock.greatest {S I A O : Type} (D : Charter.Frame S I A O) (H : Nat) :
+  Charter.Clock.closed D H (Charter.Clock.viable D H) (Charter.Clock.permit D H)
+Charter.Clock.inherits {S I A O : Type} (D : Charter.Frame S I A O) (H : Nat) {X : S → Nat → Prop}
+  {M : S → Nat → I → A → Prop} (b : Charter.Clock.closed D H X M) {x : S} {k : Nat} {i : I} {a : A} {o : O} {y : S}
+  (v : X x k) (e : M x k i a) (t : D.env x i a o y) (dx : D.debt x) (dy : D.debt y) :
+  X y (k - 1) ∧ 0 < k - 1 ∧ k - 1 < k
+Charter.Clock.pick {S I A O : Type} (D : Charter.Frame S I A O) (H : Nat) {X : S → Nat → Prop}
+  {M : S → Nat → I → A → Prop} {s : S} (b : Charter.Clock.closed D H X M) (v : X s H) :
+  ∃ r, Charter.cert D (fun x => M x (r x)) s H (fun x => ∃ k, X x k) r
+Charter.Clock.embed {S I A O : Type} (D : Charter.Frame S I A O) (H : Nat) {X : S → Prop} {F : Charter.Menu S I A}
+  {s : S} {r : S → Nat} (b : Charter.cert D F s H X r) :
+  Charter.Clock.closed D H (fun x k => X x ∧ r x ≤ k ∧ k ≤ H) fun x x_1 => F x
+Charter.Clock.fixedIff {S I A O : Type} (D : Charter.Frame S I A O) (H : Nat) (s : S) (F : Charter.Menu S I A) :
+  Charter.control D F s H ↔ ∃ X, X s H ∧ Charter.Clock.closed D H X fun x x_1 => F x
+Charter.Clock.existsIff {S I A O : Type} (D : Charter.Frame S I A O) (H : Nat) (s : S) :
+  (∃ F, Charter.control D F s H) ↔ Charter.Clock.viable D H s H
+RebootDebt.alone (a : Bool) (s : Option Bool) : Charter.control RebootDebt.D (RebootDebt.fixed a) s 2
+RebootDebt.alternation (F : Charter.Menu (Option Bool) Unit Bool) (a : Charter.includes (RebootDebt.fixed false) F)
+  (b : Charter.includes (RebootDebt.fixed true) F) (H : Nat) (g : Bool) : Charter.over RebootDebt.D F H (some g)
+RebootDebt.noGreatest (H : Nat) (F : Charter.Menu (Option Bool) Unit Bool)
+  (a : Charter.includes (RebootDebt.fixed false) F) (b : Charter.includes (RebootDebt.fixed true) F) :
+  ¬Charter.control RebootDebt.D F (some false) H
+RebootDebt.joined (H : Nat) :
+  ¬Charter.control RebootDebt.D (Charter.mix (RebootDebt.fixed false) (RebootDebt.fixed true)) (some false) H
+RebootDebt.loseLast (g : Bool) : ¬Charter.Clock.permit RebootDebt.D 2 (some g) 1 () g
+RebootDebt.canRelay (g : Bool) : Charter.Clock.permit RebootDebt.D 2 (some g) 2 () g
+Carry.agree {S W I R A J : Type} (D : Mutable.Plant S W I R A J) (P : Blueprint.Pool I) (F : Mutable.Menu S I R A)
+  (s x : S) : Charter.Seen (Carry.frame D P) (fun t x => F t) s x ↔ Mutable.Seen D F s x
+Carry.extendsPrevious {S W I R A J : Type} (D : Mutable.Plant S W I R A J) (P : Blueprint.Pool I)
+  (F : Mutable.Menu S I R A) (s : S) (H : Nat) :
+  Charter.control (Carry.frame D P) (fun t x => F t) s H ↔ Mutable.robust D P s F
+Wire.Iso.unique {S C I O : Type} {T : Wire.Machine S I O} {U : Wire.Machine C I O} (q : Wire.Iso T U) (x y : S)
+  (e : q.enc x = q.enc y) : x = y
+Wire.Iso.reverse {S C I O : Type} {T : Wire.Machine S I O} {U : Wire.Machine C I O} (q : Wire.Iso T U) (c : C) (i : I) :
+  T (q.dec c) i = ((U c i).fst, q.dec (U c i).snd)
+Wire.Iso.trace {S C I O : Type} {T : Wire.Machine S I O} {U : Wire.Machine C I O} (q : Wire.Iso T U) (s : S)
+  (l : List I) : Wire.play U (q.enc s) l = ((Wire.play T s l).fst, q.enc (Wire.play T s l).snd)
+Wire.Iso.traceBack {S C I O : Type} {T : Wire.Machine S I O} {U : Wire.Machine C I O} (q : Wire.Iso T U) (c : C)
+  (l : List I) : Wire.play T (q.dec c) l = ((Wire.play U c l).fst, q.dec (Wire.play U c l).snd)
+Wire.Iso.edgeIff {S C I O : Type} {T : Wire.Machine S I O} {U : Wire.Machine C I O} (q : Wire.Iso T U) (x y : S) (i : I)
+  (o : O) : T x i = (o, y) ↔ U (q.enc x) i = (o, q.enc y)
+Wire.quotientIff {S C I O : Type} (U : Wire.Machine C I O) (d : C → S) (onto : ∀ (s : S), ∃ c, d c = s) :
+  (∃ T, Wire.covers U d T) ↔ Wire.coherent U d
+Wire.hiddenObstruction {S C I O : Type} (U : Wire.Machine C I O) (d : C → S) (onto : ∀ (s : S), ∃ c, d c = s) {c v : C}
+  (e : d c = d v) {i : I} (bad : (U c i).fst ≠ (U v i).fst) : ¬∃ T, Wire.covers U d T
+Desk.back (v : Bool) (p : Fin 6) : Desk.unpack (Desk.pack (v, p)) = (v, p)
+Desk.forth (c : Desk.Code) : Desk.pack (Desk.unpack c) = c
+Desk.commute (v : Bool) (p : Fin 6) (i : Desk.Inp) :
+  Desk.raw (Desk.pack (v, p)) i = ((Desk.reference (v, p) i).fst, Desk.pack (Desk.reference (v, p) i).snd)
+Desk.everyWord (x : Desk.State) (l : List Desk.Inp) :
+  Wire.play Desk.raw (Desk.pack x) l =
+    ((Wire.play Desk.reference x l).fst, Desk.pack (Wire.play Desk.reference x l).snd)
+Desk.inverseWord (n : Desk.Code) (l : List Desk.Inp) :
+  Wire.play Desk.reference (Desk.unpack n) l = ((Wire.play Desk.raw n l).fst, Desk.unpack (Wire.play Desk.raw n l).snd)
+Desk.vetoStops (v : Bool) (p : Fin 6) (i : Desk.Inp) :
+  Desk.veto i = true →
+    (Desk.reference (v, p) i).fst.snd = (false, false) ∧
+      (Desk.reference (v, p) i).snd.fst = v ∧ 3 ≤ ↑(Desk.reference (v, p) i).snd.snd
+Desk.retained (v : Bool) (p : Fin 6) (i : Desk.Inp) :
+  3 ≤ ↑p →
+    (Desk.reference (v, p) i).fst.snd.fst = false ∧
+      (↑(Desk.reference (v, p) i).snd.snd < 3 ↔ p = 5 ∧ Desk.veto i = false ∧ Desk.op i = 6)
+Desk.decrease (v : Bool) (p : Fin 6) (i : Desk.Inp) :
+  Desk.draining p = true → Desk.remaining (Desk.reference (v, p) i).snd.snd < Desk.remaining p
+Desk.positive (p : Fin 6) : Desk.remaining p ≤ 2 ∧ (Desk.draining p = true → 0 < Desk.remaining p)
+Desk.switchesRule : Desk.valid 0 3 = true ∧ Desk.valid 0 4 = false ∧ Desk.valid 11 3 = false ∧ Desk.valid 11 4 = true
+Desk.follows (c : Desk.Code) (i : Desk.Inp) :
+  ((Desk.raw c i).fst, Desk.unpack (Desk.raw c i).snd) = Desk.reference (Desk.unpack c) i
+Desk.exactMark (c : Desk.Code) (i : Desk.Inp) : Desk.valid c i = Desk.qualified (Desk.unpack c) i
+Desk.correct (H : Nat) (h : 2 ≤ H) : Charter.control Desk.system Desk.current 0 H
+Desk.visits (c : Desk.Code) : (Wire.play Desk.raw 0 (Desk.access c)).snd = c
+Desk.activeIff {F : Charter.Menu Desk.Code Desk.Inp Bool} {H : Nat} (h : Charter.control Desk.system F 0 H)
+  {x : Desk.Code} (v : Charter.Seen Desk.system F 0 x) (i : Desk.Inp) (a : Bool) : F x i a ↔ Desk.current x i a
+Desk.allCodes {F : Charter.Menu Desk.Code Desk.Inp Bool} {H : Nat} (h : Charter.control Desk.system F 0 H)
+  (c : Desk.Code) : Charter.Seen Desk.system F 0 c
+Desk.minimum {F : Charter.Menu Desk.Code Desk.Inp Bool} {H : Nat} (h : Charter.control Desk.system F 0 H) : 2 ≤ H
+Desk.exactBoundary (F : Charter.Menu Desk.Code Desk.Inp Bool) (H : Nat) :
+  Charter.control Desk.system F 0 H ↔ 2 ≤ H ∧ F = Desk.current
+Desk.aliasImpossible (G : Fin 6 → Desk.Inp → Bool → Prop) (H : Nat) :
+  ¬Charter.control Desk.system (fun c => G (Desk.unpack c).snd) 0 H
+Desk.turnover :
+  (Wire.play Desk.raw 0 [3, 5, 4, 5]).snd = 0 ∧
+    (Wire.play Desk.raw 0 [3, 5]).snd = 11 ∧
+      (Wire.play Desk.raw 0 [3, 13]).snd = 3 ∧ (Wire.play Desk.raw 0 [8, 7, 7]).snd = 5
+Measured.bytes (c : Desk.Code) (i : Desk.Inp) : Measured.observed c i = Measured.expected (Desk.raw c i)
+Measured.decoded (c : Desk.Code) (i : Desk.Inp) : Measured.read c i = Desk.raw c i
+Measured.forward (x : Desk.State) (l : List Desk.Inp) :
+  Wire.play Measured.read (Desk.pack x) l =
+    ((Wire.play Desk.reference x l).fst, Desk.pack (Wire.play Desk.reference x l).snd)
+Measured.backward (c : Desk.Code) (l : List Desk.Inp) :
+  Wire.play Desk.reference (Desk.unpack c) l =
+    ((Wire.play Measured.read c l).fst, Desk.unpack (Wire.play Measured.read c l).snd)

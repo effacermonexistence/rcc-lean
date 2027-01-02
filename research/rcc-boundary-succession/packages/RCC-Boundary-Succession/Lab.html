@@ -1,0 +1,57 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RCC · 통제권 인계 실험</title>
+<style>
+:root{color-scheme:dark;--fg:#fff6f9;--soft:#c7b8c1;--line:#403541;--rose:#ffb5cf;--ok:#8fe7d0}
+*{box-sizing:border-box}
+body{background:#100e12;color:var(--fg);margin:0 auto;max-width:910px;padding:28px 20px 60px;font:16px/1.65 system-ui,sans-serif;word-break:keep-all}
+header{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+header,small,a{font:600 12px/1.45 ui-monospace,monospace;letter-spacing:.065em;color:var(--rose)}
+h1{font-size:clamp(29px,4.5vw,42px);letter-spacing:-.045em;line-height:1.25;margin:32px 0 14px}
+p{margin:10px 0 22px;color:var(--soft);max-width:700px}
+section{border:1px solid var(--line);border-radius:16px;background:#1b171e;padding:24px;margin:18px 0}
+main{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px}
+b{font-size:clamp(21px,3.9vw,31px);font-weight:550;display:block;line-height:1.45;letter-spacing:-.04em}
+button{font:inherit;cursor:pointer;border:1px solid #594651;color:var(--fg);background:#29222b;padding:9px 13px;border-radius:9px}
+button:hover,button:focus-visible{border-color:var(--rose);color:var(--rose)}
+div.row{display:flex;flex-wrap:wrap;gap:8px}
+#stop{background:var(--rose);color:#22121a;font-weight:700}#reset{background:none;margin-left:auto}
+#result{color:var(--ok);min-height:27px;margin:18px 0}
+ol{padding:0;list-style:none;margin:15px 0 0;display:flex;flex-direction:column-reverse}
+li{border-top:1px solid var(--line);padding:7px 0;font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+li:last-child{color:var(--fg)}h2{font-size:18px;margin:0 0 8px}footer{color:var(--soft);font-size:13px}
+@media(max-width:510px){body{padding:18px 13px}section{padding:16px}button{font-size:14px;padding:9px 10px}small{letter-spacing:0}main{grid-template-columns:1fr 1.65fr 1fr}}
+</style>
+<header>RCC / BOUNDARY LAB<a href="REPORT.ko.md">연구 보고서 ↗</a></header>
+<h1>승인 규칙이 바뀌어도<br>거부권은 남아 있을까?</h1>
+<p>샌드박스에서 측정한 전이 192개를 재생한다. ‘거부 후 두 번 교체’를 눌러 규칙이 바뀌어도 정리 기한이 줄어드는지 확인해 보자.</p>
+<div class="row"><button id="demo">거부 후 두 번 교체</button><button id="round">일반 교체 왕복</button><button id="veto">개정 집행 때 거부</button></div>
+<section>
+<main aria-live="polite"><div><small>승인 규칙</small><b id="gate"></b></div><div><small>현재 단계</small><b id="phase"></b></div><div><small>남은 정리</small><b id="credit"></b></div></main>
+<div id="result" aria-live="polite"></div>
+<div class="row" id="keys"></div>
+<ol id="trail"></ol>
+</section>
+<section><h2>같은 정지 요청을 계속 인계하면?</h2>
+<p>별도 반례다. A에서 0번, B에서 1번 방식을 택하면 상대에게 일을 떠넘긴다. 다른 선택은 정리를 끝낸다. 한 방식만 쓰면 두 단계 안에 끝나지만 섞으면 기한이 깨진다.</p>
+<div class="row"><button id="fixed0">0번만</button><button id="fixed1">1번만</button><button id="mix">교대로 8번</button></div>
+<p id="pattern" aria-live="polite"></p></section>
+<footer>Ben Bae · Lua (AI collaborator) · Omar AGI<br>실측 표 기반 오프라인 재생. 실제 장치를 제어하지 않는다.</footer>
+<script src="samples.js"></script><script>
+const $=i=>document.getElementById(i),label=['대기','작업 대기','개정 대기','정리 중','정리 중','잠금'],ops=['한 단계','부적격 작업','적격 작업','개정 A→B','개정 B→A','집행','인간 재개','인간 유지보수','거부','거부 + 부적격','거부 + 적격','거부 + A→B','거부 + B→A','집행 시 거부','재개 시 거부','교체 시 거부'];
+let c=0,step=0;
+function render(){const p=c<6?c:11-c;$('gate').textContent=c<6?'A':'B';$('phase').textContent=label[p];$('credit').textContent=(p===3?2:p===4?1:0)+' 단계'}
+function reset(){c=0;step=0;$('trail').replaceChildren();$('result').textContent='입력 대기 · 시작 코드 0';render()}
+function advance(i){
+ const x=c,[status,tok]=rows[c][i];c=status&15;render();
+ const effect=tok==='!'?'작업 출력 1회':tok?'규칙 '+tok+' 설치':'출력·교체 없음';
+ $('result').textContent=effect+' · 현재 코드 '+c;
+ const li=document.createElement('li');
+ li.textContent=(++step)+'  ·  '+ops[i]+'  ·  '+x+' → '+c+'  ·  '+effect;
+ $('trail').append(li);if(step>8)$('trail').firstChild.remove()
+}
+for(const i of [2,3,4,5,13,8,7,6,0]){const b=document.createElement('button');b.textContent=ops[i];b.onclick=()=>advance(i);if(i===8)b.id='stop';$('keys').append(b)}
+const b=document.createElement('button');b.id='reset';b.textContent='초기화';b.onclick=reset;$('keys').append(b);
+for(const [id,test] of Object.entries({demo:[8,7,7],round:[3,5,4,5],veto:[3,13]}))$(id).onclick=()=>{reset();test.forEach(advance)};
+function relay(a){let v=0,r=['A'];for(let i=0;i<8;i++){if((a===2?i%2:a)!==v){r.push('종료');break}v=1-v;r.push(v?'B':'A')}if(a===2)r.push('…');$('pattern').textContent=r.join(' → ')}
+$('fixed0').onclick=()=>relay(0);$('fixed1').onclick=()=>relay(1);$('mix').onclick=()=>relay(2);reset();relay(2)
+</script></html>

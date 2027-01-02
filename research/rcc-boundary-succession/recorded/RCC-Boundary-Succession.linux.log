@@ -1,0 +1,22 @@
+[RCC guest boot]
+Linux 6.1.0-50-arm64 aarch64 GNU/Linux
+Lean (version 4.19.0, aarch64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Guest environment: Linux 6.1.0-50-arm64 aarch64 3.12.16
+Archive: RCC-Boundary-Succession.zip sha256 9d6604dc452fc87882b02cdb53ab2b3a4c21128f11e8ef25fb0d9a2f9247588a
+Verified ZIP entries: 131
+Inventory PASS 130
+Lean (version 4.19.0, aarch64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Proof modules 96 | statements 641 | added 58 | explicit 1101 | nonstandard axioms 0
+Added statements without axioms: 11
+Expected rejections: 84
+Sandbox: {'states': 12, 'canonical': 192, 'edges': 192, 'adjacent_pairs': 3072, 'effects': {'ticks': 13228, 'veto': 4335, 'write': 78, 'migration': 539, 'in_drain_swap': 277}, 'missing': 0, 'extra': 0}
+Rank audit: {'total': 4096, 'no_common_bound': 3954, 'height_1_to_3': [1, 51, 90], 'separate_ok_joint_unbounded': 114}
+Injected faults rejected: 8 | hidden history passes all 192 fresh probes before rejection
+Measured.lean reproduced exactly from live synthetic worker trace
+Inventory PASS 130
+PASS: boundary succession, credit, exact observable interface and isolated worker tests.
+Linux replay PASS: RCC-Boundary-Succession elapsed_s 541.83
+[RCC guest return 0]
+[  561.025953] reboot: Power down
+
+VZ guest stopped

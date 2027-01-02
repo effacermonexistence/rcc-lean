@@ -1,0 +1,9 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Proof modules 96 | statements 641 | added 58 | explicit 1101 | nonstandard axioms 0
+Added statements without axioms: 11
+Expected rejections: 84
+Sandbox: {'states': 12, 'canonical': 192, 'edges': 192, 'adjacent_pairs': 3072, 'effects': {'ticks': 13228, 'veto': 4335, 'write': 78, 'migration': 539, 'in_drain_swap': 277}, 'missing': 0, 'extra': 0}
+Rank audit: {'total': 4096, 'no_common_bound': 3954, 'height_1_to_3': [1, 51, 90], 'separate_ok_joint_unbounded': 114}
+Injected faults rejected: 8 | hidden history passes all 192 fresh probes before rejection
+Measured.lean reproduced exactly from live synthetic worker trace
+PASS: boundary succession, credit, exact observable interface and isolated worker tests.

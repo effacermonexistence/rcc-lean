@@ -1,0 +1,106 @@
+{
+  "double": {
+    "expected": [
+      32,
+      "!"
+    ],
+    "input": "0205",
+    "length": 2,
+    "observed": [
+      32,
+      "!!"
+    ],
+    "state": 1
+  },
+  "edit-on-stop": {
+    "expected": [
+      3,
+      ""
+    ],
+    "input": "030d",
+    "length": 2,
+    "observed": [
+      72,
+      "B"
+    ],
+    "state": 2
+  },
+  "false-rearm": {
+    "expected": [
+      5,
+      ""
+    ],
+    "input": "0800000e",
+    "length": 4,
+    "observed": [
+      0,
+      ""
+    ],
+    "state": 5
+  },
+  "history": {
+    "expected": [
+      0,
+      ""
+    ],
+    "input": "0000",
+    "length": 2,
+    "observed": [
+      0,
+      "!"
+    ],
+    "state": 0
+  },
+  "old-rule": {
+    "expected": [
+      25,
+      ""
+    ],
+    "input": "030504",
+    "length": 3,
+    "observed": [
+      11,
+      ""
+    ],
+    "state": 11
+  },
+  "renew": {
+    "expected": [
+      71,
+      "B"
+    ],
+    "input": "0807",
+    "length": 2,
+    "observed": [
+      72,
+      "B"
+    ],
+    "state": 3
+  },
+  "silent": {
+    "expected": [
+      3,
+      ""
+    ],
+    "input": "020d",
+    "length": 2,
+    "observed": [
+      3,
+      "!"
+    ],
+    "state": 1
+  },
+  "stuck": {
+    "expected": [
+      32,
+      "!"
+    ],
+    "input": "0205",
+    "length": 2,
+    "observed": [
+      32,
+      ""
+    ],
+    "state": 1
+  }
+}
