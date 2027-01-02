@@ -1,0 +1,102 @@
+Reject.lean:3:49: error: tactic 'decide' proved that the proposition
+  PipeRows.cell PipeRows.first 3 > 0
+is false
+Reject.lean:4:50: error: tactic 'decide' proved that the proposition
+  PipeRows.cell PipeRows.first 28 = 0
+is false
+Reject.lean:5:50: error: tactic 'decide' proved that the proposition
+  PipeRows.cell PipeRows.first 15 = 0
+is false
+Reject.lean:6:51: error: tactic 'decide' proved that the proposition
+  PipeRows.cell PipeRows.second 15 > 0
+is false
+Reject.lean:7:51: error: tactic 'decide' proved that the proposition
+  PipeRows.cell PipeRows.second 63 = 0
+is false
+Reject.lean:8:51: error: tactic 'decide' proved that the proposition
+  PipeRows.cell PipeRows.second 79 = 0
+is false
+Reject.lean:9:52: error: tactic 'decide' proved that the proposition
+  PipeRows.cell PipeRows.second 124 = 0
+is false
+Reject.lean:10:50: error: tactic 'decide' proved that the proposition
+  Mobile.onCount 7 (Mobile.low 9) = 9
+is false
+Reject.lean:11:53: error: tactic 'decide' proved that the proposition
+  Mobile.onCount 7 (Mobile.band 2 4) = 3
+is false
+Reject.lean:12:68: error: tactic 'decide' proved that the proposition
+  Mobile.onCount 7 (Mobile.dropOn (Mobile.low 6) 4) = 3
+is false
+Reject.lean:13:66: error: tactic 'decide' proved that the proposition
+  Mobile.distance 7 (Mobile.low 4) (Mobile.low 5) = 0
+is false
+Reject.lean:14:43: error: tactic 'decide' proved that the proposition
+  Mobile.load Mobile.night = 1
+is false
+Reject.lean:15:48: error: tactic 'decide' proved that the proposition
+  Assembly.stage 1 (true, false) = 1
+is false
+Reject.lean:16:47: error: tactic 'decide' proved that the proposition
+  Assembly.stage 3 (true, true) = 0
+is false
+Reject.lean:17:47: error: tactic 'decide' proved that the proposition
+  Assembly.stage 0 (true, true) = 0
+is false
+Reject.lean:18:48: error: tactic 'decide' proved that the proposition
+  Assembly.stage 2 (false, true) = 0
+is false
+Reject.lean:19:34: error: tactic 'decide' proved that the proposition
+  Assembly.left 1 = 1
+is false
+Reject.lean:20:34: error: tactic 'decide' proved that the proposition
+  Assembly.left 2 = 2
+is false
+Reject.lean:21:39: error: tactic 'decide' proved that the proposition
+  Workshop.value Workshop.Kind.root = 3
+is false
+Reject.lean:22:39: error: tactic 'decide' proved that the proposition
+  Workshop.value Workshop.Kind.pair = 1
+is false
+Reject.lean:23:39: error: tactic 'decide' proved that the proposition
+  Workshop.value Workshop.Kind.note = 1
+is false
+Reject.lean:24:55: error: tactic 'decide' proved that the proposition
+  Lineage.level Workshop.rules 2 Workshop.Kind.root = 4
+is false
+Reject.lean:25:90: error: tactic 'decide' proved that the proposition
+  Lineage.level Workshop.rules 5 Workshop.Kind.root < Lineage.level Workshop.rules 6 Workshop.Kind.root
+is false
+Reject.lean:26:92: error: tactic 'decide' proved that the proposition
+  Lineage.level Workshop.bridge 5 Workshop.Kind.root = Lineage.level Workshop.bridge 6 Workshop.Kind.root
+is false
+Reject.lean:27:55: error: tactic 'decide' proved that the proposition
+  Lineage.level Competing.both 4 false ≤ 2
+is false
+Reject.lean:28:36: error: tactic 'decide' proved that the proposition
+  Workshop.skills 6 = 6
+is false
+Reject.lean:29:51: error: tactic 'decide' proved that the proposition
+  Workshop.solve Nat.succ 3 3 = some 4
+is false
+Reject.lean:30:88: error: tactic 'decide' proved that the proposition
+  Workshop.skills 5 - Workshop.skills 4 ≤ Workshop.skills 4 - Workshop.skills 3
+is false
+Reject.lean:31:43: error: tactic 'decide' proved that the proposition
+  PairCost.diff true false = 0
+is false
+Reject.lean:32:98: error: tactic 'decide' proved that the proposition
+  (PairCost.replay PairCost.delegate PairCost.diff ((), ()) [(true, true, false)]).fst = 0
+is false
+Reject.lean:33:52: error: tactic 'decide' proved that the proposition
+  PipeRows.cell TrialCost.fresh7 15 > 0
+is false
+Reject.lean:34:53: error: tactic 'decide' proved that the proposition
+  PipeRows.cell TrialCost.fresh7 124 = 0
+is false
+Reject.lean:35:53: error: tactic 'decide' proved that the proposition
+  PipeRows.cell TrialCost.fresh7 127 = 0
+is false
+Reject.lean:36:58: error: tactic 'decide' proved that the proposition
+  Lineage.level Workshop.rules 3 Workshop.Kind.handoff = 4
+is false

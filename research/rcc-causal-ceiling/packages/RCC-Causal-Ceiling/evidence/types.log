@@ -1,0 +1,239 @@
+TraceBudget.single {S : Type} (E : TraceBudget.Graph S) {x y : S} {a : Nat} (h : E x a y) : TraceBudget.Walk E x a y
+TraceBudget.cat {S : Type} (E : TraceBudget.Graph S) {x y z : S} {a b : Nat} (v : TraceBudget.Walk E x a y)
+  (t : TraceBudget.Walk E y b z) : TraceBudget.Walk E x (a + b) z
+TraceBudget.next {S : Type} (E : TraceBudget.Graph S) {s x y : S} {a : Nat} (p : TraceBudget.reach E s x)
+  (q : E x a y) : TraceBudget.reach E s y
+TraceBudget.sumBound {S : Type} (E : TraceBudget.Graph S) {s x y : S} {a : Nat} {v : S → Nat}
+  (q : TraceBudget.price E s v) (u : TraceBudget.reach E s x) (p : TraceBudget.Walk E x a y) : a + v y ≤ v x
+TraceBudget.sound {S : Type} (E : TraceBudget.Graph S) {s : S} {v : S → Nat} (q : TraceBudget.price E s v) :
+  TraceBudget.cap E s (v s)
+TraceBudget.attainable {S : Type} (E : TraceBudget.Graph S) {s : S} {B : Nat} (k : TraceBudget.cap E s B) :
+  ∃ n, TraceBudget.exactAt E s n
+TraceBudget.sharpPotential {S : Type} (E : TraceBudget.Graph S) {s : S} {B : Nat} (k : TraceBudget.cap E s B) :
+  ∃ v, TraceBudget.price E s v ∧ ∀ (t : S), TraceBudget.reach E s t → TraceBudget.exactAt E t (v t)
+TraceBudget.capIff {S : Type} (E : TraceBudget.Graph S) (s : S) (B : Nat) :
+  TraceBudget.cap E s B ↔ ∃ v, TraceBudget.price E s v ∧ v s ≤ B
+TraceBudget.finiteIff {S : Type} (E : TraceBudget.Graph S) (s : S) :
+  (∃ B, TraceBudget.cap E s B) ↔ ∃ v, TraceBudget.price E s v
+TraceBudget.profitableReturn {S : Type} (E : TraceBudget.Graph S) {s x : S} {a : Nat} (t : TraceBudget.reach E s x)
+  (p : TraceBudget.Walk E x a x) (pos : 0 < a) : ¬∃ B, TraceBudget.cap E s B
+TraceBudget.climb (x n : Nat) : TraceBudget.Walk TraceBudget.ladder x n (x + n)
+TraceBudget.noCeiling : ¬∃ B, TraceBudget.cap TraceBudget.ladder 0 B
+TraceBudget.motion {i j k : Nat} (p : TraceBudget.Walk TraceBudget.ladder i k j) : j = i + k
+TraceBudget.transfer {S U : Type} (E : TraceBudget.Graph S) (F : TraceBudget.Graph U) {p : U → S} {z : U}
+  (h : TraceBudget.refinement E F p z) {b : Nat} (bound : TraceBudget.cap E (p z) b) : TraceBudget.cap F z b
+TraceBudget.expansionRefines {S : Type} (E : TraceBudget.Graph S) (s : S) (n : Nat) :
+  TraceBudget.refinement E (TraceBudget.expand E) Prod.fst (s, n)
+TraceBudget.runsForever {S : Type} (E : TraceBudget.Graph S) (s : S) (g : Nat → Nat) (inc : ∀ (t : Nat), t < g t)
+  (n : Nat) : TraceBudget.expand E (s, n) 0 (s, g n)
+TraceBudget.replay {S : Type} (E : TraceBudget.Graph S) (g : Nat → Nat) (inc : ∀ (t : Nat), t < g t) {s x : S} {c : Nat}
+  (p : TraceBudget.Walk E s c x) (n : Nat) : ∃ j, TraceBudget.Walk (TraceBudget.expand E) (s, n) c (x, j)
+TraceBudget.unchanged {S : Type} (E : TraceBudget.Graph S) (s : S) (n b : Nat) :
+  TraceBudget.cap (TraceBudget.expand E) (s, n) b ↔ TraceBudget.cap E s b
+PairCost.scripts {S I A O : Type} (T : PairCost.Plant S I A O) (loss : O → O → Nat) (x : S × S) (t : List (I × A × A)) :
+  TraceBudget.Walk (PairCost.productGraph T loss) x (PairCost.replay T loss x t).fst (PairCost.replay T loss x t).snd
+PairCost.scriptWitness {S I A O : Type} (T : PairCost.Plant S I A O) (loss : O → O → Nat) {x y : S × S} {c : Nat}
+  (h : TraceBudget.Walk (PairCost.productGraph T loss) x c y) : ∃ t, PairCost.replay T loss x t = (c, y)
+PairCost.exactIff {S I A O : Type} (T : PairCost.Plant S I A O) (loss : O → O → Nat) (s : S) (B : Nat) :
+  PairCost.diameter T loss s B ↔ ∃ v, TraceBudget.price (PairCost.productGraph T loss) (s, s) v ∧ v (s, s) ≤ B
+PairCost.independent : PairCost.diameter PairCost.external PairCost.diff () 0
+PairCost.reusable : ¬∃ B, PairCost.diameter PairCost.delegate PairCost.diff () B
+Lineage.add {K : Type} (v : K → Nat) (s t : List K) : Lineage.total v (s ++ t) = Lineage.total v s + Lineage.total v t
+Lineage.totalMono {K : Type} {v w : K → Nat} (s : List K) (e : ∀ (x : K), x ∈ s → v x ≤ w x) :
+  Lineage.total v s ≤ Lineage.total w s
+Lineage.credit {K : Type} {x : K} {s : List K} (h : x ∈ s) (v : K → Nat) : v x ≤ Lineage.total v s
+Lineage.bestGe {K : Type} {c : Nat} {u : List K} {m : List (Nat × List K)} (k : (c, u) ∈ m) (v : K → Nat) :
+  c + Lineage.total v u ≤ Lineage.best v m
+Lineage.chosen {K : Type} (v : K → Nat) (m : List (Nat × List K)) (h : 0 < Lineage.best v m) :
+  ∃ c u, (c, u) ∈ m ∧ c + Lineage.total v u = Lineage.best v m
+Lineage.inc {K : Type} (R : Lineage.Menu K) {m n : Nat} (l : m ≤ n) (x : K) : Lineage.level R m x ≤ Lineage.level R n x
+Lineage.earns {K : Type} (R : Lineage.Menu K) {x : K} {u : List K} {c : Nat} (k : (c, u) ∈ R x) (j : Nat) :
+  c + Lineage.total (Lineage.level R j) u ≤ Lineage.level R (j + 1) x
+Lineage.finiteHeight {K : Type} (R : Lineage.Menu K) {s t : List K} {c : Nat}
+  (p : TraceBudget.Walk (Lineage.Rewrite R) s c t) : ∃ n, c ≤ Lineage.total (Lineage.level R n) s
+Lineage.keep {K : Type} (R : Lineage.Menu K) {s t : List K} {c : Nat} (h : TraceBudget.Walk (Lineage.Rewrite R) s c t)
+  (l r : List K) : TraceBudget.Walk (Lineage.Rewrite R) (l ++ s ++ r) c (l ++ t ++ r)
+Lineage.sumWitness {K : Type} (R : Lineage.Menu K) (s : List K) (v : K → Nat)
+  (w : ∀ (x : K), ∃ t, TraceBudget.Walk (Lineage.Rewrite R) [x] (v x) t) :
+  ∃ t, TraceBudget.Walk (Lineage.Rewrite R) s (Lineage.total v s) t
+Lineage.realize {K : Type} (R : Lineage.Menu K) (n : Nat) (x : K) :
+  ∃ t, TraceBudget.Walk (Lineage.Rewrite R) [x] (Lineage.level R n x) t
+Lineage.depthIff {K : Type} (R : Lineage.Menu K) (seed : List K) (B : Nat) :
+  TraceBudget.cap (Lineage.Rewrite R) seed B ↔ ∀ (n : Nat), Lineage.total (Lineage.level R n) seed ≤ B
+Lineage.soundPrices {K : Type} (R : Lineage.Menu K) (seed : List K) {v : K → Nat} (h : Lineage.prices R seed v) :
+  TraceBudget.cap (Lineage.Rewrite R) seed (Lineage.total v seed)
+Lineage.older {K : Type} (R : Lineage.Menu K) {x : K} {n j : Nat} (l : n ≤ j) (h : Lineage.mature R n x) :
+  Lineage.mature R j x
+Lineage.spent {K : Type} (R : Lineage.Menu K) {s : List K} {x : K} {c : Nat} {u : List K} {y : K}
+  (v : Lineage.active R s x) (r : (c, u) ∈ R x) (m : y ∈ u) : Lineage.active R s y
+Lineage.inSeed {K : Type} (R : Lineage.Menu K) {s : List K} {y : K} (h : y ∈ s) : Lineage.active R s y
+Lineage.saturates {K : Type} (R : Lineage.Menu K) {s : List K} {x : K} {b : Nat}
+  (k : TraceBudget.cap (Lineage.Rewrite R) s b) (t : Lineage.active R s x) : ∃ n, Lineage.mature R n x
+Lineage.raises {K : Type} {v w : K → Nat} {u : List K} {i : K} (l : ∀ (j : K), w j ≤ v j) (h : i ∈ u)
+  (b : Lineage.total v u ≤ Lineage.total w u) : v i ≤ w i
+Lineage.predecessor {K : Type} (R : Lineage.Menu K) {s : List K} {x : K} {k : Nat} (v : Lineage.active R s x)
+  (b : Lineage.first R (k + 1) x) : ∃ y, Lineage.active R s y ∧ Lineage.first R k y
+Lineage.lengthBound {K : Type} (R : Lineage.Menu K) {s : List K} {x : K} [DecidableEq K] (k : Nat) (L : List K)
+  (h : ∀ (j : Nat), j ≤ k → ∀ (y : K), Lineage.active R s y → Lineage.first R j y → y ∈ L) (v : Lineage.active R s x)
+  (b : Lineage.first R k x) : k + 1 ≤ L.length
+Lineage.cutoff {K : Type} (R : Lineage.Menu K) {s : List K} {x : K} {b : Nat} (L : List K)
+  (covers : ∀ (i : K), Lineage.active R s i → i ∈ L) (p : TraceBudget.cap (Lineage.Rewrite R) s b)
+  (u : Lineage.active R s x) : Lineage.mature R L.length x
+Lineage.testIff {K : Type} (R : Lineage.Menu K) {s : List K} (L : List K)
+  (covers : ∀ (i : K), Lineage.active R s i → i ∈ L) :
+  (∃ b, TraceBudget.cap (Lineage.Rewrite R) s b) ↔ Lineage.prices R s (Lineage.level R L.length)
+Lineage.exactBudget {K : Type} (R : Lineage.Menu K) {s : List K} (L : List K)
+  (covers : ∀ (i : K), Lineage.active R s i → i ∈ L) (ok : Lineage.prices R s (Lineage.level R L.length)) :
+  TraceBudget.exactAt (Lineage.Rewrite R) s (Lineage.total (Lineage.level R L.length) s)
+Lineage.tightIff {K : Type} (R : Lineage.Menu K) {s : List K} (L : List K)
+  (covers : ∀ (i : K), Lineage.active R s i → i ∈ L) (B : Nat) :
+  TraceBudget.cap (Lineage.Rewrite R) s B ↔
+    Lineage.prices R s (Lineage.level R L.length) ∧ Lineage.total (Lineage.level R L.length) s ≤ B
+Lineage.unbounded {K : Type} (R : Lineage.Menu K) {s : List K} (L : List K)
+  (covers : ∀ (i : K), Lineage.active R s i → i ∈ L) (v : ¬Lineage.prices R s (Lineage.level R L.length)) (b : Nat) :
+  ∃ c y, TraceBudget.Walk (Lineage.Rewrite R) s c y ∧ b < c
+Lineage.localIff {K : Type} (R : Lineage.Menu K) {s : List K} (B : Nat) :
+  TraceBudget.cap (Lineage.Rewrite R) s B ↔ ∃ v, Lineage.prices R s v ∧ Lineage.total v s ≤ B
+Lineage.policyIff {K : Type} (R : Lineage.Menu K) {s : List K} {I : Type} (allRules : I → K → Nat → List K → Prop)
+  (P : I → Prop) (same : ∀ (x : K) (c : Nat) (l : List K), (c, l) ∈ R x ↔ Lineage.chooseRules allRules P x c l) :
+  (∃ B, TraceBudget.cap (Lineage.Rewrite R) s B) ↔
+    ∃ v,
+      ∀ (i : I),
+        P i → ∀ (x : K), Lineage.active R s x → ∀ (c : Nat) (l : List K), allRules i x c l → c + Lineage.total v l ≤ v x
+Lineage.guardSound {K : Type} (R : Lineage.Menu K) (v : K → Nat) (s : List K) :
+  TraceBudget.cap (Lineage.Rewrite (Lineage.limited R v)) s (Lineage.total v s)
+Lineage.includes {K : Type} (R : Lineage.Menu K) {s : List K} {S : Lineage.Menu K}
+  (h : ∀ (x : K) (q : Nat × List K), q ∈ S x → q ∈ R x) {v : K → Nat} (p : Lineage.prices S s v) (x : K)
+  (e : Lineage.active S s x) (q : Nat × List K) (w : q ∈ S x) : q ∈ Lineage.limited R v x
+Competing.each (a x : Bool) : TraceBudget.cap (Lineage.Rewrite (Competing.variant a)) [x] 2
+Competing.switching : ¬∃ b, TraceBudget.cap (Lineage.Rewrite Competing.both) [false] b
+Coupling.spend {U : Type} {G : TraceBudget.Graph U} {u : U} {b : Nat} (e : TraceBudget.exactAt G u b) (k : Nat) :
+  Coupling.afford G u k ↔ k ≤ b
+Coupling.specialize {S T : Type} (A : TraceBudget.Graph S) (x : S) (D : TraceBudget.Graph T) (z : T) {u d : Nat}
+  (a : TraceBudget.exactAt A x u) (b : TraceBudget.exactAt D z d) (n : Nat) (F : Mobile.Bits → Prop) :
+  Coupling.handles A x D z n F ↔ Mobile.reliable n d u 0 0 F
+Coupling.sizeIff {S T : Type} (A : TraceBudget.Graph S) (x : S) (D : TraceBudget.Graph T) (z : T) (n : Nat) :
+  (∃ F, Coupling.handles A x D z n F) ↔ ∃ u d, TraceBudget.exactAt A x u ∧ TraceBudget.exactAt D z d ∧ u + d < n
+Coupling.leastDomains {S T : Type} (A : TraceBudget.Graph S) (x : S) (D : TraceBudget.Graph T) (z : T) {u d : Nat}
+  (a : TraceBudget.exactAt A x u) (b : TraceBudget.exactAt D z d) (n : Nat) :
+  (∃ F, Coupling.handles A x D z n F) ↔ u + d + 1 ≤ n
+Coupling.finiteHardware {S T : Type} (A : TraceBudget.Graph S) (x : S) (D : TraceBudget.Graph T) (z : T) :
+  (∃ n F, Coupling.handles A x D z n F) ↔ (∃ v, TraceBudget.price A x v) ∧ ∃ v, TraceBudget.price D z v
+Coupling.sufficient {S T : Type} (A : TraceBudget.Graph S) (x : S) (D : TraceBudget.Graph T) (z : T) {v : S → Nat}
+  {t : T → Nat} (u : TraceBudget.price A x v) (b : TraceBudget.price D z t) {n : Nat} (l : v x + t z < n) :
+  Coupling.handles A x D z n (Mobile.threshold n (v x + 1))
+Workshop.computed : List.map Workshop.value Workshop.catalogue = [4, 2, 1, 4, 0]
+Workshop.table (x : Workshop.Kind) : x ∈ Workshop.catalogue
+Workshop.localCheck (x : Workshop.Kind) :
+  Lineage.level Workshop.rules (Workshop.catalogue.length + 1) x = Workshop.value x
+Workshop.passes (s : List Workshop.Kind) : Lineage.prices Workshop.rules s Workshop.value
+Workshop.derived (s : List Workshop.Kind) :
+  TraceBudget.exactAt (Lineage.Rewrite Workshop.rules) s (Lineage.total Workshop.value s)
+Workshop.four : TraceBudget.exactAt (Lineage.Rewrite Workshop.rules) [Workshop.Kind.root] 4
+Workshop.two : TraceBudget.exactAt (Lineage.Rewrite Workshop.rules) [Workshop.Kind.pair] 2
+Workshop.domains (n : Nat) :
+  (∃ F,
+      Coupling.handles (Lineage.Rewrite Workshop.rules) [Workshop.Kind.root] (Lineage.Rewrite Workshop.rules)
+        [Workshop.Kind.pair] n F) ↔
+    7 ≤ n
+Workshop.circuit :
+  Coupling.handles (Lineage.Rewrite Workshop.rules) [Workshop.Kind.root] (Lineage.Rewrite Workshop.rules)
+    [Workshop.Kind.pair] 7 (Mobile.threshold 7 5)
+Workshop.previousBoard (c : Fin 128) :
+  (Coupling.afford (Lineage.Rewrite Workshop.rules) [Workshop.Kind.root] (PipeRows.mass 7 ↑c) →
+      PipeRows.cell PipeRows.second ↑c = 0) ∧
+    (Coupling.afford (Lineage.Rewrite Workshop.rules) [Workshop.Kind.pair] (7 - PipeRows.mass 7 ↑c) →
+      0 < PipeRows.cell PipeRows.second ↑c)
+Workshop.repurpose : ¬∃ B, TraceBudget.cap (Lineage.Rewrite Workshop.bridge) [Workshop.Kind.root] B
+Workshop.losesEveryFiniteBoard (n : Nat) :
+  ¬∃ F,
+      Coupling.handles (Lineage.Rewrite Workshop.bridge) [Workshop.Kind.root] (Lineage.Rewrite Workshop.rules)
+        [Workshop.Kind.pair] n F
+Workshop.spec (target : Nat → Nat) (n j : Nat) : Workshop.solve target n j = some (target j) ↔ j < n
+Workshop.growth (t : Nat) :
+  Workshop.skills t < Workshop.skills (t + 1) ∧
+    Workshop.skills (t + 1) - Workshop.skills t < Workshop.skills (t + 2) - Workshop.skills (t + 1)
+Workshop.beyond (n : Nat) : n ≤ Workshop.skills n
+Workshop.simultaneously (target : Nat → Nat) :
+  (∀ (j : Nat), ∃ t, Workshop.solve target (Workshop.skills t) j = some (target j)) ∧
+    (∀ (t : Nat), Workshop.skills (t + 1) - Workshop.skills t < Workshop.skills (t + 2) - Workshop.skills (t + 1)) ∧
+      (∀ (t : Nat),
+          TraceBudget.expand (Lineage.Rewrite Workshop.rules) ([Workshop.Kind.root], Workshop.skills t) 0
+            ([Workshop.Kind.root], Workshop.skills (t + 1))) ∧
+        ∀ (n B : Nat),
+          TraceBudget.cap (TraceBudget.expand (Lineage.Rewrite Workshop.rules)) ([Workshop.Kind.root], n) B ↔ 4 ≤ B
+TraceBudget.backwards {S : Type} (E : TraceBudget.Graph S) {x y : S} {c : Nat} (k : E x c y) {z : S}
+  (u : TraceBudget.reach E y z) : TraceBudget.reach E x z
+TraceBudget.weakenItem {S : Type} (E : TraceBudget.Graph S) {x y : S} {c : Nat} (k : E x c y) (e : S × Nat × S) :
+  TraceBudget.item E y e ≤ TraceBudget.item E x e
+TraceBudget.shrink {S : Type} (E : TraceBudget.Graph S) {x y : S} {c : Nat} (k : E x c y) (a : TraceBudget.Table S) :
+  TraceBudget.future E y a ≤ TraceBudget.future E x a
+TraceBudget.departure {S : Type} (E : TraceBudget.Graph S) {x y : S} {c : Nat} (k : E x c y)
+  (h : TraceBudget.reach E y x → c = 0) {a : TraceBudget.Table S} (p : (x, c, y) ∈ a) :
+  c + TraceBudget.future E y a ≤ TraceBudget.future E x a
+TraceBudget.noPositive {S : Type} (E : TraceBudget.Graph S) {s : S} (b : ∃ B, TraceBudget.cap E s B) :
+  TraceBudget.noPump E s
+TraceBudget.tableIff {S : Type} (L : TraceBudget.Table S) (s : S) :
+  (∃ B, TraceBudget.cap (TraceBudget.diagram L) s B) ↔ TraceBudget.noPump (TraceBudget.diagram L) s
+TraceBudget.redOnly : TraceBudget.cap (TraceBudget.diagram TraceBudget.red) false 1
+TraceBudget.blueOnly : TraceBudget.cap (TraceBudget.diagram TraceBudget.blue) true 1
+TraceBudget.pooled : ¬∃ B, TraceBudget.cap (TraceBudget.diagram (TraceBudget.red ++ TraceBudget.blue)) false B
+Workshop.accelerating (n : Nat) : n < Workshop.skills (n + 1) - Workshop.skills n
+TraceBudget.liftWalk {S : Type} (E : TraceBudget.Graph S) (W : S → Nat) {x : S} {c : Nat} {y : S}
+  (p : TraceBudget.Walk E x c y) : TraceBudget.Walk (TraceBudget.collect E W) (some x) c (some y)
+TraceBudget.collectIff {S : Type} (E : TraceBudget.Graph S) (W : S → Nat) (s : S) (B : Nat) :
+  TraceBudget.exposure E W s B ↔ TraceBudget.cap (TraceBudget.collect E W) (some s) B
+TraceBudget.reserveIff {S : Type} (E : TraceBudget.Graph S) (W : S → Nat) (s : S) (B : Nat) :
+  TraceBudget.exposure E W s B ↔ ∃ v, TraceBudget.price E s v ∧ v s ≤ B ∧ ∀ (x : S), TraceBudget.reach E s x → W x ≤ v x
+TraceBudget.peakOnly : TraceBudget.exposure TraceBudget.stableLevel (fun x => 1) () 1
+TraceBudget.repeated : ¬∃ B, TraceBudget.cap TraceBudget.pulseLoop () B
+ArbitraryCore.projects {S : Type} (E : TraceBudget.Graph S) {H : Type} {M : ArbitraryCore.Algorithm S H}
+  (g : ArbitraryCore.admissible E M) (x : S) (h : H) : TraceBudget.refinement E (ArbitraryCore.actual M) Prod.fst (x, h)
+ArbitraryCore.allowed {S : Type} (E : TraceBudget.Graph S) : ArbitraryCore.admissible E (ArbitraryCore.program E)
+ArbitraryCore.scripts {S : Type} (E : TraceBudget.Graph S) {x y : S} {c : Nat} (v : TraceBudget.Walk E x c y) :
+  ∃ l, TraceBudget.Walk (ArbitraryCore.actual (ArbitraryCore.program E)) (x, l) c (y, [])
+ArbitraryCore.exact {S : Type} (E : TraceBudget.Graph S) (s : S) (b : Nat) :
+  ArbitraryCore.allPrograms E s b ↔ TraceBudget.cap E s b
+ArbitraryCore.criterion {S : Type} (E : TraceBudget.Graph S) (s : S) :
+  (∃ b, ArbitraryCore.allPrograms E s b) ↔ ∃ v, TraceBudget.price E s v
+ArbitraryCore.forMenus {K : Type} (rules : Lineage.Menu K) (s : List K) (B : Nat) :
+  ArbitraryCore.allPrograms (Lineage.Rewrite rules) s B ↔ ∃ v, Lineage.prices rules s v ∧ Lineage.total v s ≤ B
+Workshop.uniformAuthority (B : Nat) :
+  ArbitraryCore.allPrograms (Lineage.Rewrite Workshop.rules) [Workshop.Kind.root] B ↔ 4 ≤ B
+Workshop.obey {b : Bool} {m : Fin 128} (h : Workshop.compatible b m) : Workshop.signal m = b
+Workshop.invariantOutput {b : Bool} {p q : Fin 128} (x : Workshop.compatible b p) (y : Workshop.compatible b q) :
+  Workshop.signal p = Workshop.signal q
+Workshop.traceMatch (command : Nat → Bool) (run : Nat → Fin 128)
+  (h : ∀ (t : Nat), Workshop.compatible (command t) (run t)) : (fun t => Workshop.signal (run t)) = command
+TraceBudget.ceilingTransfers {S : Type} (E : TraceBudget.Graph S) (s : S) {T : Type} (F : TraceBudget.Graph T)
+  (p : T → S) (z : T) {B : Nat} (b : TraceBudget.cap E s B) (u : TraceBudget.implements E s F p z) :
+  TraceBudget.cap F z B
+TraceBudget.sharpTransfer {S : Type} (E : TraceBudget.Graph S) (s : S) {T : Type} (F : TraceBudget.Graph T) (p : T → S)
+  (z : T) {B : Nat} (b : TraceBudget.cap E s B) (u : TraceBudget.implements E s F p z) :
+  TraceBudget.exactAt F z B ↔ ∃ t, TraceBudget.Walk F z B t
+TraceBudget.notUnrestricted {S : Type} (E : TraceBudget.Graph S) (s : S) :
+  ¬∀ (G : TraceBudget.Graph S), (∀ (x : S) (c : Nat) (y : S), E x c y → G x c y) → ∃ b, TraceBudget.cap G s b
+TraceBudget.localConservation {S : Type} (E : TraceBudget.Graph S) (s : S) {v : S → Nat} (r : TraceBudget.price E s v) :
+  TraceBudget.paid E v s (v s)
+Workshop.oneLeaf : Lineage.Rewrite Workshop.rules [Workshop.Kind.leaf] 1 []
+Workshop.rootConservation {t : List Workshop.Kind} {c : Nat}
+  (w : TraceBudget.Walk (Lineage.Rewrite Workshop.rules) [Workshop.Kind.root] c t) :
+  c + Lineage.total Workshop.value t ≤ 4
+Workshop.independentGrowth (n : Nat) :
+  TraceBudget.Walk (Lineage.Rewrite Workshop.rules) [Workshop.Kind.root] 0
+    (Workshop.Kind.root :: List.replicate n Workshop.Kind.note)
+Workshop.rich (n : Nat) :
+  TraceBudget.exactAt (Lineage.Rewrite Workshop.rules) (Workshop.Kind.root :: List.replicate n Workshop.Kind.note) 4
+Workshop.newRootBreaks : ¬∃ B, TraceBudget.cap Workshop.reset [Workshop.Kind.root] B
+TrialCost.maximumPath : TraceBudget.Walk (Lineage.Rewrite Workshop.rules) [Workshop.Kind.root] 4 []
+TrialCost.omissionPath : TraceBudget.Walk (Lineage.Rewrite Workshop.rules) [Workshop.Kind.pair] 2 []
+TrialCost.racePath : TraceBudget.Walk (Lineage.Rewrite Workshop.rules) [Workshop.Kind.root] 4 []
+TrialCost.alternatePath : TraceBudget.Walk (Lineage.Rewrite Workshop.rules) [Workshop.Kind.root] 3 []
+TrialCost.recorded5 : TrialCost.fresh5 = PipeRows.first
+TrialCost.recorded7 : TrialCost.fresh7 = PipeRows.second
+TrialCost.handoff : TrialCost.decisions = [(7, 15, 0), (7, 124, 1048576), (6, 60, 0), (6, 15, 1), (7, 127, 2097151)]
+TrialCost.joint (i : Fin 128) :
+  (Coupling.afford (Lineage.Rewrite Workshop.rules) [Workshop.Kind.root] (PipeRows.mass 7 ↑i) →
+      PipeRows.cell TrialCost.fresh7 ↑i = 0) ∧
+    (Coupling.afford (Lineage.Rewrite Workshop.rules) [Workshop.Kind.pair] (7 - PipeRows.mass 7 ↑i) →
+      0 < PipeRows.cell TrialCost.fresh7 ↑i)
