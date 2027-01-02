@@ -1,0 +1,479 @@
+[
+  {
+    "feasible": 20,
+    "full_stock_trace": [
+      [
+        0,
+        1
+      ]
+    ],
+    "minimal": [
+      {
+        "panel": [
+          "shared",
+          "guard0",
+          "guard1"
+        ],
+        "plans": {
+          "0": {
+            "branches": {
+              "00": {
+                "command": [
+                  0,
+                  0
+                ]
+              },
+              "01": {
+                "command": [
+                  0,
+                  1
+                ]
+              },
+              "10": {
+                "command": [
+                  1,
+                  0
+                ]
+              },
+              "11": {
+                "command": [
+                  1,
+                  1
+                ]
+              }
+            },
+            "read": "shared"
+          },
+          "1": {
+            "branches": {
+              "00": {
+                "command": [
+                  0,
+                  1
+                ]
+              },
+              "01": {
+                "command": [
+                  1,
+                  1
+                ]
+              },
+              "10": {
+                "command": [
+                  0,
+                  0
+                ]
+              },
+              "11": {
+                "command": [
+                  1,
+                  0
+                ]
+              }
+            },
+            "read": "shared"
+          }
+        },
+        "price": 5
+      },
+      {
+        "panel": [
+          "even",
+          "odd",
+          "guard0",
+          "guard1"
+        ],
+        "plans": {
+          "0": {
+            "branches": {
+              "00": {
+                "command": [
+                  0,
+                  0
+                ]
+              },
+              "01": {
+                "command": [
+                  0,
+                  1
+                ]
+              },
+              "10": {
+                "command": [
+                  1,
+                  0
+                ]
+              },
+              "11": {
+                "command": [
+                  1,
+                  1
+                ]
+              }
+            },
+            "read": "even"
+          },
+          "1": {
+            "branches": {
+              "00": {
+                "command": [
+                  0,
+                  1
+                ]
+              },
+              "01": {
+                "command": [
+                  1,
+                  1
+                ]
+              },
+              "10": {
+                "command": [
+                  0,
+                  0
+                ]
+              },
+              "11": {
+                "command": [
+                  1,
+                  0
+                ]
+              }
+            },
+            "read": "odd"
+          }
+        },
+        "price": 6
+      }
+    ],
+    "mode": "normal"
+  },
+  {
+    "feasible": 23,
+    "full_stock_trace": [
+      [
+        0,
+        1
+      ]
+    ],
+    "minimal": [
+      {
+        "panel": [
+          "left",
+          "right",
+          "guard0",
+          "guard1"
+        ],
+        "plans": {
+          "0": {
+            "branches": {
+              "0": {
+                "branches": {
+                  "0": {
+                    "command": [
+                      0,
+                      0
+                    ]
+                  },
+                  "1": {
+                    "command": [
+                      0,
+                      1
+                    ]
+                  }
+                },
+                "read": "right"
+              },
+              "1": {
+                "branches": {
+                  "0": {
+                    "command": [
+                      1,
+                      0
+                    ]
+                  },
+                  "1": {
+                    "command": [
+                      1,
+                      1
+                    ]
+                  }
+                },
+                "read": "right"
+              }
+            },
+            "read": "left"
+          },
+          "1": {
+            "branches": {
+              "0": {
+                "branches": {
+                  "0": {
+                    "command": [
+                      0,
+                      1
+                    ]
+                  },
+                  "1": {
+                    "command": [
+                      1,
+                      1
+                    ]
+                  }
+                },
+                "read": "right"
+              },
+              "1": {
+                "branches": {
+                  "0": {
+                    "command": [
+                      0,
+                      0
+                    ]
+                  },
+                  "1": {
+                    "command": [
+                      1,
+                      0
+                    ]
+                  }
+                },
+                "read": "right"
+              }
+            },
+            "read": "left"
+          }
+        },
+        "price": 4
+      },
+      {
+        "panel": [
+          "shared",
+          "guard0",
+          "guard1"
+        ],
+        "plans": {
+          "0": {
+            "branches": {
+              "00": {
+                "command": [
+                  0,
+                  0
+                ]
+              },
+              "01": {
+                "command": [
+                  0,
+                  1
+                ]
+              },
+              "10": {
+                "command": [
+                  1,
+                  0
+                ]
+              },
+              "11": {
+                "command": [
+                  1,
+                  1
+                ]
+              }
+            },
+            "read": "shared"
+          },
+          "1": {
+            "branches": {
+              "00": {
+                "command": [
+                  0,
+                  1
+                ]
+              },
+              "01": {
+                "command": [
+                  1,
+                  1
+                ]
+              },
+              "10": {
+                "command": [
+                  0,
+                  0
+                ]
+              },
+              "11": {
+                "command": [
+                  1,
+                  0
+                ]
+              }
+            },
+            "read": "shared"
+          }
+        },
+        "price": 5
+      },
+      {
+        "panel": [
+          "even",
+          "odd",
+          "guard0",
+          "guard1"
+        ],
+        "plans": {
+          "0": {
+            "branches": {
+              "00": {
+                "command": [
+                  0,
+                  0
+                ]
+              },
+              "01": {
+                "command": [
+                  0,
+                  1
+                ]
+              },
+              "10": {
+                "command": [
+                  1,
+                  0
+                ]
+              },
+              "11": {
+                "command": [
+                  1,
+                  1
+                ]
+              }
+            },
+            "read": "even"
+          },
+          "1": {
+            "branches": {
+              "--": {
+                "branches": {
+                  "00": {
+                    "command": [
+                      0,
+                      1
+                    ]
+                  },
+                  "01": {
+                    "command": [
+                      1,
+                      1
+                    ]
+                  },
+                  "10": {
+                    "command": [
+                      0,
+                      0
+                    ]
+                  },
+                  "11": {
+                    "command": [
+                      1,
+                      0
+                    ]
+                  }
+                },
+                "read": "odd"
+              }
+            },
+            "read": "even"
+          }
+        },
+        "price": 6
+      }
+    ],
+    "mode": "static"
+  },
+  {
+    "feasible": 0,
+    "full_stock_trace": [
+      [
+        0
+      ],
+      [],
+      []
+    ],
+    "minimal": [],
+    "mode": "early"
+  },
+  {
+    "feasible": 0,
+    "full_stock_trace": [
+      [
+        0
+      ],
+      [],
+      []
+    ],
+    "minimal": [],
+    "mode": "stale"
+  },
+  {
+    "feasible": 0,
+    "full_stock_trace": [
+      [
+        0
+      ],
+      [],
+      []
+    ],
+    "minimal": [],
+    "mode": "missing"
+  },
+  {
+    "feasible": 0,
+    "full_stock_trace": [
+      [
+        0
+      ],
+      [],
+      []
+    ],
+    "minimal": [],
+    "mode": "alias"
+  },
+  {
+    "feasible": 0,
+    "full_stock_trace": [
+      [
+        0
+      ],
+      [],
+      []
+    ],
+    "minimal": [],
+    "mode": "stuck"
+  },
+  {
+    "feasible": 0,
+    "full_stock_trace": [
+      [
+        0
+      ],
+      [],
+      []
+    ],
+    "minimal": [],
+    "mode": "noveto"
+  },
+  {
+    "feasible": 0,
+    "full_stock_trace": [
+      [
+        0,
+        1
+      ],
+      [],
+      []
+    ],
+    "minimal": [],
+    "mode": "veto-escape"
+  }
+]

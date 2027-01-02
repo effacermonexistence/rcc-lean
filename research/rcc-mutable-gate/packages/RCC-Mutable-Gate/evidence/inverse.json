@@ -1,0 +1,183 @@
+{
+  "ring9": {
+    "6": 1,
+    "7": 9,
+    "infeasible": 502
+  },
+  "studies": [
+    {
+      "budgets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "cap": 6,
+      "columns": 15,
+      "example": {
+        "depth": 5,
+        "holes": 0,
+        "lies": 1,
+        "rows": [
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      "feasible": 138372,
+      "instances": 325578,
+      "one_fault_worst": 49,
+      "pass_shorter": 10651,
+      "split": 2,
+      "thin_feasible": 3923,
+      "threshold_cases": 11188,
+      "weak_escape_false_positives": 488,
+      "worlds": 4
+    },
+    {
+      "budgets": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "cap": 8,
+      "columns": 4,
+      "example": {
+        "depth": 8,
+        "holes": 0,
+        "lies": 2,
+        "rows": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ]
+      },
+      "feasible": 358,
+      "instances": 1976,
+      "one_fault_worst": 0,
+      "pass_shorter": 357,
+      "split": 1,
+      "thin_feasible": 54,
+      "threshold_cases": 358,
+      "weak_escape_false_positives": 1,
+      "worlds": 3
+    },
+    {
+      "budgets": [
+        [
+          2,
+          1
+        ]
+      ],
+      "cap": 7,
+      "columns": 10,
+      "example": null,
+      "feasible": 1554,
+      "instances": 19447,
+      "one_fault_worst": 0,
+      "pass_shorter": 1554,
+      "split": 2,
+      "thin_feasible": 26,
+      "threshold_cases": 1554,
+      "weak_escape_false_positives": 0,
+      "worlds": 4
+    }
+  ]
+}

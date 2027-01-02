@@ -1,0 +1,3719 @@
+{
+  "action": {
+    "audit": {
+      "frontier": 3,
+      "max_reads": 1,
+      "policy": true,
+      "sheets": 3,
+      "subsets": 8
+    },
+    "input_sha256": "ca2ef469109e11fd2b07e0018f6050c24fd072de6e213dd1c5e06b9dc1474f31",
+    "output": {
+      "minimal_supports": [
+        {
+          "cost": 4,
+          "sites": [
+            "north"
+          ]
+        },
+        {
+          "cost": 1,
+          "sites": [
+            "south"
+          ]
+        },
+        {
+          "cost": 2,
+          "sites": [
+            "east"
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "action": "L"
+        },
+        {
+          "action": "S"
+        },
+        {
+          "action": "L"
+        },
+        {
+          "arcs": [
+            {
+              "child": 0,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 1,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 2,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "south"
+        }
+      ],
+      "root": 3,
+      "selected": {
+        "cost": 1,
+        "sites": [
+          "south"
+        ]
+      }
+    }
+  },
+  "address": {
+    "audit": {
+      "frontier": 1,
+      "max_reads": 2,
+      "policy": true,
+      "sheets": 8,
+      "subsets": 8
+    },
+    "input_sha256": "6221d1a8297b5d54d9f2c631ada89b38d5a0d83df2267ead070cd381435e16dd",
+    "output": {
+      "minimal_supports": [
+        {
+          "cost": 3,
+          "sites": [
+            "address",
+            "left",
+            "right"
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "action": "0"
+        },
+        {
+          "action": "1"
+        },
+        {
+          "action": "0"
+        },
+        {
+          "arcs": [
+            {
+              "child": 0,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 1,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 2,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "left"
+        },
+        {
+          "action": "0"
+        },
+        {
+          "action": "1"
+        },
+        {
+          "action": "0"
+        },
+        {
+          "arcs": [
+            {
+              "child": 4,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 5,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 6,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "right"
+        },
+        {
+          "action": "0"
+        },
+        {
+          "arcs": [
+            {
+              "child": 3,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 7,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 8,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "address"
+        }
+      ],
+      "root": 9,
+      "selected": {
+        "cost": 3,
+        "sites": [
+          "address",
+          "left",
+          "right"
+        ]
+      }
+    }
+  },
+  "buy-one": {
+    "audit": {
+      "frontier": 4,
+      "max_reads": 3,
+      "policy": true,
+      "sheets": 68,
+      "subsets": 32
+    },
+    "input_sha256": "a9d46c02af8ba25aae327c1b6ebbbce9dd9e9ff8ffab22c27239573f5d2ac02d",
+    "output": {
+      "minimal_supports": [
+        {
+          "cost": 5,
+          "sites": [
+            "E",
+            "F",
+            "G",
+            "anchor"
+          ]
+        },
+        {
+          "cost": 5,
+          "sites": [
+            "E",
+            "F",
+            "H",
+            "anchor"
+          ]
+        },
+        {
+          "cost": 5,
+          "sites": [
+            "E",
+            "G",
+            "H",
+            "anchor"
+          ]
+        },
+        {
+          "cost": 5,
+          "sites": [
+            "F",
+            "G",
+            "H",
+            "anchor"
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "action": "left"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 1,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 2,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 3,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 4,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "F"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 6,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 7,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 8,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 7,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "E"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 0,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 5,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 9,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 10,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "G"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 12,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 13,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 14,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 15,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "F"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 18,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 13,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 15,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 15,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "F"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 16,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 17,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 19,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 20,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "E"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 1,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 3,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 22,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 4,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "G"
+        },
+        {
+          "arcs": [
+            {
+              "child": 14,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 13,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 15,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 15,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "E"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 23,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 24,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 25,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 26,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "F"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 6,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 28,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 8,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 7,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "G"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 29,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 19,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 30,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 31,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "E"
+        },
+        {
+          "arcs": [
+            {
+              "child": 12,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 15,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 14,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 15,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "F"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 33,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 20,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 31,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 34,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "E"
+        },
+        {
+          "arcs": [
+            {
+              "child": 11,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 21,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 27,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 32,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 35,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "anchor"
+        }
+      ],
+      "root": 36,
+      "selected": {
+        "cost": 5,
+        "sites": [
+          "E",
+          "F",
+          "G",
+          "anchor"
+        ]
+      }
+    }
+  },
+  "buy-two": {
+    "audit": {
+      "frontier": 14,
+      "max_reads": 3,
+      "policy": true,
+      "sheets": 84,
+      "subsets": 64
+    },
+    "input_sha256": "183f1e660a8ea56fea325e9a6709315d943fc8d471685e0833eda42df264eca5",
+    "output": {
+      "minimal_supports": [
+        {
+          "cost": 5,
+          "sites": [
+            "E",
+            "F",
+            "G",
+            "anchor"
+          ]
+        },
+        {
+          "cost": 5,
+          "sites": [
+            "E",
+            "F",
+            "H",
+            "anchor"
+          ]
+        },
+        {
+          "cost": 5,
+          "sites": [
+            "E",
+            "G",
+            "H",
+            "anchor"
+          ]
+        },
+        {
+          "cost": 5,
+          "sites": [
+            "F",
+            "G",
+            "H",
+            "anchor"
+          ]
+        },
+        {
+          "cost": 5,
+          "sites": [
+            "E",
+            "F",
+            "G",
+            "reserve"
+          ]
+        },
+        {
+          "cost": 5,
+          "sites": [
+            "E",
+            "F",
+            "H",
+            "reserve"
+          ]
+        },
+        {
+          "cost": 5,
+          "sites": [
+            "E",
+            "G",
+            "H",
+            "reserve"
+          ]
+        },
+        {
+          "cost": 5,
+          "sites": [
+            "F",
+            "G",
+            "H",
+            "reserve"
+          ]
+        },
+        {
+          "cost": 6,
+          "sites": [
+            "E",
+            "F",
+            "anchor",
+            "reserve"
+          ]
+        },
+        {
+          "cost": 6,
+          "sites": [
+            "E",
+            "G",
+            "anchor",
+            "reserve"
+          ]
+        },
+        {
+          "cost": 6,
+          "sites": [
+            "F",
+            "G",
+            "anchor",
+            "reserve"
+          ]
+        },
+        {
+          "cost": 6,
+          "sites": [
+            "E",
+            "H",
+            "anchor",
+            "reserve"
+          ]
+        },
+        {
+          "cost": 6,
+          "sites": [
+            "F",
+            "H",
+            "anchor",
+            "reserve"
+          ]
+        },
+        {
+          "cost": 6,
+          "sites": [
+            "G",
+            "H",
+            "anchor",
+            "reserve"
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "action": "left"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 1,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 2,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 3,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 4,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "F"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 6,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 7,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 8,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 7,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "E"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 0,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 5,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 9,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 10,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "G"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 12,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 13,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 14,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 15,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "F"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 18,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 13,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 15,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 15,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "F"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 16,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 17,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 19,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 20,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "E"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 1,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 3,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 22,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 4,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "G"
+        },
+        {
+          "arcs": [
+            {
+              "child": 14,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 13,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 15,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 15,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "E"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 23,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 24,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 25,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 26,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "F"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 6,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 28,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 8,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 7,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "G"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 29,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 19,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 30,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 31,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "E"
+        },
+        {
+          "arcs": [
+            {
+              "child": 12,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 15,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 14,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 15,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "F"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 33,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 20,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 31,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 34,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "E"
+        },
+        {
+          "arcs": [
+            {
+              "child": 11,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 21,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 27,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 32,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 35,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "anchor"
+        }
+      ],
+      "root": 36,
+      "selected": {
+        "cost": 5,
+        "sites": [
+          "E",
+          "F",
+          "G",
+          "anchor"
+        ]
+      }
+    }
+  },
+  "compare": {
+    "audit": {
+      "frontier": 15,
+      "max_reads": 4,
+      "policy": true,
+      "sheets": 84,
+      "subsets": 64
+    },
+    "input_sha256": "19a15e550a15b8eb2a40a408a170ad95231c2608b16cf1595a57c8589ba32f8e",
+    "output": {
+      "minimal_supports": [
+        {
+          "cost": 4,
+          "sites": [
+            "E",
+            "F",
+            "G",
+            "H"
+          ]
+        },
+        {
+          "cost": 5,
+          "sites": [
+            "E",
+            "F",
+            "G",
+            "anchor"
+          ]
+        },
+        {
+          "cost": 5,
+          "sites": [
+            "E",
+            "F",
+            "H",
+            "anchor"
+          ]
+        },
+        {
+          "cost": 5,
+          "sites": [
+            "E",
+            "G",
+            "H",
+            "anchor"
+          ]
+        },
+        {
+          "cost": 5,
+          "sites": [
+            "F",
+            "G",
+            "H",
+            "anchor"
+          ]
+        },
+        {
+          "cost": 5,
+          "sites": [
+            "E",
+            "F",
+            "G",
+            "reserve"
+          ]
+        },
+        {
+          "cost": 5,
+          "sites": [
+            "E",
+            "F",
+            "H",
+            "reserve"
+          ]
+        },
+        {
+          "cost": 5,
+          "sites": [
+            "E",
+            "G",
+            "H",
+            "reserve"
+          ]
+        },
+        {
+          "cost": 5,
+          "sites": [
+            "F",
+            "G",
+            "H",
+            "reserve"
+          ]
+        },
+        {
+          "cost": 6,
+          "sites": [
+            "E",
+            "F",
+            "anchor",
+            "reserve"
+          ]
+        },
+        {
+          "cost": 6,
+          "sites": [
+            "E",
+            "G",
+            "anchor",
+            "reserve"
+          ]
+        },
+        {
+          "cost": 6,
+          "sites": [
+            "F",
+            "G",
+            "anchor",
+            "reserve"
+          ]
+        },
+        {
+          "cost": 6,
+          "sites": [
+            "E",
+            "H",
+            "anchor",
+            "reserve"
+          ]
+        },
+        {
+          "cost": 6,
+          "sites": [
+            "F",
+            "H",
+            "anchor",
+            "reserve"
+          ]
+        },
+        {
+          "cost": 6,
+          "sites": [
+            "G",
+            "H",
+            "anchor",
+            "reserve"
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "action": "left"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 1,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 2,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 3,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 2,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "H"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 1,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 5,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 2,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 2,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "H"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 0,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 4,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 6,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 7,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "G"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 2,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 9,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 3,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 2,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "H"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 7,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 10,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 11,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 11,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "G"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 4,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 13,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 14,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 14,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "G"
+        },
+        {
+          "arcs": [
+            {
+              "child": 7,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 14,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 11,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 11,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "G"
+        },
+        {
+          "arcs": [
+            {
+              "child": 8,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 12,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 15,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 16,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "F"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 7,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 18,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 19,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 11,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "G"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 11,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 10,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 11,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 11,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "G"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 20,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 21,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 22,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 23,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "F"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 6,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 19,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 25,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 19,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "G"
+        },
+        {
+          "arcs": [
+            {
+              "child": 11,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 18,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 19,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 11,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "G"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 26,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 27,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 28,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 29,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "F"
+        },
+        {
+          "arcs": [
+            {
+              "child": 7,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 11,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 19,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 11,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "G"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 31,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 23,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 32,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 33,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "F"
+        },
+        {
+          "arcs": [
+            {
+              "child": 17,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 24,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 30,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 34,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "E"
+        }
+      ],
+      "root": 35,
+      "selected": {
+        "cost": 4,
+        "sites": [
+          "E",
+          "F",
+          "G",
+          "H"
+        ]
+      }
+    }
+  },
+  "equal-X": {
+    "audit": {
+      "frontier": 1,
+      "max_reads": 3,
+      "policy": true,
+      "sheets": 52,
+      "subsets": 16
+    },
+    "input_sha256": "d245b52ba0d5ab9f385f0c4c6935ea7110168d30fcb21e7a671e42468c941632",
+    "output": {
+      "minimal_supports": [
+        {
+          "cost": 4,
+          "sites": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "action": "left"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 2,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 3,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 4,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "D"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 6,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 7,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 8,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "C"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 0,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 1,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 5,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 9,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 10,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "B"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 13,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 14,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 8,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "C"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 16,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 17,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 4,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "D"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 1,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 12,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 15,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 18,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 19,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "B"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 5,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 15,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 21,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 22,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 23,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "B"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 9,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 18,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 22,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 25,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 26,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "B"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 10,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 19,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 23,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 26,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 28,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "B"
+        },
+        {
+          "arcs": [
+            {
+              "child": 11,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 20,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 24,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 27,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 29,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "A"
+        }
+      ],
+      "root": 30,
+      "selected": {
+        "cost": 4,
+        "sites": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      }
+    }
+  },
+  "equal-Y": {
+    "audit": {
+      "frontier": 0,
+      "policy": false,
+      "sheets": 52,
+      "subsets": 16
+    },
+    "input_sha256": "bbf8e96fc62c9828dfc157c61d42cb83dc5ee14e72ff57d9f411d745d32583ea",
+    "output": {
+      "minimal_supports": [],
+      "nodes": [],
+      "reason": "no policy in menu at requested depth",
+      "selected": null
+    }
+  },
+  "equal-Y-four": {
+    "audit": {
+      "frontier": 1,
+      "max_reads": 4,
+      "policy": true,
+      "sheets": 52,
+      "subsets": 16
+    },
+    "input_sha256": "5644c15b847ff58f546a6354c76fba3ffdbb58e56372465e100a57d3c3d5c730",
+    "output": {
+      "minimal_supports": [
+        {
+          "cost": 4,
+          "sites": [
+            "E",
+            "F",
+            "G",
+            "H"
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "action": "left"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 1,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 2,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 3,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 2,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "H"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 1,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 5,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 2,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 2,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "H"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 0,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 4,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 6,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 7,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "G"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 2,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 9,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 3,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 2,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "H"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 7,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 10,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 11,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 11,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "G"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 4,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 13,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 14,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 14,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "G"
+        },
+        {
+          "arcs": [
+            {
+              "child": 7,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 14,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 11,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 11,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "G"
+        },
+        {
+          "arcs": [
+            {
+              "child": 8,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 12,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 15,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 16,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "F"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 7,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 18,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 19,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 11,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "G"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 11,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 10,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 11,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 11,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "G"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 20,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 21,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 22,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 23,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "F"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 6,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 19,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 25,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 19,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "G"
+        },
+        {
+          "arcs": [
+            {
+              "child": 11,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 18,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 19,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 11,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "G"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 26,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 27,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 28,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 29,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "F"
+        },
+        {
+          "arcs": [
+            {
+              "child": 7,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 11,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 19,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 11,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "G"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 31,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 23,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 32,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 33,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "F"
+        },
+        {
+          "arcs": [
+            {
+              "child": 17,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 24,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 30,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 34,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "E"
+        }
+      ],
+      "root": 35,
+      "selected": {
+        "cost": 4,
+        "sites": [
+          "E",
+          "F",
+          "G",
+          "H"
+        ]
+      }
+    }
+  },
+  "erasure": {
+    "audit": {
+      "frontier": 1,
+      "max_reads": 4,
+      "policy": true,
+      "sheets": 344,
+      "subsets": 32
+    },
+    "input_sha256": "5f1bd5b0793341d30c932cb84a674cb690fdb9dec0b93bacda793b8a406264af",
+    "output": {
+      "minimal_supports": [
+        {
+          "cost": 5,
+          "sites": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "spare"
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "action": "left"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 5,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 6,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 7,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 6,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 6,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "spare"
+        },
+        {
+          "arcs": [
+            {
+              "child": 2,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 3,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 4,
+              "kind": "other",
+              "symbol": null
+            },
+            {
+              "child": 8,
+              "kind": "erased",
+              "symbol": null
+            }
+          ],
+          "read": "D"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 13,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 14,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 14,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 15,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 14,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "spare"
+        },
+        {
+          "arcs": [
+            {
+              "child": 10,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 11,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 12,
+              "kind": "other",
+              "symbol": null
+            },
+            {
+              "child": 16,
+              "kind": "erased",
+              "symbol": null
+            }
+          ],
+          "read": "C"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 5,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 7,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 6,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "D"
+        },
+        {
+          "arcs": [
+            {
+              "child": 13,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 15,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 14,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "C"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 19,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 20,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 21,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 22,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 23,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "spare"
+        },
+        {
+          "arcs": [
+            {
+              "child": 0,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 1,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 9,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 17,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 18,
+              "kind": "other",
+              "symbol": null
+            },
+            {
+              "child": 24,
+              "kind": "erased",
+              "symbol": null
+            }
+          ],
+          "read": "B"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 14,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 29,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 30,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 14,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 14,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "spare"
+        },
+        {
+          "arcs": [
+            {
+              "child": 27,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 28,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 12,
+              "kind": "other",
+              "symbol": null
+            },
+            {
+              "child": 31,
+              "kind": "erased",
+              "symbol": null
+            }
+          ],
+          "read": "C"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 6,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 35,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 6,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 36,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 6,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "spare"
+        },
+        {
+          "arcs": [
+            {
+              "child": 33,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 34,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 4,
+              "kind": "other",
+              "symbol": null
+            },
+            {
+              "child": 37,
+              "kind": "erased",
+              "symbol": null
+            }
+          ],
+          "read": "D"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 30,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 29,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 14,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "C"
+        },
+        {
+          "arcs": [
+            {
+              "child": 36,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 35,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 6,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "D"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 20,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 40,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 41,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 42,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 43,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "spare"
+        },
+        {
+          "arcs": [
+            {
+              "child": 1,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 26,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 32,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 38,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 39,
+              "kind": "other",
+              "symbol": null
+            },
+            {
+              "child": 44,
+              "kind": "erased",
+              "symbol": null
+            }
+          ],
+          "read": "B"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 21,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 41,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 49,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 50,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 51,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "spare"
+        },
+        {
+          "arcs": [
+            {
+              "child": 9,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 32,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 46,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 47,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 48,
+              "kind": "other",
+              "symbol": null
+            },
+            {
+              "child": 52,
+              "kind": "erased",
+              "symbol": null
+            }
+          ],
+          "read": "B"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "arcs": [
+            {
+              "child": 22,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 42,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 50,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 56,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 57,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "spare"
+        },
+        {
+          "arcs": [
+            {
+              "child": 17,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 38,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 47,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 54,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 55,
+              "kind": "other",
+              "symbol": null
+            },
+            {
+              "child": 58,
+              "kind": "erased",
+              "symbol": null
+            }
+          ],
+          "read": "B"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 61,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 62,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 63,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "D"
+        },
+        {
+          "action": "right"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 65,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 66,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 63,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "D"
+        },
+        {
+          "action": "left"
+        },
+        {
+          "arcs": [
+            {
+              "child": 64,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 67,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 68,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "C"
+        },
+        {
+          "arcs": [
+            {
+              "child": 18,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 39,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 48,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 55,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 60,
+              "kind": "other",
+              "symbol": null
+            },
+            {
+              "child": 69,
+              "kind": "erased",
+              "symbol": null
+            }
+          ],
+          "read": "B"
+        },
+        {
+          "arcs": [
+            {
+              "child": 24,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 44,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 52,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 58,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 69,
+              "kind": "other",
+              "symbol": null
+            }
+          ],
+          "read": "B"
+        },
+        {
+          "arcs": [
+            {
+              "child": 25,
+              "kind": "symbol",
+              "symbol": "0"
+            },
+            {
+              "child": 45,
+              "kind": "symbol",
+              "symbol": "1"
+            },
+            {
+              "child": 53,
+              "kind": "symbol",
+              "symbol": "2"
+            },
+            {
+              "child": 59,
+              "kind": "symbol",
+              "symbol": "3"
+            },
+            {
+              "child": 70,
+              "kind": "other",
+              "symbol": null
+            },
+            {
+              "child": 71,
+              "kind": "erased",
+              "symbol": null
+            }
+          ],
+          "read": "A"
+        }
+      ],
+      "root": 72,
+      "selected": {
+        "cost": 5,
+        "sites": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "spare"
+        ]
+      }
+    }
+  },
+  "hardware-cap": {
+    "audit": {
+      "frontier": 1,
+      "policy": false,
+      "sheets": 52,
+      "subsets": 16
+    },
+    "input_sha256": "8d134cc3d9ce21c3f288e359a5c35e0336f8809aa01a17c98ebc6dcb9e2256c3",
+    "output": {
+      "minimal_supports": [
+        {
+          "cost": 4,
+          "sites": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "nodes": [],
+      "reason": "no support fits both installation caps",
+      "selected": null
+    }
+  },
+  "no-common": {
+    "audit": {
+      "frontier": 0,
+      "policy": false,
+      "sheets": 3,
+      "subsets": 1
+    },
+    "input_sha256": "01e1800ec61634f2a9ec7b239af31f2338d2e380a240422e932ee4b19839c35b",
+    "output": {
+      "minimal_supports": [],
+      "nodes": [],
+      "reason": "no policy in menu at requested depth",
+      "selected": null
+    }
+  }
+}

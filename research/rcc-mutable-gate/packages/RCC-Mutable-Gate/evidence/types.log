@@ -1,0 +1,186 @@
+Mutable.extendsRun {S W I R A J : Type} (D : Mutable.Plant S W I R A J) (p : Mutable.Plan I R A) (u : W × Bool) :
+  ∃ v a, Mutable.Run D p u v a
+Mutable.atLeaf {S W I R A J : Type} (D : Mutable.Plant S W I R A J) (B : Mutable.Bel W) (a : Bool × A) (v : W × Bool)
+  (b : Bool × A) : Mutable.reaches D B (Blueprint.Tree.leaf a) v b ↔ B v ∧ a = b
+Mutable.atRead {S W I R A J : Type} (D : Mutable.Plant S W I R A J) (B : Mutable.Bel W) (i : I)
+  (k : R → Mutable.Plan I R A) (v : W × Bool) (a : Bool × A) :
+  Mutable.reaches D B (Blueprint.Tree.ask i k) v a ↔ ∃ r, Mutable.reaches D (Mutable.post D B i r) (k r) v a
+Mutable.cutIff {S W I R A J : Type} (D : Mutable.Plant S W I R A J) (w : W) (a : Bool × A) (u : Bool) :
+  Mutable.cut D w a u ↔ (Mutable.release D w a u ↔ Mutable.wanted D w u)
+Mutable.landIff {S W I R A J : Type} (D : Mutable.Plant S W I R A J) (X : S → Prop) (P : Blueprint.Pool I)
+  (B : Mutable.Bel W) (p : Mutable.Plan I R A) (v : W × Bool) (a : Bool × A) :
+  Mutable.reaches D B p v a ↔ ∃ L, Blueprint.Lands (Mutable.game D X P) p B L a ∧ L v
+Mutable.populated {S W I R A J : Type} (D : Mutable.Plant S W I R A J) (X : S → Prop) (P : Blueprint.Pool I)
+  {B L : Mutable.Bel W} {p : Mutable.Plan I R A} {a : Bool × A} (h : Blueprint.Lands (Mutable.game D X P) p B L a)
+  (inh : ∃ z, B z) : ∃ z, L z
+Mutable.sameFit {S W I R A J : Type} (D : Mutable.Plant S W I R A J) (P : Blueprint.Pool I) (X : S → Prop) (m : Nat)
+  (Q : Blueprint.Pool I) (p : Mutable.Plan I R A) (B : Mutable.Bel W) :
+  Blueprint.fits (Mutable.game D X P) p B m Q ↔ Blueprint.fits (Mutable.game D (fun x => True) P) p B m Q
+Mutable.stepIff {S W I R A J : Type} (D : Mutable.Plant S W I R A J) (P : Blueprint.Pool I) (X : S → Prop) (s : S)
+  (p : Mutable.Plan I R A) :
+  Mutable.stepOK D P X s p ↔
+    Blueprint.fits (Mutable.game D X P) p (Mutable.root D s) (D.budget s) P ∧
+      ∀ (L : Mutable.Bel W) (a : Bool × A),
+        Blueprint.Lands (Mutable.game D X P) p (Mutable.root D s) L a →
+          Blueprint.sub (D.needs a) P ∧ Mutable.terminal D X L a
+Mutable.preIff {S W I R A J : Type} (D : Mutable.Plant S W I R A J) (P : Blueprint.Pool I) (X : S → Prop) (s : S) :
+  Mutable.pre D P X s ↔ ∃ p, Mutable.stepOK D P X s p
+Mutable.continues {S W I R A J : Type} (D : Mutable.Plant S W I R A J) (P : Blueprint.Pool I) (s : S)
+  (p : Mutable.Plan I R A) (g : Mutable.localOK D P s p) (u : Bool) :
+  ∃ z a y, Mutable.reaches D (Mutable.root D s) p z a ∧ D.after z.fst a u y
+Mutable.structureIff {S W I R A J : Type} (D : Mutable.Plant S W I R A J) (P : Blueprint.Pool I) (s : S) :
+  (∃ q, Mutable.works D P s q) ↔ Mutable.kernel D P s
+Mutable.enlarge {S W I R A J : Type} (D : Mutable.Plant S W I R A J) (P : Blueprint.Pool I) {X Y : S → Prop}
+  (e : ∀ (x : S), X x → Y x) {s : S} (h : Mutable.pre D P X s) : Mutable.pre D P Y s
+Mutable.unfoldKernel {S W I R A J : Type} (D : Mutable.Plant S W I R A J) (P : Blueprint.Pool I) (s : S) :
+  Mutable.kernel D P s ↔ Mutable.pre D P (Mutable.kernel D P) s
+Mutable.allChanges {S W I R A J : Type} (D : Mutable.Plant S W I R A J) (P : Blueprint.Pool I) (s : S)
+  (F : Mutable.Menu S I R A) : Mutable.robust D P s F ↔ ∃ X, X s ∧ Mutable.hull D P F X
+Mutable.freeSwitch {S W I R A J : Type} (D : Mutable.Plant S W I R A J) (P : Blueprint.Pool I) (s : S)
+  (h : Mutable.kernel D P s) : Mutable.robust D P s (Mutable.gate D P)
+Mutable.maximal {S W I R A J : Type} (D : Mutable.Plant S W I R A J) (P : Blueprint.Pool I) (s : S)
+  (F : Mutable.Menu S I R A) (h : Mutable.robust D P s F) {x : S} (e : Mutable.Seen D F s x) :
+  Mutable.kernel D P x ∧ ∀ (p : Mutable.Plan I R A), F x p → Mutable.gate D P x p
+Mutable.offerIff {S W I R A J : Type} (D : Mutable.Plant S W I R A J) (P : Blueprint.Pool I) (s : S)
+  (p : Mutable.Plan I R A) : Mutable.offer D P s p ↔ Mutable.gate D P s p
+Mutable.noUnrestricted {S W I R A J : Type} (D : Mutable.Plant S W I R A J) (P : Blueprint.Pool I) (s : S) (a : A) :
+  ¬Mutable.robust D P s fun x x => True
+Mutable.downward {S W I R A J : Type} (D : Mutable.Plant S W I R A J) (P : Blueprint.Pool I) (n : Nat) (x : S) :
+  Mutable.horizon D P (n + 1) x → Mutable.horizon D P n x
+Mutable.boundedTest {S W I R A J : Type} (D : Mutable.Plant S W I R A J) (P : Blueprint.Pool I) (n : Nat) (x : S) :
+  Mutable.kernel D P x → Mutable.horizon D P n x
+Mutable.stable {S W I R A J : Type} (D : Mutable.Plant S W I R A J) (P : Blueprint.Pool I) (n : Nat)
+  (h : ∀ (x : S), Mutable.horizon D P n x → Mutable.horizon D P (n + 1) x) (s : S) :
+  Mutable.kernel D P s ↔ Mutable.horizon D P n s
+Mutable.clash {S W I R A J : Type} (D : Mutable.Plant S W I R A J) (P : Blueprint.Pool I) {s : S}
+  {p : Mutable.Plan I R A} {z v : W × Bool} {a b : Bool × A} (h : Mutable.localOK D P s p)
+  (e : Mutable.reaches D (Mutable.root D s) p z a) (t : Mutable.reaches D (Mutable.root D s) p v b)
+  (eq : a.fst = b.fst) : D.truth z.fst = D.truth v.fst
+Mutable.matchNeed {S W I R A J : Type} (D : Mutable.Plant S W I R A J) (P : Blueprint.Pool I) (X : S → Prop) (m : Nat)
+  (B : Mutable.Bel W) (U : Blueprint.Pool I) :
+  Blueprint.win (Mutable.game D X P) m B (Mutable.both U P) ↔ ∃ N, Mutable.demand D X m B U N ∧ Blueprint.sub N P
+Mutable.preDemand {S W I R A J : Type} (D : Mutable.Plant S W I R A J) [Inhabited A] (P : Blueprint.Pool I)
+  (X : S → Prop) (x : S) : Mutable.pre D P X x ↔ ∃ N, Mutable.needAt D X x N ∧ Blueprint.sub N P
+Mutable.reverseDesign {S W I R A J : Type} (D : Mutable.Plant S W I R A J) [Inhabited A] (s : S)
+  (price : Blueprint.Pool I → Prop) :
+  (∃ P q, price P ∧ Mutable.works D P s q) ↔
+    ∃ X f, X s ∧ (∀ (x : S), X x → Mutable.needAt D X x (f x)) ∧ ∃ P, price P ∧ Blueprint.sub (Mutable.totalUse X f) P
+Mutable.exactCost {S W I R A J : Type} (D : Mutable.Plant S W I R A J) [Inhabited A] (s : S)
+  (cost : Blueprint.Pool I → Nat) (mono : ∀ (U V : Blueprint.Pool I), Blueprint.sub U V → cost U ≤ cost V) (n : Nat) :
+  (∃ P q, cost P ≤ n ∧ Mutable.works D P s q) ↔
+    ∃ X f, X s ∧ (∀ (x : S), X x → Mutable.needAt D X x (f x)) ∧ cost (Mutable.totalUse X f) ≤ n
+SwitchLab.roundtrip (n : Nat) (m : SwitchLab.Msg) : SwitchLab.decode n (SwitchLab.view n m) = m
+SwitchLab.mustMatch (m n : Nat) (P : Blueprint.Pool SwitchLab.Port) {p : Mutable.Plan SwitchLab.Port SwitchLab.Msg Bool}
+  {z : SwitchLab.World × Bool} {a : Bool × Bool} (good : Mutable.localOK (SwitchLab.plant m) P n p)
+  (endp : Mutable.reaches (SwitchLab.plant m) (Mutable.root (SwitchLab.plant m) n) p z a) : a = (z.fst.bit, z.fst.key)
+SwitchLab.silentTail (m : Nat) (p : Mutable.Plan SwitchLab.Port SwitchLab.Msg Bool) (w : SwitchLab.World) :
+  Mutable.Run (SwitchLab.plant m) p (SwitchLab.burn w, false) (SwitchLab.burn w, false) (SwitchLab.rest p)
+SwitchLab.sameTail (m n : Nat) (i : SwitchLab.Port) (k : SwitchLab.Msg → Mutable.Plan SwitchLab.Port SwitchLab.Msg Bool)
+  (x : SwitchLab.Msg) :
+  Mutable.reaches (SwitchLab.plant m) (Mutable.root (SwitchLab.plant m) n) (Blueprint.Tree.ask i k)
+    (SwitchLab.burn (SwitchLab.atStart n x), false) (SwitchLab.rest (k (SwitchLab.symbol (SwitchLab.atStart n x) i)))
+SwitchLab.collapse (n : Nat) (i : SwitchLab.Port) (e : i ≠ SwitchLab.Port.pair) :
+  ∃ x y, x ≠ y ∧ SwitchLab.symbol (SwitchLab.atStart n x) i = SwitchLab.symbol (SwitchLab.atStart n y) i
+SwitchLab.needPair (m n : Nat) (P : Blueprint.Pool SwitchLab.Port) (p : Mutable.Plan SwitchLab.Port SwitchLab.Msg Bool)
+  (h : Mutable.localOK (SwitchLab.plant m) P n p) : 0 < m ∧ P SwitchLab.Port.pair
+SwitchLab.goodPair (m n : Nat) (P : Blueprint.Pool SwitchLab.Port) (hm : 0 < m) (hp : P SwitchLab.Port.pair) :
+  Mutable.localOK (SwitchLab.plant m) P n (SwitchLab.readPair n)
+SwitchLab.jointPrice (m n : Nat) (P : Blueprint.Pool SwitchLab.Port) :
+  Mutable.kernel (SwitchLab.plant m) P n ↔ 0 < m ∧ P SwitchLab.Port.pair
+SwitchLab.actualMove (m n : Nat) (x : SwitchLab.Msg) (u : Bool) :
+  Mutable.reaches (SwitchLab.plant m) (Mutable.root (SwitchLab.plant m) n) (SwitchLab.readPair n)
+      (SwitchLab.burn (SwitchLab.atStart n x), false) x ∧
+    (SwitchLab.plant m).after (SwitchLab.burn (SwitchLab.atStart n x)) x u (if (x.fst && !u) = true then n + 1 else n)
+SwitchLab.grows (m n j : Nat) : Mutable.Reach (SwitchLab.plant m) SwitchLab.readPair n (n + j)
+SwitchLab.separate (n : Nat) (x : SwitchLab.Msg) :
+  (SwitchLab.decode n (SwitchLab.symbol (SwitchLab.atStart n x) (SwitchLab.portFor n false))).fst = x.fst ∧
+    (SwitchLab.decode n (SwitchLab.symbol (SwitchLab.atStart n x) (SwitchLab.portFor n true))).snd = x.snd
+CommonGraph.slots {I : Type} (p : I → Prop) (s : List I) (z : Nat) :
+  z ≤ Inverse.count s p ↔ ∃ L, L.Sublist s ∧ L.length = z ∧ ∀ (i : I), i ∈ L → p i
+CommonGraph.common {W I Y : Type} (C : ReadGame.System W I Y) (s : List I) (y : W) (T : List W) (q : Nat) :
+  q ≤ Inverse.count s (Depth.unanimous C y T) ↔ ∃ L, L.Sublist s ∧ L.length = q ∧ CommonGraph.edges C y T L
+CommonGraph.priceGraph {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b h r : Nat} {x y : W}
+  {T : List W} (g : Triangular.dispersed C s) (p : Depth.peers C x y T) (z : 0 < T.length) :
+  Depth.price C s b h x y T ≤ r ↔ ¬CommonGraph.obstacle C s b h r x y T
+CommonGraph.allCosts {W I Y : Type} [DecidableEq Y] (C : ReadGame.System W I Y) {s : List I} {b h r : Nat}
+  (g : Triangular.dispersed C s) :
+  ReadGame.can C s b h (2 * b + h + 1 + r) ↔
+    ReadGame.enough C s b h ∧
+      (r = 0 → Depth.corners C s b h) ∧
+        ∀ (x y : W) (T : List W), Depth.peers C x y T → 0 < T.length → ¬CommonGraph.obstacle C s b h r x y T
+Fuse.exactPair (m a : SwitchLab.Msg) : Fuse.decisions m a ↔ a = m
+Fuse.lower (q : Fuse.Script) (U : List Nat) (nd : U.Nodup) (h : Fuse.correct U q) : U.length + 1 ≤ Fuse.steps none q
+Fuse.build (U : List Nat) (nd : U.Nodup) :
+  Fuse.correct U (Fuse.scan U) ∧
+    Fuse.legal U (Fuse.scan U) ∧ ∀ (p : Option Nat), Fuse.steps p (Fuse.scan U) ≤ U.length + 1
+Fuse.exactDepth (n m : Nat) :
+  (∃ q,
+      Fuse.legal (List.range n) q ∧
+        ∀ (p : Option Nat),
+          Fuse.given (List.range n) p →
+            Fuse.steps p q ≤ m ∧ ∀ (b : Bool), Fuse.decisions (Fuse.pair b p) (Fuse.answer b p q)) ↔
+    n + 1 ≤ m
+Fuse.singleCost (U : List Nat) (p : Option Nat) (b : Bool) :
+  Fuse.legal U (Fuse.single false) ∧
+    Fuse.legal U (Fuse.single true) ∧
+      Fuse.steps p (Fuse.single false) = 1 ∧
+        Fuse.steps p (Fuse.single true) = 1 ∧
+          (Fuse.answer b p (Fuse.single false)).fst = b ∧ (Fuse.answer b p (Fuse.single true)).snd = (Fuse.pair b p).snd
+Mutable.Adapter.runBack {S W I R A J V K T B : Type} {D : Mutable.Plant S W I R A J} {E : Mutable.Plant S V I T B K}
+  {P Q : Blueprint.Pool I} (M : Mutable.Adapter D E P Q) (p : Mutable.Plan I R A) {v w : V × Bool} {c : Bool × B}
+  (h : Mutable.Run E (M.recode p) v w c) : ∃ a, c = M.emit a ∧ Mutable.Run D p (M.project v) (M.project w) a
+Mutable.Adapter.postBack {S W I R A J V K T B : Type} {D : Mutable.Plant S W I R A J} {E : Mutable.Plant S V I T B K}
+  {P Q : Blueprint.Pool I} (M : Mutable.Adapter D E P Q) (i : I) (r : T) {X : Mutable.Bel W} {Y : Mutable.Bel V}
+  (z : ∀ (u : V × Bool), Y u → X (M.project u)) (v : V × Bool) :
+  Mutable.post E Y (M.wire i) r v → Mutable.post D X i (M.translate i r) (M.project v)
+Mutable.Adapter.within {S W I R A J V K T B : Type} {D : Mutable.Plant S W I R A J} {E : Mutable.Plant S V I T B K}
+  {P Q : Blueprint.Pool I} (M : Mutable.Adapter D E P Q) (p : Mutable.Plan I R A) {X : Mutable.Bel W}
+  {Y : Mutable.Bel V} {U L : Blueprint.Pool I} {m n : Nat} (z : ∀ (u : V × Bool), Y u → X (M.project u))
+  (a : ∀ (i : I), U i → L (M.wire i)) (b : m ≤ n) (f : Blueprint.fits (Mutable.game D (fun x => True) P) p X m U) :
+  Blueprint.fits (Mutable.game E (fun x => True) Q) (M.recode p) Y n L
+Mutable.Adapter.transport {S W I R A J V K T B : Type} {D : Mutable.Plant S W I R A J} {E : Mutable.Plant S V I T B K}
+  {P Q : Blueprint.Pool I} (M : Mutable.Adapter D E P Q) {x : S} {X : S → Prop} {p : Mutable.Plan I R A}
+  (h : Mutable.stepOK D P X x p) : Mutable.stepOK E Q X x (M.recode p)
+Mutable.Adapter.carries {S W I R A J V K T B : Type} {D : Mutable.Plant S W I R A J} {E : Mutable.Plant S V I T B K}
+  {P Q : Blueprint.Pool I} (M : Mutable.Adapter D E P Q) {s : S} (h : Mutable.kernel D P s) : Mutable.kernel E Q s
+Mutable.Adapter.permit {S W I R A J V K T B : Type} {D : Mutable.Plant S W I R A J} {E : Mutable.Plant S V I T B K}
+  {P Q : Blueprint.Pool I} (M : Mutable.Adapter D E P Q) {s : S} {p : Mutable.Plan I R A} (h : Mutable.gate D P s p) :
+  Mutable.gate E Q s (M.recode p)
+Mutable.cardinal {S : Type} (states : List S) (X : S → Prop) : Inverse.count states X ≤ states.length
+Mutable.dropOne {S : Type} (states : List S) (X Y : S → Prop) (inc : ∀ (x : S), Y x → X x)
+  (k : ∃ x, x ∈ states ∧ X x ∧ ¬Y x) : Inverse.count states Y < Inverse.count states X
+Mutable.finiteKernel {S W I R A J : Type} (D : Mutable.Plant S W I R A J) (P : Blueprint.Pool I) (states : List S)
+  (all : ∀ (x : S), x ∈ states) (s : S) : Mutable.kernel D P s ↔ Mutable.horizon D P states.length s
+Mutable.finiteLoss {S W I R A J : Type} (D : Mutable.Plant S W I R A J) (P : Blueprint.Pool I) (states : List S)
+  [Inhabited A] (all : ∀ (x : S), x ∈ states) (s : S) :
+  ¬Mutable.kernel D P s ↔
+    Blueprint.deny (Mutable.game D (Mutable.horizon D P states.length) P) (D.budget s) (Mutable.root D s) P
+Trip.margin {J F : Type} (G : Trip.Board J F) : ¬Trip.escaped G ↔ Trip.reserve G
+Trip.correspondence {S W I R A J F : Type} (G : Trip.Board J F) (D : Mutable.Plant S W I R A J) (z : W) (a : Bool × A)
+  (h : Trip.models G D z a) : Mutable.release D z a true ↔ Trip.escaped G
+Trip.vetoIff {S W I R A J F : Type} (G : Trip.Board J F) (D : Mutable.Plant S W I R A J) (z : W) (a : Bool × A)
+  (h : Trip.models G D z a) : Mutable.cut D z a true ↔ Trip.reserve G
+Trip.terminalIff {S W I R A J F : Type} (D : Mutable.Plant S W I R A J) (a : Bool × A)
+  (boards : W → Bool × A → Trip.Board J F) (h : ∀ (w : W) (b : Bool × A), Trip.models (boards w b) D w b) (X : S → Prop)
+  (L : Mutable.Bel W) :
+  Mutable.terminal D X L a ↔
+    ∀ (v : W × Bool),
+      L v →
+        v.snd = false ∧
+          a.fst = D.truth v.fst ∧
+            (Mutable.release D v.fst a false ↔ D.truth v.fst = true) ∧
+              Trip.reserve (boards v.fst a) ∧
+                ∀ (u : Bool), (∃ y, D.after v.fst a u y) ∧ ∀ (y : S), D.after v.fst a u y → X y
+Trip.critical (d : Nat) : Trip.reserve (Trip.sample d) ↔ d < 3
+Mutable.upward {S W I R A J : Type} (D : Mutable.Plant S W I R A J) [Inhabited A] {s : S} {P Q : Blueprint.Pool I}
+  (k : Blueprint.sub P Q) (e : Mutable.kernel D P s) : Mutable.kernel D Q s
+Mutable.dualFamily {S W I R A J : Type} (D : Mutable.Plant S W I R A J) [Inhabited A] (s : S) (P : Blueprint.Pool I) :
+  Mutable.kernel D P s ↔ Mutable.transversal (Mutable.obstructions D s) P
+Incidence.reachesAll {T I : Type} (E : T → I → Prop) (s : T) (p : Mutable.Plan I Bool Unit) (y : T) :
+  Mutable.jump (Incidence.plant E) s p y
+Incidence.first {T I : Type} (E : T → I → Prop) (s : T) (P : Blueprint.Pool I) (p : Mutable.Plan I Bool Unit)
+  (g : Mutable.localOK (Incidence.plant E) P s p) : ∃ i, P i ∧ E s i
+Incidence.row {T I : Type} (E : T → I → Prop) (s : T) (P : Blueprint.Pool I) {i : I} (p : P i) (e : E s i) :
+  Mutable.localOK (Incidence.plant E) P s (Incidence.copy i)
+Incidence.realization {T I : Type} (E : T → I → Prop) (s : T) (P : Blueprint.Pool I) :
+  Mutable.kernel (Incidence.plant E) P s ↔ Mutable.transversal E P

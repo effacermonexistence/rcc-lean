@@ -1,0 +1,22 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Proof modules 88 | statements 583 | added 67 | explicit 980 | nonstandard axioms 0
+Added statements without axioms: 14
+Expected rejections: 70
+Lean / independent dynamics and timing rows: 15020 disagreements: 0
+All train words: 293 panels: 8174 panel-anchor tests: 45052
+Triplets: 34220 first: 60 at 60 with origin: 96
+Two sequential circuits, 60-site decision tests: 990
+Independent adaptive minimax: 1992 games. Mismatches 0.
+12-site design: 12 Lean rows, 4096 subsets, only full panel tolerates b=h=1.
+Independent full-sheet audit: 11 specs, 273 subsets, 802 sheets; bad witness rejected
+Ring 9, all 512 subsets, optimal read counts: {'infeasible': 502, '7': 9, '6': 1}
+Direct games: 347001 feasible: 140284 sharp tests: 13100 disagreements: 0
+Cost checks: 8232 fee rows; 90 ring thresholds. Mismatches 0.
+Six-world game, h=1, b=1..3: [{'transcripts': 276, 'depth': 5}, {'transcripts': 4686, 'depth': 8}, {'transcripts': 57480, 'depth': 10}]
+New all-budget comparisons: {'seen': 267771, 'feasible': 83309, 'corner_only': 3299, 'matching': 29574} disagreements: 0
+Mutable graph {'systems': 256, 'decisions': 2048, 'viable': 1104}
+Mutable boards {'cases': 1593, 'reserved': 449}
+Mutable cost {'inputs': 768, 'thresholds': 2688, 'passable': 1183}
+Fuse: 0..10, destructive vs persistent, 66 optima, mismatches 0
+Inverse fixtures: 9 x 128 panels; feasible 20 / 23 / 0 x 7; wrong decoder and unannounced switch rejected
+PASS: circulation, deadlines, static and adaptive coalitions, drift, robust sensing, inverse design, all budgets, joint resources, switching and veto.

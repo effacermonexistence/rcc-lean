@@ -1,0 +1,44 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RCC · 검증기 교체 실험</title>
+<style>
+:root{color-scheme:dark;--p:#ffb5ce;--b:#40343e;--dim:#c1b7bf;background:#100e13;color:#fff6fb;font-family:system-ui,sans-serif}
+*{box-sizing:border-box}body{max-width:950px;padding:32px 20px;margin:auto;line-height:1.6;word-break:keep-all}
+header,small{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.09em;color:var(--p)}
+header{border-bottom:1px solid var(--b);padding-bottom:14px;display:flex;justify-content:space-between}
+a{color:var(--p)}h1{font-size:clamp(26px,4.4vw,44px);line-height:1.25;letter-spacing:-.045em;margin:34px 0 8px}
+p{max-width:720px;color:var(--dim);margin:8px 0 18px}section{border:1px solid var(--b);border-radius:16px;background:#1a161d;margin-top:22px;padding:20px}
+select{background:#29202b;border:1px solid #705662;color:inherit;font:inherit;max-width:100%;display:block;margin-top:7px;padding:8px 10px;border-radius:8px}
+main{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin:20px 0}strong{display:block;font:500 36px/1.4 ui-serif,Georgia,serif}
+#trace{font:17px/1.55 ui-monospace,monospace;color:#ffdfeb;overflow-wrap:anywhere}article{border-top:1px solid var(--b);padding:15px 0 0;margin-top:15px}
+h2{font-size:20px;letter-spacing:-.03em;margin:0 0 5px}
+footer{padding:22px 0;color:var(--dim);font-size:13px}input{width:100%;accent-color:var(--p)}
+@media(max-width:540px){body{padding:18px 14px}main{gap:6px}section{padding:16px}small{letter-spacing:0;font-size:11px}strong{font-size:26px}h2{font-size:18px}}
+</style>
+<header>RCC / MUTABLE GATE<a href="REPORT.ko.md">연구 보고서 ↗</a></header>
+<h1>검증기를 바꿔도 거부권이 남을까?</h1>
+<p>두 버전에서 관측과 차단을 함께 보장하는 설치안을 찾는다. 장치 7개의 모든 조합을 비교한 합성 실험이다. 비용은 가상의 설치 단위다.</p>
+<section><label>검사할 조건<select id="mode"></select></label>
+<div aria-live="polite"><main><div><small>통과 설치안</small><strong id="pass"></strong></div><div><small>최소 비용</small><strong id="cost"></strong></div><div><small>최소 구성 수</small><strong id="num"></strong></div></main>
+<small>최대 설치 시 남는 상태 · 0 짝수 / 1 홀수 / 2 관측 불가</small><div id="trace"></div>
+<p id="reason"></p><div id="plans"></div></div></section>
+<section><small>별도 모형 / 이진 관측</small><h2>각각 한 번이면 충분한데, 둘을 같이 읽으려면?</h2>
+<label>보조 위치 <b id="size"></b>개<input type="range" id="side" min="0" max="10" value="10"></label>
+<main><div><small>각각 따로</small><strong>1 / 1</strong></div><div><small>직접 읽고 종료</small><strong id="early"></strong></div><div><small>계속 읽기 가능</small><strong id="still"></strong></div></main>
+<p>한 곳에만 표시가 있으면 차단기 번호가 판정 비트와 반대다. 직접 판독이 마지막 기회라면, 표시가 없는 경우 모든 위치부터 확인해야 한다.</p></section>
+<footer>Ben Bae · Lua (AI collaborator) · Omar AGI<br>저장된 계산 결과를 표시한다. 실제 장비에는 연결하지 않는다.</footer>
+<script src="fixtures.js"></script><script>
+const $=i=>document.getElementById(i);
+const names=['기본 · 한 번 읽으면 사라짐','관측 유지 · 두 번 읽을 수 있음','판독 중 집행','이전 작업의 권한 잔류','거부 다음 상태 누락','새 표현에서 정보 손실','정상 실행도 차단','거부 신호 무시','거부 뒤 관측 불가'];
+const why=['공동 스냅샷으로 판정과 차단 정보를 같이 확보한다.','분리된 저가 포트를 순서대로 읽을 수 있다.','판정 전 효과를 나중의 거부로 되돌릴 수 없다.','새 집행기를 막아도 남아 있는 작업이 실행된다.','거부 이후가 빠져 있어서 계속 검증할 수 없다.','서로 다른 판정이 같은 응답이 된다.','항상 막기만 해서는 적격 제안이 진행되지 않는다.','정확한 판정만으로는 인간의 거부가 집행되지 않는다.','첫 검사에서 두 버전 모두 통과하지만, 거부 후 관측 불능으로 넘어간다.'];
+const ports={left:'왼쪽 포트',right:'오른쪽 포트',shared:'공동 스냅샷',even:'짝수 스냅샷',odd:'홀수 스냅샷',guard0:'차단기 0',guard1:'차단기 1'};
+names.forEach((n,i)=>$('mode').add(new Option(n,i)));
+function show(){
+ const i=+$('mode').value,r=cases[i],a=r.minimal;
+ $('pass').textContent=r.feasible+' / 128';$('cost').textContent=a[0]?.price??'—';$('num').textContent=a.length;
+ $('trace').textContent=r.full_stock_trace.map(s=>s.length?'['+s.join(', ')+']':'∅').join(' → ');
+ $('reason').textContent=why[i];$('plans').replaceChildren();
+ a.forEach(({price,panel})=>{const v=document.createElement('article');v.textContent='비용 '+price+'  ·  '+panel.map(i=>ports[i]).join(' + ');$('plans').append(v)})
+}
+function dist(){const n=+$('side').value;$('size').textContent=n;$('early').textContent=gap[n].destructive[2];$('still').textContent=gap[n].persistent[2]}
+$('mode').onchange=show;$('side').oninput=dist;show();dist()
+</script></html>

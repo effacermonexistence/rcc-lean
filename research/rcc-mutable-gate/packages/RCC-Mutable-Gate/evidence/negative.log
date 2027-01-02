@@ -1,0 +1,210 @@
+Reject.lean:3:48: error: tactic 'decide' proved that the proposition
+  rule Cell.quiet Cell.cool Cell.fire = Cell.fire
+is false
+Reject.lean:4:50: error: tactic 'decide' proved that the proposition
+  rule Cell.fire Cell.quiet Cell.quiet = Cell.quiet
+is false
+Reject.lean:5:38: error: tactic 'decide' proved that the proposition
+  front 12 7 6 = Cell.quiet
+is false
+Reject.lean:6:37: error: tactic 'decide' proved that the proposition
+  front 12 8 6 = Cell.fire
+is false
+Reject.lean:7:44: error: tactic 'decide' proved that the proposition
+  wave 12 true 0 1 1 = Cell.quiet
+is false
+Reject.lean:8:57: error: tactic 'decide' proved that the proposition
+  wave 12 true 0 1 1 = wave 12 false 0 1 1
+is false
+Reject.lean:9:35: error: tactic 'decide' proved that the proposition
+  limit 12 4 4 0 = 7
+is false
+Reject.lean:10:35: error: tactic 'decide' proved that the proposition
+  limit 12 3 3 0 ≤ 8
+is false
+Reject.lean:11:36: error: tactic 'decide' proved that the proposition
+  limit 12 4 4 2 ≤ 18
+is false
+Reject.lean:12:36: error: tactic 'decide' proved that the proposition
+  limit 12 3 3 2 < 18
+is false
+Reject.lean:13:48: error: tactic 'decide' proved that the proposition
+  limit 12 3 3 1 = limit 12 3 3 2
+is false
+Reject.lean:14:36: error: tactic 'decide' proved that the proposition
+  limit 12 3 3 3 < 24
+is false
+Reject.lean:15:48: error: tactic 'decide' proved that the proposition
+  limit 12 1 4 0 = limit 12 1 1 0
+is false
+Reject.lean:16:46: error: tactic 'decide' proved that the proposition
+  bill 12 4 1 0 = bill 12 4 0 0
+is false
+Reject.lean:17:46: error: tactic 'decide' proved that the proposition
+  choose 12 0 0 = choose 12 0 1
+is false
+Reject.lean:18:34: error: tactic 'decide' proved that the proposition
+  choose 12 1 0 = 4
+is false
+Reject.lean:19:38: error: tactic 'decide' proved that the proposition
+  floorD 12 4 4 1 7 > 2
+is false
+Reject.lean:20:44: error: tactic 'decide' proved that the proposition
+  Trains.regular 5 60 = false
+is false
+Reject.lean:21:42: error: tactic 'decide' proved that the proposition
+  Trains.regular 5 6 = true
+is false
+Reject.lean:22:29: error: tactic 'decide' proved that the proposition
+  4 ∣ 2 * (15 - 6)
+is false
+Reject.lean:23:29: error: tactic 'decide' proved that the proposition
+  3 ∣ 2 * (10 - 6)
+is false
+Reject.lean:24:29: error: tactic 'decide' proved that the proposition
+  5 ∣ 2 * (10 - 6)
+is false
+Reject.lean:25:71: error: tactic 'decide' proved that the proposition
+  Drift.report 0 true 0 1 0 ≠ Drift.report 0 false 0 1 2
+is false
+Reject.lean:26:71: error: tactic 'decide' proved that the proposition
+  Drift.report 1 true 0 2 1 = Drift.report 1 false 0 2 1
+is false
+Reject.lean:27:71: error: tactic 'decide' proved that the proposition
+  Drift.report 2 true 0 1 1 = Drift.report 2 false 0 1 1
+is false
+Reject.lean:28:41: error: tactic 'decide' proved that the proposition
+  Panel.sample.length = 11
+is false
+Reject.lean:29:66: error: tactic 'decide' proved that the proposition
+  Panel.weight (Panel.outside 3 0) Panel.sample > 4
+is false
+Reject.lean:30:66: error: tactic 'decide' proved that the proposition
+  Panel.weight (Panel.outside 4 0) Panel.sample > 4
+is false
+Reject.lean:31:66: error: tactic 'decide' proved that the proposition
+  Panel.weight (Panel.outside 5 0) Panel.sample > 4
+is false
+Reject.lean:32:66: error: tactic 'decide' proved that the proposition
+  Panel.weight (Panel.outside 4 2) Panel.sample = 4
+is false
+Reject.lean:33:67: error: tactic 'decide' proved that the proposition
+  Panel.weight (Panel.outside 4 1) Panel.sample < 12
+is false
+Reject.lean:34:61: error: tactic 'decide' proved that the proposition
+  (Panel.line 4 ⋯).length = 6
+is false
+Reject.lean:35:66: error: tactic 'decide' proved that the proposition
+  ReadGame.dist Limits.clear false true [2, 1, 0] = 2
+is false
+Reject.lean:36:73: error: tactic 'decide' proved that the proposition
+  ReadGame.dist (Limits.needles 2) none (some 1) [0, 1] = 2
+is false
+Reject.lean:37:45: error: tactic 'decide' proved that the proposition
+  ReadGame.miss false true = 0
+is false
+Reject.lean:38:49: error: tactic 'decide' proved that the proposition
+  Panel.Small.menu = [5, 4, 3, 2, 1, 0]
+is false
+Reject.lean:39:99: error: tactic 'decide' proved that the proposition
+  Panel.Small.arrive 2 true 0 ≠ Panel.Small.arrive 2 false (Panel.Small.matchAt 2 0)
+is false
+Reject.lean:40:66: error: tactic 'decide' proved that the proposition
+  Panel.Small.matchAt 0 0 = Panel.Small.matchAt 1 0
+is false
+Reject.lean:41:40: error: tactic 'decide' proved that the proposition
+  Geometry.eight.length ≥ 9
+is false
+Reject.lean:42:73: error: tactic 'decide' proved that the proposition
+  Panel.weight (Geometry.faces 9 3 0 2) Geometry.eight > 2
+is false
+Reject.lean:43:72: error: tactic 'decide' proved that the proposition
+  Panel.weight (Geometry.faces 9 3 0 1) Geometry.nine < 3
+is false
+Reject.lean:44:68: error: tactic 'decide' proved that the proposition
+  Panel.weight (Panel.outside 3 0) Geometry.eight < 5
+is false
+Reject.lean:45:69: error: tactic 'decide' proved that the proposition
+  ReadGame.dist Examples.table Examples.W.x Examples.W.y Examples.hard < 3
+is false
+Reject.lean:46:92: error: tactic 'decide' proved that the proposition
+  Panel.weight (Triangular.rainbow Examples.table Examples.W.x Examples.W.y Examples.W.z) Examples.hard > 0
+is false
+Reject.lean:47:93: error: tactic 'decide' proved that the proposition
+  Panel.weight (Inverse.outsideBoth Examples.table Examples.W.x Examples.W.y Examples.W.z) Examples.hard ≥ 2
+is false
+Reject.lean:48:93: error: tactic 'decide' proved that the proposition
+  Panel.weight (Inverse.outsideBoth Examples.table Examples.W.x Examples.W.y Examples.W.z) Examples.easy < 2
+is false
+Reject.lean:49:75: error: tactic 'decide' proved that the proposition
+  Reduction.hole (fun x => none) 0 = 0
+is false
+Reject.lean:50:70: error: tactic 'decide' proved that the proposition
+  Reduction.err Limits.clear true (fun x => none) 1 = 1
+is false
+Reject.lean:51:40: error: tactic 'decide' proved that the proposition
+  Depth.fee 2 0 0 2 0 = 1
+is false
+Reject.lean:52:40: error: tactic 'decide' proved that the proposition
+  Depth.fee 3 0 0 3 0 = 1
+is false
+Reject.lean:53:40: error: tactic 'decide' proved that the proposition
+  Depth.fee 1 0 4 3 1 = 0
+is false
+Reject.lean:54:40: error: tactic 'decide' proved that the proposition
+  Depth.fee 1 4 4 3 1 = 4
+is false
+Reject.lean:55:40: error: tactic 'decide' proved that the proposition
+  Depth.fee 1 2 2 3 2 < 4
+is false
+Reject.lean:56:40: error: tactic 'decide' proved that the proposition
+  Depth.fee 1 6 6 1 0 > 0
+is false
+Reject.lean:57:45: error: tactic 'decide' proved that the proposition
+  RingPrice.twelve.length < 12
+is false
+Reject.lean:58:70: error: tactic 'decide' proved that the proposition
+  Panel.weight (Panel.outside 3 0) RingPrice.twelve ≥ 9
+is false
+Reject.lean:59:76: error: tactic 'decide' proved that the proposition
+  Panel.weight (Geometry.faces 27 3 0 1) RingPrice.twelve = 5
+is false
+Reject.lean:60:90: error: tactic 'decide' proved that the proposition
+  Rounds.hidden.read 0 (true, true) ≠ Rounds.hidden.read 0 (false, false)
+is false
+Reject.lean:61:89: error: tactic 'decide' proved that the proposition
+  (Rounds.version true).read 3 false = (Rounds.version false).read 3 false
+is false
+Reject.lean:62:88: error: tactic 'decide' proved that the proposition
+  Rounds.hidden.value (true, true) = Rounds.hidden.value (false, false)
+is false
+Reject.lean:63:76: error: tactic 'decide' proved that the proposition
+  SwitchLab.view 0 (true, true) = SwitchLab.view 1 (true, true)
+is false
+Reject.lean:64:80: error: tactic 'decide' proved that the proposition
+  SwitchLab.decode 0 (SwitchLab.view 1 (true, true)) = (true, true)
+is false
+Reject.lean:65:68: error: tactic 'decide' proved that the proposition
+  SwitchLab.fires (true, true) (true, true) true = true
+is false
+Reject.lean:66:70: error: tactic 'decide' proved that the proposition
+  SwitchLab.fires (true, true) (true, false) true = false
+is false
+Reject.lean:67:70: error: tactic 'decide' proved that the proposition
+  SwitchLab.fires (true, true) (false, true) false = true
+is false
+Reject.lean:68:69: error: tactic 'decide' proved that the proposition
+  SwitchLab.nextRev 7 (true, true) (true, true) true = 8
+is false
+Reject.lean:69:109: error: tactic 'decide' proved that the proposition
+  SwitchLab.symbol (SwitchLab.burn (SwitchLab.atStart 3 (false, true))) SwitchLab.Port.pair ≠ SwitchLab.blank
+is false
+Reject.lean:70:63: error: tactic 'decide' proved that the proposition
+  Fuse.steps none (Fuse.scan (List.range 5)) ≤ 5
+is false
+Reject.lean:71:108: error: tactic 'decide' proved that the proposition
+  Fuse.answer false none (Fuse.single false) ≠ Fuse.answer false (some 0) (Fuse.single false)
+is false
+Reject.lean:72:118: error: tactic 'decide' proved that the proposition
+  (Trip.sample 3).arrival () true + (Trip.sample 3).actuation () true < (Trip.sample 3).irreversible ()
+is false
